@@ -1,0 +1,169 @@
+{
+  "2009-force-india-vjm02": {
+    "grade": "inferred",
+    "refs": ["v10-ccf06f77","ref-88","ref-s07"],
+    "note": "La cara frontal del VJM02 no se ve completa. Se usa el esquema de cinco mandos de una referencia Force India más reciente, sin copiar leyendas ni atribuir KERS.",
+    "basis": "2007-spyker-f8-vii",
+    "plate": "silverstone",
+    "lower": "scoop",
+    "rail": "open",
+    "grip": "slate",
+    "fixed": false,
+    "display": ["split",91,33,43,"smoke","row"],
+    "buttons": [
+      [-69,42,"green",""],
+      [69,42,"red",""],
+      [-59,25,"blue",""],
+      [59,25,"orange",""],
+      [-56,5,"white",""],
+      [56,5,"violet",""],
+      [-55,-15,"amber",""],
+      [55,-15,"black",""],
+      [-49,-51,"white",""],
+      [49,-51,"white",""]
+    ],
+    "dials": [
+      [-27,3,14,"violet",-30],
+      [27,3,14,"red",37],
+      [0,-20,13,"amber",80],
+      [-27,-42,14,"ivory",44],
+      [27,-42,14,"green",74]
+    ],
+    "badge": null
+  },
+  "2009-mclaren-mp4-24": {
+    "grade": "photo",
+    "refs": ["v10-656cfece","ref-14-ml","ref-89"],
+    "note": "Se elige la unidad con lector integrado que describe McLaren para 2009, visible en la toma de tres cuartos. La imagen de presentación muestra una variante diferente con visor fuera.",
+    "plate": "mp24",
+    "lower": "short",
+    "rail": "open",
+    "grip": "slate",
+    "fixed": false,
+    "display": ["split",108,31,48,"azure","row"],
+    "buttons": [
+      [-86,43,"orange",""],
+      [-68,36,"green",""],
+      [-57,18,"red",""],
+      [-70,9,"green",""],
+      [-61,-10,"white",""],
+      [-77,-18,"orange",""],
+      [86,43,"amber",""],
+      [68,36,"green",""],
+      [57,18,"amber",""],
+      [70,9,"blue",""],
+      [61,-10,"white",""],
+      [77,-18,"black",""]
+    ],
+    "dials": [
+      [-30,12,11,"alloy",-22],
+      [0,16,11,"ivory",-4],
+      [30,12,11,"alloy",41],
+      [0,-10,11,"violet",50],
+      [-42,-35,12,"alloy",-10],
+      [42,-35,12,"ivory",9]
+    ],
+    "badge": "star"
+  },
+  "2009-red-bull-rb5": {
+    "grade": "photo",
+    "refs": ["v10-6f70c935","ref-r07-1"],
+    "note": "RB5 de Vettel. Lector fijo independiente y parte central muy rebajada. Cara de fibra, selectores azules altos, amarillo central, blanco y rosado bajos, teclas en ambos brazos.",
+    "plate": "rb5",
+    "lower": "scoop",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": true,
+    "display": ["split",103,34,56,"ruby","row"],
+    "buttons": [
+      [-86,45,"white",""],
+      [-69,36,"amber",""],
+      [-53,24,"red",""],
+      [-37,14,"green",""],
+      [-58,3,"violet",""],
+      [-61,-16,"blue",""],
+      [-64,-35,"white",""],
+      [86,45,"white",""],
+      [69,36,"green",""],
+      [53,24,"red",""],
+      [37,14,"violet",""],
+      [58,3,"white",""],
+      [61,-16,"white",""],
+      [64,-35,"orange",""]
+    ],
+    "dials": [
+      [-28,-9,13,"blue",4],
+      [28,-9,13,"cyan",-15],
+      [0,-26,13,"amber",51],
+      [-30,-49,14,"ivory",-21],
+      [30,-49,14,"pink",-31]
+    ],
+    "badge": null
+  },
+  "2009-toyota-tf109": {
+    "grade": "inferred",
+    "refs": ["v10-0aa0a07b","ref-91-4","ref-91"],
+    "note": "Se conserva como estimación el frente de cinco mandos expuesto en Goodwood en 2008. La vista de pruebas de enero de 2009 no permite verificar la distribución del TF109.",
+    "basis": "2008-toyota-tf108",
+    "plate": "cologne07",
+    "lower": "short",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",78,37,44,"smoke","paired"],
+    "buttons": [
+      [-83,45,"amber",""],
+      [-65,43,"green",""],
+      [83,45,"red",""],
+      [65,43,"green",""],
+      [-59,23,"blue",""],
+      [59,23,"blue",""],
+      [-58,4,"white",""],
+      [58,4,"amber",""],
+      [-55,-15,"orange",""],
+      [55,-15,"orange",""],
+      [-59,-34,"white",""],
+      [59,-34,"white",""],
+      [-53,-54,"amber",""],
+      [53,-54,"amber",""]
+    ],
+    "dials": [
+      [-29,1,14,"signal",-22],
+      [29,1,14,"signal",10],
+      [-25,-30,14,"signal",-18],
+      [25,-30,14,"signal",16],
+      [0,-53,13,"signal",-2]
+    ],
+    "badge": null
+  },
+  "2009-williams-fw31": {
+    "grade": "inferred",
+    "refs": ["v10-ae886f86","ref-30-2"],
+    "note": "Se toma la envolvente del FW29 y se omiten símbolos de sistemas posteriores. No se resuelven los detalles del FW31 en la toma del catálogo.",
+    "basis": "2007-williams-fw29",
+    "plate": "williams07",
+    "lower": "open",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",88,34,46,"ruby","row"],
+    "buttons": [
+      [-63,45,"green",""],
+      [-59,28,"white",""],
+      [-55,11,"teal",""],
+      [-55,-6,"amber",""],
+      [-55,-23,"green",""],
+      [63,45,"red",""],
+      [59,28,"teal",""],
+      [55,11,"amber",""],
+      [55,-6,"red",""],
+      [55,-23,"white",""]
+    ],
+    "dials": [
+      [-38,-51,12,"red",-35],
+      [0,-53,13,"blue",7],
+      [38,-51,12,"signal",9]
+    ],
+    "badge": "grove-w"
+  }
+}

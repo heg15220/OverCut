@@ -126,6 +126,10 @@ def upper(d,pts,span):
     chord=min(f['rearChord'],aft-lead)
     sweep=f['rearSweep']
     peak=d.topR-max(.011,clr+.001)
+    if d.feature('low-plates'):
+        # RB5. The top drops between the two tall tips. The whole rear
+        # edge fits below this concave cut, including the slot bridges.
+        peak=d.topR-.046
     base=max(d.floorZ+lo+clr+.013-droop*.001,peak-f['rearRise'])
     split=f.get('rearSplit',.563)
     parts=[(.001*depth,.011+.215*depth*.001),(.069,.024)]
@@ -182,6 +186,8 @@ def lower(d,pts,span):
     end=min(.346 if d.year==2009 else .495,d.plate_station-.024)
     depth=min(end-.155,ch*.001)
     z=d.floorZ+.318
+    if d.year<2001:
+        z=max(z,min(.402,d.form.get('rearBeamHeight',z)))
     rise=.056 if d.year==2009 else .042
     rows=[]
     for t in samples(d.level(28,16,8)):
@@ -254,3 +260,168 @@ def sheet(wing,geometry,x0,x1,outside,inside,lip='raw',shade=.70):
     for loop in (geo.exterior,*geo.interiors):
         wing.grid(lip,[[(x,y,z) for y,z in loop.coords] for x in (x0,x1)],
                   flip=reverse,wrap=True,smooth=False)
+
+
+def at_fraction(blade,x,f):
+    """Point on the mean camber line of the section at the given station."""
+    from hinges import sample
+    cols,(_,c)=blade
+    _,y,z,ch,r=sample(cols,[x])[0]
+    return float(y-ch*f),float(z+r*f-4*c*ch*f*(1.-f))
+
+
+def bolts(d,wing,s,panel,foils,span):
+    """Pin positions follow the tip of each element, including the beam."""
+    from shapely import Point
+    x=s*span
+    for foil in foils:
+        for t in ((.22,.69) if d.lod==0 else (.32,)):
+            y,z=at_fraction(foil,x,t)
+            if not panel.contains(Point(y,z).buffer(.005)):
+                raise ValueError(f'{d.id} bolt outside rear panel')
+            if d.lod==0:
+                wing.rod('graphite',(x,y,z),(x+s*.0053,y,z),.0047,steps=10)
+            wing.rod('brushed',(x+s*.0039,y,z),(x+s*(.006 if d.lod else .0058),y,z),.0032,
+                     steps=6,flat=True)
+            if d.lod==0:
+                wing.rod('matte',(x+s*.0057,y,z),(x+s*.006,y,z),.0014,steps=6)
+
+
+def mounting(d,wing,kind,blades,beam):
+    """Join the two beam shoes to the crash structure. Only a central
+    support or twin pillar continues above it on the appropriate cars.
+    """
+    from rearfoil import strut
+    from surface import SIDES,mix
+    width=profile(d.id)['beam'][2]*.001
+    for s in SIDES:
+        x=s*width
+        y,z=at_fraction(beam,x,.47)
+        strut(d,wing,[(.78*x,y+.053,.304,.122),(x,y+.018,z-.028,.089),
+                      (x,y,z+.004,.079)],.009)
+        if not d.lod:
+            for offset in (-.023,.022):
+                wing.rod('steel',(x,y+offset,z-.014),(x,y+offset,z+.012),.0035,steps=7)
+    for s in (SIDES if kind=='twin' else (0,) if kind=='single' else ()):
+        x=s*width
+        y,z=at_fraction(beam,x,.41)
+        row=blades[0][0]
+        ch=float(row[len(row)//2,3])
+        end,head=at_fraction(blades[0],x,.432)
+        crown=min(.066,.38*ch)
+        # Three different longitudinal hard points on the load path.
+        # Let both ends penetrate the skins by a few millimetres.
+        elbow=mix(y,end,.42)+(.024 if kind=='single' else .011)
+        strut(d,wing,[(x,y,z-.002,.079),(x,mix(y,elbow,.44),z+.065,.072),
+                      (x,elbow,mix(z,head,.43),.055),
+                      (x,end+.006,head-.063,crown*.91),
+                      (x,end,head+.002,crown)],.012 if kind=='single' else .008)
+
+
+def bridges(d,wing,blades,span):
+    """The rigid 2007–09 dividers hug both closed sections. Two matching
+    cutouts preserve the aerofoil skins. The bridge crosses only the slot.
+    """
+    from shapely import union_all
+    if d.year<2007:
+        return []
+    x=span*.5
+    gap=.011
+    material='graphite'
+    body=union_all([section_shape(cols,params,x) for cols,params in blades])
+    # Round off the inward kink over the slot without altering the radius
+    # at the two trailing lips. The side of a divider is 2.5 mm thick.
+    n=d.level(6,4,3)
+    outer=body.buffer(gap+.010,quad_segs=n).buffer(-.010,quad_segs=n)
+    rim=outer.difference(body.buffer(-.00055,quad_segs=n))
+    if rim.geom_type!='Polygon' or len(rim.interiors)!=2:
+        raise ValueError(f'{d.id} disconnected rear bridge')
+    for s in (-1,1):
+        sheet(wing,rim,s*(x-.00125),s*(x+.00125),material,material,shade=.92)
+    return [-x,x]
+
+
+def wing_uv(blades,number,span,front,back):
+    """Partition a sign over the selected leaves by projected height.
+    There are real gaps, so a word should not disappear inside an air gap.
+    Use physical span, not the index of a station next to the V cut.
+    """
+    from surface import ratio
+    bounds=[]
+    for n in (back,front):
+        begin=len(blades)-n
+        if number<begin:
+            bounds.append((0.,1.))
+            continue
+        heights=[float(a[:,4].mean()) for a,_ in blades[begin:]]
+        total=sum(heights)
+        bounds.append((sum(heights[:number-begin])/total,heights[number-begin]/total))
+    def coords(p,v,top):
+        start,amount=bounds[int(top)]
+        u=ratio(p[0],-span,span)
+        return (1.-u if top else u,start+amount*(.5-.5*cos(v*pi)))
+    return coords
+
+
+def rear(d):
+    from rearfoil import elevation_area
+    from surface import SIDES
+    from wings import section
+    from shapely import Polygon
+    wing=d.part('Rear wing • mainplane')
+    span=.5*d.wingR-.006
+    pts=panel(d)
+    blades=upper(d,pts,span)
+    beam=lower(d,pts,span)
+    ends=[section_shape(cols,params,span) for cols,params in blades+[beam]]
+    cheek=cutouts(d,pts,ends)
+    if not all(cheek.contains(tip) for tip in ends):
+        raise ValueError(f'{d.id} wing bond outside rear panel')
+    if len(cheek.interiors)!=profile(d.id)['vents'][0]:
+        raise ValueError(f'{d.id} rear slot count')
+    d.plate_area=round(elevation_area(d,pts)-sum(Polygon(h).area*1e6 for h in cheek.interiors),1)
+    if d.plate_area<=d.min_plate_area:
+        raise ValueError(f'{d.id} rear plate too small after cutting openings')
+    for s in SIDES:
+        side=d.finish.side
+        sheet(wing,cheek,s*(span-.004),s*(span+.004),side('@rearEnd',s),side('rearEnd',s))
+        bolts(d,wing,s,cheek,blades+[beam],span)
+    # Surface UVs follow the true lateral station. The optional V-notch
+    # adds extra stations in the centre and must not stretch the lettering.
+    back,front,beam_sign=profile(d.id)['marks']
+    if not (1<=front<=len(blades) and 1<=back<=len(blades)):
+        raise ValueError(f'{d.id} invalid number of painted leaves')
+    for j,(cols,(t,camber)) in enumerate(blades):
+        layer=len(blades)-j
+        up='@flap' if layer<=front else '@rearWing' if layer==2 else 'rearWing'
+        # The 2002–09 atlases also use the small reverse rectangle for
+        # pod lips and front-wing furniture. Keep that paint off the tail.
+        reverse='@rearLogo' if layer==3 and d.year<2002 else d.form.get('rearSkin','rearWing')
+        down='@flapRear' if layer<=back else profile(d.id).get('lowerTone',reverse)
+        section(wing,cols,up,down,t=t,camber=camber,slot=True,
+                span_uv=wing_uv(blades,j,span,front,back))
+    if d.lod==0:
+        wing.hose('carbon',[(x,y-ch,z+r) for x,y,z,ch,r in blades[-1][0]],.0018,6)
+    if beam_sign=='bridgestone':
+        from surface import ratio
+        def beam_uv(p,v,top):
+            start,end=(-span,-.067) if p[0]<0 else (.067,span)
+            u=ratio(p[0],start,end)
+            return (1.-u if top else u,.5-.5*cos(v*pi))
+        section(wing,beam[0],'@rearLogo','@rearLogo',t=beam[1][0],camber=beam[1][1],
+                slot=True,span_uv=beam_uv)
+    elif beam_sign!='-':
+        # A shared panel across the span carries two different words on
+        # the Sauber, with a gap centred over the rain light.
+        section(wing,beam[0],'@floor','@floor',t=beam[1][0],camber=beam[1][1],slot=True)
+    else:
+        section(wing,beam[0],'carbon','weave',t=beam[1][0],camber=beam[1][1],slot=True)
+    kind=d.form.get('wingMount','plates')
+    mounting(d,wing,kind,blades,beam)
+    dividers=bridges(d,wing,blades,span)
+    d.guide['rear98']=(blades,beam,cheek,ends,dividers)
+    d.aero_section['rear']={'mount':kind,'beam':1,'elements':len(blades),
+                            'profile':blades[-2][0].tolist(),'flap':blades[-1][0].tolist(),
+                            'plate':pts,'pivot':None,'slots':len(cheek.interiors),
+                            'bridges':dividers,'beamProfile':beam[0].tolist(),
+                            'aux':blades[0][0].tolist() if len(blades)>2 else []}

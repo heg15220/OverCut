@@ -2,6 +2,7 @@
 import html
 from bundles import INDEX, OUTPUT, WORK, IDS, atomic
 from design import research, load
+from series import STUDIO
 
 def card(key):
     r=INDEX[key]
@@ -51,7 +52,7 @@ article p{font-variant-numeric:tabular-nums;margin:8px 0}
 .more{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0 16px}
 .more a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#788698}
 nav a:hover,.more a:hover{border-color:#ffcb00;text-decoration-color:#ffcb00}
-</style><header><i>OVERCUT / MANAGER &nbsp; · &nbsp; STUDIO 2</i><nav><a href="medidas.html">Comparar a escala</a><a href="comparar.html">Antes y después</a></nav></header><h1>Monoplazas 1988–2026</h1>
+</style><header><i>OVERCUT / MANAGER &nbsp; · &nbsp; EDITION</i><nav><a href="medidas.html">Comparar a escala</a><a href="comparar.html">Antes y después</a></nav></header><h1>Monoplazas 1988–2026</h1>
 <p>378 coches de competición, un prototipo y dos estudios. Los 153 coches originales del Manager se conservan aparte.<br>
 Las fichas distinguen las medidas publicadas de las reconstruidas a partir de imágenes. Algunos detalles de las decoraciones son aproximados.</p>
 <form onsubmit="return false"><input type="search" id="q" placeholder="Equipo o chasis" aria-label="Buscar">
@@ -64,6 +65,7 @@ q.oninput=yr.onchange=filter;filter()
 if __name__=='__main__':
     keys=sorted(IDS,key=lambda k:(not INDEX[k]['entered'],-INDEX[k]['year'],k))
     years=sorted({INDEX[k]['year'] for k in keys},reverse=True)
+    page=page.replace('EDITION',STUDIO.replace('-',' ').upper())
     page=page.replace('YEARS',''.join(f'<option>{y}</option>' for y in years))
     page=page.replace('CARDS',''.join(map(card,keys)))
     atomic(OUTPUT/'index.html',content=page.encode())

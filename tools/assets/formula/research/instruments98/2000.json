@@ -1,0 +1,285 @@
+{
+  "2000-arrows-a21": {
+    "grade": "photo",
+    "refs": ["ref-20","ref-20-1"],
+    "note": "A21. Traviesas de fibra visibles, panel triangular acolchado, parejas azul/violeta y blanco/naranja y cinco ruletas de frente oscuro.",
+    "plate": "leaf",
+    "lower": "straight",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",74,31,44,"sage","row"],
+    "buttons": [
+      [-62,26,"blue",""],
+      [-58,3,"violet",""],
+      [62,26,"white",""],
+      [58,3,"orange",""]
+    ],
+    "dials": [
+      [-47,-20,11,"ivory",-21],
+      [47,-20,11,"ivory",12],
+      [-23,-37,11,"ivory",-35],
+      [23,-37,11,"ivory",11],
+      [0,-59,11,"ivory",-59]
+    ],
+    "badge": "triangle"
+  },
+  "2000-bar-002": {
+    "grade": "inferred",
+    "refs": ["v10-904bba0c","ref-21-2","ref-10-2"],
+    "note": "El ejemplar a la venta carece de volante en la vista útil. Se conserva el panel abierto del 01 con lector sobre el volante.",
+    "basis": "1999-bar-01",
+    "plate": "brackley",
+    "lower": "straight",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",85,34,44,"ruby","row"],
+    "buttons": [
+      [-61,29,"blue",""],
+      [-56,7,"white",""],
+      [-59,-14,"green",""],
+      [-50,-36,"red",""],
+      [61,29,"amber",""],
+      [56,7,"green",""],
+      [59,-14,"white",""],
+      [50,-36,"orange",""]
+    ],
+    "dials": [],
+    "badge": "pad"
+  },
+  "2000-benetton-b200": {
+    "grade": "inferred",
+    "refs": ["v10-c1dce149","ref-11-fis"],
+    "note": "Derivación del selector central del B199 y la traviesa superior del B198. No se resuelven los detalles del B200.",
+    "basis": "1999-benetton-b199",
+    "plate": "faenza",
+    "lower": "rubber",
+    "rail": "diagonal",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",86,31,39,"sage","row"],
+    "buttons": [
+      [-60,25,"blue",""],
+      [60,25,"white",""],
+      [-55,4,"white",""],
+      [55,4,"green",""],
+      [-49,-22,"red",""],
+      [49,-22,"amber",""]
+    ],
+    "dials": [
+      [0,-31,22,"sector",-5]
+    ],
+    "badge": null
+  },
+  "2000-jaguar-r1": {
+    "grade": "inferred",
+    "refs": ["v10-e800e5fc","ref-23-1"],
+    "note": "El interior del R1 no permite aislar las teclas. Estimación a partir del panel de Jaguar con rincones achaflanados y aro inferior fino.",
+    "plate": "dagger",
+    "lower": "straight",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["split",89,32,41,"ruby","paired"],
+    "buttons": [
+      [-66,30,"blue",""],
+      [-59,9,"white",""],
+      [-57,-12,"green",""],
+      [-48,-35,"amber",""],
+      [66,30,"white",""],
+      [59,9,"green",""],
+      [57,-12,"red",""],
+      [48,-35,"amber",""]
+    ],
+    "dials": [],
+    "badge": null
+  },
+  "2000-jordan-ej10": {
+    "grade": "inferred",
+    "refs": ["v10-55b57746","ref-13-5","ref-35-5"],
+    "note": "La cámara no despeja la botonera del EJ10. Se usa una transición entre el visor del 199 y la disposición de botones amarillos del EJ12.",
+    "plate": "jordan",
+    "lower": "scoop",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",81,33,46,"ruby","arch"],
+    "buttons": [
+      [-79,42,"amber",""],
+      [-60,36,"amber",""],
+      [-56,12,"amber",""],
+      [-53,-10,"amber",""],
+      [79,42,"amber",""],
+      [60,36,"amber",""],
+      [56,12,"amber",""],
+      [53,-10,"amber",""]
+    ],
+    "dials": [
+      [-23,-38,12,"ivory",-23],
+      [23,-38,12,"ivory",35]
+    ],
+    "badge": "jordan"
+  },
+  "2000-jordan-ej10b": {
+    "grade": "inferred",
+    "refs": ["v10-fcaf0028"],
+    "note": "Se mantiene la misma interpretación del EJ10. No se ha podido documentar un cambio de volante en esta evolución.",
+    "basis": "2000-jordan-ej10",
+    "plate": "jordan",
+    "lower": "scoop",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",81,33,46,"ruby","arch"],
+    "buttons": [
+      [-79,42,"amber",""],
+      [-60,36,"amber",""],
+      [-56,12,"amber",""],
+      [-53,-10,"amber",""],
+      [79,42,"amber",""],
+      [60,36,"amber",""],
+      [56,12,"amber",""],
+      [53,-10,"amber",""]
+    ],
+    "dials": [
+      [-23,-38,12,"ivory",-23],
+      [23,-38,12,"ivory",35]
+    ],
+    "badge": "jordan"
+  },
+  "2000-mclaren-mp4-15": {
+    "grade": "photo",
+    "refs": ["ref-26","ref-14-ml"],
+    "note": "MP4/15A expuesto. Pantalla exenta, acolchado con la estrella, pulsadores de colores en los dos cuernos y fila inferior de ruletas.",
+    "basis": "1999-mclaren-mp4-14",
+    "plate": "woking",
+    "lower": "short",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": true,
+    "display": ["split",95,35,58,"ruby","row"],
+    "buttons": [
+      [-84,46,"white",""],
+      [-66,36,"blue",""],
+      [-49,24,"red",""],
+      [-72,13,"black",""],
+      [-56,-14,"black",""],
+      [-73,-53,"white",""],
+      [84,46,"red",""],
+      [66,36,"amber",""],
+      [49,24,"black",""],
+      [72,13,"red",""],
+      [56,-14,"black",""],
+      [73,-53,"teal",""]
+    ],
+    "dials": [
+      [-49,-41,12,"alloy",40],
+      [-32,-67,12,"ivory",-5],
+      [0,-67,12,"ivory",15],
+      [32,-67,12,"ivory",6],
+      [49,-41,12,"alloy",56]
+    ],
+    "badge": "benz"
+  },
+  "2000-minardi-m02": {
+    "grade": "inferred",
+    "refs": ["v10-c78f7bad","ref-4","ref-37-2"],
+    "note": "Perfil intermedio entre el M198 y la familia posterior de Minardi. Se mantiene la corona de luces en los laterales.",
+    "basis": "1998-minardi-m198",
+    "plate": "faenza",
+    "lower": "rubber",
+    "rail": "twin",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",68,33,46,"sage","split"],
+    "buttons": [
+      [-52,26,"amber",""],
+      [52,26,"amber",""],
+      [-54,5,"white",""],
+      [54,5,"green",""],
+      [-47,-19,"red",""],
+      [47,-19,"white",""]
+    ],
+    "dials": [
+      [-15,-44,11,"alloy",-5],
+      [15,-44,11,"alloy",17]
+    ],
+    "badge": null
+  },
+  "2000-prost-ap03": {
+    "grade": "photo",
+    "refs": ["ref-28-ap"],
+    "note": "AP03. Frente de carbono, única ruleta de inscripción blanca, testigos centrados y placa crema con trazado sobre el radio central.",
+    "plate": "gauloises",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",79,32,42,"sage","row"],
+    "buttons": [
+      [-59,36,"white",""],
+      [-60,15,"amber",""],
+      [-55,-5,"black",""],
+      [-49,-26,"black",""],
+      [59,36,"red",""],
+      [57,14,"red",""],
+      [48,-23,"amber",""]
+    ],
+    "dials": [
+      [0,-42,19,"ivory",-4]
+    ],
+    "badge": "track"
+  },
+  "2000-sauber-c19": {
+    "grade": "photo",
+    "refs": ["v10-e3892194","ref-40"],
+    "note": "C19-07 montado. Carcasa de visor con dos testigos alargados y monitor central, marca amarilla, soporte turquesa y tres pequeñas teclas abajo.",
+    "plate": "hinwil",
+    "lower": "round",
+    "rail": "silver",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["split",79,34,44,"sage","split"],
+    "buttons": [
+      [-60,24,"blue",""],
+      [60,24,"amber",""],
+      [-52,0,"black",""],
+      [52,0,"green",""],
+      [-23,-43,"white",""],
+      [23,-43,"white",""],
+      [0,-56,"red",""]
+    ],
+    "dials": [],
+    "badge": "lake",
+    "mark": "sparco"
+  },
+  "2000-williams-fw22": {
+    "grade": "inferred",
+    "refs": ["v10-b674b6e6","ref-30-4"],
+    "note": "Se adopta la distribución alta con centro redondo del FW23, con botones sin leyendas individuales al no verse la cara del FW22.",
+    "plate": "williams",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["split",84,30,47,"ruby","row"],
+    "buttons": [
+      [-61,51,"white",""],
+      [-57,33,"orange",""],
+      [-58,15,"teal",""],
+      [-54,-3,"lime",""],
+      [-58,-21,"blue",""],
+      [-67,-43,"red",""],
+      [61,51,"white",""],
+      [57,33,"orange",""],
+      [58,15,"teal",""],
+      [54,-3,"amber",""],
+      [58,-21,"blue",""],
+      [67,-43,"white",""]
+    ],
+    "dials": [],
+    "badge": "bmw",
+    "mark": "grove"
+  }
+}

@@ -103,6 +103,12 @@ def panels(b,p,d,c):
             path(b,[(.0,.0),(1,.0),(1,.812),((.827,.69),(.741,.181),(.104,.386))],sky)
             path(b,[(.0,.0),(1,.0),(1,.71),((.812,.601),(.739,.136),(.107,.347))],white)
             letter(b,'randstad',.767,.281,.191,.11,'regular',navy)
+            # Green Flag is on the roll of the FW31's white brow.
+            b.rect(.531,.799,1.,1.,white)
+            letter(b,'Green Flag',side(b,.764,-.024),.905,.229,.101,'serif',navy)
+            u=side(b,.764,.111)
+            path(b,[(u,.85),(side(b,u,.052),.865),(side(b,u,.059),.926),
+                    (side(b,u,.018),.931),(side(b,u,.009),.963),(u,.949)],navy)
     elif p in ('cover','fin'):
         if p=='fin':
             b=Sail(b,d)
@@ -170,9 +176,9 @@ def nose(b,d,c):
         letter(b,'REUTERS',.497,.428,.534,.03,'regular',navy)
         bridgestone(b,.497,.531,.674,.031,navy)
         bib(b,d,.507,.661,.456,.082,'regular',navy)
-        letter(b,'B',.503,.817,.279,.055,'fast',BLACK)
-        path(b,[(.389,.789),(.514,.789),(.331,.826)],RED)
-        arrow(b,.499,.922,.231,.051,navy)
+        bridgestone(b,.502,.819,.567,.057,BLACK)
+        arrow(b,.499,.921,.391,.027,navy)
+        letter(b,'WILLIAMS F1',.498,.941,.343,.006,'black',navy)
     else:
         path(b,[(0,0),(1,0),(.938,.151),(.497,.207),(.09,.144)],white)
         letter(b,'randstad',.495,.087,.614,.029,'regular',navy)
@@ -209,9 +215,11 @@ def williams(b,p,d,c,l,alt):
             path(b,[(.421,.0),(.99,.0),(.913,.563),(.688,.314)],sky)
             oris(b,.405,.619,.572,.398,one=True)
         else:
-            letter(b,'ORIS',.757,.279,.417,.289,'regular',white)
-            letter(b,'Swiss',.897,.676,.152,.123,'regular',white)
-            letter(b,'Watches',.867,.851,.219,.153,'regular',white)
+            # The white roundel sits just forward of the cheek's notch.
+            letter(b,'ORIS',.777,.306,.381,.258,'regular',white)
+            pin(b,[(.696,.512),(.943,.511)],'#677C94',.015)
+            letter(b,'Swiss',.848,.636,.146,.114,'regular',white)
+            letter(b,'Watches',.818,.793,.206,.132,'regular',white)
     elif p=='frontWing':
         b.clear(navy if early else '#11131A')
         if not early:
@@ -228,9 +236,9 @@ def williams(b,p,d,c,l,alt):
         letter(b,'RAYS',.499,.316,.291,.153,'fast',white)
     elif p=='frontFlap' and not early:
         b.clear(white)
-        globe(b,.839,.223,.171,.389,navy)
-        pin(b,[(0,.571),(.626,.529),(1,.51)],'#1B2032',.045)
-        letter(b,'at&t',.751,.779,.279,.222,'regular',navy)
+        globe(b,.777,.219,.157,.381,navy)
+        pin(b,[(0,.571),(.626,.529),(1,.51)],'#1B2032',.064)
+        letter(b,'at&t',.712,.775,.246,.197,'regular',navy)
         return True
     elif p=='rearEnd':
         b.clear(navy)

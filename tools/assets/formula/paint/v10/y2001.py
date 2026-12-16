@@ -126,17 +126,22 @@ def bar(b,p,d,c,l,alt):
         b.clear(white)
         ribbon(b,lambda x:.112+.119*x,0,.071,ink,gold)
         tiscali(b,.117,.273,.214,.191,ink)
-        letter(b,'broad.net',.821,.492,.147,.122,'regular',ink)
-        container(b,.807,.669,.127,.067,ink)
+        letter(b,'www.bar.net',.788,.392,.177,.11,'regular',ink)
         b.rect(.642,.223,.702,.433,red)
     elif p=='nose':
         lucky(b,.502,.257,.76,.158,WHITE,tilt=90)
         for k,col in ((1.0,ink),(.946,white),(.796,ink)):
             b.oval(.504,.635,.337*k,.071*k,col)
         bib(b,d,.502,.635,.451,.081,'bold',white)
-        tiscali(b,.501,.829,.605,.057,ink)
-        container(b,.5,.937,.275,.047,red)
-        letter(b,'H',.502,.938,.132,.029,'bold',white)
+        # The overhead shot and Honda's race view show the vertical mark.
+        for j in range(3):
+            y=.754+j*.019
+            pin(b,[(.266+.078*i,y-.014*(i%2)) for i in range(7)],ink,.0042)
+        letter(b,'TISCALI.COM',.5,.808,.499,.015,'bold',ink)
+        letter(b,'reynard',.5,.844,.622,.025,'italic',ink)
+        container(b,.5,.902,.326,.04,red)
+        letter(b,'H',.502,.902,.211,.033,'bold','#415276')
+        path(b,[(.368,.945),(.623,.939),(.527,.956)],gold)
     elif p=='fin':
         b.clear(white)
         bridgestone(b,.489,.496,.568,.486,ink)
@@ -219,7 +224,7 @@ def benetton(b,p,d,c,l,alt):
         vodafone(b,.46,.761,.671,.219)
     elif p=='frontFlap':
         b.clear(cyan)
-        mild(b,.501,.511,.404,.711,ink,white,True)
+        mild(b,.437,.502,.503,.806,ink,white,True)
         return True
     elif p=='frontEnd':
         b.clear(white)
@@ -291,18 +296,23 @@ def jaguar(b,p,d,c,l,alt):
     elif p=='nose':
         letter(b,'JAGUAR',.494,.203,.618,.036,'serif',white)
         b.mark('hp',.5,.327,.464,.076)
-        bib(b,d,.495,.521,.599,.097,'regular',white)
-        letter(b,'BECK’S',.5,.716,.514,.043,'bold',white)
-        b.oval(.5,.82,.127,.024,white)
-        letter(b,'J',.5,.819,.107,.026,'italic',green)
-        letter(b,'JAGUAR',.5,.896,.418,.025,'serif',white)
+        bib(b,d,.495,.497,.617,.089,'regular',white,'#903337')
+        letter(b,'BECK’S',.5,.607,.537,.029,'bold',white)
+        b.oval(.5,.721,.302,.044,white)
+        b.path([(.5+.309*sin(i*1.25663),.721-.045*cos(i*1.25663))
+                for i in (0,2,4,1,3)],green)
+        letter(b,'T',.5,.721,.196,.035,'black',white)
+        letter(b,'TEXACO',.5,.793,.601,.026,'black',white)
+        b.oval(.5,.926,.206,.025,'#C1C4C9')
+        b.oval(.5,.926,.139,.017,'#922736')
+        letter(b,'J',.5,.925,.106,.024,'italic',white)
     elif p=='frontWing':
         b.clear(green)
         gradient(b,white,green,.0,.416,False)
         b.rect(.0,.949,1,1,ink)
     elif p=='frontFlap':
         b.clear(green)
-        att(b,.48,.495,.492,.623,white)
+        att(b,.459,.498,.562,.694,white)
         return True
     elif p=='frontEnd':
         letter(b,'HSBC',side(b,.427,-.127),.676,.497,.241,'serif',BLACK)
@@ -353,6 +363,7 @@ def jordan(b,p,d,c,l,alt):
         path(b,[(.48,.78),(.656,.817),(.836,.851),(1,.844),(1,1),(.48,1)],black)
     elif p=='tub':
         shark01(b,yellow,black)
+        path(b,[(.554,0),(1,.0),(1,.154),(.733,.095)],black)
         de_post(b,.116,.398,.157,.541,black)
         b.path([(.202,.392),(.213,.327),(.238,.349),(.241,.523),(.205,.546)],black)
     elif p=='nose':
@@ -418,14 +429,13 @@ def mclaren(b,p,d,c,l,alt):
         b.rect(.0,.934,1,1,'#737A84')
     elif p=='frontFlap':
         b.clear(silver)
-        west(b,.371,.449,.408,.468)
+        west(b,.411,.527,.484,.653)
         return True
     elif p=='fin':
         b.clear(ink)
     elif p=='nose':
         mp415(b,p,d,c,l,alt)
-        b.rect(.215,.642,.785,.799,'#F1F1F3')
-        star(b,.501,.659,.411,.069,ink)
+        star(b,.501,.659,.506,.063,ink)
         b.path([(.289,.724),(.729,.724),(.511,.789),(.289,.789)],ink)
         letter(b,'SAP',.429,.754,.241,.041,'bold',WHITE)
     else:
@@ -521,8 +531,8 @@ def minardi(b,p,d,c,l,alt):
         else:
             for k in range(4):
                 b.rect(.137,.101+k*.042,.868,.127+k*.042,white)
-        path(b,[(.083,.324),(.918,.324),(.912,.71),(.611,.928),
-                (.382,.928),(.092,.704)],'#E5E8EC')
+        path(b,[(.083,.324),(.918,.324),(.912,.71),(.746,.911),
+                ((.677,.939),(.348,.939),(.258,.911)),(.092,.704)],'#E5E8EC')
         european(b,.5,.417,.609,.056,ink)
         letter(b,'LG',.504,.492,.459,.041,'bold',ink)
         b.oval(.269,.489,.076,.015,RED)
@@ -604,13 +614,14 @@ def prost(b,p,d,c,l,alt):
         letter(b,'CATIA',.501,.442,.641,.046,'fast',WHITE)
         letter(b,'acer',.5,.58,.532,.045,'italic',WHITE)
         marelli(b,.496,.71,.533,.057,WHITE)
-        b.rect(0,.965,1,1,YELLOW)
+        letter(b,'PROST',.5,.922,.266,.017,'bold',WHITE)
+        b.rect(.237,.988,.763,1,'#F9EF48')
     elif p=='frontWing':
         b.clear(ink)
         b.rect(0,.859,1,.943,blue)
     elif p=='frontFlap':
         b.clear(blue)
-        psn(b,.462,.514,.454,.922)
+        psn(b,.453,.483,.471,.831)
         return True
     elif p=='frontEnd':
         letter(b,'acer',.421,.687,.674,.261,'italic',WHITE)
@@ -694,7 +705,7 @@ def sauber(b,p,d,c,l,alt):
         letter(b,'TEMENOS',.511,.864,.77,.131,'regular',WHITE)
     elif p=='frontFlap':
         b.clear(WHITE)
-        cs_block(b,.476,.515,.439,.786,ink)
+        cs_block(b,.483,.506,.521,.796,ink)
         return True
     elif p=='frontEnd':
         letter(b,'PETRONAS',.421,.674,.698,.233,'black',WHITE)
@@ -745,10 +756,13 @@ def williams(b,p,d,c,l,alt):
     elif p=='nose':
         b.clear(white)
         letter(b,'BMW Power',.5,.145,.689,.033,'fast',ink)
-        bib(b,d,.502,.49,.609,.109,'black',ink)
-        container(b,.497,.718,.309,.054,navy)
-        letter(b,'REUTERS',.496,.719,.271,.027,'regular',white)
-        bmw(b,.503,.864,.333,.065)
+        container(b,.5,.303,.395,.07,ink)
+        letter(b,'F1',.5,.304,.278,.047,'fast',white)
+        bib(b,d,.502,.452,.61,.094,'black',ink)
+        path(b,[(.04,.399),(.141,.592),((.214,.703),(.784,.703),(.859,.592)),
+                (.96,.399),(.951,.928),(.854,.942),(.14,.942),(.048,.928)],navy)
+        b.rect(.465,.673,.535,.958,white)
+        bmw(b,.501,.672,.366,.069)
     elif p=='fin':
         b.clear(white)
         bmw(b,.526,.434,.513,.433)

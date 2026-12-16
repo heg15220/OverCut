@@ -25,7 +25,10 @@ def bar(b,p,d,c,l,alt):
     """BAR 006. Red, champagne and black bars stop short of the white nose tip."""
     white,red,gold,ink=c['base'],c['second'],c['accent'],c['dark']
     champagne='#B9AF7D'
-    if p=='pod':
+    if p=='rearLogo' and d.id=='2004-bar-006':
+        b.clear(white)
+        letter(b,'LUCKY STRIKE',.422,.599,.512,.453,'black',ink)
+    elif p=='pod':
         lucky(b,.733,.49,.332,1.338,white,tilt=14)
         b.rect(.028,.942,.908,1,ink)
         michelin(b,.451,.972,.17,.064,white)
@@ -145,7 +148,14 @@ def jaguar(b,p,d,c,l,alt):
     """R5 at Monza and R5B-06, the lightened car No. 15 in China."""
     china=d.id.endswith('r5b')
     green,white,red,ink=c['base'],c['second'],c['accent'],c['dark']
-    if p=='pod':
+    if p=='rearLogo' and d.id in ('2004-jaguar-r5','2004-jaguar-r5b'):
+        b.clear(green)
+        b.oval(.504,-.39,.175,1.034,white)
+        b.oval(.504,-.39,.154,.968,red)
+        b.oval(.504,-.39,.121,.81,white)
+        container(b,.504,.524,.436,.637,ink)
+        letter(b,'BECK’S',.504,.516,.391,.472,'bold',white)
+    elif p=='pod':
         b.clear(white)
         path(b,[(.0,.0),(.563,.0),(.456,.584),(.543,.968),(.0,.878)],green)
         path(b,[(.0,.0),(.997,.0),(.994,.093),(.571,.157),(.223,.247),(.0,.336)],green)
@@ -159,8 +169,9 @@ def jaguar(b,p,d,c,l,alt):
         b.oval(.889,.788,.056,.117,white)
         b.oval(.889,.788,.051,.11,red)
         b.oval(.889,.788,.04,.084,white)
-        container(b,.889,.85,.138,.093,ink)
-        letter(b,'BECK’S',.889,.85,.129,.061,'bold',white)
+        if d.id not in ('2004-jaguar-r5','2004-jaguar-r5b'):
+            container(b,.889,.85,.138,.093,ink)
+            letter(b,'BECK’S',.889,.85,.129,.061,'bold',white)
         castrol(b,.525,.264,.141,.099)
     elif p=='cover':
         gradient(b,ink,green,.031,.818)
@@ -445,7 +456,11 @@ def minardi(b,p,d,c,l,alt):
     """PS04B. White, arched late-season shoulders with Connect and Golden Palace."""
     black,white,green,ink=c['base'],c['second'],c['accent'],c['dark']
     red='#BD202E'
-    if p=='pod':
+    if p=='rearLogo' and d.id=='2004-minardi-ps04':
+        b.clear(white)
+        letter(b,'GOLDEN PALACE',.504,.343,.693,.378,'bold',black)
+        letter(b,'.COM',.5,.718,.309,.342,'bold',black)
+    elif p=='pod':
         b.clear(white)
         line=[(.02,.331),(.266,.553),((.38,.764),(.732,.814),(.987,.814))]
         path(b,line+[(1,1),(0,1)],black)
@@ -456,20 +471,21 @@ def minardi(b,p,d,c,l,alt):
         letter(b,'Jupiler   Cofibra   Beta   minardi.it',.697,.923,.503,.072,'fast',white)
     elif p=='deck':
         b.clear(white)
-        letter(b,'GOLDEN PALACE',.887,.685,.201,.102,'bold',black)
-        letter(b,'.COM',.884,.801,.091,.087,'bold',black)
+        if d.id!='2004-minardi-ps04':
+            letter(b,'GOLDEN PALACE',.887,.685,.201,.102,'bold',black)
+            letter(b,'.COM',.884,.801,.091,.087,'bold',black)
         letter(b,'CONNECT',.598,.462,.316,.098,'italic',black)
         b.oval(.681,.582,.042,.063,'#E2B85C')
         pin(b,[(.0,.375),(.343,.212),(.872,.038)],'#B2B4B5',.022)
     elif p=='cover':
         b.clear(green)
         gradient(b,'#285E39','#187551',.223,.873)
-        letter(b,'SUPERFUND',.646,.452,.584,.218,'bold',white,angle=14)
-        letter(b,'THE FUTURE OF INVESTING',.649,.629,.423,.054,'regular',white,angle=14)
+        letter(b,'SUPERFUND',.605,.477,.523,.188,'bold',white,angle=14)
+        letter(b,'THE FUTURE OF INVESTING',.608,.649,.412,.053,'regular',white,angle=14)
         letter(b,'COSWORTH',.681,.877,.309,.122,'bold',white)
-        b.oval(.884,.237,.066,.096,white)
-        b.oval(.884,.237,.054,.083,green)
-        letter(b,'S',.884,.237,.074,.11,'serif',white)
+        b.oval(.910,.197,.052,.082,white)
+        b.oval(.910,.197,.042,.071,green)
+        letter(b,'S',.910,.197,.057,.091,'serif',white)
         b.rect(.0,.916,1,1,black)
     elif p=='cockpit':
         b.clear(black)
@@ -632,7 +648,10 @@ def sauber(b,p,d,c,l,alt):
     """C23. The turquoise wave continues into the cockpit surround."""
     blue,teal,yellow,ink=c['base'],c['second'],c['accent'],c['dark']
     scarlet='#C92922'
-    if p=='pod':
+    if p=='rearLogo' and d.id=='2004-sauber-c23':
+        b.clear(blue)
+        letter(b,'Red Bull',.384,.507,.505,.609,'bold',scarlet,WHITE,outline=8)
+    elif p=='pod':
         b.clear(blue)
         path(b,[(.009,.556),((.196,.036),(.446,.092),(.693,.421)),
                 ((.778,.527),(.958,.422),(.998,.44)),(1,.943),
@@ -646,7 +665,8 @@ def sauber(b,p,d,c,l,alt):
         b.clear(blue)
         ribbon(b,lambda x: .083+.32*(1-x)**1.95,0,.358,teal,'#50C9C2')
         credit(b,.689,.367,.26,.067,WHITE)
-        letter(b,'Red Bull',.892,.648,.167,.112,'bold',scarlet,WHITE,outline=7)
+        if d.id!='2004-sauber-c23':
+            letter(b,'Red Bull',.892,.648,.167,.112,'bold',scarlet,WHITE,outline=7)
     elif p=='cover':
         gradient(b,'#294E9B',blue,.287,.857)
         b.oval(.945,.297,.178,.276,yellow)
@@ -661,9 +681,9 @@ def sauber(b,p,d,c,l,alt):
     elif p=='tub':
         b.clear(blue)
         letter(b,'Red Bull',.072,.206,.101,.084,'bold',scarlet,WHITE,outline=7)
-        path(b,[(.528,.001),(.999,.01),(.998,.974),(.633,.841)],WHITE)
-        suisse(b,.774,.421,.139,.184)
-        letter(b,'DASSAULT',.589,.486,.093,.067,'fast',WHITE)
+        path(b,[(.644,.001),(.999,.01),(.998,.974),(.72,.942)],WHITE)
+        suisse(b,.853,.586,.132,.247)
+        letter(b,'DASSAULT',.603,.617,.106,.067,'fast',WHITE)
     elif p=='nose':
         c22(b,p,d,c,l,alt)
         b.rect(.0,.701,1,1,WHITE)
@@ -694,7 +714,10 @@ def sauber(b,p,d,c,l,alt):
 def williams(b,p,d,c,l,alt):
     """Early FW26 with the paired navy hooks under the roundel on the short nose."""
     navy,white,steel,ink=c['base'],c['second'],c['accent'],c['dark']
-    if p=='pod':
+    if p=='rearLogo' and d.id=='2004-williams-fw26':
+        b.clear(navy)
+        letter(b,'ORIS',.52,.514,.454,.66,'bold',white)
+    elif p=='pod':
         b.clear(navy)
         path(b,[(0,0),(.441,0),(.373,.362),(.45,1),(.0,1)],steel)
         path(b,[(0,0),(.411,0),(.347,.361),(.416,1),(.0,1)],white)
@@ -703,7 +726,8 @@ def williams(b,p,d,c,l,alt):
         b.clear(navy)
         path(b,[(0,0),(.939,.0),((.868,.619),(.663,.989),(.44,.881)),(0,1)],steel)
         path(b,[(0,0),(.881,.0),((.77,.572),(.604,.937),(.394,.839)),(0,.991)],white)
-        letter(b,'ORIS',.863,.541,.134,.097,'bold',white)
+        if d.id!='2004-williams-fw26':
+            letter(b,'ORIS',.863,.541,.134,.097,'bold',white)
     elif p=='cover':
         b.clear(navy)
         path(b,[(0,.014),(.12,.214),(.265,.736),(.424,.986),(.0,1)],steel)
@@ -751,11 +775,10 @@ def williams(b,p,d,c,l,alt):
         path(b,[(.512,0),(1,.0),(1,.213),(.719,.123)],white)
     elif p=='frontWing':
         b.clear(white)
-        hp_flag(b,.497,.626,.679,.573,navy,white)
+        hp_flag(b,.486,.639,.737,.655,navy,white)
     elif p=='frontFlap':
-        b.clear(navy)
-        letter(b,'Fed',side(b,.483,-.194),.506,.473,.448,'bold',white)
-        letter(b,'Ex',side(b,.483,.241),.505,.385,.454,'bold',navy,white,outline=8)
+        from .y2003 import fedex_flap
+        fedex_flap(b,navy,white)
         return True
     elif p=='frontEnd':
         b.clear(navy)

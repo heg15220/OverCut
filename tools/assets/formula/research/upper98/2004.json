@@ -6,6 +6,7 @@
     "crest": [20,29,54],
     "camera": [67,15],
     "bar": "graphite",
+    "project": true,
     "detail": "ojo rojo ovalado bajo un mástil carenado"
   },
   "2004-jaguar-r5": {
@@ -15,6 +16,7 @@
     "crest": [24,32,54],
     "camera": [52,13],
     "bar": "lime",
+    "project": true,
     "detail": "trapecio verde redondeado con base arqueada"
   },
   "2004-jaguar-r5b": {
@@ -24,6 +26,7 @@
     "crest": [23,31,52],
     "camera": [55,12],
     "bar": "graphite",
+    "project": true,
     "detail": "entrada ancha con zócalo algo más recto"
   },
   "2004-jordan-ej14": {
@@ -33,6 +36,7 @@
     "crest": [22,33,54],
     "camera": [61,15],
     "bar": "black",
+    "project": true,
     "detail": "contorno amarillo redondo en su mitad inferior"
   },
   "2004-mclaren-mp4-19b": {
@@ -42,6 +46,7 @@
     "crest": [18,26,41],
     "camera": [65,20],
     "rim": "silver",
+    "project": true,
     "detail": "triángulo plateado cerrado de poca sección"
   },
   "2004-minardi-ps04": {
@@ -51,6 +56,7 @@
     "crest": [24,34,56],
     "camera": [56,13],
     "vane": [164,43,222,107,1,7,0,"accent"],
+    "project": true,
     "detail": "arco ancho verde con aletas altas laterales"
   },
   "2004-renault-r24b": {
@@ -68,6 +74,7 @@
     "waist": [100,115,128,141],
     "crest": [22,30,48],
     "camera": [62,13],
+    "project": true,
     "detail": "triángulo amarillo alto sobre fondo recto"
   },
   "2004-toyota-tf104": {
@@ -77,6 +84,7 @@
     "crest": [26,34,51],
     "camera": [66,11],
     "rim": "white",
+    "project": true,
     "detail": "arco blanco estrecho con radio superior continuo"
   },
   "2004-toyota-tf104b": {
@@ -86,6 +94,7 @@
     "crest": [25,32,50],
     "camera": [63,12],
     "rim": "white",
+    "project": true,
     "detail": "evolución de labio alto con base algo más plana"
   },
   "2004-williams-fw26": {
@@ -95,6 +104,7 @@
     "crest": [21,29,49],
     "camera": [65,12],
     "bar": "black",
+    "project": true,
     "detail": "trapecio blanco de radio corto junto a los pies"
   }
 }

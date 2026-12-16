@@ -22,7 +22,9 @@ PANELS={
     'flapRear':(1032,1326,1548,1470), 'floor':(1032,1470,1548,1552),
     'nose':(1548,0,2048,1470), 'rearLogo':(1548,1470,2048,1650),
     'coverTop':(992,1552,1548,1676), 'frontFlap':(992,1676,1548,1800),
-    'placard':(992,1800,1548,2048)
+    'placard':(992,1800,1548,2048),
+    # Free end of the last palette row, clear of the 71 colour swatches.
+    'mirror':(1664,2000,2048,2048)
 }
 GUTTER=7
 SCALE=2
@@ -655,6 +657,14 @@ def atlas(d,path,alternate=False):
     from custom import draw
     ratios=panel_aspects(d)
     for region,(x,y,x1,y1) in PANELS.items():
+        if region=='mirror':
+            if not 1998<=d.year<=2009:
+                continue
+            from mirrors98 import settings
+            if 'print' not in settings(d.id):
+                continue
+            if len(colors)>72:
+                raise ValueError(f'{d.id} palette would overlap the mirror')
         left=region.endswith('L')
         k=region[:-1] if left else region
         w=(x1-x-2*GUTTER)*SCALE
@@ -673,6 +683,10 @@ def atlas(d,path,alternate=False):
         if k in ('tyre','wheelCover','dash','placard'):
             rough,metal={'tyre':(182,4),'wheelCover':(90,147),'dash':(56,73),'placard':(122,72)}[k]
             mask.rectangle([x,y,x1,y1],(255,rough,metal))
+            if k=='placard' and 1998<=d.year<=2009:
+                # Suede along the top of the instrument tile. Keep the
+                # wrap matt without softening the printed carbon plate.
+                mask.rectangle([x,y,x1-1,y+GUTTER+12],fill=(255,220,5))
         else:
             rgb=np.asarray(expanded.resize((x1-x,y1-y),Image.Resampling.BOX))
             orm.paste(Image.fromarray(paint_response(d,rgb,k)),(x,y))

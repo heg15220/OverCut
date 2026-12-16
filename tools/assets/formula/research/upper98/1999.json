@@ -32,6 +32,7 @@
     "crest": [32,40,57],
     "camera": [61,12],
     "rim": "base",
+    "project": true,
     "detail": "entrada vertical de laterales convergentes amarillos"
   },
   "1999-mclaren-mp4-14": {
@@ -41,6 +42,7 @@
     "crest": [25,36,52],
     "camera": [79,14],
     "rim": "silver",
+    "project": true,
     "detail": "triángulo alto con radio pequeño arriba"
   },
   "1999-minardi-m01": {
@@ -50,6 +52,7 @@
     "crest": [27,37,59],
     "camera": [68,16],
     "rim": "base",
+    "project": true,
     "detail": "vértice alto y flancos muy abiertos"
   },
   "1999-prost-ap02": {
@@ -58,6 +61,7 @@
     "waist": [110,124,140,149],
     "crest": [30,38,62],
     "camera": [70,11],
+    "project": true,
     "detail": "arco ancho y talón casi plano"
   },
   "1999-sauber-c18": {
@@ -84,6 +88,7 @@
     "crest": [28,38,56],
     "camera": [74,12],
     "rim": "gold",
+    "project": true,
     "detail": "arco de labio dorado angosto y zócalo plano"
   }
 }

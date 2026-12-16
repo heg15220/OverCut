@@ -1,0 +1,301 @@
+{
+  "2001-arrows-a22": {
+    "grade": "partial",
+    "refs": ["v10-0499bd7e","ref-31-2","ref-20"],
+    "note": "El alto del visor y la silueta se contrastan con el A22. La selección de pulsadores procede del A21.",
+    "basis": "2000-arrows-a21",
+    "plate": "leaf",
+    "lower": "straight",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",74,31,44,"sage","row"],
+    "buttons": [
+      [-62,26,"blue",""],
+      [-58,3,"violet",""],
+      [62,26,"white",""],
+      [58,3,"orange",""]
+    ],
+    "dials": [
+      [-47,-20,11,"ivory",-21],
+      [47,-20,11,"ivory",12],
+      [-23,-37,11,"ivory",-35],
+      [23,-37,11,"ivory",11],
+      [0,-59,11,"ivory",-59]
+    ],
+    "badge": "triangle"
+  },
+  "2001-bar-003": {
+    "grade": "inferred",
+    "refs": ["v10-b133fb13","ref-10-2","ref-32"],
+    "note": "No se aísla el volante del 003. El frente deriva del BAR visto en exposición y la quilla con selector inferior del 006.",
+    "basis": "2000-bar-002",
+    "plate": "brackley",
+    "lower": "straight",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",85,34,44,"ruby","row"],
+    "buttons": [
+      [-61,30,"white",""],
+      [-56,9,"black",""],
+      [-56,-12,"green",""],
+      [-46,-32,"red",""],
+      [61,30,"blue",""],
+      [56,9,"amber",""],
+      [56,-12,"green",""],
+      [46,-32,"white",""]
+    ],
+    "dials": [
+      [0,-41,16,"sector",45]
+    ],
+    "badge": null
+  },
+  "2001-benetton-b201": {
+    "grade": "inferred",
+    "refs": ["v10-dea7a8e5","ref-11-fis","ref-52-1"],
+    "note": "La foto del B201 no aporta lectura directa. Se mantiene el selector central de sectores y la disposición de la familia Benetton.",
+    "basis": "2000-benetton-b200",
+    "plate": "faenza",
+    "lower": "straight",
+    "rail": "diagonal",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",86,34,41,"sage","row"],
+    "buttons": [
+      [-60,25,"blue",""],
+      [60,25,"white",""],
+      [-55,4,"white",""],
+      [55,4,"green",""],
+      [-49,-22,"red",""],
+      [49,-22,"amber",""]
+    ],
+    "dials": [
+      [0,-31,22,"sector",-5]
+    ],
+    "badge": null
+  },
+  "2001-jaguar-r2": {
+    "grade": "inferred",
+    "refs": ["v10-79e62e59","ref-23-1"],
+    "note": "Se interpreta la placa cónica de Jaguar entre R1 y R3B. Las dos teclas de hombro carecen de inscripción verificable.",
+    "basis": "2000-jaguar-r1",
+    "plate": "dagger",
+    "lower": "straight",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["split",89,32,41,"ruby","paired"],
+    "buttons": [
+      [-73,42,"blue",""],
+      [73,42,"white",""],
+      [-61,25,"white",""],
+      [61,25,"green",""],
+      [-55,5,"green",""],
+      [55,5,"red",""],
+      [-49,-15,"red",""],
+      [49,-15,"black",""],
+      [-39,-35,"amber",""],
+      [39,-35,"amber",""]
+    ],
+    "dials": [],
+    "badge": null
+  },
+  "2001-jordan-ej11": {
+    "grade": "partial",
+    "refs": ["v10-bb89e31d","v10-4e6653ee","ref-35-1","ref-35-5"],
+    "note": "Se contrasta la forma general del EJ11 con Honda. Para las teclas amarillas, el display rojo y la pareja de ruletas se usa el EJ12 fotografiado por Honda.",
+    "basis": "2000-jordan-ej10",
+    "plate": "jordan",
+    "lower": "scoop",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",81,33,46,"ruby","arch"],
+    "buttons": [
+      [-82,42,"amber",""],
+      [-62,38,"amber",""],
+      [-56,16,"amber",""],
+      [-55,-6,"amber",""],
+      [-43,-34,"amber",""],
+      [82,42,"amber",""],
+      [62,38,"amber",""],
+      [56,16,"amber",""],
+      [55,-6,"amber",""],
+      [43,-34,"amber",""]
+    ],
+    "dials": [
+      [-17,-42,12,"ivory",-7],
+      [17,-42,12,"ivory",24]
+    ],
+    "badge": "weave"
+  },
+  "2001-mclaren-mp4-16": {
+    "grade": "photo",
+    "refs": ["v10-ee8c74d4","ref-14-2"],
+    "note": "MP4/16. Visor solidario con la bañera de dos ventanas y banco de selectores negros bajos. El acolchado se reproduce presente, aunque la unidad de venta lo tiene desmontado.",
+    "basis": "2000-mclaren-mp4-15",
+    "plate": "mp16",
+    "lower": "short",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": true,
+    "display": ["split",102,36,60,"ruby","row"],
+    "buttons": [
+      [-86,42,"white",""],
+      [-68,32,"teal",""],
+      [-51,19,"red",""],
+      [-74,12,"black",""],
+      [-56,-14,"black",""],
+      [-72,-47,"teal",""],
+      [86,42,"white",""],
+      [68,32,"teal",""],
+      [51,19,"amber",""],
+      [74,12,"orange",""],
+      [56,-14,"black",""],
+      [72,-47,"green",""]
+    ],
+    "dials": [
+      [-47,-36,12,"ivory",-21],
+      [-28,-59,12,"ivory",2],
+      [0,-59,12,"blue",-12],
+      [28,-59,12,"ivory",41],
+      [47,-36,12,"ivory",45]
+    ],
+    "badge": "benz"
+  },
+  "2001-minardi-ps01": {
+    "grade": "inferred",
+    "refs": ["v10-50865161","ref-37-2"],
+    "note": "El modelo de fábrica de Faenza de invierno de 2004 guía los huecos laterales, el rectángulo de lectura y dos selectores bajos. No se certifica el año de introducción.",
+    "plate": "faenza",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",75,37,40,"sage","row"],
+    "buttons": [
+      [-56,41,"amber",""],
+      [-54,20,"white",""],
+      [-53,-1,"teal",""],
+      [-46,-22,"red",""],
+      [56,41,"amber",""],
+      [54,20,"white",""],
+      [53,-1,"blue",""],
+      [46,-22,"green",""]
+    ],
+    "dials": [
+      [-17,-43,12,"alloy",-15],
+      [17,-43,12,"alloy",19]
+    ],
+    "badge": null
+  },
+  "2001-minardi-ps01b": {
+    "grade": "inferred",
+    "refs": ["v10-608c580c"],
+    "note": "Se conserva la interpretación del PS01 para el PS01B sin atribuir variaciones que no se aprecian en la toma.",
+    "basis": "2001-minardi-ps01",
+    "plate": "faenza",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",75,37,40,"sage","row"],
+    "buttons": [
+      [-56,41,"amber",""],
+      [-54,20,"white",""],
+      [-53,-1,"teal",""],
+      [-46,-22,"red",""],
+      [56,41,"amber",""],
+      [54,20,"white",""],
+      [53,-1,"blue",""],
+      [46,-22,"green",""]
+    ],
+    "dials": [
+      [-17,-43,12,"alloy",-15],
+      [17,-43,12,"alloy",19]
+    ],
+    "badge": null
+  },
+  "2001-prost-ap04": {
+    "grade": "photo",
+    "refs": ["ref-39-ap"],
+    "note": "AP04. Marco de carbono, vidrio azul, placa de trazado metálica y pareja de selectores de colores a la izquierda frente a uno a la derecha.",
+    "plate": "prost04",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",77,33,43,"cyan","row"],
+    "buttons": [
+      [-59,35,"red",""],
+      [-59,14,"amber",""],
+      [-55,-5,"black",""],
+      [-50,-24,"black",""],
+      [59,35,"red",""],
+      [58,14,"green",""],
+      [56,-6,"black",""],
+      [51,-25,"green",""]
+    ],
+    "dials": [
+      [-60,-46,11,"sector",15],
+      [-38,-59,11,"sector",27],
+      [0,-45,17,"ivory",6],
+      [47,-51,12,"sector",41]
+    ],
+    "badge": "track-silver"
+  },
+  "2001-sauber-c20": {
+    "grade": "inferred",
+    "refs": ["v10-b9ad8697","ref-40"],
+    "note": "El C20 conserva por estimación la montura central y los colores documentados del C19.",
+    "basis": "2000-sauber-c19",
+    "plate": "hinwil",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["split",79,34,44,"sage","split"],
+    "buttons": [
+      [-60,24,"blue",""],
+      [60,24,"amber",""],
+      [-52,0,"black",""],
+      [52,0,"green",""],
+      [-23,-43,"white",""],
+      [23,-43,"white",""],
+      [0,-56,"red",""]
+    ],
+    "dials": [],
+    "badge": "lake",
+    "mark": null
+  },
+  "2001-williams-fw23": {
+    "grade": "photo",
+    "refs": ["v10-cd1d58d7","ref-30-4"],
+    "note": "FW23 de exposición con aro azul grisáceo, filas de seis teclas con rótulos propios y gran medallón BMW. Los números de la pantalla los suministra el juego.",
+    "basis": "2000-williams-fw22",
+    "plate": "williams",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "slate",
+    "fixed": false,
+    "display": ["split",84,30,47,"ruby","row"],
+    "buttons": [
+      [-61,51,"white","PUMP"],
+      [-57,33,"orange","AUTO"],
+      [-58,15,"teal","-"],
+      [-54,-3,"lime","LIM"],
+      [-58,-21,"blue","TC"],
+      [-67,-43,"red","CUT"],
+      [61,51,"white","DRINK"],
+      [57,33,"orange","AUTO"],
+      [58,15,"teal","+"],
+      [54,-3,"amber","N/CAL"],
+      [58,-21,"blue","RAD"],
+      [67,-43,"white","B.BAL"]
+    ],
+    "dials": [],
+    "badge": "bmw",
+    "mark": "grove"
+  }
+}

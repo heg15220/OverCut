@@ -124,6 +124,10 @@ class Finish:
             self.materials[key]=material(key,texture(path/(name+'.png'),name),rough,metal,orm)
 
     def side(self,name,s):
+        # The split paint on the BAR 01 uses two atlases. Carbon weave,
+        # air ducts and rubber are shared textures with their own UVs.
+        if name in ('weave','duct','slick'):
+            return name
         if name.startswith('@') and name[1:] in SIDED and s<0:
             return name+'L'
         return name+'+' if self.asymmetric and s>0 else name

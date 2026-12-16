@@ -14,6 +14,7 @@
     "waist": [104,117,131,143],
     "crest": [24,34,57],
     "camera": [70,14],
+    "project": true,
     "detail": "arco negro de hombro bajo"
   },
   "2005-minardi-ps04b": {

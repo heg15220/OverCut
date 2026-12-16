@@ -1,0 +1,52 @@
+{
+  "2002-arrows-a23": {
+    "rows": [[-325,397,175,611],[0,330,233,589],[150,307,259,557],[500,269,284,502],[661,241,305,454],[771,231,324,429],[871,211,342,405]],
+    "joint": 147,
+    "wall": [24,33,6,9,4],
+    "blade": [16,21,5,6,2],
+    "end": [367,3.54,1.79],
+    "masts": [[0,-113,157,-5]],
+    "blades": [[-43,-391,74,19,8,"base",0]],
+    "probe": [132,111,57],
+    "camera": [307,53,102,107,34,"graphite","blade"],
+    "cameraSides": [1],
+    "noseBand": "base",
+    "chin": [167,"base"],
+    "under": "base",
+    "photos": ["85354d4d8bfb39b255bf","e0d8046ba8d53680002e","fdc774ccd1b5333ea401","26f4890aec7758cb458c","ee47fd8d38fee7a0b69f","cc836006172565fcd2e0"],
+    "pages": ["D2-f51b310356","D3-70abf98f52","D7-3a5bdf3e06","A0-f7efa83ce1","A1-6d819eb4f5","A3-3daa67c424"],
+    "note": "A23. La foto de boxes y las tomas de Sutton aíslan las paredes de la doble quilla. La nariz baja con pendiente suave hasta un borde corto y ancho del mismo naranja que los pilares. Una caja corta a la derecha y el sensor angulado por delante de la antena negra."
+  },
+  "2002-ferrari-f2001b": {
+    "rows": [[-325,397,120,566],[0,341,165,548],[150,318,182,523],[510,269,172,444],[685,243,144,366],[795,226,139,303],[895,196,150,248]],
+    "joint": 153,
+    "wall": [31,39,9,12,8],
+    "blade": [31,34,10,11,5],
+    "end": [183,2.38,1.81],
+    "masts": [[-8,-449,139,-7]],
+    "blades": [[0,143,169,18,8,"base",1]],
+    "blisters": [[112,34,56,95,13],[104,109,42,58,11]],
+    "noseBand": "base",
+    "chin": [158,"base"],
+    "under": "base",
+    "photos": ["52f570155aadfcc8f0cd","517c878682f8cbb79b2c","942667c6eadcf08dbb56","bc2debbeb647b095ca07","35dacf93cd8c37b91817"],
+    "pages": ["D2-4defa918e4","D3-2702c5e03b","D5-29650f6e2e","A2-c5460db927","A6-ad69dbf46e"],
+    "note": "F2001B. El frontal y la toma de Melbourne confirman una nariz baja y más ancha que la primera hipótesis sobre el perfil. La curva se acentúa a la altura de Vodafone y gira hasta los pilares cortos. Dos pares de resaltes junto a la sonda central roja."
+  },
+  "2002-jaguar-r3b": {
+    "rows": [[-325,398,164,571],[0,336,218,542],[150,306,228,516],[470,254,224,442],[607,223,213,371],[717,203,205,323],[817,171,208,278]],
+    "joint": 133,
+    "wall": [29,34,8,10,7],
+    "blade": [25,24,7,8,2],
+    "end": [235,2.74,1.77],
+    "masts": [[13,-499,135,-6],[0,-356,161,-3]],
+    "probe": [-64,134,43],
+    "camera": [327,61,97,102,35,"base","blade"],
+    "cameraSides": [-1],
+    "noseBand": "base",
+    "chin": [139,"base"],
+    "photos": ["619e27c00601e72e4ae3","4bb8a8490b39935dd874","842b349f038bbd95f905","3e167605856ba970d29e","dcc3854941ae20ec2b65","c48136afd8856acb1d22","949c69b527d7665a831d"],
+    "pages": ["D2-b4d6003254","D3-00970c58bc","D6-4ef3248562","A0-4b7e7c687b","A2-a6e47fa2c1","A4-9ab4e0f66a","A8-8b1af69c19"],
+    "note": "R3B. Se usa el coche de competición de Spa para el arco de DuPont y la caída del extremo. La foto frontal de Irvine distingue dos varillas, el tubo acodado, una caja verde corta a la izquierda y el emblema separado del corte del morro."
+  }
+}

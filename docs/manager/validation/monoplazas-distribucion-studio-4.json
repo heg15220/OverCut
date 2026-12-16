@@ -1,0 +1,108 @@
+{
+  "edition": "studio-4",
+  "manifest": "b21023abbe4789cd",
+  "packages": {
+    "OverCut-Manager-Originales-1976-2026.zip": {
+      "bytes": 1360996797,
+      "glb": 584,
+      "blend": 0,
+      "png": 158
+    },
+    "OverCut-Manager-Safety-Car.zip": {
+      "bytes": 3750151,
+      "glb": 3,
+      "blend": 0,
+      "png": 1
+    },
+    "OverCut-F1-Web-1988-1990.zip": {
+      "bytes": 496500593,
+      "glb": 308,
+      "blend": 0,
+      "png": 77
+    },
+    "OverCut-F1-Web-1991-1995.zip": {
+      "bytes": 615620355,
+      "glb": 376,
+      "blend": 0,
+      "png": 94
+    },
+    "OverCut-F1-Web-1996-2001.zip": {
+      "bytes": 510532140,
+      "glb": 252,
+      "blend": 0,
+      "png": 63
+    },
+    "OverCut-F1-Web-2002-2016.zip": {
+      "bytes": 651590974,
+      "glb": 292,
+      "blend": 0,
+      "png": 73
+    },
+    "OverCut-F1-Web-2017-2026.zip": {
+      "bytes": 734848525,
+      "glb": 284,
+      "blend": 0,
+      "png": 71
+    },
+    "OverCut-F1-GLB-1988-1990.zip": {
+      "bytes": 494141885,
+      "glb": 238,
+      "blend": 0,
+      "png": 1
+    },
+    "OverCut-F1-GLB-1991-1995.zip": {
+      "bytes": 620798066,
+      "glb": 296,
+      "blend": 0,
+      "png": 2
+    },
+    "OverCut-F1-GLB-1996-2001.zip": {
+      "bytes": 530268896,
+      "glb": 189,
+      "blend": 0,
+      "png": 0
+    },
+    "OverCut-F1-GLB-2002-2016.zip": {
+      "bytes": 658826150,
+      "glb": 219,
+      "blend": 0,
+      "png": 0
+    },
+    "OverCut-F1-GLB-2017-2026.zip": {
+      "bytes": 790394202,
+      "glb": 213,
+      "blend": 0,
+      "png": 0
+    },
+    "OverCut-F1-Blender-1988-1990.zip": {
+      "bytes": 276456378,
+      "glb": 0,
+      "blend": 78,
+      "png": 0
+    },
+    "OverCut-F1-Blender-1991-1995.zip": {
+      "bytes": 343582473,
+      "glb": 0,
+      "blend": 96,
+      "png": 0
+    },
+    "OverCut-F1-Blender-1996-2001.zip": {
+      "bytes": 288598691,
+      "glb": 0,
+      "blend": 63,
+      "png": 0
+    },
+    "OverCut-F1-Blender-2002-2016.zip": {
+      "bytes": 362570413,
+      "glb": 0,
+      "blend": 73,
+      "png": 0
+    },
+    "OverCut-F1-Blender-2017-2026.zip": {
+      "bytes": 426568289,
+      "glb": 0,
+      "blend": 71,
+      "png": 0
+    }
+  }
+}

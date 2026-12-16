@@ -22,13 +22,19 @@ const levels=option('--levels',['hero','lod0','lod1','lod2']);
 const views=option('--views',['hero','eye','back']);
 const installed=process.argv.includes('--installed');
 const withDriver=process.argv.includes('--driver');
+// The car catalogue includes 2015 and 2017, which have no playable
+// season pack. Use the actual race number and entrant from F1DB there.
+const carOnly=JSON.parse(fs.readFileSync(path.join(here,'research/modern/qa-pilots.json'),'utf8'));
 const localData=file=>JSON.parse(fs.readFileSync(path.join(front,'src/modules/overcutManager/data',file),'utf8').replace(/^\uFEFF/,''));
 function testDriver(spec){
-  if(!withDriver||spec.year<2018)return null;
-  const entry=localData('seasons/'+spec.year+'.json').entries.find(
+  const historic=spec.year>=1998&&spec.year<=2009;
+  if(!withDriver||(!historic&&spec.year<2015))return null;
+  const entries=spec.year===2015||spec.year===2017
+    ?[carOnly[spec.id]].filter(Boolean):localData('seasons/'+spec.year+'.json').entries;
+  const entry=entries.find(
     e=>e.teamId===spec.teamRef && String(e.carNumber)===String(spec.number));
   if(!entry)throw Error('Missing season entry '+spec.id);
-  const guide=JSON.parse(fs.readFileSync(path.join(here,'research/modern/'+spec.year+'.json'),'utf8'));
+  const guide=JSON.parse(fs.readFileSync(path.join(here,historic?'research/v10':'research/modern',spec.year+'.json'),'utf8'));
   const [color,color2]=guide[spec.id].colors;
   return {driverId:entry.driverId,year:spec.year,team:{id:spec.teamRef,color,color2}};
 }

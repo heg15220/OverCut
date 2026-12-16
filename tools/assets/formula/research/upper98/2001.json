@@ -14,6 +14,7 @@
     "crest": [30,37,52],
     "camera": [64,11],
     "foot": "red",
+    "project": true,
     "detail": "laterales de labio blanco en curva continua"
   },
   "2001-benetton-b201": {
@@ -30,6 +31,7 @@
     "waist": [100,111,127,143],
     "crest": [26,36,51],
     "camera": [58,13],
+    "project": true,
     "detail": "arco estrecho de hombros bajos"
   },
   "2001-jordan-ej11": {
@@ -39,6 +41,7 @@
     "crest": [28,37,58],
     "camera": [64,12],
     "rim": "base",
+    "project": true,
     "detail": "triángulo amarillo de base curva"
   },
   "2001-mclaren-mp4-16": {
@@ -47,6 +50,7 @@
     "waist": [99,110,126,141],
     "crest": [24,31,49],
     "camera": [67,16],
+    "project": true,
     "detail": "arco alto con flancos abiertos y talón recto"
   },
   "2001-minardi-ps01": {
@@ -55,6 +59,7 @@
     "waist": [116,127,135,149],
     "crest": [30,39,62],
     "camera": [57,11],
+    "project": true,
     "detail": "punta fina en triángulo bajo y redondeado"
   },
   "2001-minardi-ps01b": {
@@ -63,6 +68,7 @@
     "waist": [114,124,133,146],
     "crest": [31,37,60],
     "camera": [60,10],
+    "project": true,
     "detail": "bóveda corta abombada bajo el mástil"
   },
   "2001-prost-ap04": {

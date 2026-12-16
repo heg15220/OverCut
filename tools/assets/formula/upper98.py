@@ -87,7 +87,8 @@ def transverse(d,row):
             if 0.<height_ratio<1.10:
                 lip=width*.00047*lookup(width_at,min(height_ratio,.765))
                 rib[i]=(blend(r,min(r,lip),mouth*smooth(fraction(1.10-height_ratio,0.,.345))),t)
-    return rib
+    from side98 import recess
+    return recess(d,y,lo,hi,rib)
 
 
 def trim_sail(d,pts):
@@ -152,6 +153,25 @@ def scoop(d,p,g):
         middle=len(lips[0])//2
         p.grid('cover+',[ring[:middle+1] for ring in lips])
         p.grid('second',[ring[middle:] for ring in lips])
+    elif g.get('project'):
+        # Lettering often continues over the side of the fairing.
+        # Use the same physical projection as the cowl, ending before the
+        # lip curls back through the bellmouth. Keep the inner rim solid.
+        from surface import ratio
+        y=d.backY
+        sill=d.form.get('uvCowlSill',min(d.podTop-.031,d.backbone-.162))
+        sill=d.art.get('paint',{}).get('uvCowlSill',sill)
+        # fair_intake prepends a variable fairing. Index backwards from
+        # the throat so the enamel ends at the last full-width section.
+        edge=len(lips[0])//2
+        first=len(p.pts)
+        for s,a,b in ((1,0,edge+1),(-1,edge,None)):
+            def projected(v,u,t):
+                q=ratio(v[1],y*.125,y)
+                return (q if s>0 else 1.-q,ratio(v[2],sill,d.backbone+.004))
+            p.grid(d.finish.side('@cover',s),[row[a:b] for row in lips[:-5]],uv=projected)
+        p.grid(coat,lips[-6:],wrap=True)
+        p.continuous(first)
     else:
         p.grid(coat,lips,wrap=True)
     p.grid('weave',neck,wrap=True,tile=(4,1),shade=lambda q,u,v:1.-.84*v)

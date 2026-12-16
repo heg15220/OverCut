@@ -52,17 +52,15 @@ def arrows(b,p,d,c,l,alt):
         letter(b,'BRIDGESTONE',.4,.916,.515,.067,'fast',black,white)
     elif p=='tub':
         b.clear(black)
-        path(b,[(0,0),(1,0),(1,.871),(.846,.51),(.704,.227),(.363,.132),(.0,.149)],orange)
-        pin(b,[(.617,.119),(.794,.253),(.924,.611)],'#E37416',.016)
+        path(b,[(0,0),(1,0),(1,1),(.591,1),(.443,.787),(.371,.177),(.0,.149)],orange)
+        pin(b,[(.442,.131),(.741,.097),(.919,.116)],'#D45B18',.013)
         letter(b,'LOST BOYS',.177,.343,.142,.097,'bold',white)
     elif p=='nose':
         letter(b,'orange',.5,.186,.611,.057,'bold',white)
-        bib(b,d,.498,.387,.52,.094,'fast',black,white)
-        diamond(b,.498,.641,.472,.073,'#BF342B',white)
-        letter(b,'LOST BOYS',.498,.711,.542,.027,'bold',white)
-        bridgestone(b,.504,.788,.434,.074,black,white)
-        container(b,.5,.884,.297,.049,white)
-        letter(b,'P',.501,.884,.189,.033,'bold','#A42B21')
+        bib(b,d,.498,.47,.515,.065,'fast',black)
+        diamond(b,.498,.663,.472,.073,'#BF342B',white)
+        bridgestone(b,.504,.813,.548,.078,black,white)
+        letter(b,'BRIDGESTONE',.5,.926,.481,.016,'fast',black)
     elif p=='fin':
         b.clear(orange)
         b.oval(.817,.161,.192,.172,'#F5BB1C')
@@ -110,7 +108,8 @@ def ferrari(b,p,d,c,l,alt):
         b.clear(red)
         red_phone(b,.532,.936,.228,.516,red)
         red_phone(b,.898,.501,.074,.155,red)
-        letter(b,'vodafone',.871,.738,.223,.106,'bold',white)
+        if d.id!='2002-ferrari-f2001b':
+            letter(b,'vodafone',.871,.738,.223,.106,'bold',white)
     elif p=='cover':
         path(b,[(.236,.805),(.681,.167),(.836,.387),(.936,.474),
                 (.816,.803),(.418,.824)],white)
@@ -127,15 +126,16 @@ def ferrari(b,p,d,c,l,alt):
         pin(b,[(.0,.927),(.326,.901),(.97,.871)],'#AC1B25',.043)
     elif p=='tub':
         scuderia(b,.144,.271,.073,.354)
-        red_phone(b,.828,.474,.064,.305,red)
-        pin(b,[(.277,.671),(.643,.711),(.922,.763)],'#A31A21',.013)
+        red_phone(b,.777,.468,.068,.37,red)
+        pin(b,[(.277,.742),(.643,.776),(.911,.812)],'#A31A21',.011)
     elif p=='nose':
-        packet(b,.5,.193,.711,.133,red)
-        bib(b,d,.498,.382,.612,.092,'bold',ink,white)
-        shell(b,.497,.513,.698,.111,white)
-        red_phone(b,.5,.682,.489,.092,red)
-        fiat(b,.501,.791,.504,.051)
-        scuderia(b,.498,.887,.148,.037)
+        # The number sits just forward of the seam and the four damper caps.
+        letter(b,'Marlboro',.497,.249,2.053,.092,'serif',white,angle=-90)
+        bib(b,d,.498,.622,.439,.069,'bold',ink,white)
+        shell(b,.497,.711,.743,.086,white)
+        red_phone(b,.5,.798,.518,.062,red)
+        fiat(b,.501,.865,.565,.038)
+        scuderia(b,.498,.921,.15,.032)
     elif p=='fin':
         b.clear(red)
         b.rect(.366,.0,.383,1,white)
@@ -166,6 +166,10 @@ def ferrari(b,p,d,c,l,alt):
         b.rect(0,.923,1,1,red)
     elif p=='rearLogo':
         b.clear(red)
+        # Reused by the two Ferrari variants in y2003 through f2001b().
+        # Each car has a separate UV strip on the forward radiator lip.
+        if d.id in ('2002-ferrari-f2001b','2003-ferrari-f2002b','2003-ferrari-f2003-ga'):
+            letter(b,'vodafone',.501,.508,.607,.681,'bold',white,ink,outline=6)
 
 
 def eds(b,x,y,w,h):
@@ -219,17 +223,18 @@ def jaguar(b,p,d,c,l,alt):
                 ((.845,.277),(.931,.447),(1,.668)),(1,1),(.378,1)],white)
         path(b,[(.36,.511),(.685,.351),(.755,.295),
                 ((.845,.277),(.931,.447),(1,.668))],red,.014)
-        b.oval(.796,.542,.096,.136,red)
-        b.oval(.796,.542,.092,.128,white)
-        letter(b,'DUPONT',.797,.544,.157,.142,'narrow',red)
+        b.oval(.764,.607,.071,.172,red)
+        b.oval(.764,.607,.067,.159,white)
+        letter(b,'DUPONT',.764,.607,.12,.207,'narrow',red)
     elif p=='nose':
         b.mark('hp',.5,.184,.356,.072)
         letter(b,'JAGUAR',.501,.309,.612,.037,'serif',white)
         att(b,.497,.429,.579,.042,white)
         bib(b,d,.502,.592,.593,.101,'bold',white)
         letter(b,'BECK’S',.499,.73,.573,.052,'bold',white)
-        b.oval(.5,.844,.129,.026,white)
-        letter(b,'J',.5,.843,.113,.031,'italic',green)
+        b.oval(.5,.91,.204,.025,'#C6C7CC')
+        b.oval(.5,.91,.145,.017,'#922736')
+        letter(b,'J',.5,.91,.102,.022,'italic',white)
     elif p=='frontWing':
         b.clear(white)
         gradient(b,white,green,.673,.899)

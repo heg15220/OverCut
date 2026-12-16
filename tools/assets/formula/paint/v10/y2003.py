@@ -63,6 +63,7 @@ def bar(b,p,d,c,l,alt):
         bridgestone(b,.498,.832,.396,.061,ink)
         container(b,.5,.922,.232,.038,red)
         letter(b,'H',.502,.922,.161,.029,'black',white)
+        letter(b,'BAR',.501,.962,.246,.017,'bold',ink)
     elif p=='fin':
         b.clear(white)
         container(b,.497,.5,.479,.454,ink)
@@ -120,7 +121,8 @@ def ferrari(b,p,d,c,l,alt):
     elif p=='deck':
         u=.574 if early else .529
         red_phone(b,u,.931,.246,.524,red)
-        letter(b,'vodafone',.869,.725,.216,.118,'bold',white)
+        if d.id not in ('2003-ferrari-f2002b','2003-ferrari-f2003-ga'):
+            letter(b,'vodafone',.869,.725,.216,.118,'bold',white)
         bridgestone(b,.371,.416,.089,.129,ink,white)
     elif p=='cover':
         shoulder=.858 if early else .943
@@ -148,18 +150,17 @@ def ferrari(b,p,d,c,l,alt):
             fiat(b,.49,.438,.571,.213)
     elif p=='tub':
         scuderia(b,.144,.271,.073,.354)
-        # Clear the projecting timing transponder on the nose flank.
-        red_phone(b,.744 if early else .735,.416,.051,.309,red)
+        red_phone(b,.756 if early else .747,.423,.064,.371,red)
         pin(b,[(.277,.671),(.643,.711),(.922,.763)],'#A31A21',.013)
     elif p=='nose':
-        letter(b,'Marlboro',.49,.217,1.94,.119,'serif',white,angle=-90)
-        bib(b,d,.503,.447,.527,.084,'bold',ink,white)
-        shell(b,.493,.565,.714,.108)
-        red_phone(b,.501,.69,.486,.086,red)
-        container(b,.502,.766,.671,.036,BLUE,white,.0017)
-        letter(b,'OLYMPUS',.501,.766,.585,.023,'bold',white)
-        fiat(b,.5,.826,.571,.047)
-        scuderia(b,.504,.904,.145,.034)
+        letter(b,'Marlboro',.49,.242,2.073,.099,'serif',white,angle=-90)
+        bib(b,d,.503,.577,.504,.065,'bold',ink,white)
+        shell(b,.498,.671,.731,.087)
+        red_phone(b,.501,.754,.498,.063,red)
+        container(b,.502,.809,.621,.024,BLUE,white,.0017)
+        letter(b,'OLYMPUS',.501,.809,.549,.018,'bold',white)
+        fiat(b,.5,.861,.571,.036)
+        scuderia(b,.504,.921,.146,.032)
     elif p=='fin':
         tricolore(b,red)
     elif p=='frontFlap':
@@ -190,7 +191,10 @@ def ferrari(b,p,d,c,l,alt):
 def jaguar(b,p,d,c,l,alt):
     """R4. The white belt runs behind the little green 'all-new XJ' outer fence."""
     green,white,red,ink=c['base'],c['second'],c['accent'],c['dark']
-    if p=='pod':
+    if p=='rearLogo' and d.id=='2003-jaguar-r4':
+        b.clear(green)
+        letter(b,'BECK’S',.5,.507,.574,.659,'bold',white)
+    elif p=='pod':
         b.clear(green)
         border=[(.171,.55),(.244,.252),((.281,.21),(.39,.21),(.503,.214)),(.967,.177)]
         path(b,border+[(.977,.879),(.32,.865),(.247,.8)],white)
@@ -200,12 +204,14 @@ def jaguar(b,p,d,c,l,alt):
         container(b,.771,.111,.14,.173,white)
         eds(b,.77,.111,.133,.13)
         castrol(b,.591,.093,.138,.086)
-        letter(b,'BECK’S',.925,.098,.132,.104,'bold',white)
+        if d.id!='2003-jaguar-r4':
+            letter(b,'BECK’S',.925,.098,.132,.104,'bold',white)
     elif p=='deck':
         b.clear(green)
         gradient(b,ink,'#358455',.167,.72)
         gradient(b,'#358455',green,.72,.968)
-        letter(b,'BECK’S',.893,.707,.167,.096,'bold',white)
+        if d.id!='2003-jaguar-r4':
+            letter(b,'BECK’S',.893,.707,.167,.096,'bold',white)
         letter(b,'JAGUAR',.631,.181,.289,.118,'serif',white)
         b.mark('hp',.823,.174,.062,.141)
     elif p=='cover':
@@ -231,10 +237,10 @@ def jaguar(b,p,d,c,l,alt):
         letter(b,'JAGUAR',.501,.143,.574,.039,'serif',white)
         b.mark('hp',.5,.251,.407,.072)
         att(b,.499,.417,.641,.056,white)
-        bib(b,d,.505,.598,.596,.089,'bold',white)
-        b.oval(.507,.865,.139,.028,white)
-        b.oval(.507,.865,.123,.024,'#AD283C')
-        letter(b,'J',.507,.866,.089,.029,'italic',white)
+        bib(b,d,.505,.676,.613,.089,'bold',white)
+        b.oval(.5,.908,.197,.025,'#C6C7CC')
+        b.oval(.5,.908,.137,.018,'#AD283C')
+        letter(b,'J',.5,.908,.104,.022,'italic',white)
     elif p=='frontWing':
         b.clear(green)
         container(b,.474,.713,.773,.247,'#294B88',white,.009)
@@ -259,7 +265,10 @@ def jordan(b,p,d,c,l,alt):
     """EJ13. The Shanghai circuit outline, shoulder lettering and CCTV arc are separate."""
     yellow,black,white=c['base'],c['second'],c['accent']
     red='#BD282A'
-    if p=='pod':
+    if p=='rearLogo' and d.id=='2003-jordan-ej13':
+        b.clear(yellow)
+        letter(b,'GAMETRAC',.5,.49,.672,.595,'bold',black)
+    elif p=='pod':
         b.clear(yellow)
         path(b,[(.461,.0),(.836,.005),((.948,.012),(.933,.55),(1,.783)),(1,1),(.021,1),
                 (.041,.678),((.211,.741),(.382,.743),(.335,.247)),(.278,.033)],black)
@@ -271,7 +280,8 @@ def jordan(b,p,d,c,l,alt):
     elif p=='deck':
         b.clear(yellow)
         path(b,[(.0,.019),(.326,.836),(.537,.968),(.895,.988),(.908,1),(.0,1)],black)
-        letter(b,'DAMOTRAC',.867,.722,.211,.104,'bold',black)
+        if d.id!='2003-jordan-ej13':
+            letter(b,'GAMETRAC',.867,.722,.211,.104,'bold',black)
         b.path([(.805,.603),(.879,.437),(.907,.601)],'#A82E27')
         pin(b,[(.31,.835),(.432,.939),(.588,.955)],white,.011)
     elif p=='cover':
@@ -336,9 +346,10 @@ def siemens(b,x,y,w,h):
 
 
 def silver_nose_tip(b,ink,scarlet):
-    gradient(b,'#DFDFE4','#6E7381',.788,.859)
-    gradient(b,'#6E7381',ink,.859,.928)
-    path(b,[(0,.887),(.259,.921),(.539,.933),(.764,.916),(1,.894),(1,1),(0,1)],scarlet)
+    gradient(b,'#DFDFE4','#676C79',.799,.877)
+    gradient(b,'#676C79',ink,.877,.912)
+    b.rect(0,.912,1,.968,ink)
+    path(b,[(0,.939),((.337,.958),(.666,.958),(1,.939)),(1,1),(0,1)],scarlet)
 
 
 def mclaren(b,p,d,c,l,alt):
@@ -374,9 +385,15 @@ def mclaren(b,p,d,c,l,alt):
         west(b,.409,.642,.169,.186,WHITE)
         path(b,[(.134,.861),(.568,.817),(.783,.699),(.66,.813),(.283,.889)],scarlet)
     elif p=='tub':
-        path(b,[(.0,.0),(1,.0),(1,.73),(.848,.461),(.642,.196),(.0,.204)],silver)
-        pin(b,[(0,.144),(.394,.135),(.834,.424),(.944,.711)],'#F5F5F6',.018)
-        path(b,[(.723,.815),(.88,.793),(.983,.773),(1,.689),(1,.991),(.957,.948)],scarlet)
+        from livery import blend
+        path(b,[(.0,.0),(.807,.0),(.807,.479),(.642,.196),(.0,.204)],silver)
+        for i in range(80):
+            t=i/80.
+            u=.799+t*.114
+            path(b,[(u,.0),(u+.002,.0),(u+.002,.46+.32*t),(u,.46+.32*t)],
+                 blend('#DFDFE4',ink,t))
+        path(b,[(.723,.914),((.811,.879),(.905,.811),(.936,.469)),
+                (.939,0),(1,0),(1,1),(.814,.998)],scarlet)
     elif p=='sill':
         b.clear(ink)
         gradient(b,'#2E3748',ink,.168,.72)
@@ -400,7 +417,7 @@ def mclaren(b,p,d,c,l,alt):
     elif p=='frontFlap':
         b.clear('#454A54')
         gradient(b,'#3A4251','#737C8D',.006,.991)
-        siemens(b,.489,.481,.53,.754)
+        siemens(b,.491,.469,.538,.683)
         return True
     elif p=='frontEnd':
         b.clear(black)
@@ -439,16 +456,21 @@ def superfund(b,x,y,w,h):
 def minardi(b,p,d,c,l,alt):
     """PS03 with white Trust sidepods and the red, silver and black cockpit trim."""
     black,white,red,ink=c['base'],c['second'],c['accent'],c['dark']
-    if p=='pod':
+    if p=='rearLogo' and d.id=='2003-minardi-ps03':
+        b.clear(white)
+        superfund(b,.498,.513,.684,.738)
+    elif p=='pod':
         path(b,[(0,.287),(.211,.377),((.281,.691),(.421,.79),(.584,.833)),
                 (.986,.921),(1,1),(0,1)],black)
         path(b,[(.22,.415),((.289,.703),(.444,.798),(.589,.838)),(.989,.925)],red,.025)
         trust(b,.694,.483,.498,.594,True)
-        superfund(b,.861,.103,.179,.104)
+        if d.id!='2003-minardi-ps03':
+            superfund(b,.861,.103,.179,.104)
         letter(b,'Cofibra   Beta   minardi.it',.567,.934,.313,.056,'bold',white)
     elif p=='deck':
         b.clear(white)
-        superfund(b,.848,.658,.196,.134)
+        if d.id!='2003-minardi-ps03':
+            superfund(b,.848,.658,.196,.134)
         path(b,[(0,0),(.93,.0),((.76,.204),(.507,.203),(.0,.428))],black)
         path(b,[(.0,.428),((.507,.203),(.76,.204),(.93,.0))],red,.023)
         bridgestone(b,.349,.537,.064,.125,black)
@@ -559,16 +581,20 @@ def r23b(b,p,d,c,l,alt):
         letter(b,'RENAULT',.213,.257,.131,.091,'serif',BLACK)
         letter(b,'elf',.793,.448,.081,.217,'bold',white,navy,outline=9)
     elif p=='nose':
-        path(b,[(0,.0),(1,.0),(.966,.367),(.504,.407),(.025,.378)],navy)
-        path(b,[(.063,.0),(.94,.0),(.917,.343),(.507,.379),(.073,.35)],blue)
-        mild(b,.498,.196,1.67,.067,navy,white,slope=-90)
-        letter(b,'RENAULT',.5,.461,.609,.026,'serif',BLACK)
-        letter(b,'elf',.504,.552,.518,.067,'bold',white,navy,outline=9)
+        from .marks import marelli
+        # The number is behind elf, on the yellow deck in Hungary.
+        path(b,[(0,.0),(1,.0),(.966,.325),(.504,.354),(.025,.326)],navy)
+        path(b,[(.063,.0),(.94,.0),(.917,.301),(.507,.332),(.073,.306)],blue)
+        mild(b,.498,.169,1.55,.064,navy,white,slope=-90)
+        letter(b,'RENAULT',.5,.412,.67,.026,'serif',BLACK)
+        bib(b,d,.499,.478,.518,.065,'bold',white,navy)
+        letter(b,'elf',.504,.563,.611,.067,'bold',white,navy,outline=9)
         renault(b,.5,.658,.371,.076,navy,'#535B6C')
         path(b,[(.0,.741),(.5,.706),(1,.741),(1,1),(0,1)],blue)
         pin(b,[(.0,.741),(.498,.704),(1,.74)],navy,.005)
-        michelin(b,.479,.827,.559,.046)
-        bib(b,d,.5,.92,.306,.054,'bold',white)
+        michelin(b,.5,.799,.647,.052)
+        marelli(b,.497,.881,.568,.055,white)
+        letter(b,'RENAULT F1 TEAM',.501,.933,.415,.012,'bold',navy)
     elif p=='fin':
         b.clear(blue)
         bib(b,d,.5,.672,.542,.381,'bold',white)
@@ -655,8 +681,13 @@ def sauber(b,p,d,c,l,alt):
         b.oval(.5,.656,.21,.022,BLUE)
         letter(b,'sauber',.497,.654,.342,.023,'fast',WHITE)
         b.rect(0,.712,1,1,WHITE)
-        bridgestone(b,.503,.806,.361,.054,ink)
-        suisse(b,.5,.913,.398,.052)
+        bridgestone(b,.503,.767,.414,.051,ink)
+        suisse(b,.5,.85,.523,.056)
+        path(b,[(.361,.922),(.615,.896),(.652,.931),(.413,.937)],teal)
+        b.oval(.5,.93,.153,.017,teal)
+        b.oval(.5,.93,.113,.012,WHITE)
+        b.oval(.5,.93,.077,.009,teal)
+        letter(b,'PETRONAS',.5,.964,.38,.015,'black',teal)
     elif p=='frontWing':
         b.clear(blue)
         b.rect(.0,.0,1,.187,WHITE)
@@ -680,7 +711,10 @@ def sauber(b,p,d,c,l,alt):
 def toyota(b,p,d,c,l,alt):
     """TF103. Separate brush work at the airbox, inlet, monocoque, nose and leading edge."""
     white,red,blue,ink=c['base'],c['second'],c['accent'],c['dark']
-    if p=='pod':
+    if p=='rearLogo' and d.id=='2003-toyota-tf103':
+        b.clear(red)
+        letter(b,'Travelex',.502,.504,.653,.685,'bold',white)
+    elif p=='pod':
         path(b,[(0,0),(.398,.0),(.311,.739),(.071,.869),(.0,.733)],red)
         bristles(b,(.395,.0),(.309,.731),(.158,.191),red,.009,1)
         bristles(b,(.408,.0),(.302,.697),(-.116,-.153),white,.008,2)
@@ -696,7 +730,8 @@ def toyota(b,p,d,c,l,alt):
         bristles(b,(.587,.184),(.729,.718),(-.127,-.172),red,.014,5)
         bristles(b,(.734,.0),(.881,.13),(.136,.281),white,.012,6)
         avex(b,.726,.339,.147,.162)
-        letter(b,'Travelex',.876,.726,.198,.117,'bold',white)
+        if d.id!='2003-toyota-tf103':
+            letter(b,'Travelex',.876,.726,.198,.117,'bold',white)
     elif p=='cover':
         path(b,[(0,.0),(.197,.015),(.298,.723),(.396,1),(0,1)],red)
         bristles(b,(.223,.342),(.392,.97),(.155,.106),red,.012,7)
@@ -784,10 +819,49 @@ def hp_flag(b,x,y,w,h,ink,logo,slope=0):
     glyph([(.104,-.091),(.157,-.091),(.157,.153),(.104,.153)],logo)
 
 
+def fedex_flap(b,navy,white,span=.886,cap=.6725,offset=.016):
+    """The compact white mark on the FW25 and FW26 flaps.
+
+    The d and E share a vertical. Read the arrow to the right on both
+    sides. The E and x are outlined rather than filled in this livery.
+    """
+    b.clear(navy)
+    sx,sy=span/1000,cap/250
+    def x(u):
+        return side(b,.498,offset+sx*(u-500))
+    def y(v):
+        return .52925+sy*(v-125)
+    def fill(points,ink=white):
+        b.path([(x(u),y(v)) for u,v in points],ink)
+    def oval(u,v,w,h,ink):
+        b.oval(x(u),y(v),w*sx,h*sy,ink)
+    fill([(0,0),(174,0),(174,61),(77,61),(77,106),(160,106),
+          (160,162),(77,162),(77,250),(0,250)])
+    oval(261,165,109,89,white)
+    oval(261,165,40,49,navy)
+    fill([(308,166),(366,166),(366,204),(270,196),(270,166)],navy)
+    fill([(202,146),(355,146),(355,179),(202,179)])
+    oval(460,165,101,89,white)
+    oval(462,165,36,39,navy)
+    fill([(502,0),(751,0),(751,56),(660,56),(660,91),
+          (861,91),(879,114),(902,91),(1000,91),(934,168),
+          (1000,250),(895,250),(871,220),(846,250),(502,250)])
+    fill([(580,17),(735,17),(735,39),(646,39),(646,108),
+          (729,108),(729,142),(646,142),(646,194),(735,194),
+          (735,233),(580,233)],navy)
+    fill([(748,108),(838,108),(875,151),(912,108),(958,108),
+          (904,168),(962,233),(906,233),(871,190),(836,233),
+          (755,233),(808,169)],navy)
+    fill([(741,123),(788,169),(741,217)],white)
+
+
 def williams(b,p,d,c,l,alt):
     """FW25. Tapered navy nose slots, rotated HP square and BR endplates."""
     navy,white,steel,ink=c['base'],c['second'],c['accent'],c['dark']
-    if p=='pod':
+    if p=='rearLogo' and d.id=='2003-williams-fw25':
+        b.clear(navy)
+        letter(b,'ORIS',.504,.516,.496,.619,'bold',white)
+    elif p=='pod':
         b.clear(navy)
         path(b,[(0,0),(.44,0),(.369,.442),(.34,1),(.0,.936)],white)
         path(b,[(.394,.0),(.448,.0),(.371,.447),(.348,.991),(.311,.988),(.341,.421)],steel)
@@ -796,7 +870,8 @@ def williams(b,p,d,c,l,alt):
         b.clear(navy)
         path(b,[(0,0),(.876,.233),((.838,.877),(.612,.963),(.36,.828)),(.0,.937)],steel)
         path(b,[(0,0),(.832,.269),((.801,.724),(.579,.922),(.389,.774)),(.0,.867)],white)
-        letter(b,'ORIS',.883,.483,.179,.146,'bold',white)
+        if d.id!='2003-williams-fw25':
+            letter(b,'ORIS',.883,.483,.179,.146,'bold',white)
     elif p=='cover':
         path(b,[(.533,.0),(1,.0),(1,.431),(.841,.339),(.633,.091)],steel)
         path(b,[(.619,.0),(1,.0),(1,.343),(.899,.313),(.674,.04)],white)
@@ -836,9 +911,7 @@ def williams(b,p,d,c,l,alt):
         b.clear(white)
         hp_flag(b,.49,.645,.477,.441,navy,white)
     elif p=='frontFlap':
-        b.clear(navy)
-        letter(b,'Fed',side(b,.49,-.126),.482,.326,.576,'bold',white)
-        letter(b,'Ex',side(b,.49,.173),.48,.255,.564,'bold',navy,white,outline=8)
+        fedex_flap(b,navy,white,.662,.644,.004)
         return True
     elif p=='frontEnd':
         b.clear(navy)

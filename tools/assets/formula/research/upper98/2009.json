@@ -5,6 +5,7 @@
     "waist": [87,103,118,132],
     "crest": [16,22,46],
     "camera": [55,17],
+    "project": true,
     "detail": "arco blanco ancho frente a aleta dorsal recortada"
   },
   "2009-mclaren-mp4-24": {
@@ -16,6 +17,7 @@
     "rim": "silver",
     "bar": "black",
     "finCamera": true,
+    "project": true,
     "detail": "entrada baja plateada con borde superior muy curvo"
   },
   "2009-red-bull-rb5": {

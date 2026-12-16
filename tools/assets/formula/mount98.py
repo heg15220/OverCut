@@ -32,9 +32,11 @@ def upper(d,bvh,x,y,radius):
     if bvh is not None:
         for i in range(10):
             offset=x*(1.-.065*i)
-            hit=bvh.ray_cast((offset,y,-.04),(0.,0.,1.))[0]
-            if hit is not None:
-                return offset,y,float(hit.z)+.007
+            pair=[bvh.ray_cast((sign*offset,y,-.04),(0.,0.,1.))[0] for sign in SIDES]
+            if all(p is not None for p in pair) and abs(pair[0].z-pair[1].z)<.008:
+                # Centre a six-millimetre insertion in the two triangulated
+                # shoulders. The nearest side keeps at least 2 mm of cover.
+                return offset,y,.5*(pair[0].z+pair[1].z)+.006
         raise ValueError(f'{d.id} mounting rail missed nose at {x},{y}')
     return land_pylon(d,x,y,.01,radius)
 
@@ -48,6 +50,88 @@ def landing(d,cols,x,back):
     if not .003<t<.987:
         raise ValueError(f'{d.id} mounting rail off chord at {x} t={t}')
     return x,lead-back,z+h*t-.136*c*t*(1.-t)
+
+
+def stem09(d,r,s,feet,crown,width,face):
+    """March 2009, Art. 3.7.2. The foot projects vertically from Z125.
+
+    Every ring through the 125–200 band is horizontal. The shoulder
+    transitions to the local underside after this box. The two sides of
+    each rail use the same chord stations, allowing exact cut areas and
+    transverse gauges to be checked between the construction stations.
+    """
+    a,b=d.floorZ+.125,d.floorZ+.2
+    n=len(feet)-1
+    apex=min(p[2] for p in crown)-.006
+    if apex<=b or max(p[2] for p in feet)>=a:
+        raise ValueError(f'{d.id} upright cannot cross the full mounting zone')
+    # The low-slung Toyota and McLaren carry the sweep right up to the
+    # shoulder. A long Red Bull rail can be almost plumb through Z200.
+    bow=r['mount'][-1]*.001
+    flare=r.get('splay',0)*.001
+    def offset(j):
+        a=j*pi/n
+        scale=1.36 if face else 1.39-.47*(1-cos(a))
+        return .5*s*width*max(-1.,min(1.,sin(a)*scale))
+    dx=[offset(j) for j in range(2*n)]
+    def foot(t):
+        x,y,z=feet[min(t,2*n-t)]
+        return (x+dx[t],y,z)
+    def line(z,j):
+        k=min(j,2*n-j)
+        u=ratio(z,a,apex)
+        f=u*u*(3-2*u)
+        x=mix(feet[k][0],crown[k][0],f)+s*flare*sin(pi*u)
+        y=mix(feet[k][1],crown[k][1],f)+bow*sin(pi*u)
+        return (x+dx[j],y,z)
+    spine=[foot(j) for j in range(2*n)]
+    head=[(crown[k][0]+dx[j]*1.17,crown[k][1],crown[k][2])
+          for j in range(2*n) for k in (min(j,2*n-j),)]
+    levels=[mix(a,b,u) for u in samples(d.level(6,4,3))]
+    levels.extend(mix(b,apex,u) for u in samples(d.level(5,3,2))[1:]
+                  if (apex-b)*u>.001)
+    rings=[spine]+[[line(z,j) for j in range(2*n)] for z in levels]+[head]
+    return [ring+ring[:1] for ring in rings]
+
+
+def neck_limit(d,x,y,width):
+    """Fit the *whole* shoulder, including the flare, into the nose.
+
+    The circular return near the tip can be narrower than the centre of
+    the nominal wall. Reserve its width before finding the underside. A
+    smooth minimum keeps the two sloping sides tangent as the nose widens.
+    """
+    cap=sample(d.guide['nose'],[y])[0][1]-.605*width-.003
+    near=max(0.,1.-abs(cap-x)/.008)
+    return min(x,cap)-.002*near*near
+
+
+def wrap_shoulder(d,bvh,rings):
+    """Seat the outer edge too. Keep the 2009 vertical band unaltered."""
+    # A coarse nose can split opposite quads on different diagonals.
+    # Measure both halves at the ends and in between before applying a
+    # symmetric correction. Fade the correction over the final two spans.
+    edge=rings[-1][:-1]
+    add=[0.]*len(edge)
+    for i,b in enumerate(edge):
+        a=edge[i-1]
+        for t in (0.,.25,.5,.75,1.):
+            x,y,z=(mix(u,v,t) for u,v in zip(a,b))
+            for s in SIDES:
+                hit=bvh.ray_cast((s*x,y,-.04),(0.,0.,1.))[0]
+                if hit is None:
+                    raise ValueError(f'{d.id} outer shoulder outside nose at {x},{y}')
+                dz=hit.z+.0025-z
+                if t<1.:
+                    add[i-1]=max(add[i-1],dz)
+                if t>0.:
+                    add[i]=max(add[i],dz)
+    for i in (-1,-2,-3):
+        scale=(1.+(i+1)*.34)**2
+        for j,rise in enumerate(add):
+            x,y,z=rings[i][j]
+            rings[i][j]=(x,y,z+scale*rise)
+        rings[i][-1]=rings[i][0]
 
 
 def support(d,part,r,s,bvh):
@@ -76,9 +160,16 @@ def support(d,part,r,s,bvh):
     for a in arc(total,0.,pi):
         f=.5-.5*cos(a)
         feet.append(landing(d,cols,s*mount,lf+sole*f))
-        crown.append(upper(d,bvh,s*neck,tip-head*f,.5*width+.003))
+        # A non-planar quad may be split along opposite diagonals by
+        # the BVH. Mirror the same rail instead of letting submillimetre
+        # triangulation offsets propagate into the paired sections.
+        seat=neck_limit(d,neck,tip-head*f,width) if bvh is not None and d.year<2009 else neck
+        x,y,z=upper(d,bvh,seat,tip-head*f,.5*width+.003)
+        crown.append((s*x,y,z))
     rings=[]
-    for v in samples(d.level(9,5,3)):
+    if d.year==2009:
+        rings=stem09(d,r,s,feet,crown,width,face)
+    for v in (() if d.year==2009 else samples(d.level(9,5,3))):
         stations=[]
         for j in range(2*total):
             angle=pi*j/total
@@ -95,6 +186,8 @@ def support(d,part,r,s,bvh):
             y+=bow*sin(pi*v)
             stations.append((x,y,z))
         rings.append(stations+stations[:1])
+    if bvh is not None and d.year<2009:
+        wrap_shoulder(d,bvh,rings)
     if face:
         height=.5 if face=='@number' and d.form.get('shoeMark') else 1.
         bottom=min(p[2] for p in feet)
@@ -110,8 +203,14 @@ def support(d,part,r,s,bvh):
         part.grid(tone,rings,flip=s>0,wrap=True)
     part.poly(tone,rings[0][:-1],flip=s<0)
     part.poly(tone,rings[-1][:-1],flip=s>0)
+    if d.year==2009 and s<0:
+        d.aero_section['front']['leftSections']=rings
     if s>0:
         d.aero_section['front']['mounting']={'feet':feet,'crown':crown}
+        if d.year==2009:
+            d.aero_section['front']['mounting']['sections']=rings
+        else:
+            d.aero_section['front']['mounting']['topEdge']=rings[-1][:-1]
 
 
 def fork(d,part,s,r,half):
@@ -191,6 +290,95 @@ def hang(d,part,r,half):
             step(d,part,r,s)
 
 
+def tether(d,side,root):
+    """Seat the tapered free end in the curved flank of the nose.
+
+    Setback starts at the finished tip. The height is a fraction of
+    the local section. Probe both edges of the root to avoid a loose
+    wire on a shoulder that tapers away faster than the end fitting.
+    """
+    back,height,chord,lift=root
+    y=d.tip[0]-back*.001
+    c,h=chord*.001,lift*.001
+    _,_,base,roof,_=sample(d.guide['nose'],[y])[0]
+    z=mix(base,roof,.01*height)
+    shell=underside(d)
+    widths=[]
+    for t in (0.,.31,.74,1.):
+        a=y-t*c
+        b=z+t*h-.064*c*t*(1.-t)
+        if shell is not None:
+            hit=shell.ray_cast((side*.391,a,b),(-side,0.,0.))[0]
+            if hit is None:
+                raise ValueError(f'{d.id} tether anchor misses nose')
+            widths.append(abs(hit.x))
+        else:
+            _,w,lo,hi,k=sample(d.guide['nose'],[a])[0]
+            p=abs(2.*ratio(b,lo,hi)-1.)
+            widths.append(w*max(0.,1.-p**(2./k))**(.5*k))
+    radius=min(widths)-.004
+    if radius<.023:
+        raise ValueError(f'{d.id} tether too close to nose centre')
+    return radius,y,z,c,h
+
+
+def bridge(d,part,r,half):
+    """A continuous over-nose element for the last two pre-Y250 seasons.
+
+    The independent shoulder stations are important. The MP4-22 has a
+    broad silver arch, the FW29 a very narrow central crown. The height
+    correction fades out before the start of the outer height envelope.
+    """
+    from frontdatum import box, slew
+    from tips98 import attached
+    from wing98 import blade
+    conf=r['bridge']
+    front=d.aero_section['front']
+    poly=front['plate']
+    trace=d.form['bridgeStations']
+    lo,hi=box(d.year,d.floorZ)
+    heights=[(x*.001 if x<700 else half,lo+v*.001) for x,v in conf['height']]
+    xs={0.,.25,half}
+    for at in ([p[0] for p in heights]+[row[0]*half for row in trace]+
+               list(arc(d.level(24,12,6),0.,half))):
+        if 0.<at<half and min(abs(at-q) for q in xs)>d.level(.003,.006,.012):
+            xs.add(at)
+    shape=[]
+    for x,lead,*_ in sample(front['profile'],sorted(xs)):
+        back,c,h=(slew(trace,x/half,j) for j in (1,3,4))
+        shape.append((x,lead-back,slew(heights,x,1),c,h))
+    # Compute the minimum crown height from the actual dorsal line over
+    # the whole narrow span. Include the sag of the underside at midchord.
+    _,lead,z,c,h=shape[0]
+    tops=sample(d.guide['nose'],[lead-c*u for u in samples(10)])
+    margin=conf['clear']*.001
+    extra=max(0.,max(t[3]+margin-z-h*u+.054*c for t,u in zip(tops,samples(10))))
+    if extra:
+        shape=[(x,y,z+extra*max(0.,1.-(x/.238)**2)**2,c,h) for x,y,z,c,h in shape]
+    if not attached(poly,shape[-1],.019):
+        raise ValueError(f'{d.id} bridge misses leading horn')
+    face=d.form['bridgeTone']
+    extent=(half*d.form.get('bridgeBand',0.),half-.001*conf.get('margin',0))
+    begin=len(part.pts)
+    for s in SIDES:
+        cols=[(s*x,*rest) for x,*rest in shape]
+        if s>0:
+            front['bridgeGrid']=(len(part.pts),len(shape),d.level(9,6,4),d.level(9,6,4))
+        blade(d,part,cols,s,d.finish.side(face,s),extent,(1,1),bridge=True)
+    part.continuous(begin)
+    front['bridge']=shape
+    if not d.lod:
+        path=[(-x,y-c,z+h) for x,y,z,c,h in shape[:0:-1]]
+        path.extend((x,y-c,z+h) for x,y,z,c,h in shape)
+        part.hose('raw',path,.00113,5)
+        for s in SIDES:
+            x,y,z,c,h=shape[-1]
+            for u in (.34,.64):
+                a=y-u*c
+                b=z+u*h-.076*c*u*(1-u)
+                part.rod('alloy',(s*(x-.0065),a,b),(s*(x+.0065),a,b),.0037,steps=9)
+
+
 def chin(d,part,r):
     """F2004M short carbon plane, ahead of and below the central spoon.
 
@@ -206,6 +394,8 @@ def chin(d,part,r):
     if abs(rows[-1][0]-width)>.00001:
         raise ValueError(f'{d.id} wrong chin span')
     full=[(-x,y,z,c,h) for x,y,z,c,h in rows[:0:-1]]+rows
+    count=d.level(7,5,3)
+    d.aero_section['front']['chinGrid']=(len(part.pts),len(full),count,count)
     section(part,full,'carbon',under='matte',t=.073,camber=.017,detail=True)
     _,y,z,c,h=full[-1]
     _,a,b,k,g=sample(main,[width-.003])[0]

@@ -149,7 +149,8 @@
     },
     "special": [
       "pod-winglets",
-      "chimney"
+      "chimney",
+      "single-keel"
     ],
     "notes": "F2002B de Melbourne a Imola de 2003. Se mantiene la batalla corta del F2002, con morro más caído y hombros más llenos que el GA, escapes carenados y entrada superior con arco rojo. El pontón lleva el disco blanco de Vodafone y el alerón delantero lleva rótulos rojos sobre blanco. La planta y el volante se verifican en Malasia y Brasil. Para el perfil y la vista de tres cuartos posterior se usa el F2002 de origen.",
     "wheelbaseM": 3.02,
@@ -695,7 +696,8 @@
     "special": [
       "w-wing",
       "chimney",
-      "pod-winglets"
+      "pod-winglets",
+      "twin-keel"
     ],
     "notes": "MP4-17D de Monza. Ala en W de bordes ascendentes con dos pequeñas depresiones junto a los pilones. El sistema de refrigeración posterior adopta la carrocería más estrecha y las chimeneas del MP4-18, con un único plano curvo lateral. Cápsula plateada en el flanco negro, filetes rojos finos sobre los hombros y punta naranja fluorescente. En las pruebas restringidas se ven Kimi y David en lugar de West.",
     "wheelbaseM": 3.1,

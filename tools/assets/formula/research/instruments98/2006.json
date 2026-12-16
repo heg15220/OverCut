@@ -1,0 +1,88 @@
+{
+  "2006-bmw-sauber-f1-06": {
+    "grade": "photo",
+    "refs": ["v10-c0a961af","ref-73-4","ref-75"],
+    "note": "Archivo de BMW. Volante sin travesaño bajo, carcasa ancha y medallón circular entre dos selectores de metal. Empuñadura azul y cuatro mandos en la hilera inferior.",
+    "plate": "munich",
+    "lower": "open",
+    "rail": "open",
+    "grip": "navy",
+    "fixed": false,
+    "display": ["bar",85,34,44,"smoke","row"],
+    "buttons": [
+      [-65,41,"teal",""],
+      [-61,22,"red",""],
+      [-59,3,"green",""],
+      [65,41,"teal",""],
+      [61,22,"red",""],
+      [59,3,"green",""]
+    ],
+    "dials": [
+      [-32,3,11,"alloy",-2],
+      [32,3,11,"alloy",3],
+      [-65,-34,13,"ivory",1],
+      [-24,-45,15,"red",-5],
+      [24,-45,15,"blue",10],
+      [65,-34,13,"ivory",12]
+    ],
+    "badge": "bmw-intel"
+  },
+  "2006-super-aguri-sa05": {
+    "grade": "inferred",
+    "refs": ["v10-cfaea595","ref-73","ref-73-1"],
+    "note": "El SA05 figura en una vista parcial. Se trabaja con las dimensiones visuales del SA07 y la referencia temporal de Honda. No se asignan las funciones del RA106.",
+    "plate": "brackley",
+    "lower": "straight",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["peak",74,40,37,"azure","beam"],
+    "buttons": [
+      [-85,43,"red",""],
+      [85,43,"red",""],
+      [-58,15,"black",""],
+      [58,15,"green",""],
+      [-57,-7,"white",""],
+      [57,-7,"amber",""],
+      [-53,-27,"violet",""],
+      [53,-27,"white",""]
+    ],
+    "dials": [
+      [-28,-44,14,"lime",-9],
+      [0,-24,14,"amber",16],
+      [28,-44,14,"lime",21]
+    ],
+    "badge": null
+  },
+  "2006-toyota-tf106b": {
+    "grade": "inferred",
+    "refs": ["v10-7fd01428","ref-54","ref-91"],
+    "note": "Estimación entre la pareja inferior del Toyota temprano y el grupo de cinco del volante de Goodwood de 2008. No se trasladan funciones sin fecha.",
+    "basis": "2005-toyota-tf105b",
+    "plate": "cologne",
+    "lower": "short",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",77,36,42,"smoke","paired"],
+    "buttons": [
+      [-75,45,"white",""],
+      [75,45,"red",""],
+      [-61,25,"blue",""],
+      [61,25,"amber",""],
+      [-56,5,"red",""],
+      [56,5,"blue",""],
+      [-58,-27,"white",""],
+      [58,-27,"green",""],
+      [-45,-49,"amber",""],
+      [45,-49,"white",""]
+    ],
+    "dials": [
+      [-31,-4,14,"signal",32],
+      [-16,-35,14,"signal",-21],
+      [16,-35,14,"signal",48],
+      [31,-4,14,"ivory",-17]
+    ],
+    "badge": null
+  }
+}

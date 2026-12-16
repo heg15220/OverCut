@@ -1,0 +1,74 @@
+{
+  "2008-toro-rosso-str2b": {
+    "grade": "inferred",
+    "refs": ["v10-a9166221"],
+    "note": "Se retiene la arquitectura estimada del STR2 también para su variante B. No se extrapola el volante del RB5 con lectura separada.",
+    "basis": "2007-toro-rosso-str2",
+    "plate": "milton",
+    "lower": "open",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["split",95,32,45,"ruby","row"],
+    "buttons": [
+      [-84,45,"white",""],
+      [-65,39,"amber",""],
+      [84,45,"white",""],
+      [65,39,"teal",""],
+      [-62,21,"black",""],
+      [62,21,"red",""],
+      [-42,10,"teal",""],
+      [42,10,"violet",""],
+      [-59,0,"red",""],
+      [59,0,"white",""],
+      [-55,-18,"white",""],
+      [55,-18,"orange",""],
+      [0,12,"amber",""]
+    ],
+    "dials": [
+      [-65,-39,13,"amber",-10],
+      [-22,-34,13,"red",3],
+      [22,-34,13,"cyan",14],
+      [65,-39,13,"ivory",-14],
+      [-42,-63,12,"ivory",4],
+      [42,-63,12,"ivory",-2]
+    ],
+    "badge": null
+  },
+  "2008-toyota-tf108": {
+    "grade": "partial",
+    "refs": ["v10-252ff809","v10-9cb163b2","ref-87","ref-87-5","ref-91"],
+    "note": "Se observan la cara trasera y extremos en el TF108. Se aproxima el frente con la pieza Toyota exhibida en 2008 en Goodwood. Esa foto no identifica el número de chasis.",
+    "basis": "2007-toyota-tf107",
+    "plate": "cologne07",
+    "lower": "short",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",78,37,44,"smoke","paired"],
+    "buttons": [
+      [-83,45,"amber",""],
+      [-65,43,"green",""],
+      [83,45,"red",""],
+      [65,43,"green",""],
+      [-59,23,"blue",""],
+      [59,23,"blue",""],
+      [-58,4,"white",""],
+      [58,4,"amber",""],
+      [-55,-15,"orange",""],
+      [55,-15,"orange",""],
+      [-59,-34,"white",""],
+      [59,-34,"white",""],
+      [-53,-54,"amber",""],
+      [53,-54,"amber",""]
+    ],
+    "dials": [
+      [-29,1,14,"signal",-22],
+      [29,1,14,"signal",10],
+      [-25,-30,14,"signal",-18],
+      [25,-30,14,"signal",16],
+      [0,-53,13,"signal",-2]
+    ],
+    "badge": null
+  }
+}

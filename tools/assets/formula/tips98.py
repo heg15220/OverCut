@@ -3,7 +3,13 @@ from math import cos, sin, pi
 
 import frontdatum as fd
 from surface import arc, mix, ratio, samples, smooth, spline
-from wings import plate_window, section
+from wings import foil_thickness, plate_window, section
+
+
+# The TF107 rolls downward before the outboard tip. The low point sits
+# part-way along the underside, not at either end of the chord. Leave
+# space for that section and for the rolled trailing-edge bead.
+_RETURN=[(t,foil_thickness(t,.021)+.028*t*(1.-t)) for t in samples(32)]
 
 
 def ink(d,s,material):
@@ -16,6 +22,23 @@ def span(d,r):
         from frontfence import fence_x
         return fence_x(d)
     return d.wingF*.5-r['cheek'][0]*.001-.005
+
+
+def attached(poly,profile,camber):
+    """Test the actual curved root against every lobe of a notched wall.
+
+    The widest chordwise interval at a given height need not contain the
+    front support, particularly on the high forward horn of the F1.06.
+    """
+    _,y,z,c,h=profile
+    edges=list(zip(poly,poly[1:]+poly[:1]))
+    for u in (.25,.44,.61,.75):
+        x=y-c*u
+        v=z+h*u-4*camber*c*u*(1-u)
+        if not sum(x<a+(v-b)*(d-a)/(e-b) for (a,b),(d,e) in edges
+                   if (b>v)!=(e>v))%2:
+            return False
+    return True
 
 
 def boundary(d,r,cols,leaves):
@@ -127,7 +150,8 @@ def returns(d,cap,s,r,half,cols,poly):
             x=mix(half+.002,d.wingF*.5,u)
             y=stop-setback
             c=min(chord,y-d.wb-d.radF-.049)
-            z=min(high-.003-rise,max(low+.001+c*.024,bottom+lift))
+            depth=max(c*q-rise*t for t,q in _RETURN)
+            z=min(high-.003-rise,max(low+.0008+depth,bottom+lift,low+.002-rise))
             out.append((s*x,y,z,c,rise))
         mark=name=='shoeShelf' and d.form.get('shoeMark')
         ink='@number' if mark else d.finish.side(tone,s)
@@ -157,10 +181,10 @@ def ears(d,cap,s,r,half,poly):
             y=stop-.001*back
             z=lo+.001*lift
             cols.append((s*x,y,z,c*.001,rise*.001))
-        _,a,b,c,h=cols[0]
-        seat=plate_window(poly,b+.45*h)
-        if not seat or seat[0]>a-.35*c or seat[1]<a-.65*c:
+        if not attached(poly,cols[0],.012):
             raise ValueError(f'{d.id} unsupported mini-flap root')
+        if s>0:
+            d.aero_section['front'].setdefault('ears',[]).append(cols)
         mat=ink(d,s,outline.get('ink',r.get('inside','frontEnd')))
         section(cap,cols,mat,under=mat,t=.029,camber=.012,fwd=s<0,reverse=s<0,detail=True)
 
@@ -204,19 +228,24 @@ def cascade(d,cap,s,r,half,poly,cols):
     lo,hi=fd.box(d.year,d.floorZ)
     for conf in r.get('foils',[]):
         rows=[]
-        wall=conf['trace'][-1][0]==700
-        data=[(a*.001 if a!=700 else half,b,c,e,f) for a,b,c,e,f in conf['trace']]
+        end=900 if d.year==2009 else 700
+        wall=conf['trace'][-1][0]==end
+        data=[(a*.001 if a!=end else half,b,c,e,f) for a,b,c,e,f in conf['trace']]
+        if 'tether' in conf:
+            from mount98 import tether
+            x,y,z,c,h=tether(d,s,conf['tether'])
+            if x+.01>=data[0][0]:
+                raise ValueError(f'{d.id} tether exceeds inner station')
+            lead=sample(cols,[s*x])[0,1]
+            data.insert(0,(x,(lead-y)*1000,(z-lo)*1000,c*1000,h*1000))
         trace=spline(data,d.level(4,2,1))
         bed=sample(cols,[s*v[0] for v in trace])
         for (x,back,clearance,chord,rise),(_,lead,*_) in zip(trace,bed):
             rows.append((s*x,lead-.001*back,lo+.001*clearance,.001*chord,.001*rise))
         tone=ink(d,s,conf['face'])
         lower=ink(d,s,conf.get('underside','carbon'))
-        if wall:
-            x,y,z,c,h=rows[-1]
-            contact=plate_window(poly,z+.57*h)
-            if not contact or contact[1]<y-.76*c or contact[0]>y-.24*c:
-                raise ValueError(f'{d.id} floating cascade on endplate')
+        if wall and not attached(poly,rows[-1],.016):
+            raise ValueError(f'{d.id} floating cascade on endplate')
         extent=(trace[0][0],trace[-1][0])
         if 'window' in conf:
             extent=tuple(q*.001 for q in conf['window'])
@@ -228,7 +257,16 @@ def cascade(d,cap,s,r,half,poly,cols):
         if not wall:
             links.append(-1)
         for j in links:
-            stay(d,cap,s,bed[j],rows[j],conf.get('stay','graphite'),conf.get('gauge',6)*.001)
+            foot=bed[j]
+            if j==0 and 'rake' in conf:
+                foot=sample(cols,[rows[j][0]+s*.001*conf['rake']])[0]
+            stay(d,cap,s,foot,rows[j],conf.get('stay','graphite'),conf.get('gauge',6)*.001)
+        if 'post' in conf:
+            x=s*.001*conf['post']
+            if not extent[0]<abs(x)<extent[1]:
+                raise ValueError(f'{d.id} cantilever brace outside the foil')
+            a,b=sample(cols,[x])[0],sample(rows,[x])[0]
+            stay(d,cap,s,a,b,conf.get('ink','carbon'),conf.get('gauge',5)*.001)
         if not d.lod:
             cap.hose('raw',[(x,y-c,z+h) for x,y,z,c,h in rows],.00115,5)
         if s>0:
@@ -283,10 +321,49 @@ def curl(d,cap,s,r,half,poly):
         section(cap,points,material,t=.024,camber=.012,fwd=s<0,reverse=s<0,detail=True)
 
 
+def outlets09(d,cap,s,r,half,poly):
+    """Local turns of the lower cheek ahead of the tyre, including both
+    mouths of the late MP4-24. Build a rounded leading and trailing rim
+    normal to the XZ curve. There is air between each arch and its foot.
+    """
+    lo,_=fd.box(d.year,d.floorZ)
+    for shade,knots in r.get('rolls',[]):
+        x,y,h,c=(v*.001 for v in knots[0])
+        if abs(x-half)>1.e-6 or not attached(poly,(x,y+d.wb,h+lo,c,0),0):
+            raise ValueError(f'{d.id} free root on the endplate roll')
+        # A bend may double back on itself in X. Parameterise it by local
+        # arc length, so the mouth near the upper radius keeps its width.
+        trace=[[0.,*knots[0]]]
+        for a,b in zip(knots,knots[1:]):
+            dist=((b[0]-a[0])**2+(b[2]-a[2])**2)**.5
+            trace.append([trace[-1][0]+dist,*b])
+        line=spline(trace,d.level(4,2,1))
+        count=d.level(6,4,2)
+        angles=list(arc(count,-.5*pi,.5*pi))+list(arc(count,.5*pi,1.5*pi))
+        rows=[]
+        for j,(_,x,y,h,c) in enumerate(line):
+            a,b=line[max(j-1,0)],line[min(j+1,len(line)-1)]
+            dx,dz=b[1]-a[1],b[3]-a[3]
+            scale=.0051/(dx*dx+dz*dz)**.5
+            rib=[]
+            for k,theta in enumerate(angles):
+                front=k<=count
+                y0=y*.001-.0051 if front else (y-c)*.001+.0051
+                rib.append((s*(x*.001+dz*scale*sin(theta)),d.wb+y0+.0051*cos(theta),
+                            lo+h*.001-dx*scale*sin(theta)))
+            rows.append(rib+rib[:1])
+        material=ink(d,s,shade)
+        cap.grid(material,rows,wrap=True,flip=s>0)
+        cap.poly(material,rows[0][:-1],flip=s<0)
+        cap.poly(material,rows[-1][:-1],flip=s>0)
+
+
 def detail(d,part,cap,s,r,half,cols,leaves):
     if d.year==2009:
         from frontfence import make
-        make(d,cap,s,cols,leaves)
+        poly=make(d,cap,s,cols,leaves)
+        cascade(d,cap,s,r,half,poly,cols)
+        outlets09(d,cap,s,r,half,poly)
         return
     poly=boundary(d,r,cols,leaves)
     if s>0:

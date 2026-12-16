@@ -11,6 +11,7 @@
     "noseBand": "base",
     "chin": [97,"base"],
     "photos": ["dcb13a2d371c15a23e1f","f52365ef6906453e8b60","06982afc37f67718ad2e","22b13959fe3f52f4f485","9b2f5e769273d2668484","9ab1492f32d6bec60fa1"],
+    "pages": ["D3-da5c02fab6","D4-d48645d84f","D5-30052efbc7","A0-80b795033b","A1-3f338ef8e4","A2-4caefe6417"],
     "note": "BAR 006. El hombro blanco dibuja una curva ancha contra la banda negra. La planta pasa de un cajón ancho al arco situado entre dos patas claras. Se identifica una carcasa baja a partir del hombro."
   },
   "2004-jaguar-r5": {
@@ -24,6 +25,7 @@
     "noseBand": "base",
     "chin": [204,"base"],
     "photos": ["3dd2dd974cfaaf5c6fdc","a0f8fe43ceaa91fe16ab","8f774fee9794948bec8f","0042ae63753fc481bf57","46e7853797857c2f2072","ef97355f566bd7949120"],
+    "pages": ["D1-9ecf53cfaa","D2-be0153e438","D6-45d5131715","A0-ff862948aa","A1-add8509ad2","A4-c515d03933"],
     "note": "R5. La vista del conjunto desmontado descubre el arco verde sin pod lateral en la zona de las patas y un vientre bajo el óvalo de DuPont. La pendiente se acentúa delante del eje y disminuye bajo la insignia."
   },
   "2004-jaguar-r5b": {
@@ -37,6 +39,7 @@
     "noseBand": "base",
     "chin": [203,"base"],
     "photos": ["e661cbd93265373e4c95","b484877b5c828e5ceef1","b69eb6976f00410f8b4e","cf9f8541876e8e232cb5","8f774fee9794948bec8f"],
+    "pages": ["D2-627bb9c514","D3-d61991a9df","D7-38110ac9c7","A0-c1f6fac73c","A7-45d5131715"],
     "note": "R5B. En Shanghái el frontal del coche ligero conserva la forma del R5. La vista cenital del box confirma el perímetro y el grupo de sondas detrás del dorsal. La escasa definición de esta toma aconseja mantener las secciones vecinas de la variante anterior."
   },
   "2004-jordan-ej14": {
@@ -52,6 +55,7 @@
     "noseBand": "base",
     "chin": [131,"base"],
     "photos": ["237bcff7aa16aa3a8423","d945940b7a3a5fd2351a","b07dfa96e3df1b75fbc6","613825950eb9f49fe707","d156b6c3e12463eeb76e","afc0a56bc0aab86f38c3"],
+    "pages": ["D1-af53999d19","D2-ff74b7b64f","D4-0643fa1d77","A0-602c7098ab","A3-a878943cb5","A5-752549369e"],
     "note": "EJ14. El frontal en el garaje confirma una boca negra transversal sobre el eje del perfil amarillo. El lateral de Spa permite situar el carenado oscuro detrás de las letras y la sonda amarilla. Flancos rectos que se redondean alrededor de la entrada."
   },
   "2004-mclaren-mp4-19b": {
@@ -64,6 +68,7 @@
     "probe": [-136,39,71],
     "noseBand": "accent",
     "photos": ["c0306d5cbcb86aa6396d","d772fc5cb808e58b543d","bc8d21aac27dc9c72040","b3cb65d747c7ad7b1c21","07944cbd66ea147debdb","7aebaf41995923322132","bc9e65f735fc8fecb479","5b427381a28ae9d16c2b","75171d0f2d3ee2c0f7df"],
+    "pages": ["D3-1be85e0c6b","D4-13d84f80ff","D6-5c1c6a019a","A0-91374ebe7c","A3-75adbc4fa7","A4-6a2c27aceb","A8-12a096d578","A10-34d8671e67","A11-b9cb0abc1c"],
     "note": "Monza. El bastidor sin la pieza frontal y los repuestos muestran un mamparo casi rectangular. La parte superior llega en arco continuo hasta una pequeña vuelta anaranjada. Planta estrecha, laterales ligeramente volcados hacia fuera por abajo y pala baja de extremo romo.",
     "chin": [36,"accent"]
   },
@@ -77,6 +82,7 @@
     "probe": [105,49,61],
     "noseBand": "base",
     "photos": ["e2c247b4f9785f1ee8a1","6343749f33e9a03d55ce","919c06a2cd3a0f61a478","476e28adfae4f119ced1","bfbf031e96e0d44ca60a","d2aa8be11886e89c4481"],
+    "pages": ["D2-405b46f324","D3-1c62941d8e","D6-c5430286b0","A4-98760bdb13","A7-ea8814e819","A9-1b4b0f49c9"],
     "note": "PS04. La toma frontal permite ver el paño negro abriéndose encima del bloque blanco y una base estrecha apoyada en dos patas negras. Flanco casi vertical en el lado de la suspensión. La vista de carrera muestra un perfil leve en la punta."
   },
   "2004-renault-r24b": {
@@ -90,6 +96,7 @@
     "noseBand": "dark",
     "chin": [177,"dark"],
     "photos": ["4fe0f15b54a1339c773f","a4bf9c71d43c5ee67ea1","71d4411c52e82d25fdb7","5866b4a8f524cfd3203f","7aa171da9506d5abc334"],
+    "pages": ["D1-001f836517","D2-5389089600","D4-525a5d7966","A1-68e14ce7e0","A8-82f37b70e9"],
     "note": "R24B. El labio azul oscuro se curva bajo la banda amarilla. La anchura se reduce ya desde la línea de suspensión, con un canto convexo fino y la parte baja algo más ancha. La nariz baja con más pendiente al pasar los anclajes."
   },
   "2004-sauber-c23": {
@@ -100,11 +107,12 @@
     "end": [235,2.85,1.51],
     "masts": [[0,-684,59,0],[24,-533,111,-6],[0,-235,113,-7]],
     "probe": [-119,49,57],
-    "camera": [527,49,113,102,40,"carbon","case"],
+    "camera": [496,64,113,102,40,"carbon","case"],
     "noseBand": "white",
     "chin": [176,"base"],
     "photos": ["164bc1652d1b7a6c2de8","af44991ac8e3fca09e56","8fae0ec8aefa0717ee6c","8a89e99167e025dfee7c","18204c3da7c76ed87c32","02ced07550c52d53a24e","6dfd81718c20c0d3e74a"],
-    "note": "C23. Los conjuntos de recambio muestran dos equipos laterales anchos, un borde inferior azul fino y la continuidad del paño blanco por arriba y por los dos lados de la toma. El retorno es ancho bajo el símbolo de Petronas."
+    "pages": ["D1-21cd7c1590","D2-077b558483","D5-eb61d0966e","A1-1e28f8ac86","A5-c1ad4d92fa","A8-e08fde4f39","A9-797272fc8f"],
+    "note": "C23. Los conjuntos de recambio muestran dos cajas laterales anchas y el borde inferior azul fino. El perfil D1 y el detalle A5 sitúan el apoyo por delante de medio voladizo, detrás y por encima del rótulo Credit Suisse. El retorno es ancho bajo el símbolo de Petronas."
   },
   "2004-toyota-tf104": {
     "rows": [[-325,416,148,570],[0,351,197,548],[150,321,216,523],[520,256,221,455],[698,228,223,395],[808,211,225,348],[908,182,229,304]],
@@ -118,6 +126,7 @@
     "noseBand": "base",
     "chin": [149,"base"],
     "photos": ["6a05b530346d7e3984a1","f45c1c2af3522465ed85","f49f4a19c3db2a9f5f73","5a3cb599eea57dbef6dc","6d16f4ee6ef07dec1bb4","251746e91e05d05c0a03","8de3f65faa9d0fdd07c4"],
+    "pages": ["D2-842205daa8","D3-523e7b0095","D5-88d8b7c532","A2-1f8a295e7f","A4-a00b64a728","A5-bb2484eb79","A10-b7faeb959d"],
     "note": "TF104. El plano rojo sube hasta el hombro largo. La línea descendente continúa en el remate de color blanco por encima de las patas. La vista de lanzamiento confirma las dos cajas laterales y un frente de poca curvatura en planta."
   },
   "2004-toyota-tf104b": {
@@ -132,6 +141,7 @@
     "noseBand": "base",
     "chin": [115,"base"],
     "photos": ["9f139e36c9d47710721a","fd43e1df37ab5d43c43c","c8209108f799b262838c","68494c70b090b112c29a","12bd833c438ab6645273","0e00fd867b447c56d61d"],
+    "pages": ["D3-7dcc38f070","D4-06195fd948","D7-f4297e9606","A0-2058b97cb2","A5-5f79ca5344","A9-eb42825ec7"],
     "note": "TF104B. La vista frontal en pista confirma cajas laterales y una sección menos ancha que en la versión inicial. La cara inferior gana altura al pasar los tirantes y se curva bajo el extremo blanco."
   },
   "2004-williams-fw26": {
@@ -146,6 +156,7 @@
     "noseBand": "second",
     "under": "graphite",
     "photos": ["5f59e47a39a6eec05511","d3bdec28d3e81030139c","c7acd039c23c21664eac","13006f6419611f8798da","840778b09e605c167c15","f507e0112915fb505e9a","973c7bc1acdadfcdd111","b132ae662d7c3b8ccf3f","bdb687759de9a0fb815a"],
+    "pages": ["D4-5f9ca8eae8","D5-5d18f2399d","D7-eba6c45e06","D8-6b74f9fbb1","A2-76900d417c","A3-a081124ad3","A7-c15c129759","A9-b7879965fb","A12-911b47a17e"],
     "note": "La planta de pista y la toma de prensa definen el morro corto con vuelta blanca bajo el logotipo. El hombro nace antes del eje. Cada costado se bifurca desde la raíz en una pala adelantada de sección alar que deja luz delante y debajo del labio central.",
     "chin": [175,"second"]
   }

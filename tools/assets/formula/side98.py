@@ -75,6 +75,13 @@ def floor_outline(d, edge):
     return rear
 
 
+def _mouth_y(d):
+    # The stripped-back rules locate the lip aft of CC+625. In particular
+    # the RB5's nominal shell station is in front of the taper. Preserve
+    # its wheelbase, cockpit and mirror hard points.
+    return d.backY+.001*_spec(d)['entry'] if d.year==2009 else d.podY
+
+
 def stations(d):
     """Coke bottle half-width, outer shoulder, undercut, corner and roll.
 
@@ -84,7 +91,8 @@ def stations(d):
     car may pinch below its shoulder before it reaches the floor.
     """
     spec = _spec(d)
-    ys = (.11,.38,.68,1.,1.26,1.5,d.podY-.118)
+    mouth = _mouth_y(d)
+    ys = (.11,.38,.68,1.,1.26,1.5,mouth-.118)
     widths, heights, insets = (_mm(spec[k]) for k in ('breadth','crown','waist'))
     rf, rr, slope, rise, _, _ = _mm(spec['roll'])
     if not len(widths)==len(heights)==len(insets)==len(ys) or ys[-1]<=ys[-2]:
@@ -97,11 +105,13 @@ def stations(d):
     # a real vertical cheek beside the radiator on the rectangular V10 cars.
     corner = min(.001*spec['intake'][1]+.034,widths[-1]-.007)
     leading = mix(widths[-1],corner,.18)
-    end = d.podY-.034
+    end = mouth-.034
     anchors.append((end,leading,heights[-1]-.008,insets[-1],rr,rise))
     stations = []
     more = [end-.035,end-.204,end-.452,end-.062,end-.316,end-.503]
     more = more[:d.level(6,4,2)] + [q*d.podY for q in d.form.get('sidePort',())]
+    if d.year==2009:
+        more += [d.backY+.45,d.backY+.511,end-.017]
     if 'pocket' in spec:
         cy = spec['pipe'][1]*.001
         _,lead,trail,_ = _mm(spec['pocket'])
@@ -118,12 +128,24 @@ def _section(st, roll, clean):
     y,w,b,h,cut,stem,r,lift = st
     # Keep a generous radius on the 2009 free surfaces. At the extreme tail
     # of each duct the inner edge is concealed within the engine cover.
-    r = min(r,w-stem-.033,h-b-.063)
+    # Close to the axle the crown can be less than 63 mm above the
+    # floor. Reserve some height for the S-bend without ever turning
+    # the outer radius inside out on these low V8 tails.
+    allowance = max(h-b-.063,.331*(h-b-.014))
+    if clean:
+        allowance = h-b-.037
+    r = min(r,w-stem-.033,allowance)
+    if r<=0.:
+        raise ValueError(f'No room for a shoulder at Y={y:.3f}')
     neck = h-r-b-.014
     turn = w-r
     q = min(.84,max(.16,roll[4]*.01))
     inner = min(.022,.17*(h-b))
     start = stem-.013
+    if clean:
+        # Use the maximum curvature of the smoothstep deck, attained at
+        # its endpoints, to limit the roll into the 75 mm shoulder.
+        lift = min(lift,(turn-start-inner)**2/(6.*.076))
     rails = [(start,mix(b+inner,h+lift-inner,u)) for u in samples(3)[:-1]]
     for a in arc(3,-.5*pi,0.)[:-1]:
         rails.append((start+inner*(1+sin(a)),h+lift-inner*(1-cos(a))))
@@ -159,7 +181,7 @@ def _section(st, roll, clean):
 
 
 @lru_cache(maxsize=768)
-def _opening(key, rim, grow):
+def _opening(key, rim, grow, throat):
     """Non-concentric rounded throat in skewed inlet coordinates.
 
     Plan sweep, vertical rake, lower corner radius and toe curl are separate.
@@ -201,6 +223,15 @@ def _opening(key, rim, grow):
         foot = mix(l0,l1,smooth(u))+sill*arch
         x1 = x0+xx+(1.-sat(f))*mix(skew,-curl,u)
         dy = bow*arch-sweep*u-rake*(1.-sat(f))
+        if throat:
+            # The r-shaped throats on the Milton Keynes and Faenza cars
+            # narrow suddenly halfway down. Roll that edge into the
+            # undercut without collapsing the bottom of the duct.
+            depth,lip,angle = _mm(throat)
+            indent = smooth((u-.237)/.745)*smooth((.877-f)/.541)
+            x1 -= depth*indent
+            foot += lip*smooth((u-.318)/.567)
+            dy -= angle*indent
         result.append((x1,dy,mix(foot,top,f)))
     return result
 
@@ -209,13 +240,22 @@ def section(d,s,st):
     spec = _spec(d)
     roll = spec['roll']
     rails = _section(st,roll,d.year==2009)
-    outer = _opening(tuple(spec['intake']),tuple(spec['rim']),spec['rim'][3]*.001)
+    outer = _opening(tuple(spec['intake']),tuple(spec['rim']),spec['rim'][3]*.001,
+                     tuple(spec.get('throat',())))
     y = st[0]
-    distance = max(.0,d.podY-.034-y)
+    end = _mouth_y(d)-.034
+    distance = max(.0,end-y)
     # A short rolled lip on the flat-sided V10s, a longer flowing sill on
     # high inlets. The endpoint stays full until the inner roll commences.
     tuck = .001*roll[-1]
     lean = smooth(1.-distance/max(.492,tuck+.053))
+    if d.year==2009:
+        # Each generator keeps its own length up to the rolled lip. Keep
+        # the 75 mm outer moulding intact up to the forward limit in 3.8.4.
+        lean = ratio(y,d.backY+.450,end)
+        blend = smooth(lean)
+        return [(s*mix(xx,x,blend),y+lean*dy,mix(zz,z,blend))
+                for (xx,zz),(x,dy,z) in zip(rails,outer)]
     result = []
     for j,((xx,zz),(x,dy,z)) in enumerate(zip(rails,outer)):
         foot = smooth((j-17)/10.)*smooth((41-j)/4.)
@@ -243,12 +283,21 @@ def _bellmouth(d,p,s,spec,last):
     rim = tuple(spec['rim'])
     a,b,l0,l1,h0,h1 = _mm(key[:6])
     x0,z0 = .5*(a+b),.25*(l0+l1+h0+h1)
+    duct = spec.get('duct')
+    if duct:
+        # Keep the radiator core inboard of the concave return. The
+        # centre of its bounding box lies below the usable cross-section
+        # of several R-shaped inlet ducts.
+        setback,shrink,inboard,raise_z,bank = _mm(duct)
+        x0 -= inboard
+        z0 += raise_z
     t = .001*rim[3]
+    mouth = _mouth_y(d)
     def row(dr, setback, reduce=0., bank=0.):
         result = []
-        for x,dy,z in _opening(key,rim,dr):
+        for x,dy,z in _opening(key,rim,dr,tuple(spec.get('throat',()))):
             eta = ratio(x,a,b)
-            result.append((s*mix(x,x0,reduce),d.podY+dy-setback-bank*(eta-.5),
+            result.append((s*mix(x,x0,reduce),mouth+dy-setback-bank*(eta-.5),
                            mix(z,z0,reduce*1.13)-.018*reduce))
         return result
 
@@ -256,25 +305,40 @@ def _bellmouth(d,p,s,spec,last):
     # upper face of the F2004M when dropping the near-camera detail band.
     lip = [last,row(.92*t,.014),row(.76*t,.003),row(.55*t,0.),
            row(.17*t,.001),row(.036*t,.004),row(0.,.011)]
-    marked = d.form.get('inletLettering')
+    region = spec.get('lipPanel')
+    marked = region or spec.get('marked',d.form.get('inletLettering'))
     if d.lod and not marked:
         lip = [lip[0],lip[2],lip[3],lip[-1]]
     coat = d.finish.side(spec.get('lip',d.form.get('inletTone','pod')),s)
     if marked:
-        if d.form.get('rearAux') or d.form.get('rearPlaneText'):
+        if not region and (d.form.get('rearAux') or d.form.get('rearPlaneText')):
             raise ValueError(f'{d.id} rear lettering already in use')
         def uv(q,u,v):
             k = round(v*(len(lip)-1))
             ring = lip[k]
             height = (1.,.959,.913,.693,.128,.045,0.)[k]
             progress = ratio(q[0],ring[5][0],ring[14][0])
+            if region:
+                cx,cy,w,h = _mm(region[1:])
+                offset = 1.-cx if s<0 else cx
+                if spec.get('cross'):
+                    # The RB5's three stripes run fore/aft on the deck
+                    # and continue together right over the rolled lip.
+                    return offset+w*(.5-height)*s,1.-cy+h*(.5-progress)
+                return offset+w*(.5-progress)*s,1.-cy+h*(height-.5)
             return (1.-progress if s>0 else progress),height
-        p.grid('@rearLogo',[r[5:15] for r in lip],flip=s<0,uv=uv)
+        panel = d.finish.side('@'+region[0],s) if region else '@rearLogo'
+        p.grid(panel,[r[5:15] for r in lip],flip=s<0,uv=uv)
         p.grid(coat,[r[14:]+r[:6] for r in lip],flip=s<0)
     else:
         p.grid(coat,_closed(lip),flip=s<0,wrap=True,shade=lambda q,u,v:1.-.19*v*v)
-    inside = [lip[-1],row(.0,.026,.008),row(.0,.091,.112,.026),
-              row(.0,.168,.248,.055)]
+    if duct:
+        inside = [lip[-1],row(.0,.021,.022),
+                  row(.0,setback*.521,shrink*.573,bank*.52),
+                  row(.0,setback,shrink,bank)]
+    else:
+        inside = [lip[-1],row(.0,.026,.008),row(.0,.091,.112,.026),
+                  row(.0,.168,.248,.055)]
     if d.lod==2:
         inside = [inside[0],inside[-1]]
     p.grid('weave',_closed(inside),flip=s<0,wrap=True,tile=(8,2),
@@ -332,36 +396,60 @@ def _deck_skin(d,p,s,spec,rings,uv):
             pos = y+dy*k
             z = _roof(rings,xx,pos)+h*(1. if h>=-.012 else .717+.267*v)
             line.append((s*xx,pos,z))
-    for j,tone in enumerate((deck,spec['pipe'][-1],'brushed','alloy','blueSteel','burnt')):
+    liner = spec.get('lining','burnt')
+    patch = spec.get('heatShield',deck)
+    for j,tone in enumerate((patch,spec['pipe'][-1],'brushed','alloy','blueSteel',liner)):
         def colour(q,u,v):
-            low = _at(rings,q[1],3)
-            high = _at(rings,q[1],14)
-            return uv(q,ratio(q[0],low[0],high[0]),v)
+            # Match the adjacent deck chart exactly at every edge of the
+            # patch. Linear X is not equivalent to rail coordinate over
+            # the rolled outside edge and would split lettering here.
+            rail = 0.
+            for k in range(3,14):
+                low,high = _at(rings,q[1],k),_at(rings,q[1],k+1)
+                rail = (k-3+ratio(q[0],low[0],high[0]))/11.
+                if abs(q[0])<=abs(high[0]):
+                    break
+            return uv(q,rail,v)
         p.grid(tone,_closed(profile[j:j+2]),flip=s<0,wrap=True,
-               uv=colour if j==0 else None)
+               uv=colour if j==0 and patch==deck else None)
     centre = tuple(sum(axis)/len(outline) for axis in zip(*profile[-1]))
     for q,r in zip(profile[-1],profile[-1][1:]+profile[-1][:1]):
-        p.poly('shadow',[centre,q,r],flip=s<0,ao=.21)
+        mat,ao = (liner,.64) if 'lining' in spec else ('shadow',.21)
+        p.poly(mat,[centre,q,r],flip=s<0,ao=ao)
     if not d.lod:
         for xx,yy,zz in profile[1][::max(3,len(outline)//6)]:
             p.rod('raw',(xx,yy,zz-.002),(xx,yy,zz+.0023),.0025,steps=6)
+
+
+def _side_chart(d,s,spec):
+    """Side paint shared by the casing and any folded outer edge."""
+    if 'nameplate' in spec:
+        a,b,lo,hi = _mm(spec['nameplate'])
+    else:
+        a,b = max(.110,d.podY*.119),d.podY-.083
+        lo,hi = d.form.get('uvSill',d.floorZ+.042),d.podTop-.006
+    def uv(q,u,v):
+        progress = ratio(q[1],a,b)
+        height = ratio(q[2],lo,hi)
+        return (progress if s>0 else 1.-progress,height)
+    return uv
 
 
 def _housing(d,p,s,spec,table,rings):
     """Match the original side and deck charts, including the SF02 port."""
     p.grid('matte',[r[:4] for r in rings],flip=s<0)
     first = len(p.pts)
-    def side(q,u,v):
-        if 'nameplate' in spec:
-            a,b,lo,hi = _mm(spec['nameplate'])
-        else:
-            a,b = max(table[0][0],d.podY*.119),d.podY-.083
-            lo,hi = d.form.get('uvSill',d.floorZ+.042),d.podTop-.006
-        progress = ratio(q[1],a,b)
-        height = ratio(q[2],lo,hi)
-        return (progress if s>0 else 1.-progress,height)
+    side = _side_chart(d,s,spec)
+    mouth = _mouth_y(d)
     def deck(q,u,v):
-        return ratio(q[1],table[0][0],d.podY) if s>0 else ratio(q[1],d.podY,table[0][0]),1-u
+        # On the white BARs the roundel climbs to the edge of the side
+        # chart. Reuse just the flat deck field to avoid a second arc
+        # separated by white paint on top of the rolled shoulder.
+        visible = ratio(u,spec.get('deckInset',0)*.001,1.)
+        across = visible*spec.get('deckLimit',1000)*.001
+        origin = spec.get('deckStart',110)*.001
+        progress = ratio(q[1],origin,mouth)*spec.get('deckLength',1000)*.001
+        return (progress if s>0 else 1.-progress),1-across
     _deck_skin(d,p,s,spec,rings,deck)
     def skin(chunks,m=14,n=30):
         p.grid(d.finish.side('@pod',s),[r[m:n+1] for r in chunks],flip=s<0,uv=side,
@@ -438,7 +526,7 @@ def _vents(d,p,s,rings,spec):
                 h = .0006+rise*smooth(t/.178)*smooth((1.-t)/.178)
                 theta = .5*pi*sat((col-12.)/5.)
                 row = []
-                for u,v in ((-.23,-.002),(-.08,.001),(0,h+.001),(.147,h+.001),
+                for u,v in ((-.134,-.002),(-.047,.001),(0,h+.001),(.147,h+.001),
                             (.38,h*.46+.001),(.71,-.003)):
                     x,y,z = _at(rings,centre+u*pitch,col)
                     row.append((x+s*sin(theta)*v,y,z+cos(theta)*v))
@@ -449,6 +537,37 @@ def _vents(d,p,s,rings,spec):
                 p.hose('raw',[r[2] for r in flank],.0011,5)
 
 
+def _scoop(d,p,s,spec,rings):
+    """Rear-facing radiator outlet under a faired flip-up.
+
+    The lip starts in the shoulder, wraps across a low open mouth and
+    blends forward into the same deck. A recessed black ramp is visible
+    behind the thin carbon return.
+    """
+    x,y,width,height,run,rake = _mm(spec['scoop'])
+    coat = d.finish.side(spec.get('scoopTone',d.form.get('wingletTone','pod')),s)
+    def strip(t,k):
+        line = []
+        for v in samples(d.level(15,9,6)):
+            u = 2.*v-1.
+            xx = x+u*width*(1.-t*.32)
+            bow = (1.-abs(u)**3.62)**.426
+            yy = y+run*t+rake*(1.-bow)
+            seat = _roof(rings,xx,yy)
+            rise = (height*bow-.006)*(1.-smooth(t))-.008*smooth(t)
+            line.append((s*xx,yy,seat+rise+k*bow))
+        return line
+    hood = [strip(t,0.) for t in samples(d.level(8,5,3))]
+    p.grid(coat,hood,flip=s<0)
+    under = [hood[0],strip(.007,-.004),strip(.021,-.007),strip(.221,-.018)]
+    p.grid('weave',under,flip=s>0,tile=(4,1),shade=lambda q,u,v:.91-.61*v)
+    inside = [(xx,yy+.019,_roof(rings,abs(xx),yy+.019)-.017)
+              for xx,yy,z in under[-1]]
+    p.grid('shadow',[under[-1],inside],flip=s>0)
+    if not d.lod:
+        p.hose(coat,hood[0],.0024,5)
+
+
 def _outlet(d,p,s,spec,rings):
     """A rolled and swept, inclined cooling chimney attached to the deck.
 
@@ -457,7 +576,7 @@ def _outlet(d,p,s,spec,rings):
     """
     from wings import section as foil
     cx,cy,x,y,z,w,l,skew,span = _mm(spec['stack'])
-    coat = d.finish.side(d.form.get('stackTone','pod'),s)
+    coat = d.finish.side(spec.get('stackTone',d.form.get('stackTone','pod')),s)
     xs = _roof(rings,cx,cy)
     sections = []
     steps = d.level(28,16,9)
@@ -470,6 +589,14 @@ def _outlet(d,p,s,spec,rings):
             fore = signed(cos(a),.79)
             xx = mix(cx,x,sway)+w*breadth*side
             yy = mix(cy,y,sway)+l*breadth*fore
+            # Keep the whole flange seated on the shoulder. An outboard
+            # duct on a tight bottle curve otherwise cuts the printed wall.
+            rail = abs(_at(rings,yy,14)[0])-.006
+            taper = 1.-smooth((t-.05)/.436)
+            # Shift the section centre, not each flank separately. A
+            # hard clip on the outer edge would weld both sides of the
+            # chimney on the narrow tails with a nine-point far LOD.
+            xx -= max(.0,mix(cx,x,sway)+w*breadth-rail)*taper
             foot = _roof(rings,xx,yy)
             blend = smooth(t/.55)
             hh = mix(mix(foot,xs,blend),z,t)+skew*fore*blend
@@ -489,21 +616,112 @@ def _outlet(d,p,s,spec,rings):
     anchor = sections[5][round(steps*.25)]
     near = abs(anchor[0])-.009
     chord = min(.17,l*1.72)
+    lift,rise,h,drop = -.017,.042,.035,.024
+    if 'stackWing' in spec:
+        chord,lift,rise,h,drop = _mm(spec['stackWing'])
     cols = []
     for u in samples(d.level(8,5,3)):
         xx = mix(near,reach,u)
         yy = anchor[1]+chord*(.443+.11*u)-.029*u*u
-        zz = min(anchor[2]-.017+u*.012-.015*sin(pi*u),d.floorZ+.532)
-        cols.append((s*xx,yy,zz,chord*(1.-.17*u),.023+.019*u))
-    foil(p,cols,coat,under='raw',fwd=s<0,detail=True)
+        zz = min(anchor[2]+lift+u*.012-.015*sin(pi*u),d.floorZ+.532)
+        cols.append((s*xx,yy,zz,chord*(1.-.17*u),rise*(.548+.452*u)))
+    shade = d.finish.side(spec.get('stackPlane','pod'),s) if 'stackPlane' in spec else coat
+    foil(p,cols,shade,under='raw',fwd=s<0,detail=True)
     _,yy,zz,c,_ = cols[-1]
-    wall = [(s*(reach-.004),yy+dy*c,zz+h) for dy,h in
-            ((.06,-.008),(-.14,-.024),(-.92,-.017),(-1.07,.049),
-             (-.969,.077),(-.27,.061),(.04,.033))]
-    p.slab(coat,wall,(s*.006,0.,0.),flip=s>0)
+    outline = [(.06,-.008),(-.14,-drop),(-.92,-drop+.007),(-1.07,rise+.007),
+               (-.969,rise+h),(-.27,.776*(rise+h)),(.04,.429*(rise+h))]
+    if 'stackWing' in spec and 'wingletFace' in d.form:
+        contour = d.form['wingletFace']
+        fore,vertical = zip(*contour)
+        outline = [(mix(-1.085,.087,ratio(dy,min(fore),max(fore))),
+                    mix(-drop,rise+h,ratio(dz,min(vertical),max(vertical))))
+                   for dy,dz in contour]
+    outline = [(yy+dy*c,zz+dz) for dy,dz in outline]
+    if 'stackPrint' in spec:
+        from wings import endplate
+        endplate(p,spec['stackPrint'],s,reach,outline,.006)
+    else:
+        wall = [(s*(reach-.004),u,v) for u,v in outline]
+        plate = d.finish.side(spec['stackPlate'],s) if 'stackPlate' in spec else shade
+        p.slab(plate,wall,(s*.006,0.,0.),flip=s>0)
     if d.form.get('stackStay'):
         u = _at(rings,cy+.074,12)
         p.rod('steel',u,(s*reach,yy-.63*c,zz+.009),.0044,steps=d.level(8,6,4))
+
+
+def _shroud(d,p,s,spec,rings,x,y,h,sn,cs,coat,steps):
+    """Raised exhaust fairing with a genuine secondary cooling passage.
+
+    The Ferrari and contemporary derivatives exhaust the radiator space
+    around the outside of the tailpipe. Loft a teardrop footprint onto
+    the slashed outlet, roll the lip and close only the recessed plenum.
+    The metal tube is a different surface, coaxial with the upper throat.
+    """
+    base,fore,tail,width,up,down = _mm(spec['shroud'])
+    contour = []
+    for a in arc(steps):
+        u,v = sin(a),cos(a)
+        spread = base*u*(1.-.234*v)
+        toe = x+spread
+        toe_y = y+(fore if v>=0 else tail)*v
+        bed = _roof(rings,toe,toe_y)
+        high = v*(up if v>=0 else down)
+        contour.append((toe,toe_y,bed,width*u,high))
+    shell = []
+    for t,offset,scale,raise_z in ((0.,.031,1.,-.029),(.011,.026,1.,-.002),
+                                  (.083,.024,1.13,.004),(.367,.022,1.087,.003),
+                                  (.695,.016,1.046,.0),(.928,.009,1.017,.0),
+                                  (1.,.008,1.,.0),(1.,.011,.924,.0),
+                                  (1.,.018,.886,.0),(1.,.046,.864,.0),
+                                  (1.,.104,.837,.0)):
+        row = []
+        for tx,ty,bed,dx,dz in contour:
+            xx = mix(tx,x+dx*scale,t)
+            pos = mix(ty,y+cs*offset+sn*dz*scale,t)
+            top = h-sn*offset+cs*dz*scale
+            # Keep the front slope long, the aft return relatively steep.
+            height = mix(bed,top,t*(1.-.268*(1.-t)))+raise_z
+            row.append((s*xx,pos,height))
+        shell.append(row)
+    p.grid(coat,shell[:8],flip=s>0,wrap=True)
+    p.grid('blueSteel',shell[7:9],flip=s>0,wrap=True)
+    p.grid('burnt',shell[8:],flip=s>0,wrap=True,shade=lambda q,u,v:.82-.48*v)
+    p.poly('shadow',shell[-1][:-1],flip=s>0,ao=.26)
+    if not d.lod:
+        p.hose('raw',shell[8][:-1],.00145,5,closed=True)
+
+
+def recess(d,y,lo,hi,profile):
+    """Round the lower engine shoulder inboard of a recessed periscope.
+
+    The cowl is built before the radiators. Locate the blend from the
+    shared stations, without a mesh dependency or a Boolean operation.
+    Leave the plenum, keel and height trace unchanged. The inspection
+    templates in cowling.rib still apply to the resulting profile.
+    """
+    spec = _spec(d)
+    if 'pocket' not in spec:
+        return profile
+    x,at = _mm(spec['pipe'][:2])
+    half,lead,trail,_ = _mm(spec['pocket'])
+    dy = y-at
+    run = (dy-lead)/.302 if dy>0 else (-dy-trail)/.235
+    if run>=1.:
+        return profile
+    # Broaden the retreat over the entire well, including its forward
+    # flange. Smooth both ends to avoid a dimple along the engine cover.
+    a,b,c = _mm(spec['crown'][1:4])
+    crown = mix(a,b,ratio(y,.38,.68)) if y<.68 else mix(b,c,ratio(y,.68,1.))
+    limit = x-half-.004
+    sweep = 1.-smooth(run)
+    out = []
+    for w,t in profile:
+        dz = mix(lo,hi,t)-crown
+        blend = sweep*smooth((dz+.215)/.114)*smooth((.237-dz)/.138)
+        gap = w-limit
+        bevel = .5*(gap+hypot(gap,.022))
+        out.append((w-min(w*.455,bevel)*blend,t))
+    return out
 
 
 def periscope(d,p,s):
@@ -529,7 +747,17 @@ def periscope(d,p,s):
 
     if 'pocket' in spec:
         y += .022
+        stop = .044
+    elif 'shroud' in spec:
+        _shroud(d,p,s,spec,rings,x,y,h,sn,cs,guard,n)
+        stop = .078
     else:
+        # Keep the inside wall dark right to its shadow stop. A shallow,
+        # rearward pipe can clear the skin at its lip and still reveal
+        # body colour through the bore a few centimetres further forward.
+        h = max(h,_roof(rings,x,y)+r*cs+.013)
+        clearance = h-_roof(rings,x,y)-r*.947*cs-.003
+        stop = min(.086,max(.011,clearance/(sn+.39*cs)))
         layers = []
         for u,k,stretch,up in ((.0,2.1,4.52,-.041),(.0,2.15,4.52,.001),
                                (.15,1.97,4.14,.012),(.558,1.51,2.69,.019)):
@@ -550,7 +778,7 @@ def periscope(d,p,s):
             for xx,yy,zz in layers[2][::6]:
                 p.rod('brushed',(xx,yy,zz-.002),(xx,yy,zz+.0027),.00265,steps=6)
     tube = [outlet(t,v) for t,v in ((.244,.877),(.089,.972),(.053,1.),(.014,1.),
-                                     (.004,1.036),(.0,1.016),(.0,.927),(.091,.902))]
+                                     (.004,1.036),(.0,1.016),(.0,.927),(stop,.902))]
     for j,tone in enumerate(('burnt','blueSteel','burnt','brushed','steel','alloy','matte')):
         p.grid(tone,tube[j:j+2],flip=s>0,wrap=True)
     p.poly('shadow',tube[-1][:-1],flip=s>0,ao=.28)
@@ -566,17 +794,29 @@ def pods(d,p):
         target = d.form.get('mirrorX',.517)+.025
         shoulder = min(rings,key=lambda row:abs(row[8][1]-d.podY+.168))
         d.guide.setdefault('mirror',{})[s] = min(shoulder[6:15],key=lambda q: abs(abs(q[0])-target))
+        if 'mirrorVane' in spec:
+            # pit.mirrors is assembled before flow on some callers. Use
+            # the same interpolation knot as the future turning blade.
+            station,run = spec['mirrorVane']
+            x,y,z,chord = _mm(spec['turn'][station])
+            root = s*x,d.podY+y-.001*run*chord,z-.004
+            d.guide.setdefault('mirrorVane',{})[s] = root
         _housing(d,p,s,spec,table,rings)
         if 'stack' in spec:
             _outlet(d,p,s,spec,rings)
+        if 'scoop' in spec:
+            _scoop(d,p,s,spec,rings)
         _vents(d,p,s,rings,spec)
 
-def _laminate(p,s,rows,tone,uv=None,dz=.0,gauge=.004):
+def _laminate(p,s,rows,tone,uv=None,dz=.0,gauge=.004,paint_back=False):
     """Two-sided curved carbon sheet with a closed perimeter."""
     back = [[(x-s*gauge,y,z-dz) for x,y,z in row] for row in rows]
     flip = (s<0) if dz and not gauge else (s>0)
     p.grid(tone,rows,flip=flip,uv=uv)
-    p.grid('weave',back,flip=not flip,tile=(2,3))
+    if paint_back:
+        p.grid(tone,back,flip=not flip,uv=uv,shade=lambda q,u,v:.76)
+    else:
+        p.grid('weave',back,flip=not flip,tile=(2,3))
     for k in (0,-1):
         p.grid('raw',[rows[k],back[k]],flip=flip==(k==0))
         p.grid('carbon',[[line[k] for line in skin] for skin in (rows,back)],
@@ -651,7 +891,7 @@ def _board(d,p,s,spec):
             progress,level = ratio(progress,start,end),ratio(q[2],low,high)
         return progress if s>0 else 1.-progress,level
     inside = _laminate(p,s,rows,d.finish.side('@sill',s),uv)
-    toe = spec.get('shoe',int(d.form.get('shoeSpan',.078)*1000))*.001
+    toe = spec.get('shoe',78)*.001
     sole = []
     for i,r in enumerate(rows):
         x,y,z = r[0]
@@ -659,7 +899,7 @@ def _board(d,p,s,spec):
         w = toe*(1.-.49*u+.12*sin(pi*u))
         sole.append([(x-s*w,y-.017,z+.004),(x-s*.018,y,z+.001),
                      (x+s*.015,y,z+.005)])
-    shoe = d.finish.side(d.form['shoeTone'],s) if d.form.get('shoeTone') else 'weave'
+    shoe = d.finish.side(spec.get('shoeTone','weave'),s)
     _laminate(p,s,sole,shoe,dz=.004,gauge=0.)
     # Low aerofoil stays enter the monocoque at both levels and penetrate
     # only the inside of the board. The forward stay survives the far LOD.
@@ -698,9 +938,11 @@ def _axle(d,p,s,spec):
             y = d.wb-.001*(offset+length*(1.-u))-.018*j
             x = .001*mix(x0,x1,1.-u**.78)+j*.035-.018*sin(pi*u)
             if d.year==2009:
-                x = min(x,.24-.079*(y-d.backY-.875)-.006)
+                # Reserve a separate channel for each fin when the taper
+                # tightens. Clipping every vane to one plane fuses them.
+                x = min(x,.24-.079*(y-d.backY-.875)-.012-.024*(count-1-j))
             elif y>=d.wb-.8:
-                x = min(x,.385)
+                x = min(x,.385-.034*(count-1-j))
             z = .001*mix(h1,h0,u*u)
             foot = d.floorZ+.057+.013*j+.016*sin(pi*u)
             blade.append([(s*x,y,foot),(s*(x+.004),y,mix(foot,z,.433)),
@@ -799,10 +1041,21 @@ def _winglet(d,p,s,spec,rings):
         foil(p,top,colour,'carbon',t=.086,camber=.031,fwd=s<0,detail=True)
     # A swept post with a tangent foot replaces the flat rectangle. Place
     # the top inside the main foil, inboard of the printed endplate.
-    w,yy,zz,c0,r0 = cols[1]
+    # Keep the inboard post in one place at all three LOD, independent
+    # of the tessellation of the upper foil.
+    near_u = min(.186,.021/(reach-xi-.003))
+    col = near_u*(len(cols)-1)
+    j = int(col)
+    w,yy,zz,c0,r0 = (mix(a,b,col-j) for a,b in zip(cols[j],cols[j+1]))
     near = abs(w)
     start = yy-.342*c0
     base = _foot(d,start)-.007
+    heel = start+.053
+    if near-lean<abs(_at(rings,heel,17)[0])-.011:
+        # Attach the post to the shoulder when it is broad enough. Letting
+        # a support pass through to the floor leaves a triangular fragment
+        # visible through the lower undercut on otherwise clean bodywork.
+        base = min(zz-.044,_roof(rings,near-lean,heel)-.041)
     post_rows = []
     for t in samples(d.level(11,6,3)):
         xx = near-lean*(1.-t)**1.39-.009*sin(pi*t)
@@ -825,6 +1078,132 @@ def _winglet(d,p,s,spec,rings):
             p.hose(panel,sheet,.00215,5,closed=True)
 
 
+def _bridge(d,p,s,spec,rings,cols,shelf,colour):
+    """Twin fins connecting the raised foil to the top of a flip-up.
+
+    The BAR 006 has an open passage here. Interpolate the actual upper and
+    lower surfaces so that the fronts meet even on a six-station shelf.
+    The outboard fin curls outwards while the inside one lands on the roll.
+    """
+    inside,outside,bow = _mm(spec['bridge'])
+    ribs = list(reversed(shelf))
+    # Access to all shelf rails, including the last one.
+    ribs = [r+[r[-1]] for r in ribs]
+    last = len(shelf[0])-1
+    for j,fraction in ((0,inside),(-1,outside)):
+        x,y,z,c,r = cols[j]
+        flare = bow if j<0 else -.63*bow
+        depth = []
+        for u in samples(d.level(10,6,3)):
+            # Forward and rear tips of the support sweep back independently.
+            chord = mix(.953,.027,u)
+            y1 = y-c*chord
+            z1 = z+r*chord-.012*c
+            y0 = y1+.017+.042*(1.-u)
+            a,_,h = _at(ribs,y0,last*fraction)
+            h = max(h,_roof(rings,abs(a),y0)) if j==0 else h
+            row = []
+            for t in samples(d.level(8,5,3)):
+                arc = sin(pi*t)
+                xx = mix(a,x-s*.0025,t)+s*flare*arc
+                yy = mix(y0,y1,t)-.008*arc
+                row.append((xx,yy,mix(h-.004,z1,t)))
+            depth.append(row)
+        shade = colour
+        if j==0 and 'bridgeInner' in spec:
+            shade = d.finish.side(spec['bridgeInner'],s)
+        _laminate(p,s,depth,shade,gauge=.005)
+        if not d.lod:
+            p.hose(shade,depth[-1],.0023,6)
+
+
+def _tray(d,p,s,spec,rings,shelf):
+    """High T blade above the roll, separate from the wheel-mounted foil.
+
+    Reconstruct the flared, twisted centre stay seen on the BAR 003,
+    Jaguar R2 and FW23. The two swept tips are tapered separately from the
+    base chord to keep the outer lip thin, even at the distant LOD.
+    """
+    from wings import section as foil
+    inner,outer,lead,z,chord,rise,dish,post,lean = _mm(spec['tray'])
+    colour = d.finish.side(spec.get('trayTone',d.form.get('wingletTone','pod')),s)
+    def span(u):
+        xx = mix(inner,outer,u)
+        roundoff = smooth(1.-u/.159)+smooth(1.-(1.-u)/.143)
+        yy = lead-.016*roundoff-.014*u*u
+        zz = z+.008*u-dish*sin(pi*u)
+        depth = chord*(1.-.071*u)-.029*roundoff
+        return s*xx,yy,zz,depth,rise*(.677+.323*u)
+    # Force a sample on the stay, even on LOD2.
+    station = ratio(post,inner,outer)
+    us = sorted(set([station,*samples(d.level(14,8,4))]))
+    cols = list(map(span,us))
+    foil(p,cols,colour,'raw',t=.093,camber=.028,fwd=s<0,detail=True)
+    if 'traySlot' in spec:
+        shift,gap,secondary,angle = _mm(spec['traySlot'])
+        lower = [(x,y-shift,h-gap,secondary*(1.-.13*j/(len(cols)-1)),angle)
+                 for j,(x,y,h,c,r) in enumerate(cols)]
+        foil(p,lower,colour,'raw',t=.077,camber=.024,fwd=s<0,detail=True)
+    if 'bridge' in spec:
+        _bridge(d,p,s,spec,rings,cols,shelf,colour)
+        return
+    if 'trayEnd' in spec:
+        h,drop = _mm(spec['trayEnd'])
+        _,y0,z0,c0,r0 = cols[-1]
+        rim = [(s*(outer-.004),y0+k*c0,z0+t*r0+z)
+               for k,t,z in ((.092,0.,-.006),(-.21,0.,-drop),(-1.06,1.,-drop),
+                             (-1.069,1.,h),(-.261,.4,h),(.091,0.,h*.39))]
+        # Refit the photographed silhouette carried by the original form
+        # to the local foil chord and regulated tip heights. Keep the extra
+        # vertices of the scalloped lower corners on the V8 cars.
+        shape = d.form.get('wingletFace')
+        if shape and d.year>=2004 and not spec.get('trayPlain'):
+            long,vertical = zip(*shape)
+            rim = [(s*(outer-.004),
+                    y0+c0*mix(-1.093,.079,ratio(u,min(long),max(long))),
+                    z0+mix(-drop,r0+h,ratio(v,min(vertical),max(vertical))))
+                   for u,v in shape]
+        if 'trayPrint' in spec:
+            from wings import endplate
+            side = [(y,z) for _,y,z in rim]
+            endplate(p,spec['trayPrint'],s,outer,side,.006)
+        else:
+            coat = d.finish.side(spec.get('trayPlate',d.form.get('wingletPlate','pod')),s)
+            p.slab(coat if shape and d.year>=2004 else colour,rim,(s*.0055,0.,0.),flip=s>0)
+    if spec.get('trayStay'):
+        _,tip_y,tip_z,len0,lift = cols[-2]
+        x = abs(cols[-2][0])
+        base = _at(rings,tip_y-.342*len0,12)
+        top = (s*x,tip_y-.342*len0,tip_z+.342*lift-.024*len0)
+        p.rod('graphite',(base[0],base[1],base[2]-.009),top,
+              .0044,.0032,steps=d.level(8,5,4),oval=.66)
+    _,yy,zz,c,r = span(station)
+    tip = yy-c*.428
+    x0 = post-lean
+    y0 = tip+.042
+    bed = _roof(rings,x0,y0)-.034
+    rows = []
+    for t in samples(d.level(10,6,3)):
+        u = smooth(t)
+        x = mix(x0,post,u)
+        y = mix(y0,tip,u)
+        top = zz+.428*r-.0275*c
+        flare = smooth(1.-t/.436)+.871*smooth((t-.674)/.326)
+        length = c*(.218+.153*flare)
+        width = .0041+.0042*flare
+        row = []
+        for a in arc(d.level(14,8,5)):
+            k = cos(a)
+            q = width*sin(a)*(.913+.193*k)
+            row.append((s*(x+q),y+length*k,mix(bed,top,t)+.26*r*k*t))
+        rows.append(row)
+    tone = d.form.get('wingletPost') if d.year>=2004 else None
+    post_colour = d.finish.side(spec.get('trayPost',tone),s) if tone else colour
+    p.grid(post_colour,rows,flip=s>0,wrap=True)
+    for k in (0,-1):
+        p.poly('raw',rows[k][:-1],flip=(k==0)==(s<0))
+
+
 def _shelf(d,p,s,spec,rings):
     """The flip-up grows out of the side wall and curls over the rear tyre.
 
@@ -833,14 +1212,26 @@ def _shelf(d,p,s,spec,rings):
     at the latter's trailing edge on the double-element V8 cars.
     """
     start,exit,span,crest,drop,curl = _mm(spec['flick'])
-    colour = d.finish.side(d.form.get('flickTone','pod'),s)
+    high_line = spec.get('topFlick',False)
+    colour = d.finish.side(spec.get('flickTone',d.form.get('flickTone','pod')),s)
     ribs = []
     for t in samples(d.level(22,12,6)):
         y = mix(start,exit,t)
         x,_,z = _at(rings,y,17)
+        if high_line:
+            z = _at(rings,y,12)[2]
         foot = abs(x)-.038-.059*smooth(t)
         t1 = smooth(t*1.74)
         tip = mix(abs(x)+.005,span,t1)
+        if 'pipe' in spec:
+            # Leave air above the hot outlet as well as over the bore.
+            # The fairing can otherwise bridge the recessed cut-out where
+            # the sidepod narrows sharply just ahead of the tyre.
+            px,py = _mm(spec['pipe'][:2])
+            width = spec.get('pocket',spec.get('shroud',(75,)))[0]*.001
+            margin = 1.-smooth((abs(y-py)-.191)/.159)
+            opening = (px+1.236*width+.014)*margin
+            foot = min(tip-.036,max(foot,opening))
         high = mix(z+.013-drop,crest,t**2.178)
         root = mix(z-.034-drop,crest-.043,t**1.87)
         side = []
@@ -849,7 +1240,14 @@ def _shelf(d,p,s,spec,rings):
             dz = .013*sin(pi*u)*t1
             side.append((s*xx,y,mix(root,high,u)-dz))
         ribs.append(side)
-    _laminate(p,s,list(reversed(ribs)),colour,dz=.006,gauge=0.)
+    # On a few cars the large side motif continues uninterrupted over
+    # the radiator flip-up. Project its painted face in the same space.
+    if spec.get('fold'):
+        _laminate(p,s,list(reversed(ribs)),d.finish.side('@pod',s),
+                  _side_chart(d,s,spec),dz=.004,gauge=0.,paint_back=True)
+    else:
+        _laminate(p,s,list(reversed(ribs)),colour,dz=.006,gauge=0.,
+                  paint_back=spec.get('backPaint',False))
     if curl>.001:
         # Thicken the fin at the tip. Use non-zero height at the leading
         # edge so that it remains valid at the lowest tessellation level.
@@ -861,16 +1259,51 @@ def _shelf(d,p,s,spec,rings):
         _laminate(p,s,list(reversed(out)),colour)
     if not d.lod:
         p.hose(colour,[row[-1] for row in ribs],.0028,5)
-    stay = ribs[round(.653*(len(ribs)-1))][-2]
-    p.rod('graphite',(stay[0],stay[1],_foot(d,stay[1])-.006),stay,
-          .017,.01,steps=d.level(8,6,4),oval=.225,hint=(1,0,0))
+    if 'skirt' in spec:
+        # Broad outer cheek on the later integral flip-ups. The lower edge
+        # starts tangent to the roll, then hangs over the black outlet.
+        depth,slant,end = _mm(spec['skirt'])
+        skirt = []
+        for j,r in enumerate(ribs):
+            x,y,z = r[-1]
+            u = j/(len(ribs)-1)
+            h = .009+depth*smooth(u*.963)+end*u
+            skirt.append([(x-s*.001,y,z-.001),
+                          (x-s*.004,y+.243*slant*u,z-.43*h),
+                          (x-s*.018,y+slant*u,z-h)])
+        skin = [list(reversed(r)) for r in reversed(skirt)]
+        if 'skirtPrint' in spec:
+            # The Bridgestone, FIAT or tyre number belongs to the outer
+            # cheek, not the top surface of the main sidepod.
+            patch,start,stop,a,b,lo,hi = spec['skirtPrint']
+            def label(q,u,v):
+                t = ratio(q[1],.001*start,.001*stop)
+                progress = .001*mix(a,b,t)
+                return progress if s>0 else 1.-progress,.001*mix(lo,hi,u)
+            _laminate(p,s,skin,d.finish.side('@'+patch,s),label)
+        else:
+            _laminate(p,s,skin,colour)
+    if spec.get('stay'):
+        stay = ribs[round(.653*(len(ribs)-1))][-2]
+        base = _foot(d,stay[1])-.006
+        foot = (stay[0],stay[1],base)
+        if spec.get('fork'):
+            # Thin three-way support under the lower edge of the RB1.
+            foot = (stay[0]-s*.013,stay[1],mix(base,stay[2],.281))
+            for spread in (-1,0,1):
+                y = stay[1]+.045*spread
+                toe = (stay[0]-s*(.026+.008*spread),y,_foot(d,y)-.006)
+                p.rod('graphite',toe,foot,.008,.006,steps=d.level(7,5,4),
+                      oval=.271,hint=(1,0,0))
+        p.rod('graphite',foot,stay,.017,.01,steps=d.level(8,6,4),oval=.225,hint=(1,0,0))
+    return ribs
 
 
 def _screen(d,p,s,spec,rings):
     """Open or suspended vertical guide beside the duct, with a folded cap.
 
     A blade carrying a mirror is a separate load path from the inboard
-    mirror stanchion. The RB5 mounting point is defined by pit.mirrors.
+    mirror stanchion. Its attachment point is published by pods().
     """
     data = spec['turn']
     # Coordinates are independent ordinates. Parameterise them by length,
@@ -918,10 +1351,25 @@ def _screen(d,p,s,spec,rings):
         p.grid(coat,[wall[k],inside[k]],flip=(s>0)==(k==0))
         p.grid(coat,[[r[k] for r in shell] for shell in (wall,inside)],
                flip=(s>0)==(k<0))
+    if 'tab' in spec:
+        # The small transverse tab on the foot of the VJM02 turns both
+        # inboard and outboard. Its chord stays inside the same window
+        # as the blade. No part of it spans the radiator opening.
+        from wings import section
+        station,reach,tip = spec['tab']
+        x,dy,z,c = _mm(data[station])
+        ribs = []
+        for f in samples(d.level(9,5,3)):
+            pos = x+.001*mix(-reach,tip,f)
+            y = d.podY+dy-.006-.031*(1-f)**2
+            chord = min(y-d.backY-.454,c*(.66+.359*sin(pi*f)))
+            ribs.append((s*pos,y,z-.007+.013*f,chord,.008))
+        section(p,ribs[::s],coat,coat,t=.068,camber=.037,detail=True)
     # The hanger runs back and down onto the shoulder. Pick the installed
     # deck station, not the height of the air inlet.
     a = inside[-1][count//3]
-    b = _at(rings,d.podY-.258,11)
+    y = d.backY+.459 if d.year==2009 else d.podY-.258
+    b = _at(rings,y,16 if abs(a[0])>.642 else 11)
     p.rod(coat,a,(b[0],b[1],b[2]-.008),.013,.018,steps=d.level(9,6,4),
           oval=.461,hint=(1,0,0))
     if low>.152:
@@ -933,6 +1381,33 @@ def _screen(d,p,s,spec,rings):
         p.hose(coat,[r[-1] for r in wall],.0017,5)
 
 
+def _spine(d,p,s,stations,colour):
+    """High swept longitudinal wing on the late V8s.
+
+    In a three-quarter view the wing joining the outer turning vane to
+    the cooling tower can resemble the top of the sidepod itself. The
+    underside is open. Loft its twisted foil independently of the deck,
+    with a small leading radius and a narrow carbon edge on the inside.
+    """
+    rings = []
+    data = [_mm(row) for row in stations]
+    for y,x,z,depth,thick,cant in spline(data,d.level(4,3,1)):
+        rib = []
+        for angle in arc(d.level(16,10,7)):
+            q = cos(angle)
+            # Rounded leading section, then a thinner inboard lip.
+            width = thick*sin(angle)*(.861+.171*q)
+            xx = x+cant*q+width
+            rib.append((s*xx,y,z+depth*q))
+        rings.append(rib)
+    p.grid(d.finish.side(colour,s),rings,flip=s<0,wrap=True,
+           shade=lambda q,u,v:1.-.143*(.5-.5*cos(2*pi*u)))
+    for k in (0,-1):
+        p.poly('weave',rings[k][:-1],flip=(k==0)==(s>0))
+    if not d.lod:
+        p.hose('raw',[r[8] for r in rings],.00103,5)
+
+
 def flow(d,p,s):
     spec = _spec(d)
     rings = d.guide['side98'][s]
@@ -941,9 +1416,21 @@ def flow(d,p,s):
         _tower(d,p,s,spec,rings)
     if 'fin' in spec:
         _winglet(d,p,s,spec,rings)
-    if 'flick' in spec:
-        _shelf(d,p,s,spec,rings)
+    shelf = _shelf(d,p,s,spec,rings) if 'flick' in spec else None
+    if 'tray' in spec:
+        _tray(d,p,s,spec,rings,shelf)
+    if 'flick2' in spec:
+        # A second aerodynamic surface below or above the primary one,
+        # with its own leading edge, curl, exit height and paint.
+        extra = {k:spec[k] for k in ('pipe','pocket','shroud','nameplate') if k in spec}
+        extra.update(flick=spec['flick2'],flickTone=spec.get('secondTone','pod'),
+                     fold=spec.get('fold2'),topFlick=spec.get('topFlick2'))
+        _shelf(d,p,s,extra,rings)
     if 'turn' in spec:
         _screen(d,p,s,spec,rings)
     if 'axle' in spec:
         _axle(d,p,s,spec)
+    if 'rail' in spec:
+        _spine(d,p,s,spec['rail'],spec.get('railTone','base'))
+    if 'rail2' in spec:
+        _spine(d,p,s,spec['rail2'],spec.get('railTone2','base'))

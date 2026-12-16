@@ -17,10 +17,10 @@ from fleet_check import BASIS, rules
 VIEWS=('side','top','front','engine','snout','hero','frontwing','rearwing','cockpit')
 
 
-def item(key,draft=False):
+def item(key,draft=False,*,snapshot=False):
     r=INDEX[key]
     folder=CACHE/'build'/key
-    if not draft:
+    if not draft and not snapshot:
         require_current(key,folder)
     if not all((folder/(v+'.png')).is_file() for v in VIEWS):
         raise ValueError(f'No render set for {key}')
@@ -66,11 +66,11 @@ def item(key,draft=False):
                 widthLimit=rules(r['year'])['width'])
 
 
-def render(keys,draft):
+def render(keys,draft,*,snapshot=False):
     rows=[]
     for k in keys:
         try:
-            rows.append(item(k,draft))
+            rows.append(item(k,draft,snapshot=snapshot))
         except (ValueError,FileNotFoundError,KeyError):
             if not draft:
                 raise
@@ -79,6 +79,9 @@ def render(keys,draft):
     rows.sort(key=lambda c:(-c['year'],c['team'],c['name']))
     values=json.dumps(rows,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<',r'\u003c')
     html=(HERE/'scale-view.html').read_text('utf-8').replace('/*VEHICLES*/[]',values)
+    if snapshot:
+        html=html.replace('<!--SOURCE_NOTE-->',
+            '<p>La colección reúne escenas de varias ediciones. Cada medida procede de la escena de Blender que se muestra.</p>')
     filename='medidas-en-proceso.html' if draft else 'medidas.html'
     target=OUTPUT/filename
     atomic(target,content=html.encode('utf-8'))
@@ -88,6 +91,9 @@ def render(keys,draft):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('cars',nargs='*')
-    parser.add_argument('--draft',action='store_true',help='Temporary page for partially rendered selections')
+    source=parser.add_mutually_exclusive_group()
+    source.add_argument('--draft',action='store_true',help='Temporary page for partially rendered selections')
+    source.add_argument('--snapshot',action='store_true',
+                        help='Use every selected scene as rendered, including previous editions')
     args=parser.parse_args()
-    render(selection(args.cars or ['all']),args.draft)
+    render(selection(args.cars or ['all']),args.draft,snapshot=args.snapshot)

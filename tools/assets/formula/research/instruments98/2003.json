@@ -1,0 +1,334 @@
+{
+  "2003-bar-005": {
+    "grade": "inferred",
+    "refs": ["v10-3362fc38","ref-32"],
+    "note": "El hueco de la toma del 005 no permite certificar el volante. Se interpreta el cercano 006, con palas traseras y selector bajo en la quilla.",
+    "plate": "brackley",
+    "lower": "straight",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["peak",72,38,38,"azure","row"],
+    "buttons": [
+      [-85,43,"red",""],
+      [85,43,"red",""],
+      [-58,17,"white",""],
+      [58,17,"amber",""],
+      [-57,-6,"green",""],
+      [57,-6,"green",""],
+      [-53,-28,"violet",""],
+      [53,-28,"orange",""],
+      [-27,-42,"red",""],
+      [27,-42,"white",""]
+    ],
+    "dials": [
+      [0,-45,15,"sector",4]
+    ],
+    "badge": null
+  },
+  "2003-ferrari-f2002b": {
+    "grade": "photo",
+    "refs": ["v10-edb40491","ref-43-5"],
+    "note": "F2002B. Dos mandos apilados en el centro y seis periféricos de colores, frente MOMO y botones de las dos alas laterales.",
+    "plate": "f2002",
+    "lower": "curve",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",78,39,40,"sage","paired"],
+    "buttons": [
+      [-68,42,"green","N"],
+      [68,42,"red","L"],
+      [-65,21,"red","LC"],
+      [65,21,"amber",""],
+      [-78,-4,"white",""],
+      [-65,-24,"blue","F"],
+      [-55,-47,"red","SC"],
+      [78,-4,"white",""],
+      [65,-24,"blue",""],
+      [55,-47,"red",""]
+    ],
+    "dials": [
+      [-40,1,13,"green",-12],
+      [-39,-24,13,"blue",-31],
+      [-34,-51,13,"ivory",11],
+      [40,1,13,"red",36],
+      [39,-24,13,"amber",-11],
+      [34,-51,13,"violet",30],
+      [0,-4,18,"sector",25],
+      [0,-46,17,"alloy",10]
+    ],
+    "badge": null,
+    "mark": "momo"
+  },
+  "2003-ferrari-f2003-ga": {
+    "grade": "photo",
+    "refs": ["v10-fa13098a","ref-54-2"],
+    "note": "F2003-GA. El panel central adopta la almohadilla circular Ferrari y el emblema claro inferior entre los dos bancos de tres selectores.",
+    "plate": "f2002",
+    "lower": "curve",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",74,40,41,"smoke","paired"],
+    "buttons": [
+      [-68,42,"green","N"],
+      [68,42,"red","L"],
+      [-65,21,"red","LC"],
+      [65,21,"amber",""],
+      [-78,-4,"white",""],
+      [-65,-24,"blue","F"],
+      [-55,-47,"red","SC"],
+      [78,-4,"white",""],
+      [65,-24,"blue",""],
+      [55,-47,"red",""]
+    ],
+    "dials": [
+      [-39,2,13,"green",-15],
+      [-38,-24,13,"blue",6],
+      [-32,-51,13,"ivory",-24],
+      [39,2,13,"red",-35],
+      [38,-24,13,"amber",-10],
+      [32,-51,13,"violet",41]
+    ],
+    "badge": "maranello"
+  },
+  "2003-jaguar-r4": {
+    "grade": "photo",
+    "refs": ["v10-933c85da","ref-23-1","ref-44-2"],
+    "note": "R4. Se selecciona la unidad con travesaño fino, placa en punta y pulsadores espaciados. Dos huecos superiores flanquean el lector segmentado.",
+    "plate": "dagger",
+    "lower": "straight",
+    "rail": "open",
+    "grip": "pine",
+    "fixed": false,
+    "display": ["split",93,33,42,"ruby","twin"],
+    "buttons": [
+      [-84,45,"blue",""],
+      [-66,43,"white",""],
+      [84,45,"white",""],
+      [66,43,"green",""],
+      [-62,22,"amber",""],
+      [-56,3,"green",""],
+      [-50,-16,"red","RADIO"],
+      [-33,-34,"orange",""],
+      [62,22,"red",""],
+      [56,3,"red",""],
+      [50,-16,"black","REVERSE"],
+      [33,-34,"orange",""],
+      [0,-50,"white","START"]
+    ],
+    "dials": [],
+    "badge": null
+  },
+  "2003-jordan-ej13": {
+    "grade": "photo",
+    "refs": ["ref-3","ref-49-1"],
+    "note": "Se elige la versión del EJ13 de Sepang sobre la unidad de demostración. Placa amarilla Jordan Ford, dos bloques de testigos, pulsadores amarillos y dos rojos.",
+    "plate": "jordan03",
+    "lower": "scoop",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",85,32,43,"ruby","paired"],
+    "buttons": [
+      [-82,45,"amber",""],
+      [-64,41,"amber",""],
+      [-58,20,"amber",""],
+      [-57,0,"red",""],
+      [-53,-46,"blue",""],
+      [82,45,"amber",""],
+      [64,41,"red",""],
+      [58,20,"amber",""],
+      [57,0,"green",""],
+      [53,-46,"amber",""]
+    ],
+    "dials": [
+      [-52,-23,10,"ivory",-23],
+      [-32,-39,11,"ivory",-41],
+      [0,-48,11,"ivory",-6],
+      [32,-39,11,"ivory",33],
+      [52,-23,10,"ivory",6]
+    ],
+    "badge": "jordan-ford"
+  },
+  "2003-mclaren-mp4-17d": {
+    "grade": "photo",
+    "refs": ["ref-14-8","ref-26-7"],
+    "note": "Se contrastan las tomas con la almohadilla desmontada y montada del MP4/17. Se mantiene la estrella para la versión vestida del 17D.",
+    "basis": "2001-mclaren-mp4-16",
+    "plate": "mp16",
+    "lower": "short",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": true,
+    "display": ["split",102,36,60,"ruby","row"],
+    "buttons": [
+      [-83,42,"white",""],
+      [-66,34,"teal",""],
+      [-48,23,"red",""],
+      [-71,13,"black",""],
+      [-56,-14,"black",""],
+      [-73,-46,"teal",""],
+      [83,42,"white",""],
+      [66,34,"teal",""],
+      [48,23,"amber",""],
+      [71,13,"orange",""],
+      [56,-14,"black",""],
+      [73,-46,"green",""]
+    ],
+    "dials": [
+      [-49,-36,12,"blue",23],
+      [-29,-59,12,"ivory",3],
+      [0,-59,12,"ivory",-39],
+      [29,-59,12,"alloy",24],
+      [49,-36,12,"ivory",-47]
+    ],
+    "badge": "benz"
+  },
+  "2003-minardi-ps03": {
+    "grade": "partial",
+    "refs": ["v10-29812af1","ref-37-2"],
+    "note": "Fotografía de la visita a Minardi en 2004. Se observa el cuadro rectangular flanqueado por botones y la base plana, sin precisar el número de chasis de fábrica.",
+    "basis": "2001-minardi-ps01",
+    "plate": "faenza",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",75,37,40,"sage","row"],
+    "buttons": [
+      [-56,41,"amber",""],
+      [-54,20,"white",""],
+      [-53,-1,"teal",""],
+      [-46,-22,"red",""],
+      [56,41,"amber",""],
+      [54,20,"white",""],
+      [53,-1,"blue",""],
+      [46,-22,"green",""]
+    ],
+    "dials": [
+      [-17,-43,12,"alloy",-15],
+      [17,-43,12,"alloy",19]
+    ],
+    "badge": null
+  },
+  "2003-renault-r23b": {
+    "grade": "photo",
+    "refs": ["ref-52","ref-52-1"],
+    "note": "R23 de Renault y GP de Malasia. Gran selector dividido en sectores sobre el radio central y dos pequeños mandos oblicuos. Se omiten las funciones que no se leen.",
+    "plate": "enstone",
+    "lower": "straight",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",80,32,45,"sage","row"],
+    "buttons": [
+      [-82,48,"white",""],
+      [-65,40,"blue",""],
+      [-55,19,"white",""],
+      [-52,-1,"white",""],
+      [-75,-21,"orange",""],
+      [82,48,"white",""],
+      [65,40,"amber",""],
+      [55,19,"white",""],
+      [52,-1,"green",""],
+      [75,-21,"amber",""],
+      [0,10,"blue",""]
+    ],
+    "dials": [
+      [0,-23,21,"sector",0],
+      [-42,-39,12,"ivory",40],
+      [42,-39,12,"ivory",-33]
+    ],
+    "badge": null
+  },
+  "2003-sauber-c22": {
+    "grade": "inferred",
+    "refs": ["v10-f1f2912a","ref-40"],
+    "note": "La vista del C22 es trasera. Se conserva el lector del C19 con mando inferior, sin extrapolar sus leyendas.",
+    "basis": "2001-sauber-c20",
+    "plate": "hinwil",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",82,35,43,"sage","row"],
+    "buttons": [
+      [-60,25,"blue",""],
+      [60,25,"amber",""],
+      [-56,5,"black",""],
+      [56,5,"green",""],
+      [-52,-15,"white",""],
+      [52,-15,"green",""]
+    ],
+    "dials": [
+      [-21,-45,12,"ivory",11],
+      [21,-45,12,"ivory",-25]
+    ],
+    "badge": "lake",
+    "mark": null
+  },
+  "2003-toyota-tf103": {
+    "grade": "partial",
+    "refs": ["v10-5bbcbc4d","ref-54"],
+    "note": "La fotografía de Wikimedia documenta un Toyota de la época sin identificar su bastidor. Se toman los dos mandos laterales, la pareja central y la zona baja roja.",
+    "plate": "cologne",
+    "lower": "short",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",74,36,42,"smoke","paired"],
+    "buttons": [
+      [-75,44,"white",""],
+      [75,44,"white",""],
+      [-59,25,"blue",""],
+      [59,25,"amber",""],
+      [-54,4,"red",""],
+      [54,4,"blue",""],
+      [-59,-33,"white",""],
+      [59,-33,"green",""],
+      [-17,-57,"red",""],
+      [17,-57,"red",""]
+    ],
+    "dials": [
+      [-35,-9,14,"signal",32],
+      [-15,-32,13,"signal",-21],
+      [15,-32,13,"signal",48],
+      [35,-9,14,"ivory",-17]
+    ],
+    "badge": null
+  },
+  "2003-williams-fw25": {
+    "grade": "inferred",
+    "refs": ["v10-14738143","ref-30-2"],
+    "note": "Se usa el esquema del FW24 con centro BMW y dos diales bajos como referencia próxima del FW25. Los textos pequeños quedan sin atribuir.",
+    "basis": "2001-williams-fw23",
+    "plate": "williams",
+    "lower": "scoop",
+    "rail": "beam",
+    "grip": "navy",
+    "fixed": false,
+    "display": ["split",84,30,47,"ruby","row"],
+    "buttons": [
+      [-61,51,"white",""],
+      [-57,33,"orange",""],
+      [-58,15,"teal",""],
+      [-54,-3,"lime",""],
+      [-58,-21,"blue",""],
+      [-67,-43,"red",""],
+      [61,51,"white",""],
+      [57,33,"orange",""],
+      [58,15,"teal",""],
+      [54,-3,"amber",""],
+      [58,-21,"blue",""],
+      [67,-43,"white",""]
+    ],
+    "dials": [
+      [-26,-49,12,"signal",-32],
+      [26,-49,12,"signal",28]
+    ],
+    "badge": "bmw",
+    "mark": "grove"
+  }
+}

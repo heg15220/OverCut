@@ -27,6 +27,25 @@ def read(path):
     return json.loads(path.read_text(encoding='utf8'))
 
 
+def camera_entrants(db, models):
+    """Resolve the painted number for the two modern catalogue-only years."""
+    entrants = {}
+    for year in (2015, 2017):
+        paintings = read(HERE / 'research' / 'modern' / f'{year}.json')
+        for car in models:
+            if car['year'] != year or car['existing'] or not car['entered']:
+                continue
+            number = str(paintings[car['id']]['number'])
+            rows = db.execute('''
+                select distinct d.driver_id from race_result d join race r on r.id = d.race_id
+                where r.year=? and d.constructor_id=? and d.driver_number=?''',
+                (year, car['teamRef'], number)).fetchall()
+            if len(rows) != 1:
+                raise ValueError(f"Ambiguous test driver for {car['id']} #{number}: {rows}")
+            entrants[car['id']] = dict(teamId=car['teamRef'], carNumber=number, driverId=rows[0][0])
+    return entrants
+
+
 def export():
     db = sqlite3.connect(DB.as_uri() + '?mode=ro', uri=True)
     installed = {(row['season'], row['teamRef']): row for row in read(DATA / 'manager-assets.json')['cars']
@@ -61,6 +80,7 @@ def export():
         models.append(dict(id=f'{year}-{chassis_id}', year=year, teamRef=team, team=name, chassisId=chassis_id,
                            chassis=chassis, tyres=tyres, engines=engines, numbers=numbers,
                            existing=existing, entered=bool(numbers)))
+    entrants = camera_entrants(db, models)
     db.close()
     assert len(installed) == sum(row['existing'] for row in models)
     assert len({row['id'] for row in models}) == len(models)
@@ -72,6 +92,9 @@ def export():
                             if row['year'] == year and row['entered']}, year
     (HERE / 'catalog.json').write_text('[\n' + ',\n'.join('  ' + json.dumps(row, ensure_ascii=False) for row in models)
                                        + '\n]\n', encoding='utf8', newline='\n')
+    matches = ',\n'.join(f'  "{key}": {json.dumps(value)}' for key, value in entrants.items())
+    (HERE / 'research' / 'modern' / 'qa-pilots.json').write_text(
+        '{\n' + matches + '\n}\n', encoding='utf8', newline='\n')
     print(len(models), 'models,', len(installed), 'installed,', len(models) - len(installed), 'remaining')
     print([x['id'] for x in models if not x['entered']])
 

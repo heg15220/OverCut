@@ -5,6 +5,7 @@
     "waist": [114,126,134,147],
     "crest": [32,40,63],
     "camera": [68,13],
+    "project": true,
     "detail": "oval alto estrechado arriba, mástil claro inclinado"
   },
   "1998-benetton-b198": {
@@ -21,6 +22,7 @@
     "waist": [104,117,127,143],
     "crest": [22,32,48],
     "camera": [48,18],
+    "project": true,
     "detail": "arco estrecho de paredes rectas y solera ancha"
   },
   "1998-jordan-198": {
@@ -30,6 +32,7 @@
     "crest": [36,45,70],
     "camera": [71,20],
     "rim": "red",
+    "project": true,
     "detail": "elipse transversal roja de labios redondos"
   },
   "1998-minardi-m198": {
@@ -48,6 +51,7 @@
     "waist": [112,127,137,149],
     "crest": [32,49,68],
     "camera": [72,15],
+    "project": true,
     "detail": "triángulo de esquinas redondeadas y hombros bajos"
   },
   "1998-sauber-c17": {
@@ -73,6 +77,7 @@
     "crest": [33,46,61],
     "camera": [78,17],
     "rim": "black",
+    "project": true,
     "detail": "labio negro en arco estrecho y pie en herradura"
   },
   "1998-williams-fw20": {
@@ -81,6 +86,7 @@
     "waist": [111,127,139,155],
     "crest": [35,48,68],
     "camera": [67,12],
+    "project": true,
     "detail": "boca roja casi circular"
   }
 }

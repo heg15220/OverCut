@@ -78,7 +78,8 @@ def upper(b,p,d,c):
             path(b,[(0,0),(.999,.0),(.995,drop),(.744,drop-.122),
                     ((.483,drop-.123),(.24,drop+.041),(.0,drop-.049))],red)
             bristles(b,(.862,.087),(.734,drop-.139),(-.289,-.051),white,.012,27)
-            denso(b,.872,.133,.179,.104,white)
+            if year==2005:
+                denso(b,.872,.133,.179,.104,white)
         if year==2008:
             path(b,[(.412,.041),(.994,.012),(.938,.327),(.623,.269)],red)
             bristles(b,(.644,.051),(.709,.263),(-.28,-.056),red,.01,28)
@@ -119,7 +120,8 @@ def upper(b,p,d,c):
                 for i in range(3):
                     path(b,[(.26,.444-.197*i),(.889,.452-.161*i),
                             (.597,.503-.176*i),(.73,.609-.194*i)],white)
-        denso(b,.909,.621,.156,.113,white if year>=2005 else red)
+        if year not in (2006,2007):
+            denso(b,.909,.621,.156,.113,white if year>=2005 else red)
     elif p=='cover':
         b.clear(white)
         if year==2004:
@@ -202,15 +204,40 @@ def forward(b,p,d,c):
         if year<2006:
             karcher(b,.147,.179,.176,.129,ink)
         line={2004:.487,2005:.519,2006:.492,2007:.415,2008:.529,2009:.471}[year]
+        if year==2006:
+            # At Interlagos the starboard stroke reaches beyond the
+            # lower fin. On the other side it ends in front of the axle.
+            end=.674 if b.left else .899
+            path(b,[(line,.0),(end,.0),(end+.043,.932),(line+.082,1)],red)
+            bristles(b,(line,.006),(line+.088,.903),(-.168,-.072),red,.012,105)
+            bristles(b,(end+.002,.011),(end+.042,.861),(-.052,-.023),white,.009,106)
+            esso(b,.892,.464,.065,.745)
+            return
         path(b,[(line,.0),(.907,.0),(.859,.602),(.782,.944),(line+.12,1)],red)
         bristles(b,(line,.017),(line+.133,.94),(-.169,-.044),red,.011,55)
         bristles(b,(.912,0),(.843,.708),(-.138,-.041),white,.013,57)
         if year==2007: kingfisher(b,.727,.371,.12,.128,white)
-        if year==2006: esso(b,.895,.293,.074,.144)
     elif p=='nose':
         # Brush edge migrates towards the front axle between TF104 and TF109.
         near={2004:.336,2005:.373,2006:.511,2007:.425,2008:.519,2009:.452}[year]
-        far={2004:.885,2005:.851,2006:.728,2007:.864,2008:.819,2009:.864}[year]
+        if year==2006:
+            from .hinwil import intel
+            b.clear(white)
+            path(b,[(0,.49),(1,.468),(1,.681),(.166,.777),(.0,.906)],red)
+            bristles(b,(0,.495),(1,.476),(.191,.048),white,.008,61)
+            bristles(b,(.174,.775),(1,.681),(-.076,-.023),white,.007,67)
+            panasonic(b,.501,.13,.714,.04,blue)
+            letter(b,'TOYOTA',.501,.211,.645,.043,'bold',red)
+            bib(b,d,.501,.537,.363,.045,'fast',white)
+            letter(b,'MAGNETI',.498,.593,.426,.022,'fast',white)
+            letter(b,'MARELLI',.499,.617,.426,.022,'fast',white)
+            bridgestone(b,.501,.677,.339,.067,ink,white)
+            intel(b,.504,.823,.622,.067,ink,white)
+            esso(b,.501,.893,.571,.054)
+            twing(b,.498,.946,.283,.025,red)
+            letter(b,'TOYOTA',.498,.969,.316,.012,'bold',red)
+            return
+        far={2004:.885,2005:.851,2007:.864,2008:.819,2009:.864}[year]
         b.clear(white)
         path(b,[(0,near+.022),(1,near-.043),(1,far-.032),(0,far+.05)],red)
         bristles(b,(0,near+.037),(1,near-.018),(.32,.021),white,.009,61)
@@ -221,15 +248,11 @@ def forward(b,p,d,c):
             bib(b,d,.501,.516,.307,.045,'bold',white)
         elif year!=2008:
             bib(b,d,.501,near+.101,.572,.079,'fast',white)
-        if year<=2006:
-            if year<2006:
-                letter(b,'MAGNETI',.498,.551,.39,.021,'fast',white)
-                letter(b,'MARELLI',.499,.574,.39,.02,'fast',white)
-                letter(b,'intel',.5,.647,.471,.042,'bold',white)
-                esso(b,.501,.754,.358,.049)
-            else:
-                letter(b,'intel',.5,.681,.466,.042,'bold',white)
-                esso(b,.501,.791,.358,.049)
+        if year<2006:
+            letter(b,'MAGNETI',.498,.551,.39,.021,'fast',white)
+            letter(b,'MARELLI',.499,.574,.39,.02,'fast',white)
+            letter(b,'intel',.5,.647,.471,.042,'bold',white)
+            esso(b,.501,.754,.358,.049)
         elif year==2007:
             b.oval(.497,.611,.271,.049,white)
             b.oval(.497,.611,.244,.041,red)
@@ -272,8 +295,17 @@ def wings(b,p,d,c):
             b.clear(white)
             b.rect(0,.944,1,1,ink)
             if year==2009:
-                b.rect(0,.734,1,.834,red)
-                letter(b,'TOYOTA',.458,.616,.544,.154,'bold',red)
+                # The red recessed section is on the car's right. The
+                # left entry retains the bright lower skin in top view.
+                if not b.left:
+                    path(b,[(.0,.102),(.563,.139),(.959,.746),
+                            (.996,.966),(.0,.966)],red)
+                else:
+                    pin(b,[(.119,.356),(.624,.45),(.997,.832)],red,.051)
+    elif p=='rearLogo' and year in (2006,2007):
+        # The TF106B and TF107 carry Denso on the red brow of the duct.
+        b.clear(red)
+        denso(b,.456,.504,.588,.689,white)
     elif p=='rearLogo' and year==2008:
         # Lettering follows the upper blade and stops at both ends of its
         # free-standing centre span. The mainplane stays plain white.
@@ -282,8 +314,8 @@ def wings(b,p,d,c):
     elif p=='frontFlap':
         b.clear(white)
         if year==2007:
-            panasonic(b,.524,.325,.746,.255,blue)
-            letter(b,'TOYOTA',.527,.721,.662,.201,'bold',red)
+            panasonic(b,.498,.267,.778,.283,blue)
+            letter(b,'TOYOTA',.482,.758,.677,.231,'bold',red)
         elif year==2006:
             letter(b,'TOYOTA',.425,.773,.575,.236,'bold',red)
         elif year<2008:
@@ -296,8 +328,8 @@ def wings(b,p,d,c):
             panasonic(b,.492,.293,.719,.268,blue)
             letter(b,'TOYOTA',.486,.697,.664,.238,'bold',red)
         else:
-            panasonic(b,.496,.321,.754,.405,blue)
-            letter(b,'TOYOTA',.503,.756,.548,.374,'bold',red)
+            panasonic(b,.542,.26,.735,.317,blue)
+            letter(b,'TOYOTA',.574,.741,.561,.244,'bold',red)
         return True
     elif p=='frontEnd':
         if year==2004:
@@ -309,12 +341,13 @@ def wings(b,p,d,c):
         elif year in (2005,2006):
             coat,font=(white,ink) if b.left else (red,white)
             b.clear(coat)
-            bmc(b,.435,.521,.593,.135,font)
-            letter(b,'Time Inc.',.452,.768,.584,.193,'serif',font)
+            bmc(b,.429,.579,.542,.103,font)
+            letter(b,'Time Inc.',.445,.763,.576,.17,'serif',font)
         else:
             b.clear(white)
             panasonic(b,.423,.712,.684,.242,blue)
-            if year==2007: letter(b,'Time Inc.',.367,.339,.426,.16,'serif',ink)
+            if year==2007:
+                letter(b,'Time Inc.',.271,.434,.359,.147,'serif',ink)
     elif p=='rearEnd':
         if year<=2005:
             b.clear(white)

@@ -246,15 +246,15 @@ def nosepanels(b,p,d,c):
             path(b,[(.0,.494),((.319,.099),(.627,.043),(.963,.137))],SILVER,.059)
             path(b,[(.0,.414),((.276,.096),(.559,.016),(.92,.112))],SCARLET,.013)
             path(b,[(.811,.006),(.997,.0),(1,.949),(.841,.859),(.794,.469)],yellow)
-            bull(b,.84,.427,.186,.482,SCARLET,WHITE,outline=.026)
-            path(b,[(.813,.006),(.997,.0),(1,.949),(.841,.859),(.818,.471)],yellow)
+            # RB1. The animal crosses the colour break onto the yellow tip.
+            bull(b,.799,.508,.139,.805,SCARLET,WHITE,outline=.026)
         elif year==2007:
             for k,stroke in enumerate((SCARLET,'#5C739B',SKY)):
                 a=(.047,.204,.381)[k]
                 path(b,[(.0,a),((.414,a*.398),(.754,.113),(.997,.173)),
                         ((.649,.1),(.371,a*.361+.083),(.0,a+(.112 if not k else .059)))],stroke)
-            path(b,[(.876,.0),(1,.0),(1,.944),(.847,.66),(.838,.411)],yellow)
-            bull(b,.821,.417,.146,.339,SCARLET,WHITE,outline=.03)
+            path(b,[(.881,.0),(1,.0),(1,1),(.855,1),(.837,.411)],yellow)
+            bull(b,.82,.376,.174,.644,SCARLET,WHITE,outline=.03)
         else:
             for a,w,col in ((.071,.058,'#363957'),(.183,.099,'#CA0B23'),(.408,.142,'#164991')):
                 path(b,[(.001,a),((.218,a*.763),(.41,a*.303),(.846,.039)),
@@ -304,9 +304,21 @@ def nosepanels(b,p,d,c):
             letter(b,'Red Bull',.5,.95,.291,.0046,'bold',SCARLET)
             letter(b,'RACING',.5,.956,.349,.0045,'fast',navy)
         else:
-            letter(b,'RENAULT',.5,.313,.551,.028,'serif',WHITE)
-            bridgestone(b,.502,.437,.529,.025,WHITE)
-            bib(b,d,.5,.558,.344,.054,'bold',SCARLET,WHITE)
+            from .marks import marelli
+            for k in (-1,1):
+                for i in range(3):
+                    a=.5+k*(.071+.098*i)
+                    pin(b,[(a,.215),(a+k*.054,.49),(a+k*.023,.779)],'#343F59',.0036)
+                path(b,[(.5+k*.518,.737),(.5+k*.279,.793),(.5+k*.507,.906)],WHITE)
+                path(b,[(.5+k*.518,.75),(.5+k*.326,.796),(.5+k*.509,.892)],SCARLET)
+            letter(b,'RENAULT',.5,.268,.55,.027,'serif',WHITE)
+            bib(b,d,.5,.455,.493,.06,'fast',SCARLET,WHITE)
+            marelli(b,.504,.706,.669,.041,WHITE)
+            b.oval(.5,.932,.316,.025,'#565D70')
+            b.oval(.5,.932,.302,.024,'#D6DAE1')
+            bulls(b,.5,.918,.177,.0061)
+            letter(b,'Red Bull',.5,.929,.348,.0072,'bold',SCARLET)
+            letter(b,'RACING',.5,.941,.39,.0063,'fast',navy)
 
 
 def wings(b,p,d,c):
@@ -318,7 +330,7 @@ def wings(b,p,d,c):
         elif year==2007:
             metro(b,.446,.602,.729,.398)
         else:
-            red_word(b,.527,.518,.834,.617,'#DB152A')
+            red_word(b,.456,.499,.708,.535,'#DB152A')
     elif p=='frontWing':
         if year==2005:
             b.clear(navy)
@@ -326,27 +338,28 @@ def wings(b,p,d,c):
             michelin(b,.54,.674,.465,.148)
         elif year==2009:
             b.clear(navy)
-            path(b,[(.001,.27),(.654,.186),(.971,.398),(.886,1),(.001,1)],WHITE)
-            letter(b,'Bull' if b.left else 'Red',.469,.696,.836,.545,'bold',SCARLET,WHITE,outline=6)
+            # At Barcelona each word spans the slot, behind the free
+            # auxiliary plane. The dark blue remains between the glyphs.
+            letter(b,'Bull' if b.left else 'Red',.488,.534,.924,.898,'bold',SCARLET,WHITE,outline=9)
         else:
             b.clear(navy)
             pin(b,[(.0,.981),(.879,.981)],'#3B5D87',.012)
     elif p=='rearLogo' and year==2009:
         b.clear(navy)
-        red_word(b,.461,.521,.778,.654,'#DA1727')
+        red_word(b,.422,.501,.749,.678,'#DA1727')
     elif p=='frontFlap':
         b.clear(navy)
         if year==2005:
             b.clear(SILVER)
             path(b,[(0,0),(.081,0),(.184,.78),(0,.965)],navy)
-            letter(b,'Bull' if b.left else 'Red',.513,.666,.643,.437,
+            letter(b,'Bull' if b.left else 'Red',.518,.57,.642,.536,
                    'bold',SCARLET,WHITE,outline=5)
         elif year==2009:
             for k in range(50):
                 b.rect(0,k/50,1,(k+1)/50,blend('#0A1643','#1C4396',k/49))
             pin(b,[(.012,.937),(.562,.929),(.836,.771),(1,.236)],SILVER,.023)
         else:
-            letter(b,'Bull' if b.left else 'Red',.481,.556,.807,.711,
+            letter(b,'Bull' if b.left else 'Red',.481,.474,.861,.788,
                    'bold',SCARLET,WHITE,outline=8)
         return True
     elif p=='rearEnd':

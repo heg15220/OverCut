@@ -296,6 +296,71 @@ def wing_projection(d):
     return {key:round(float(value)*1000,3) for key,value in metrics.items()}
 
 
+def rear_period(d):
+    """RF-3D-05, SRS §7.2. Check the actual blades in the axle frame.
+    The older rear area limit is an upper bound in rear elevation. From
+    2004 a different, minimum area applies to the longitudinal projection.
+    """
+    from hinges import skin,sample,nearest
+    from rear98 import section_bounds
+    import shapely
+    leaves,beam,plate,ends,bridges=d.guide['rear98']
+    lo,hi,start,end=section_bounds(d)
+    m={}
+    gaps=[]
+    edge=leaves[0][0][:,0]
+    stations=np.sort(np.r_[edge,(edge[1:]+edge[:-1])*.5])
+    upper=None
+    for j,(rows,profile) in enumerate(leaves):
+        cols=sample(rows,stations)
+        low=skin(cols,profile,-1,10)
+        high=skin(cols,profile,1,10)
+        m[f'foil{j}']=min(-low[:,:,0].max()-start,end+low[:,:,0].min(),
+                          low[:,:,1].min()-d.floorZ-lo,hi+d.floorZ-high[:,:,1].max())
+        if upper is not None:
+            measured=nearest(upper,low)
+            gaps.append([round(1000*float(f(measured)),3) for f in (np.min,np.max)])
+        upper=high
+    cols,profile=beam
+    low=skin(cols,profile,-1,10)
+    high=skin(cols,profile,1,10)
+    m['beamLow']=low[:,:,1].min()-d.floorZ-.300
+    if d.year>=2001:
+        m['beamHigh']=d.floorZ+(.400 if d.year==2009 else .375)-high[:,:,1].max()
+        m['plateInside']=d.wingR*.5-.010-(.355 if d.year==2009 else .480)
+    if d.year>=2004:
+        m['beamReach']=min(-high[:,:,0].max()-.15,high[:,:,0].min()+(.350 if d.year==2009 else .500))
+    margins={k:round(float(v)*1000,3) for k,v in m.items()}
+    for j,(lower,higher) in enumerate(gaps):
+        margins[f'channel{j}Min']=round(lower-6.,3)
+        if d.year>=2004:
+            margins[f'channel{j}Max']=round(15.-higher,3)
+    if d.year>=2007:
+        limit=.200 if d.year==2009 else .250
+        half=leaves[0][0][-1,0]
+        if len(bridges)!=2:
+            raise ValueError(f'{d.id} missing rigid spacers')
+        distance=max(half+bridges[0],half-bridges[1],(bridges[1]-bridges[0])*.5)
+        margins['bridgeReach']=round(1000*float(limit-distance),3)
+    margins['bond']=round(1000*min(plate.boundary.distance(t) if plate.contains(t)
+                                      else -1. for t in ends),3)
+    if d.year<2001:
+        # Project the real section extrema along the span, including the
+        # solid strips at each end, before comparing to the 70 percent cap.
+        bands=[]
+        for cols,profile in leaves:
+            bottom=skin(cols,profile,-1,10)[:,:,1].min(axis=1)-d.floorZ
+            top=skin(cols,profile,1,10)[:,:,1].max(axis=1)-d.floorZ
+            outline=list(zip(cols[:,0],top))+list(zip(cols[:,0],bottom))[::-1]
+            bands.append(shapely.Polygon(outline))
+        for x in [-.5*d.wingR,.5*d.wingR-.010]:
+            bands.append(shapely.box(x,.5,x+.010,.8))
+        elevation=shapely.union_all(bands).intersection(shapely.box(-.5,.5,.5,.8))
+        # Express remaining projected area as height at one metre span.
+        margins['rearAreaEquivalent']=round((.210-elevation.area)*1000,3)
+    return margins,gaps
+
+
 def rear_projection(d):
     """FIA appendix 1 §§27–32. Use the actual swept edges of the closed
     elements, the two inner skins and both faces of the riser. XR aft is
@@ -419,6 +484,90 @@ def cover_projection(d):
             polygons.append(poly if poly.is_valid else shapely.make_valid(poly))
     union=shapely.union_all(polygons,grid_size=.0001)
     return round(union.intersection(shapely.box(200,550,450,730)).area,3)
+
+
+def link_seats(d,rear=False):
+    """RF-3D-01/05. Measure both ends of twelve links per axle at rest."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    from links98 import structure
+
+    def depth(tree,point):
+        q,normal,_,_=tree.find_nearest(point)
+        return (q-Vector(point)).dot(normal)*1000.
+
+    def solid(rows,flip=False):
+        # Use the actual skin. A nearby antenna foot or the fixing itself
+        # can otherwise be mistaken for the surface carrying the load.
+        n=len(rows[0])-1
+        pts=[x for r in rows for x in r[:-1]]
+        faces=[]
+        for i in range(0,len(pts)-n,n):
+            for j in range(n):
+                e=i+(j+1)%n
+                faces.append((i+j,e,e+n,i+j+n))
+        faces.extend([tuple(range(n-1,-1,-1)),tuple(range(len(pts)-n,len(pts)))])
+        return BVHTree.FromPolygons(pts,[f[::-1] for f in faces] if flip else faces)
+
+    def captured(extent):
+        part,first,end=extent
+        return BVHTree.FromPolygons(part.pts,part.faces[first:end])
+
+    if rear:
+        from rear98 import profile
+        how='gearbox'
+        tub=solid(d.guide['rearBox98'])
+        floor=d.parts['Floor • plank and diffuser']
+        tray=BVHTree.FromPolygons(floor.pts,floor.faces)
+        carriers,spans=d.guide['rearCarriers98'],d.guide['rearLinks98']
+        actuator='pull' if d.feature('pullrod-rear') else 'push'
+        control,pins='toe',d.guide['rearToe98']
+        need_pipe='outlet' in profile(d.id)
+    else:
+        how=structure(d)
+        carriers,spans=d.guide['frontCarriers98'],d.guide['links98']
+        actuator='pull' if d.feature('pullrod-front') else 'push'
+        control,pins='rack',d.guide['steeringJoint98']
+        tub=solid([r+r[:1] for r in d.guide['noseSkin']])
+    keels=[] if rear else d.guide.get('keels98',[])
+    fins=[solid(r,r[0][0][0]<r[0][-2][0]) for r in keels]
+    root=[]
+    contact=[]
+    carrier=[]
+    crossings=[]
+    for rows in keels:
+        contact.append(min(depth(tub,r[idx]) for r in rows[1:-1] for idx in (0,-2)))
+    for s in (-1,1):
+        upright=captured(carriers[s])
+        links=spans[s]
+        if set(links)!={'upper0','upper1','lower0','lower1',control,actuator}:
+            raise ValueError(f'{d.id} missing suspension link at {control}')
+        shapes={}
+        if rear:
+            shapes['shaft']=captured(d.guide['rearShafts98'][s])
+            shapes['tray']=tray
+            if need_pipe:
+                shapes['exhaust']=captured(d.guide['rearOutlets98'][s])
+                if shapes['exhaust'].overlap(shapes['shaft']):
+                    crossings.append(f'exhaust x shaft ({s})')
+        for name,(start,end,rows) in links.items():
+            if not rear and name.startswith('lower') and how not in ('zero','hybrid'):
+                root.append(max(depth(f,start) for f in fins))
+            else:
+                root.append(depth(tub,start))
+            joint=pins[s] if name==control else end
+            carrier.append(depth(upright,joint))
+            shape=solid(rows,s<0)
+            for other,obj in shapes.items():
+                # Legs of each triangle share one outboard clevis.
+                if name[:-1]!=other[:-1] and shape.overlap(obj):
+                    crossings.append(f'{name} x {other} ({s})')
+            shapes[name]=shape
+    seats={'root':min(root),'upright':min(carrier)}
+    if contact:
+        seats['bridge']=min(contact)
+    return dict(style=how,links=len(root),depthsMm={k:round(v,3) for k,v in seats.items()},
+                crossings=crossings)
 
 
 def measure(key,lod):
@@ -550,6 +699,18 @@ def measure(key,lod):
         rec['projection']=[d.plate_area,d.min_plate_area]
         if d.plate_area<=d.min_plate_area:
             rec['flags'].append('plate area '+str(d.plate_area))
+    if 1998<=d.year<=2009:
+        for field in ('frontLinks','rearLinks'):
+            links=link_seats(d,rear=field=='rearLinks')
+            rec[field]=links
+            for joint,value in links['depthsMm'].items():
+                if value<3.:
+                    rec['flags'].append(f'{field} {joint} {value} mm')
+            rec['flags'].extend(f'{field} {issue}' for issue in links['crossings'])
+        rec['rearMargins'],rec['rearSlots']=rear_period(d)
+        for field,value in rec['rearMargins'].items():
+            if value<-.05:
+                rec['flags'].append(f'rear {field} {value} mm')
     if max(map(abs,rec['lateralMm']))>.5*d.bounds['width']+.1:
         rec['flags'].append('chassis outside lateral plane')
     if d.year<2022 and rec['built']['width']>d.bounds['width']+.1:

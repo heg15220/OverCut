@@ -76,6 +76,9 @@ def nose_ports(p,d,roof,base,root,tip,project):
 
 
 def nose_shell(d):
+    if 1998<=d.year<=2009:
+        from nose98 import nose
+        return nose(d)
     if 2015<=d.year<=2021:
         from nose15 import nose
         return nose(d)
@@ -465,6 +468,8 @@ def tub(d):
                 x,_,end=section[0]
                 lip.append((x+s*.002,y,end+.005))
             inside.append([(s*x,y,zz) for x,zz in ((.05,b+.023),(gap*.965,b+.066),(gap*.964,t-.045))]+section[:1])
+        if 1998<=d.year<=2009:
+            d.guide.setdefault('mirrorTub',{})[s]=rows
         skin_start=len(skin.pts)
         skin.grid(d.finish.side('@cockpit',s),rows,flip=s<0,
                uv=lambda q,u,v:(ratio(q[1],rear,front) if s>0 else ratio(q[1],front,rear),
@@ -496,7 +501,7 @@ def tub(d):
             for i in range(2 if d.year<=2016 else 3):
                 y=front+.186+i*.138
                 path=[(s*.134,y+.077,.239),(s*.14,y+.031,.173),(s*.18,y-.065,.094),(s*.205,y-.116,.076)]
-                if 2015<=d.year<=2021:
+                if d.year==2009 or 2015<=d.year<=2021:
                     # The step narrows in front of the sidepod. Seat the
                     # rolled return within the laminate over its full radius.
                     from flanks import tray_z

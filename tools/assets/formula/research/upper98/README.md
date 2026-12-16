@@ -19,6 +19,7 @@ Cada ficha utiliza milímetros. El origen longitudinal es el eje trasero. Las me
 | `camera` | Retraso del soporte respecto al arco y caída horizontal del pedestal |
 | `vane`, `cheek` | Retraso, descenso, semienvergadura, cuerda, flecha, elevación de la punta, altura de la placa y acabado de los apéndices |
 | `rim`, `bar`, `foot` | Acabado de la toma, cámara de televisión y soporte |
+| `project` | Prolonga sobre el exterior del conducto la proyección lateral de la cubierta. Excluye el retorno y la garganta para mantener las inscripciones sobre la chapa pintada |
 | `detail` | Rasgo que se ha usado para distinguir las entradas de la parrilla |
 
 Los límites se comprueban en el modelo después de haber ajustado la altura de la cámara. `research/upper98/check.py` carga las geometrías de casco de 1997 y 2003 del propio Manager, aplica giros entre −15° y +15° y calcula un límite conservador de separación longitudinal. Lanza rayos desde delante del conducto a tres distancias del centro para detectar una placa, una aleta o un soporte que atraviesen la admisión. La prueba cubre las tres resoluciones. El informe local queda en `tools/assets/.cache/formula/upper98-audit.json`.

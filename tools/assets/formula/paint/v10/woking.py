@@ -92,7 +92,7 @@ def pod(b,p,d,c):
                     ((.478,.599),(.342,.317),(.26,.177)),(.306,.456)],ink)
             path(b,[(.289,.317),(.499,.612),(.658,.787),(.489,.742)],red)
             path(b,[(.083,.813),(.527,.827),(.425,.923)],'#606670')
-            letter(b,'vodafone',.861,.53,.184,.074,'bold',red)
+            # The separate return of the MP4-22 uses the rearLogo panel.
         else:
             path(b,[(.457,.281),(.778,.576),(.807,.721),
                     ((.637,.63),(.499,.531),(.457,.281))],red)
@@ -100,6 +100,8 @@ def pod(b,p,d,c):
             vodafone(b,.615,.54,.093,.256,WHITE,False,red)
             container(b,.816,.383,.161,.132,'#1B1D21')
             letter(b,'SAP',.816,.39,.117,.073,'bold',WHITE)
+            b.rect(.568,.817,1.,1.,silver)
+            letter(b,'vodafone',.798,.912,.253,.107,'bold',red)
     elif p=='sill':
         b.clear(silver)
         if early:
@@ -172,12 +174,16 @@ def forward(b,p,d,c):
         container(b,.502,.677,.417,.048,ink)
         letter(b,'SAP',.5,.679,.325,.034,'bold',WHITE)
         if early:
-            letter(b,'Mobil 1',.499,.751,.446,.029,'bold',ink)
-            star(b,.5,.867,.299,.061,ink)
+            # The six vertical grille elements are modelled in the inlet.
+            letter(b,'Mobil',.5,.752,.531,.023,'black',ink)
+            container(b,.5,.786,.148,.029,ink)
+            letter(b,'1',.5,.786,.074,.021,'black',WHITE)
+            b.oval(.5,.871,.324,.068,ink)
+            b.oval(.5,.871,.249,.027,'#E7EAED')
+            b.oval(.5,.871,.227,.024,ink)
+            path(b,[(.5,.846),(.526,.868),(.701,.883),(.5,.875),
+                    (.299,.883),(.474,.868)],'#ECEFF1')
             path(b,[(0,.902),(.114,.913),(.516,.945),(.917,.918),(1,.901),(1,1),(0,1)],red)
-            container(b,.5,.971,.26,.011,ink)
-            for dx in range(-2,3):
-                b.rect(.496+.045*dx,.966,.504+.045*dx,.978,'#68666A')
         else:
             # Late MP4-24. Follow the tape around the leading edge. The
             # aperture and its five bars are geometry in this perspective.
@@ -213,23 +219,31 @@ def mclaren(b,p,d,c,l,alt):
             b.rect(.002,.0,1,.206,red)
             bridgestone(b,.472,.728,.795,.239,ink)
         else:
-            path(b,[(.065,.0),(.817,.0),(.804,.166),(.18,.441)],red)
+            # Jerez. The red over the silver of the front plane is the
+            # shadow of the auxiliary wing. Preserve its chrome edge.
+            pin(b,[(.054,.155),(.438,.139),(.956,.154)],'#525860',.023)
         b.rect(.0,.976,1,1,ink)
     elif p=='frontFlap':
         b.clear(red)
         if early:
-            vodafone(b,.404,.286,.185,.411,WHITE,False,red)
-            letter(b,'vodafone',.463,.702,.701,.243,'bold',WHITE)
+            vodafone(b,.353,.257,.152,.381,WHITE,False,red)
+            letter(b,'vodafone',.481,.737,.819,.282,'bold',WHITE)
         else:
-            # Keep the initial flame and S inside the carbon upright when
-            # the two outer silver vanes are viewed head-on.
-            bank(b,.632,.523,.613,.414,WHITE)
-            pin(b,[(.04,.815),(.538,.886),(.946,.893)],'#8C3236',.018)
+            vodafone(b,.356,.309,.14,.381,WHITE,False,red)
+            pin(b,[(.04,.97),(.538,.966),(.946,.971)],'#8C3236',.026)
         return True
+    elif p=='rearLogo' and early:
+        b.clear(silver)
+        letter(b,'vodafone',.449,.516,.617,.672,'bold',red)
+    elif p=='rearLogo' and not early:
+        # A separate, nearly horizontal cantilever in front of the stack.
+        b.clear(red)
+        letter(b,'vodafone',.497,.465,.827,.617,'bold',WHITE)
+        b.rect(.002,.916,.998,1,ink)
     elif p=='frontEnd':
         b.clear(silver)
         if early:
-            henkel(b,.356,.598,.501,.244)
+            henkel(b,.355,.679,.516,.231)
         else:
             path(b,[(0,.836),(.402,.764),(.735,.433),(.886,.539),
                     (.687,.681),(.48,.784)],'#70747D')

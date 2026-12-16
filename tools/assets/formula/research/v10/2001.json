@@ -160,7 +160,7 @@
       "intake": "oval",
       "pod": "square",
       "fin": "none",
-      "exhaust": "periscope"
+      "exhaust": "low"
     },
     "special": [
       "pod-winglets"
@@ -814,7 +814,8 @@
       "exhaust": "low"
     },
     "special": [
-      "pod-winglets"
+      "pod-winglets",
+      "pullrod-front"
     ],
     "notes": "Inicio de la campaña de Alonso. Negro con triángulo plata sobre la punta del morro y letras blancas EUROPEAN. Gran arco de admisión con hueco triangular. Los deflectores rodean la entrada y el borde de la tapa desciende hacia el interior. El chasis expuesto permite ver el difusor y la suspensión. Batalla aproximada, 469/103 px en el perfil inicial del PS01.",
     "wheelbaseEstimateM": 3,
@@ -929,7 +930,8 @@
       "wheelbaseOffsetM": -0.028
     },
     "special": [
-      "pod-winglets"
+      "pod-winglets",
+      "pullrod-front"
     ],
     "notes": "Spa-Francorchamps. Recoge la caja de cambios revisada, la cola más compacta y los 28 mm menos de distancia entre ejes que documenta Minardi. MAGNUM amarillo en la tapa del motor de los coches de Alonso y Marques sobre el negro. La vista superior y el difusor se apoyan en el PS01 por continuidad de volúmenes. Batalla aproximada, batalla estimada del PS01 menos 28 mm, compatible con unos 466/102 px en el PS01B. Se toma como referencia de pintura el dorsal 21, documentado en el detalle del lateral en Spa.",
     "wheelbaseEstimateM": 2.972,

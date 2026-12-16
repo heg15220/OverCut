@@ -58,6 +58,9 @@ def floor(d):
     if 2015<=d.year<=2021:
         width=.698 if d.year<2017 else .798
     x0=d.width/2-d.tyreR-.068
+    heritage=1998<=d.year<=2009
+    if heritage:
+        import tail98
     bat=d.feature('five-arch-diffuser')
     end_y=d.tailY+.16
     # Flat or stepped floor with the diffuser beginning at the kick line.
@@ -73,11 +76,16 @@ def floor(d):
             if edge and y<=edge[-1][0]:
                 continue
             edge.append((y,w,up))
-        if 2015<=d.year<=2021:
+        if heritage:
+            from side98 import floor_outline
+            edge=floor_outline(d,edge)
+        elif 2015<=d.year<=2021:
             from side15 import floor_outline
             edge=floor_outline(d,edge)
         else:
             edge=spline(edge,d.level(4,2,1))
+        if heritage:
+            edge=tail98.outline(d,edge)
         exterior,under=[],[]
         for y,w,kick in edge:
             vert=H+kick+d.rake*max(.0,d.wb*.74-y)
@@ -101,10 +109,12 @@ def floor(d):
                     axis=round(u*2.5)*radius*2
                     dz=radius*sqrt(max(0.,1.-((xx-axis)/radius)**2))
                     shape.append((xx,H+.007+amount*(.009+dz*1.14)))
-            if d.feature('raised-diffuser'):
+            if heritage:
+                shape=tail98.section(d,y,w,shape)
+            elif d.feature('raised-diffuser'):
                 shape=[(x,z+.105*smooth((.224-y)/(.224-end_y))*(1-smooth((x-.187)/.064)))
                        for x,z in shape]
-            if d.feature('double-diffuser'):
+            elif d.feature('double-diffuser'):
                 shape=[(x,z-.046*smooth((.238-y)/(.238-end_y))) for x,z in shape]
             row=[(s*x,y,z) for x,z in shape]
             exterior.append(row)
@@ -117,6 +127,10 @@ def floor(d):
             d.guide['channels']=under
         p.grid('carbon',under,flip=s>0,shade=lambda p,u,v:.55+.36*u)
         p.grid('raw',[[b[-1],a[-1]] for a,b in zip(exterior,under)],flip=s>0)
+        if heritage:
+            p.grid('carbon',[under[-1],exterior[-1]],flip=s>0)
+            tail98.diffuser(d,p,s,under)
+            continue
         for k in (0,-1):
             p.grid('carbon',[under[k],exterior[k]],flip=(s>0)==(k<0))
         end=edge[0][0]
@@ -271,6 +285,9 @@ def pod_stations(d):
     if 2015<=d.year<=2021:
         from side15 import stations
         return stations(d)
+    if 1998<=d.year<=2009:
+        from side98 import stations
+        return stations(d)
     full=d.podHalf
     height=d.podTop
     bottom=d.floorZ+.042
@@ -356,6 +373,9 @@ def pod_section(d,s,st):
         return section(d,s,st)
     if 2015<=d.year<=2021:
         from side15 import section
+        return section(d,s,st)
+    if 1998<=d.year<=2009:
+        from side98 import section
         return section(d,s,st)
     if d.form.get('deltaRoof'):
         from paint.classic.bodywork import modena_section
@@ -470,6 +490,9 @@ def pods(d):
         return sidepods(d,p)
     if 2015<=d.year<=2021:
         from side15 import pods as build_pods
+        return build_pods(d,p)
+    if 1998<=d.year<=2009:
+        from side98 import pods as build_pods
         return build_pods(d,p)
     stations=pod_stations(d)
     if d.feature('detached-intakes'):
@@ -843,6 +866,9 @@ def periscope(d,p,s,tailpipe):
 
 def transmission_case(d,p):
     """Concave sill of the transmission between the two rear floor returns."""
+    if 1998<=d.year<=2009:
+        from transaxle98 import case
+        return case(d,p)
     stations=[(-.247,.079,.335),(-.222,.096,.362),(-.188,.111,.391),
               (-.066,.122,.42),(.082,.122,.412),(.152,.121,.38),(.165,.102,.345)]
     if d.id=='2011-williams-fw33':
@@ -947,7 +973,15 @@ def rear_lamp(d,p):
     # carrier through the modern tailpipes.
     if y<=1994:
         p.box('raw',(0,fy+.133,.337),(.147,.201,.141),.022)
-    p.rod('graphite',(0,fy+.106,.302),(0,fy+.034,z),.047,.048,steps=9)
+    mount=.302
+    if 1998<=y<=2009:
+        # Keep the light at its homologated datum. Lift the inboard end
+        # of its bracket over the central collector, notably on F2003-GA.
+        height=max(tray_z(d,0.,fy+.04+.004*j) for j in range(25))
+        # A steeply raked 48 mm sleeve can project through the lens.
+        # Limit the rise to 54 mm over the 72 mm horizontal bearing.
+        mount=max(mount,z-.054,height+.062)
+    p.rod('graphite',(0,fy+.106,mount),(0,fy+.034,z),.047,.048,steps=9)
     if d.form.get('rainLens','disc' if y<1995 else 'cell')=='disc':
         # Fluted lens in its own metal surround, with a central reflector.
         p.rod('carbon',(0,fy+.061,z),(0,fy+.015,z),.066,.062,steps=d.level(24,16,10))
@@ -989,7 +1023,10 @@ def plumbing(d):
         ground_effect_tail(d,p)
         return
     y0=(max(d.tailY,-.71) if d.year>=2017 else d.tailY)+.035
-    if d.id=='2011-williams-fw33':
+    if 1998<=d.year<=2009:
+        from tail98 import spine
+        spine(d,p)
+    elif d.id=='2011-williams-fw33':
         p.box('carbon',(0,y0*.513,.293),(.102,abs(y0),.099),.023)
     else:
         p.box('carbon',(0,y0*.513,.336),(.123 if d.year>=2007 else .147,abs(y0),.141),.026)
@@ -1029,7 +1066,13 @@ def plumbing(d):
                 tailpipe((s*.062,station,height-.063),.018,.538,.052)
     else:
         for s in SIDES:
-            if d.exhaust in ('periscope','high'):
+            if 1998<=d.year<=2009 and d.exhaust=='low':
+                from tail98 import outlet
+                outlet(d,p,s)
+            elif 1998<=d.year<=2009 and d.exhaust in ('periscope','high'):
+                from side98 import periscope as period_outlet
+                period_outlet(d,p,s)
+            elif d.exhaust in ('periscope','high'):
                 periscope(d,p,s,tailpipe)
             elif d.exhaust=='coanda':
                 tailpipe((s*.437,.559,.314),.032,.421,-.273)

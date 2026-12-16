@@ -281,6 +281,16 @@ def corner(d,key,at,w,r):
         hub.rod('amber',(x+face+s*.026,y-.018,z+.007),(x+face+s*.026,y+.014,z+.017),.0014,steps=6)
         hub.rod('steel',(x+outer*.9,y-rr*.905,z),(x+outer*.997,y-rr*.905,z),.0032,steps=8)
     if d.lod==2:
+        if 1998<=d.year<=2009:
+            # Keep a box and spindle at the end of the triangles even in
+            # the distance mesh. Fold them into the suspension to avoid
+            # four new draw calls. The hub itself is still free to turn.
+            joint=d.part('suspension')
+            i=len(joint.faces)
+            joint.box('carbon',(x-outer-s*.021,y,z+.016),(.076,.109,.213))
+            d.guide.setdefault('frontCarriers98' if front else 'rearCarriers98',{})[s]=(
+                joint,i,len(joint.faces))
+            joint.rod('graphite',(x-outer,y,z),(x,y,z),.061,.071,steps=6)
         return
     # Brake discs turn with the shaft. Caliper, duct and pickup points stay on the upright.
     disc_r=rr*(.76 if d.large_rims else .79)
@@ -300,7 +310,11 @@ def corner(d,key,at,w,r):
     brake.box(caliper,(x+bearing,y-sign*disc_r*.82,z),(.062,.066,.132),.012)
     brake.rod('graphite',(x-outer*1.08,y,z),(x,y,z),.067,.083,steps=18)
     edgeX=x-outer
+    upright_start=len(brake.faces)
     brake.box('carbon',(edgeX-s*.021,y,z+.016),(.076,.109,.213),.022)
+    if 1998<=d.year<=2009:
+        d.guide.setdefault('frontCarriers98' if front else 'rearCarriers98',{})[s]=(
+            brake,upright_start,len(brake.faces))
     if not d.lod:
         for j in (-1,1):
             brake.rod('brushed',(edgeX-s*.05,y+.008,z+.018+j*.087),(edgeX-s*.067,y+.008,z+.018+j*.087),.019,steps=10)
@@ -376,6 +390,17 @@ def wishbones(d):
             low=.316 if d.active else .290 if d.venturi else .242 if d.year>=2009 else .19
             top=d.form.get('rearPickUp',.403 if d.feature('low-gearbox') else .45)
         inner=abs(x)-w/2-.022
+        if f and 1998<=d.year<=2009 and 'noseSkin' in d.guide:
+            from links98 import front
+            front(d,p,s,inner,z)
+            continue
+        if not f and 1998<=d.year<=2009 and 'rearBox98' in d.guide:
+            from transaxle98 import rear
+            rear(d,p,s,inner,z)
+            first=len(p.faces)
+            halfshaft(d,p,s,inner,z,lowline)
+            d.guide.setdefault('rearShafts98',{})[s]=(p,first,len(p.faces))
+            continue
         def pickup(fy,hx,ht):
             if not f or 'nose' not in d.guide:
                 # Uprights on the transmission or on the rear cowl.
@@ -402,8 +427,13 @@ def wishbones(d):
                     return (s*max(.024,out-.006),fy,ht)
             return (s*hx,fy,ht)
         def arm(a,b,r,coat=None):
-            p.rod(coat or d.form.get('armTone','steel' if d.year<=1990 else 'carbon'),a,b,r,r*.86,
-                  hint=(0,0,1),oval=.36 if d.year>1993 else .66,steps=d.level(12,7,5))
+            tone=coat or d.form.get('armTone','steel' if d.year<=1990 else 'carbon')
+            if 1998<=d.year<=2009:
+                from links98 import blade
+                blade(d,p,a,b,2*r,tone)
+            else:
+                p.rod(tone,a,b,r,r*.86,hint=(0,0,1),oval=.36 if d.year>1993 else .66,
+                      steps=d.level(12,7,5))
             if not d.lod:
                 p.bulb('graphite',a,(.021,.028,.017),10)
                 p.bulb('steel',b,(.014,.016,.014),8)
@@ -477,7 +507,8 @@ def wishbones(d):
         if d.lod==0:
             p.hose('rubber',[pickup(y-.056,fork,low),(s*.35,y-.077,low+.01),(s*inner,y-.089,z-.044)],.0046,6)
             p.rod('raw',pickup(y-.145,fork,low),(s*inner,y-.037,z-.033),.004,steps=5)
-            p.rod('tape',(s*(inner-.085),y+.086,z+.027),(s*(inner-.061),y+.086,z+.028),.012,steps=8)
+            if not 1998<=d.year<=2009:
+                p.rod('tape',(s*(inner-.085),y+.086,z+.027),(s*(inner-.061),y+.086,z+.028),.012,steps=8)
 
 
 def rolling(d):

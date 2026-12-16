@@ -1,6 +1,7 @@
 {
   "2003-bar-005": {
     "photos": ["fcc5d7d2ac5ca278c218","de52fedce87b37d9554f","3362fc38fc81f123b12a","ac66941b7d1a8f277fe4","fa4f1c92e2ae54d7bde0"],
+    "pages": ["A2-62f39f9a3e","A0-9c37c67fde","A1-67728ef8ee","A6-0be412ad2d","D2-a20d25e38b"],
     "bed": [[0,0,-36,196,15],[88,1,-31,197,16],[153,1,-14,201,16],[224,2,3,201,19],[392,6,8,203,22],[510,8,10,203,23],[700,14,9,209,23]],
     "loading": [[93,265,11],[173,293,54],[248,321,103],[401,353,147],[535,366,151],[700,350,138]],
     "mount": [95,24,142,36,151,87,1],
@@ -16,6 +17,7 @@
   },
   "2003-ferrari-f2002b": {
     "photos": ["4495742254e1105a21a7","5413c95b5f8a85e717bd","04b1a0a4540ee3c8d862","a96f4ac7d3cb20163e9f"],
+    "pages": ["A2-54f704549d","A3-868902ec81","A4-198e359986","A6-898b5b2696"],
     "bed": [[0,0,-47,194,13],[83,0,-43,195,14],[165,1,-25,198,16],[247,3,2,198,17],[349,5,13,201,18],[477,6,18,203,20],[563,9,13,208,22],[700,12,7,211,21]],
     "loading": [[0,331,35],[103,329,41],[187,325,53],[239,327,63],[315,371,121],[421,393,152],[536,388,138],[574,385,131],[604,400,153],[700,399,142]],
     "mount": [92,32,151,67,156,83,-2],
@@ -32,6 +34,7 @@
   },
   "2003-ferrari-f2003-ga": {
     "photos": ["de81ae87d3b116b953c7","01ada8e19ffbda908573","ae6def61fcdc556611c8","57410f3b3f1c6bb5afe5","628a8a1b81f15bdd51b9","c5cda94475034bbeb903"],
+    "pages": ["A6-25347920fc","A2-bb150035f6","A0-d032ba7435","A3-d9a600eacc","A4-93f881cdd1","D2-003d176388"],
     "bed": [[0,0,-41,179,16],[88,0,-40,181,17],[159,0,-27,184,18],[239,1,1,189,20],[421,3,22,194,21],[501,4,24,198,21],[593,8,18,198,22],[700,10,18,201,25]],
     "loading": [[0,303,39],[96,304,42],[204,307,55],[289,348,99],[381,384,144],[470,389,145],[552,387,137],[578,390,134],[601,408,161],[700,404,157]],
     "mount": [103,21,145,54,169,88,2],
@@ -49,6 +52,7 @@
   },
   "2003-jaguar-r4": {
     "photos": ["fba3d89aa818819f79ea","2f1a7088ad8c3829fd47","af880dfdab6d87511dc2","8c113a52c052fb86c52b","d9236794af3dd757f410","daff9c52ee48942041a0"],
+    "pages": ["A9-0f449bc5af","A6-61c20f3649","A8-544e53a4c0","A3-8d9fb361bd","A2-dc9b99ebaf","A6-61c20f3649"],
     "bed": [[0,0,-45,196,18],[98,0,-43,197,19],[167,2,-25,198,21],[232,3,1,202,21],[379,5,14,208,23],[502,11,13,212,24],[700,18,7,216,27]],
     "loading": [[106,278,21],[202,305,58],[287,339,94],[373,367,136],[497,383,157],[577,392,159],[700,391,157]],
     "mount": [117,23,149,63,149,72,8],
@@ -67,6 +71,7 @@
   },
   "2003-jordan-ej13": {
     "photos": ["18c5ab122cd9aa9a5cce","2b5c91b9b24450c67200","c4f776f20e058034e659","07613b53acc3f08f86db"],
+    "pages": ["A3-1b43304ad5","A7-b33aec1374","A0-2ef01a9515","A2-6439fbb529"],
     "bed": [[0,0,-42,213,19],[120,0,-33,215,21],[187,1,-12,213,21],[246,2,2,212,20],[337,3,5,214,21],[498,5,8,218,23],[700,13,7,220,24]],
     "loading": [[133,287,34],[218,313,68],[324,358,118],[417,383,143],[488,396,157],[594,404,157],[700,403,151]],
     "mount": [132,47,146,101,154,61,13],
@@ -87,25 +92,27 @@
   },
   "2003-mclaren-mp4-17d": {
     "photos": ["e45fb71151e2fa0adf05","7d81afc9d558ef9e61d5","4b45b7357417ce2c6c2f","f77e27101848e81dc330","862b8a6583437255a383"],
+    "pages": ["A3-0da9c1ca24","A0-335e23c90b","A6-d8bcde261d","A1-f505f1cdb6","D2-3e204cce25"],
     "bed": [[0,0,-23,197,15],[74,1,-30,197,17],[141,4,-39,195,19],[194,9,-28,197,21],[247,14,3,199,21],[356,21,9,202,23],[495,36,18,210,26],[573,51,24,214,27],[700,68,18,219,25]],
     "loading": [[118,274,16],[186,294,42],[237,336,76],[331,376,119],[429,385,145],[542,389,162],[601,388,156],[700,383,142]],
     "mount": [119,26,146,89,158,76,7],
     "cheek": [34,68,186,15,16,21],
     "stays": [172,291,505],
-    "split": [49],
+    "split": [55],
     "cuts": [154],
     "wrap": true,
     "label": [152,4,238,3],
-    "register": [444,33],
+    "register": [430,14],
     "mountWidth": 16,
     "ledge": [48,203,136,135,27],
     "toeRoll": [6,5,9,64],
-    "adjust": 322,
+    "adjust": 582,
     "wick": [180,609,4],
-    "reading": "MP4-17D. W tenue de dos fondos y puntas con retraso apreciable en planta. Escotadura angular frente a las secciones interiores. Uso la decoración gris oscura vista en pista y el perfil de la vista frontal de exposición solo como contraste. Apoyo adicional de la miniatura pública del modelo de 2003."
+    "reading": "MP4-17D. W tenue de dos fondos y puntas con retraso apreciable en planta. Escotadura angular frente a las secciones interiores. Uso la decoración gris oscura vista en pista y el perfil de la vista frontal de exposición solo como contraste. Apoyo adicional de la miniatura pública del modelo de 2003. La ranura queda entre Siemens y mobile en la vista frontal."
   },
   "2003-minardi-ps03": {
     "photos": ["e252ffe56a3d7896da29","2a602f7c296fbfafaa01","11fd3e062b455e8b33f5","80ba3f2a8e008264c92f"],
+    "pages": ["A1-317a112c3a","A6-a616bc895b","A4-b9abda4d79","A5-a0f8e9cc7e"],
     "bed": [[0,0,-26,194,12],[88,0,-24,196,14],[154,1,-14,199,15],[237,1,1,201,17],[414,5,9,203,18],[524,8,10,208,21],[700,13,3,216,22]],
     "loading": [[78,302,42],[155,319,51],[210,322,62],[302,361,118],[343,391,156],[478,385,141],[534,378,132],[700,382,123]],
     "mount": [80,36,147,29,170,75,-2],
@@ -122,6 +129,7 @@
   },
   "2003-renault-r23b": {
     "photos": ["db041b25afa1b76a3249","e782fa080b60e915256a","8f913f4b54f531b39b73","b42906dfc18391e52443","44f1f63c69c79d46a2d6"],
+    "pages": ["A10-d472cd03d0","A0-8a9a539c80","A2-48156db745","A6-1acb8d1608","A9-a20d25e38b"],
     "bed": [[0,0,-49,214,20],[88,1,-46,214,22],[151,3,-29,216,22],[245,4,1,221,24],[378,5,17,225,26],[495,9,25,228,27],[700,13,23,231,29]],
     "loading": [[95,325,21],[161,340,48],[247,356,84],[391,381,127],[486,397,150],[571,402,162],[700,408,163]],
     "mount": [89,19,161,39,164,89,1],
@@ -141,6 +149,7 @@
   },
   "2003-sauber-c22": {
     "photos": ["19851844c928fd5ea502","1f8e5ea1854710c0793f","4c87be62c0c03aed1123","12d5890cb5f5ab97082f","a9ebda1ff5840e945a2b"],
+    "pages": ["A2-67a9d7feb0","A3-7181b876fd","A0-7f88cbf9ff","A4-626a7c9b89","A5-1784d123cd"],
     "bed": [[0,0,-33,219,13],[95,0,-31,220,13],[166,4,-16,222,14],[245,5,1,221,15],[362,7,5,217,17],[503,11,8,222,19],[700,16,7,226,22]],
     "loading": [[0,317,31],[127,317,33],[204,333,49],[321,377,111],[401,418,168],[523,417,164],[562,412,157],[700,413,156]],
     "mount": [77,36,152,28,187,78,2],
@@ -153,12 +162,13 @@
     "toeRoll": [13,1,16,47],
     "corners": [14,8,-8],
     "ears": [{"trace":[[0,85,116,205,27],[415,99,128,173,29],[1000,132,149,117,25]]}],
-    "adjust": 507,
-    "register": [496,33],
-    "reading": "C22. Pasarela central blanca entre postes negros y perfil de ataque azul. El borde de salida forma dos hombros muy rectos que se unen a un retorno por debajo del apéndice color turquesa. Tamaño de Credit Suisse deducido de las vistas de lluvia."
+    "adjust": 581,
+    "register": [478,24],
+    "reading": "C22. Pasarela central blanca entre postes negros y perfil de ataque azul. El borde de salida forma dos hombros muy rectos que se unen a un retorno por debajo del apéndice color turquesa. Tamaño de Credit Suisse deducido de las vistas de lluvia. El pequeño regulador se separa de la última letra."
   },
   "2003-toyota-tf103": {
     "photos": ["d2453336b7aa1462e0d7","cc1144d6e4dd322edd04","5dba2ce624b76382dff6","0defff523286bcc2fbcb","273a118a45b134c294b7","97263e59bfd07b37aa26"],
+    "pages": ["A2-f9bfb2ed08","A5-327781024f","A6-f650d560fd","A0-1aabe17f0e","A3-e8aed6ee46","A1-3eb0515a8f"],
     "bed": [[0,0,-39,196,14],[107,1,-31,196,14],[174,2,-16,196,16],[240,3,1,198,16],[343,5,11,199,18],[464,8,11,202,19],[547,12,9,204,21],[700,16,6,209,22]],
     "loading": [[0,318,39],[112,319,42],[214,323,48],[295,345,86],[417,387,141],[526,397,146],[566,396,145],[700,392,139]],
     "mount": [104,33,154,45,144,97,1],
@@ -171,7 +181,7 @@
     "inside": ["white","second"],
     "toeRoll": [1,0,-13,15],
     "rim": [[19,0],[974,0],[998,47],[1000,718],[987,910],[950,995],[906,1000],[852,945],[773,818],[636,659],[523,589],[392,627],[238,759],[102,871],[45,832],[11,715],[0,508],[0,99]],
-    "ears": [{"trace":[[0,29,118,266,25],[381,67,93,196,24],[786,97,81,135,21],[1000,131,78,87,14]]}],
+    "ears": [{"trace":[[0,14,81,418,37],[267,53,79,382,24],[704,115,74,294,16],[1000,168,74,227,10]]}],
     "adjust": 572,
     "source": ["https://www.f1-fansite.com/wp-content/uploads/2003/03/F1-Fansite.com-2003-HD-wallpaper-F1-GP-Australia_08.jpg","https://au.motorsport.com/f1/news/kddi-new-sponsor-for-toyota/1022131/"],
     "register": [468,24],
@@ -179,19 +189,20 @@
   },
   "2003-williams-fw25": {
     "photos": ["ad5a34537697b836570e","d41bea2b96bae5721158","14d6b794b0b702d82141","cdf3c1a51881b3ad7982","04c33fddb821fdded8c6"],
+    "pages": ["A8-de1b163da1","A6-0bc79b2199","A7-1fa9620700","A9-327781024f","A4-fd2b7141ad"],
     "bed": [[0,0,-17,231,15],[98,2,-18,231,16],[171,6,-27,231,16],[246,12,1,228,18],[321,22,36,227,21],[422,37,53,224,23],[512,56,60,223,24],[595,76,55,216,23],[700,86,44,208,21]],
-    "loading": [[81,332,31],[171,338,47],[226,348,73],[311,373,126],[435,384,164],[507,385,167],[608,382,165],[700,369,149]],
+    "loading": [[81,332,31],[171,338,47],[226,348,75],[311,373,128],[435,384,169],[507,385,174],[608,382,168],[700,369,149]],
     "mount": [84,31,162,71,161,78,-1],
     "cheek": [38,54,191,9,22,24],
     "stays": [163,229,401,543],
     "label": [171,0,189,1],
-    "register": [435,39],
+    "register": [446,17],
     "mountWidth": 15,
     "inside": "base",
     "skid": "base",
     "toeRoll": [9,6,6,36],
-    "adjust": 557,
+    "adjust": 596,
     "wick": [230,651,4],
-    "reading": "FW25. La W es más pronunciada en la vista frontal de pista que en la presentación. Los extremos están muy retirados en planta y la ondulación llega hasta la inscripción de HP. FedEx queda encima de la segunda hoja azul. Soportes rectos y próximos."
+    "reading": "FW25. La W es más pronunciada en la vista frontal de pista que en la presentación. Los extremos están muy retirados en planta y la ondulación llega hasta la inscripción de HP. FedEx queda encima de la segunda hoja azul. Soportes rectos y próximos. Los dos ángulos A7 y A8 definen la caída de los extremos del rótulo enlazado sobre una pala azul más estrecha que la del FW26."
   }
 }

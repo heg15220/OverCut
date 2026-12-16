@@ -1,0 +1,23 @@
+{
+  "2015-ferrari-sf15-t": {"teamId": "ferrari", "carNumber": "5", "driverId": "sebastian-vettel"},
+  "2015-force-india-vjm08": {"teamId": "force-india", "carNumber": "27", "driverId": "nico-hulkenberg"},
+  "2015-force-india-vjm08b": {"teamId": "force-india", "carNumber": "11", "driverId": "sergio-perez"},
+  "2015-lotus-f1-e23": {"teamId": "lotus-f1", "carNumber": "8", "driverId": "romain-grosjean"},
+  "2015-marussia-mr03b": {"teamId": "marussia", "carNumber": "28", "driverId": "will-stevens"},
+  "2015-mclaren-mp4-30": {"teamId": "mclaren", "carNumber": "22", "driverId": "jenson-button"},
+  "2015-mercedes-f1-w06": {"teamId": "mercedes", "carNumber": "6", "driverId": "nico-rosberg"},
+  "2015-red-bull-rb11": {"teamId": "red-bull", "carNumber": "26", "driverId": "daniil-kvyat"},
+  "2015-sauber-c34": {"teamId": "sauber", "carNumber": "12", "driverId": "felipe-nasr"},
+  "2015-toro-rosso-str10": {"teamId": "toro-rosso", "carNumber": "55", "driverId": "carlos-sainz-jr"},
+  "2015-williams-fw37": {"teamId": "williams", "carNumber": "77", "driverId": "valtteri-bottas"},
+  "2017-ferrari-sf70h": {"teamId": "ferrari", "carNumber": "7", "driverId": "kimi-raikkonen"},
+  "2017-force-india-vjm10": {"teamId": "force-india", "carNumber": "11", "driverId": "sergio-perez"},
+  "2017-haas-vf-17": {"teamId": "haas", "carNumber": "8", "driverId": "romain-grosjean"},
+  "2017-mclaren-mcl32": {"teamId": "mclaren", "carNumber": "14", "driverId": "fernando-alonso"},
+  "2017-mercedes-f1-w08": {"teamId": "mercedes", "carNumber": "44", "driverId": "lewis-hamilton"},
+  "2017-red-bull-rb13": {"teamId": "red-bull", "carNumber": "33", "driverId": "max-verstappen"},
+  "2017-renault-rs17": {"teamId": "renault", "carNumber": "27", "driverId": "nico-hulkenberg"},
+  "2017-sauber-c36": {"teamId": "sauber", "carNumber": "9", "driverId": "marcus-ericsson"},
+  "2017-toro-rosso-str12": {"teamId": "toro-rosso", "carNumber": "55", "driverId": "carlos-sainz-jr"},
+  "2017-williams-fw40": {"teamId": "williams", "carNumber": "18", "driverId": "lance-stroll"}
+}

@@ -1,0 +1,156 @@
+{
+  "2005-ferrari-f2004m": {
+    "grade": "partial",
+    "refs": ["v10-494fdf70","ref-67-3","ref-54-2"],
+    "note": "Frente cercano del F2004 con banda MOMO, parejas de ruletas a cada lado y escudo inferior. No se afirma una variación para el F2004M.",
+    "basis": "2003-ferrari-f2003-ga",
+    "plate": "f2002",
+    "lower": "curve",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",75,38,43,"sage","paired"],
+    "buttons": [
+      [-68,42,"green","N"],
+      [68,42,"red","L"],
+      [-65,21,"red","LC"],
+      [65,21,"amber",""],
+      [-78,-4,"white",""],
+      [-65,-24,"blue","F"],
+      [-55,-47,"red","SC"],
+      [78,-4,"white",""],
+      [65,-24,"blue",""],
+      [55,-47,"red",""]
+    ],
+    "dials": [
+      [-39,2,13,"green",-15],
+      [-38,-24,13,"blue",6],
+      [-32,-51,13,"ivory",-24],
+      [39,2,13,"red",-35],
+      [38,-24,13,"amber",-10],
+      [32,-51,13,"violet",41]
+    ],
+    "badge": "maranello",
+    "mark": "momo"
+  },
+  "2005-jordan-ej15b": {
+    "grade": "inferred",
+    "refs": ["v10-4700e055","ref-3"],
+    "note": "La vista parcial del EJ15B no permite identificar la botonera. Se mantiene la familia Jordan derivada del EJ13 sin inscripciones de motor.",
+    "basis": "2004-jordan-ej14",
+    "plate": "jordan03",
+    "lower": "scoop",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",86,34,44,"ruby","paired"],
+    "buttons": [
+      [-82,45,"amber",""],
+      [-64,41,"amber",""],
+      [-58,20,"amber",""],
+      [-57,0,"red",""],
+      [-53,-46,"blue",""],
+      [82,45,"amber",""],
+      [64,41,"red",""],
+      [58,20,"amber",""],
+      [57,0,"green",""],
+      [53,-46,"amber",""]
+    ],
+    "dials": [
+      [-52,-23,10,"ivory",-23],
+      [-32,-39,11,"ivory",-41],
+      [0,-48,11,"ivory",-6],
+      [32,-39,11,"ivory",33],
+      [52,-23,10,"ivory",6]
+    ],
+    "badge": "jordan"
+  },
+  "2005-minardi-ps04b": {
+    "grade": "inferred",
+    "refs": ["v10-2eb53434","ref-37-2"],
+    "note": "A falta de otra evidencia del PS04B se mantiene la variante del PS04 sin alterar el visor.",
+    "basis": "2004-minardi-ps04",
+    "plate": "faenza",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",75,37,40,"sage","row"],
+    "buttons": [
+      [-56,41,"amber",""],
+      [-54,20,"white",""],
+      [-53,-1,"teal",""],
+      [-46,-22,"red",""],
+      [56,41,"amber",""],
+      [54,20,"white",""],
+      [53,-1,"blue",""],
+      [46,-22,"green",""]
+    ],
+    "dials": [
+      [-17,-43,12,"alloy",-15],
+      [17,-43,12,"alloy",19]
+    ],
+    "badge": null
+  },
+  "2005-red-bull-rb1": {
+    "grade": "inferred",
+    "refs": ["v10-ce7961d4","ref-70-2","ref-23-5"],
+    "note": "La fotografía del RB1 no muestra la cara del volante. Se toma una referencia de proporciones de Jaguar, sin trasladar sus textos ni la empuñadura verde.",
+    "basis": "2004-jaguar-r5",
+    "plate": "dagger",
+    "lower": "straight",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["split",94,35,42,"ruby","twin"],
+    "buttons": [
+      [-84,46,"blue",""],
+      [-66,44,"white",""],
+      [84,46,"white",""],
+      [66,44,"green",""],
+      [-62,24,"black",""],
+      [62,24,"green",""],
+      [-57,5,"white",""],
+      [57,5,"red",""],
+      [-50,-15,"red",""],
+      [50,-15,"red",""],
+      [0,-51,"white",""]
+    ],
+    "dials": [
+      [-31,-38,11,"ivory",-20],
+      [31,-38,11,"ivory",23]
+    ],
+    "badge": null
+  },
+  "2005-toyota-tf105b": {
+    "grade": "inferred",
+    "refs": ["v10-b431a1a6","ref-71","ref-54"],
+    "note": "Se toma la familia de cuatro mandos del TF104B sin dar por identificada la unidad de los dos pilotos del TF105B.",
+    "basis": "2004-toyota-tf104b",
+    "plate": "cologne",
+    "lower": "short",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",77,36,42,"smoke","paired"],
+    "buttons": [
+      [-75,44,"white",""],
+      [75,44,"white",""],
+      [-59,25,"blue",""],
+      [59,25,"amber",""],
+      [-54,4,"red",""],
+      [54,4,"blue",""],
+      [-59,-33,"white",""],
+      [59,-33,"green",""],
+      [-17,-57,"red",""],
+      [17,-57,"red",""]
+    ],
+    "dials": [
+      [-35,-9,14,"signal",-32],
+      [-15,-32,13,"signal",-18],
+      [15,-32,13,"signal",38],
+      [35,-9,14,"ivory",-10]
+    ],
+    "badge": null
+  }
+}

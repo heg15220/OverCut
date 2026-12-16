@@ -311,6 +311,9 @@ def separators(d,wing,flap,cols):
 
 def rear(d):
     y=d.year
+    if 1998<=y<=2009:
+        from rear98 import rear as period_rear
+        return period_rear(d)
     wing=d.part('Rear wing • mainplane')
     span=d.wingR*.5
     cap=d.topR

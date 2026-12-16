@@ -11,7 +11,7 @@ import sys
 import time
 from design import HERE, CACHE, DATA, ASSETS, INDEX, research, group, load
 
-STUDIO='studio-3'
+STUDIO='studio-4'
 # Only the programs that actually create the source scene or an atlas. Running
 # an audit, changing the gallery or editing the packaging can't stale a render.
 CORE=('build','custom','design','finish','flanks','forms','hinges','instruments','livery','metrology',
@@ -95,7 +95,11 @@ def visual_hash(key,args=None):
     from custom import FIRST
     files=[HERE/(mod+'.py') for mod in CORE]
     if 1998<=d['year']<=2009:
-        files.append(HERE/'upper98.py')
+        files.extend(HERE/f'{stem}.py' for stem in ('upper98','rear98','tail98','nose98',
+                                                    'wing98','tips98','mount98','links98','side98','mirrors98',
+                                                    'instruments98','transaxle98'))
+        if d['year']==2009:
+            files.append(HERE/'wing15.py')
     if 2015<=d['year']<=2021:
         files.extend([HERE/'nose15.py',HERE/'wing15.py',HERE/'side15.py'])
     if d['year']>=2018:
@@ -125,7 +129,17 @@ def visual_hash(key,args=None):
     payload={f.relative_to(HERE.parents[2]).as_posix():sha(f) for f in sorted(files)}
     if 1998<=d['year']<=2009:
         from upper98 import profile as upper_profile
+        from rear98 import profile as rear_profile
+        from links98 import settings as link_profile
+        from mirrors98 import settings as mirror_profile
+        payload['mirrors98']=mirror_profile(key)
+        payload['links98']=link_profile(key)
         payload['upper98']=upper_profile(key)
+        payload['rear98']=rear_profile(key)
+        payload['wing98']=load(HERE/'research'/'wing98'/f"{d['year']}.json")[key]
+        payload['nose98']=load(HERE/'research'/'nose98'/f"{d['year']}.json")[key]
+        payload['side98']=load(HERE/'research'/'side98'/f"{d['year']}.json")[key]
+        payload['instruments98']=load(HERE/'research'/'instruments98'/f"{d['year']}.json")[key]
     if 2015<=d['year']<=2021:
         payload['nose15']=[load(HERE/'research'/'nose15'/f'{name}.json')[key]
                            for name in ('sections','mounting')]

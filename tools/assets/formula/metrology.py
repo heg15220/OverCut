@@ -159,6 +159,11 @@ def hard_points(d,record,length):
         # rounding the exposed leading edge back into the outer surface.
         d.wingF=max(d.wingF,1.796)
     d.wingR=limit('wingR',d.wingR)
+    if 2001<=d.year<=2009 and d.evidence_type.get('wingR')!='spec':
+        # §3.10. The inner face of the rear cheek is outboard of the
+        # regulated blade window (480 mm through 2008, 355 mm in 2009).
+        # Include the 8 mm sandwich, bolt head and a little clearance.
+        d.wingR=max(d.wingR,.734 if d.year==2009 else .984)
     d.width=limit('width',d.width)
     # Track widths measure centre to centre. Avoid hiding a source conflict
     # (e.g. maximum regulated width vs an actual narrower wheel track).

@@ -31,6 +31,7 @@
     "waist": [110,127,136,151],
     "crest": [35,44,61],
     "camera": [67,15],
+    "project": true,
     "detail": "trapecio bajo de hombros amplios y fondo curvo"
   },
   "2003-jordan-ej13": {
@@ -48,6 +49,7 @@
     "crest": [24,33,53],
     "camera": [62,13],
     "rim": "silver",
+    "project": true,
     "detail": "ojo plateado ancho con zócalo arqueado"
   },
   "2003-minardi-ps03": {
@@ -56,6 +58,7 @@
     "waist": [110,126,136,147],
     "crest": [29,44,64],
     "camera": [58,8],
+    "project": true,
     "detail": "labio negro de óvalo regular y grueso"
   },
   "2003-renault-r23b": {
@@ -73,6 +76,7 @@
     "waist": [100,115,131,144],
     "crest": [25,36,53],
     "camera": [61,12],
+    "project": true,
     "detail": "entrada amarilla con bordes inferiores redondos"
   },
   "2003-toyota-tf103": {
@@ -81,6 +85,7 @@
     "waist": [108,116,129,143],
     "crest": [28,40,57],
     "camera": [59,10],
+    "project": true,
     "detail": "labio blanco en arco con zócalo horizontal"
   },
   "2003-williams-fw25": {

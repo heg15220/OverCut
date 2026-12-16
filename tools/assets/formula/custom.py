@@ -26,6 +26,13 @@ def bodywork(d):
 
 
 def draw(b,part,d,c,l,alternate):
+    if 1998<=d.year<=2009 and part=='mirror':
+        from mirrors98 import artwork
+        return artwork(b,d,c)
+    if 1998<=d.year<=2009 and part=='floor':
+        from paint.v10.beam import lower_face
+        if lower_face(b,d,c):
+            return True
     if 2022<=d.year<=2026 and part in ('nose','tub'):
         from paint.modern.nose22 import draw as nose_paint
         if nose_paint(b,part,d,c,l,alternate):

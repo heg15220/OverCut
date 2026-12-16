@@ -209,7 +209,7 @@ def benetton(b,p,d,c,l,alt):
         stack(b,[('UNITED COLORS',.716,.434,.062,'bold',white),
                  ('OF BENETTON.',.79,.402,.067,'bold',white)],x=.266)
     elif p=='tub':
-        gradient(b,'#17569D',navy,.227,.865)
+        gradient(b,blue,navy,.524,1)
         mild(b,.14,.244,.248,.199,navy,white)
         d2(b,.761,.444,.12,.277,False)
         letter(b,'HEWLETT',.901,.641,.084,.073,'bold',white)
@@ -422,9 +422,9 @@ def mclaren(b,p,d,c,l,alt):
                  ('ASSOCIATES',.521,.615,.141,'fast',WHITE)],x=.347)
         bib(b,d,.811,.44,.302,.271,'bold',WHITE)
     elif p=='tub':
-        gradient(b,'#485267',ink,.0,.334)
-        path(b,[(0,0),(1,0),(1,.399),(.944,.244),(.484,.099),(.4,.094)],silver)
-        b.path([(.932,.444),(1,.358),(1,.782),(.962,.716)],red)
+        gradient(b,silver,ink,.374,.606)
+        path(b,[(0,0),(.853,0),(.991,.051),(.826,.117),(.4,.229),(0,.414)],silver)
+        path(b,[(.884,.176),(.97,.049),(1,.0),(1,.669),(.872,.667)],ink)
     elif p=='nose':
         for j in range(25):
             w=.505-.016*j
@@ -432,9 +432,15 @@ def mclaren(b,p,d,c,l,alt):
         west(b,.5,.136,.635,.066)
         bib(b,d,.502,.338,.577,.109,'bold',red)
         mobil(b,.5,.49,.644,.058,ink)
-        star(b,.5,.676,.5,.09,ink)
-        bridgestone(b,.5,.844,.307,.061,ink)
-        b.rect(0,.958,1,1,red)
+        star(b,.5,.676,.578,.063,ink)
+        bridgestone(b,.5,.812,.532,.065,ink)
+        letter(b,'McLaren',.498,.908,.397,.012,'black',ink)
+        for j in range(28):
+            cap=blend(silver,ink,j/27)
+            end=.908+.043*j/27
+            path(b,[(0,end-.054),((.284,end+.028),(.721,end+.028),(1,end-.054)),
+                    (1,1),(0,1)],cap)
+        # The red lower lip runs round the full end section in nose98.
     elif p=='fin':
         b.clear(silver)
     elif p=='frontWing':
@@ -591,6 +597,7 @@ def prost(b,p,d,c,l,alt):
         b.rect(.198,.772,.794,.842,red)
         letter(b,'TOTAL',.489,.81,.506,.052,'bold',WHITE)
         bridgestone(b,.511,.913,.287,.041,WHITE)
+        # The AP02's red tip is a continuous band in the 3D paint.
     elif p=='fin':
         b.clear(blue)
         letter(b,'LVS',.505,.666,.643,.15,'serif',YELLOW)
@@ -600,7 +607,7 @@ def prost(b,p,d,c,l,alt):
         b.rect(0,.911,1,1,blue)
     elif p=='frontFlap':
         b.clear(ink)
-        letter(b,'GAULOISES',.498,.519,.724,.434,'serif',WHITE)
+        letter(b,'GAULOISES',.496,.522,.781,.598,'serif',WHITE)
         return True
     elif p=='frontEnd':
         letter(b,'BRIDGESTONE',.41,.655,.711,.207,'fast',BLACK,WHITE,outline=8)

@@ -14,6 +14,7 @@
     "crest": [31,39,61],
     "camera": [74,9],
     "rim": "white",
+    "project": true,
     "detail": "aro blanco redondo y borde grueso"
   },
   "2000-benetton-b200": {
@@ -31,6 +32,7 @@
     "crest": [29,34,49],
     "camera": [60,17],
     "rim": "base",
+    "project": true,
     "detail": "trapecio esbelto verde de esquinas cerradas"
   },
   "2000-jordan-ej10": {
@@ -55,6 +57,7 @@
     "waist": [99,114,125,142],
     "crest": [25,37,52],
     "camera": [74,15],
+    "project": true,
     "detail": "triángulo plateado de techo curvo y amplio radio al pie"
   },
   "2000-minardi-m02": {
@@ -63,6 +66,7 @@
     "waist": [103,116,132,148],
     "crest": [30,39,57],
     "camera": [56,8],
+    "project": true,
     "detail": "vértice redondeado y falda inclinada"
   },
   "2000-prost-ap03": {
@@ -71,6 +75,7 @@
     "waist": [110,128,135,143],
     "crest": [28,42,57],
     "camera": [70,11],
+    "project": true,
     "detail": "arco azul ancho sobre zócalo recto"
   },
   "2000-sauber-c19": {
@@ -87,6 +92,7 @@
     "waist": [108,122,137,149],
     "crest": [31,42,60],
     "camera": [66,10],
+    "project": true,
     "detail": "contorno blanco de esquinas anchas al pie"
   }
 }

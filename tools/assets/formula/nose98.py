@@ -198,20 +198,24 @@ class _Nose:
             x,y,z=q
             return -x,y,z
 
+        cut=self.tip-.001*self.spec.get('bandLength',22)
+        last=len(self.halves)-1
+        index=next((i for i,line in enumerate(self.halves) if line[0][1]>=cut),last)
+        if 'noseBand' not in self.spec:
+            index=last
         for s in SIDES:
             a=(lambda q:q) if s>0 else left
             deck=[[a(q) for q in line[:n+1]] for line in self.halves]
-            p.grid(d.finish.side('@nose',s),deck,flip=s<0,uv=roof_uv)
+            stop=index if self.spec.get('fullBand') else last
+            p.grid(d.finish.side('@nose',s),deck[:stop+1],flip=s<0,uv=roof_uv)
+            if stop<last:
+                p.grid(d.finish.side(self.spec['noseBand'],s),deck[stop:],flip=s<0)
             flank=[[a(q) for q in line[n:2*n+1]] for line in self.halves]
             def side_uv(q,u,t):
                 x,y,z=q
                 _,high,low=stations[y]
                 across=ratio(y,self.root,self.tip)
                 return (across if s>0 else 1.-across),ratio(z,low,high)
-            index=next((i for i,line in enumerate(self.halves)
-                        if line[0][1]>=self.tip-.022),len(flank)-1)
-            if 'noseBand' not in self.spec:
-                index=len(flank)-1
             p.grid(d.finish.side('@tub',s),flank[:index+1],flip=s<0,
                    uv=side_uv,shade=lambda p,u,t:1.-.145*u*u)
             if index<len(flank)-1:
@@ -250,7 +254,8 @@ class _Nose:
                      self.end_z+.0005*height*signed(cos(a),k)+.001*lift) for a in angles]
         lip=[edge,loop(.64,w+1.,h+1.),loop(2.6,w,h)]
         bore=[lip[-1],loop(.28*depth,w*.937,h*.94),loop(depth,w*.838,h*.875,-.002*h)]
-        self.p.grid(self.spec.get('noseBand','nose'),[r+r[:1] for r in lip],wrap=True)
+        tone=self.spec.get('lip',self.spec.get('noseBand','nose'))
+        self.p.grid(tone,[r+r[:1] for r in lip],wrap=True)
         self.p.grid('weave',[r+r[:1] for r in bore],wrap=True,tile=(2,1),
                     shade=lambda v,u,t:.51-.49*t)
         self.p.poly('shadow',bore[-1],ao=.05)
@@ -258,7 +263,30 @@ class _Nose:
             count=self.spec['bars']
             for i in range(count):
                 x=(i-(count-1)*.5)*.00086*w/count
-                self.p.box('raw',(x,self.tip-.0075,self.end_z),(.0018,.009,h*.001),.00046)
+                self.p.box(self.spec.get('barTone','raw'),(x,self.tip-.007,self.end_z),
+                           (.0021,.009,h*.001),.00046)
+
+        elif 'meshPitch' in self.spec:
+            self.guard(0.,w*.0005,h*.0005,k)
+
+    def guard(self,centre,rx,rz,k):
+        """Close-up woven wire, behind the rolled edge and over the duct."""
+        if self.d.lod:
+            return
+        pitch=.001*self.spec['meshPitch']
+        gauge=.091*pitch
+        y=self.tip-.0036
+        for across in (True,False):
+            a,b=(rx,rz) if across else (rz,rx)
+            n=int((a-gauge)/pitch)
+            for i in range(-n,n+1):
+                u=i*pitch
+                half=b*(1.-abs(u/a)**(2./k))**(.5*k)
+                if across:
+                    column=[(centre+u,y,self.end_z+t*half) for t in (-1,1)]
+                else:
+                    column=[(centre+t*half,y-gauge,self.end_z+u) for t in (-1,1)]
+                self.p.rod('steel',*column,gauge,steps=4,cap=False)
 
     def twin_intakes(self):
         """RB1 twin mesh-backed recesses from the frontal detail.
@@ -291,7 +319,9 @@ class _Nose:
             p.grid('accent',[r+r[:1] for r in rim],wrap=True,flip=s<0)
             p.grid('graphite',[r+r[:1] for r in bore],wrap=True,flip=s<0)
             p.poly('duct',bore[-1],flip=s<0,ao=.79,
-                   uvs=[(x*28.,z*28.) for x,y,z in bore[-1]])
+                   uvs=[(x*16.,z*16.) for x,y,z in bore[-1]])
+            if 'meshPitch' in self.spec:
+                self.guard(s*offset,radius,radius,1.)
 
     def tusks(self):
         """White shoulders advance beyond the central roll of the FW26.
@@ -361,6 +391,36 @@ class _Nose:
                     p.rod('alloy',(x+s*.0014,y,z),(x+s*.002,y,z),.0035,.0031,steps=8)
                     p.rod('matte',(x+s*.0019,y,z),(x+s*.0021,y,z),.00169,steps=6)
 
+    def blisters(self):
+        """Inspection blisters over the front dampers, following the crown."""
+        p,d=self.p,self.d
+        if d.lod==2:
+            return
+        steps=d.level(20,12,8)
+        for x,y,width,length,height in self.spec['blisters']:
+            for side in SIDES:
+                xc,yc=side*x*.001,d.wb+y*.001
+                rings=[]
+                for radius,rise in ((1.05,-.28),(1.,.04),(.92,.33),
+                                    (.724,.679),(.456,.915),(.195,.989)):
+                    row=[]
+                    for j in range(steps):
+                        a=2*pi*j/steps
+                        dx=.0005*width*radius*cos(a)
+                        dy=.0005*length*radius*sin(a)
+                        xx,yy=xc+dx,yc+dy
+                        row.append((xx,yy,self.deck(xx,yy)+.001*height*rise))
+                    rings.append(row+row[:1])
+                p.grid('base',rings,wrap=True)
+                p.poly('base',rings[-1][:-1])
+                if not d.lod:
+                    z=self.deck(xc,yc)+height*.001
+                    p.rod('graphite',(xc,yc,z-.004),(xc,yc,z+.0002),.0025,steps=8)
+                    inner=xc-side*.00081*width
+                    top=self.deck(inner,yc)
+                    p.rod('gold',(inner,yc,top-.004),(inner,yc,top+.001),.0042,steps=9)
+                    p.rod('raw',(inner,yc,top),(inner,yc,top+.0011),.0014,steps=6)
+
     def instruments(self):
         p,d=self.p,self.d
         if d.lod==2:
@@ -414,6 +474,73 @@ class _Nose:
                 p.rod('steel',(x,y+.003,tip),(x,y+.056-.012*i,tip),
                       .0027,.00164,steps=d.level(8,6,4))
 
+    def skin(self,run,level):
+        ring=self.at(run)
+        for a,b in zip(ring,ring[1:]):
+            if a[2]>=level>=b[2]:
+                return mix(a[0],b[0],ratio(level,a[2],b[2]))
+        raise ValueError(f'{self.d.id} attachment clear of the body at {run}, {level}')
+
+    def fins(self):
+        """Cambered nose fins, fitted directly along the actual flank.
+
+        The TF106B at Interlagos has two sets, with a different colour
+        on each side of the lower one. The later Spyker incorporates its
+        rear-facing camera in a longitudinal fairing on this surface.
+        """
+        p,d=self.p,self.d
+        mounts=d.guide['noseFins']=[]
+        for lead,z0,x1,root,tip,sweep,rise,rake,arch,gauge,turn,tones in self.spec['fins']:
+            length=d.level(16,10,6)
+            span=d.level(9,5,3)
+            stations=[]
+            for v in samples(span):
+                # Tuck the inboard edge under the paint. Curve the forward
+                # corner in plan independently of trailing-edge incidence.
+                corner=smooth(ratio(v,.73,1.))
+                y=d.wb+.001*(lead-sweep*v-7.*corner)
+                chord=.001*(mix(root,tip,v)-6.*corner)
+                loop=[]
+                for j in range(2*length):
+                    a=pi*j/length
+                    u=.5-.5*cos(a)
+                    run=y-u*chord
+                    camber=rake*u-arch*4.*u*(1.-u)
+                    thick=.5*gauge*sin(a)*(1.26-.84*u)
+                    level=d.floorZ+.001*(z0+rise*v+turn*v*v+camber+thick)
+                    x=mix(self.skin(run,level)-.009,.001*x1,v)
+                    loop.append((x,run,level))
+                stations.append(loop)
+            for s in SIDES:
+                tone=tones[s>0] if isinstance(tones,list) else tones
+                rings=[[(s*x,y,z) for x,y,z in line] for line in stations]
+                p.grid(tone,[r+r[:1] for r in rings],wrap=True,flip=s<0)
+                p.poly(tone,rings[-1],flip=s<0)
+                mounts.append((rings[0],rings[-1]))
+
+    def aft_lens(self):
+        """A streamlined, rear-facing casing blended into a nose fin."""
+        p,d=self.p,self.d
+        x,y,z,length,diameter,tone=self.spec['aftLens']
+        for s in SIDES:
+            xc,yc,zc=s*.001*x,d.wb+.001*y,d.floorZ+.001*z
+            count=d.level(16,10,6)
+            radius=diameter*.0005
+            levels=[(0.,.859),(.032,.974),(.119,1.),(.578,.961),(.81,.758),
+                    (.939,.498),(.989,.296),(1.,.112)]
+            loops=[]
+            for t,scale in levels:
+                r=radius*scale
+                loops.append([(xc+r*sin(2*pi*j/count),yc+t*.001*length,
+                               zc+r*cos(2*pi*j/count)-.006*t**3) for j in range(count)])
+            p.grid(tone,[r+r[:1] for r in loops],wrap=True)
+            p.poly(tone,loops[-1])
+            p.poly('graphite',loops[0],flip=True)
+            if d.lod<2:
+                for mat,off,gain in [('black',1.8,.72),('raw',2.4,.555),('glass',2.65,.477)]:
+                    p.rod(mat,(xc,yc+.001,zc),(xc,yc-.001*off,zc),
+                          radius*gain,steps=count)
+
     def cameras(self):
         """Side-mounted TV or dummy housings, with a buried side attachment."""
         p,d=self.p,self.d
@@ -428,18 +555,14 @@ class _Nose:
         reach=span*.001
         h=thickness*.0005
         width=chord*.001
-        def skin(run,level):
-            ring=self.at(run)
-            for a,b in zip(ring,ring[1:]):
-                if a[2]>=level>=b[2]:
-                    return mix(a[0],b[0],ratio(level,a[2],b[2]))
-            raise ValueError(f'{d.id} camera mount clear of the body')
         # Position follows each actual side face, including a swept,
         # trapezoidal or sharply tapering nose.
         guides=d.guide['noseCameras']=[]
-        for s in SIDES:
+        # Early photographs often show only one nose-mounted box.
+        # The second compulsory camera is the one above the airbox.
+        for s in self.spec.get('cameraSides',SIDES):
             start=len(p.pts)
-            inside=skin(y,z)
+            inside=self.skin(y,z)
             outer=inside+reach
             if wing:
                 lead,scale=.35,.75
@@ -466,7 +589,7 @@ class _Nose:
                     f=.5+.5*signed(sin(theta),.377)
                     v=mix(.5-.5*length,.5+.5*length,f)
                     ze=z+h*gain*signed(cos(theta),.475)
-                    anchor=skin(yc,ze)-.012
+                    anchor=self.skin(yc,ze)-.012
                     x=mix(anchor,outer,v)
                     sweep=width*((scale-1.)*delta+lead-.46*scale)
                     loop.append((s*x,yc+sweep*v,ze))
@@ -486,7 +609,7 @@ class _Nose:
                           .58*h,steps=12,oval=1.6,hint=(0.,0.,1.))
                     for factor in (-.22,.16):
                         at=y+factor*width
-                        depth=skin(at,z)
+                        depth=self.skin(at,z)
                         p.rod('raw',(s*(depth-.004),at,z),(s*(depth+.002),at,z),
                               .37*h,steps=8)
             guides.append((p.name,start,len(p.pts)))
@@ -499,7 +622,13 @@ def nose(d):
         body.tusks()
     if 'camera' in body.spec:
         body.cameras()
+    if 'fins' in body.spec:
+        body.fins()
+    if 'aftLens' in body.spec:
+        body.aft_lens()
     body.joints()
+    if 'blisters' in body.spec:
+        body.blisters()
     body.instruments()
     if 'blades' in body.spec:
         body.sensors()

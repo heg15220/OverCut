@@ -1,0 +1,251 @@
+{
+  "1999-bar-01": {
+    "grade": "partial",
+    "refs": ["ref-10-2"],
+    "note": "El ejemplar de exposición tiene una columna de botones multicolor por lado y traviesa inferior fina. No se adopta el emblema de la unidad expuesta ni se atribuyen funciones.",
+    "plate": "brackley",
+    "lower": "straight",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",85,34,44,"ruby","row"],
+    "buttons": [
+      [-61,29,"blue",""],
+      [-56,7,"white",""],
+      [-59,-14,"green",""],
+      [-50,-36,"red",""],
+      [61,29,"amber",""],
+      [56,7,"green",""],
+      [59,-14,"white",""],
+      [50,-36,"orange",""]
+    ],
+    "dials": [],
+    "badge": "pad"
+  },
+  "1999-benetton-b199": {
+    "grade": "partial",
+    "refs": ["ref-11-fis","ref-1"],
+    "note": "La pieza de Fisichella muestra el selector de sectores y la base plana, pero carece de componentes en los cuernos. Se completa la parte superior por analogía con el B198.",
+    "basis": "1998-benetton-b198",
+    "plate": "faenza",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",86,31,39,"sage","row"],
+    "buttons": [
+      [-52,8,"white",""],
+      [52,8,"white",""]
+    ],
+    "dials": [
+      [0,-31,22,"sector",-5]
+    ],
+    "badge": null
+  },
+  "1999-ferrari-f399": {
+    "grade": "partial",
+    "refs": ["ref-12-2","ref-2-1"],
+    "note": "El interior expuesto como F399 permite leer la agrupación de selectores bajo la pantalla. Las teclas laterales y las ventanas se interpretan con el F300.",
+    "basis": "1998-ferrari-f300",
+    "plate": "modena",
+    "lower": "curve",
+    "rail": "trim",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["split",93,34,41,"azure","split"],
+    "buttons": [
+      [-69,24,"green","N"],
+      [69,24,"red","L"],
+      [-62,-4,"red",""],
+      [62,-4,"amber",""],
+      [-73,-32,"white",""],
+      [73,-32,"black",""],
+      [-43,-64,"blue",""]
+    ],
+    "dials": [
+      [-38,-20,13,"green",-30],
+      [-26,-45,13,"blue",34],
+      [0,-55,13,"ivory",-21],
+      [27,-43,12,"amber",21],
+      [39,-18,13,"orange",-29],
+      [0,-27,11,"ruby",60]
+    ],
+    "badge": "ferrari",
+    "mark": "momo"
+  },
+  "1999-jordan-199": {
+    "grade": "photo",
+    "refs": ["v10-c367d041","ref-13-5"],
+    "note": "Pieza desmontada identificada como 199. Visor alto estrecho con corona de siete luces, dos brazos principales y gran almohadilla central con grafismo.",
+    "plate": "racket",
+    "lower": "short",
+    "rail": "bridge",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",69,36,51,"ruby","arch"],
+    "buttons": [
+      [-56,38,"black",""],
+      [56,38,"black",""],
+      [-59,4,"black",""],
+      [59,4,"black",""],
+      [-53,-31,"black",""],
+      [53,-31,"black",""]
+    ],
+    "dials": [],
+    "badge": "jordan-card"
+  },
+  "1999-mclaren-mp4-14": {
+    "grade": "photo",
+    "refs": ["ref-14-ml","ref-14"],
+    "note": "Archivo de McLaren para el MP4/14 de Häkkinen. Visor sobre la bañera, dos cuernos pronunciados, centro acolchado y selectores metálicos bajos.",
+    "plate": "woking",
+    "lower": "short",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": true,
+    "display": ["split",95,35,58,"ruby","row"],
+    "buttons": [
+      [-83,47,"white",""],
+      [-66,36,"teal",""],
+      [-49,24,"black","RADIO"],
+      [-72,13,"black","PLS"],
+      [-56,-14,"black",""],
+      [-73,-53,"white","DRINK"],
+      [83,47,"white",""],
+      [65,35,"teal",""],
+      [48,24,"black",""],
+      [71,12,"red","REV"],
+      [55,-14,"black",""],
+      [73,-51,"green","DEFAULT"]
+    ],
+    "dials": [
+      [-50,-39,12,"alloy",20],
+      [-38,-67,12,"alloy",2],
+      [-6,-67,12,"alloy",-26],
+      [26,-66,12,"alloy",50]
+    ],
+    "badge": "benz"
+  },
+  "1999-minardi-m01": {
+    "grade": "inferred",
+    "refs": ["v10-319e838b","ref-4-4"],
+    "note": "Se prolonga la familia del M198 con display central. La imagen exterior del M01 no permite leer los pulsadores.",
+    "basis": "1998-minardi-m198",
+    "plate": "faenza",
+    "lower": "round",
+    "rail": "twin",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",68,33,46,"sage","split"],
+    "buttons": [
+      [-82,48,"red",""],
+      [82,48,"black",""],
+      [-51,8,"white",""],
+      [51,8,"amber",""],
+      [-48,-20,"red",""],
+      [48,-20,"green",""]
+    ],
+    "dials": [],
+    "badge": "minardi"
+  },
+  "1999-prost-ap02": {
+    "grade": "photo",
+    "refs": ["ref-21-1","ref-5-ap"],
+    "note": "AP02 de subasta y cronología de Prost. Las luces acompañan ahora al módulo solidario, con tres selectores en la zona inferior.",
+    "plate": "gauloises",
+    "lower": "straight",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",86,31,44,"ruby","row"],
+    "buttons": [
+      [-71,36,"red",""],
+      [71,36,"red",""],
+      [-55,4,"green",""],
+      [55,4,"amber",""],
+      [-55,-17,"red",""],
+      [55,-17,"blue",""]
+    ],
+    "dials": [
+      [-26,-36,12,"ivory",35],
+      [0,-50,13,"ivory",-5],
+      [26,-36,12,"ivory",63]
+    ],
+    "badge": null
+  },
+  "1999-sauber-c18": {
+    "grade": "photo",
+    "refs": ["v10-e1bdc1e2","ref-6-her"],
+    "note": "Se conserva la almohadilla turquesa y se incorpora la visera superior cerrada de la unidad de exposición. La parte baja está parcialmente oculta.",
+    "basis": "1998-sauber-c17",
+    "plate": "hinwil",
+    "lower": "round",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",68,35,44,"sage","row"],
+    "buttons": [
+      [-57,27,"white",""],
+      [57,27,"amber",""],
+      [-60,8,"green",""],
+      [60,8,"white",""],
+      [-58,-12,"white",""],
+      [58,-12,"green",""]
+    ],
+    "dials": [
+      [-19,-41,10,"red",-30],
+      [19,-41,10,"red",33],
+      [0,-62,10,"red",6]
+    ],
+    "badge": "petronas"
+  },
+  "1999-stewart-sf3": {
+    "grade": "inferred",
+    "refs": ["v10-d1658a4c","ref-18-8"],
+    "note": "Las imágenes del SF3 no aíslan el volante. Se usa una adaptación de la T previa con instrumentación superior solidaria como en la plantilla del juego.",
+    "basis": "1998-stewart-sf02",
+    "plate": "edge",
+    "lower": "rubber",
+    "rail": "diagonal",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",81,31,40,"ruby","row"],
+    "buttons": [
+      [-57,16,"white",""],
+      [57,16,"blue",""],
+      [-56,-10,"red",""],
+      [56,-10,"green",""]
+    ],
+    "dials": [
+      [0,-33,14,"ivory",-22]
+    ],
+    "badge": null
+  },
+  "1999-williams-fw21": {
+    "grade": "photo",
+    "refs": ["v10-4a6f5f1f","v10-515c2d04"],
+    "note": "Se elige la versión con centro circular del FW21. La segunda toma conserva otra disposición de teclas y abertura. No se mezclan ambos paneles.",
+    "plate": "williams",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["split",84,30,47,"ruby","row"],
+    "buttons": [
+      [-57,23,"teal",""],
+      [-60,4,"white",""],
+      [-59,-15,"green",""],
+      [-57,-34,"amber","MOD"],
+      [-63,-54,"red","CUT"],
+      [59,40,"amber",""],
+      [61,21,"teal",""],
+      [58,2,"red",""],
+      [58,-17,"green",""],
+      [58,-36,"white",""],
+      [64,-55,"teal","RAD"]
+    ],
+    "dials": [],
+    "badge": "williams-plain",
+    "mark": "grove"
+  }
+}

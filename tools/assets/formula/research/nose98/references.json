@@ -1,0 +1,79 @@
+{
+  "rules": {
+    "1998": "https://historicdb.fia.com/sites/default/files/regulations/1728484315/formula_one_techical_regulations_1998.pdf",
+    "1999": "https://jomenvisst.de/fia/1999TechnicalRegulations/1999_Formula_One_Technical_Regulations.htm",
+    "2000": "https://historicdb.fia.com/sites/default/files/regulations/1728484300/formula_one_techical_regulations_2000.pdf",
+    "2001": "https://www.jomenvisst.de/fia/2001TechnicalRegulations/F1-technique-2001-a.pdf",
+    "2002": "https://www.f1grandprix.it/campionato2002/tecnica/F1-Reglements-techniques-2002-a.pdf",
+    "2003": "https://jomenvisst.de/fia/2003TechnicalRegulations/F1-Reglements-techniques-2003-a.pdf",
+    "2004": "https://www.jomenvisst.de/fia/2004TechnicalRegulations/612539919__F1_Tech_Reg_a.pdf",
+    "2005": "https://www.jomenvisst.de/fia/2005TechnicalRegulations/1368441606__2005F1TechnicalRegulations2.pdf",
+    "2006": "https://www.zonef1.com/saisons/2006/reglement_technique06_eng.pdf",
+    "2007": "https://argent.fia.com/web/fia-public.nsf/71EDB18A1DD3F7C3C12573290033806D/%24FILE/06F1_TECHNICAL_REGULATIONS.pdf",
+    "2008": "https://argent.fia.com/web/fia-public.nsf/8EF6904A1B580E74C12573B400548207/%24FILE/1-2008%20F1%20TECHNICAL%20REGULATIONS%2014-12-2007.pdf",
+    "2009": "https://argent.fia.com/web/fia-public.nsf/7C4F8D883039AF6AC125757D00369C58/%24FILE/1-2009_F1_TECHNICAL_REGULATIONS_Showing-Alterations_17-03-2009.pdf"
+  },
+  "supplement": {
+    "1999-mclaren-mp4-14": [
+      {"label":"Petersen Automotive Museum","url":"https://www.petersen.org/vehicle-spotlights/1999-mclaren-mp4-14","note":"MP4/14 expuesto. Delimitación del degradado y del extremo rojo en las tomas frontal y lateral."}
+    ],
+    "2001-bar-003": [
+      {"label":"Honda Global","url":"https://global.honda/en/F1/machine/2001_BARHonda003/","note":"BAR 003. El hueco en el extremo es distinto del espacio que dejan los dos pilares."}
+    ],
+    "2001-jaguar-r2": [
+      {"label":"Officina Caira","url":"https://www.officinacaira.com/inventory/jaguar-r2-05","note":"Jaguar R2-05 expuesto. Volumen bajo la punta y límite del blanco. Se contrasta el filete de identificación por carrera."}
+    ],
+    "2001-jordan-ej11": [
+      {"label":"Collecting Cars","url":"https://collectingcars.com/for-sale/2001-jordan-ej11-formula-1-car-rolling-chassis","note":"Jordan EJ11 sin motor. Curvatura de la parte inferior y extremo negro."}
+    ],
+    "2002-arrows-a23": [
+      {"label":"Autosport","url":"https://www.autosport.com/general/news/2002-french-gp-ii-4969550/4969550/","note":"Arrows A23 en Francia. Quilla y acabado naranja."},
+      {"label":"Motorsport-Magazin","url":"https://www.motorsport-magazin.com/formel1/news-278307-formel-1-heute-vor-20-jahren-arrows-skandal-quali/","note":"Vista frontal en pista y emplazamiento de la cámara."}
+    ],
+    "2002-ferrari-f2001b": [
+      {"label":"Motorsport.com","url":"https://nl.motorsport.com/f1/news/unieke-f1-auto-michael-schumacher-onder-hamer/10506636/","note":"F2001B en Australia. Anchura del extremo y boca de los soportes."},
+      {"label":"Salracing","url":"https://www.salracing.com/story/2023/8/the-2001-ferrari-2001b","note":"Primer plano del F2001B. Carenados de suspensión sobre la carrocería y cuchilla central."}
+    ],
+    "2003-bar-005": [
+      {"label":"Honda Global","url":"https://global.honda/en/F1/machine/2003_BARHonda005/","note":"BAR 005. Entrada de refrigeración frontal y ubicación de la caja de cámara."}
+    ],
+    "2003-renault-r23b": [
+      {"label":"Diario AS","url":"https://as.com/motor/fotorrelato/20-anos-de-la-primera-victoria-de-fernando-alonso-en-la-f1-f/","note":"Renault R23B en Hungría. Orden de los distintivos en el dorso y situación del dorsal. La toma es del 8 de Alonso. El coche compartido conserva la numeración de la ficha."}
+    ],
+    "2003-williams-fw25": [
+      {"label":"BMW Group PressClub","url":"https://www.press.bmwgroup.com/global/photo/detail/P0012734/juan-pablo-montoya-williamsf1-bmw-fw25-09/2003","note":"Juan Pablo Montoya en el FW25, septiembre de 2003. Transición desde el mamparo y punta blanca."}
+    ],
+    "2004-mclaren-mp4-19b": [
+      {"label":"Atlas F1, Craig Scarborough","url":"https://atlasf1.autosport.com/2004/feb25/scarborough.html","note":"Configuración de inicio de temporada del MP4-19 para contraste con la revisión de Monza."},
+      {"label":"Autosport","url":"https://www.autosport.com/f1/news/new-mclaren-breaks-cover-5010257/5010257/","note":"Presentación de la revisión del McLaren en 2004."},
+      {"label":"F1Technical","url":"https://www.f1technical.net/f1db/cars/1017/mclaren-mp4-19b","note":"Referencia del MP4-19B. Las vistas de Monza prevalecen para la forma final."}
+    ],
+    "2004-williams-fw26": [
+      {"label":"Atlas F1, Craig Scarborough","url":"https://atlasf1.autosport.com/2004/jan07/scarborough.html","note":"Williams FW26. Separación de la proa central y las dos extensiones estructurales."},
+      {"label":"Autosport","url":"https://www.autosport.com/f1/news/new-williams-nose-stands-out-5019006/5019006/","note":"Vista de presentación del frontal corto."},
+      {"label":"Grandprix.com","url":"https://www.grandprix.com/ns/ns12323.html","note":"Análisis del morro y del camino del aire entre los dos pilares."}
+    ],
+    "2006-toyota-tf106b": [
+      {"label":"Toyota F1 Team","url":"https://toyotagazooracing.com/archive/ms/public/images/gp/18_brazil/race/l_14.jpg","note":"Brasil de 2006. Nivel superior de los apéndices laterales y sensores."},
+      {"label":"Toyota F1 Team","url":"https://toyotagazooracing.com/archive/ms/public/images/gp/18_brazil/race/l_02.jpg","note":"Brasil de 2006. Diferencia de color entre los dos apéndices bajos."}
+    ],
+    "2007-bmw-sauber-f1-07": [
+      {"label":"BMW Group PressClub","url":"https://www.press.bmwgroup.com/global/article/attachment/T0000369EN/478#page=31","note":"BMW Sauber F1.07. Cambio de longitud y altura del cono respecto al F1.06."}
+    ],
+    "2007-mclaren-mp4-22": [
+      {"label":"Autosport","url":"https://www.autosport.com/general/news/the-2007-technical-preview-5077414/5077414/","note":"MP4-22. Apéndices a la altura de la cabina y perfiles principales separados."}
+    ],
+    "2007-renault-r27": [
+      {"label":"Autosport","url":"https://www.autosport.com/general/news/tech-analysis-renault-r27-5077369/5077369/","note":"Renault R27. Contexto de lanzamiento. Se elige el frente de Monza para los aletines y las cámaras."}
+    ],
+    "2007-spyker-f8-viib": [
+      {"label":"Autosport, Craig Scarborough","url":"https://www.autosport.com/general/news/2007-belgian-gp-technical-review-5078535/5078535/","note":"Spyker F8-VIIB en Bélgica. Carena tubular sobre la aleta y orientación de la cámara hacia atrás."}
+    ],
+    "2007-toyota-tf107": [
+      {"label":"Autosport","url":"https://www.autosport.com/general/news/tech-analysis-toyota-tf107-5077354/5077354/","note":"TF107. Elevación de la nariz. La versión de Monza se decide por la foto de carrera."}
+    ],
+    "2009-red-bull-rb5": [
+      {"label":"Racecar Engineering","url":"https://www.racecar-engineering.com/articles/f1-2009-review-red-bull/","note":"Red Bull RB5. Contexto de la evolución aerodinámica en 2009. Se escoge la configuración de Barcelona."}
+    ]
+  }
+}

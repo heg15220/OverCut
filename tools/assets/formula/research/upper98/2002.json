@@ -14,6 +14,7 @@
     "crest": [28,32,51],
     "camera": [56,11],
     "foot": "base",
+    "project": true,
     "detail": "arco ancho rojo y laterales abombados"
   },
   "2002-jaguar-r3b": {
@@ -22,6 +23,7 @@
     "waist": [102,115,131,148],
     "crest": [31,36,56],
     "camera": [62,10],
+    "project": true,
     "detail": "boca verde de vértice redondeado y flancos curvos"
   }
 }

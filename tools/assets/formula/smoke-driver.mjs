@@ -18,8 +18,11 @@ export async function mountDriver(car,asset,spec,driver,renderer,level) {
   const seat=seatFor({year:spec.year,asset});
   const eye=driverEyeOf(asset.steering,base);
   const {headM,eyeM,frontPinM,hoopM,rimM}=spec.cockpit;
-  if(!headM||!eyeM||diff(seat.head,glbPointToCar(headM,base))>1e-5||
-       diff(eye,glbPointToCar(eyeM,base))>1e-5)throw Error('Incorrect seat '+spec.id);
+  const haloCar=spec.year>=2018;
+  if(haloCar&&(!headM||!eyeM||diff(seat.head,glbPointToCar(headM,base))>1e-5||
+       diff(eye,glbPointToCar(eyeM,base))>1e-5))throw Error('Incorrect seat '+spec.id);
+  if(!haloCar&&(!eye||!seat?.head||Math.abs(seat.head[1]-rimM-.03)>1e-5||
+      ![...eye,...seat.head].every(Number.isFinite)))throw Error('Incorrect period seat '+spec.id);
   const frame=wheelFrameOf(seat.wheel);
   Object.assign(car.userData,{asset,steeringFrame:frame,shown:true});
   const tasks=[];
@@ -52,6 +55,20 @@ export async function mountDriver(car,asset,spec,driver,renderer,level) {
       const at=side.bones[3].localToWorld(sockets[j].clone());
       report.gripMm=Math.max(report.gripMm,mm(diff(at.toArray(),target[j])));
     }
+  }
+  if(!haloCar){
+    // Measure the loaded shell in the car frame, without applying the
+    // later halo's mandatory roll-over and side tube clearances.
+    const box=new THREE.Box3().setFromObject(helmet,true);
+    report.capMm=mm(box.max.y);
+    report.helmetHeightMm=mm(box.max.y-box.min.y);
+    report.visorDeltaMm=mm(eye[1]-seat.head[1]);
+    delete report.lineMm;
+    delete report.turnedLineMm;
+    if(!(report.helmetHeightMm>220&&report.helmetHeightMm<310&&report.gripMm<1&&
+        report.lowerMm===-30&&report.capMm>mm(rimM)+100))
+      throw Error('Period helmet or grip '+spec.id+' '+JSON.stringify(report));
+    return {report,seat,eye};
   }
   const pin=glbPointToCar(frontPinM,base),hoop=glbPointToCar(hoopM,base);
   const slope=(hoop[1]-.075-pin[1])/(pin[0]-hoop[0]);

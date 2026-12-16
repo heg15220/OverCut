@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import unittest
 
 from cowling import Envelope, interpolate
-from design import Design, INDEX, research
+from design import Design, HERE, INDEX, load, research
 from fleet_check import check_cover, inspect_delivery, rules
 from forebody import fair
 from forms import files
@@ -39,6 +39,17 @@ class Collection(unittest.TestCase):
         pair = lambda k: (INDEX[k]['year'], INDEX[k]['teamRef'])
         self.assertTrue(active <= entries)
         self.assertEqual(Counter(map(pair, active)), Counter(set(map(pair, entries))))
+
+    def test_studio_pilots_for_non_playable_seasons(self):
+        entries = load(HERE/'research'/'modern'/'qa-pilots.json')
+        self.assertEqual(set(entries), set(selection(['2015', '2017'])))
+        for key, entry in entries.items():
+            with self.subTest(key=key):
+                row = INDEX[key]
+                self.assertEqual(entry['teamId'], row['teamRef'])
+                self.assertEqual(entry['carNumber'], str(research(row)['number']))
+                self.assertIn(entry['carNumber'], row['numbers'])
+                self.assertTrue(entry['driverId'])
 
     def test_stations_and_distinct_profiles(self):
         shapes = files()
@@ -238,6 +249,66 @@ class Collection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'inconsistent derivation'):
             dimensions(obj, {**obs, 'derived': {'length': [4500, 50, 0]},
                              'derivation': {'length': [[3000, 0], [1000, 0]]}})
+
+
+class GroovedTyres(unittest.TestCase):
+    """Keep the per-chassis measurements together across component boundaries."""
+
+    @classmethod
+    def setUpClass(cls):
+        years = range(1998, 2010)
+        cls.keys = set(selection([str(y) for y in years]))
+        cls.sheets = {}
+        for area in ('nose98', 'wing98', 'side98', 'upper98', 'rear98', 'instruments98'):
+            cls.sheets[area] = {key: data for year in years for key, data in
+                                load(HERE/'research'/area/f'{year}.json').items()}
+        for part in ('pickups', 'mirrors'):
+            cls.sheets[part] = load(HERE/'research'/'links98'/f'{part}.json')
+
+    def test_only_new_cars_and_individual_profiles(self):
+        self.assertEqual(len(self.keys), 93)
+        for area, values in self.sheets.items():
+            self.assertEqual(set(values), self.keys, area)
+        # Compare actual geometry, never photo identifiers, badges or prose.
+        for area, fields in (
+                ('nose98', ('rows',)), ('wing98', ('loading', 'stays')),
+                ('side98', ('breadth', 'intake', 'roll')),
+                ('upper98', ('mouth', 'span', 'camera')),
+                ('rear98', ('upper', 'panel', 'diffuser')),
+                ('mirrors', ('casing', 'move', 'stay'))):
+            profiles = {json.dumps([sheet[k] for k in fields], sort_keys=True)
+                        for sheet in self.sheets[area].values()}
+            self.assertEqual(len(profiles), len(self.keys), area)
+
+    def test_installations_and_apertures(self):
+        for key in sorted(self.keys):
+            with self.subTest(key=key):
+                year = INDEX[key]['year']
+                side = self.sheets['side98'][key]
+                rear = self.sheets['rear98'][key]
+                mirrors = self.sheets['mirrors'][key]
+                # The engine leaves the sidepod at the top or behind the
+                # gearbox. Two sets of exhausts are never correct.
+                self.assertNotEqual('pipe' in side, 'outlet' in rear)
+                self.assertEqual('mirrorVane' in side, mirrors['stay'][0] == 'v')
+                self.assertEqual('deck' in rear, year == 2009 and key != '2009-red-bull-rb5')
+                w, h, r = mirrors['glass']
+                self.assertGreaterEqual(w, 150 if year >= 2002 else 120)
+                self.assertGreaterEqual(h, 50)
+                self.assertTrue(0 < r <= 10)
+                self.assertEqual(len(self.sheets['pickups'][key]['points']), 8)
+                rows = self.sheets['nose98'][key]['rows']
+                self.assertTrue(all(b[0] > a[0] for a, b in zip(rows, rows[1:])))
+                self.assertTrue(all(w > 0 and h > z for _, w, z, h in rows))
+                self.assertTrue(self.sheets['instruments98'][key]['refs'])
+
+    def test_fixed_display_is_independent_of_control_shape(self):
+        wheels = self.sheets['instruments98']
+        self.assertTrue(wheels['1998-arrows-a19']['fixed'])
+        self.assertFalse(wheels['1998-ferrari-f300']['fixed'])
+        self.assertTrue(wheels['2007-mclaren-mp4-22']['fixed'])
+        self.assertFalse(wheels['2009-mclaren-mp4-24']['fixed'])
+        self.assertTrue(wheels['2009-red-bull-rb5']['fixed'])
 
 
 class Curves(unittest.TestCase):

@@ -55,6 +55,8 @@ def primary(d,bed,half):
 def positions(d,r,half,bed,loading):
     """Retain the spanwise transitions and exact cut-lines at every LOD."""
     core=[0.,half,loading[0][0],.25]+[x*.001 for x in r.get('cuts',[])]
+    if 'apron' in r:
+        core.append(r['apron'][1]*.001)
     extra=[row[0] for row in bed+loading]
     for foil in r.get('foils',[]):
         extra.extend(v[0]*.001 for v in foil['trace'][:-1])
@@ -82,14 +84,16 @@ def paint(d,r,s,i,half,n):
     return mat,(.001*c,half-.001*e),(i,n) if wrap else (1,1)
 
 
-def blade(d,part,cols,s,mat,window,band=None):
+def blade(d,part,cols,s,mat,window,band=None,bridge=False):
     """One blade half with a shared tangent at the centreline.
 
     Leave its centre open, bind the two skins at X=0 afterwards. A very
     thin end cap remains inside the removable cheek. UV by physical span
     and chord, independent of vertex count and cosine distribution.
     """
-    if band:
+    if bridge:
+        count,t,k=d.level(8,5,3),.062,.076
+    elif band:
         count,t,k=d.level(6,4,2),.066,.124
     else:
         count,t,k=d.level(10,6,3),.096,.136
@@ -179,6 +183,28 @@ def register(d,part,r,mat,s,band,grid,cursor,begin):
             cursor+=1
 
 
+def apron(part,grid,cursor,face,x):
+    """One sign between drop plates across the seam of both flap halves.
+
+    The centre has its own UV island. It is the same curved element as
+    the two outboard flaps, with neither a false slot nor a sticker mesh.
+    """
+    slot,stamp=part.surface('@number')
+    n,m=len(grid)-1,len(grid[0])-1
+    if grid[0][0][0]!=0 or not any(abs(p[0])==x for p in grid[0]):
+        raise ValueError(f'{part.build.id} missing central apron')
+    first=part.faces[face][0]
+    for j in range(face,face+m*n):
+        indices=part.faces[j]
+        if all(abs(part.pts[i][0])<=x for i in indices):
+            part.ids[j]=slot
+            for k,i in enumerate(indices):
+                u=.5-.5*part.pts[i][0]/x
+                v=((i-first)//(m+1))/n
+                part.uv[cursor+k]=stamp(u,.5-.5*cos(v*pi))
+        cursor+=4
+
+
 def layers(d,part,r,s,half):
     bed=stations(r['bed'],half)
     load=stations(r['loading'],half)
@@ -209,6 +235,8 @@ def layers(d,part,r,s,half):
         face=len(part.faces)
         up=blade(d,part,leaf,s,mat,bounds,band)
         register(d,part,r,mat,s,band,up,cursor,face)
+        if 'apron' in r and r['apron'][0]==j+1:
+            apron(part,up,cursor,face,r['apron'][1]*.001)
         audit.append((begin,len(leaf),len(up),len(up)))
         leaves.append(leaf)
         openings.append(clear)
@@ -288,6 +316,9 @@ def front(d):
     if d.year!=2009:
         part.continuous(start)
     hang(d,part,spec,half)
+    if d.feature('bridge-wing'):
+        from mount98 import bridge
+        bridge(d,part,spec,half)
     if d.feature('chin-wing'):
         from mount98 import chin
         chin(d,part,spec)

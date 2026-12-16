@@ -1,0 +1,332 @@
+{
+  "2004-bar-006": {
+    "grade": "photo",
+    "refs": ["v10-58613744","ref-32"],
+    "note": "BAR Honda 006. Dos arcos de botones, monitor pentagonal, marca Honda, base hueca con ruleta multicolor y dos pulsadores adyacentes.",
+    "plate": "brackley",
+    "lower": "scoop",
+    "rail": "honda",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["peak",69,37,37,"azure","beam"],
+    "buttons": [
+      [-85,43,"red","-"],
+      [85,43,"red","+"],
+      [-58,12,"black","TALK"],
+      [58,12,"amber","REV"],
+      [-57,-8,"white",""],
+      [57,-8,"green","N"],
+      [-53,-28,"violet","DISPLAY"],
+      [53,-28,"orange","START"],
+      [-27,-42,"red",""],
+      [27,-42,"white",""]
+    ],
+    "dials": [
+      [0,-45,16,"sector",-28]
+    ],
+    "badge": null,
+    "mark": "honda"
+  },
+  "2004-jaguar-r5": {
+    "grade": "photo",
+    "refs": ["v10-c9cf27a1","ref-23-5"],
+    "note": "R5 con mandos exteriores emparejados, aro verde, torre ancha de instrumentación y quilla terminada en el larguero inferior.",
+    "basis": "2003-jaguar-r4",
+    "plate": "dagger",
+    "lower": "straight",
+    "rail": "open",
+    "grip": "pine",
+    "fixed": false,
+    "display": ["split",94,35,42,"ruby","twin"],
+    "buttons": [
+      [-84,46,"blue",""],
+      [-66,44,"white",""],
+      [84,46,"violet",""],
+      [66,44,"green",""],
+      [-62,24,"black",""],
+      [62,24,"green",""],
+      [-57,5,"white",""],
+      [57,5,"red",""],
+      [-50,-15,"red",""],
+      [50,-15,"red",""],
+      [-35,-34,"amber",""],
+      [35,-34,"amber",""],
+      [0,-51,"white",""]
+    ],
+    "dials": [],
+    "badge": null
+  },
+  "2004-jaguar-r5b": {
+    "grade": "inferred",
+    "refs": ["v10-b69eb697"],
+    "note": "El R5B conserva el panel observado en el R5 por falta de una vista que justifique un segundo tipo.",
+    "basis": "2004-jaguar-r5",
+    "plate": "dagger",
+    "lower": "straight",
+    "rail": "open",
+    "grip": "pine",
+    "fixed": false,
+    "display": ["split",94,35,42,"ruby","twin"],
+    "buttons": [
+      [-84,46,"blue",""],
+      [-66,44,"white",""],
+      [84,46,"violet",""],
+      [66,44,"green",""],
+      [-62,24,"black",""],
+      [62,24,"green",""],
+      [-57,5,"white",""],
+      [57,5,"red",""],
+      [-50,-15,"red",""],
+      [50,-15,"red",""],
+      [-35,-34,"amber",""],
+      [35,-34,"amber",""],
+      [0,-51,"white",""]
+    ],
+    "dials": [],
+    "badge": null
+  },
+  "2004-jordan-ej14": {
+    "grade": "inferred",
+    "refs": ["v10-6704bb92","ref-3"],
+    "note": "Se deriva del EJ13. La placa central solo lleva la denominación del equipo porque no se distingue el resto en el EJ14.",
+    "basis": "2003-jordan-ej13",
+    "plate": "jordan03",
+    "lower": "scoop",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",86,34,44,"ruby","paired"],
+    "buttons": [
+      [-82,45,"amber",""],
+      [-64,41,"amber",""],
+      [-58,20,"amber",""],
+      [-57,0,"red",""],
+      [-53,-46,"blue",""],
+      [82,45,"amber",""],
+      [64,41,"red",""],
+      [58,20,"amber",""],
+      [57,0,"green",""],
+      [53,-46,"amber",""]
+    ],
+    "dials": [
+      [-52,-23,10,"ivory",-23],
+      [-32,-39,11,"ivory",-41],
+      [0,-48,11,"ivory",-6],
+      [32,-39,11,"ivory",33],
+      [52,-23,10,"ivory",6]
+    ],
+    "badge": "jordan"
+  },
+  "2004-mclaren-mp4-19b": {
+    "grade": "inferred",
+    "refs": ["v10-a74f1c98","ref-14-8","ref-14-ml"],
+    "note": "McLaren confirma continuidad de la pantalla en la carrocería. Las posiciones de los pulsadores pequeños se basan en el 17D, sin identificar un volante desmontado del 19B.",
+    "basis": "2003-mclaren-mp4-17d",
+    "plate": "mp16",
+    "lower": "short",
+    "rail": "open",
+    "grip": "velvet",
+    "fixed": true,
+    "display": ["split",101,36,60,"ruby","row"],
+    "buttons": [
+      [-83,42,"white",""],
+      [-66,34,"teal",""],
+      [-48,23,"red",""],
+      [-71,13,"black",""],
+      [-56,-14,"black",""],
+      [-73,-46,"teal",""],
+      [83,42,"white",""],
+      [66,34,"teal",""],
+      [48,23,"amber",""],
+      [71,13,"orange",""],
+      [56,-14,"black",""],
+      [73,-46,"green",""]
+    ],
+    "dials": [
+      [-49,-36,12,"blue",23],
+      [-29,-59,12,"ivory",3],
+      [0,-59,12,"ivory",-39],
+      [29,-59,12,"alloy",24],
+      [49,-36,12,"ivory",-47]
+    ],
+    "badge": "benz"
+  },
+  "2004-minardi-ps04": {
+    "grade": "partial",
+    "refs": ["v10-38730153","ref-37-2"],
+    "note": "La fotografía de fábrica es contemporánea del PS04. No distingue subvariantes ni aporta escala. Dos ruletas de metal en el radio bajo.",
+    "basis": "2003-minardi-ps03",
+    "plate": "faenza",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",75,37,40,"sage","row"],
+    "buttons": [
+      [-56,41,"amber",""],
+      [-54,20,"white",""],
+      [-53,-1,"teal",""],
+      [-46,-22,"red",""],
+      [56,41,"amber",""],
+      [54,20,"white",""],
+      [53,-1,"blue",""],
+      [46,-22,"green",""]
+    ],
+    "dials": [
+      [-17,-43,12,"alloy",-15],
+      [17,-43,12,"alloy",19]
+    ],
+    "badge": null
+  },
+  "2004-renault-r24b": {
+    "grade": "partial",
+    "refs": ["v10-883f59c1","ref-52-3","ref-52-1"],
+    "note": "La vista cenital del R24 permite comprobar el cambio de color de algunas teclas y el emblema bajo. Se completa la parte inferior con la vista frontal del R23.",
+    "basis": "2003-renault-r23b",
+    "plate": "enstone",
+    "lower": "straight",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["bar",82,33,45,"ruby","row"],
+    "buttons": [
+      [-82,48,"white",""],
+      [-65,40,"red",""],
+      [-55,20,"green",""],
+      [-52,0,"white",""],
+      [-75,-21,"red",""],
+      [82,48,"white",""],
+      [65,40,"green",""],
+      [55,20,"white",""],
+      [52,0,"amber",""],
+      [75,-21,"black",""],
+      [0,10,"blue",""]
+    ],
+    "dials": [
+      [0,-19,20,"sector",-38],
+      [-42,-39,12,"ivory",46],
+      [42,-39,12,"ivory",-24]
+    ],
+    "badge": "diamond"
+  },
+  "2004-sauber-c23": {
+    "grade": "inferred",
+    "refs": ["v10-55bbfa76","ref-40"],
+    "note": "Continúa el supuesto del C22. El cockpit visible no permite decidir si se modificaron los mandos.",
+    "basis": "2003-sauber-c22",
+    "plate": "hinwil",
+    "lower": "rubber",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",82,35,43,"sage","row"],
+    "buttons": [
+      [-60,25,"blue",""],
+      [60,25,"amber",""],
+      [-56,5,"black",""],
+      [56,5,"green",""],
+      [-52,-15,"white",""],
+      [52,-15,"green",""]
+    ],
+    "dials": [
+      [-21,-45,12,"ivory",11],
+      [21,-45,12,"ivory",-25]
+    ],
+    "badge": "lake",
+    "mark": null
+  },
+  "2004-toyota-tf104": {
+    "grade": "inferred",
+    "refs": ["v10-1534b55d","ref-71"],
+    "note": "Se aproxima con la vista del TF104B, sin una diferencia comprobable en las teclas.",
+    "basis": "2003-toyota-tf103",
+    "plate": "cologne",
+    "lower": "short",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",74,36,42,"violet","paired"],
+    "buttons": [
+      [-75,44,"white",""],
+      [75,44,"white",""],
+      [-59,25,"blue",""],
+      [59,25,"amber",""],
+      [-54,4,"red",""],
+      [54,4,"blue",""],
+      [-59,-33,"white",""],
+      [59,-33,"green",""],
+      [-17,-57,"red",""],
+      [17,-57,"red",""]
+    ],
+    "dials": [
+      [-35,-9,14,"signal",-32],
+      [-15,-32,13,"signal",-18],
+      [15,-32,13,"signal",38],
+      [35,-9,14,"ivory",-10]
+    ],
+    "badge": null
+  },
+  "2004-toyota-tf104b": {
+    "grade": "photo",
+    "refs": ["v10-11ebac8a","ref-71"],
+    "note": "TF104B de subasta. Marco rectangular, visor violáceo, sectores rojos, verdes y blancos y pareja de botones de pie rojos.",
+    "basis": "2004-toyota-tf104",
+    "plate": "cologne",
+    "lower": "short",
+    "rail": "beam",
+    "grip": "velvet",
+    "fixed": false,
+    "display": ["pod",74,36,42,"violet","paired"],
+    "buttons": [
+      [-75,44,"white",""],
+      [75,44,"white",""],
+      [-59,25,"blue",""],
+      [59,25,"amber",""],
+      [-54,4,"red",""],
+      [54,4,"blue",""],
+      [-59,-33,"white",""],
+      [59,-33,"green",""],
+      [-17,-57,"red",""],
+      [17,-57,"red",""]
+    ],
+    "dials": [
+      [-35,-9,14,"signal",-32],
+      [-15,-32,13,"signal",-18],
+      [15,-32,13,"signal",38],
+      [35,-9,14,"ivory",-10]
+    ],
+    "badge": null
+  },
+  "2004-williams-fw26": {
+    "grade": "inferred",
+    "refs": ["v10-25208b3a","ref-30-2"],
+    "note": "Se retiene la arquitectura documentada en el FW24. La vista del FW26 no es suficiente para reconstruir las leyendas.",
+    "basis": "2003-williams-fw25",
+    "plate": "williams",
+    "lower": "scoop",
+    "rail": "beam",
+    "grip": "navy",
+    "fixed": false,
+    "display": ["split",84,30,47,"ruby","row"],
+    "buttons": [
+      [-61,51,"white",""],
+      [-57,33,"orange",""],
+      [-58,15,"teal",""],
+      [-54,-3,"lime",""],
+      [-58,-21,"blue",""],
+      [-67,-43,"red",""],
+      [61,51,"white",""],
+      [57,33,"orange",""],
+      [58,15,"teal",""],
+      [54,-3,"amber",""],
+      [58,-21,"blue",""],
+      [67,-43,"white",""]
+    ],
+    "dials": [
+      [-26,-49,12,"signal",-32],
+      [26,-49,12,"signal",28]
+    ],
+    "badge": "bmw",
+    "mark": "grove"
+  }
+}

@@ -67,7 +67,7 @@ def ferrari(b,p,d,c,l,alt):
         red_phone(b,.738,.401,.049,.336,red)
     elif p=='frontEnd':
         b.clear(red)
-        letter(b,'vodafone',.454,.642,.839,.315,'bold',white)
+        letter(b,'vodafone',.461,.618,.806,.264,'bold',white)
         pin(b,[(.02,.919),(.705,.934),(.943,.982)],'#BA1C2A',.018)
     elif p=='frontWing':
         b.clear(white)
@@ -75,8 +75,9 @@ def ferrari(b,p,d,c,l,alt):
         b.rect(.001,.117,.962,.161,ink)
     elif p=='frontFlap':
         b.clear(white)
-        letter(b,'vodafone',.439,.236,.744,.286,'bold',red)
-        bridgestone(b,.444,.729,.77,.191,ink)
+        from .marks import vodafone
+        vodafone(b,.453,.242,.769,.355,red,True,white)
+        bridgestone(b,.458,.738,.792,.223,ink)
         return True
     elif p in ('rearWing','flap','flapRear'):
         # Sepang. Both elements carry portions of one projected word.
@@ -128,7 +129,7 @@ def jordan(b,p,d,c,l,alt):
             b=Sail(b,d)
         path(b,[(.288,.018),(1.073,.0),(1.063,.381),(.342,.365)],ink)
         pin(b,[(.34,.381),(1.041,.404)],red,.018)
-        tata(b,.73,.265,.334,.171,white,ink)
+        tata(b,.768,.247,.322,.16,white,ink)
         for k,swatch in enumerate(('#1D923F','#2465AB',RED)):
             a=.629+k*.013
             path(b,[(a,.451),(a+.017,.509),(a+.012,.552),(a-.018,.493)],swatch)
@@ -279,7 +280,9 @@ def minardi(b,p,d,c,l,alt):
             lb_icon(b,.491,.706,.856,.395)
             return True
     elif p=='frontEnd':
-        lb_icon(b,.468,.626,.747,.293)
+        b.clear(black)
+        container(b,.521,.654,.716,.258,'#E8E9EB')
+        bridgestone(b,.521,.654,.702,.22,black)
     elif p=='rearEnd':
         b.clear(black)
         letter(b,'aloh@',.389,.189,.638,.088,'italic',white)

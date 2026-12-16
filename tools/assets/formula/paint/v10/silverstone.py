@@ -96,15 +96,19 @@ def spyker(b,p,d,c,l,alt):
         letter(b,'ORANGE',.271,.543,.151,.052,'bold',WHITE)
     elif p=='tub':
         b.clear(grey)
-        path(b,[(.0,.0),(1,.0),(1,.972),(.781,.411),(.468,.263),
-                (.29,.081),(.0,.0)],orange)
-        path(b,[(.0,.069),(.345,.172),(.722,.481),(.457,.302),(.153,.207)],'#676B70')
+        path(b,[(.0,.0),(1,.0),(1,1),(.504,1),(.347,.219),(.0,.0)],orange)
+        path(b,[(.0,.069),(.345,.172),(.47,.959),(.33,.31),(.153,.207)],'#676B70')
         path(b,[(.072,.043),(.32,.058),(.333,.194),(.217,.238),(.124,.178)],green)
         letter(b,'SUPERFUND',.217,.137,.185,.092,'fast',WHITE)
         medion(b,.09,.414,.166,.127,WHITE)
-        if late:
-            path(b,[(.811,.043),(.988,.0),(.869,.167)],'#909392')
-            letter(b,'Exact',.787,.316,.084,.093,'bold',WHITE)
+        # Both race specifications have the small white over black
+        # Navteq panel in front of the side camera.
+        u=.781 if late else .775
+        container(b,u,.444,.087,.434,ink)
+        container(b,u,.363,.081,.198,WHITE)
+        letter(b,'NAVTEQ',u,.363,.075,.131,'regular',ink)
+        letter(b,'ON BOARD',u,.555,.077,.102,'bold',WHITE)
+        letter(b,'rhino’s',.662,.214,.071,.089,'bold',WHITE,ink)
     elif p=='sill':
         b.clear(ink)
         if late:
@@ -115,17 +119,23 @@ def spyker(b,p,d,c,l,alt):
             pin(b,[(.076,.204),(.364,.317),(.733,.057)],'#555859',.046)
     elif p=='nose':
         b.clear(orange)
-        for k in (-1,1):
-            pin(b,[(.5+k*.434,.0),(.5+k*.366,.459),(.5+k*.303,.843)],grey,.008)
+        from .marks import marelli
         letter(b,'SPYKER',.496,.131,.592,.039,'regular',WHITE)
-        letter(b,'ALDAR',.497,.246,.61,.039,'regular',WHITE)
-        bib(b,d,.507,.342,.537,.053,'bold',WHITE)
-        etihad(b,.5,.477,.463,.051)
-        medion(b,.494,.581,.614,.027,WHITE)
-        letter(b,'rhino’s',.496,.687,.391,.039,'bold',WHITE)
-        letter(b,'B',.503,.8,.257,.049,'fast',WHITE)
-        path(b,[(.423,.779),(.493,.783),(.387,.808)],RED)
-        b.oval(.498,.913,.099,.009,grey)
+        etihad(b,.5,.302,.659,.055)
+        letter(b,'rhino’s',.496,.405,.48,.042,'bold',WHITE)
+        b.oval(.5,.492,.354,.047,WHITE)
+        bib(b,d,.504,.493,.418,.051,'black',ink)
+        aldar(b,.5,.599,.725,.052)
+        medion(b,.5,.677,.751,.027,WHITE,late)
+        marelli(b,.499,.738,.641,.045,WHITE)
+        bridgestone(b,.5,.827,.512,.073,BLACK,WHITE)
+        # Winged wheel. Unlike the airing slots on the later Force
+        # India, this grey ellipse belongs to the constructor badge.
+        b.oval(.5,.924,.299,.0045,grey)
+        b.oval(.5,.924,.159,.017,grey)
+        b.oval(.5,.924,.129,.014,'#AFB2B4')
+        b.oval(.5,.924,.094,.011,'#687384')
+        pin(b,[(.373,.93),(.641,.919)],WHITE,.0017)
     elif p=='frontEnd':
         b.clear(grey)
         exact(b,.387,.614,.561,.435)
@@ -137,7 +147,20 @@ def spyker(b,p,d,c,l,alt):
         path(b,[(.0,.009),(.419,.039),(.142,.158),(.0,.727)],grey)
     elif p=='frontFlap':
         b.clear(orange)
-        b.rect(0,.0,.188,.522,grey)
+        if late:
+            # Spa. The secondary white lettering at the leading edge is
+            # distinct but too soft in the source to read with confidence.
+            for i in range(41):
+                u=.091+.0188*i
+                if i not in (7,14,24,34):
+                    b.rect(u,.814,u+.014,.859+.005*(i%4),WHITE)
+            for delta in (-.033,.033):
+                x=.469+delta
+                b.oval(x,.387,.049,.156,WHITE)
+                b.oval(x,.387,.031,.127,grey)
+            pin(b,[(.432,.263),(.514,.576)],WHITE,.023)
+        else:
+            b.rect(0,.0,.188,.522,grey)
         return True
     elif p=='rearEnd':
         b.clear(orange)
@@ -196,23 +219,28 @@ def force_india(b,p,d,c,l,alt):
     white,green,orange,ink=c['base'],c['second'],c['accent'],c['dark']
     if p=='pod':
         b.clear(white)
-        path(b,[(.0,.089),((.231,.622),(.581,.04),(.737,.006)),(1,-.04),(1,.171),
-                ((.745,.179),(.483,.363),(.354,.423)),(.077,.401)],orange)
-        path(b,[(.0,.0),(.5,.018),(.738,.0),
-                ((.523,.0),(.199,.539),(.0,.0))],green)
-        mackay(b,.713,.539,.344,.501)
-        bridgestone(b,.284,.672,.103,.071,ink)
-        letter(b,'zapak.com',.386,.676,.113,.063,'bold',ink)
-        b.oval(.463,.676,.014,.053,'#F5BB28')
+        # The orange stripe rolls over the shoulder and widens to carry
+        # Gitanjali. Its aft point meets the outer strip of the deck.
+        path(b,[(.091,.623),((.36,.525),(.477,.278),(.689,.298)),
+                ((.846,.291),(.953,.451),(1,.459)),(1,0),(.091,0)],orange)
+        letter(b,'G I T A N J A L I',.836,.159,.229,.099,'serif',ink)
+        letter(b,'L I F E S T Y L E',side(b,.836,-.059),.237,.109,.032,'serif',ink)
+        mackay(b,.697,.589,.394,.477)
+        bridgestone(b,.269,.672,.094,.069,ink)
+        letter(b,'zapak.com',.389,.676,.105,.061,'bold',ink)
+        b.oval(.478,.676,.014,.053,'#F5BB28')
         letter(b,'AIRBUS    EADS',.335,.787,.184,.059,'bold',ink)
         pin(b,[(.011,.888),(.756,.913),(.99,.901)],orange,.014)
     elif p=='deck':
         b.clear(white)
-        path(b,[(0,.0),((.414,.963),(.648,.61),(.99,.242)),(1,.704),
-                ((.74,.987),(.462,.936),(.0,.0))],green)
-        path(b,[(.322,.666),((.461,.921),(.774,.803),(.989,.542)),(1,1),
-                ((.562,.937),(.487,.952),(.322,.666))],orange)
-        letter(b,'WHYTE & MACKAY',.812,.681,.191,.051,'serif',ink)
+        path(b,[(.061,.265),((.344,.759),(.697,.181),(.997,.31)),
+                (1,.477),((.636,.258),(.297,.891),(.061,.265))],green)
+        path(b,[(.151,.786),((.481,.696),(.689,.372),(1,.555)),
+                (1,1),(.151,1)],orange)
+        # A separate strip of this chart turns over the leading edge.
+        container(b,.789,.904,.238,.148,'#2A1D29','#AE8C63',.006)
+        letter(b,'ROYAL',.789,.868,.149,.054,'serif',WHITE)
+        letter(b,'CHALLENGE',.789,.933,.219,.056,'serif',WHITE)
     elif p in ('cover','fin'):
         b.clear(white)
         if p=='fin':
@@ -260,14 +288,25 @@ def force_india(b,p,d,c,l,alt):
     elif p=='frontEnd':
         b.clear(white)
         kingfisher(b,.423,.577,.717,.298)
+    elif p=='rearLogo':
+        # Small tricolour on each white upright. The round fasteners
+        # sit at the foot of the removable nose and wing assembly.
+        b.clear(white)
+        path(b,[(.366,.402),((.457,.373),(.635,.384),(.671,.414)),
+                (.532,.441),(.411,.423)],orange)
+        path(b,[(.322,.513),(.389,.437),(.595,.465),(.435,.479)],green)
+        pin(b,[(0,.873),(1,.873)],'#BA9F9C',.007)
+        for x in (.141,.852):
+            b.oval(x,.819,.029,.019,'#77808A')
+            b.oval(x,.819,.017,.011,ink)
     elif p=='frontFlap':
         b.clear(white)
-        kingfisher(b,.438,.461,.617,.342)
+        kingfisher(b,.583,.483,.701,.492)
         return True
     elif p=='frontWing':
         b.clear(white)
-        letter(b,'ICICI',.412,.783,.424,.151,'italic',ink)
-        pin(b,[(.04,.893),(.897,.899)],orange,.026)
+        # The campaign's late Jerez specification has a plain white lip.
+        pin(b,[(.015,.973),(.897,.969)],'#575F64',.023)
     elif p=='rearEnd':
         b.clear(green)
         path(b,[(.0,.507),(.32,.611),(.795,.522),(1,.478),(1,1),(0,1)],white)

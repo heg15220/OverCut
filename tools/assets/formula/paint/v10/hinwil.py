@@ -123,14 +123,15 @@ def prows(b,d,c):
     white,blue,red=c['base'],c['second'],c['accent']
     b.clear(white)
     for coat,e in ((red,.047),(blue,.026),(white,-.007)):
-        drop=.943 if coat==red else .924 if coat==blue else .795
+        drop=.96 if coat==red else .945 if coat==blue else .848
         length=.008 if coat==white else e
-        path(b,[(.11-length,.0),(.143-length,.23),(.264-length,.669),
-                ((.312-length,drop),(.322-length,drop),(.501,drop)),
-                ((.684+length,drop),(.692+length,drop),(.734+length,.669)),
-                (.857+length,.23),(.89+length,.0)],coat)
-    if not early:
-        pin(b,[(.5,.821),(.501,.918)],white,.005)
+        # The return of the U spans most of the flat roof. Its sides
+        # follow the taper of the underlying shell, leaving a white rim.
+        path(b,[(.117-length,.0),(.116-length,.23),(.126-length,.669),
+                ((.149-length,drop),(.161-length,drop),(.5,drop)),
+                ((.839+length,drop),(.851+length,drop),(.874+length,.669)),
+                (.884+length,.23),(.883+length,.0)],coat)
+    pin(b,[(.5,.821),(.501,.945)],white,.0025)
     swiss(b,.5,.136,.623,.087,blue)
     if early:
         intel(b,.5,.297,.543,.089,blue,white)
@@ -141,7 +142,7 @@ def prows(b,d,c):
     b.oval(x,y+.008,.075,.014,white)
     b.oval(x,y+.008,.051,.011,'#009F9C')
     letter(b,'PETRONAS',x,y+.044,.422,.019,'black',blue)
-    bmw(b,.499,.814,.307,.062)
+    bmw(b,.499,.796,.431,.046)
 
 
 def bmw_sauber(b,p,d,c,l,alt):
@@ -162,14 +163,13 @@ def bmw_sauber(b,p,d,c,l,alt):
     elif p in ('frontWing','frontFlap'):
         b.clear(white)
         if p=='frontWing':
-            if early:
-                intel(b,.44,.647,.361,.308,blue,white)
+            intel(b,.462,.763 if early else .739,.402,.211 if early else .269,blue,white)
             pin(b,[(.0,.889),(.349,.87),(.891,.904)],blue,.017)
         else:
             if early:
-                o2(b,.454,.49,.49,.784,blue)
+                o2(b,.582,.493,.445,.712,blue)
             else:
-                swiss(b,.447,.487,.683,.623,blue)
+                swiss(b,.479,.568,.645,.582,blue)
             return True
     elif p=='rearWing':
         b.clear(white if not early else blue)

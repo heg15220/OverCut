@@ -1,0 +1,1897 @@
+{
+  "sketchfab": {
+    "1998-mclaren": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/1998-mclaren-mp413-9d5de03c27ee42f498245e810f87af9c",
+      "chassis": "MP4/13",
+      "riskRipped": null,
+      "observation": "MP4/13. La caja frontal conserva altura y poca curvatura hasta la mitad de la batalla. En el cuarto trasero la cola se abre en diagonal. Útil para acotar la familia de pontón recto de 1998."
+    },
+    "1999-arrows": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/1999-arrows-a20-47fdc5f77e7b4f2591d4156f5181b08a",
+      "chassis": "A20",
+      "riskRipped": true,
+      "observation": "A20. Las dos paredes casi verticales y el escalón junto al radiador son referencias de proporción. Se descarta la escala absoluta de la batalla resultante de la malla, anormalmente corta."
+    },
+    "2000-ferrari": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2000-ferrari-f2000-bb2ef06bdc2f43a189547f42cf77a8a2",
+      "chassis": "F1-2000",
+      "riskRipped": true,
+      "observation": "F1-2000. La sección al 53 % recoge la base y deja los radios superiores más anchos que en el MP4/13. El corte en planta muestra el codo temprano de la cola."
+    },
+    "2001-ferrari": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/ferrari-f2001-dafd84748fa44e49bc2bbe9411b52ac6",
+      "chassis": "F2001",
+      "riskRipped": true,
+      "observation": "F2001. La boca tiene el ángulo inferior exterior recortado y el borde superior prácticamente plano. La repisa gana altura sobre la pared al aproximarse a la mitad de la batalla."
+    },
+    "2002-bar": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2002-bar-004-dc15caec6e864c189749376186a3740f",
+      "chassis": "004",
+      "riskRipped": true,
+      "observation": "004. Talón de toma muy estrecho al 53 % frente a la parte alta, con superficie lateral menos cóncava que el canal interior."
+    },
+    "2002-ferrari": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2002-ferrari-f2002-cf638e7ccd4d42a4bcfdbd4de7eaeddf",
+      "chassis": "F2001B / F2002",
+      "riskRipped": true,
+      "observation": "F2002 en la ficha de la fuente. Unión redondeada al techo, entre el lateral casi recto y la ranura de entrada. La salida superior al 24 % no sirve para la versión B del F2001."
+    },
+    "2002-jaguar": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2002-jaguar-r3-c092255c5031416e82b6f6c3ef79c2b1",
+      "chassis": "R3 / R3B",
+      "riskRipped": true,
+      "observation": "R3 en la ficha de la fuente. Toma contenida y alta en la sección frontal. La planta exterior y el extremo de la repisa se contrastan con fotos del R3B."
+    },
+    "2002-jordan": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2002-jordan-ej12-bce93554b3dd46ed9e80b79d299d10b6",
+      "chassis": "EJ12",
+      "riskRipped": true,
+      "observation": "EJ12. La toma se estrecha pronto en la esquina inferior exterior. El escalón superior en la cola apenas modifica la sección recta del radiador."
+    },
+    "2002-mclaren": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2002-mclaren-mp4-17-bf74904934284bbbb5e3c69f1650bdba",
+      "chassis": "MP4-17",
+      "riskRipped": true,
+      "observation": "MP4-17. La tapa sube en el último tercio de la pared. Perfil interior estrecho y más alargado que en el EJ12. Referencia del MP4-17D."
+    },
+    "2002-minardi": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2002-minardi-ps02-05caa6f052f3475793c704ee12b924c8",
+      "chassis": "PS02",
+      "riskRipped": true,
+      "observation": "PS02. La sección central dibuja el radiador como prisma casi regular. Los tramos interrumpidos en la boca impiden medir el radio frontal."
+    },
+    "2002-renault": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2002-renault-r202-cbe7eb771ead4589adc2ff3264275a00",
+      "chassis": "R202",
+      "riskRipped": true,
+      "observation": "R202. Inclinación interior de la boca y caída suave hacia la superficie frontal. Se descarta su escala absoluta y se comparan las relaciones entre secciones."
+    },
+    "2002-sauber": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2002-sauber-c21-1c441316437d43e3b9a4f1b65c0e1547",
+      "chassis": "C21",
+      "riskRipped": true,
+      "observation": "C21. Ligera inclinación de la pared, ancha zona superior, toma casi vertical en el lado interior. El reborde inferior cambia poco entre el 53 y el 60 %."
+    },
+    "2002-toyota": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2002-toyota-tf102-bc7a8682038c46c8adc975f38d3da0d2",
+      "chassis": "TF102",
+      "riskRipped": true,
+      "observation": "TF102. El techo se mantiene casi horizontal al 42 % de batalla. El lateral exterior apenas se retrae bajo el radiador. Referencia temporal del TF103."
+    },
+    "2002-williams": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2002-williams-fw24-126f423e5bda4361b274bc9e974e5770",
+      "chassis": "FW24",
+      "riskRipped": true,
+      "observation": "FW24. Frente de entrada con esquina superior exterior pequeña y contorno casi rectangular. El hombro termina en una zona plana relativamente larga."
+    },
+    "2003-renault": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2003-renault-r23-bfc4b8cb1422443b8ea76a9fb172bd49",
+      "chassis": "R23 / R23B",
+      "riskRipped": null,
+      "observation": "R23 de la fuente. Los cortes intermedios contienen planos diagonales interiores que se excluyen al estimar la piel del R23B. La abertura se acorta de abajo hacia arriba."
+    },
+    "2004-ferrari": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2004-ferrari-f2004-827e64acecba4f008759ae30a5bfeecc",
+      "chassis": "F2004",
+      "riskRipped": true,
+      "observation": "F2004. Convexidad continua sobre la cintura y zona inferior retraída en la sección al 53 %. Se observa la transición oblicua bajo la toma como antecedente del F2004M."
+    },
+    "2004-mclaren": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2004-mclaren-mp419-0bd6ab9a9e284de5b103a34be3fff371",
+      "chassis": "MP4-19 / MP4-19B",
+      "riskRipped": true,
+      "observation": "MP4-19. Se aprecia el doble contorno exterior en la zona de la toma. El redondeo del hombro y la inclinación interna de la abertura se usan solo como guía para el 19B."
+    },
+    "2004-renault": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2004-renault-r24-e2e0866d169f4a19bc0feea7d963f301",
+      "chassis": "R24 / R24B",
+      "riskRipped": null,
+      "observation": "R24. La concavidad precede a la abertura y llega a su máximo por delante de la mitad de la batalla. La parte baja remata en la plataforma. Contraste del R24B."
+    },
+    "2005-bar": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2005-bar-007-271096708f244c5eba56f7a3c53fe375",
+      "chassis": "006",
+      "riskRipped": true,
+      "observation": "007 en la URL de origen, aunque la etiqueta local dice 006. El hombro convexo y la inclinación del lateral solo aportan un límite de comparación con la familia BAR."
+    },
+    "2005-ferrari": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2005-ferrari-f2005-630908b3713e4dde818d5af3e43ebda4",
+      "chassis": "F2004M / F2005",
+      "riskRipped": true,
+      "observation": "F2005. La curva de la pared entra y vuelve hacia fuera antes del fondo. La repisa alta y la galería del radiador se separan ya por detrás de la mitad de la batalla."
+    },
+    "2005-jordan": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2005-jordan-ej15-42587147465547eeba3a80d0fd21d459",
+      "chassis": "EJ15 / EJ15B",
+      "riskRipped": true,
+      "observation": "EJ15. Perfil de entrada recto por el interior y oblicuo por el exterior. Se distingue el reborde suspendido del cuerpo principal. El EJ15B se ajusta con fotos de pista."
+    },
+    "2005-mclaren": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2005-mclaren-mp4-20-95e5c4c4fc8542bcb98e6b33ecf6c2f2",
+      "chassis": "MP4-20",
+      "riskRipped": true,
+      "observation": "MP4-20. Socavado muy profundo a la mitad de la batalla y toma alta de flanco exterior inclinado. El borde superior se curva más en la parte delantera."
+    },
+    "2005-minardi": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2005-minardi-ps05-d3ff4f90affc49eb92ab0b456bf62c77",
+      "chassis": "PS04B / PS05",
+      "riskRipped": true,
+      "observation": "PS05 en la URL. Pinzamiento bajo y anguloso, apertura diagonal. Se evita trasladar esta solución al PS04B, cuyo panel lateral de comienzo de año es mucho más recto."
+    },
+    "2005-renault": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2005-renault-r25-0d58fe125f5b41a2b8482576723120c4",
+      "chassis": "R25",
+      "riskRipped": true,
+      "observation": "R25. Cuello más estrecho en la zona inferior del conducto y curva de retorno al fondo nítida. Se distingue el cambio de actitud de la piel hacia atrás."
+    },
+    "2005-sauber": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2005-sauber-c24-2422962ebf87496b8497ab19789a88e0",
+      "chassis": "C24",
+      "riskRipped": true,
+      "observation": "C24. Sección angular por debajo del radiador y techo plano que se separa de la pared superior. El borde delantero forma un voladizo corto."
+    },
+    "2005-toyota": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2005-toyota-tf105-ec338073ad854a639636f2e6b8b75698",
+      "chassis": "TF105 / TF105B",
+      "riskRipped": true,
+      "observation": "TF105. Toma alta con piso interno que remonta antes que el lateral exterior. Se contrasta la forma de la base con la versión B y se toma de la pista su aletín propio."
+    },
+    "2005-williams": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2005-williams-fw27-4dae6d39b2854884b14b1cfcb2708fbf",
+      "chassis": "FW27",
+      "riskRipped": true,
+      "observation": "FW27. La garganta se estrecha al pie del radiador. El borde de la tapa llega con muy poca pendiente antes de la curvatura hacia el lateral."
+    },
+    "2006-ferrari": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2006-ferrari-f2006-03caa91b72504f9c975b12c1944ebeb2",
+      "chassis": "248 F1",
+      "riskRipped": true,
+      "observation": "248 F1. La toma se afina hacia abajo, con el borde exterior mucho más oblicuo que el interior. El segundo pliegue de la pared se ve a partir de media batalla."
+    },
+    "2006-honda": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-honda-ra106-f6b9ce724c054b93af6e8acaede6aadf",
+      "chassis": "RA106",
+      "riskRipped": true,
+      "observation": "RA106. El capó enlaza con la pared a través de un radio grande. El labio exterior cierra deprisa la boca, cuyo lateral interno se conserva vertical."
+    },
+    "2006-mclaren": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2006-mclaren-mp421-131a0c6ec09743aba9e5b2abf80c83ba",
+      "chassis": "MP4-21",
+      "riskRipped": true,
+      "observation": "MP4-21. La parte alta sobresale y la baja entra con decisión. En la sección al 57 % se aprecia el ascenso del borde inferior antes de la punta."
+    },
+    "2006-midland": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2006-midland-m16-ce46bed4535149febd5d7ebb042a4681",
+      "chassis": "M16",
+      "riskRipped": true,
+      "observation": "M16. La parte central de la pared es más vertical que en los V8 de McLaren y Renault. Los cortes delanteros muestran un repliegue en el talón de la toma."
+    },
+    "2006-red-bull": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2006-redbull-rb2-7832bf9ea39d44c296d5c14bbf85759c",
+      "chassis": "RB2",
+      "riskRipped": true,
+      "observation": "RB2. La cara inferior marcada del pontón se separa del plano horizontal al acercarse a la abertura. La garganta interior es angulosa y se estrecha en ambas extremidades."
+    },
+    "2006-renault": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2006-renault-r26-23a73ec3a9234017b393362fc58b6c10",
+      "chassis": "R26",
+      "riskRipped": true,
+      "observation": "R26. El conducto en forma de erre se distingue ya al 53 %. El tramo recto inferior separa el gancho de la curvatura del fondo. Referencia anterior al R27."
+    },
+    "2006-super-aguri": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2006-super-aguri-sa06-c1de968c94ce4a8296c77874c6625725",
+      "chassis": "SA05 / SA06",
+      "riskRipped": true,
+      "observation": "SA06 según la dirección de la fuente. Toma estrecha y alargada, flanco con poco retranqueo. Contrastada con la configuración del SA05 y su origen Arrows."
+    },
+    "2006-toro-rosso": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2006-scuderia-toro-rosso-str1-4b244d24f9b447598917597a6178eb34",
+      "chassis": "STR1",
+      "riskRipped": true,
+      "observation": "STR1. Alto por detrás del medio de la batalla y flanco relativamente lleno en la zona del radiador. Abertura casi rectangular con pie ascendente."
+    },
+    "2006-toyota": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2006-toyota-tf106-f7364bc4c6a848ba8b3c56a8b1a0e30d",
+      "chassis": "TF106 / TF106B",
+      "riskRipped": true,
+      "observation": "TF106. Hombro con radio mayor que el del M16, ancho exterior sostenido hasta el talón. Se comparan la embocadura de la versión B y la salida de las branquias."
+    },
+    "2006-williams": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2006-williams-fw28-9a92ae63616b41019b0059a428d8f6f5",
+      "chassis": "FW28",
+      "riskRipped": true,
+      "observation": "FW28. Toma recortada con base diagonal y pared inferior muy retirada. Se observa el vuelo del hombro ya al 48 %. Útil para la familia de V8 de Grove."
+    },
+    "2007-ferrari": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2007-e2e1ba3963f44ded852fe7cf146d7fba",
+      "chassis": "F2007",
+      "riskRipped": true,
+      "observation": "F2007 según el catálogo, con dirección de la ficha sin denominación de chasis. Pared exterior curva, repliegue sobre la plataforma, garganta alta y pequeña."
+    },
+    "2008-bmw-sauber": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-bmw-sauber-f108-5bf3feb19ea24856af8deae8789c088e",
+      "chassis": "F1.08",
+      "riskRipped": true,
+      "observation": "F1.08. Recorte ascendente del suelo de admisión con cintura muy marcada por delante de la mitad de la batalla. El ala lateral se separa de la pared inferior."
+    },
+    "2008-ferrari": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-ferrari-f2008-0476bd73b8d84e0e99d5197140bc22d6",
+      "chassis": "F2008",
+      "riskRipped": true,
+      "observation": "F2008. Lateral continuo en la zona del radiador con curvatura suave y perfil que se contrae deprisa bajo la boca. Se reconoce la pared exterior separada frente a la toma."
+    },
+    "2008-force-india": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-force-india-vjm01-2827f7db24474ee9ae9a1c10286efc0a",
+      "chassis": "VJM01",
+      "riskRipped": true,
+      "observation": "VJM01. Mucho menos retranqueo bajo el radiador que en el F2008. La planta conserva anchura al avanzar y la contracción de la base se limita a la parte delantera."
+    },
+    "2008-honda": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-honda-ra108-4c33e6f7501041cc99f19c2447732403",
+      "chassis": "RA108",
+      "riskRipped": true,
+      "observation": "RA108. Toma baja y extensa con un giro marcado en su extremo. El flanco se repliega hacia dentro y se abre junto al suelo."
+    },
+    "2008-mclaren": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-mclaren-mp423-bf1096b47dab4cefaedb46006125670e",
+      "chassis": "MP4-23",
+      "riskRipped": true,
+      "observation": "MP4-23. El estrechamiento bajo el canal aparece ya en la mitad posterior. Entrada de escasa altura al 60 % y cornisa superior volada."
+    },
+    "2008-red-bull": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-redbull-rb3-29d106867882476da70c3d9164f1bdb3",
+      "chassis": "RB4",
+      "riskRipped": true,
+      "observation": "En la URL se lee 2008 RB3 y en el catálogo, RB4. Silueta de toma en erre muy parecida a la del STR3. Se usa solo para comprobar la familia y nunca para fechar la especificación."
+    },
+    "2008-renault": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-renault-r28-ce19a4094d7c4003ba7adeee79ea0900",
+      "chassis": "R28",
+      "riskRipped": true,
+      "observation": "R28. Voladizo alto y rama vertical estrecha en el interior del canal. La base cambia de anchura muy rápidamente cerca de la cara frontal."
+    },
+    "2008-super-aguri": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-super-aguri-sa08-6a2c798d6fc44b57893c04dc74922111",
+      "chassis": "SA08",
+      "riskRipped": true,
+      "observation": "SA08. Arranque más lleno que en el RA108 cerca del centro. Abertura comparativamente recta en su lado interior con cambio de radio en el extremo inferior."
+    },
+    "2008-toro-rosso": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-toro-rosso-str3-35f64cdaf8cd48b78ae7e0beb41814af",
+      "chassis": "STR2B / STR3",
+      "riskRipped": true,
+      "observation": "STR3 en la dirección publicada. Boca de rama curvada, hombro redondeado y vuelta del pie. La aleta del STR2B se toma de fotos del inicio del año."
+    },
+    "2008-williams": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2008-williams-fw30-cc94e533747e4edbb4a5b698a9fc25e2",
+      "chassis": "FW30",
+      "riskRipped": true,
+      "observation": "FW30. Zona de toma casi plana por encima. Ascenso diagonal de la base hacia el exterior. Se identifica una arista inferior más viva que la del Honda."
+    },
+    "2009-bmw-sauber": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2009-bmw-sauber-f109-8a9b80a1a2544537b8917049dc1aa7f5",
+      "chassis": "F1.09",
+      "riskRipped": true,
+      "observation": "F1.09. La restricción del radio no impide un flanco casi vertical en el primer tercio. El conducto afina progresivamente su base hacia el frente."
+    },
+    "2009-brawn": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2009-brawn-gp-4c02d48be0104a79b657e732890e6d54",
+      "chassis": "BGP 001",
+      "riskRipped": true,
+      "observation": "BGP 001. Voladizo alto y pronunciado, boca interior alargada por arriba y base en curva continua. Contraste con los otros V8 del reglamento limpio."
+    },
+    "2009-ferrari": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2009-ferrari-f60-d16c0497b3f548cd89d1d5d8eb544c60",
+      "chassis": "F60",
+      "riskRipped": true,
+      "observation": "F60. Las secciones próximas a la abertura muestran un cambio progresivo entre el hombro abombado y la falda curva, con la boca interior retraída."
+    },
+    "2009-renault": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2009-renault-r29-0986bda764f04e3b8c8597186b07cda9",
+      "chassis": "R29",
+      "riskRipped": true,
+      "observation": "R29. Persiste la rama inferior de la toma en forma de erre. Se ve el borde exterior muy redondeado, con una base que vuelve hacia fuera antes del fondo."
+    },
+    "2009-toro-rosso": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2009-toro-rosso-str4-4f26608bbee54724ac05bd917c7a400f",
+      "chassis": "STR4",
+      "riskRipped": true,
+      "observation": "STR4. La pared exterior se estrecha al pie del conducto por detrás del voladizo. Se contrasta el recorte de la garganta con el del Red Bull de la misma época."
+    }
+  },
+  "chassis": {
+    "1998-arrows-a19": {
+      "comparison": [
+        "1998-mclaren"
+      ],
+      "technical": "Entrada baja con labio claro junto a Parmalat. El panel negro anterior sube casi al nivel del hombro. La cámara oblicua limita la medición del borde interior.",
+      "profile": "76cb107a7e589ebcbc1c",
+      "images": [
+        {"id":"76cb107a7e589ebcbc1c","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_001","sha256":"fa48e07144d1da55"},
+        {"id":"03528ea7c667521b3185","view":["top","front"],"source":"https://www.motorsport.com/f1/news/why-vettel-visited-former-f1-driver-diniz-farm-in-brazil/6773082/","sha256":"6c72c86d1d82cba6"},
+        {"id":"9b6c03cdb439c38e17e6","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_003","sha256":"0114cfe67d20535e"},
+        {"id":"64ddab08c46202c4ace9","view":["top","rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-diniz-arrows-a19-during-the-monaco-gp-at-monte-foto-jornal%C3%ADstica/2231892631","sha256":"3657f17737f05e4b"},
+        {"id":"0ef2dc5a4503d86c0b92","view":["top","cockpit"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-diniz-arrows-a19-during-the-monaco-gp-at-monte-foto-jornal%C3%ADstica/2231892715","sha256":"9f199f90074fded0"},
+        {"id":"06ab77852116483e961a","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-diniz-arrows-a19-during-the-spanish-gp-at-foto-jornal%C3%ADstica/2231891730","sha256":"a7ac51c081b358de"}
+      ]
+    },
+    "1998-benetton-b198": {
+      "comparison": [
+        "1998-mclaren"
+      ],
+      "technical": "Sección alta con esquinas cortas y boca de techo casi horizontal. Conservo el gran deflector blanco y el plano estrecho delante de la rueda.",
+      "profile": "d1e423004662719b879c",
+      "images": [
+        {"id":"d1e423004662719b879c","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_004","sha256":"f958b25ac7fbde77"},
+        {"id":"b56745ca920513789022","view":["front"],"source":"https://www.f1authentics.com/products/official-b198-benetton-1998-running-race-car","sha256":"19fb7b6a9871ca3c"},
+        {"id":"5af79420c6d0da4dbc8e","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_005","sha256":"3d99abba4ce0985a"},
+        {"id":"2f5d8fe30dd57fce30db","view":["rear3q"],"source":"https://www.roadandtrack.com/car-culture/classic-cars/a26908244/benetton-v10-f1-car-for-sale/","sha256":"500d9e35241e9a2d"},
+        {"id":"972796b88f4617c8cadf","view":["top","detail"],"source":"https://espirituracer.com/curiosidades/1998-benetton-b198-a-la-venta/","sha256":"af7a0c466440a2ea"},
+        {"id":"2b032cd2198c9093493d","view":["rear","top"],"source":"https://espirituracer.com/curiosidades/1998-benetton-b198-a-la-venta/","sha256":"04e528ce97e6373c"}
+      ]
+    },
+    "1998-ferrari-f300": {
+      "comparison": [
+        "1998-mclaren"
+      ],
+      "technical": "Configuración con escapes altos salientes y deflector de cola baja, sin las torres de Imola. El ángulo del tubo y la protección térmica son reconstrucciones visuales.",
+      "profile": "4351127b9780ee2304fb",
+      "images": [
+        {"id":"4351127b9780ee2304fb","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_008","sha256":"0e23c6abc49b7720"},
+        {"id":"a63dece904c59a9071fb","view":["front"],"source":"https://commons.wikimedia.org/wiki/File:1998_F1_car_Ferrari_F300_Goodwood_2009.jpg","sha256":"77237be3b5580de7"},
+        {"id":"a59bb59a7bf9b043db4a","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_011","sha256":"01535afea3c3a296"},
+        {"id":"3745eab3c8d4f0805e80","view":["rear3q"],"source":"https://carmica.ru/f/ferarri/formula/ferrari-f300-1998","sha256":"3144e63924522ed9"},
+        {"id":"4a4136d9f92c8d0b629a","view":["top","cockpit"],"source":"https://es.motor1.com/news/614102/ferrari-f1-schumacher-subasta-venta/","sha256":"2763fdfb27af7286"},
+        {"id":"0259dbe52a2769445eb9","view":["rear"],"source":"https://carmica.ru/f/ferarri/formula/ferrari-f300-1998","sha256":"4b2351c1e7b1c922"}
+      ]
+    },
+    "1998-jordan-198": {
+      "comparison": [
+        "1998-mclaren"
+      ],
+      "technical": "Torres de principios de temporada y doble soporte, toma de borde redondeado y aleta baja sobre el fondo. El interior de los montantes se estima a partir de la vista frontal.",
+      "profile": "b9bfd3ef420ec9c083d2",
+      "images": [
+        {"id":"b9bfd3ef420ec9c083d2","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_012","sha256":"de639147f72c6513"},
+        {"id":"973a3e6b7e74a7268b5d","view":["front"],"source":"https://www.motorpasion.com/formula1/gran-premio-belgica-1998-eddie-jordan-y-su-gran-dia","sha256":"89b2ee66d8103c38"},
+        {"id":"feba1bb969bb5b4485e8","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_013","sha256":"c5fa2154a94349d4"},
+        {"id":"c114a0ec8309289a57ae","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Dhill98es.jpg","sha256":"7aae12679b12a742"},
+        {"id":"0deb4f2684e398508300","view":["top","front3q"],"source":"https://commons.wikimedia.org/wiki/File:Jordan_198_front-left_Donington_Grand_Prix_Collection.jpg","sha256":"9cdd2fbd58f3bd32"},
+        {"id":"bb4350948ca3b7e46d9b","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ralf-schumacher-jordan-mugen-honda-198-grand-prix-of-foto-jornal%C3%ADstica/941852664","sha256":"64739d699063d450"}
+      ]
+    },
+    "1998-minardi-m198": {
+      "comparison": [
+        "1998-mclaren"
+      ],
+      "technical": "Abertura relativamente estrecha y flanco continuo hasta el cuello posterior. La foto lateral no justifica un alerón adicional delante del neumático.",
+      "profile": "449583b11be0276a20ea",
+      "images": [
+        {"id":"449583b11be0276a20ea","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_019","sha256":"c2fd91012063b6d3"},
+        {"id":"d3b4abc6af5e515b5169","view":["front"],"source":"https://www.speedweek.com/a/formel-1/esteban-tuero-vermeintliches-minardi-wunderkind-geht","sha256":"7d1b6bc3a410ca21"},
+        {"id":"5ba957a7cdf8f732fb08","view":["front3q"],"source":"https://www.formulapassion.it/automoto/classiche/una-minardi-m198-in-vendita-a-530mila-euro","sha256":"4de6329246c0b838"},
+        {"id":"5d000c4752de017cbb6c","view":["rear3q","detail"],"source":"https://tn.com.ar/autos/novedades/2021/08/24/se-vende-uno-de-los-formula-1-que-participo-del-ultimo-gran-premio-de-argentina/","sha256":"f6fa420ad2db37a4"},
+        {"id":"d517d21a5a797eaa7b20","view":["top","front3q"],"source":"https://commons.wikimedia.org/wiki/File:Minardi_M198_2025-09-06_Italian_Grand_Prix_mod.jpg","sha256":"9b97da0287b2440a"},
+        {"id":"6959104d3a5d4fb9b344","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/esteban-tuero-minardi-m198-ford-does-a-burnout-foto-jornal%C3%ADstica/2160091301","sha256":"227fdb3afb142c3f"}
+      ]
+    },
+    "1998-prost-ap01": {
+      "comparison": [
+        "1998-mclaren"
+      ],
+      "technical": "Torre azul y perfil principal sobre un poste. Toma ancha de borde superior recto y esquina cerrada. La distancia entre torre y carenado se estima en tres cuartos.",
+      "profile": "4f21f663c4a7dd298438",
+      "images": [
+        {"id":"4f21f663c4a7dd298438","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_022","sha256":"8932b479f589e90d"},
+        {"id":"2dadee0c4d1132962d4c","view":["front"],"source":"https://www.carjager.com/blog/article/prost-grand-prix-chronique-dune-chute-annoncee.html","sha256":"5230d92a6db3e37e"},
+        {"id":"a6e24f16bdeebe1baef8","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_023","sha256":"6130cdc5e06956ec"},
+        {"id":"ff46cc0837bb6e7abb6e","view":["top","rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Prost_AP01_(31457991535).jpg","sha256":"b95ea78c5c974e07"},
+        {"id":"ff16fb7ced58e4c2775f","view":["rear"],"source":"https://www.f1-photo.com/Photo/Trulli_1998_Brazil_01_PHC.jpg/Search:Team:Prost%20Year:1998/p4x20","sha256":"718a869a876a8d77"},
+        {"id":"90a052bf72c8e5cd64e4","view":["cockpit","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_026","sha256":"438441ae2c0d689f"}
+      ]
+    },
+    "1998-sauber-c17": {
+      "comparison": [
+        "1998-mclaren"
+      ],
+      "technical": "El azul y el turquesa delimitan los soportes altos. Labio inferior elevado hacia fuera, pequeño alerón posterior con extremo oblicuo y placa anterior baja en su talón.",
+      "profile": "e6d10af0342838ec1b13",
+      "images": [
+        {"id":"e6d10af0342838ec1b13","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_028","sha256":"778037b21f85e271"},
+        {"id":"d642b4c1e4333968d3b0","view":["front"],"source":"https://commons.wikimedia.org/wiki/File%3ASauber_C17-1998.jpg","sha256":"e43a2bcb414fbb04"},
+        {"id":"d889abd7ab30ec93f73f","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_029","sha256":"3889d2ebe163cee4"},
+        {"id":"77ecaa7980f4bce01a9e","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Johnny_Herbert_Sauber_C17-Petronas_(12095973306).jpg","sha256":"d130a2ff409b5b78"},
+        {"id":"c01d40d98d01fb73acd0","view":["top","front3q"],"source":"https://commons.wikimedia.org/wiki/File:Sauber_C17.jpg","sha256":"f17850aa1fd1154b"},
+        {"id":"3cb6be75d164fa2d22e0","view":["rear"],"source":"https://www.salracing.com/f1-cars-for-sale/2025/1/1998-sauber-c17-04","sha256":"0af0055072d427af"}
+      ]
+    },
+    "1998-stewart-sf02": {
+      "comparison": [
+        "1998-mclaren"
+      ],
+      "technical": "Entrada angosta en altura cerca del borde exterior y base casi recta. El panel anterior remonta desde muy abajo, con el extremo posterior junto a la esquina del pontón.",
+      "profile": "724816399c66c4c173c1",
+      "images": [
+        {"id":"724816399c66c4c173c1","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_032","sha256":"8afd74cd5f4e42ca"},
+        {"id":"f28abd867adc8d6a1923","view":["front","detail"],"source":"https://commons.wikimedia.org/wiki/File:Stewart_SF02_4.jpg","sha256":"183037aa2b3abd90"},
+        {"id":"985bca3236094ac7f948","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_033","sha256":"a6f67322e041c972"},
+        {"id":"983008aec37022d736b7","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Barrichello-StewartSF02-98es.jpg","sha256":"c1a0ee175e769db6"},
+        {"id":"fad502063417a99ba207","view":["top","cockpit"],"source":"https://www.pinterest.com/pin/217650594471823827/","sha256":"52a1669dd6e0712f"},
+        {"id":"1eeff440ac8982744e29","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Barrichello98es.jpg","sha256":"043639814a598aa1"}
+      ]
+    },
+    "1998-tyrrell-026": {
+      "comparison": [
+        "1998-mclaren"
+      ],
+      "technical": "Torre blanca en voladizo y deflector grande con techo casi horizontal. La boca del radiador tiene poca flecha y un canto superior alto.",
+      "profile": "450fbecdaa03bdd5d28f",
+      "images": [
+        {"id":"6f610f6e4a5af1442bbb","view":["side"],"source":"https://commons.wikimedia.org/wiki/File:Tyrrell_026_Goodwood_1998.jpg","sha256":"1059ad21a143edbe"},
+        {"id":"13974af25f62fb516dcb","view":["front"],"source":"https://www.motorsport.com/driver/ricardo-rosset/1261/","sha256":"650901a5cc594c50"},
+        {"id":"ac48d5131f3955735802","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_037","sha256":"201c54ba0a6e3391"},
+        {"id":"a0e0354cdb067ed18f3c","view":["rear3q"],"source":"https://thejudge13.com/2017/02/17/1998-tyrrell-026-remembering-the-old-days/","sha256":"66b205aaa16ec200"},
+        {"id":"95b7022dfa4f4e46eecf","view":["top","cockpit"],"source":"https://exclusivecarregistry.com/details/tyrrell/026/90832","sha256":"dca9b8a597677e48"},
+        {"id":"6202147d3d05c266df64","view":["rear"],"source":"https://www.f1-photo.com/Photo/Takagi_1998_Argentina_01_PHC.jpg/Search:Team:Tyrrell%20Year:1998/p2x20","sha256":"474638d750b921d2"},
+        {"id":"450fbecdaa03bdd5d28f","view":["side"],"source":"https://commons.wikimedia.org/wiki/File%3ATyrrell_026_Goodwood_1998.jpg","sha256":"a9b3f54d1283580f"}
+      ]
+    },
+    "1998-williams-fw20": {
+      "comparison": [
+        "1998-mclaren"
+      ],
+      "technical": "Curvas amplias en el labio, borde inferior con caída hacia el monocasco y perfil corto delante de la rueda. La cara interior del conducto queda oculta.",
+      "profile": "d77cbe5aadac1688d252",
+      "images": [
+        {"id":"d77cbe5aadac1688d252","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_042","sha256":"027a479efbea1552"},
+        {"id":"317c6827756c18235ce1","view":["front"],"source":"https://www.carthrottle.com/news/disastrous-defense-1998-williams-fw20-mecachrome","sha256":"044f29498e9932ae"},
+        {"id":"de8a9847271910972ee3","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_043","sha256":"5d3751be10a97e0b"},
+        {"id":"b82a5df52ee9013596cb","view":["rear3q"],"source":"https://rmsothebys.com/auctions/pa25/lots/r0005-1998-williams-fw20/","sha256":"e6af192d5a262b96"},
+        {"id":"94c235d59e4df8bc0324","view":["top"],"source":"https://www.the-race.com/formula-1/why-i-hated-the-1998-f1-season/","sha256":"98ba372282b23a6e"},
+        {"id":"92c242d491d9ad764887","view":["rear"],"source":"https://rmsothebys.com/auctions/pa25/lots/r0005-1998-williams-fw20/","sha256":"ad8c195d4c7440f5"}
+      ]
+    },
+    "1999-bar-01": {
+      "comparison": [
+        "1999-arrows",
+        "1998-mclaren"
+      ],
+      "technical": "Decoro asimétrico 555 y Lucky Strike sobre el mismo volumen. Deflector con talón bajo y toma más baja en el extremo exterior.",
+      "profile": "c179e7b92ee030e711a8",
+      "images": [
+        {"id":"c179e7b92ee030e711a8","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_005","sha256":"1b209b1faf6d6712"},
+        {"id":"e836a7f0e03718ddccc5","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_009","sha256":"2631aa4d112ee8c0"},
+        {"id":"8a422bd8533b4896f5b8","view":["front3q"],"source":"https://fr.motorsport.com/f1/news/retro-1999-flop-ecurie-bar/4324802/","sha256":"dcdce0be8d9239d1"},
+        {"id":"42f5803136b0fa028023","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_010","sha256":"5d2932dc709e4363"},
+        {"id":"3c96fa11633e9ceafee7","view":["top"],"source":"https://www.goodwood.com/grr/f1/the-14-weirdest-motorsport-liveries-of-all-time/","sha256":"2ef18e142191b1d4"},
+        {"id":"15532759ca6236c36a2e","view":["cockpit","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_006","sha256":"a205748f999dd471"}
+      ]
+    },
+    "1999-benetton-b199": {
+      "comparison": [
+        "1999-arrows",
+        "1998-mclaren"
+      ],
+      "technical": "Deflector de base verde y remate ascendente hacia atrás. La arista de la entrada se mantiene próxima al plano frontal y sube ligeramente hacia fuera.",
+      "profile": "bb8150f980df172d7058",
+      "images": [
+        {"id":"bb8150f980df172d7058","view":["side"],"source":"https://commons.wikimedia.org/wiki/File:Giancarlo_Fisichella_1999_Canada.jpg","sha256":"0a5a9e9b3bd344f0"},
+        {"id":"8eee34733bff76f03d8f","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_014","sha256":"3cb7ee3ce369f129"},
+        {"id":"06dbdb6ba44125f6d963","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_012","sha256":"d6e0d299f1fcbc70"},
+        {"id":"db2f7caaeffbbb899dda","view":["top","front3q"],"source":"https://exclusivecarregistry.com/model/benetton/b199","sha256":"aec271fba8979b01"},
+        {"id":"76b993dfc82b08920380","view":["top","rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/giancarlo-fisichella-benetton-b199-playlife-during-foto-jornal%C3%ADstica/2231891410","sha256":"0a8011930c7090fd"},
+        {"id":"78cac99b519f4ef8b9b7","view":["cockpit","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_011","sha256":"2b0ed049a91e6b54"}
+      ]
+    },
+    "1999-ferrari-f399": {
+      "comparison": [
+        "1999-arrows",
+        "1998-mclaren"
+      ],
+      "technical": "Escape encastrado con chapa de borde redondeado, boca trasera en sombra y ala previa al neumático. Profundidad del rebaje estimada en la vista posterior.",
+      "profile": "88baaadad7c8acc172e5",
+      "images": [
+        {"id":"88baaadad7c8acc172e5","view":["side"],"source":"https://commons.wikimedia.org/wiki/File:Mika_Salo_1999_Monza.jpg","sha256":"3f600fb9c47b786f"},
+        {"id":"29fc257534baa54b6a36","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_016","sha256":"ad4ef3652cf8fc35"},
+        {"id":"2b623fb28659c63b10b7","view":["front3q"],"source":"https://en.wikipedia.org/wiki/Formula_One_sponsorship_liveries","sha256":"e4ef0a7af065eceb"},
+        {"id":"829b0a820896abfc5a4c","view":["rear3q"],"source":"https://uk.pinterest.com/pin/ferrari-f399-v10-de-1999-michael-schumacher-eddi-irvine-mika-salo--602215781444564949/","sha256":"7a6c6344d24950db"},
+        {"id":"a5962c0281332a268704","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_018","sha256":"893afed85f5160d6"},
+        {"id":"fc8d6f521765102d0c8f","view":["rear","detail"],"source":"https://us.f1authentics.com/products/official-ferrari-f399-1999-span-formula-1-show-car-span","sha256":"2edbc3d677fbbf3a"}
+      ]
+    },
+    "1999-jordan-199": {
+      "comparison": [
+        "1999-arrows",
+        "1998-mclaren"
+      ],
+      "technical": "El frente queda abierto entre rueda y toma, sin la pantalla alta. Labio curvo con barrido moderado y perfil de cola corto.",
+      "profile": "b4ad54c775a9fba6dae6",
+      "images": [
+        {"id":"6101720bc97027f97d1d","view":["side","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_023","sha256":"9893146fefc5bf51"},
+        {"id":"3e3806f9ba3bdf3ddb4d","view":["front"],"source":"https://www.motorsportmagazine.com/archive/article/november-2004/83/yellow-fever/","sha256":"32d0dfc918e0a4af"},
+        {"id":"8029162bc10849077ae5","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_020","sha256":"df58e6df16c8ab21"},
+        {"id":"b4ad54c775a9fba6dae6","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_021","sha256":"a412f5945f79142f"},
+        {"id":"e685c41f21fa6e9c1bb2","view":["top","front3q"],"source":"https://commons.wikimedia.org/wiki/File:Heinz-Harald_Frentzen_1999_Canada.jpg","sha256":"b4c561fc16601452"},
+        {"id":"7436753846a9bc026cab","view":["rear"],"source":"https://www.f1-photo.com/Photo/Frentzen_1999_Austria_02_PHC.jpg/Search:Team:Jordan%20Year:1999/p3x20","sha256":"e3ee8a07d4fe18e0"}
+      ]
+    },
+    "1999-mclaren-mp4-14": {
+      "comparison": [
+        "1999-arrows",
+        "1998-mclaren"
+      ],
+      "technical": "Costados estrechos y labio inferior que remonta hacia la esquina exterior. Deflector grande con línea superior arqueada y pequeño plano junto al eje posterior.",
+      "profile": "d46e70373ce9fa07011f",
+      "images": [
+        {"id":"d46e70373ce9fa07011f","view":["side"],"source":"https://www.motorsport.com/f1/news/formula-one-mclaren-cars-photos-gallery/4330910/","sha256":"e8d2b7c3fb216c96"},
+        {"id":"a5f34b2b97325772efe5","view":["front"],"source":"https://exclusivecarregistry.com/details/mclaren/mp414/86891","sha256":"c667d82d0ffee63a"},
+        {"id":"ad86bafcdf3df16197d9","view":["front3q"],"source":"https://www.pinterest.com/pin/569635052841955126/","sha256":"8909217daa54371b"},
+        {"id":"cbe7de9f1eafb395068a","view":["rear3q"],"source":"https://us.f1authentics.com/products/official-1999-mclaren-mp4-14-show-car","sha256":"c3b1f08b2b10ab56"},
+        {"id":"a4dfef53795848ce0706","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_026","sha256":"4609bbf50911c5cf"},
+        {"id":"c22816b15cf4550e44aa","view":["rear"],"source":"https://www.joemacari.com/stock/1999-mclaren-f1-mp4-14-show-car/10002538","sha256":"d9ee11120734e6f8"}
+      ]
+    },
+    "1999-minardi-m01": {
+      "comparison": [
+        "1999-arrows",
+        "1998-mclaren"
+      ],
+      "technical": "Boca estrecha y alta con retorno del labio inferior. La separación azul y plata ayuda a localizar la curvatura del hombro. El túnel interior se estima.",
+      "profile": "3fe4cc3219efe31af3eb",
+      "images": [
+        {"id":"3fe4cc3219efe31af3eb","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_031","sha256":"2d4ee7b96db20a52"},
+        {"id":"76faf197be674447e978","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/luca-badoer-minardi-m01-ford-during-the-monaco-gp-at-foto-jornal%C3%ADstica/2231890072","sha256":"0fc28c402bf00774"},
+        {"id":"9d229482abb363e9f7fa","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_028","sha256":"c0333dfc2803e959"},
+        {"id":"f156ffac046b5fc35e29","view":["rear3q"],"source":"https://tn.com.ar/autos/novedades/2021/08/24/se-vende-uno-de-los-formula-1-que-participo-del-ultimo-gran-premio-de-argentina/","sha256":"24b1c5d39697997a"},
+        {"id":"39238bfc8d95ba0e2cee","view":["top","front3q"],"source":"https://www.the-race.com/formula-1/we-rank-every-minardi-f1-driver/","sha256":"f3ef52668ada50ce"},
+        {"id":"c0a3a14040ba5f9b9115","view":["rear"],"source":"https://www.f1-photo.com/Photo/Gene_1999_Malaysia_01_PHC.jpg/Search:Team:Minardi%20Year:1999/p2x20","sha256":"c030f5e57a207a6a"}
+      ]
+    },
+    "1999-prost-ap02": {
+      "comparison": [
+        "1999-arrows",
+        "1998-mclaren"
+      ],
+      "technical": "Rebaje térmico y tubos hundidos en el dorso azul. Boca más barrida y de radio mayor que en el AP01. Extremo exterior de la toma visto en tres cuartos.",
+      "profile": "7fe6c3a4e160ad8aee0a",
+      "images": [
+        {"id":"7fe6c3a4e160ad8aee0a","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_035","sha256":"6254d239b4b07167"},
+        {"id":"bcf6c1c1abc166328428","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_034","sha256":"858b0b1216a224ba"},
+        {"id":"6e661c63ee6d2b07313b","view":["front3q"],"source":"https://commons.wikimedia.org/wiki/File:Jarno_Trulli_1999_Canada.jpg","sha256":"ad3a88c3a42d905b"},
+        {"id":"520c3882e04f58f4d582","view":["rear3q"],"source":"https://rmsothebys.com/auctions/mc24/lots/r0099-1999-prost-ap02/","sha256":"05e83142fdfc478e"},
+        {"id":"58e93919b356554982f6","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_033","sha256":"51e4fa520738e12a"},
+        {"id":"36dba289c7551f1fb8e7","view":["rear"],"source":"https://rmsothebys.com/auctions/jg21/lots/r0070-1999-prost-ap02-formula-1/","sha256":"57bc18f423228151"}
+      ]
+    },
+    "1999-sauber-c18": {
+      "comparison": [
+        "1999-arrows",
+        "1998-mclaren"
+      ],
+      "technical": "Labio curvado con escalón entre el extremo interior y el exterior. Se conserva el contorno del deflector trazado sobre el perfil y la aleta posterior independiente.",
+      "profile": "c349d30548b09eb356a1",
+      "images": [
+        {"id":"d9a88ddf46a17e369f25","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_036","sha256":"b28885a12811e45a"},
+        {"id":"4f72a8d8f695dabe657a","view":["front"],"source":"https://commons.wikimedia.org/wiki/File:Sauber_C18-1999.jpg","sha256":"75275e61550a1826"},
+        {"id":"a5a3df20efeae84abec8","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_037","sha256":"fea00dd8ad020745"},
+        {"id":"44f654266d9f79c011f5","view":["rear3q"],"source":"https://auta5p.eu/lang/en/katalog/auto.php?idf=Sauber-C18-Pertonas-F1-25593","sha256":"1fdb283a716e77c3"},
+        {"id":"0611edcf69cfb1debdad","view":["top"],"source":"https://auta5p.eu/lang/en/katalog/auto.php?idf=Sauber-C18-Pertonas-F1-25593","sha256":"672f5867582c9d6e"},
+        {"id":"c4f6b5d0f85652283fb5","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/marshals-and-medical-personnel-attend-to-jean-alesi-foto-jornal%C3%ADstica/2159390598","sha256":"e0fc70157acedec2"},
+        {"id":"c349d30548b09eb356a1","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_040","sha256":"2b91d98e343d60cf"}
+      ]
+    },
+    "1999-stewart-sf3": {
+      "comparison": [
+        "1999-arrows",
+        "1998-mclaren"
+      ],
+      "technical": "El panel MCI asciende con rapidez desde el talón bajo. Entrada ancha de arista próxima a la horizontal, con pie de poca curvatura.",
+      "profile": "c5ca3163e1039d8bbdd6",
+      "images": [
+        {"id":"c5ca3163e1039d8bbdd6","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_041","sha256":"d0c469aa8dda990f"},
+        {"id":"0580042633b663164468","view":["front"],"source":"https://exclusivecarregistry.com/details/stewart/sf3/86999","sha256":"6b9ab699d4bb14e1"},
+        {"id":"6440122e9c08b311ce7c","view":["top","front3q"],"source":"https://www.historyracingpedia.com/drivers/rubens-barrichello.html","sha256":"efe2891f58ba7717"},
+        {"id":"53e09f4b0af01045ebe3","view":["rear3q"],"source":"https://www.f1-photo.com/Photo/Herbert_1999_Japan_01_PHC.jpg/Search:Team:Stewart%20Year:1999/p20x20","sha256":"b5d28563856715e0"},
+        {"id":"d307b62eb60889c5ba8c","view":["rear"],"source":"https://www.formula1.com/en/latest/article/oral-history-the-inside-story-of-stewart-gps-fairytale-99-victory.2lCDkxrUBfEdyFprakzrJy","sha256":"9b56592ee7e1a684"},
+        {"id":"d1658a4c4dea45f381af","view":["cockpit","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_042","sha256":"8cefd5d5cc6324ac"}
+      ]
+    },
+    "1999-williams-fw21": {
+      "comparison": [
+        "1999-arrows",
+        "1998-mclaren"
+      ],
+      "technical": "La cola azul oscuro se estrecha detrás de la cara lateral. Se aprecia una toma barrida y una aleta corta antes de la rueda.",
+      "profile": "f8feb7fae97239ef42f7",
+      "images": [
+        {"id":"f8feb7fae97239ef42f7","view":["side"],"source":"https://www.reddit.com/r/formula1/comments/a9nnh5/ralf_schumacher_williams_fw21/","sha256":"b4fa7687ebcf1b42"},
+        {"id":"030817e445ea3cfa8639","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_049","sha256":"3440b7aaf408d0c2"},
+        {"id":"4ce8130b9e3bf80fcdb0","view":["front3q"],"source":"https://commons.wikimedia.org/wiki/File:Alex_Zanardi_1999_Canada.jpg","sha256":"3dd0b2f6e2ae5301"},
+        {"id":"97462485f703c1b3951d","view":["rear3q"],"source":"https://www.classicdriver.com/en/car/williams/fw21/1999/902104","sha256":"264dc34fa0963710"},
+        {"id":"7a55708062f5b2a5f75f","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_045","sha256":"b91844b78ba2c82e"},
+        {"id":"289de96e195214dc4265","view":["rear"],"source":"https://www.rnrclassics.be/nl/wagens/27259-1999-williams-supertec-renault-fw21-formula-1","sha256":"74b0485a66555e9e"}
+      ]
+    },
+    "2000-arrows-a21": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "El borde naranja marca un hombro bajo casi recto. El negro del panel delantero de Eurobet sube por delante de la boca, con un zapato corto y arista superior curva.",
+      "profile": "3362b8853f6399766d36",
+      "images": [
+        {"id":"3362b8853f6399766d36","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_002","sha256":"96705fb11cb3161b"},
+        {"id":"a4e5d0ca62f07d487b98","view":["front"],"source":"https://rmsothebys.com/auctions/lf19/lots/r0053-2000-arrows-a21/","sha256":"57ea55693a175ae1"},
+        {"id":"ec53f45b038e88b0ddf6","view":["front3q"],"source":"https://www.gpfans.com/nl/f1-nieuws/65640/arrows-bolide-jos-verstappen-in-de-verkoop/","sha256":"bb4963e31c73cd89"},
+        {"id":"94620d670b7c1dabb228","view":["rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-arrows-a21-supertec-and-heinz-harald-foto-jornal%C3%ADstica/2232115081","sha256":"47ad0c6af59c967d"},
+        {"id":"2023c132ae431117f24c","view":["top","front3q"],"source":"https://commons.wikimedia.org/wiki/File:Pedro_de_la_Rosa_2000_Belgian.jpg","sha256":"31549c54721f022e"},
+        {"id":"a9a629740b9ef6a24970","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/an-arrows-a21-supertec-lays-some-more-rubber-on-top-foto-jornal%C3%ADstica/2232115340","sha256":"099cf1f1633098bd"}
+      ]
+    },
+    "2000-bar-002": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "Abertura alta, labio blanco muy cuadrado y pequeño talón en el panel World Online. Bajo la aleta posterior hay una repisa separada, con espacio entre el plano y la repisa.",
+      "profile": "25eb4aaf349c2d116037",
+      "images": [
+        {"id":"3925f18268eb992968ed","view":["side"],"source":"https://global.honda/jp/F1/machine/2000_BARHonda002/","sha256":"47fc9f9a82c962e5"},
+        {"id":"1d200cdbb3aa7ecf3d67","view":["front"],"source":"https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/477021","sha256":"bc09a30b1f8dc662"},
+        {"id":"adef2436f7dd4e0258a4","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1","sha256":"8375335f75cdb23d"},
+        {"id":"7b059b9da04d9fb35469","view":["rear3q"],"source":"https://www.ne.jp/asahi/cyber/pit/sab_2000-2/photo_2000_zonta01.htm","sha256":"6dc2eae92d7278bd"},
+        {"id":"afb047821d1ff703a375","view":["top","front3q"],"source":"https://commons.wikimedia.org/wiki/File:Jacques_Villeneuve_2000_Belgium.jpg","sha256":"85242d18170b7ea8"},
+        {"id":"92c0df7a6f85d8de52c2","view":["rear"],"source":"https://www.f1-photo.com/Photo/Villeneuve_2000_France_02_PHC.jpg/Search:Team:BAR%20Year:2000/p9x20","sha256":"fc71a61f61ab29e4"},
+        {"id":"25eb4aaf349c2d116037","view":["side"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/formula-one-testing-jerez-spain-5th-december-2000-foto-jornal%C3%ADstica/2201717829","sha256":"10f711a423bf904e"}
+      ]
+    },
+    "2000-benetton-b200": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "La línea bajo Marconi deja una larga pared lateral casi vertical. La transición superior se redondea hacia la cintura. El plano trasero lleva una placa exterior triangular.",
+      "profile": "f24a24c400050a86079e",
+      "images": [
+        {"id":"2227992c9fe7af7056a0","view":["side"],"source":"https://www.formula1.it/scuderia/223/-mild-seven-benetton-playlife","sha256":"3397152d1a20fe8c"},
+        {"id":"9df725d80fd07f33a14c","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/alexander-wurz-of-austria-drives-the-mild-seven-foto-jornal%C3%ADstica/1035560702","sha256":"85b4467821e2cbc2"},
+        {"id":"b7e936d7a0a727b57d7f","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_013","sha256":"bb9cdca37577959c"},
+        {"id":"1b5a1d107d166dbba7ee","view":["rear3q"],"source":"https://www.racecarsdirect.com/Advert/Details/120766/2000-benetton-b200-formula-1","sha256":"078b4a5bdc7a98db"},
+        {"id":"63f4f8551a474a4ece28","view":["top","detail"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-benetton-team-with-the-damaged-car-of-giancarlo-foto-jornal%C3%ADstica/2232116709","sha256":"2311a30668944f6b"},
+        {"id":"dc29d8012d5788bb92e7","view":["rear","detail"],"source":"https://f1-photo.com/Photo/Fisichella_2000_Monaco_01_PHC.jpg/Search%3AGiancarlo%20Fisichella/p52x16","sha256":"20a312128e3a247f"},
+        {"id":"f24a24c400050a86079e","view":["side"],"source":"https://commons.wikimedia.org/wiki/File:Benetton_F1_2000.jpg","sha256":"df2048b225598993"}
+      ]
+    },
+    "2000-jaguar-r1": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "La línea verde sobre HSBC se redondea mucho alrededor de la toma. El panel Beck’s asciende desde el pie de la entrada, dejando a la vista el suelo del radiador.",
+      "profile": "dd306c1e7aa512e2fdb8",
+      "images": [
+        {"id":"1aaf4b4a2fe9991bb941","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_020","sha256":"2591f3a98ee916ca"},
+        {"id":"0cbb8a85fb1144de9cf6","view":["front"],"source":"https://fr.motorsport.com/f1/news/retro-jaguar-racing-aventure-f1/10559449/","sha256":"6e9c41b2457fcea1"},
+        {"id":"7528fae3deaa69b7b457","view":["top","front3q"],"source":"https://www.the-race.com/formula-1/the-short-term-pain-alphatauris-60-windtunnel-move-may-cause/","sha256":"aa790bb5b11d35c6"},
+        {"id":"ea4dcfb7ecdd94cbecc8","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File:2000_Jaguar_R1_3.0_Rear.jpg","sha256":"96482c4bcf805269"},
+        {"id":"df0af646a0d45017552f","view":["top","rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/monaco-grand-prix-monte-carlo-monaco-1-4-june-2000-foto-jornal%C3%ADstica/2229339534","sha256":"a8c116bf46922c93"},
+        {"id":"e954051f6cdff4d6312f","view":["detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_019","sha256":"5e166e969b573628"},
+        {"id":"dd306c1e7aa512e2fdb8","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_021","sha256":"c77b661a9cd4e808"}
+      ]
+    },
+    "2000-jordan-ej10": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "El lateral amarillo del EJ10 remata en la aleta impresa y una repisa a ras del costado. La toma se reconoce por el borde superior casi horizontal y el deflector alto ausente.",
+      "profile": "e349a9f2da0595cfec51",
+      "images": [
+        {"id":"e349a9f2da0595cfec51","view":["side"],"source":"https://officinacaira.com/inventory/jordan-ej10-04","sha256":"ad9da6ef4fb65ff7"},
+        {"id":"aa896702cefa7a727f8a","view":["front"],"source":"https://www.officinacaira.com/inventory/jordan-ej10-04","sha256":"0b5605d146636ed8"},
+        {"id":"af79b365ea5efe853822","view":["front3q"],"source":"https://www.carandclassic.com/make-an-offer/2000-jordan-ej10-chassis-04-driven-by-jarno-trulli-4XwW2n","sha256":"4cafcf7975cc6270"},
+        {"id":"364d94aed94c3ca8a261","view":["rear3q"],"source":"https://officinacaira.com/inventory/jordan-ej10-04","sha256":"24ed6e2bb12f7fe2"},
+        {"id":"753ef7329bfdd7814edd","view":["top","front3q"],"source":"https://exclusivecarregistry.com/details/jordan/ej10/98000","sha256":"a07ab77f7527f3e6"},
+        {"id":"ba249300f5e820e32549","view":["rear"],"source":"https://officinacaira.com/inventory/jordan-ej10-04","sha256":"8c22fd0764dece2c"},
+        {"id":"7f2da1848122affd4b17","view":["side"],"source":"https://commons.wikimedia.org/wiki/File:Frentzen_French_GP_Grid_2000.jpg","sha256":"aee3c12d3d4a4938"}
+      ]
+    },
+    "2000-jordan-ej10b": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "La vista oblicua del EJ10B permite ver un labio más largo y un costado ancho bajo el símbolo de correos. La repisa y la placa trasera se ajustan por separado del EJ10 inicial.",
+      "profile": "f3df528f881f18860d3e",
+      "images": [
+        {"id":"f3df528f881f18860d3e","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_024","sha256":"40e209c2f04b460f"},
+        {"id":"fe81c6295542183a4053","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-from-italy-driving-the-benson-and-foto-jornal%C3%ADstica/2275823642","sha256":"c2899424830cb828"},
+        {"id":"e57f1bed44f904f731b8","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_023","sha256":"3ba10044e8204b08"},
+        {"id":"364d94aed94c3ca8a261","view":["rear3q"],"source":"https://officinacaira.com/inventory/jordan-ej10-04","sha256":"24ed6e2bb12f7fe2"},
+        {"id":"f34fbddd332be97c5b9a","view":["top","front3q"],"source":"https://commons.wikimedia.org/wiki/File:Heinz-Harald_Frentzen_2000_Belgium.jpg","sha256":"b51f6c9f125a1c2d"},
+        {"id":"ba249300f5e820e32549","view":["rear"],"source":"https://officinacaira.com/inventory/jordan-ej10-04","sha256":"8c22fd0764dece2c"},
+        {"id":"3d89c4bf20e65ffd3f6f","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-of-italy-driving-the-benson-and-hedges-foto-jornal%C3%ADstica/1396249595","sha256":"5e859b784e724b57"}
+      ]
+    },
+    "2000-mclaren-mp4-15": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "La vista alta del MP4-15 muestra una salida de refrigeración negra, raseada y de boca oblicua sobre el labio exterior. Se distingue de los escapes inferiores y de la aleta McLaren más atrás.",
+      "profile": "711607d759d991c73b85",
+      "images": [
+        {"id":"118977ca3d579e2947a7","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_031","sha256":"ae2e2f656d027591"},
+        {"id":"8c5e07e2aba06862a7fa","view":["front"],"source":"https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/614784","sha256":"b45f08ac8ea32f75"},
+        {"id":"9c74d20d9d49861ed3fc","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_029","sha256":"8e781648dbb96833"},
+        {"id":"033b70b8a4d660e693d0","view":["rear3q"],"source":"https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/477182","sha256":"1b2bc575439c47a7"},
+        {"id":"5bbf895dc8381eea2fc0","view":["top"],"source":"https://www.joemacari.com/stock/mclaren-mp415a/10005222","sha256":"8fb26b7b949ae4d3"},
+        {"id":"5c24252c5c1bfa5f67ea","view":["rear"],"source":"https://www.joemacari.com/stock/mclaren-mp415a/10005222","sha256":"f529bbd3171ddaee"},
+        {"id":"711607d759d991c73b85","view":["side"],"source":"https://www.mclaren.com/racing/heritage/formula-1/cars/2000-formula-1-mclaren-mp4-15/","sha256":"bcf835a24f82ce4d"}
+      ]
+    },
+    "2000-minardi-m02": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "La toma cenital de boxes muestra un hueco alargado y claro en el escudo térmico. El labio exterior del pontón gira bajo la banda de cuadros. Hay un plano amarillo corto antes de la rueda.",
+      "profile": "aae5c63c78893c2c37dd",
+      "images": [
+        {"id":"aae5c63c78893c2c37dd","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_033","sha256":"052643612b7dc75d"},
+        {"id":"06410ca65e28c48ff667","view":["front"],"source":"https://x.com/CrystalRacing/status/1673555756657033216","sha256":"d49a0970e5448210"},
+        {"id":"1cc038a48055d5fc0505","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_036","sha256":"ae6b41b1b6f79752"},
+        {"id":"7ada07de481f8eb0b003","view":["rear3q","rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/german-grand-prix-hockenheim-germany-28-30-july-2000-foto-jornal%C3%ADstica/2230367082","sha256":"dc84baa9d8437a0f"},
+        {"id":"dd1db91dca5fecaf60b6","view":["top"],"source":"https://www.formulawebmagazine.com/f1team/227/telefnica-minardi-fondmetal","sha256":"bd9e6e8eb7bb65bc"},
+        {"id":"c78f7bad128cc0b433b2","view":["cockpit","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_032","sha256":"f59fff6211b58150"}
+      ]
+    },
+    "2000-prost-ap03": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "La vista posterior alta del AP03 define un rebaje con borde metálico ancho, salida en sombra y radio delantero corto. Cuerpo de hombro más horizontal que en el AP02.",
+      "profile": "4936ada8a9c008dfbda6",
+      "images": [
+        {"id":"4936ada8a9c008dfbda6","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_038","sha256":"e06e0ab24e44f7b8"},
+        {"id":"f35ee9fae412546d7917","view":["front"],"source":"https://lat.motorsport.com/f1/news/prost-equipo-f1-cierre-historia/10570022/","sha256":"283574cc063ee774"},
+        {"id":"c2b77d1f084aeeb76ee3","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_037","sha256":"8480fcd5ae87c819"},
+        {"id":"bbfb9d2c76be14074a05","view":["top","rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Prost_AP03_-_%C3%89chappements_sur%C3%A9lev%C3%A9s_-_R%C3%A9tromobile_2025.jpg","sha256":"5ec94d30791a7189"},
+        {"id":"1733373341881524a23a","view":["rear"],"source":"https://www.f1-photo.com/Photo/Heidfeld_2000_Austria_01_PHC.jpg/Search:Team:Prost%20Year:2000/p8x20","sha256":"90d889e491f9052c"},
+        {"id":"c225d263596d332b5ff8","view":["detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_039","sha256":"f8ebcd0f9f13869d"}
+      ]
+    },
+    "2000-sauber-c19": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "En planta la transición azul a turquesa se estrecha detrás de la cabina y conserva una cara ancha delante. Toma baja y barrida junto al deflector Parmalat.",
+      "profile": "32b601c68271dec4df69",
+      "images": [
+        {"id":"32b601c68271dec4df69","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_042","sha256":"79dc9d506b77e47f"},
+        {"id":"4d22e4f0e273046f252e","view":["front"],"source":"https://commons.wikimedia.org/wiki/File:Sauber_C19-2000.jpg","sha256":"83fcaf63ee5205fa"},
+        {"id":"6f0eb983ba2ec6c1eeb7","view":["front3q"],"source":"https://www.pinterest.com/pin/440649144769963597/","sha256":"46dc0d8be4146a7e"},
+        {"id":"e8d8afacfa60fc627c61","view":["rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-diniz-sauber-c19-petronas-during-the-belgian-foto-jornal%C3%ADstica/2232116853","sha256":"6a4408dfed879c28"},
+        {"id":"2bb055c9dcb446f3465a","view":["top"],"source":"https://www.pinterest.com/pin/440649144769906093/","sha256":"a6df86ba692f0ab2"},
+        {"id":"8833014ce643851ecf17","view":["rear"],"source":"https://www.salracing.com/f1-cars-for-sale/2025/1/2000-sauber-c19-07","sha256":"de0705b10dd5b980"}
+      ]
+    },
+    "2000-williams-fw22": {
+      "comparison": [
+        "2000-ferrari"
+      ],
+      "technical": "La transición blanca sobre Compaq dibuja un hombro casi continuo hasta la aleta. La toma frontal tiene esquinas cortas, cara poco barrida y zócalo estrecho junto al verde Castrol.",
+      "profile": "fe6dc2da153518cfd30b",
+      "images": [
+        {"id":"fe6dc2da153518cfd30b","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_049","sha256":"c75c339fe7e235c4"},
+        {"id":"92715e71cea7fffadf39","view":["front"],"source":"https://www.bmw-m.com/en/topics/magazine-article-pool/legendaere-rennwagen-bmw-m.html","sha256":"8240dc1539f3982c"},
+        {"id":"f1a9ba14ef9cbe48bc41","view":["front3q"],"source":"https://commons.wikimedia.org/wiki/File:2000_Williams_FW22_SCD24.jpg","sha256":"b590651138900f65"},
+        {"id":"032ccc6e1e041d86d698","view":["rear3q"],"source":"https://www.pinterest.com/pin/440649144769977581/","sha256":"27d5b0445856ab2e"},
+        {"id":"00666c120b467e24c927","view":["top","rear3q"],"source":"https://www.pinterest.com/pin/bmwwilliams-fw22-formula-one-car-2000--364228688588806077/","sha256":"71acf50c1d7fc681"},
+        {"id":"b674b6e6016ba69ea764","view":["cockpit","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_048","sha256":"3c99313d00ad6998"}
+      ]
+    },
+    "2001-arrows-a22": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "La toma desde arriba localiza un óvalo metálico dentro de la franja oscura y una repisa muy larga. Se aproxima la inclinación del plano alto a partir del perfil, donde se ve su soporte fino.",
+      "profile": "bf15d327b1e376245844",
+      "images": [
+        {"id":"bf15d327b1e376245844","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_002","sha256":"c16f9b2d286fa575"},
+        {"id":"a50b25c771a8b3d064fe","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_001","sha256":"7e12ee9830354c0b"},
+        {"id":"636e8fe2e9aeee9b3147","view":["front3q"],"source":"https://commons.wikimedia.org/wiki/File:Hockenheim_Classics_001_Arrows_F1.jpg","sha256":"5f4ac31e66230a3e"},
+        {"id":"1bb0ea658054368b730a","view":["rear3q"],"source":"https://www.officinacaira.com/inventory/arrows-a22-03","sha256":"b2afb0234731b813"},
+        {"id":"0499bd7ed67ec30b6daf","view":["top","cockpit"],"source":"https://www.autosport.com/f1/news/autosport-podcast-ranking-the-top-10-arrows-f1-drivers/10352291/","sha256":"9312a4cd156638e5"},
+        {"id":"eee586cd5f594bca326e","view":["rear","detail"],"source":"https://www.racecarsdirect.com/Advert/Details/147683/f1-arrows-a22-no-8-and-no3","sha256":"c969f0185bb39147"}
+      ]
+    },
+    "2001-bar-003": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "La foto cenital de la primera especificación muestra la cola blanca cerrada, con el tubo por debajo, una repisa y una segunda pala redondeada en T junto al texto Lucky Strike. Honda describe el paso a la salida alta en España.",
+      "profile": "e55f4f38d0d76089491f",
+      "images": [
+        {"id":"e55f4f38d0d76089491f","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_008","sha256":"e557151fdfdd337c"},
+        {"id":"ce9a31e2b8bd67f5b210","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_009","sha256":"2d801741e2be4909"},
+        {"id":"aa86bda4e6c698848d9b","view":["front3q"],"source":"https://commons.wikimedia.org/wiki/File:005_2A_(8968624845).jpg","sha256":"04e5760e72783fce"},
+        {"id":"a38398a16a05805f265d","view":["rear3q"],"source":"https://www.fedef1.com/teams/bar2001.html","sha256":"658ceab916cb6e36"},
+        {"id":"6155f9f9b1583ad44141","view":["top"],"source":"https://www.autosport.com/f1/news/archive-why-bars-first-podium-wasnt-a-turning-point-for-villeneuve/6504921/","sha256":"b5ca0605a4473ad9"},
+        {"id":"0dfaf9f6073bde3f1a45","view":["rear"],"source":"https://www.f1-photo.com/Photo/Villeneuve_2001_England_02_PHC.jpg/Search:Team:BAR%20Year:2001/p14x20","sha256":"ed04b15cb89834ee"}
+      ]
+    },
+    "2001-benetton-b201": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "La foto en tres cuartos pone el escape en un cajeado estrecho y oscuro bajo Renault Sport. La repisa celeste de canto ancho gira hacia arriba junto a la rueda. El pie del panel se afila hacia atrás.",
+      "profile": "27bd1c084b26d49746e5",
+      "images": [
+        {"id":"27bd1c084b26d49746e5","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_014","sha256":"736b6d261362c1df"},
+        {"id":"3d27854ffd7d1a64e511","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_012","sha256":"55c580148a9ef99d"},
+        {"id":"0be3a103ad3b36975e35","view":["top","front3q"],"source":"https://fr.motorsport.com/f1/news/jour-benetton-derniere-monoplace-histoire-2001/4332930/","sha256":"cfb7056708b73b27"},
+        {"id":"5b215db6bf518f04f20b","view":["rear3q"],"source":"https://exclusivecarregistry.com/model/benetton/b201","sha256":"49423f3b4acf8048"},
+        {"id":"8eb4853ad3c59a4273c4","view":["rear"],"source":"https://www.f1-photo.com/Photo/Button_2001_England_01_PHC.jpg/Search:Team:Benetton%20Year:2001/p1x20","sha256":"29d1433c58c7d04d"},
+        {"id":"dea7a8e54aae4fbe3174","view":["cockpit","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_013","sha256":"2489185fe46994d6"}
+      ]
+    },
+    "2001-jaguar-r2": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "El frontal descubre dos planos verdes elevados en la parte exterior con una ménsula fina. El perfil permite separar la aleta superior del remate de la repisa, que nace muy cerca del borde del hombro.",
+      "profile": "a9f3bcb95b423d88b199",
+      "images": [
+        {"id":"efb9b21f3b37e497fee7","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_026","sha256":"1757fffba6db9b81"},
+        {"id":"1c40fc5bb96ba259045c","view":["front"],"source":"https://commons.wikimedia.org/wiki/File:Jaguar_R2_of_Pedro_de_la_Rosa_at_the_2026_Adelaide_Motorsport_Festival_(028A6819).jpg","sha256":"b365bb97b632a3e7"},
+        {"id":"578e188d00a588fef349","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_025","sha256":"86e256148b63cff3"},
+        {"id":"bb0647ea27e868eac146","view":["rear3q"],"source":"https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/364145","sha256":"6097d0a1565f6371"},
+        {"id":"91b36cd643b027f75ea4","view":["top","front3q"],"source":"https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/356294","sha256":"64c4c2a0dd48933e"},
+        {"id":"99ebc3fd209c443c0507","view":["rear"],"source":"https://www.officinacaira.com/inventory/jaguar-r2-06","sha256":"2916125cacdd47ce"},
+        {"id":"a9f3bcb95b423d88b199","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_028","sha256":"9873467b389ddb7f"}
+      ]
+    },
+    "2001-jordan-ej11": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "La vista posterior muestra tubos muy inclinados hacia atrás, dentro del carenado metálico que continúa la pintura amarilla. El lateral conserva la transición larga hacia la placa impresa y la entrada sin pantalla alta.",
+      "profile": "29340027f5947e3af234",
+      "images": [
+        {"id":"29340027f5947e3af234","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_031","sha256":"04578737ad2dbcb5"},
+        {"id":"078f3108e810200bc558","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_030","sha256":"bbb9f082b6f2f404"},
+        {"id":"0f82a5484565878a93ef","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_033","sha256":"dbb2b67f0fffca8f"},
+        {"id":"bf765a8e8764c5b59c3a","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File:2001_Spanish_Grand_Prix_(8968865341).jpg","sha256":"9c2e23168a4bcb9e"},
+        {"id":"bb89e31d6f200fd6d7d7","view":["top","cockpit"],"source":"https://www.racecarsdirect.com/Advert/Details/107197/formula-one-jordan-ej11-show-car","sha256":"6c3709aa6dbb6dc3"},
+        {"id":"c916d9dda2144a4d0776","view":["rear"],"source":"https://www.racecarsdirect.com/Advert/Details/107197/formula-one-jordan-ej11-show-car","sha256":"a39f55a019d6f06d"}
+      ]
+    },
+    "2001-mclaren-mp4-16": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "La chimenea negra tiene pared casi vertical, pie largo y bisel de salida oblicuo. Se encuentra por fuera del chevrón. La vista superior permite distinguirla de la cubierta plateada y de los escapes inferiores.",
+      "profile": "a747c1d00fe72e857765",
+      "images": [
+        {"id":"a747c1d00fe72e857765","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_036","sha256":"23235697193e4aef"},
+        {"id":"03cb45f15bd96b3902bf","view":["front"],"source":"https://rmsothebys.com/auctions/mu22/lots/r0046-2001-mclaren-mp416/","sha256":"09e3d82ec32dd06b"},
+        {"id":"570a2167e601e8c8af2f","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_038","sha256":"1df366f7f442542f"},
+        {"id":"059f20e72139d6ad3e49","view":["rear3q"],"source":"https://rmsothebys.com/auctions/mu22/lots/r0046-2001-mclaren-mp416/","sha256":"6f5a4ec73322c230"},
+        {"id":"e879bd031a3d27b25a6a","view":["top"],"source":"https://www.autoevolution.com/news/race-winning-2001-mclaren-mp4-16-is-looking-for-a-new-owner-deep-pockets-are-required-203646.html","sha256":"6106b9605ba3eaae"},
+        {"id":"d7cc9046d94498da29ac","view":["rear"],"source":"https://www.f1-photo.com/Photo/Coulthard_2001_Monaco_02_PHC.jpg/Search:Team:McLaren%20Year:2001/p17x20","sha256":"1e373e7323d0c206"}
+      ]
+    },
+    "2001-minardi-ps01": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "El PS01 inicial conserva el labio negro alto con pie bajo. La tapa ventilada por fuera de las bandas blancas se reconstruye con dos persianas discretas. Las vistas de museo se usan como referencia de familia.",
+      "profile": "afada23d2ed3473f4d97",
+      "images": [
+        {"id":"afada23d2ed3473f4d97","view":["side"],"source":"https://www.motor.es/formula-1/temporada-milagrosa-fernando-alonso-minardi-contada-protagonistas-202290173.html","sha256":"5f7724956f5a803d"},
+        {"id":"72842822fb478da381ae","view":["front"],"source":"https://www.autosport.com/f1/news/alonso-showed-championship-credentials-in-first-f1-race-ex-minardi-boss/10447212/","sha256":"043e39cf1cd9c17e"},
+        {"id":"71c6addd71263dcb5ce3","view":["front3q"],"source":"https://soymotor.com/f1/noticias/los-coches-de-fernando-alonso-en-la-formula-1","sha256":"13f626aed24f301b"},
+        {"id":"005e132247ccca33c965","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File%3AMinardi_PS01_rear-left_2017_Museo_Fernando_Alonso.jpg","sha256":"7e8a9e37195bd667"},
+        {"id":"da22681073b08ae25818","view":["top"],"source":"https://www.autosport.com/nascar/news/ex-minardi-f1-driver-tarso-marques-to-make-nascar-cup-debut/8816325/","sha256":"64d44410c37ab7c4"},
+        {"id":"2e6a18ae4d742fe4c452","view":["rear","detail"],"source":"https://commons.wikimedia.org/wiki/File:European_Minardi_F1_PS01_(8969498872).jpg","sha256":"e0974896a78ff109"},
+        {"id":"50865161772a5f433d7b","view":["cockpit","detail"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/tight-cockpit-side-view-of-fernando-alonso-from-foto-jornal%C3%ADstica/2217628489","sha256":"3f5329ff249ab153"}
+      ]
+    },
+    "2001-minardi-ps01b": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "Toma más ancha en la foto frontal del PS01B. Se limita la cota exterior al volumen reglamentario. El techo de la abertura y la aleta posterior se distinguen del coche de Melbourne, con incertidumbre en los conductos tapados.",
+      "profile": "68f9e07403a29ae80fe7",
+      "images": [
+        {"id":"68f9e07403a29ae80fe7","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_042","sha256":"500b6489bed180a8"},
+        {"id":"49fa2ae8791329460bc2","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_044","sha256":"7c8b81d05df903b7"},
+        {"id":"e61de91baf22f662ea7c","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_041","sha256":"469162a6d89c35a1"},
+        {"id":"005e132247ccca33c965","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File%3AMinardi_PS01_rear-left_2017_Museo_Fernando_Alonso.jpg","sha256":"7e8a9e37195bd667"},
+        {"id":"da22681073b08ae25818","view":["top"],"source":"https://www.autosport.com/nascar/news/ex-minardi-f1-driver-tarso-marques-to-make-nascar-cup-debut/8816325/","sha256":"64d44410c37ab7c4"},
+        {"id":"d507c393608923bb217d","view":["rear","top"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/alex-yoong-european-minardi-ps01b-japanese-grand-foto-jornal%C3%ADstica/2176533632","sha256":"3ab3d8fe3bb88c7e"},
+        {"id":"dcc988082254f59207d1","view":["top","front3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/alex-yoong-european-minardi-ps01b-united-states-foto-jornal%C3%ADstica/2176532476","sha256":"2bb534f7c286d6f0"},
+        {"id":"2552e258699036e8aeb2","view":["rear3q"],"source":"https://www.f1-photo.com/Photo/Alonso_2001_Belgium_01_PHC.jpg/Search:Team:Minardi%20Year:2001/p1x20","sha256":"463d576854218107"}
+      ]
+    },
+    "2001-prost-ap04": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "La fotografía posterior muestra dos chimeneas azules redondeadas, separadas de los tubos interiores. La repisa se mantiene baja junto al óvalo Prost. El borde rojo del deflector sube desde el fondo.",
+      "profile": "a968b64097b3d0837c8a",
+      "images": [
+        {"id":"a968b64097b3d0837c8a","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_047","sha256":"6be665633462e67a"},
+        {"id":"cbffe3d72970e8117480","view":["front"],"source":"https://fr.motorsport.com/f1/news/burti-survecu-securite-crash-senna/4332745/","sha256":"15a9893e93b82817"},
+        {"id":"361e45b090055d4bec35","view":["front3q"],"source":"https://commons.wikimedia.org/wiki/File:Jean_Alesi_2001_Canada.jpg","sha256":"635d3860c15b2c53"},
+        {"id":"86c04d9e9b22925afc4b","view":["rear3q"],"source":"https://www.autosport.com/wrc/news/what-could-have-been-the-f1-to-wrc-switch-that-didnt-come-off/10575060/","sha256":"9bb8dafaadf7f6d2"},
+        {"id":"f3d6a4d7ec1cf4a1f2f6","view":["top","rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Jean_Alesi,_Prost_AP04,_Friday_practice_session_(8968562395).jpg","sha256":"b26a2ed0afd01e5b"},
+        {"id":"ad10cd52746aa7bce32b","view":["detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_048","sha256":"f2e28ddacbaf7f2b"}
+      ]
+    },
+    "2001-sauber-c20": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "El cenital fija la posición de las dos aberturas elípticas negras y la diferencia entre el contorno verde y la cintura. El frontal añade la flecha de la boca y la esquina del soporte inferior.",
+      "profile": "f60459d2e9ac86862f73",
+      "images": [
+        {"id":"f60459d2e9ac86862f73","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=2#2001_02_051","sha256":"30075c5a9fe43ef2"},
+        {"id":"4c2833647de649324567","view":["front"],"source":"https://commons.wikimedia.org/wiki/File:Kimi_Raikkonen,_Sauber_Petronas_C20_(8968309513).jpg","sha256":"96ff2a8bd41e3805"},
+        {"id":"1acd59641da01aa7dadc","view":["top","front3q"],"source":"https://www.raceteq.com/articles/2025/02/sergio-rinland-interview-2025","sha256":"2e0626d166fdb10a"},
+        {"id":"89b3cea6591a362afc2b","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Kimi_Raikkonen,_Sauber_Petronas_C20_(8969844988).jpg","sha256":"230d04224816687a"},
+        {"id":"370626a6131262ad1953","view":["top"],"source":"https://www.autosport.com/f1/news/the-twin-keel-car-that-took-sauber-to-new-heights-5113953/5113953/","sha256":"add54e2366692ade"},
+        {"id":"d766762d4836a19e831b","view":["rear"],"source":"https://au.motorsport.com/f1/news/friday-favourite-the-brief-f1-pairing-that-brought-fun-to-sauber/10532284/","sha256":"ade8fbef0ca244c3"}
+      ]
+    },
+    "2001-williams-fw23": {
+      "comparison": [
+        "2001-ferrari",
+        "2000-ferrari"
+      ],
+      "technical": "La aleta en T oscura de la vista posterior se apoya en una base estilizada. La repisa clara bajo ella curva el extremo exterior hacia arriba y deja un canal abierto junto a la rueda. Se estima la profundidad del pie.",
+      "profile": "24ee6295d29921e0aa09",
+      "images": [
+        {"id":"24ee6295d29921e0aa09","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=2#2001_02_056","sha256":"a8a24af029766367"},
+        {"id":"24456732ccf03c8b616f","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2001_02&page=2#2001_02_055","sha256":"c0acf14caa9221be"},
+        {"id":"d7290b140aba2c10081c","view":["front3q"],"source":"https://commons.wikimedia.org/wiki/File:Williams_FW23.jpg","sha256":"52540318317aec23"},
+        {"id":"7f6f25d9a6882bbf72b2","view":["rear3q"],"source":"https://www.officinacaira.com/inventory/williams-fw23-02","sha256":"c4ae601dfc4da915"},
+        {"id":"345d78bb04eb8d5b1d3a","view":["top","rear3q"],"source":"https://commons.wikimedia.org/wiki/File:BMW-Williams_FW23-05_(31713121893).jpg","sha256":"233c08d573181f1c"},
+        {"id":"de876afd2d0dc9c4cd3c","view":["rear"],"source":"https://www.officinacaira.com/inventory/williams-fw23-02","sha256":"f207e06b41ce6d56"}
+      ]
+    },
+    "2002-arrows-a23": {
+      "comparison": [
+        "2002-jordan",
+        "2002-minardi",
+        "2002-renault"
+      ],
+      "technical": "El frontal y la vista trasera identifican un conducto corto con escudo claro y una repisa muy plana. El ala se eleva sobre ella. El ángulo longitudinal del lateral es pronunciado en la referencia, de modo que se admite mayor incertidumbre en su longitud.",
+      "profile": "85354d4d8bfb39b255bf",
+      "images": [
+        {"id":"85354d4d8bfb39b255bf","view":["rear3q","side"],"source":"https://commons.wikimedia.org/wiki/File:Heinz-Harald_Frentzen_2002_French_Gran_Prix.jpg","sha256":"dbdf2995ba9cf042"},
+        {"id":"e0d8046ba8d53680002e","view":["front"],"source":"https://www.pinterest.com/pin/440649144770046953/","sha256":"b03c597537017f3b"},
+        {"id":"26f4890aec7758cb458c","view":["front3q"],"source":"https://www.autosport.com/general/news/2002-french-gp-ii-4969550/4969550/","sha256":"592e1c01dcdb87f7"},
+        {"id":"e31564f5bbe99cfd38a3","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Frentzen_Bernoldi_France_2002.jpg","sha256":"119ae0bfa8dc6a43"},
+        {"id":"933d6945665ad8b44620","view":["top","cockpit"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/enrique-bernoldi-from-brazil-drives-the-orange-foto-jornal%C3%ADstica/1397694857","sha256":"11f693a5d42c0edf"},
+        {"id":"0578be42a71a7943aa0c","view":["rear"],"source":"https://www.f1-photo.com/Photo/Frentzen_2002_Monaco_01_PHC.jpg/Search:Team:Arrows%20Year:2002/p8x20","sha256":"06414029c5b14f83"}
+      ]
+    },
+    "2002-ferrari-f2001b": {
+      "comparison": [
+        "2001-ferrari",
+        "2002-ferrari"
+      ],
+      "technical": "En el F2001B de 2002 el texto Vodafone va sobre el labio, que vira hacia atrás al salir del chasis. El ala en T lleva un montante interior y un tirante exterior fino. Se conserva la protección oscura de la salida de escape.",
+      "profile": "52f570155aadfcc8f0cd",
+      "images": [
+        {"id":"52f570155aadfcc8f0cd","view":["side"],"source":"https://sport.sky.it/formula-1/2023/08/11/f1-ferrari-schumacher-asta","sha256":"c592b89a68dbfd8b"},
+        {"id":"517c878682f8cbb79b2c","view":["front"],"source":"https://www.salracing.com/story/2023/8/the-2001-ferrari-2001b","sha256":"3682be7096677d2c"},
+        {"id":"35dacf93cd8c37b91817","view":["top","front3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ferrari-f2001b-during-the-rm-sothebys-auto-auction-foto-jornal%C3%ADstica/1608507158","sha256":"40b9b26467bfe22b"},
+        {"id":"8ae048ba3d84a75d91e6","view":["rear3q"],"source":"https://www.jeremycliff.com/schumacherf1","sha256":"c92c8bc5ba9d965f"},
+        {"id":"942667c6eadcf08dbb56","view":["top","cockpit"],"source":"https://tn.com.ar/autos/novedades/2023/07/31/una-mitica-ferrari-de-michael-schumacher-sale-a-subasta-y-se-espera-una-puja-multimillonaria/","sha256":"3d9f04553875eef7"},
+        {"id":"947cbfc2ddcc67e90118","view":["rear"],"source":"https://www.motorauthority.com/news/1140481_ferrari-f2001b-f1-race-car-driven-by-michael-schumacher-for-sale","sha256":"91b3f24e8e7d810b"}
+      ]
+    },
+    "2002-jaguar-r3b": {
+      "comparison": [
+        "2002-jaguar",
+        "2002-bar"
+      ],
+      "technical": "La vista tres cuartos corresponde al R3B, con pala de bordes cortos sobre dos apoyos, repisa lateral y panel EDS en la toma. El plano trasero ubica el borde plateado del escape, que no requiere una chimenea alta adosada.",
+      "profile": "619e27c00601e72e4ae3",
+      "images": [
+        {"id":"bea012db9f66a3041014","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2002_04&page=1#2002_04_020","sha256":"9661df0549b29b84"},
+        {"id":"d3a1ba478c0c3df22b48","view":["front"],"source":"https://www.salracing.com/f1-cars-for-sale/2026/1/2002-jaguar-r3-06","sha256":"0ad7e76668cb7744"},
+        {"id":"dcc3854941ae20ec2b65","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2002_04&page=1#2002_04_021","sha256":"d2186f5c43d7955d"},
+        {"id":"5b3e5765c942ce663c34","view":["rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/japanese-grand-prix-suzuka-japan-11-13-october-2002-foto-jornal%C3%ADstica/2229445527","sha256":"59eadbe47c1523ea"},
+        {"id":"c48136afd8856acb1d22","view":["top","front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2002_04&page=1#2002_04_023","sha256":"5434bda3605d5dc4"},
+        {"id":"64017a4922df7083c617","view":["rear"],"source":"https://www.salracing.com/f1-cars-for-sale/2026/1/2002-jaguar-r3-06","sha256":"547478fda4c1a6eb"},
+        {"id":"619e27c00601e72e4ae3","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2002_04&page=1#2002_04_025","sha256":"6472529ada46b409"}
+      ]
+    },
+    "2003-bar-005": {
+      "comparison": [
+        "2002-bar",
+        "2003-renault"
+      ],
+      "technical": "La vista posterior del 005 separa la boca oscura de refrigeración, la aleta blanca alta con perfil de extremo cerrado y la repisa baja. La cubierta de la salida térmica se aproxima al panel desmontable descrito en Melbourne.",
+      "profile": "fa4f1c92e2ae54d7bde0",
+      "images": [
+        {"id":"de52fedce87b37d9554f","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_005","sha256":"ef27f8d966b11f19"},
+        {"id":"76cad8a74f7ac527db3a","view":["front"],"source":"https://f12003season.blogspot.com/2008/04/bar-honda.html","sha256":"da6bd5849311f56d"},
+        {"id":"fcc5d7d2ac5ca278c218","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_004","sha256":"5eb191140b211c2a"},
+        {"id":"e9027b734c58e2d09ed8","view":["rear3q"],"source":"https://response.jp/article/2003/04/18/50426.html","sha256":"a1e3f2ef4d55ded3"},
+        {"id":"3362fc38fc81f123b12a","view":["top","cockpit"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_002","sha256":"fde290d490e49385"},
+        {"id":"ac66941b7d1a8f277fe4","view":["rear"],"source":"https://commons.wikimedia.org/wiki/File:Jacques_Villeneuve,_Jenson_Button_and_Michael_Schumacher_2003_Silverstone.jpg","sha256":"4cb18512b31b07dd"},
+        {"id":"fa4f1c92e2ae54d7bde0","view":["side"],"source":"https://www.autosport.com/general/news/2003-german-gp-sunday-4974947/4974947/","sha256":"f409d36d8901a450"}
+      ]
+    },
+    "2003-ferrari-f2002b": {
+      "comparison": [
+        "2002-ferrari",
+        "2002-sauber"
+      ],
+      "technical": "El F2002B conserva la pala recta con apoyo interior y el distintivo Bridgestone del costado. La parte posterior cae por debajo del conjunto elevado que expulsa juntos el aire caliente y los gases del escape.",
+      "profile": "a96f4ac7d3cb20163e9f",
+      "images": [
+        {"id":"a96f4ac7d3cb20163e9f","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2002_04&page=1","sha256":"76efb39ee6c49333"},
+        {"id":"5413c95b5f8a85e717bd","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/von-brasilien-2003-sao-paulo-rubens-barrichello-bra-foto-jornal%C3%ADstica/52945858","sha256":"73fe8551df0f7169"},
+        {"id":"4495742254e1105a21a7","view":["front3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/rubens-barrichello-from-brazil-drives-the-scuderia-foto-jornal%C3%ADstica/2193251641","sha256":"4c3a3fe28cdec38c"},
+        {"id":"eaec41b084addef37dfd","view":["rear3q"],"source":"https://www.ferrari.com/en-EN/history/garage/2002/f2002","sha256":"e5a6c1680664b82e"},
+        {"id":"55633277a5d414b7c951","view":["top"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/von-malaysia-2003-kuala-lumpur-michael-schumacher-foto-jornal%C3%ADstica/52704467","sha256":"b649d14bd7560262"},
+        {"id":"a86020aec8c5e851b305","view":["rear"],"source":"https://www.autosport.com/general/news/2003-san-marino-gp-friday-4970053/4970053/","sha256":"958542c382e09bc4"}
+      ]
+    },
+    "2003-ferrari-f2003-ga": {
+      "comparison": [
+        "2002-ferrari",
+        "2003-renault"
+      ],
+      "technical": "El F2003-GA tiene el cuello más bajo y recogido y un carenado alto de doble función. Se elige la versión con persianas oblicuas de refrigeración en el hombro. Las fotos de presentación también muestran el panel liso.",
+      "profile": "c5cda94475034bbeb903",
+      "images": [
+        {"id":"28d7cfbf5af2b48a9155","view":["side","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_013","sha256":"c46b40efc8cb4f9f"},
+        {"id":"de81ae87d3b116b953c7","view":["front"],"source":"https://www.salracing.com/story/2022/10/ex-schumacher-2003-ferrari-f2003-ga","sha256":"ff192a1a92f63d49"},
+        {"id":"ae6def61fcdc556611c8","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_009","sha256":"7fe794fab5b5131f"},
+        {"id":"628a8a1b81f15bdd51b9","view":["rear3q"],"source":"https://www.autoevolution.com/news/1487m-for-schumacher-s-f2003-ga-ferrari-is-the-new-auction-world-record-for-f1-cars-203405.html","sha256":"73e396b72fe5be04"},
+        {"id":"01ada8e19ffbda908573","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_021","sha256":"85091b3dcd4c9bd7"},
+        {"id":"7efb85c95843bb5e849c","view":["rear"],"source":"https://www.autoevolution.com/news/1487m-for-schumacher-s-f2003-ga-ferrari-is-the-new-auction-world-record-for-f1-cars-203405.html","sha256":"00801389788b6691"},
+        {"id":"c5cda94475034bbeb903","view":["side"],"source":"https://www.topgear.com/car-news/formula-one/schumachers-ferrari-f2003-f1-car-just-sold-148m","sha256":"0d10d63a5bf1fc8f"}
+      ]
+    },
+    "2003-jaguar-r4": {
+      "comparison": [
+        "2002-jaguar",
+        "2003-renault"
+      ],
+      "technical": "La toma verde muestra Beck’s sobre el borde frontal, un labio redondo en planta y la banda HSBC larga. El ala superior es independiente de la salida de aire trasera, integrada en la repisa.",
+      "profile": "daff9c52ee48942041a0",
+      "images": [
+        {"id":"d236e8a90bcd0d9832dc","view":["side","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_017","sha256":"0dd78710773b8606"},
+        {"id":"2f1a7088ad8c3829fd47","view":["front"],"source":"https://www.autosport.com/general/news/2003-jaguar-launch-4969837/4969837/","sha256":"d7417b082d49265f"},
+        {"id":"621a068dedd7a6787260","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_021","sha256":"24befe2dc1500d88"},
+        {"id":"8cf9181658812eefeba5","view":["top","rear3q"],"source":"https://f12003season.blogspot.com/2008/04/pictures-of-jaguar-f1-team-2003.html","sha256":"7239c31c221242f9"},
+        {"id":"d9236794af3dd757f410","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_028","sha256":"674ba71f60ace257"},
+        {"id":"7d16df8913c2fba032f7","view":["top","rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-jaguar-r4-makes-it-way-down-the-pit-lane-to-foto-jornal%C3%ADstica/2175740","sha256":"508af4d689361c3e"},
+        {"id":"daff9c52ee48942041a0","view":["side"],"source":"https://www.autosport.com/general/news/2003-jaguar-launch-4969837/4969837/","sha256":"ce96465665912643"}
+      ]
+    },
+    "2003-jordan-ej13": {
+      "comparison": [
+        "2002-jordan",
+        "2003-renault"
+      ],
+      "technical": "El detalle lateral del EJ13 enseña el paso libre entre neumático y labio, sin placa grande. Las esquinas superiores son cortas y el piso se curva hacia fuera. Se recoge el rótulo Gametrac de la segunda parte de la temporada.",
+      "profile": "07613b53acc3f08f86db",
+      "images": [
+        {"id":"07613b53acc3f08f86db","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_029","sha256":"d3fe77c60eaede52"},
+        {"id":"2b5c91b9b24450c67200","view":["front"],"source":"https://commons.wikimedia.org/wiki/File:Baumgartner_Zsolt_2003_Monza.jpg","sha256":"25b653a5918ec07f"},
+        {"id":"c4f776f20e058034e659","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_026","sha256":"c33dbfe0789129e2"},
+        {"id":"da7dff3b05df4ae0dbc1","view":["rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Ralph_Firman_2003.JPG","sha256":"2737f3c0b3b4a54f"},
+        {"id":"18c5ab122cd9aa9a5cce","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_038","sha256":"8c450b875fb3e665"},
+        {"id":"cd14812154172ac02fae","view":["rear"],"source":"https://rmsothebys.com/auctions/mc26/lots/n0015-2003-jordan-ej13-show-car/","sha256":"5e28de9f0a12d195"}
+      ]
+    },
+    "2003-mclaren-mp4-17d": {
+      "comparison": [
+        "2002-mclaren",
+        "2003-renault"
+      ],
+      "technical": "Toma plateada con techo curvado y plano negro en T de apoyo doble. El detalle alto sugiere tres ranuras cortas junto a West. Se limita la anchura del MP4-17D a la envolvente pese a la estimación de la ficha.",
+      "profile": "862b8a6583437255a383",
+      "images": [
+        {"id":"f77e27101848e81dc330","view":["side","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_033","sha256":"6ab1795d251234f6"},
+        {"id":"4b45b7357417ce2c6c2f","view":["front"],"source":"https://rmsothebys.com/auctions/sm21/lots/r0014-2002-mclaren-mp417d/","sha256":"9bdc73ddd49bbef8"},
+        {"id":"7d81afc9d558ef9e61d5","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_032","sha256":"72dff08822dcf12d"},
+        {"id":"b2098810203b52127ce1","view":["rear3q"],"source":"https://www.autoevolution.com/news/f1-david-coulthard-s-final-race-winning-mclaren-could-be-yours-features-a-v10-engine-264130.html","sha256":"3efdf72ce46ab591"},
+        {"id":"e45fb71151e2fa0adf05","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_042","sha256":"3de60179476c48e2"},
+        {"id":"f7403380d1836ab9b04b","view":["rear"],"source":"https://rmsothebys.com/auctions/sm21/lots/r0014-2002-mclaren-mp417d/","sha256":"a45567754ae190cd"},
+        {"id":"862b8a6583437255a383","view":["side"],"source":"https://www.autosport.com/general/news/2003-japanese-gp-friday-4975123/4975123/","sha256":"7486f56a258e2a9f"}
+      ]
+    },
+    "2003-minardi-ps03": {
+      "comparison": [
+        "2002-minardi",
+        "2003-renault"
+      ],
+      "technical": "La carrocería blanca de Trust se conserva en las vistas principal y oblicua, con labio casi sin flecha, placa Superfund y pala superior blanca. La imagen trasera deja ver el conducto elevado de escape. Se evita mezclar el lateral European oscuro con este acabado.",
+      "profile": "80ba3f2a8e008264c92f",
+      "images": [
+        {"id":"0861fcae3c2aa973a539","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_040","sha256":"0e0acd77e3c99e74"},
+        {"id":"2a602f7c296fbfafaa01","view":["front"],"source":"https://commons.wikimedia.org/wiki/File:Jos_Verstappen_2003_Silverstone.jpg","sha256":"429efa1eb7d55fd4"},
+        {"id":"e252ffe56a3d7896da29","view":["top","front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_048","sha256":"722bb1cfe1b21f58"},
+        {"id":"863cc76c5bb7fe0a9f89","view":["rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-minardi-ps03-cosworth-missing-a-rear-foto-jornal%C3%ADstica/2232126468","sha256":"41eba50c2cc65014"},
+        {"id":"0f51d210409a265aba40","view":["top"],"source":"https://commons.wikimedia.org/wiki/File:Minardi_PS03_Verstappen.jpg","sha256":"149663516ac06fb0"},
+        {"id":"5e376a8c9e3ae6b5f545","view":["rear3q","rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/european-grand-prix-friday-practice-nurburgring-foto-jornal%C3%ADstica/2229466330","sha256":"95de1d1508e0b1a1"},
+        {"id":"80ba3f2a8e008264c92f","view":["side"],"source":"https://commons.wikimedia.org/wiki/File:Jos_Verstappen_2003_Silverstone_2.jpg","sha256":"b142c8e87207ca62"}
+      ]
+    },
+    "2003-renault-r23b": {
+      "comparison": [
+        "2003-renault",
+        "2002-renault"
+      ],
+      "technical": "La foto cercana del R23B distingue un retorno inferior muy inclinado y un hueco azul ancho junto a la pantalla amarilla. Se modela la chimenea independiente, con pala exterior corta y una repisa fina a media altura.",
+      "profile": "8f913f4b54f531b39b73",
+      "images": [
+        {"id":"8f913f4b54f531b39b73","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_061","sha256":"d8fa5e7fe541d6d5"},
+        {"id":"b42906dfc18391e52443","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/race-winner-fernando-alonso-renault-r23b-formula-one-foto-jornal%C3%ADstica/2179547257","sha256":"fbcc19b897fd7824"},
+        {"id":"e782fa080b60e915256a","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_055","sha256":"8c5c897aadd92e5d"},
+        {"id":"aeebfb92fbc00dce10bb","view":["rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/fernando-alonso-renault-r23b-grand-prix-of-hungary-foto-jornal%C3%ADstica/872840244","sha256":"938c118ef91e3085"},
+        {"id":"8e313daa422a3eed2e90","view":["top","cockpit"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_056","sha256":"67acf123575d5867"},
+        {"id":"9d526dfe922eb14e25a3","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/fernando-alonso-leaps-from-his-renault-r23b-over-the-foto-jornal%C3%ADstica/2232128101","sha256":"9bb38992a949f085"}
+      ]
+    },
+    "2003-sauber-c22": {
+      "comparison": [
+        "2002-sauber",
+        "2003-renault"
+      ],
+      "technical": "La cinta turquesa superior cierra sobre la franja oscura del escape. El perfil de presentación confirma las persianas inclinadas en el lateral y la pala de extremo elevado. El cenital es de otra configuración térmica.",
+      "profile": "12d5890cb5f5ab97082f",
+      "images": [
+        {"id":"12d5890cb5f5ab97082f","view":["side"],"source":"https://officinacaira.com/inventory/sauber-c22-05","sha256":"bf8b88aa59b4d01a"},
+        {"id":"19851844c928fd5ea502","view":["front"],"source":"https://commons.wikimedia.org/wiki/File:Heinz-Harald_Frentzen_2003_Silverstone_2.jpg","sha256":"541e123bd330134b"},
+        {"id":"4c87be62c0c03aed1123","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=2#2003_03_053","sha256":"4483b4c1d09b417a"},
+        {"id":"c973cde029ea12f782e5","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_066","sha256":"a15b57c9ec4703cc"},
+        {"id":"a9ebda1ff5840e945a2b","view":["top"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/san-marino-grand-prix-friday-1st-qualifying-imola-foto-jornal%C3%ADstica/2229455439","sha256":"2e5987211cf28c10"},
+        {"id":"a4a48d3673b67dc1528c","view":["rear"],"source":"https://officinacaira.com/inventory/sauber-c22-05","sha256":"8855da010ad8d012"}
+      ]
+    },
+    "2003-toyota-tf103": {
+      "comparison": [
+        "2002-toyota",
+        "2003-renault"
+      ],
+      "technical": "Labio rojo con Travelex sobre un hueco rectangular de bordes redondeados. La repisa y la pequeña pala de dos apoyos están por detrás de Panasonic. Se toma el color de la versión lateral de carrera.",
+      "profile": "273a118a45b134c294b7",
+      "images": [
+        {"id":"273a118a45b134c294b7","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_085","sha256":"9f5f41f9100848ab"},
+        {"id":"5dba2ce624b76382dff6","view":["front"],"source":"https://www.autosport.com/general/news/2003-toyota-launch-4969787/4969787/","sha256":"e981fee0b44caff2"},
+        {"id":"0defff523286bcc2fbcb","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=2#2003_03_059","sha256":"a00af71bc8099aad"},
+        {"id":"f19fdc9b66ec3852a14d","view":["rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ralph-firman-jordan-ej13-ford-suffers-a-massive-foto-jornal%C3%ADstica/2232126929","sha256":"ca0d28f4279f0f7c"},
+        {"id":"d2453336b7aa1462e0d7","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_083","sha256":"ed3824195534c009"},
+        {"id":"65aa7dea9446ee9c6008","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/olivier-panis-with-his-broken-toyota-tf103-during-foto-jornal%C3%ADstica/2232128702","sha256":"5b0c0845c5be3170"}
+      ]
+    },
+    "2003-williams-fw25": {
+      "comparison": [
+        "2002-williams",
+        "2003-renault"
+      ],
+      "technical": "El FW25 muestra ORIS en el borde azul y una pala blanca sobre el hombro que apoya en una pared interior y una varilla exterior. La repisa inferior deja un paso triangular y un remate alto junto al neumático.",
+      "profile": "cdf3c1a51881b3ad7982",
+      "images": [
+        {"id":"800d588d4f40f216e806","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=2#2003_03_069","sha256":"e077d84d737e5446"},
+        {"id":"14d6b794b0b702d82141","view":["front"],"source":"https://www.press.bmwgroup.com/canada/article/detail/T0033712EN/the-bmw-williamsf1-team-launches-the-fw25-at-barcelona?language=en","sha256":"c1f3b5bde8c63cb8"},
+        {"id":"82577b92a7f1e8d6298a","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2003_03&page=2#2003_03_067","sha256":"cf3c6a3beb638097"},
+        {"id":"04c33fddb821fdded8c6","view":["top","rear3q"],"source":"https://www.motorsport.com/f1/news/montoya-williams-monaco-win-2003/6523021/","sha256":"21fae2d6a4b8c793"},
+        {"id":"d41bea2b96bae5721158","view":["top"],"source":"https://www.autosport.com/general/news/2003-williams-launch-4969839/4969839/","sha256":"9fa2f7486df241a8"},
+        {"id":"e589aed67444cccd0ff8","view":["rear"],"source":"https://www.autosport.com/general/news/2003-hungarian-gp-saturday-4974973/4974973/","sha256":"cbac709caa322986"},
+        {"id":"cdf3c1a51881b3ad7982","view":["side"],"source":"https://www.autosport.com/general/news/2003-european-gp-saturday-4974786/4974786/","sha256":"df1ffc89819b497f"}
+      ]
+    },
+    "2004-bar-006": {
+      "comparison": [
+        "2002-bar",
+        "2005-bar",
+        "2004-ferrari"
+      ],
+      "technical": "En la vista alta del 006 la segunda repisa recorre la de arriba y ambas continúan la roseta lateral. Dos tabiques combados unen la repisa superior y el plano elevado blanco, con paso abierto entre ambos. El ancho de la salida térmica es una estimación desde tres cuartos.",
+      "profile": "dcb13a2d371c15a23e1f",
+      "images": [
+        {"id":"9b2f5e769273d2668484","view":["side","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_004","sha256":"5a4a2af071aae0ef"},
+        {"id":"9ab1492f32d6bec60fa1","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_008","sha256":"05b9e90204647cbb"},
+        {"id":"22b13959fe3f52f4f485","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_001","sha256":"881a88ba70dc08cd"},
+        {"id":"2acdcfb522ef4f60dc95","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_005","sha256":"6c965cf7da2052d4"},
+        {"id":"06982afc37f67718ad2e","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_011","sha256":"f96e1d04067773ad"},
+        {"id":"951cd95b12dabd2b63a9","view":["rear"],"source":"https://www.autosport.com/general/news/2004-bar-launch-4975324/4975324/","sha256":"295f378963fd3300"},
+        {"id":"dcb13a2d371c15a23e1f","view":["side"],"source":"https://jp.motorsport.com/f1/news/f1-2020-nostalgia-beaty-F1-bar-honda-006/4666593/","sha256":"9c5f2f0884de595d"}
+      ]
+    },
+    "2004-jaguar-r5": {
+      "comparison": [
+        "2002-jaguar",
+        "2004-mclaren"
+      ],
+      "technical": "El R5 muestra el lateral superior verde y la banda blanca que gana el borde levantado, con un labio marcado sobre una toma redondeada y una chimenea corta. La sección de la salida alta se estima.",
+      "profile": "3dd2dd974cfaaf5c6fdc",
+      "images": [
+        {"id":"46e7853797857c2f2072","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_038","sha256":"205aa1e294cadf47"},
+        {"id":"a0f8fe43ceaa91fe16ab","view":["front"],"source":"https://commons.wikimedia.org/wiki/File:Bjorn_Wirdheim_-_Jaguar_R5_during_practice_for_the_2004_British_Grand_Prix_(50830712548).jpg","sha256":"b0f54632009bb099"},
+        {"id":"0042ae63753fc481bf57","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_035","sha256":"3594f0c69aec0676"},
+        {"id":"add082ea84165c2c99fc","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_040","sha256":"dd2708db5d911c90"},
+        {"id":"8f774fee9794948bec8f","view":["top"],"source":"https://www.autosport.com/general/news/2004-malaysian-gp-sunday-4975503/4975503/","sha256":"060d2d5b32b81a63"},
+        {"id":"fee8e79e1f07351f7c00","view":["rear"],"source":"https://exclusivecarregistry.com/details/jaguar/r5/90249","sha256":"5b41484d0968388f"},
+        {"id":"3dd2dd974cfaaf5c6fdc","view":["side"],"source":"https://commons.wikimedia.org/wiki/File:Bjorn_Wirdheim_-_Jaguar_R5_during_practice_for_the_2004_British_Grand_Prix_(50831466811).jpg","sha256":"9b8c4f42787786f8"}
+      ]
+    },
+    "2004-jaguar-r5b": {
+      "comparison": [
+        "2002-jaguar",
+        "2004-mclaren"
+      ],
+      "technical": "El R5B de Shanghái mantiene la sección básica del R5. La separación del soporte y el recorte de la pequeña ala superior se interpretan desde la variante con rótulos chinos.",
+      "profile": "e661cbd93265373e4c95",
+      "images": [
+        {"id":"f0c09bd87cc706ddbe22","view":["rear3q","side"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-cosworth-during-the-foto-jornal%C3%ADstica/2160387999","sha256":"e62e978ea14d339d"},
+        {"id":"b484877b5c828e5ceef1","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2172371122","sha256":"53831723c1cf4b67"},
+        {"id":"cf9f8541876e8e232cb5","view":["front3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2179564228","sha256":"fd95e137b0887f69"},
+        {"id":"19b994bd67056ecfc0b6","view":["rear","rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2172372900","sha256":"7222f207536728a1"},
+        {"id":"b69eb6976f00410f8b4e","view":["top","cockpit"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2176028770","sha256":"e9b293754a477f03"},
+        {"id":"98dafce098a295c6da62","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2172372573","sha256":"5799de81d699d630"},
+        {"id":"e661cbd93265373e4c95","view":["side"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-cosworth-during-the-foto-jornal%C3%ADstica/2160387374","sha256":"97ae8ff4ed6cb398"}
+      ]
+    },
+    "2004-jordan-ej14": {
+      "comparison": [
+        "2002-jordan",
+        "2004-ferrari"
+      ],
+      "technical": "En el EJ14 la boca conserva la ceja horizontal con esquinas poco redondeadas. Se diferencia la vela amarilla de RAND con tirante y la rampa negra con faldilla situada más abajo.",
+      "profile": "237bcff7aa16aa3a8423",
+      "images": [
+        {"id":"ddd695c68e4939bed496","view":["side","detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_060","sha256":"a3b43996392323bc"},
+        {"id":"d945940b7a3a5fd2351a","view":["front"],"source":"https://www.autosport.com/general/news/the-jordan-ej14-4975346/4975346/","sha256":"3d46fcba4ff1dfb3"},
+        {"id":"613825950eb9f49fe707","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_057","sha256":"88815a0abb62043f"},
+        {"id":"817553690796bbd788b7","view":["top","rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_050","sha256":"6350f8a04ed6a4da"},
+        {"id":"eb7c32af0945b15b5801","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/giorgio-pantano-jordan-ej14-ford-runs-into-the-foto-jornal%C3%ADstica/2232129708","sha256":"4f7460c9ef9dd9c8"},
+        {"id":"afc0a56bc0aab86f38c3","view":["detail"],"source":"https://commons.wikimedia.org/wiki/File:Nick_Heidfeld_-_Jordan_EJ14_during_practice_for_the_2004_British_Grand_Prix_(50830715623).jpg","sha256":"c81a0047f1fcc371"},
+        {"id":"237bcff7aa16aa3a8423","view":["side"],"source":"https://commons.wikimedia.org/wiki/File:Nick_Heidfeld_-_Jordan_EJ14_at_the_2004_British_Grand_Prix_(50835367687).jpg","sha256":"35645d3de599c696"}
+      ]
+    },
+    "2004-mclaren-mp4-19b": {
+      "comparison": [
+        "2004-mclaren",
+        "2002-mclaren"
+      ],
+      "technical": "El MP4-19B adopta la boca muy retrasada en el extremo externo y el frente hundido por debajo. Se reconstruyen las dos láminas superiores, el conducto estrecho separado del escape y la rampa que emerge de la carrocería plateada.",
+      "profile": "c0306d5cbcb86aa6396d",
+      "images": [
+        {"id":"c0306d5cbcb86aa6396d","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_059","sha256":"8db56bab0b383506"},
+        {"id":"7aebaf41995923322132","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_056","sha256":"e38a2d6ddc517f85"},
+        {"id":"b3cb65d747c7ad7b1c21","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_071","sha256":"1f4b50122d84afd6"},
+        {"id":"b5dce9f1eb9275639ff5","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_077","sha256":"414ff59b7ea10cd5"},
+        {"id":"bc8d21aac27dc9c72040","view":["top"],"source":"https://commons.wikimedia.org/wiki/File:Fale_F1_Monza_2004_74.jpg","sha256":"2e111c42a892604f"},
+        {"id":"451f0f6a4661afbef7a3","view":["rear"],"source":"https://www.f1-photo.com/Photo/Raikkonen_2004_China_02_PHC.jpg/Search:Team:McLaren%20Year:2004/p33x20","sha256":"402413e94452a032"}
+      ]
+    },
+    "2004-minardi-ps04": {
+      "comparison": [
+        "2002-minardi",
+        "2004-ferrari"
+      ],
+      "technical": "El catálogo identifica como PS04 al coche de competición PS04B. La toma tiene poco retroceso, un ancho borde claro con las dos líneas de Golden Palace y una rampa blanca debajo de la pequeña ala.",
+      "profile": "e2c247b4f9785f1ee8a1",
+      "images": [
+        {"id":"e2c247b4f9785f1ee8a1","view":["side"],"source":"https://commons.wikimedia.org/wiki/File%3AGianmaria_Bruni_-_Minardi_PS04B_during_practice_for_the_2004_British_Grand_Prix_%2850831551302%29.jpg","sha256":"f3584bba717bb916"},
+        {"id":"6343749f33e9a03d55ce","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=2","sha256":"6fd156e79b3f9ba1"},
+        {"id":"d2aa8be11886e89c4481","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_067","sha256":"b5fd2a0a6b3d8b71"},
+        {"id":"ea59be8633fd14219481","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_065","sha256":"bec34f1802c292cf"},
+        {"id":"919c06a2cd3a0f61a478","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_099","sha256":"a4a12d654a913503"},
+        {"id":"8998951fd9ab6915013e","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/zsolt-baumgartner-minardi-ps04b-cosworth-locks-up-foto-jornal%C3%ADstica/2232182426","sha256":"b038e7eedd4ea2ee"}
+      ]
+    },
+    "2004-renault-r24b": {
+      "comparison": [
+        "2004-renault",
+        "2003-renault"
+      ],
+      "technical": "El R24B tiene una ceja curvada y un gran radio inferior hacia fuera. La galería oblicua bajo la chimenea y la pequeña ala separada se toman de la configuración de Spa de pontón azul.",
+      "profile": "4fe0f15b54a1339c773f",
+      "images": [
+        {"id":"5866b4a8f524cfd3203f","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_111","sha256":"649d01da9d33a9ec"},
+        {"id":"a4bf9c71d43c5ee67ea1","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_108","sha256":"9b8f60605431b6bf"},
+        {"id":"71d4411c52e82d25fdb7","view":["top","front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_119","sha256":"227a2d52782a2f7c"},
+        {"id":"c8fcd0fa5fdff2c7a97f","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_075","sha256":"ad92aa10c19386de"},
+        {"id":"7aa171da9506d5abc334","view":["top"],"source":"https://commons.wikimedia.org/wiki/File:Fale_F1_Monza_2004_107.jpg","sha256":"d61244c70c5f96b2"},
+        {"id":"3113f8532c1567c1209d","view":["rear"],"source":"https://rmsothebys.com/auctions/pa22/lots/r0006-2004-renault-r24/","sha256":"da429f1ddaef5ccf"},
+        {"id":"4fe0f15b54a1339c773f","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_074","sha256":"305d5338edf3d34e"}
+      ]
+    },
+    "2004-sauber-c23": {
+      "comparison": [
+        "2002-sauber",
+        "2004-ferrari"
+      ],
+      "technical": "El C23 presenta un profundo vaciado delantero, un labio azul con Red Bull, cinco ranuras de ventilación y repisa turquesa levantada. La cubierta del escape tiene el perfil alto de salida combinada de los Ferrari de 2003.",
+      "profile": "164bc1652d1b7a6c2de8",
+      "images": [
+        {"id":"8a89e99167e025dfee7c","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_128","sha256":"b3592bdf3a31d79e"},
+        {"id":"af44991ac8e3fca09e56","view":["front"],"source":"https://www.autosport.com/general/news/2004-sauber-launch-4975248/4975248/","sha256":"da730a8a75506e98"},
+        {"id":"8fae0ec8aefa0717ee6c","view":["top","front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_125","sha256":"bf921c86586c8f4a"},
+        {"id":"cb26093ac313a5a20ca0","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_132","sha256":"1484d3661102c5e7"},
+        {"id":"bc61204e369c9435b115","view":["top","rear3q"],"source":"https://www.autosport.com/general/news/2004-sauber-launch-4975248/4975248/","sha256":"d8547d786f48f65c"},
+        {"id":"5a4f3fe7c6d29a4d684c","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/nick-heidfeld-jordan-ej14-ford-follows-felipe-massa-foto-jornal%C3%ADstica/2232181952","sha256":"2d029a4a6375febe"},
+        {"id":"164bc1652d1b7a6c2de8","view":["side"],"source":"https://commons.wikimedia.org/wiki/File:Giancarlo_Fisichella_2004_Belgium.jpg","sha256":"ad3e7d1c6da91f5d"}
+      ]
+    },
+    "2004-toyota-tf104": {
+      "comparison": [
+        "2002-toyota",
+        "2004-ferrari"
+      ],
+      "technical": "El TF104 inicial muestra la boca amplia casi vertical y el faldón poco socavado. En la vista posterior se cuentan seis salidas estrechas sobre el hombro blanco y un plano rojo alto. La repisa sigue la pincelada que cruza el pontón.",
+      "profile": "6a05b530346d7e3984a1",
+      "images": [
+        {"id":"6d16f4ee6ef07dec1bb4","view":["side"],"source":"https://commons.wikimedia.org/wiki/File%3ACristiano_da_Matta_-_Toyota_TF104_during_practice_for_the_2004_British_Grand_Prix_%2850831466016%29.jpg","sha256":"e964029fa4d198c5"},
+        {"id":"5a3cb599eea57dbef6dc","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_091","sha256":"bf5c8e0d306fd46e"},
+        {"id":"f49f4a19c3db2a9f5f73","view":["top","front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_088","sha256":"4b176344c4de1014"},
+        {"id":"5d496f8c244408c853ed","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_094","sha256":"7d925ee2974c2d7e"},
+        {"id":"251746e91e05d05c0a03","view":["top"],"source":"https://response.jp/article/img/2004/01/20/57102/35226.html","sha256":"cee5cdc1247a7c75"},
+        {"id":"cf0027694ac0a8dc94d5","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/olivier-panis-toyota-tf104-leads-cristiano-da-matta-foto-jornal%C3%ADstica/2179573559","sha256":"d33a56929d51680b"},
+        {"id":"6a05b530346d7e3984a1","view":["side"],"source":"https://commons.wikimedia.org/wiki/File%3AOlivier_Panis_-_Toyota_TF104_during_practice_for_the_2004_British_Grand_Prix_%2850831459366%29.jpg","sha256":"fa95afbbaa4d5885"}
+      ]
+    },
+    "2004-toyota-tf104b": {
+      "comparison": [
+        "2002-toyota",
+        "2004-ferrari"
+      ],
+      "technical": "El TF104B presenta una toma más oblicua y alta en el vértice exterior, mayor desahogo inferior, cintura recogida y seis branquias sobre el hombro. La repisa y el plano elevado se han tomado de la variante blanca.",
+      "profile": "9f139e36c9d47710721a",
+      "images": [
+        {"id":"9f139e36c9d47710721a","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_099","sha256":"2630a2dd2d68b0cd"},
+        {"id":"fd43e1df37ab5d43c43c","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_148","sha256":"9b1c57cf988692ee"},
+        {"id":"68494c70b090b112c29a","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_144","sha256":"bed99de913f22603"},
+        {"id":"521c56bd2c555806d7ef","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_150","sha256":"9c4ea1a7a7cac4a6"},
+        {"id":"c8209108f799b262838c","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_145","sha256":"e612a2866921531e"},
+        {"id":"69cb6d90dd0b852f862a","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ralf-schumacher-toyota-tf104b-formula-one-testing-foto-jornal%C3%ADstica/2179571312","sha256":"0a3a5970073b93cd"}
+      ]
+    },
+    "2004-williams-fw26": {
+      "comparison": [
+        "2002-williams",
+        "2004-renault"
+      ],
+      "technical": "El FW26 de doble quilla lleva la toma azul con ORIS, un ala blanca de extremo quebrado y una salida de refrigeración separada del carenado blanco del escape. La boca inferior se reconstruye por perspectiva.",
+      "profile": "5f59e47a39a6eec05511",
+      "images": [
+        {"id":"5f59e47a39a6eec05511","view":["side"],"source":"https://www.autosport.com/general/news/2004-june-testing-events-4976246/4976246/","sha256":"7c565db4632d7fc1"},
+        {"id":"d3bdec28d3e81030139c","view":["front"],"source":"https://www.formula1.com/en/latest/article/10-unforgettable-f1-moments-from-the-month-of-january-from-driver-shootouts.56A0odxmF4iMZxjl5yyEw8","sha256":"6ccf5b2568e5a37d"},
+        {"id":"840778b09e605c167c15","view":["front3q"],"source":"https://commons.wikimedia.org/wiki/File:Montoya_2004_Canada.jpg","sha256":"0f6b1d2eaa48ecbf"},
+        {"id":"973c7bc1acdadfcdd111","view":["top","rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/colombian-juan-pablo-montoya-is-pushed-into-the-pits-foto-jornal%C3%ADstica/2844935","sha256":"675c90ff60f1184a"},
+        {"id":"c7acd039c23c21664eac","view":["top"],"source":"https://www.goodwood.com/grr/f1/the-nine-ugliest-f1-cars-ever-made/","sha256":"ebddf7889f9f5545"},
+        {"id":"cec6ebdb280860a2773d","view":["rear"],"source":"https://www.f1-photo.com/Photo/Pizzonia_2004_Hungary_02_PHC.jpg/Search:Team:Williams%20Year:2004/p34x20","sha256":"d42305a7e3fa7597"}
+      ]
+    },
+    "2005-ferrari-f2004m": {
+      "comparison": [
+        "2004-ferrari",
+        "2005-ferrari"
+      ],
+      "technical": "El F2004M conserva el frente alto, el rótulo Vodafone en la ceja y el labio que corta el motivo lateral. Se conservan las branquias cortas del panel ventilado de la ficha. Las fotos de Malasia y Australia difieren en las aberturas.",
+      "profile": "28dc76cf8cafc3d180f4",
+      "images": [
+        {"id":"177f22e313fafe442634","view":["side"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/michael-schumacher-ferrari-f2004m-during-the-foto-jornal%C3%ADstica/2232132963","sha256":"b451d9c387301718"},
+        {"id":"ee80f1814cb9b14a6a57","view":["front","detail"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/rubens-barrichello-ferrari-f2004m-runs-wide-during-foto-jornal%C3%ADstica/2232177966","sha256":"ac2dac3a59070065"},
+        {"id":"527bc342f885c14422ae","view":["front3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/michael-schumacher-ferrari-f2004m-leads-jacques-foto-jornal%C3%ADstica/2232134788","sha256":"27b0f86b9a376933"},
+        {"id":"7f43e532cc3402fc283b","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2004_12&page=1","sha256":"fe43f7fe2f209f65"},
+        {"id":"83ec60ee3bbe4493704f","view":["top"],"source":"https://fr.motorsport.com/f1/news/ferrari-f2004-michael-schumacher-lego/10788397/","sha256":"601f39a5a51ffc93"},
+        {"id":"456ee915f59da6e2e123","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/michael-schumacher-ferrari-f2004m-during-the-foto-jornal%C3%ADstica/2232132832","sha256":"4a92d0daac03224b"},
+        {"id":"28dc76cf8cafc3d180f4","view":["side"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/rubens-barrichello-ferrari-f2004m-during-the-foto-jornal%C3%ADstica/2232134777","sha256":"41b26671b92561cf"}
+      ]
+    },
+    "2005-jordan-ej15b": {
+      "comparison": [
+        "2005-jordan",
+        "2005-renault"
+      ],
+      "technical": "El EJ15B de Spa combina el ala amarilla corta en la entrada, tres salidas en la cubierta, la chimenea ancha y baja con perfil plateado y el extremo de RAND. Se aproxima el soporte bajo detrás del deflector.",
+      "profile": "17ff1f391013a8d5b002",
+      "images": [
+        {"id":"17ff1f391013a8d5b002","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2005_22&page=1#2005_22_045","sha256":"00452fc6a3b95c93"},
+        {"id":"588ffd33ee8120d72e13","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/narain-karthekeyan-jordan-ej15b-formula-one-world-foto-jornal%C3%ADstica/2176545760","sha256":"fb454c66a067eb4d"},
+        {"id":"058d3b06345bb04c4c66","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2005_22&page=1#2005_22_050","sha256":"1195c673e3c21dd5"},
+        {"id":"9c22af45c7a4bc3621b6","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2005_22&page=1#2005_22_044","sha256":"1c3bbd8adf5482df"},
+        {"id":"99f53cf0968bff980a3e","view":["top"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/tiago-monteiro-shakes-down-the-new-jordan-ej15b-foto-jornal%C3%ADstica/2184475246","sha256":"6c3b5c8cb55e51a8"},
+        {"id":"3ab7ff656d629701b8d3","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/narain-karthekeyan-jordan-ej15b-formula-one-world-foto-jornal%C3%ADstica/2176251262","sha256":"ffeab3fa9aadb37a"}
+      ]
+    },
+    "2005-minardi-ps04b": {
+      "comparison": [
+        "2005-minardi",
+        "2005-mclaren"
+      ],
+      "technical": "El PS04B de Malasia mantiene la ancha boca de 2004. En la ampliación se distinguen la placa SMP Bank, dos repisas de diferente radio y el escape oscuro elevado. La vista lateral a escala es oblicua, por lo que se prioriza el detalle de boxes.",
+      "profile": "48e9c0ac9df8acf101ed",
+      "images": [
+        {"id":"48e9c0ac9df8acf101ed","view":["side"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/gulf-air-bahrain-grand-prix-friday-practice-bahrain-foto-jornal%C3%ADstica/2229514271","sha256":"af26718cb8712123"},
+        {"id":"ae67874b7adeff84eb7d","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/dutchman-christijan-albers-of-minardi-leads-foto-jornal%C3%ADstica/52458665","sha256":"b58acbe59372882e"},
+        {"id":"72291f278093163a5ee9","view":["front3q"],"source":"https://www.formule1.nl/nieuws/flashback-de-eerste-race-van-christijan-albers-welkom-in-de-slangenkuil-die-f1-heet/","sha256":"5e81daf81f0ba4e3"},
+        {"id":"ff2172fa5cb41c3a8081","view":["rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/patrick-friesacher-minardi-ps04b-cosworth-spins-off-foto-jornal%C3%ADstica/2232177841","sha256":"9d2c97ce1f9ce984"},
+        {"id":"089dff9b5720af81b4cb","view":["top"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/malaysian-grand-prix-friday-practice-sepang-kuala-foto-jornal%C3%ADstica/2229512452","sha256":"038f3c318d861241"},
+        {"id":"2eb53434cc15a0f9bca0","view":["cockpit","detail"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christijan-albers-minardi-cosworth-ps04b-minardi-foto-jornal%C3%ADstica/2184515928","sha256":"6b32a188f7d46b0c"}
+      ]
+    },
+    "2005-red-bull-rb1": {
+      "comparison": [
+        "2005-bar",
+        "2005-williams"
+      ],
+      "technical": "El RB1 mantiene la sección delantera poco vaciada del R5. La pareja de tabiques, el estribo, la chimenea que soporta el ala y el tirante bajo la repisa se contrastan con el análisis de presentación de Scarborough. Se conserva la decoración de carrera.",
+      "profile": "16adbcba272b51b65295",
+      "images": [
+        {"id":"16adbcba272b51b65295","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2005_19&page=3#2005_19_121","sha256":"1be36172cddbdacb"},
+        {"id":"e8802166128b62a4a973","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2005_19&page=3#2005_19_130","sha256":"b30fb4195d94205d"},
+        {"id":"41326b198499d4369ca1","view":["top","front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2005_19&page=3#2005_19_128","sha256":"73dab823edc3805f"},
+        {"id":"c35bcdc9c7e03191abab","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2005_22&page=3#2005_22_113","sha256":"40ae001ec2726257"},
+        {"id":"1f9f479e0f3f784f6079","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2005_22&page=3#2005_22_108","sha256":"09f73a907790463d"},
+        {"id":"fc20aa6683853666b868","view":["rear"],"source":"https://www.cr-images.de/events_gallery.php?event=2005_22&page=3#2005_22_118","sha256":"31eb017a59ed4a65"}
+      ]
+    },
+    "2005-toyota-tf105b": {
+      "comparison": [
+        "2005-toyota",
+        "2005-sauber"
+      ],
+      "technical": "El TF105B de finales de 2005 añade una placa roja suspendida delante del hombro. La pared lateral sigue siendo más continua y la boca más vertical que en el TF106B. La pequeña ala arranca en la chimenea larga.",
+      "profile": "4365d2cfc909ec70bf5e",
+      "images": [
+        {"id":"b431a1a63c2926cb3866","view":["side","cockpit"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/chinese-grand-prix-saturday-qualifying-shanghai-foto-jornal%C3%ADstica/2229552598","sha256":"802210a14f18b226"},
+        {"id":"f92587c50daef2531919","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/japanese-grand-prix-%C3%B0-sunday-race-suzuka-japan-9th-foto-jornal%C3%ADstica/2229551417","sha256":"260513e3429b395a"},
+        {"id":"b7ce97fb0358140935b1","view":["front3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/olivier-panis-toyota-tf105b-formula-one-testing-foto-jornal%C3%ADstica/2168182634","sha256":"5d24f83fec6ec18f"},
+        {"id":"5be5a23366d72f9933a4","view":["rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/olivier-panis-toyota-tf105b-formula-one-testing-foto-jornal%C3%ADstica/2168182445","sha256":"7c50a71c93b51aa4"},
+        {"id":"4e8bd69651b4cd704e72","view":["top","detail"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-front-wing-of-the-toyota-tf105b-formula-one-foto-jornal%C3%ADstica/2168182155","sha256":"6b79eba0b6615303"},
+        {"id":"e37797ddacc56ddf5af4","view":["detail"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-toyota-tf105-retired-from-the-race-foto-jornal%C3%ADstica/2176512086","sha256":"2d0f43024693936c"},
+        {"id":"4365d2cfc909ec70bf5e","view":["side"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/chinese-grand-prix-friday-practice-shanghai-china-foto-jornal%C3%ADstica/2229548455","sha256":"f27e3381094a9d8f"}
+      ]
+    },
+    "2006-bmw-sauber-f1-06": {
+      "comparison": [
+        "2005-sauber",
+        "2006-ferrari",
+        "2006-williams"
+      ],
+      "technical": "Las vistas de planta del F1.06 delimitan la franja blanca, la boca adelantada y la caída hacia el escape de metal expuesto. En el flanco azul se aprecia la repisa por encima del rótulo Petronas. Se usa la variante con aleta corta en el borde de la toma.",
+      "profile": "559506c81663bd4390cd",
+      "images": [
+        {"id":"8962fa1cbbf0e5af4fc4","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2006_12&page=1#2006_12_003","sha256":"3dc4957b7b6064f3"},
+        {"id":"fa28d27dad54d79b605b","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/brazilian-grand-prix-saturday-practice-interlagos-foto-jornal%C3%ADstica/2229698722","sha256":"6b34c9cce7643a23"},
+        {"id":"4fea5d41f3a46d0f56a4","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2006_12&page=1#2006_12_001","sha256":"2e153be4fd4838ec"},
+        {"id":"b3682d1a869673840d37","view":["rear3q"],"source":"https://www.officinacaira.com/inventory/bmw-sauber-f1-06-09b","sha256":"0586052e60c8e813"},
+        {"id":"fabebf1f6a474acfad7f","view":["top"],"source":"https://www.bmw-welt.com/en/ausstellungen/ausstellungen-im-bmw-museum/haus-des-motorsports.html","sha256":"376623276e01d154"},
+        {"id":"b5c56eed6e7fd6f51245","view":["rear"],"source":"https://www.officinacaira.com/inventory/bmw-sauber-f1-06-09b","sha256":"a3c03bc7f03b3e78"},
+        {"id":"559506c81663bd4390cd","view":["side"],"source":"https://car-mod01.blogspot.com/2011/05/2006-bmw-sauber-f1-f106.html","sha256":"fb8531f574519323"}
+      ]
+    },
+    "2006-super-aguri-sa05": {
+      "comparison": [
+        "2006-super-aguri",
+        "2006-midland"
+      ],
+      "technical": "El SA05 combina el pontón alto y largo de su origen Arrows con la repisa blanca y las ranuras oblicuas del conjunto Honda. La vista trasera confirma el escape inclinado rodeado por un carenado alto de contorno apuntado.",
+      "profile": "ef880a3d8475bdd04a68",
+      "images": [
+        {"id":"ef880a3d8475bdd04a68","view":["side"],"source":"https://commons.wikimedia.org/wiki/File:Franck_Montagny_2006_French_Grand_Prix.jpg","sha256":"9e2d1e803761638a"},
+        {"id":"17ee0f08a2d12fe1b440","view":["front"],"source":"https://racingnews365.com/in-defence-of-f1s-worst-ever-driver-on-his-birthday","sha256":"1c32f3173a369779"},
+        {"id":"99bc6758e5a2821793c5","view":["front3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/takuma-sato-super-aguri-f1-sa05-formula-one-world-foto-jornal%C3%ADstica/2176513926","sha256":"99eb7e479bb1ae34"},
+        {"id":"9a63dd326bfcad98f122","view":["rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/yuji-ide-super-aguri-f1-sa05-formula-one-world-foto-jornal%C3%ADstica/2176518204","sha256":"7b5d921b07be38b8"},
+        {"id":"810355031cefc0c30b4e","view":["top"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/takuma-sato-super-aguri-f1-sa05-and-fernando-alonso-foto-jornal%C3%ADstica/2176518148","sha256":"cc228a22103fc171"},
+        {"id":"23bde33e6b8d78059b4a","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/takuma-sato-super-aguri-f1-sa05-formula-one-world-foto-jornal%C3%ADstica/2179596597","sha256":"c13c7a0724a4ea95"}
+      ]
+    },
+    "2006-toyota-tf106b": {
+      "comparison": [
+        "2006-toyota",
+        "2006-honda"
+      ],
+      "technical": "El TF106B lleva una placa roja separada junto a la entrada y un gran canal oblicuo de refrigeración. Se distinguen seis lamas oscuras bajo el conducto principal. La salida de escape de alta temperatura se modela por separado.",
+      "profile": "6d32e5b81061babb9701",
+      "images": [
+        {"id":"6d32e5b81061babb9701","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2006_20&page=3#2006_20_115","sha256":"d8b43ca30d446e7f"},
+        {"id":"07e4f67001119cc7d5a0","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2006_12&page=3#2006_12_104","sha256":"e88c08a637510a4d"},
+        {"id":"895d735d5755f95c3d42","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2006_12&page=3#2006_12_107","sha256":"cfab812bb8c7213f"},
+        {"id":"53f51c78d3b276605929","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2006_20&page=3#2006_20_123","sha256":"56def221b690d73a"},
+        {"id":"5cc236c091b17bd4ca65","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2006_20&page=3#2006_20_119","sha256":"c1dcdebc9f43b69d"},
+        {"id":"94616f1fb6fcf3fb4b0a","view":["rear"],"source":"https://www.f1-photo.com/Photo/RalfSchum_2006_Monaco_01_PHC.jpg/Search:Team:Toyota%20Year:2006/p27x20","sha256":"a5c72a767cec0d37"}
+      ]
+    },
+    "2007-bmw-sauber-f1-07": {
+      "comparison": [
+        "2008-bmw-sauber",
+        "2007-ferrari"
+      ],
+      "technical": "El F1.07 tiene una hendidura inferior más profunda y un hombro azul más estrecho que el F1.06. La vista lateral muestra Intel en la placa avanzada, una aleta oscura sobre Petronas y una salida de color metálico. El tabique inferior es una estimación.",
+      "profile": "313a16cad610a04c8ca3",
+      "images": [
+        {"id":"3301f3aa0019b15d1e8e","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_002","sha256":"7472d8b454518f66"},
+        {"id":"ce94192f98bacfc0cfb1","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/polish-formula-one-driver-robert-kubica-drives-his-foto-jornal%C3%ADstica/1272916102","sha256":"9e7e79dabe571892"},
+        {"id":"1081d7556bfca5525726","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_005","sha256":"8ac9748e46067660"},
+        {"id":"728ed1bfa846a0fa6919","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_002","sha256":"037f74aed1d12abf"},
+        {"id":"fdc38d7367eca04f6a68","view":["top"],"source":"https://www.motorsport.com/f1/news/bmw-says-no-plans-to-return-to-formula-1-871513/871513/","sha256":"99218daa10a9e3cd"},
+        {"id":"8a1d68a59f9686aa6adc","view":["rear"],"source":"https://www.officinacaira.com/inventory/bmw-sauber-f1-07a-01","sha256":"3100c086550adbfa"},
+        {"id":"313a16cad610a04c8ca3","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_001","sha256":"aec5e4aabc4ef594"}
+      ]
+    },
+    "2007-honda-ra107": {
+      "comparison": [
+        "2006-honda",
+        "2008-honda",
+        "2007-ferrari"
+      ],
+      "technical": "El RA107 conserva la proyección terrestre sobre el panel de hombro. Las fotos y la revisión de 2007 muestran versiones diferentes del ala lateral. Se elige la que enlaza el extremo de la entrada con la chimenea sobre el borde oscuro. El escape queda en un rebaje.",
+      "profile": "bb52de0ea7de7e74b504",
+      "images": [
+        {"id":"bb52de0ea7de7e74b504","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_010","sha256":"000b752c350fd6d1"},
+        {"id":"16d9575ec9c603d3f64a","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_024","sha256":"5229668d32f2fe0a"},
+        {"id":"475cf5563bff6f6e64b6","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_012","sha256":"5a2aa6e2e3151ce0"},
+        {"id":"4e9af82e9e9693ac0b31","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_029","sha256":"927cdb5eb404cbef"},
+        {"id":"9a17901df854391add4c","view":["top"],"source":"https://www.f1technical.net/gallery/Honda/RA107/Launch/4767_1280","sha256":"f8a1f635793120f0"},
+        {"id":"9699c01aaaf6035ab821","view":["rear"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_025","sha256":"746be8ae34534d4b"}
+      ]
+    },
+    "2007-mclaren-mp4-22": {
+      "comparison": [
+        "2006-mclaren",
+        "2008-mclaren",
+        "2007-ferrari"
+      ],
+      "technical": "En el MP4-22 el ala plateada recorre el pontón desde la chimenea hasta el pequeño perfil junto a Vodafone. El detalle cenital diferencia las dos láminas y el cambio de espesor. La boca inferior y el pasaje libre entre ambos son aproximaciones, especialmente en la zona bajo el brazo.",
+      "profile": "dbfa94e3e84a179d6e9b",
+      "images": [
+        {"id":"7ec0beec11d90e836445","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_039","sha256":"77aab6544cf43f51"},
+        {"id":"75ca849c28c914dec111","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_046","sha256":"a2f0236bc5c294ff"},
+        {"id":"ddc00b49a58191279230","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_037","sha256":"137f8ad1cf308ef6"},
+        {"id":"045c4ca9d14289d7e4db","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_038","sha256":"6b473b490f0a07f9"},
+        {"id":"50575d940e2536d3e134","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_040","sha256":"7810afa75009be90"},
+        {"id":"2a95207925a173ebc61a","view":["rear"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_048","sha256":"e8c860fa964313e4"},
+        {"id":"dbfa94e3e84a179d6e9b","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_043","sha256":"6a878e80840161f3"}
+      ]
+    },
+    "2007-red-bull-rb3": {
+      "comparison": [
+        "2006-red-bull",
+        "2008-red-bull",
+        "2007-ferrari"
+      ],
+      "technical": "El RB3 tiene la toma en forma de erre descrita por Scarborough y un canal muy acusado bajo la entrada. El detalle de la curva y la tercera ranura se estima en el panel térmico de carrera. El espejo se apoya en una sola aleta exterior y deja libre la boca.",
+      "profile": "425ce298692fd4d80fef",
+      "images": [
+        {"id":"425ce298692fd4d80fef","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_027","sha256":"dd0d56cec88fa9ca"},
+        {"id":"31e9ef8c3cc7527da0ae","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_059","sha256":"789e88d60458d2db"},
+        {"id":"f8444a95c7135ef5ee80","view":["top","front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_072","sha256":"043795a83264840b"},
+        {"id":"983fe13e0943af65d667","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_028","sha256":"690d37bb6ce3091c"},
+        {"id":"afce178fbfdb4236f8c8","view":["rear"],"source":"https://www.f1-photo.com/Photo/Webber_2007_Nurburgring_04_PHC.jpg/Search:Team:Red_Bull%20Year:2007/p57x20","sha256":"07e5db107b103305"},
+        {"id":"afa14b90ecd5a10bec00","view":["detail"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_064","sha256":"90ab0e63a4fbab27"}
+      ]
+    },
+    "2007-renault-r27": {
+      "comparison": [
+        "2006-renault",
+        "2008-renault",
+        "2007-ferrari"
+      ],
+      "technical": "El R27 se reproduce con el deflector blanco de elf sobre el lateral y el gran ING frontal. El detalle de tres cuartos distingue una repisa alta que enlaza con la chimenea, una segunda rampa naranja y el tirante del retrovisor exterior. La parte baja de la toma se curva hacia dentro.",
+      "profile": "bd018ab1c609764e606e",
+      "images": [
+        {"id":"bd018ab1c609764e606e","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_068","sha256":"75c01e7e917514b1"},
+        {"id":"cf2ecc12bdf4823f14d2","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_080","sha256":"7eb29956dd70ca60"},
+        {"id":"d33a97a217bb0a66d40e","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_075","sha256":"ed7e6edc8790e870"},
+        {"id":"1c4d7dd7d97a7ccd20d4","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_079","sha256":"8b7f56301c6b7ba3"},
+        {"id":"d581282623422636c4bc","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_076","sha256":"49336989b6c62f2a"},
+        {"id":"21aafd0520d03e0f24cd","view":["rear"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_032","sha256":"4f8be90b1dc8ec3a"}
+      ]
+    },
+    "2007-spyker-f8-vii": {
+      "comparison": [
+        "2006-midland",
+        "2008-force-india",
+        "2007-ferrari"
+      ],
+      "technical": "El Spyker de inicio de temporada lleva una placa gris adelantada con MEDION y la ceja SUPERFUND. La chimenea se apoya sobre la cintura de ALDAR, con el ala superior aparte de la repisa naranja. La caída lateral cambia en la versión B.",
+      "profile": "0bc0b9e5559390d01cdc",
+      "images": [
+        {"id":"0bc0b9e5559390d01cdc","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_040","sha256":"5913ee25d11f9139"},
+        {"id":"9c24ed791e99a4f29380","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christijan-albers-spyker-f8-vii-formula-one-world-foto-jornal%C3%ADstica/2229188244","sha256":"a4444a7bb47699be"},
+        {"id":"8c04f2d375eea661bb64","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_042","sha256":"82a63099ec14db2f"},
+        {"id":"5b073c7779cca59aa9b1","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_041","sha256":"984dc596ba41ac5a"},
+        {"id":"eb27fbad0317b012be00","view":["top","rear3q"],"source":"https://commons.wikimedia.org/wiki/File:Magnycourt2.JPG","sha256":"b987804d9fc84211"},
+        {"id":"a322b987dd7b30dbbf89","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christijan-albers-spyker-f8-vii-formula-one-world-foto-jornal%C3%ADstica/2229188098","sha256":"5e1641554ed74340"}
+      ]
+    },
+    "2007-spyker-f8-viib": {
+      "comparison": [
+        "2006-midland",
+        "2008-force-india",
+        "2007-ferrari"
+      ],
+      "technical": "La foto lateral del F8-VIIB delimita una cintura más profunda, labio frontal alto, un hombro gris continuo y un perfil exterior mucho más corto que el del primer F8-VII. Se mantiene la ceja de Superfund y la rampa naranja.",
+      "profile": "450aefa2523021e003ec",
+      "images": [
+        {"id":"450aefa2523021e003ec","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_082","sha256":"f0d13218adf0bbf8"},
+        {"id":"bfec14b363830f997bdb","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_084","sha256":"084cb069e89e2e7e"},
+        {"id":"b2fec7506ed47deadfae","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_090","sha256":"6e584e11ae9afd90"},
+        {"id":"53e0cccc959fc06de39e","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_088","sha256":"c8790e90e4fe6172"},
+        {"id":"efa0f63b1f1af72926bb","view":["top"],"source":"https://commons.wikimedia.org/wiki/File:Ferrari_Spyker_2007_Spa.jpg","sha256":"70228a51a63b02c8"},
+        {"id":"9847f5f50b0d4cf25ce8","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/adrian-sutil-of-germany-and-spyker-f1-drives-during-foto-jornal%C3%ADstica/76590464","sha256":"cb603e0919a3bb4f"}
+      ]
+    },
+    "2007-super-aguri-sa07": {
+      "comparison": [
+        "2006-honda",
+        "2006-super-aguri",
+        "2008-super-aguri",
+        "2007-ferrari"
+      ],
+      "technical": "El SA07 lleva una amplia placa roja colgada sobre el frente blanco. Su prolongación superior se curva hacia la chimenea. Se distingue el ala de extremo rojo y sección negra de la repisa que pasa bajo la placa circular del lateral. La parte inferior usa una guía de pequeño tamaño.",
+      "profile": "4db00e9abb4f19dc675b",
+      "images": [
+        {"id":"4db00e9abb4f19dc675b","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_054","sha256":"4a1b3e4c5c0c7291"},
+        {"id":"b023fe25f04efc451865","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/takuma-sato-super-aguri-f1-team-sa07-formula-one-foto-jornal%C3%ADstica/2179705901","sha256":"0fe5cba9dfc24477"},
+        {"id":"68ecb48290248f6ae5e4","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_056","sha256":"13a3dbb15667a26e"},
+        {"id":"7a33decfeb4cf8a14360","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_101","sha256":"45a4964ff2995978"},
+        {"id":"ee428bf8d32d1181fdcd","view":["top","front3q"],"source":"https://global.honda/en/F1/machine/2007_SuperAguriSA07/","sha256":"40a4ff21851d29a9"},
+        {"id":"2e635c0ab19c7072e429","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/anthony-davidson-super-aguri-f1-sa07-formula-one-foto-jornal%C3%ADstica/2179706497","sha256":"9fc99c90d59b6ed0"}
+      ]
+    },
+    "2007-toro-rosso-str2": {
+      "comparison": [
+        "2006-toro-rosso",
+        "2008-toro-rosso",
+        "2008-red-bull",
+        "2007-ferrari"
+      ],
+      "technical": "El STR2 comparte la entrada en erre y el espejo exterior del RB3, pero la cubierta tiene más volumen en el alojamiento del Ferrari. Se conserva el cuerno azul del gráfico frontal en la placa roja, la pequeña ala superior oscura y el extremo inferior partido.",
+      "profile": "ff93472648f1b0a539ba",
+      "images": [
+        {"id":"ff93472648f1b0a539ba","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_127","sha256":"a25a59f7370dc650"},
+        {"id":"3114be84bf0f75ee1bb5","view":["front"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/vitantonio-liuzzi-of-italy-and-scuderia-toro-rosso-foto-jornal%C3%ADstica/77427524","sha256":"1a6c9facb17c2b50"},
+        {"id":"9171f255cc9d6b53bf2d","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_060","sha256":"69a29b6780a93988"},
+        {"id":"0452f0669541c3a1c098","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_123","sha256":"3fb3f01c5427d074"},
+        {"id":"ca2ac57e1f7fb7e9cbda","view":["top","front3q"],"source":"https://www.pinterest.com/pin/440649144770269641/","sha256":"069a45050c00e433"},
+        {"id":"4dc60601f297ee3f05b5","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/french-grand-prix-circuit-de-nevers-magny-cours-foto-jornal%C3%ADstica/2229942885","sha256":"e4487aadd58783fd"}
+      ]
+    },
+    "2007-toyota-tf107": {
+      "comparison": [
+        "2006-toyota",
+        "2007-ferrari"
+      ],
+      "technical": "En el TF107 la placa roja de Fly Kingfisher se interpone entre la vista lateral y la toma de Denso. La cara exterior enlaza con el canal rojo de la chimenea. El plano continuo del lateral blanco pasa inmediatamente por encima de Panasonic.",
+      "profile": "1fbff630951a64ee247a",
+      "images": [
+        {"id":"8edcb5c1464100adbbde","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_067","sha256":"bae7098a0315aef2"},
+        {"id":"4f33b491e3754dcb8dcc","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_142","sha256":"7101e62706fa37d5"},
+        {"id":"ee56bc4bc374cd52259b","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_135","sha256":"5ee5d31925be73b5"},
+        {"id":"0164af9d8089923d50b2","view":["rear3q"],"source":"https://www.flashscore.de/news/autorennen-formel-1-toyota-kehrt-nach-15-jahren-in-die-formel-1-zuruck/Sd6ssIkn/","sha256":"8d2ee2d3c4553f1f"},
+        {"id":"a1135df6fd4f3ce84dd8","view":["top"],"source":"https://toyotagazooracing.com/archive/ms/public/en/gp2007/13_italy/images/free02.html","sha256":"eb8ab7aa67ae2fe0"},
+        {"id":"157d2f553c554b5322ad","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/toyota-tf107-technical-detail-toyota-tf107-launch-foto-jornal%C3%ADstica/2184728770","sha256":"bcbd708fcc7941fc"},
+        {"id":"1fbff630951a64ee247a","view":["side"],"source":"https://toyotagazooracing.com/archive/ms/public/en/gp2007/03_bahrain/images/qualify01.html","sha256":"205172d86a275ed9"}
+      ]
+    },
+    "2007-williams-fw29": {
+      "comparison": [
+        "2006-williams",
+        "2008-williams",
+        "2007-ferrari"
+      ],
+      "technical": "En el FW29 la chimenea alargada domina el extremo posterior y se alinea con el perfil superior azul. RBS se prolonga hasta la ceja frontal. Las fotos sitúan el corte bajo Lenovo y una pequeña curva hacia arriba en la repisa posterior.",
+      "profile": "4cc1af3b79807cd94527",
+      "images": [
+        {"id":"ca7e778a0e27334a58f7","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=4#2007_16_152","sha256":"001aa6c785599601"},
+        {"id":"1b2d8400f410bb222279","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=4#2007_16_162","sha256":"5df5477dc4502dee"},
+        {"id":"fdeacd56d30dab45f4ff","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_075","sha256":"ad670c3f54c3b49f"},
+        {"id":"d5ef1a97b4334d04984e","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_16&page=4#2007_16_160","sha256":"53bfa18c09fba30d"},
+        {"id":"d1cb128c0ff34a374b8e","view":["top","rear"],"source":"https://www.f1-photo.com/Photo/Rosberg_2007_Brazil_01_PHC.jpg/Search:Team:Williams%20Year:2007/p14x20","sha256":"6744a301ef7eb236"},
+        {"id":"88b72334f77e265af1ad","view":["rear"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/rear-view-of-the-fw29-williams-formula-one-car-foto-jornal%C3%ADstica/73310241","sha256":"51b594e0e1930803"},
+        {"id":"4cc1af3b79807cd94527","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_145","sha256":"5f2e8345d5c895ac"}
+      ]
+    },
+    "2008-toro-rosso-str2b": {
+      "comparison": [
+        "2008-toro-rosso",
+        "2008-red-bull"
+      ],
+      "technical": "En el STR2B se mantiene la mayor parte del STR2, incluida la abertura delantera en forma de erre. Se ajustan el radio inferior, la longitud de los tabiques bajo el morro, la chimenea ancha y el mástil exterior según las fotografías de la primera parte de 2008.",
+      "profile": "d43ca696ea0c1e7e7e2c",
+      "images": [
+        {"id":"d43ca696ea0c1e7e7e2c","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_185","sha256":"c091656f70fce95e"},
+        {"id":"6b5b6400a74c2a3baaf7","view":["front"],"source":"https://commons.wikimedia.org/wiki/File:Sebastian_Vettel_2008_Barcelona_test.jpg","sha256":"bdd4e39228a60a24"},
+        {"id":"de18deae53dee8592826","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_174","sha256":"a0d57bf23db3e0c2"},
+        {"id":"9bc7c5102c885fad5cfe","view":["top","rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_188","sha256":"b968c5b18c450e38"},
+        {"id":"a407730c6ec7667777ae","view":["top","front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_184","sha256":"1cf750a7ebdba94b"},
+        {"id":"83e22c5ee4905ecf08e9","view":["rear"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_187","sha256":"6ee04aa8b017913c"}
+      ]
+    },
+    "2008-toyota-tf108": {
+      "comparison": [
+        "2006-toyota",
+        "2008-bmw-sauber",
+        "2008-ferrari",
+        "2008-mclaren"
+      ],
+      "technical": "En el TF108 el cambio de filosofía de Toyota para 2008 desplaza hacia atrás la placa mayor. Se incluye el par bajo los brazos delanteros, el vaciado profundo de la base y el amplio panel rojo delante de Denso. La foto posterior sitúa el ala roja sobre la repisa blanca, separada del borde del radiador.",
+      "profile": "f84ecb5d026343e0370a",
+      "images": [
+        {"id":"f84ecb5d026343e0370a","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=5#2008_02_202","sha256":"bcbe39f42815267a"},
+        {"id":"efcb185e0e9ae1707f94","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_189","sha256":"ba7d23b3abf54615"},
+        {"id":"2a58b40d0ca29864e1a2","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_198","sha256":"161797f0457a9b99"},
+        {"id":"672723165d5ee3bb0875","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=5#2008_02_210","sha256":"96a714cbff63ae2a"},
+        {"id":"435a8ca1ebbe64c21fe9","view":["top"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_196","sha256":"9ad5d3d95345036b"},
+        {"id":"d3d989152aeae9679c69","view":["rear"],"source":"https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_197","sha256":"bd7b173a969fc086"}
+      ]
+    },
+    "2009-force-india-vjm02": {
+      "comparison": [
+        "2009-bmw-sauber",
+        "2009-brawn"
+      ],
+      "technical": "El VJM02 ensayado en Jerez combina una toma alta con una pared naranja de pie estrecho y retorno sobre la boca. Las fotos de detalle muestran Gitanjali Lifestyle y la repisa que atraviesa la pala. En el labio, la cartela oscura de dos líneas se interpreta como Royal Challenge por su aspecto y la firma de la cubierta. Su lectura es incierta. La planta de presentación solo guía el estrechamiento trasero.",
+      "profile": "3348df2b96ce989c504e",
+      "images": [
+        {"id":"3348df2b96ce989c504e","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=2#2009_25_071","sha256":"c8864d0c946d1343"},
+        {"id":"c7c825b687bd4f4f9b75","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=2#2009_25_070","sha256":"e96d75fff901c065"},
+        {"id":"c83a8010aef483243b7a","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=2#2009_25_082","sha256":"b3840418368f2dce"},
+        {"id":"52697265462c60c98036","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=2#2009_25_073","sha256":"54716fa66d037c39"},
+        {"id":"e943487b0828102a476a","view":["top"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/in-this-handout-image-supplied-by-force-india-f1-the-foto-jornal%C3%ADstica/85159150","sha256":"d75ea1c46fa9c37d"},
+        {"id":"75391bf208bbed499552","view":["rear"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=2#2009_25_072","sha256":"97e2dffe2cd05551"},
+        {"id":"277d18a93110bd061837","view":["cockpit"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=2#2009_25_079","sha256":"e768e715b8515c0c"},
+        {"id":"ccf06f7749917294b84a","view":["cockpit"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=2#2009_25_085","sha256":"6841e6c4e2c7f6a7"}
+      ]
+    },
+    "2009-mclaren-mp4-24": {
+      "comparison": [
+        "2009-brawn",
+        "2009-ferrari"
+      ],
+      "technical": "En el MP4-24 la veta de plata continúa sobre la boca arqueada, con el rótulo Vodafone en rojo. El detalle del frontal muestra el pie estrecho del deflector, la placa baja con cresta adelantada y la caída hacia el zócalo de la toma. El socavado alto se contrasta con la presentación y la foto en tres cuartos.",
+      "profile": "87deeef089420023b12d",
+      "images": [
+        {"id":"87deeef089420023b12d","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=2#2009_25_087","sha256":"6b56bd2f6eca2c0d"},
+        {"id":"c99c66291b5ac24b545b","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=3#2009_25_101","sha256":"0e1dda51e613fb8e"},
+        {"id":"d474fa7cae4476a8b8c7","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=2#2009_25_089","sha256":"298f7592830c8a67"},
+        {"id":"0009b9cd2dce73f7e119","view":["rear3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mclaren-mp4-24-f1-car-as-driven-by-lewis-hamilton-in-foto-jornal%C3%ADstica/2297508364","sha256":"8353adcd8f632f07"},
+        {"id":"edf6a49f291c0130076c","view":["top"],"source":"https://autoracingworld.wordpress.com/2009/01/16/vodafone-mclaren-mercedes-mp4-24-photos-press-pack-and-technical-specification/","sha256":"babf11c83011ccce"},
+        {"id":"5458a6e154e6d337be69","view":["rear"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=2#2009_25_097","sha256":"684810e9dfc31086"},
+        {"id":"c5a82484a0c874971474","view":["cockpit"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=3#2009_25_102","sha256":"f36612ee131a76a9"}
+      ]
+    },
+    "2009-red-bull-rb5": {
+      "comparison": [
+        "2009-toro-rosso",
+        "2009-renault"
+      ],
+      "technical": "El RB5 de Barcelona presenta flancos casi rectos que se abren en la base. Se contrasta esta forma con el estrechamiento de las demás tomas de 2009. La cinta roja, azul y plata gira sobre la boca. Se representa la aleta alta de la versión con espejo exterior, distinta de las primeras pruebas.",
+      "profile": "3a5386af927fb88a9bb7",
+      "images": [
+        {"id":"3a5386af927fb88a9bb7","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=3#2009_25_106","sha256":"5463d6b068105014"},
+        {"id":"1b4256c1339190a4d6bb","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=3#2009_25_112","sha256":"dd6d3102c79ff912"},
+        {"id":"524190ae08215b62bda4","view":["front3q"],"source":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mark-webber-red-bull-rb5-renault-during-the-foto-jornal%C3%ADstica/2160175248","sha256":"75b2dfa6a80e01b7"},
+        {"id":"f7814406b5167737cf61","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=3#2009_25_109","sha256":"c39ce1121f4b9647"},
+        {"id":"260c583bb99dea0fc40a","view":["top"],"source":"https://www.autoevolution.com/news/red-bull-to-update-rb5-by-melbourne-4683.html","sha256":"7a755d72f7f255e9"},
+        {"id":"fe2994bfc6121a603b14","view":["rear","detail"],"source":"https://www.theautochannel.com/news/2009/03/28/454936.html","sha256":"3e2a02437af34fb2"}
+      ]
+    },
+    "2009-toyota-tf109": {
+      "comparison": [
+        "2009-ferrari",
+        "2009-bmw-sauber"
+      ],
+      "technical": "El TF109 mantiene la pincelada en el deflector exento, con pie negro más estrecho, y la inscripción Denso en el borde rojo de la toma. La fotografía superior permite diferenciar el reborde oscuro en el panel térmico del embudo del tubo. Se aproxima el recorte de chapa sobre la tapa.",
+      "profile": "c10e09d9228fef6e9d66",
+      "images": [
+        {"id":"c10e09d9228fef6e9d66","view":["side"],"source":"https://toyotagazooracing.com/archive/ms/jp/F1archive/season/gp2009/01_australia/photo.html","sha256":"0b4a425b618fb7bb"},
+        {"id":"b85b6d6c6351e3bdbac7","view":["front"],"source":"https://www.carmagazine.co.uk/car-news/first-official-pictures/ferrari/gallery-formula-1-2009-cars-unveiled/","sha256":"8b71773b0dedfd8b"},
+        {"id":"c34fd43946d6757e34e6","view":["front3q"],"source":"https://toyotagazooracing.com/archive/ms/jp/F1archive/season/gp2009/14_singapore/report.html","sha256":"309b84813f450fd5"},
+        {"id":"8e18f7ea754aa66d97c9","view":["top","rear3q"],"source":"https://toyotagazooracing.com/archive/ms/en/F1archive/season/gp2009/13_italy/report.html","sha256":"444f8534347677a8"},
+        {"id":"348df2990ceaf154ab8d","view":["top"],"source":"https://toyotagazooracing.com/archive/ms/jp/F1archive/news/2009/20090115_images.html","sha256":"74d85994a8aa083b"},
+        {"id":"e8208518cb4f1d6b1bab","view":["rear"],"source":"https://commons.wikimedia.org/wiki/File:TF109_rear_detail.jpg","sha256":"a4f23e408e2b0650"}
+      ]
+    },
+    "2009-williams-fw31": {
+      "comparison": [
+        "2009-renault",
+        "2009-bmw-sauber",
+        "2009-ferrari"
+      ],
+      "technical": "En el FW31 el hombro bajo mantiene un campo blanco con la firma Green Flag en la curvatura. La pala azul asciende desde un pie estrecho y se cierra hacia dentro. La vista lateral y la posterior acotan el barrido de la cintura y la salida baja de la cola.",
+      "profile": "9fe28173e63e20d092e9",
+      "images": [
+        {"id":"9fe28173e63e20d092e9","view":["side"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=4#2009_25_176","sha256":"36e12a9ac333af5c"},
+        {"id":"eda2b3f3cf3da4fb1712","view":["front"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=4#2009_25_180","sha256":"b9b32e304c3ea5d4"},
+        {"id":"c24c29bcb4d67e34ae2f","view":["front3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=4#2009_25_181","sha256":"d610cf333d40b6a3"},
+        {"id":"4e411836733d16bc7c12","view":["rear3q"],"source":"https://www.cr-images.de/events_gallery.php?event=2009_25&page=4#2009_25_186","sha256":"704a65d621dbb68e"},
+        {"id":"4799d74f8c04b7690f12","view":["top"],"source":"https://exclusivecarregistry.com/model/williams/fw31","sha256":"e289770cda7b34c8"},
+        {"id":"3a5cc0525008ca6e3146","view":["rear"],"source":"https://www.autoevolution.com/news/ferrari-are-positive-of-favorable-diffuser-verdict-5753.html","sha256":"138d8742a143bd24"}
+      ]
+    }
+  }
+}

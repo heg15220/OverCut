@@ -16,7 +16,7 @@ _LOWER=tuple((f,foil_thickness(f,.096)+.136*f*(1-f))
 
 
 def section(part,columns,top,under='carbon',t=.09,camber=.034,fwd=False,reverse=False,detail=False,
-            band=None,window=None,projection=None,slot=False,neutral=False):
+            band=None,window=None,projection=None,slot=False,neutral=False,span_uv=None):
     """Columns are [x, leading y, leading z, horizontal chord, rise].
     Inverted foil, cosine spacing on both sides at the leading edge and a closed thin trailing edge.
     """
@@ -40,6 +40,8 @@ def section(part,columns,top,under='carbon',t=.09,camber=.034,fwd=False,reverse=
                     for f,z in frontdatum.surface(d.lod,sign>0)]
         up,low=cross(1),cross(-1)
     def upper(p,u,v):
+        if span_uv:
+            return span_uv(p,v,True)
         if projection and 2004<=d.year<=2009:
             # A painted sign spanning both fixed blades reads from the front
             # as well as from behind. Reverse X only on the camera-facing side.
@@ -56,6 +58,8 @@ def section(part,columns,top,under='carbon',t=.09,camber=.034,fwd=False,reverse=
             v=(i-1+.5-.5*cos(v*pi))/n
         return (u if reverse else 1-u,v)
     def lower(p,u,v):
+        if span_uv:
+            return span_uv(p,v,False)
         if projection:
             extent,bottom,top=projection
             return (ratio(p[0],-extent,extent),ratio(p[2],bottom,top))
@@ -264,6 +268,9 @@ def tusk(d,wing,s,half):
 
 
 def frontwing(d):
+    if 1998<=d.year<=2009:
+        from wing98 import front
+        return front(d)
     if 2015<=d.year<=2021:
         from wing15 import front
         return front(d)
@@ -909,6 +916,10 @@ def flow_devices(d):
     p=d.part('Aero • flow conditioners')
     y=d.year
     for s in SIDES:
+        if 1998<=y<=2009:
+            from side98 import flow
+            flow(d,p,s)
+            continue
         if 2015<=y<=2021:
             from side15 import flow
             flow(d,p,s)

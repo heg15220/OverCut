@@ -102,7 +102,7 @@ def benetton(b, p, d, c, l, alt):
         path(b,[(0,.744),(.625,.615),(1,.673),(1,1),(0,1)],red)
         letter(b,'AKAI',.391,.791,.569,.183,'serif',white)
     elif p == 'tub':
-        path(b,[(0,.842),((.377,.744),(.668,.878),(1,.441)),(1,1),(0,1)],navy)
+        path(b,[(0,.842),((.377,.744),(.668,.878),(1,.743)),(1,1),(0,1)],navy)
         letter(b,'MILD SEVEN',.144,.254,.246,.151,'bold',white,navy)
         stack(b,[('HEWLETT',.507,.083,.086,'bold',white),
                  ('PACKARD',.593,.083,.079,'bold',white)],x=.789)
@@ -113,7 +113,6 @@ def benetton(b, p, d, c, l, alt):
         letter(b,'BENETTON',.5,.641,.679,.035,'thin',white)
         letter(b,'PLAYLIFE',.497,.757,.566,.035,'bold',white)
         bridgestone(b,.502,.872,.371,.076,WHITE)
-        b.rect(0,.949,1,1,red)
     elif p == 'fin':
         b.clear(blue)
         stack(b,[('HEWLETT',.223,.762,.093,'bold',white),
@@ -128,7 +127,7 @@ def benetton(b, p, d, c, l, alt):
     elif p == 'frontFlap':
         b.clear(blue)
         b.rect(0,.457,1,1,navy)
-        mild(b,.499,.504,.442,.797,navy,white,split=True)
+        mild(b,.466,.507,.505,.797,navy,white,split=True)
         return True
     elif p == 'frontEnd':
         b.rect(0,0,1,.504,blue)
@@ -138,7 +137,12 @@ def benetton(b, p, d, c, l, alt):
         letter(b,'AKAI',.492,.133,.755,.094,'serif',white)
         letter(b,'PLAYLIFE',.453,.273,.637,.06,'italic',navy)
         bib(b,d,.499,.486,.536,.243,'serif',blue)
-    elif p in ('flap','flapRear'):
+    elif p == 'flapRear':
+        # Solid BENETTON on the reverse of the reference car. The front
+        # retains the navy tobacco panel.
+        b.clear(blue)
+        letter(b,'BENETTON',.5,.502,.935,.604,'black',WHITE,navy,outline=8)
+    elif p == 'flap':
         b.clear(navy)
         path(b,[(0,0),(1,0),(1,.14),(.641,.808),(.431,.911),(0,.32)],blue)
         mild(b,.502,.488,.869,.621,navy,white)
@@ -439,7 +443,8 @@ def prost(b, p, d, c, l, alt):
     elif p == 'flap':
         panel_text(b,'GAULOISES',ink,WHITE,'serif',.847,.639)
     elif p == 'flapRear':
-        panel_text(b,'BRIDGESTONE',ink,WHITE,'fast',.846,.497)
+        b.clear(WHITE)
+        bridgestone(b,.501,.491,.912,.601,BLACK)
 
 
 def sauber(b, p, d, c, l, alt):
@@ -470,8 +475,8 @@ def sauber(b, p, d, c, l, alt):
         path(b,[(0,.173),(.217,.266),(.056,.427),(.69,.791),(0,.635)],teal)
         goodyear(b,.456,.861,.558,.089,WHITE)
     elif p == 'tub':
-        b.oval(1,.469,.118,.582,yellow)
-        bull(b,.858,.574,.134,.521,fill=red,outline=.035)
+        path(b,[(.846,0),(1,0),(1,1),(.919,1),(.889,.571)],yellow)
+        bull(b,.849,.502,.152,.774,fill=red,outline=.035)
         letter(b,'CATIA',.202,.254,.114,.11,'bold',WHITE)
         container(b,.061,.284,.037,.149,red,WHITE,.011)
     elif p == 'nose':
@@ -483,8 +488,8 @@ def sauber(b, p, d, c, l, alt):
                  ('CATIA',.605,.558,.036,'black',WHITE)])
         goodyear(b,.499,.694,.634,.027,WHITE)
         marelli(b,.495,.778,.471,.044,WHITE)
-        b.oval(.504,1,.781,.165,yellow)
-        bull(b,.5,.919,.296,.032,fill=red,edge=None)
+        path(b,[(0,.846),((.162,.818),(.838,.818),(1,.846)),(1,1),(0,1)],yellow)
+        bulls(b,.498,.914,.451,.022)
     elif p == 'fin':
         b.clear(blue)
         b.rect(0,.024,1,.044,teal)
@@ -504,7 +509,14 @@ def sauber(b, p, d, c, l, alt):
         petronas(b,.446,.317,.804,.108,BLACK,logo=False)
         letter(b,'MALAYSIA',.457,.434,.734,.073,'bold',red)
         bib(b,d,.42,.649,.563,.222,'fast',red,WHITE)
-    elif p in ('flap','flapRear'):
+    elif p == 'flapRear':
+        b.clear(teal)
+        b.path([(.05,.423),(.155,.136),(.143,.54)],WHITE)
+        b.path([(.068,.43),(.145,.213),(.13,.515)],teal)
+        b.oval(.091,.621,.041,.206,WHITE)
+        b.oval(.091,.621,.025,.135,teal)
+        letter(b,'PETRONAS',.544,.488,.766,.605,'black',WHITE,blue,outline=7)
+    elif p == 'flap':
         b.clear(teal)
         petronas(b,.502,.503,.832,.577,BLACK)
     elif p == 'rearLogo':
@@ -618,7 +630,8 @@ def tyrrell(b, p, d, c, l, alt):
         path(b,[(0,0),(.661,.354),(.308,.438),(0,.402)],black)
         letter(b,'PIAA',.129,.207,.142,.118,'black',WHITE)
         letter(b,'brother',.796,.501,.193,.214,'round',BLUE)
-        b.path([(.849,.684),(.916,.467),(.957,.54)],'#2B893B')
+        # The Rosset car has two yellow fins. The green mark on the
+        # Takagi photograph is a separate vane, not a painted stripe.
     elif p == 'nose':
         stack(b,[('PIAA',.186,.602,.062,'black',black),
                  ('LYCRA',.394,.467,.039,'thin',black),('YKK',.545,.541,.066,'black',BLUE)])

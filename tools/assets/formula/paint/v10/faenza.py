@@ -222,7 +222,7 @@ def side(b,p,d,c):
         horn(b,(-.089,.382),(.032,.273),(.162,.505),(length,.139),.312)
         horn(b,(-.118,.589),(.019,.672),(.073,.638),(.195,.411),.249)
         path(b,[(.83,.08),(.926,.017),(.937,.531),(.882,.674)],CARMINE)
-        path(b,[(.902,.013),(.986,.0),(1,.861),(.926,.553)],c['nose'])
+        path(b,[(.835,.0),(1,.0),(1,1),(.886,1),(.896,.568)],c['nose'])
 
 
 def toro_rosso(b,p,d,c,l,alt):
@@ -250,20 +250,21 @@ def toro_rosso(b,p,d,c,l,alt):
         path(b,[(.994,.68),(.832,.743),(.696,.923),(.994,.948)],CARMINE)
         path(b,[(-.013,.823),(.196,.761),(.852,.755),(1.043,.832),
                 (1,1),(.0,1)],gold)
-        b.oval(.5,.925,.157,.021,navy)
-        bulls(b,.502,.918,.172,.013)
-        letter(b,'Toro Rosso',.5,.933,.157,.009,'bold',WHITE)
+        b.oval(.5,.935,.261,.017,navy)
+        bulls(b,.502,.931,.246,.009)
+        letter(b,'Toro Rosso',.5,.941,.248,.007,'bold',WHITE)
     elif p=='frontEnd':
         red_word(b,.459,.601,.789,.377)
-    elif p=='rearLogo' and late:
+    elif p=='rearLogo':
         b.clear(navy)
-        letter(b,'Red Bull',.479,.786,.838,.211,'bold',CARMINE,WHITE,outline=8)
+        letter(b,'Red Bull',.479,.786 if late else .671,.838,
+               .211 if late else .353,'bold',CARMINE,WHITE,outline=8)
     elif p=='frontWing':
         b.clear(navy)
         pin(b,[(.0,.967),(.807,.974)],'#4A5265',.016)
     elif p=='frontFlap':
         b.clear(navy)
-        letter(b,'Bull' if b.left else 'Red',.488,.535,.815,.817,'bold',CARMINE,WHITE,outline=8)
+        letter(b,'Bull' if b.left else 'Red',.488,.475,.864,.845,'bold',CARMINE,WHITE,outline=8)
         return True
     elif p=='rearEnd':
         b.clear(navy)

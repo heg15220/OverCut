@@ -47,7 +47,7 @@ def arrows(b,p,d,c,l,alt):
         marelli(b,.742,.851,.267,.137,black)
     elif p=='tub':
         path(b,[(0,0),(1,0),(1,.838),(.755,.781),(.576,.173),(.245,.069),(0,.066)],orange)
-        letter(b,'LOST BOYS',.803,.443,.222,.178,'black',white,black)
+        letter(b,'LOST BOYS',.803,.508,.207,.205,'black',white,black)
         pin(b,[(.671,.794),(.889,.823),(.958,.698)],black,.023)
     elif p=='nose':
         letter(b,'chello',.262,.222,1.31,.064,'italic',black,angle=90)
@@ -208,7 +208,7 @@ def benetton(b,p,d,c,l,alt):
         bridgestone(b,.586,.683,.084,.162,ink)
     elif p=='frontFlap':
         b.clear(cyan)
-        mild(b,.418,.493,.47,.754,ink,white,True)
+        mild(b,.476,.501,.537,.795,ink,white,True)
         return True
     elif p=='frontEnd':
         b.clear(blue)
@@ -280,7 +280,7 @@ def jaguar(b,p,d,c,l,alt):
         letter(b,'BRIDGESTONE',.469,.838,.521,.138,'fast',white,ink)
     elif p=='frontFlap':
         b.clear(white)
-        letter(b,'DHL',.518,.452,.373,.465,'fast',red)
+        letter(b,'DHL',.515,.531,.409,.516,'fast',red)
         return True
     elif p=='frontEnd':
         letter(b,'HSBC',side(b,.439,-.135),.579,.516,.306,'serif',BLACK)
@@ -351,7 +351,6 @@ def jordan(b,p,d,c,l,alt):
         bridgestone(b,.493,.819,.364,.051,black,WHITE)
         letter(b,'brother',.5,.878,.432,.023,'bold',black)
         letter(b,'H',.5,.924,.173,.038,'regular',black)
-        b.rect(0,.955,1,1,black)
     elif p=='fin':
         mandible(b,d.year,yellow,black)
     elif p=='frontWing':
@@ -424,10 +423,18 @@ def mclaren(b,p,d,c,l,alt):
         b.oval(.657,.704,.097,.046,WHITE)
         b.oval(.654,.705,.054,.023,red)
     elif p=='nose':
-        mp414(b,p,d,c,l,alt)
-        b.rect(0,.931,1,.958,silver)
-        letter(b,'COMPUTER',.5,.913,.353,.016,'bold',BLACK)
-        letter(b,'ASSOCIATES',.499,.935,.396,.016,'bold',BLACK)
+        # MP4/15 and MP4/16 have a silver brow above the red lip.
+        gradient(b,silver,'#F2F3F4',0.,.26,False)
+        b.rect(.259,0.,.741,1.,'#F2F3F4')
+        gradient(b,'#F2F3F4',silver,.74,1.,False)
+        gradient(b,'#F0F1F4','#818B9F',.894,.967)
+        b.rect(0.,.967,1.,1.,'#818B9F')
+        west(b,.5,.136,.635,.066)
+        bib(b,d,.502,.338,.577,.109,'bold',red)
+        mobil(b,.5,.49,.644,.058,ink)
+        if d.year==2000:
+            star(b,.5,.67,.557,.068,ink)
+        bridgestone(b,.5,.848,.503,.066,ink)
     else:
         return mp414(b,p,d,c,l,alt)
 
@@ -584,7 +591,7 @@ def prost(b,p,d,c,l,alt):
         letter(b,'BRIDGESTONE',.536,.807,.539,.095,'fast',WHITE)
     elif p=='frontFlap':
         b.clear(blue)
-        letter(b,'GAULOISES',.5,.544,.81,.507,'serif',WHITE)
+        letter(b,'GAULOISES',.5,.509,.842,.592,'serif',WHITE)
         return True
     elif p=='frontEnd':
         letter(b,'BRIDGESTONE',.424,.597,.704,.198,'fast',BLACK,WHITE,outline=8)

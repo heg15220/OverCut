@@ -158,6 +158,9 @@ def wheel(d):
         if not d.lod:
             p.poly('@placard',[at(x*.036,z*.012,.0112) for x,z in [(-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5)]],
                    uvs=[(0,0),(1,0),(1,1),(0,1)])
+    elif 1998<=d.year<=2009:
+        from instruments98 import board
+        rimM,width,h,zc,height=board(d,p,fixed,at,world,design,horseshoe,dashboard)
     else:
         rimM=[.286,.215 if horseshoe else .188]
         bridge=design in ('butterfly','bridge')
@@ -249,6 +252,9 @@ def wheel(d):
 
 
 def mirrors(d):
+    if 1998<=d.year<=2009:
+        from mirrors98 import mirrors as period_mirrors
+        return period_mirrors(d)
     p=d.part('Mirrors')
     width=.129 if d.old else .161 if d.year<2023 else .214
     tall=.059 if d.old else .057
@@ -262,17 +268,9 @@ def mirrors(d):
     for s in SIDES:
         x=dx*s
         coat=d.finish.side('mirror',s)
-        if d.id=='2009-red-bull-rb5':
-            # Barcelona. The mirror sits on the shoulder vane itself,
-            # without a bar running across the opening to the monocoque.
-            lead,edge,lift,roll=d.form['shoulderFence']
-            root=(s*(d.podHalf+edge-.052),d.podY+lead-.049,d.podTop+lift-.011)
-            p.rod(coat,root,(x+s*.056,y+.009,z-.014),.018,.012,
-                  steps=d.level(10,8,6),hint=(1,0,0),oval=1.97)
-        else:
-            path=[(s*.248,y-.051,z-.107),(s*.30,y-.024,z-.046),
-                  (x-s*.059,y+.01,z-.046),(x-s*.035,y+.018,z-.015)]
-            p.hose('carbon' if late else coat,path,[.014,.01,.009,.012],steps=d.level(12,7,5),oval=.53)
+        path=[(s*.248,y-.051,z-.107),(s*.30,y-.024,z-.046),
+              (x-s*.059,y+.01,z-.046),(x-s*.035,y+.018,z-.015)]
+        p.hose('carbon' if late else coat,path,[.014,.01,.009,.012],steps=d.level(12,7,5),oval=.53)
         if d.feature('mirror-spar'):
             from wings import section
             # W13. The upper side-impact spar is outside the radiator cover.
@@ -287,7 +285,7 @@ def mirrors(d):
                     tip=z-.064+.003*j
                     p.slab('carbon',[(xx,y+.032,tip-.018),(xx,y-.043,tip-.011),
                            (xx,y-.029,tip+.034),(xx,y+.01,tip+.029)],(s*.004,0,0),flip=s>0)
-        elif late or dx>.52 and d.id!='2009-red-bull-rb5':
+        elif late or dx>.52:
             ax,ay,az=d.guide['mirror'][s]
             p.rod('carbon',(ax,ay,az-.011),(x+s*.027,y+.015,z-.023),
                   .014,.009,hint=(1,0,0),oval=2.18)
@@ -299,7 +297,7 @@ def mirrors(d):
                     z+.5*tall*signed(sin(t),.51)*scale) for t in a]
         housing=[ring(h,r) for h,r in ((.071,.11),(.066,.54),(.046,.89),(.017,1.06),
                     (-.019,1.06),(-.027,1),(-.029,.909))]
-        if d.id=='2009-red-bull-rb5' or 'mirrorStamp' in d.form:
+        if 'mirrorStamp' in d.form:
             # Reuse an existing emblem on the curved housing. The centre
             # is measured down from the top of the original painted panel.
             tag,cx,cy,du,dv=d.form.get('mirrorStamp',('@number',.5,.5,1.,1.))

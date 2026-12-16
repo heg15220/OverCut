@@ -1,0 +1,33 @@
+{
+  "2008-toro-rosso-str2b": {
+    "rows": [[-325,417,184,592],[0,357,237,563],[150,334,249,528],[335,313,254,484],[522,272,258,407],[632,247,262,358],[732,218,265,325]],
+    "joint": 149,
+    "wall": [31,29,7,8,3],
+    "blade": [22,21,6,6,-3],
+    "end": [291,2.82,1.61],
+    "masts": [[-29,-667,133,-11],[13,-583,129,-8]],
+    "blades": [[0,-64,122,29,11,"graphite",1]],
+    "feed": [72,15,0.9,59],
+    "meshPitch": 3.2,
+    "noseBand": "nose",
+    "chin": [165,"nose"],
+    "photos": ["d43ca696ea0c1e7e7e2c","56727dbc44bf2bf7fc7d","a407730c6ec7667777ae","de18deae53dee8592826","9bc7c5102c885fad5cfe","77c5e8317b17086fe964","6b5b6400a74c2a3baaf7"],
+    "pages": ["D1-a935135f74","D2-bdc0204dc4","D5-16763c5ebf","A0-28a590573a","A6-e1fe5f44fa","A7-c027165264","A8-54c1a60c76"],
+    "note": "STR2B. Variante inicial, más corta bajo el puente. La sección de anchura generosa y los labios dorados conservan el parentesco con STR2. La vista frontal sitúa la abertura elíptica justo debajo de la placa oval."
+  },
+  "2008-toyota-tf108": {
+    "rows": [[-325,428,173,585],[0,367,224,566],[150,344,242,523],[470,305,247,454],[615,279,237,377],[725,257,231,328],[825,218,235,305]],
+    "joint": 141,
+    "wall": [25,30,7,9,3],
+    "blade": [26,23,7,6,-4],
+    "end": [267,3.11,1.96],
+    "masts": [[-12,-627,169,-4],[15,-556,146,-9],[1,-382,96,-10]],
+    "blades": [[0,-52,128,41,12,"graphite",2]],
+    "camera": [356,62,69,93,33,"graphite","foil"],
+    "noseBand": "base",
+    "chin": [156,"base"],
+    "photos": ["f84ecb5d026343e0370a","efcb185e0e9ae1707f94","435a8ca1ebbe64c21fe9","2a58b40d0ca29864e1a2","41161ca515faa6d0f061","4318ab250f49012a854d","02cf2c0c5e161301fde4"],
+    "pages": ["D2-d820a2af2e","D3-141bccdb4d","D5-18eae44865","A3-f77ee0217f","A5-6690e2b31d","A7-5a8e6e1909","A10-df9c6729cd"],
+    "note": "TF108. Punta blanca en forma de cuchara con aristas suaves. La vista superior confirma el gran cambio de anchura respecto al TF107. Las cajas oscuras son cortas y sobresalen poco. En la variante de pruebas no se dibuja un dorsal."
+  }
+}

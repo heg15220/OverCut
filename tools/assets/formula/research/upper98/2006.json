@@ -6,6 +6,7 @@
     "crest": [20,29,41],
     "camera": [61,19],
     "bar": "graphite",
+    "project": true,
     "detail": "triángulo blanco estrecho con radio muy pequeño arriba"
   },
   "2006-super-aguri-sa05": {

@@ -103,7 +103,14 @@ def verify_runtime(key,work,files,installed):
         check(len(layer['displacements'])==(3 if INDEX[key]['year']==2026 else
               1 if INDEX[key]['year']>=2011 else 0),'missing dynamic aero')
         check(layer['calls']>0 and layer['triangles']>0,'empty mesh in WebGL')
-        if INDEX[key]['year']>=2018:
+        year=INDEX[key]['year']
+        if 1998<=year<=2009 or 2015<=year<=2017:
+            p=layer.get('driver')
+            check(p and p['pilot'] and p['helmet'],'missing period driver')
+            check(220<p['helmetHeightMm']<310 and p['lowerMm']==-30 and
+                  p['visorDeltaMm']>0 and p['gripMm']<1,'period seat or steering grip')
+            check({'visor','profile','grips'}<=set(log['views']),'missing period cockpit views')
+        if year>=2018:
             p=layer['driver']
             check(p['helmet'] and p['pilot'] and p['arcMm']>0 and p['lineMm']>0 and
                   p['turnedLineMm']>0,'helmet envelope')

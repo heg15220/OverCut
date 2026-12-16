@@ -20,6 +20,9 @@ def layout(d):
 
 
 def external(d):
+    if 1998<=d.year<=2009:
+        from instruments98 import external as fixed
+        return fixed(d)
     return layout(d) in ('round','arch','bridge','butterfly')
 
 
@@ -44,6 +47,9 @@ def switches(d):
 
 
 def digital(b,d):
+    if 1998<=d.year<=2009:
+        from instruments98 import digital as panel
+        return panel(b,d)
     kind=layout(d)
     b.rect(0,0,1,1,'#0c1012')
     if kind in ('round','arch','bridge','segment'):
@@ -73,6 +79,9 @@ def digital(b,d):
 
 
 def legends(b,d):
+    if 1998<=d.year<=2009:
+        from instruments98 import legends as panel
+        return panel(b,d)
     # Face, chamfered bezel, marked rotary dials and tactile switches are
     # separate surfaces. The carbon is baked once in an existing UV tile.
     b.rect(0,0,1,1,'#16191d')

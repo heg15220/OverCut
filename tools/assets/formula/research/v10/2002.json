@@ -173,7 +173,8 @@
       "exhaust": "periscope"
     },
     "special": [
-      "pod-winglets"
+      "pod-winglets",
+      "single-keel"
     ],
     "notes": "F2001B de las primeras pruebas de 2002. Morro curvado con caída muy marcada, pilones cortos, entrada triangular y pontón de hombro alto del F2001. La librea ya lleva el gran anillo blanco de Vodafone sobre rojo y el panel blanco en el deflector. Dimensiones de referencia del F2001, sin utilizar la geometría del posterior F2002. El deflector blanco sube en curva desde la boca del radiador hasta poco antes de la rueda, con un fino trazo rojo en el extremo inferior.",
     "wheelbaseM": 3.01,

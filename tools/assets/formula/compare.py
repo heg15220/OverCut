@@ -2,12 +2,15 @@
 import json
 from design import CACHE, HERE, INDEX, research
 from reference_views import POSES
+from series import STUDIO
 
 OUTPUT=HERE.parents[2]/'outputs/OverCut-F1-1988-2026'
-OLD=CACHE/'check'
+STAGES=(('studio-2-comparison','Studio 2'), ('studio-3-comparison','Studio 3'),
+        ('check','Primer modelo'))
 CURRENT=CACHE/'build'
 STANDARD=('hero','side','left','front','rear','top','back','wheel','frontwing','rearwing',
           'cockpit','snout','engine','radiator','gearbox','under')
+GAME=('hero','profile','eye','visor','grips','headon','bow','cockpitHigh','back','podium')
 
 HTML="""<!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -27,6 +30,9 @@ figure:last-child figcaption{color:#ffc800}img{width:100%;height:auto;max-height
 figure a{display:block;border:0;background:none;cursor:zoom-in;padding:0 10px 14px}
 footer a{color:white}footer a:last-of-type{background:#ffc800;color:#111;font-weight:700}
 aside{font-size:14px;margin:18px 0}main{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}main button{font-size:14px}
+#game{border-top:1px solid #444d5b;padding-top:10px;margin-top:10px}
+#compare{margin-top:16px;font-size:14px;color:#b4beca}
+#cars{min-width:0}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #ffd232;outline-offset:3px}
 button[aria-pressed=true]{color:#111;background:#ffc800;border-color:#ffc800}
 [hidden]{display:none!important}.single{grid-template-columns:1fr}
 @media(max-width:850px){section{grid-template-columns:1fr}img{max-height:38vh}nav{gap:6px}select{max-width:calc(100% - 112px)}}
@@ -34,12 +40,14 @@ button[aria-pressed=true]{color:#111;background:#ffc800;border-color:#ffc800}
 </style>
 <header><b>OVERCUT &nbsp; / &nbsp; MANAGER</b><small id="status"></small><nav><a href="index.html">Catálogo</a><a id="measure" href="medidas.html">Comparar a escala</a></nav></header>
 <h1 id="name"></h1>
-<nav><button id="prev" aria-label="Anterior">←</button><select id="cars" aria-label="Monoplaza"></select><button id="next" aria-label="Siguiente">→</button></nav>
-<main id="tabs"></main>
+<nav><button id="prev" aria-label="Anterior">←</button><select id="season" aria-label="Temporada"><option value="">Todas las temporadas</option></select><select id="cars" aria-label="Monoplaza"></select><button id="next" aria-label="Siguiente">→</button></nav>
+<main><nav id="tabs" aria-label="Vistas de Blender"></nav>
+<nav id="game" aria-label="Vistas del juego"></nav></main>
+<nav id="compare"><label for="stage">Comparar con</label><select id="stage"></select></nav>
 <aside id="matched" hidden>Ángulo ajustado a la fotografía de referencia. Se ha fijado la misma cámara en ambas escenas. Para medir, abre la comparación a escala.</aside>
 <section id="frames">
-<figure id="prevFrame"><figcaption>Edición anterior</figcaption><a id="old" target="_blank"><img alt="Render anterior"></a></figure>
-<figure><figcaption>Studio 2 · Modelo actualizado</figcaption><a id="new" target="_blank"><img alt="Render de la reconstrucción"></a></figure>
+<figure id="prevFrame"><figcaption id="oldName"></figcaption><a id="old" target="_blank" rel="noopener"><img alt="Render anterior"></a></figure>
+<figure><figcaption id="newName"></figcaption><a id="new" target="_blank" rel="noopener"><img alt="Render de la reconstrucción"></a></figure>
 </section>
 <footer><span id="spec"></span><a id="blend" download>Blender ↓</a><a id="glb" download>GLB ↓</a></footer>
 <aside>Selecciona una vista o abre la imagen a tamaño completo. Las flechas del teclado cambian de coche.
@@ -47,32 +55,49 @@ Las vistas estándar se ajustan a cada coche. Las de referencia conservan el enc
 Las medidas corresponden a la malla. Algunas cotas se han estimado a partir de fotografías.</aside>
 <script>
 const data=PAYLOAD;
+const editions=EDITIONS, edition=CURRENT_EDITION;
 const $=id=>document.getElementById(id);
 const root='../../tools/assets/.cache/formula/';
 const select=$('cars');
 const views={hero:'Perspectiva',side:'Perfil',left:'Izquierda',front:'Frente',rear:'Trasera',top:'Planta',back:'Tres cuartos',wheel:'Rueda',frontwing:'Ala delantera',rearwing:'Ala trasera',cockpit:'Habitáculo',snout:'Morro',engine:'Tapa motor',radiator:'Pontón',gearbox:'Difusor',under:'Fondo'};
 Object.assign(views,{'match-f2004m':'Referencia · Ferrari','match-rb5':'Referencia · Montmeló',
   'match-w12f':'Referencia · Frontal','match-w12r':'Referencia · Zaga'});
-for(const c of data)select.add(new Option(c.label,c.id));
+const gameShots={hero:'Perspectiva',profile:'Piloto',eye:'A bordo',visor:'Visera',grips:'Volante',headon:'Frontal',bow:'Morro',cockpitHigh:'Desde arriba',back:'Zaga',podium:'Presentación'};
+for(const [key,name] of Object.entries(gameShots))views['webgl-hero-'+key]='Juego · '+name;
+for(const year of new Set(data.map(c=>c.id.slice(0,4))))$('season').add(new Option(year,year));
+const byKey=new Map(data.map(c=>[c.id,c]));
+function populate(id){
+  select.replaceChildren();
+  for(const c of data)if(c.id.startsWith($('season').value))select.add(new Option(c.label,c.id));
+  if(byKey.has(id)&&id.startsWith($('season').value))select.value=id;
+}
 const [initial,angle]=location.hash.slice(1).split(',');
 let view=Object.hasOwn(views,angle)?angle:'hero';
+let stage='studio-2-comparison';
 function show(){
-  const c=data[select.selectedIndex],v=c.shots;
+  const c=byKey.get(select.value),v=c.shots;
   if(!v[view])view='hero';
   $('name').textContent=c.label;
-  $('status').textContent='COMPARADOR   /   '+String(select.selectedIndex+1).padStart(3,'0')+'  DE  '+data.length;
+  $('status').textContent='COMPARADOR   /   '+String(select.selectedIndex+1).padStart(3,'0')+'  DE  '+select.length;
   $('tabs').replaceChildren();
+  $('game').replaceChildren();
   for(const [key,name] of Object.entries(views))if(v[key]){
     const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',String(key===view));
-    b.onclick=()=>{view=key;show();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})};$('tabs').append(b);
+    b.onclick=()=>{view=key;show();document.querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+    $(key.startsWith('webgl-')?'game':'tabs').append(b);
   }
-  const active=$('tabs').querySelector('[aria-pressed=true]');
-  if(active)$('tabs').scrollLeft=active.offsetLeft-$('tabs').offsetLeft-16;
+  $('game').hidden=!$('game').childElementCount;
   $('matched').hidden=!view.startsWith('match-');
-  $('prevFrame').hidden=v[view]<2;$('frames').classList.toggle('single',v[view]<2);
-  for(const [id,stage] of [['old','check'],['new','build']]){
-    if(id==='old'&&v[view]<2)continue;
-    const link=$(id);link.href=root+stage+'/'+c.id+'/'+view+'.png';link.firstElementChild.src=link.href;
+  const old=v[view].includes(stage)?stage:v[view][0];
+  $('stage').replaceChildren(...v[view].map(key=>new Option(editions[key],key)));
+  $('stage').value=old||'';
+  $('compare').hidden=v[view].length<2;
+  $('prevFrame').hidden=!old;$('frames').classList.toggle('single',!old);
+  $('oldName').textContent=editions[old]||'';
+  $('newName').textContent=edition+(view.startsWith('webgl-')?' · Cargador del Manager':' · Blender');
+  for(const [id,dir] of [['old',old],['new','build']]){
+    if(!dir)continue;
+    const link=$(id);link.href=root+dir+'/'+c.id+'/'+view+'.png';link.firstElementChild.src=link.href;
   }
   const folder=root+'build/'+c.id+'/';
   $('blend').href=folder+c.id+'.blend';$('blend').hidden=!c.blend;
@@ -81,10 +106,12 @@ function show(){
   $('measure').href='medidas.html#'+c.id;
   history.replaceState(null,'','#'+c.id+(view==='hero'?'':','+view));
 }
-function step(n){select.selectedIndex=(select.selectedIndex+n+data.length)%data.length;show()}
+function step(n){select.selectedIndex=(select.selectedIndex+n+select.length)%select.length;show()}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);select.onchange=show;
-document.addEventListener('keydown',e=>{if(e.target===select)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-select.value=initial;if(select.selectedIndex<0)select.value='2005-ferrari-f2004m';if(select.selectedIndex<0)select.selectedIndex=0;
+$('stage').onchange=()=>{stage=$('stage').value;show()};
+$('season').onchange=()=>{populate(select.value);show()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+populate(byKey.has(initial)?initial:'2005-ferrari-f2004m');
 show();
 </script></html>"""
 
@@ -99,7 +126,14 @@ def render():
         values=json.loads((cur/'geometry.json').read_text('utf-8')).get('dimensions',{}).get('built',{})
         created=(cur/(k+'.blend')).stat().st_mtime
         names=list(STANDARD)+['match-'+name for name,pose in POSES.items() if pose.chassis==k]
-        shots={name:1+int((OLD/k/(name+'.png')).is_file()) for name in names
+        # A browser photo from an older delivery can outlive a build.
+        # Require the report to identify the installed bytes for this car.
+        report=cur/'webgl-installed.json'
+        if report.is_file() and (cur/'delivery.json').is_file():
+            ws=json.loads(report.read_text('utf-8'))
+            if ws['files']==json.loads((cur/'delivery.json').read_text('utf-8')):
+                names.extend('webgl-hero-'+v for v in GAME if v in ws['views'])
+        shots={name:[dir for dir,_ in STAGES if (CACHE/dir/k/(name+'.png')).is_file()] for name in names
                if (cur/(name+'.png')).is_file() and (cur/(name+'.png')).stat().st_mtime>=created}
         if 'hero' not in shots:
             continue
@@ -114,7 +148,9 @@ def render():
     if not data:
         raise ValueError('No finished renders')
     OUTPUT.mkdir(exist_ok=True,parents=True)
-    (OUTPUT/'comparar.html').write_text(HTML.replace('PAYLOAD',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')),'utf-8')
+    template=HTML.replace('EDITIONS',json.dumps(dict(STAGES))).replace(
+             'CURRENT_EDITION',json.dumps(STUDIO.replace('-',' ').title()))
+    (OUTPUT/'comparar.html').write_text(template.replace('PAYLOAD',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')),'utf-8')
     print(len(data),'cars,',sum(c['glb'] for c in data),'with compact GLB')
 
 
