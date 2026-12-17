@@ -1,12 +1,56 @@
-# Monoplazas de F1 · punto de reanudación del 16 de diciembre de 2026
+# Monoplazas de F1 · punto de reanudación del 17 de diciembre de 2026
+
+## Actualización del 17 de diciembre
+
+El catálogo con huella `3bd69eab0876d8f0` completa las 51 temporadas entre 1976 y 2026. Añade 281 chasis propios en 172 combinaciones de temporada y equipo. Los 427 registros propios anteriores mantienen sus archivos y ajustes. Se comprobaron los 1.124 GLB nuevos instalados en WebGL y se simularon los 156 grandes premios de las diez temporadas incorporadas. Las dimensiones de estas variantes son estimaciones visuales. La [guía de instalación](../../tools/assets/formula/README.md) distingue la actualización de la instalación completa.
+
+El código de la ampliación se distribuye con el archivo `OverCut-Manager-Codigo-3bd69eab0876d8f0.zip` para la base `82548ffbe`. Los apartados siguientes describen la entrega anterior.
 
 ## Objetivo y alcance
 
-Mejorar los monoplazas nuevos del Manager entre 1988 y 2026 a partir de sus dimensiones, reglamentos y fotografías de época. El objetivo visual es reproducir la caída entre el habitáculo y la punta, el volumen de la tapa motor, los alerones, las ruedas y la decoración de cada variante. Se conservan los coches que ya estaban modelados, los cascos y el cálculo de la simulación.
+Mejorar los monoplazas nuevos del Manager de 1976, 1986 y de 1988 a 2026 a partir de sus dimensiones, reglamentos y fotografías de época. El objetivo visual es reproducir la caída entre el habitáculo y la punta, el volumen de la tapa motor, los alerones, las ruedas y la decoración de cada variante. Se conservan los coches que ya estaban modelados, los cascos y el cálculo de la simulación.
 
 El plan aplica [SRS, apartados 7.2 y 7.3](SRS.md) y [ADR-001](ADR-001-pila-3d.md). RF-3D-01, RF-3D-02, RF-3D-04, RF-3D-05 y RF-3D-06 cubren la representación y sus vistas. RNF-02, RNF-03 y RNF-04 guían los controles de integración, peso y rendimiento.
 
-## Studio 4 · colección completa
+## Studio 6 · modelos publicados
+
+La [galería de cuatro coches](../../outputs/OverCut-F1-1988-2026/index.html#studio-6) reúne los archivos de Blender, GLB y vistas de la edición local con huella `0eaf63d3201f4f07`. En el [comparador](../../outputs/OverCut-F1-1988-2026/comparar.html#2007-mclaren-mp4-22,frontwing) se pueden contrastar los dos frontales con Studio 5.
+
+| Coche | Configuración y trabajo realizado |
+|---|---|
+| [W12](../../tools/assets/formula/research/pair/W12.md) | Presentación de 2021. Punta, bandeja, soportes, cinco planos, ajustadores y pintura. |
+| [MP4-22](../../tools/assets/formula/research/pair/MP422.md) | Frontal abierto de 2007, sin puente. Doble flap rojo, perfil en cuchara, conducto y soportes curvos. |
+| [SF90](../../tools/assets/formula/research/pair/SF90.md) | Barcelona 2019. Reconstrucción propia del dorsal 5. |
+| [MP4/8](../../tools/assets/formula/research/pair/MP48.md) | Mónaco 1993. Reconstrucción propia del dorsal 8. El perfil fotográfico da 4187 mm de longitud frente a los 4420 nominales. Se han mantenido los voladizos observados y los 2902 mm de batalla. |
+
+Se sustituyeron las entradas de Ferrari 2019 y McLaren 1993 en la selección de carrera, expositor y créditos. Los ficheros originales y su índice permanecen aparte. Hay 427 coches propios activos y 155 anteriores, con tres estudios fuera de parrilla. Se mantienen los cascos y la simulación.
+
+Pasaron 22 pruebas del generador y 82 del frontend. Las tres resoluciones de carrera de los cuatro coches pasaron la inspección geométrica estricta. Se probaron los 16 GLB instalados en WebGL con piloto y se cotejaron las huellas SHA-256 de los ficheros servidos por el frontend. La [entrega privada Studio 6](https://github.com/heg15220/overcut-manager-assets/releases/tag/formula-20261216-1976-2026-studio-6) incluye Studio 5, los 20 paquetes y cinco archivos de inventario y verificación. Se cotejaron las 25 huellas SHA-256 con GitHub y los 1708 GLB de los paquetes Web con el índice. El código de integración sigue en el espacio de trabajo local.
+
+## Studio 5 · trabajo local anterior
+
+Esta revisión abarca **236 escenas**. La [galería de novedades](../../outputs/OverCut-F1-1988-2026/index.html#studio-5) separa esta selección del resto de la colección. Se mantiene la ruta histórica de salida, con un directorio por año para los coches de competición y otro para los estudios.
+
+El índice local `studio-5` tiene huella `7b9fd04607046145`. Para los 233 modelos de competición de esta entrega se instalaron 932 GLB y 233 miniaturas. La carpeta de salida reúne también los 236 archivos de Blender y sus GLB de máxima geometría. Pasaron 21 pruebas del generador y 51 del frontend. En el navegador se comprobó el filtro de la galería, la comparación de ediciones y la escala del P34.
+
+| Grupo | Escenas | Cambios principales |
+| --- | ---: | --- |
+| [McLaren MP4-22 y Mercedes W12](../../tools/assets/formula/research/pair/README.md) | 2 | Puente del ala delantera, aletas y paneles laterales del McLaren. Volumen y aberturas del capó, aletas de admisión, retrovisores y decoración del Mercedes. |
+| [1988 a 1996](../../tools/assets/formula/research/front76/README.md) | 187 | Morros, alerones, soportes y detalles de época. Se mantienen aparte el FIRST F189 y los estudios March CG911C y Larrousse LH95. |
+| [1976](../../tools/assets/formula/research/heritage/1976.json) | 29 | Frentes de cuña y de pala, pórticos, admisiones, motores descubiertos, transmisiones y escapes. El Tyrrell P34 lleva dos ejes delanteros directrices. |
+| [1986](../../tools/assets/formula/research/heritage/1986.json) | 18 | Pontones, refrigeración y carrocerías de los turbo, incluido el perfil bajo del Brabham BT55. |
+
+Hay 233 entradas de competición en esta revisión y tres escenas fuera de parrilla. El catálogo completo reúne 425 modelos propios de competición y 157 originales protegidos, en 41 temporadas. Las temporadas de 1977 a 1985 y 1987 no figuran en el catálogo. En 1989, 2015 y 2017 hay escenas para la galería y falta el paquete de temporada jugable.
+
+### Pruebas manuales y límites
+
+- En el Manager, abrir el coche en la temporada y equipo correspondientes. Para ver una evolución distinta, usar «Ver otro chasis de la temporada». En Ferrari 1976 el 312T original sigue como principal y el 312T2 se elige con el selector. En Tyrrell 1976 el P34 es el principal.
+- Comparar el [ala del MP4-22](../../outputs/OverCut-F1-1988-2026/comparar.html#2007-mclaren-mp4-22,frontwing), la [tapa del W12](../../outputs/OverCut-F1-1988-2026/comparar.html#2021-mercedes-f1-w12,engine) y las [distancias entre ejes del P34](../../outputs/OverCut-F1-1988-2026/medidas.html#1976-tyrrell-p34,1976-mclaren-m23d,side). Las capturas del cargador corresponden a los dos coches de Hamilton, al P34 y al BT55. No se ha realizado una prueba de conducción de toda la flota.
+- En las [fichas de 1976 y 1986](../../tools/assets/formula/research/heritage/README.md) se distinguen 29 batallas de referencia y 18 estimadas. Las vías de 34 chasis se derivan de las tablas de CSCRA a escala 1/32. Las secciones de carrocería, zonas ocultas y decoraciones se reconstruyen con las imágenes disponibles. La tabla de mediciones de Studio 2 sigue siendo histórica.
+- Se conservan los cascos y el comportamiento del motor de carrera. Para el P34, las dos ruedas delanteras en cada costado comparten tiempos de servicio y la entrada de suspensión. Las seis ruedas tienen pivotes y radios de rodadura propios. La representación de los dos ejes delanteros se prueba en `assetCar.test.js` y `pitCrew.test.js`.
+- La última distribución remota es Studio 4. Para una entrega nueva, usar la [guía del generador](../../tools/assets/formula/README.md) y `installed_release.py all`. La primera serie de paquetes de Studio 5 reúne 1976 y 1986. Conservar las vistas anteriores de `studio-4-comparison` junto a las cachés de las otras ediciones.
+
+## Historial de Studio 4
 
 Se integraron **93 de 93 monoplazas propios de 1998 a 2009** en la rama `wp/overtake-ai`. Esta entrega reúne en una sola [Release privada](https://github.com/heg15220/overcut-manager-assets/releases/tag/formula-20261216-1976-2026-studio-4) los archivos de los coches instalados, los originales de años anteriores y los tres niveles del coche de seguridad. El [índice del Manager](../../overcut/frontend/src/modules/overcutManager/data/formula-assets.json) identifica la edición `studio-4` con huella `b21023abbe4789cd`. El [inventario de descarga](validation/monoplazas-distribucion-studio-4.json) recoge el tamaño y el contenido de cada paquete.
 

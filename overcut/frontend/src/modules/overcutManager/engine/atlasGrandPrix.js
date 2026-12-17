@@ -1,6 +1,7 @@
 /** RF-CAR-02 RF-3D-03 §7.2. Exact F1DB layout matches only.
  * Keep earlier Marina Bay chicanes on their original geometry. */
 export const layoutBySite = {
+  6: "adelaide-1",
   153: "madring-1", 154: "baku-1", 155: "marina-bay-4", 156: "buddh-1", 157: "lusail-1",
 };
 export const siteByLayout = Object.fromEntries(
@@ -8,6 +9,7 @@ export const siteByLayout = Object.fromEntries(
 );
 
 const names = {
+  adelaide: "Adelaide Street Circuit Adelaida Australia",
   madring: "MADRING Madrid IFEMA",
   baku: "Bakú Baku City Circuit Azerbaiyán Azerbaijan",
   "marina-bay": "Singapur Singapore Marina Bay Street Circuit",

@@ -626,6 +626,30 @@ def build_pack(con, year, regs_cur, events_cur, assets_cur, skills=None, model=N
         provenance[key] = provenance_of(year, key, cur["provenance"][key])
     provenance["tyreSuppliers"] = {"status": "f1db"}
     provenance["qualifyingFormats"] = {"status": "f1db"}
+    # RF-WKD-02. Only apply a documented qualifying cut. A short grid
+    # (withdrawals, DNS) is not by itself evidence of a limit.
+    if "gridLimit" in cur:
+        limit = cur["gridLimit"]
+        for race in calendar:
+            places = sorted(row["grid"] for row in real_results
+                            if row["round"] == race["round"] and row["grid"])
+            if places != list(range(1, limit + 1)):
+                fail(f"{year} round {race['round']}: grid does not match the curated limit {limit}")
+        regs["gridLimit"] = limit
+        provenance["gridLimit"] = {"status": "f1db", "note": "Parrilla completa comprobada en cada GP con race_result.grid_position_number"}
+    if "nonScoringEntries" in cur:
+        # A team registered a single championship car but ran a second one.
+        # Resolve by number as the same driver could also take over the first car.
+        regs["nonScoringEntries"] = []
+        rounds = {race["id"]: race["round"] for race in races}
+        for entry in cur["nonScoringEntries"]:
+            appearances = sorted(rounds[row["race_id"]] for row in results
+                                 if row["constructor_id"] == entry["teamId"] and row["driver_id"] == entry["driverId"]
+                                 and row["driver_number"] == entry["number"])
+            if not appearances:
+                fail(f"{year}: unknown non-scoring entry {entry}")
+            regs["nonScoringEntries"].append({**entry, "rounds": appearances})
+        provenance["nonScoringEntries"] = provenance_of(year, "nonScoringEntries", cur["provenance"]["nonScoringEntries"])
     regs["pitLaneSpeed"], provenance["pitLaneSpeed"] = pit_lane_speed(year, calendar)
     regs = {k: regs[k] for k in sorted(regs)}
     provenance = {k: provenance[k] for k in sorted(provenance)}
@@ -642,6 +666,9 @@ def build_pack(con, year, regs_cur, events_cur, assets_cur, skills=None, model=N
             if x["fastestLap"] and scheme["fastestLap"] and x["position"] <= 10:
                 expected += scheme["fastestLap"]
         expected *= factors.get(x["round"], 1)
+        if any(e["driverId"] == x["driverId"] and e["teamId"] == x["teamId"] and x["round"] in e["rounds"]
+               for e in regs.get("nonScoringEntries", [])):
+            expected = 0
         if abs(x["points"] - expected) > EPS:
             fail(f"{year} r{x['round']} {x['driverId']}: f1db gives {x['points']} pts, scheme says {expected}")
     for x in sprint_results:

@@ -11,7 +11,7 @@ import sys
 import time
 from design import HERE, CACHE, DATA, ASSETS, INDEX, research, group, load
 
-STUDIO='studio-4'
+STUDIO='studio-6'
 # Only the programs that actually create the source scene or an atlas. Running
 # an audit, changing the gallery or editing the packaging can't stale a render.
 CORE=('build','custom','design','finish','flanks','forms','hinges','instruments','livery','metrology',
@@ -94,6 +94,15 @@ def visual_hash(key,args=None):
     subgroup=HERE/'paint'/group(d['year'])
     from custom import FIRST
     files=[HERE/(mod+'.py') for mod in CORE]
+    if key in ('2007-mclaren-mp4-22','2021-mercedes-f1-w12'):
+        files.append(HERE/'showcase_pair.py')
+    if key=='1993-mclaren-mp4-8':
+        files.append(HERE/'mp48.py')
+    if 1988<=d['year']<=1996:
+        files.extend([HERE/'classic_front.py',HERE/'period_detail.py',
+                      HERE/'research'/'front76'/f"{d['year']}.json"])
+    if d['year'] <= 1987:
+        files.extend([HERE/'heritage.py',HERE/'period_detail.py'])
     if 1998<=d['year']<=2009:
         files.extend(HERE/f'{stem}.py' for stem in ('upper98','rear98','tail98','nose98',
                                                     'wing98','tips98','mount98','links98','side98','mirrors98',
@@ -118,6 +127,8 @@ def visual_hash(key,args=None):
     if key in FIRST:
         files+=[HERE/'paint/reference.py']
     for path in subgroup.rglob('*.py'):
+        if subgroup.name=='heritage' and path.name in ('bodywork.py','ground.py') and not 1977<=d['year']<=1985:
+            continue
         if path.name in ('nose22.py','nosemarks22.py','nosepaint22.py') and d['year']<2022:
             continue
         if path.name.startswith('y') and path.name!=f"y{d['year']}.py":

@@ -1,5 +1,63 @@
 # OverCut Manager — Dirección de arte y sistema de diseño
 
+## Asistente y agenda · 2026-12-18
+
+En el asistente de partida, la selección de año presenta la apertura y el cierre del calendario,
+las plazas que puntúan y las reglas del pack. Las flechas horizontales cambian de año y las
+verticales cambian de década. Inicio y Fin saltan a los extremos. La pantalla de partida distingue
+la gestión de un equipo real o propio de la evolución histórica o libre. La búsqueda de equipo
+admite pilotos y chasis. El orden de ritmo siempre es el de la parrilla completa de equipos elegibles.
+La vista previa se distingue de la selección confirmada.
+
+Central y Calendario comparten la agenda de `components/SeasonDiary.js`. Al cerrar el GP, el
+modo interactivo guarda la fecha del resultado y abre el intervalo hasta tres días antes del
+siguiente GP. Se puede avanzar un día, elegir una fecha de la tira o avanzar hasta la próxima novedad.
+Una decisión pendiente sigue disponible al recargar la partida. Si no hay novedades se llega
+a la preparación del fin de semana. Las notas históricas sensibles se leen en la bandeja.
+
+`engine/interval.js` usa fechas UTC y una semilla separada para elegir cuándo comprobar si hay
+un dilema de gestión. Avanzar día a día conserva la frecuencia de oportunidades por ronda.
+Los ciclos de I+D, mercado, ojeo y caja siguen vinculados al cierre del GP. La simulación por lotes
+y el espectador conservan su avance por rondas. Las partidas anteriores empiezan a usar la agenda
+interactiva al cerrar el siguiente GP, sin volver a generar los eventos ya entregados.
+
+Aplican RF-CAR-01/02/03/05/06, RF-INB-01/02, RF-HIS-00, RNF-05/06/08/09 y SRS §7.2.
+
+## Interfaz de gestión · 2026-12-17
+
+Esta revisión sustituye las pautas visuales de noviembre para la portada, la creación de partida,
+el despacho, el fin de semana fuera del directo y los resultados. El HUD de las sesiones conserva su diseño.
+La referencia de composición es [Rockstar Games VI](https://www.rockstargames.com/VI).
+Las ilustraciones son originales de OverCut y los iconos proceden de la biblioteca SVG del mánager.
+
+- La portada usa una ilustración a sangre, título condensado y llamadas a la acción redondeadas.
+  Los fondos azul noche (#08182E) y azul profundo (#040E1C) separan los datos de las ilustraciones.
+  El dorado de la marca (#F2B705) señala la acción principal y el marfil (#F3F1E9) da contraste al texto.
+- Anton se sirve en local con su licencia y se reserva para titulares. Los datos y controles
+  mantienen las fuentes de lectura del juego. Los iconos de sección acompañan al nombre.
+- La clasificación oficial alimenta la pantalla del GP y los dos títulos se resuelven por separado
+  al abrir el balance de temporada. Si coinciden, se muestra una sola celebración de doble corona.
+  La evaluación de la directiva permanece accesible después de la celebración.
+- Las superficies ilustradas conservan el contenido en español e inglés, la reducción de movimiento
+  y una alternativa sin WebGL. El garaje mantiene visibles los créditos de los modelos.
+
+La implementación está en `components/styles/presentation.css`, `desk.css`, `honours.css` y
+`components/Honours.js`. Aplican RF-CAR-01, RF-CAR-03, RF-WKD-07, RF-3D-06, RNF-08 y RNF-09.
+
+### Hojas de firma
+
+Las inscripciones y los contratos de dirección, pilotos, personal y patrocinio usan
+`components/Contract.js` y `components/styles/contract.css`. La hoja marfil presenta el equipo,
+las partes, las cláusulas numeradas y una vista previa de la firma en Caveat, servida en local.
+Los importes se expresan en USD sin las abreviaturas de las tablas de gestión.
+
+La firma se confirma con el botón de acción. Volver o pulsar Escape conserva la negociación
+sin efectuar el fichaje ni el pago. La contraoferta de patrocinio en la bandeja identifica
+el importe propuesto y avisa de que la otra parte puede rechazarlo.
+Aplican RF-CAR-01/03/06, RF-STF-04, RF-FIN-01/03, RF-INB-02 y RNF-08/09.
+
+## Base de noviembre de 2026
+
 2026-11-22 · paso 1 del rediseño de la interfaz. Requisitos afectados: RNF-08 (ES + EN, todo texto por `t(es, en)`),
 RNF-09 (legible sin 3D, colores de equipo con contraste suficiente), RNF-02 (fps: el 3D solo donde aporta),
 SRS §2.4 (mapa de pantallas de F1 Manager 24: **solo estructura e ideas**; ningún asset, texto, logo, fuente ni

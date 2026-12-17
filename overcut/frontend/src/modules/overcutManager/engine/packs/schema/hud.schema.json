@@ -1020,13 +1020,17 @@
         "radio": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["enabled", "showSec", "bars", "widthPx", "heightPx", "speakSecPerChar", "speakMinSec", "speakMaxSec"],
+          "required": ["enabled", "showSec", "bars", "widthPx", "heightPx", "chatHeightPx", "compactWidthPx", "compactHeightPx", "toggleHeightPx", "speakSecPerChar", "speakMinSec", "speakMaxSec"],
           "properties": {
             "enabled": { "type": "boolean" },
             "showSec": { "type": "number", "minimum": 1, "maximum": 60 },
             "bars": { "type": "integer", "minimum": 4, "maximum": 48 },
             "widthPx": { "$ref": "#/definitions/px" },
             "heightPx": { "$ref": "#/definitions/px" },
+            "chatHeightPx": { "$ref": "#/definitions/px" },
+            "compactWidthPx": { "$ref": "#/definitions/px" },
+            "compactHeightPx": { "$ref": "#/definitions/px" },
+            "toggleHeightPx": { "$ref": "#/definitions/px" },
             "$speak": { "type": "string" },
             "speakSecPerChar": { "type": "number", "minimum": 0, "maximum": 1 },
             "speakMinSec": { "type": "number", "minimum": 0, "maximum": 30 },

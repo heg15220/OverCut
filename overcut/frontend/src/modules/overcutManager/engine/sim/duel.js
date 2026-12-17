@@ -1224,6 +1224,7 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
     return false;
   };
   if (ahead < 0 || gapSec > d.triggerSec * triggerFactorOf(state.cars[i])) return no("trigger");
+  if (sim.crash?.pullSide?.[i] || sim.crash?.pullSide?.[ahead] || sim.crash?.bypassSide?.[i]) return no("aheadBusy");
   // SIM-8: the cool-down is per pair (a touch still stops the attacker for a while, contact below).
   // OVERTAKE-AI §3.1 A2 on the road: a dive keeps the pair's cool-down too (SIM-8, duelGeometry.test.js): it waits,
   // and the log says so (`cooldown`).

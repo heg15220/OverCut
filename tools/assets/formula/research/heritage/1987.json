@@ -1,0 +1,1276 @@
+{
+  "1987-ags-jh22": {
+    "colors": [
+      "#F6F4E9",
+      "#B71926",
+      "#253A7C",
+      "#10131C"
+    ],
+    "paint": {
+      "frontWing": "dark",
+      "rearWing": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "EL CHARRO",
+      "cover": "EL CHARRO",
+      "nose": "EL CHARRO",
+      "rear": "EL CHARRO",
+      "front": "Goodyear",
+      "endplate": "Goodyear",
+      "cockpit": "Fabre"
+    },
+    "panel": [
+      "pencil",
+      893,
+      572,
+      1450,
+      168,
+      73,
+      684,
+      475,
+      625,
+      929,
+      404,
+      989
+    ],
+    "number": "14",
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.83
+    },
+    "special": [
+      "open-roll-hoop"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "AGS JH22 · Fabre · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ]
+  },
+  "1987-arrows-a10": {
+    "colors": [
+      "#EFE1B9",
+      "#792D2C",
+      "#1B3568",
+      "#12151A"
+    ],
+    "number": "17",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "second",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "De Longhi",
+      "cover": "BARCLAY",
+      "nose": "BARCLAY",
+      "rear": "BARCLAY",
+      "front": "CAMOZZI",
+      "cockpit": "Warwick",
+      "endplate": "CAMOZZI"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.82
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Arrows A10 · Warwick · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "chisel",
+      933,
+      594,
+      1490,
+      174,
+      89,
+      698,
+      478,
+      657,
+      917,
+      425,
+      998
+    ]
+  },
+  "1987-benetton-b187": {
+    "colors": [
+      "#149548",
+      "#F9CF1A",
+      "#087FC9",
+      "#10131C"
+    ],
+    "paint": {
+      "frontWing": "dark",
+      "rearWing": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "BENETTON",
+      "cover": "Ford",
+      "nose": "SISLEY",
+      "rear": "BENETTON",
+      "front": "CAMPARI",
+      "endplate": "CAMPARI",
+      "cockpit": "Fabi"
+    },
+    "panel": [
+      "chisel",
+      954,
+      591,
+      1488,
+      181,
+      94,
+      696,
+      458,
+      684,
+      935,
+      428,
+      990
+    ],
+    "number": "19",
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.795
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Benetton B187 · Fabi · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ]
+  },
+  "1987-brabham-bt56": {
+    "colors": [
+      "#101930",
+      "#FAF8EE",
+      "#2874AA",
+      "#12151A"
+    ],
+    "number": "7",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "olivetti",
+      "cover": "BMW",
+      "nose": "BMW",
+      "rear": "olivetti",
+      "front": "Pirelli",
+      "cockpit": "Patrese",
+      "endplate": "Pirelli"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.83
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Brabham BT56 · Patrese · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "pencil",
+      909,
+      588,
+      1479,
+      167,
+      72,
+      696,
+      443,
+      635,
+      913,
+      405,
+      991
+    ]
+  },
+  "1987-coloni-fc187": {
+    "colors": [
+      "#FFD417",
+      "#15191D",
+      "#EB3132",
+      "#10131C"
+    ],
+    "paint": {
+      "frontWing": "dark",
+      "rearWing": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "COLONI",
+      "cover": "COLONI",
+      "nose": "COLONI",
+      "rear": "COLONI",
+      "front": "Goodyear",
+      "endplate": "Goodyear",
+      "cockpit": "Larini"
+    },
+    "panel": [
+      "pencil",
+      896,
+      582,
+      1461,
+      172,
+      76,
+      683,
+      472,
+      616,
+      944,
+      396,
+      987
+    ],
+    "number": "32",
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.76
+    },
+    "special": [
+      "open-roll-hoop"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Coloni FC187 · Larini · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ]
+  },
+  "1987-ferrari-f1-87": {
+    "colors": [
+      "#C7141D",
+      "#12151A",
+      "#FBC727",
+      "#12151A"
+    ],
+    "number": "27",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "Agip",
+      "cover": "FIAT",
+      "nose": "Agip",
+      "rear": "Goodyear",
+      "front": "Agip",
+      "cockpit": "Alboreto",
+      "endplate": "Agip"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.8
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Ferrari F1/87 · Alboreto · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "chisel",
+      962,
+      596,
+      1496,
+      183,
+      97,
+      695,
+      472,
+      678,
+      929,
+      434,
+      998
+    ]
+  },
+  "1987-ligier-js29b": {
+    "colors": [
+      "#164293",
+      "#FFFFF0",
+      "#74A6DB",
+      "#12151A"
+    ],
+    "number": "25",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "GITANES",
+      "cover": "GITANES",
+      "nose": "LOTO",
+      "rear": "LOTO",
+      "front": "RICARD",
+      "cockpit": "Arnoux",
+      "endplate": "RICARD"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.816
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Ligier JS29C · Arnoux · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "chisel",
+      946,
+      590,
+      1492,
+      190,
+      93,
+      698,
+      470,
+      647,
+      933,
+      427,
+      997
+    ]
+  },
+  "1987-ligier-js29c": {
+    "colors": [
+      "#164293",
+      "#FFFFF0",
+      "#74A6DB",
+      "#12151A"
+    ],
+    "number": "25",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "GITANES",
+      "cover": "GITANES",
+      "nose": "LOTO",
+      "rear": "LOTO",
+      "front": "RICARD",
+      "cockpit": "Arnoux",
+      "endplate": "RICARD"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.816
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Ligier JS29C · Arnoux · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "chisel",
+      946,
+      590,
+      1492,
+      190,
+      93,
+      698,
+      470,
+      647,
+      933,
+      427,
+      997
+    ]
+  },
+  "1987-lola-lc87": {
+    "colors": [
+      "#F7F5E9",
+      "#1B56A0",
+      "#EF2B24",
+      "#10131C"
+    ],
+    "paint": {
+      "frontWing": "dark",
+      "rearWing": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "Larrousse",
+      "cover": "Larrousse",
+      "nose": "Larrousse",
+      "rear": "Larrousse",
+      "front": "Goodyear",
+      "endplate": "Goodyear",
+      "cockpit": "Alliot"
+    },
+    "panel": [
+      "pencil",
+      928,
+      583,
+      1470,
+      174,
+      74,
+      692,
+      468,
+      651,
+      927,
+      412,
+      989
+    ],
+    "number": "30",
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.8
+    },
+    "special": [
+      "open-roll-hoop"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Lola LC87 · Alliot · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ]
+  },
+  "1987-lotus-99t": {
+    "colors": [
+      "#FDD119",
+      "#122852",
+      "#193A7A",
+      "#10131C"
+    ],
+    "paint": {
+      "frontWing": "dark",
+      "rearWing": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "CAMEL",
+      "cover": "HONDA",
+      "nose": "CAMEL",
+      "rear": "CAMEL",
+      "front": "elf",
+      "endplate": "CAMEL",
+      "cockpit": "Nakajima"
+    },
+    "panel": [
+      "chisel",
+      969,
+      595,
+      1497,
+      187,
+      101,
+      698,
+      487,
+      704,
+      936,
+      436,
+      998
+    ],
+    "number": "11",
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.72
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Lotus 99T · Nakajima · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ]
+  },
+  "1987-march-871": {
+    "colors": [
+      "#4BCCD4",
+      "#F9F7EE",
+      "#113151",
+      "#10131C"
+    ],
+    "paint": {
+      "frontWing": "dark",
+      "rearWing": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "LEYTON HOUSE",
+      "cover": "LEYTON HOUSE",
+      "nose": "LEYTON HOUSE",
+      "rear": "LEYTON HOUSE",
+      "front": "Goodyear",
+      "endplate": "Goodyear",
+      "cockpit": "Capelli"
+    },
+    "panel": [
+      "pencil",
+      918,
+      579,
+      1467,
+      166,
+      75,
+      688,
+      457,
+      612,
+      922,
+      405,
+      986
+    ],
+    "number": "16",
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.785
+    },
+    "special": [
+      "open-roll-hoop"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "March 871 · Capelli · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ]
+  },
+  "1987-march-87p": {
+    "colors": [
+      "#4BCCD4",
+      "#F9F7EE",
+      "#113151",
+      "#10131C"
+    ],
+    "paint": {
+      "frontWing": "dark",
+      "rearWing": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "LEYTON HOUSE",
+      "cover": "LEYTON HOUSE",
+      "nose": "LEYTON HOUSE",
+      "rear": "LEYTON HOUSE",
+      "front": "Goodyear",
+      "endplate": "Goodyear",
+      "cockpit": "Capelli"
+    },
+    "panel": [
+      "pencil",
+      876,
+      564,
+      1440,
+      168,
+      72,
+      677,
+      450,
+      607,
+      925,
+      382,
+      981
+    ],
+    "number": "16",
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.65
+    },
+    "special": [
+      "open-roll-hoop"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "March 87P · Capelli · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ]
+  },
+  "1987-mclaren-mp4-3": {
+    "colors": [
+      "#F9F7EE",
+      "#F23F23",
+      "#15161D",
+      "#12151A"
+    ],
+    "number": "1",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "Marlboro",
+      "cover": "Marlboro",
+      "nose": "McLaren",
+      "rear": "Marlboro",
+      "front": "Goodyear",
+      "cockpit": "Prost",
+      "endplate": "Goodyear"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.794
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "McLaren MP4/3 · Prost · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "chisel",
+      950,
+      595,
+      1498,
+      182,
+      93,
+      698,
+      446,
+      662,
+      918,
+      439,
+      997
+    ]
+  },
+  "1987-minardi-m187": {
+    "colors": [
+      "#102039",
+      "#F3C125",
+      "#F7F4E8",
+      "#12151A"
+    ],
+    "number": "23",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "SIMOD",
+      "cover": "Minardi",
+      "nose": "SIMOD",
+      "rear": "Motori Moderni",
+      "front": "SIMOD",
+      "cockpit": "Campos",
+      "endplate": "SIMOD"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.81
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Minardi M187 · Campos · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "chisel",
+      931,
+      586,
+      1470,
+      185,
+      87,
+      695,
+      469,
+      655,
+      925,
+      416,
+      993
+    ]
+  },
+  "1987-osella-fa1g": {
+    "colors": [
+      "#264CA4",
+      "#F6F4ED",
+      "#171D33",
+      "#12151A"
+    ],
+    "number": "21",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "base",
+      "frontEnd": "accent",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "mase",
+      "cover": "Osella",
+      "nose": "mase",
+      "rear": "Pirelli",
+      "front": "Pirelli",
+      "cockpit": "Caffi",
+      "endplate": "Pirelli"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.82
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Osella FA1I · Caffi · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "chisel",
+      908,
+      587,
+      1479,
+      187,
+      89,
+      695,
+      478,
+      659,
+      939,
+      416,
+      991
+    ]
+  },
+  "1987-osella-fa1i": {
+    "colors": [
+      "#264CA4",
+      "#F6F4ED",
+      "#171D33",
+      "#12151A"
+    ],
+    "number": "21",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "base",
+      "frontEnd": "accent",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "mase",
+      "cover": "Osella",
+      "nose": "mase",
+      "rear": "Pirelli",
+      "front": "Pirelli",
+      "cockpit": "Caffi",
+      "endplate": "Pirelli"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.82
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Osella FA1I · Caffi · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "chisel",
+      908,
+      587,
+      1479,
+      187,
+      89,
+      695,
+      478,
+      659,
+      939,
+      416,
+      991
+    ]
+  },
+  "1987-tyrrell-dg016": {
+    "colors": [
+      "#153157",
+      "#F4F3E9",
+      "#D3212B",
+      "#10131C"
+    ],
+    "paint": {
+      "frontWing": "dark",
+      "rearWing": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "Data General",
+      "cover": "Data General",
+      "nose": "Data General",
+      "rear": "Data General",
+      "front": "Goodyear",
+      "endplate": "Goodyear",
+      "cockpit": "Palmer"
+    },
+    "panel": [
+      "pencil",
+      942,
+      578,
+      1482,
+      166,
+      71,
+      688,
+      441,
+      594,
+      931,
+      406,
+      987
+    ],
+    "number": "3",
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.75
+    },
+    "special": [
+      "open-roll-hoop"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Tyrrell DG016 · Palmer · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ]
+  },
+  "1987-williams-fw11b": {
+    "colors": [
+      "#F8F8F2",
+      "#192B60",
+      "#F2C628",
+      "#12151A"
+    ],
+    "number": "5",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "accent",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "Canon",
+      "cover": "Canon",
+      "nose": "Mobil",
+      "rear": "Canon",
+      "front": "Canon",
+      "cockpit": "Mansell",
+      "endplate": "Canon"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.855
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Williams FW11B · Mansell · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "chisel",
+      946,
+      596,
+      1496,
+      178,
+      89,
+      699,
+      467,
+      644,
+      928,
+      424,
+      998
+    ]
+  },
+  "1987-zakspeed-861": {
+    "colors": [
+      "#D62922",
+      "#F8F9F2",
+      "#18191C",
+      "#12151A"
+    ],
+    "number": "9",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "West",
+      "cover": "West",
+      "nose": "West",
+      "rear": "West",
+      "front": "Goodyear",
+      "cockpit": "Brundle",
+      "endplate": "Goodyear"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.81
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Zakspeed 871 · Brundle · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "pencil",
+      947,
+      591,
+      1486,
+      163,
+      78,
+      697,
+      462,
+      648,
+      926,
+      414,
+      994
+    ]
+  },
+  "1987-zakspeed-871": {
+    "colors": [
+      "#D62922",
+      "#F8F9F2",
+      "#18191C",
+      "#12151A"
+    ],
+    "number": "9",
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "West",
+      "cover": "West",
+      "nose": "West",
+      "rear": "West",
+      "front": "Goodyear",
+      "cockpit": "Brundle",
+      "endplate": "Goodyear"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "none",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low",
+      "wheelbaseEstimateM": 2.81
+    },
+    "special": [
+      "open-roll-hoop",
+      "rear-deck-vents"
+    ],
+    "notes": "Reconstrucción visual. Cotas de silueta estimadas, sin plano de fábrica.",
+    "edition": "Zakspeed 871 · Brundle · 1987",
+    "sources": [
+      {
+        "url": "https://github.com/f1db/f1db/releases/tag/v2026.20.0",
+        "views": [],
+        "note": "Chasis, equipo, piloto, dorsal y neumáticos de temporada."
+      }
+    ],
+    "panel": [
+      "pencil",
+      947,
+      591,
+      1486,
+      163,
+      78,
+      697,
+      462,
+      648,
+      926,
+      414,
+      994
+    ]
+  }
+}

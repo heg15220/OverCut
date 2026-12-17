@@ -1,0 +1,176 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dialogue",
+    "strategy",
+    "market",
+    "academy"
+  ],
+  "properties": {
+    "dialogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variation",
+        "avoidRecent",
+        "deadline",
+        "trustLimit",
+        "interest",
+        "ambition",
+        "kept",
+        "broken",
+        "walked",
+        "signed",
+        "renew"
+      ],
+      "properties": {
+        "variation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "avoidRecent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "deadline": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "trustLimit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "interest": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ambition": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "kept": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "broken": {
+          "type": "integer",
+          "maximum": 0
+        },
+        "walked": {
+          "type": "integer",
+          "maximum": 0
+        },
+        "signed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "renew": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specialty",
+        "weakness",
+        "reward",
+        "explore",
+        "learn",
+        "shift",
+        "historical",
+        "reliabilityRisk",
+        "correlationRisk"
+      ],
+      "properties": {
+        "specialty": { "type": "number", "minimum": 0, "maximum": 1 },
+        "weakness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "reward": { "type": "number", "minimum": 0, "maximum": 1 },
+        "explore": { "type": "number", "minimum": 0, "maximum": 1 },
+        "learn": { "type": "number", "minimum": 0, "maximum": 1 },
+        "shift": { "type": "number", "minimum": 0, "maximum": 1 },
+        "historical": { "type": "number", "minimum": 0, "maximum": 1 },
+        "reliabilityRisk": { "type": "number", "minimum": 0, "maximum": 1 },
+        "correlationRisk": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "market": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "talent",
+        "fit",
+        "results",
+        "inertia",
+        "noise",
+        "early",
+        "late",
+        "bonus",
+        "upward",
+        "outsideInterest",
+        "rapport",
+        "academy",
+        "competition",
+        "contacts",
+        "history"
+      ],
+      "properties": {
+        "talent": { "type": "number", "minimum": 0, "maximum": 1 },
+        "fit": { "type": "integer", "minimum": 1 },
+        "results": { "type": "integer", "minimum": 1 },
+        "inertia": { "type": "integer", "minimum": 1 },
+        "noise": { "type": "integer", "minimum": 1 },
+        "early": { "type": "number", "minimum": 0, "maximum": 1 },
+        "late": { "type": "number", "minimum": 0, "maximum": 1 },
+        "bonus": { "type": "integer", "minimum": 1 },
+        "upward": { "type": "number", "minimum": 0 },
+        "outsideInterest": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rapport": { "type": "number", "minimum": 0, "maximum": 1 },
+        "academy": { "type": "number", "minimum": 0, "maximum": 1 },
+        "competition": { "type": "number", "minimum": 0, "maximum": 1 },
+        "contacts": { "type": "integer", "minimum": 1 },
+        "history": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "academy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scouts",
+        "capacity",
+        "observations",
+        "fee",
+        "tuition",
+        "uncertainty",
+        "pace",
+        "skill",
+        "readiness",
+        "maxAge",
+        "qualityMin",
+        "qualityMax"
+      ],
+      "properties": {
+        "scouts": { "type": "integer", "minimum": 1 },
+        "capacity": { "type": "integer", "minimum": 1 },
+        "observations": { "type": "integer", "minimum": 1 },
+        "fee": { "type": "integer", "minimum": 1 },
+        "tuition": { "type": "integer", "minimum": 1 },
+        "uncertainty": { "type": "integer", "minimum": 1 },
+        "pace": { "type": "number", "minimum": 0, "maximum": 1 },
+        "skill": { "type": "number", "minimum": 0, "maximum": 1 },
+        "readiness": { "type": "integer", "minimum": 1 },
+        "maxAge": { "type": "integer", "minimum": 1 },
+        "qualityMin": { "type": "number", "minimum": 0, "maximum": 1 },
+        "qualityMax": { "type": "number", "minimum": 0, "maximum": 2 }
+      }
+    }
+  }
+}

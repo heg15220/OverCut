@@ -79,14 +79,17 @@ const shift = (iso, days) => new Date(Date.parse(`${iso}T00:00:00Z`) + days * DA
 const seasonOver = (career) => career.round >= (career.world?.races?.length || 0);
 
 /**
- * "Today" in a career: the Thursday before the next Grand Prix (three days before
- * its date), or 31 December once the season's last race is done.
+ * The weekend opens three days before the race. After the last race we settle
+ * the season on 31 December.
  */
-export const historyClock = (career) => {
+export const weekendDate = (career) => {
   if (seasonOver(career)) return `${career.year}-12-31`;
   const next = career.world.races[career.round];
   return shift(next.date, -3);
 };
+
+export const historyClock = career => career.interval?.round === career.round && career.interval.year === career.year
+  ? career.interval.today : weekendDate(career);
 
 /**
  * Is an event due (RF-INB-02)? A note tied to a race comes after that race; a
@@ -105,10 +108,13 @@ export const isDue = (event, career) => {
 const deliveredOf = (career) => new Set(career.historical?.delivered || []);
 
 /** The events due now and not delivered yet, in date order (pure). */
-export const dueHistoryEvents = (career, { events } = {}) => {
+export const dueHistoryEvents = (career, { events, through } = {}) => {
   const delivered = deliveredOf(career);
   return eventsOf(career, events)
     .filter((event) => !delivered.has(event.id) && isDue(event, career))
+    // The grid uses the constraints directly. A dated race report in the
+    // interactive diary must wait for the race, even for a fixed entry change.
+    .filter(event => !through || event.date <= through)
     .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 };
 

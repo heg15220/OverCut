@@ -109,8 +109,8 @@ describe("RNF-06 · save migration v5 -> v6", () => {
     saved.v = 5;
     Object.values(saved.world.drivers).forEach((driver) => delete driver.form);
     const loaded = validateCareer(saved);
-    expect(MANAGER_VERSION).toBe(6);
-    expect(loaded.v).toBe(6);
+    expect(MANAGER_VERSION).toBe(7);
+    expect(loaded.v).toBe(MANAGER_VERSION);
     Object.values(loaded.world.drivers).forEach((driver) => expect(driver.form).toEqual(defaultForm()));
   });
 });

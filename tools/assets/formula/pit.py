@@ -258,6 +258,9 @@ def mirrors(d):
     p=d.part('Mirrors')
     width=.129 if d.old else .161 if d.year<2023 else .214
     tall=.059 if d.old else .057
+    if d.year<=1996:
+        from period_detail import mirror_fit
+        width,tall,bend,depth,skew=mirror_fit(d)
     late=d.year>=2019
     dx=.389 if d.old else .426 if not late else .517
     if d.feature('outboard-mirrors','pod-mirrors'):
@@ -270,7 +273,11 @@ def mirrors(d):
         coat=d.finish.side('mirror',s)
         path=[(s*.248,y-.051,z-.107),(s*.30,y-.024,z-.046),
               (x-s*.059,y+.01,z-.046),(x-s*.035,y+.018,z-.015)]
-        p.hose('carbon' if late else coat,path,[.014,.01,.009,.012],steps=d.level(12,7,5),oval=.53)
+        if d.year<=1996:
+            from period_detail import mount
+            mount(d,p,s,x,y,z,coat,width,tall)
+        else:
+            p.hose('carbon' if late else coat,path,[.014,.01,.009,.012],steps=d.level(12,7,5),oval=.53)
         if d.feature('mirror-spar'):
             from wings import section
             # W13. The upper side-impact spar is outside the radiator cover.
@@ -292,6 +299,11 @@ def mirrors(d):
         n=d.level(32,16,8)
         def ring(depth,scale):
             a=arc(n)
+            if d.year<=1996:
+                w,h,b,g,l=mirror_fit(d)
+                return [(x+w*.5*signed(cos(t),b)*scale,
+                         y+depth*(g if depth>0 else 1)-s*l*signed(cos(t),b)*scale,
+                         z+h*.5*signed(sin(t),b)*scale) for t in a]
             return [(x+width*.50*signed(cos(t),.51)*scale,
                     y+depth-s*.015*signed(cos(t),.51),
                     z+.5*tall*signed(sin(t),.51)*scale) for t in a]

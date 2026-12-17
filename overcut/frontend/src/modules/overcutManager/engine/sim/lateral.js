@@ -198,6 +198,7 @@ export const lateralSetup = (track, year, n, data = LATERAL, approach = null) =>
     pitSide: track.pit && (track.pit.side === 1 || track.pit.side === -1) ? track.pit.side : track.clockwise === false ? -1 : 1,
     nV: new Float64Array(n),
     prev: new Float64Array(n),
+    beforeClearance: new Float64Array(n),
     target: new Float64Array(n),
     exitAt: new Float64Array(n).fill(-1),
     // HUD-PIT HP-4 capa 2: last step's target of a car on its way to the pit side (lane PIT), NaN otherwise (steer).
@@ -697,6 +698,8 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
     const i = sim.ring[k];
     if (!sim.active[i] || sim.inPit[i] !== 0) continue;
     const d = sim.P[i];
+    const pull = sim.crash?.pullSide;
+    const bypass = sim.crash?.bypassSide?.[i];
     let target;
     if (G.exitAt[i] >= 0 && (sim.P[i] - G.exitAt[i]) * len > G.data.pitExit.holdMetres) G.exitAt[i] = -1;
     if (sim.incident[i] && sim.wideSign[i]) {
@@ -720,6 +723,14 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       // PF-1: following the racing line through the last corners and drifting over after the last apex (pitDriftOf).
       target = pitTargetAt(G, d);
       sim.latState[i] = LANE.PIT;
+    } else if (pull && pull[i]) {
+      target = roomAt(G, d, pull[i]);
+      sim.latState[i] = LANE.YIELD;
+    } else if (bypass) {
+      // Stay on the racing line when it is already clear. Otherwise leave a
+      // whole lane at the edge for the stricken car, even through the apex.
+      target = bypass * Math.min(0, bypass * roomAt(G, d, bypass) - G.spec.separation - G.spec.clearance);
+      sim.latState[i] = LANE.YIELD;
     } else if (sim.blueDelay[i] > 0) {
       // WP4 (SIM-FISICA §3.1): a car being lapped moves over to the outside of the next corner.
       target = roomAt(G, d, -nextTurnSign(sim, sim.tau[i])) * yieldShare;
@@ -898,11 +909,17 @@ const lineOffsetAt = (S, d) => {
 };
 
 /**
- * OVERTAKE-AI §5.4.3: nobody aims at the place a car beside it is in - within neighbourAlongLengths car lengths along the
- * road, a car's target stays carWidth + clearanceMetres from that car's lateral on its side (the solver never swaps
- * sides, so a target past it only made the two push each other and steer back, step after step). Read on the laterals
- * as they are (order-free); the room still has the last word.
+ * RF-SIM-07 / OVERTAKE-AI §5.4.3. Give neighbours a common boundary between their intended lanes.
+ * Two independent limits against last step's positions let both cars claim the same gap and
+ * bounce off the separation solver. Preserve side order and account for the line moving under
+ * each car. Only targets change here. Asphalt, grip and the box solver still constrain the move.
  */
+export const laneBoundary = (left, right, wantLeft, wantRight, separation) => {
+  if (right - left < separation) return (left + right) / 2;
+  const half = separation / 2;
+  return Math.max(left + half, Math.min(right - half, (wantLeft + wantRight) / 2));
+};
+
 const neighbourTargets = (sim, size) => {
   const G = sim.side;
   const order = G.order;
@@ -914,16 +931,28 @@ const neighbourTargets = (sim, size) => {
     const i = order[a];
     for (let s = 1; s < size; s += 1) {
       const j = order[(a + s) % size];
-      if (frac(sim.P[j] - sim.P[i]) * len >= reach) break;
+      const gap = frac(sim.P[j] - sim.P[i]) * len;
+      if (gap >= reach) break;
+      // Cars still nose-to-tail must be free to choose opposite lanes around
+      // a breakdown. A millimetre of lateral offset is not a lane reservation.
+      if (gap >= G.spec.carLength && sim.crash?.pullSide &&
+        (sim.crash.pullSide[i] || sim.crash.pullSide[j] || sim.crash.bypassSide[i] || sim.crash.bypassSide[j])) continue;
       const d = lat[j] - lat[i];
       if (Math.abs(d) < 1e-6 || sim.latState[i] === LANE.PIT || sim.latState[j] === LANE.PIT) continue;
-      if (d > 0) {
-        if (G.target[i] > lat[j] - S) G.target[i] = clampFor(G, sim, i, sim.P[i], lat[j] - S);
-        if (G.target[j] < lat[i] + S) G.target[j] = clampFor(G, sim, j, sim.P[j], lat[i] + S);
-      } else {
-        if (G.target[i] < lat[j] + S) G.target[i] = clampFor(G, sim, i, sim.P[i], lat[j] + S);
-        if (G.target[j] > lat[i] - S) G.target[j] = clampFor(G, sim, j, sim.P[j], lat[i] - S);
+      const left = d > 0 ? i : j;
+      const right = d > 0 ? j : i;
+      // Share free space only once both rivals have established separate lanes.
+      // Keep the full clearance to a non-participant or a car still being squeezed.
+      let leftLimit = lat[right] - S;
+      let rightLimit = lat[left] + S;
+      if (Math.abs(d) >= S && inFight(sim, left) && inFight(sim, right)) {
+        const mid = laneBoundary(lat[left] + G.smooth.carry[left], lat[right] + G.smooth.carry[right],
+          G.target[left], G.target[right], S);
+        leftLimit = mid - S / 2;
+        rightLimit = mid + S / 2;
       }
+      if (G.target[left] > leftLimit) G.target[left] = clampFor(G, sim, left, sim.P[left], leftLimit);
+      if (G.target[right] < rightLimit) G.target[right] = clampFor(G, sim, right, sim.P[right], rightLimit);
     }
   }
 };
@@ -979,6 +1008,9 @@ const steer = (sim, i, dt) => {
   // OVERTAKE-AI §5.4.3: with the smooth movement the acceleration changes at most maxJerk a second (an S-curve), and
   // the move is braked with brakeShare of the acceleration so that it still arrives without overshooting.
   const S = G.smooth && !boxing ? G.smooth : null;
+  // Start the next rate-limited step at the target actually available after all neighbours.
+  // Otherwise the old, blocked target springs back the instant a rival moves out of range.
+  if (S && inFight(sim, i)) S.tOut[i] = G.target[i] + S.lineOut[i];
   const brakeA = S ? maxAccel * S.brakeShare : maxAccel;
   const want = dist < 1e-9 ? 0 : Math.sign(diff) * Math.min(maxRate, Math.sqrt(2 * brakeA * dist));
   const dv = want - G.nV[i];
@@ -1242,7 +1274,16 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
   // Resolve the remaining constraints inside each car's current road limits.
   // Allow a correction to propagate through a queue. When the full clearance
   // cannot fit across the road, keep at least the physical width of each car.
-  for (let pass = 0; pass < size * G.data.solverPasses; pass += 1) {
+  const maxPasses = size * G.data.solverPasses;
+  for (let pass = 0; pass < 2 * maxPasses; pass += 1) {
+    // RF-SIM-07: in a three-wide queue, trying to open the optional clearance can
+    // oscillate between two rows (nos88-21). Only if the normal budget ends with
+    // a physical overlap, retry once from this step's road-clamped positions,
+    // solving both frames without the extra margin.
+    if (pass === maxPasses) {
+      if (forOverlapping(sim, size, (i, j) => Math.abs(lat[j] - lat[i]) >= W - 1e-9)) break;
+      lat.set(G.beforeClearance);
+    }
     const clearance = pass < Math.max(size, G.data.solverPasses) ? G.spec.clearance : 0;
     let corrected = false;
     forNear(sim, size, G.reach, (i, j) => {
@@ -1251,6 +1292,7 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
       const gap = sim.contactRisk?.(i, j) ? 0 : clearance;
       const deficit = along < G.spec.carLength ? W + gap - Math.abs(lat[j] - lat[i]) : 0;
       if (depth <= 0 && deficit <= 1e-9) return true;
+      if (pass === 0 && !corrected) G.beforeClearance.set(lat);
       const [left, right] = lat[i] < lat[j] ? [i, j] : [j, i];
       const need = Math.max(deficit, depth + (depth > 0 ? gap : 0));
       const roomLeft = lat[left] - G.stepLo[left];

@@ -1,0 +1,284 @@
+# Situations and original parallel turns. Conditions are AND. > selects a telemetry reply.
+[pass] Just overtook a rival on track.
+-|Yes! Got him.|¡Vamos! Ya está.
+-|We're through. Let's see if I can pull away.|Ya he pasado. A ver si consigo escaparme.
+-|That's it! Give me a lap to get clear.|¡Ahí está! Dadme una vuelta para abrir hueco.
+rival|That's {rival} behind us now.|Ya tenemos a {rival} detrás.
+rival|Got {rival}. Let's go!|He pasado a {rival}. ¡Vamos!
+rival corner|Got {rival} into turn {corner}.|He pasado a {rival} en la {corner}.
+rival corner|Yes! Past {rival} at {corner}.|¡Sí! En la {corner}, ya estoy por delante de {rival}.
+rival pressured|Finally got {rival}!|¡Por fin he pasado a {rival}!
+lead|We're leading now? Come on!|¿Vamos primeros? ¡Vamos!
+last rival|Yes! Got {rival} on the last lap!|¡Sí! ¡He pasado a {rival} en la última!
+ahead >ahead|Right, who's next?|Vale, ¿a quién tengo delante?
+ahead >ahead|That's one. Who are we chasing now?|Uno menos. ¿A por quién vamos ahora?
+ahead rival >ahead|Got {rival}. Who's next?|Ya he pasado a {rival}. ¿Quién es el siguiente?
+behind >behind|What's the gap behind now?|¿Qué hueco tengo por detrás ahora?
+behind rival >behind|Past {rival}. What's the gap behind?|Ya he pasado a {rival}. ¿Qué margen tengo por detrás?
+ahead rival >ahead|Right, that's {rival} done. Who are we chasing?|Vale, ya estoy delante de {rival}. ¿A por quién vamos?
+[failed] Tried a move but could not get through.
+-|Couldn't make it stick. I'll stay with him.|No he podido pasar. Voy a intentar seguirle.
+-|I had to back out. I'll try again.|He tenido que levantar. Lo volveré a intentar.
+rival|Couldn't get by {rival} there.|Ahí no he podido con {rival}.
+rival|I was close. I'll have another go at {rival}.|Ha faltado poco. Voy a volver a intentarlo con {rival}.
+rival corner|{rival} covered me into {corner}.|{rival} me ha cerrado el hueco en la {corner}.
+rival corner|No way past {rival} at {corner}. I'll try somewhere else.|Por la {corner} no hay manera de pasar a {rival}. Probaré en otro sitio.
+worn|I can't get close enough on these tyres.|Con estas gomas no consigo acercarme lo suficiente.
+left >laps|Not this time. How long have we got?|Esta vez no ha podido ser. ¿Cuánto tiempo nos queda?
+[fuel] Engineer says fuel is marginal.
+-|Okay, I'll lift a little earlier.|Vale, voy a levantar un poco antes.
+-|Copy, I'll save where I can. Keep me posted.|Entendido, ahorraré donde pueda. Id avisándome.
+left >laps|How many laps have I got to save it?|¿Cuántas vueltas tengo para ahorrar?
+[battery] Engineer reports the battery is low.
+-|I can feel it. Let me know when I can use it again.|Ya lo noto. Avisadme cuando pueda volver a usarla.
+-|Okay, I'll give it time to recharge.|Vale, le doy tiempo para que recargue.
+-|Copy, I'll stay off the button.|Recibido, dejo de usar el botón.
+[hot] Engineer reports tyres overheating.
+-|Okay, I'll be smoother on the exits.|Vale, voy a ser más suave a la salida.
+-|I can feel them sliding. I'll ease off.|Noto que deslizan. Voy a aflojar.
+-|Understood. Keep me posted on temperatures.|Recibido. Id cantándome las temperaturas.
+worn|They're going away as well. It's hard to keep them cool.|Además se me están acabando. Me cuesta bajar la temperatura.
+[wetPass] Just overtook on a wet track.
+-|Easy on the throttle there. I'm past.|Con mucho tiento al dar gas. Ya he pasado.
+-|That was slippery. We're through.|Cómo patina esto. Ya estoy delante.
+rival|Got {rival}. Not much grip out there.|He pasado a {rival}. Hay poquísimo agarre.
+rival|Past {rival}. I can see where I'm going now.|Ya estoy delante de {rival}. Ahora sí veo por dónde voy.
+rival corner|Got {rival} at {corner}. Really slippery there.|He pasado a {rival} en la {corner}. Ahí resbala muchísimo.
+ahead >ahead|Right, we're through. Who's ahead in the spray?|Ya he pasado. ¿Quién va delante? Con el agua no lo veo.
+[fightBack] Took the place straight back with a switchback.
+-|Ha! Straight back past!|¡Ja! ¡Se la he devuelto!
+-|Yes! Back in front. Not giving that up.|¡Sí! Otra vez delante. Esa no la suelto.
+rival|Got {rival} straight back!|¡Se la he devuelto a {rival}!
+rival|Back ahead of {rival}. What a fight!|Otra vez delante de {rival}. ¡Vaya pelea!
+rival corner|Cut back on {rival} at {corner}. We're ahead.|Le he hecho el cruce a {rival} en la {corner}. Estoy delante.
+behind >behind|That was close. Who's behind me now?|Qué justo. ¿Quién viene por detrás ahora?
+[lost] A rival has overtaken the driver.
+-|Ah, he's through. I'll try and stay with him.|Se me ha colado. Voy a intentar pegarme a él.
+-|Damn it. Let me get that one back.|¡Joder! Dejadme que se la devuelva.
+-|Lost the place there. I'll hang on.|Ahí he perdido la posición. Intentaré seguirle.
+rival|{rival}'s through. I'll try to get a run on him.|Ha pasado {rival}. A ver si le cojo el rebufo.
+rival|Ah, {rival} got me. I know.|Sí, ya lo sé. Me ha pasado {rival}.
+rival corner|{rival} got me into {corner}. I had to give him room.|Me ha pasado {rival} en la {corner}. He tenido que dejarle sitio.
+rival corner|Oh, come on! Lost it to {rival} at {corner}.|¡Venga ya! He perdido la posición con {rival} en la {corner}.
+worn rival|I couldn't hold {rival} on these tyres.|Con estas gomas no he podido aguantar a {rival}.
+worn|I've got nothing left to fight with on these tyres.|Con estas gomas ya no puedo pelear.
+behind >behind|He's past. Who else is coming?|Ya ha pasado. ¿Quién más viene?
+left >laps|I've lost it. How many laps have I got?|Se me ha escapado. ¿Cuántas vueltas me quedan?
+[defence] Kept the car behind after a challenge.
+-|Still ahead. That was close.|Sigo delante. Por muy poco.
+-|I've covered it. Let me focus on the exit.|Le he tapado el hueco. Dejadme que me concentre en la salida.
+-|I can see him. Leave me to it.|Sí, le veo. Dejadme a mí.
+rival|I've got {rival} covered for now.|De momento tengo controlado a {rival}.
+rival|That was close with {rival}. Still ahead.|Ha faltado nada con {rival}. Sigo delante.
+rival corner|Held {rival} off at {corner}.|He aguantado a {rival} en la {corner}.
+rival corner|{rival} tried it into {corner}. No way through.|{rival} lo ha intentado en la {corner}. Por ahí no pasa.
+last|Not on the last lap. No chance!|En la última vuelta no me pasa. ¡Ni de broma!
+behind >behind|Where is he now? Still right there?|¿Dónde está ahora? ¿Lo tengo pegado?
+left >laps|How many more laps of this?|¿Cuántas vueltas más me quedan así?
+[sustained] The same rival has attacked repeatedly without getting through.
+-|Again! He's not going away, is he?|¡Otra vez! Este no me suelta, ¿eh?
+-|I know, I know. He's in my mirrors every time.|Ya, ya. Lo tengo todo el rato en los retrovisores.
+rival|{rival} had another go. Still behind.|{rival} ha vuelto a intentarlo. Sigue detrás.
+rival|How many times is {rival} going to try that?|¿Cuántas veces lo va a intentar {rival}?
+rival corner|Had to cover {rival} again at {corner}.|Otra vez he tenido que cerrarle la puerta a {rival} en la {corner}.
+left >laps|Still holding him off. How long to go?|Sigo aguantando. ¿Cuánto queda?
+[wornDefence] Defending on worn tyres.
+-|I'm hanging on here. Tyres are going.|Aguanto como puedo. Se me acaban las gomas.
+-|I'm having to defend and there's no grip left.|Tengo que defenderme y ya no tengo agarre.
+rival|Held off {rival}, but these tyres are done.|He aguantado a {rival}, pero estas gomas no dan más.
+rival|I can't keep {rival} behind much longer like this.|Así no voy a poder aguantar mucho más a {rival}.
+left >laps|I'm struggling to hold him off. How long to go?|Me está costando aguantarle. ¿Cuánto queda?
+[impact] Felt contact. Damage is not yet confirmed.
+-|Contact! Check the car, please.|¡Toque! Miradme el coche, por favor.
+-|I felt that. Can you have a look at the data?|Ese lo he notado. ¿Podéis mirar los datos?
+-|Something hit me there. Check everything.|He notado un golpe. Revisadlo todo.
+severe|That was a big hit. Give me a second.|Menudo golpe. Dadme un segundo.
+severe|Whoa! That was heavy. Check the car.|¡Uf! Ha sido fuerte. Revisad el coche.
+rival|Contact with {rival}. Check for damage.|Me he tocado con {rival}. Mirad si hay daños.
+rival|We've touched, me and {rival}. Did you see it?|Nos hemos tocado {rival} y yo. ¿Lo habéis visto?
+corner|Had a hit at {corner}. Check the data.|He tenido un golpe en la {corner}. Mirad los datos.
+[out] The car is out of the race after a crash.
+-|That's it, guys. I'm out. Sorry.|Se acabó, chicos. Estoy fuera. Lo siento.
+-|No, no, no… That's our race done.|No, no, no… Se nos ha acabado la carrera.
+-|I'm out. Ah, I'm so sorry, everyone.|Estoy fuera. Lo siento muchísimo, chicos.
+corner|I've crashed at turn {corner}. That's it.|He tenido un accidente en la curva {corner}. Se acabó.
+late|So close to the flag… I'm gutted, guys.|A nada de la meta… Qué rabia, chicos.
+[damage] Car damage confirmed.
+-|I can feel it. How bad does it look?|Lo noto. ¿Cómo lo veis desde ahí?
+-|Yeah, it's not right. Keep an eye on it.|Sí, algo va mal. Vigiladlo.
+-|The balance has changed. Check the numbers.|Me ha cambiado el equilibrio. Mirad los datos.
+afterHit|Yeah, it hasn't felt right since the hit.|Sí, desde el golpe no va igual.
+afterHit|I felt it straight after the contact.|Lo he notado justo después del toque.
+[puncture] Tyre puncture confirmed.
+-|Puncture! I've got a puncture!|¡Pinchazo! ¡Tengo un pinchazo!
+-|Tyre's gone. I'm slowing down.|He pinchado. Voy a levantar.
+-|I've got a flat. Watch the cars behind.|He pinchado. Ojo con los que vienen detrás.
+corner|I've got a puncture at turn {corner}.|He pinchado en la curva {corner}.
+[penalty] Stewards have issued a penalty.
+-|Ah, come on! How much is that going to cost us?|¡Venga ya! ¿Cuánto nos va a costar esto?
+-|Okay, I've heard you. Let's get on with it.|Vale, os he oído. Vamos a lo nuestro.
+penalty|{penalty}? Seriously?|¿{penalty}? ¿En serio?
+penalty|Okay, {penalty}. Keep me posted on the gaps.|Vale, {penalty}. Id cantándome las diferencias.
+penalty offence|{penalty} for {offence}? Okay, understood.|¿{penalty} por {offence}? Vale, entendido.
+penalty offence|So that's {penalty} for {offence}. Right.|Entonces, {penalty} por {offence}. Vale.
+penalty offence|Really? {penalty} for {offence}?|¿De verdad? ¿{penalty} por {offence}?
+[sc] Safety car deployed.
+-|Safety car, copy. Keeping the tyres warm.|Recibido, coche de seguridad. Voy a mantener las gomas calientes.
+-|Okay, safety car. Let me know what we're doing.|Vale, coche de seguridad. Decidme qué hacemos.
+-|Safety car. Are we looking at a stop here?|Coche de seguridad. ¿Nos planteamos parar?
+worn|Safety car. Good time to get rid of these tyres, no?|Coche de seguridad. Buen momento para quitarme estas gomas, ¿no?
+left >laps|Safety car. How many laps left?|Coche de seguridad. ¿Cuántas vueltas quedan?
+[vsc] Virtual safety car deployed.
+-|Virtual, copy. Watching the delta.|Virtual, recibido. Voy mirando el delta.
+-|Okay, VSC. Let me know when it's ending.|Vale, virtual. Avisadme cuando se acabe.
+-|VSC. Are we staying out?|Virtual. ¿Seguimos en pista?
+worn|Virtual. Can we take tyres now?|Virtual. ¿Podemos cambiar gomas ahora?
+[yellow] Local caution approaching.
+-|Yellow, I've seen it.|Amarilla, la he visto.
+-|Copy yellow. I'm lifting.|Recibido, amarilla. Levanto.
+corner|Yellow at {corner}, copy.|Amarilla en la {corner}, recibido.
+corner|I see the yellow at {corner}.|Veo la amarilla en la {corner}.
+double corner|Double yellow at turn {corner}. Slowing down.|Doble amarilla en la {corner}. Bajo el ritmo.
+[red] Session stopped by a red flag.
+-|Red flag, copy. Coming back in.|Roja, recibido. Vuelvo a boxes.
+-|I've seen the red. What's happened?|He visto la roja. ¿Qué ha pasado?
+-|Okay, red flag. Let me know when you know more.|Vale, roja. Avisadme en cuanto sepáis algo.
+[rolling] Rolling restart behind safety car.
+-|Rolling start, copy. I'll be ready.|Salida lanzada, recibido. Estoy listo.
+-|Okay, rolling restart. Let's get some temperature in.|Vale, salida lanzada. A coger temperatura.
+[green] Racing resumes.
+-|Okay, green. Here we go.|Vale, verde. Vamos allá.
+-|All clear, copy. Back on it.|Pista libre, recibido. Vuelvo a apretar.
+-|Green, I've seen it.|Verde, la he visto.
+corner|Clear at {corner} now, copy.|Ya está libre la {corner}, recibido.
+[rain] Rain has started.
+-|Getting drops on the visor here.|Empiezan a caer gotas en la visera.
+-|Rain here. Keep me posted on the radar.|Aquí llueve. Id contándome qué dice el radar.
+-|It's raining. What's it doing on the other side?|Está lloviendo. ¿Cómo está la otra parte del circuito?
+wet|There's water down now. Very little grip.|Ya hay agua en pista. Poquísimo agarre.
+wet|It's getting slippery under braking. How much more rain?|Empieza a patinar en frenada. ¿Va a llover mucho más?
+[drying] The racing line is drying.
+-|The line's coming back. I can lean on it a bit more.|Se va secando la trazada. Ya puedo apoyar un poco más.
+-|It's drying up. Let me know what the others are doing.|Se está secando. Decidme qué hacen los demás.
+-|It's getting drier out here. What's the crossover?|Cada vez está más seco. ¿Cuándo compensa cambiar?
+wet|Still wet off line, but it's drying.|Fuera de la trazada sigue mojado, pero se va secando.
+[pit] Engineer: Box this lap. Confirm pit entry.
+-|Box this lap, copy.|Entro esta vuelta, recibido.
+-|Okay, I'm coming in. Be ready.|Vale, voy para dentro. Estad listos.
+compound|Okay, {compound}. I'm coming in.|Vale, {compound}. Entro esta vuelta.
+compound|Box, {compound}, understood.|Boxes para montar {compound}, entendido.
+compound|Coming in for {compound}.|Voy para dentro. Ponedme {compound}.
+compound worn|Finally! {compound}, copy.|¡Por fin! {compound}, recibido.
+compound worn|These are finished. Coming in for {compound}.|Estas ya no dan más. Entro a por {compound}.
+compound changed|Change to {compound}, got it.|Cambio a {compound}, entendido.
+compound changed|Okay, {compound} instead. I'm coming in.|Vale, entonces {compound}. Voy para dentro.
+[cancel] Engineer: Cancel box. Stay out.
+-|Staying out, staying out.|Sigo fuera, sigo fuera.
+-|Okay, no stop. I'll look after this set.|Vale, no entro. Voy a cuidar este juego.
+-|Copy, I'll stay on track.|Recibido, me quedo en pista.
+worn|I'll stay out, but there's not much left.|Sigo fuera, pero a estas gomas les queda muy poco.
+worn|Okay, but I'm really struggling on these.|Vale, pero me está costando mucho con estas gomas.
+[extend] Engineer: Extend this stint by one lap.
+-|One more, copy.|Una vuelta más, recibido.
+-|Okay, I'll make them last another lap.|Vale, las estiro otra vuelta.
+worn|One more? That's going to be tight.|¿Otra más? Va a estar muy justo.
+worn|I'll try. There's not much tyre left.|Lo intento. Queda poquísima goma.
+[strategy] Engineer changed the strategy.
+-|Okay, let's try it your way.|Vale, lo probamos como decís.
+-|Got it. Let's see how this goes.|Entendido. A ver qué tal va así.
+skipStop|Okay, dropping that stop. I'll look after these.|Vale, quitamos esa parada. Voy a cuidar estas gomas.
+skipStop|No stop then. I'll manage the tyres.|Entonces no paramos. Voy a gestionar las gomas.
+setMode.normal|Back to normal pace. Copy.|Vuelvo al ritmo normal, recibido.
+setMode.normal|Okay, settling back into my rhythm.|Vale, vuelvo a coger mi ritmo.
+setMix.rich|Going rich now. Watch the fuel for me.|Paso a mezcla rica. Vigiladme la gasolina.
+setMix.standard|Standard mix, got it.|Mezcla normal, entendido.
+setErs.harvest|Okay, I'll recharge now.|Vale, voy a recargar ahora.
+setErs.harvest|Harvesting. Let me know when I can use it.|Recargo. Decidme cuándo puedo usarla.
+setErs.balanced|Back to balanced. Copy.|Vuelvo al modo neutro. Recibido.
+setErs.deploy|Okay, using the battery now.|Vale, uso la batería ahora.
+setErs.deploy|Deploying. Keep an eye on the charge.|Despliego. Vigilad la carga.
+setErs.overtake|Overtake on. Let's go.|Modo adelantamiento. Vamos.
+setErs.overtake|Okay, I'll use the extra power.|Vale, tiro de potencia extra.
+setBoost.low|Turning the boost down, copy.|Bajo el turbo, recibido.
+setBoost.high|Right, turning up the boost.|Vale, subo el turbo.
+setBoost.race|Back to race boost.|Vuelvo a la presión de carrera.
+setBoost.qualifying|Qualifying boost, understood.|Turbo en modo clasificación, entendido.
+setDefence.holdRacingLine|Okay, I'll stick to my line.|Vale, mantengo mi trazada.
+setOvertakeRisk.low|I'll wait for a clean opening.|Espero a tener un hueco claro.
+setOvertakeRisk.high|Okay, first chance I get, I'm going for it.|Vale, en cuanto vea el hueco me tiro.
+setOvertakeRisk.normal|I'll pick my moment.|Voy a elegir bien el momento.
+setAuto|Okay, leave that with me.|Vale, de eso me encargo yo.
+setTactics|Okay, I'll try that in the fight.|Vale, voy a probarlo en la pelea.
+[attack] Engineer: Push now.
+-|Okay, I'm on it.|Vale, aprieto ya.
+-|Understood. I'll give it everything.|Entendido. Voy a por todas.
+-|Pushing. Keep me posted on the gap.|Aprieto. Id cantándome la diferencia.
+worn|I'll push, but I'm running out of grip.|Voy a apretar, pero me estoy quedando sin agarre.
+worn|I'll give you what I can on these tyres.|Os doy lo que pueda con estas gomas.
+afterSave|Okay, done saving. I'm pushing now.|Vale, dejo de ahorrar. Aprieto ya.
+afterSave|Finally! Let's use those tyres.|¡Por fin! Ahora sí, a tirar.
+late|Everything to the flag, got it.|A fondo hasta la bandera, entendido.
+ahead >ahead|I'm pushing. Who's the next car?|Ya estoy apretando. ¿Quién va delante?
+[save] Engineer: Manage the tyres.
+-|Okay, I'll back it off a little.|Vale, bajo un poco el ritmo.
+-|Copy, I'll be gentle on the tyres.|Recibido. Voy a mimar las gomas.
+-|Okay, I'll take a bit less out of them.|Vale, les voy a exigir un poco menos.
+afterPush|Coming off the push now. Looking after the tyres.|Dejo de apretar. Cuido las gomas.
+worn|Yeah, I can feel them going. I'll ease off.|Sí, ya noto que se van. Voy a levantar.
+[defendOrder] Engineer: Defend position.
+-|I'll cover the inside.|Le cierro el interior.
+-|Copy. I'll make it hard for him.|Recibido. Se lo voy a poner difícil.
+behind >behind|Okay, I'll defend. Who is it behind?|Vale, voy a defender. ¿A quién llevo detrás?
+worn|I'll try. I'm short of grip here.|Lo intento. Voy muy justo de agarre.
+[fuelSave] Engineer: Save fuel.
+-|Okay, lifting earlier.|Vale, levanto antes de frenar.
+-|Saving fuel now. Tell me when we're good.|Ya estoy ahorrando. Avisadme cuando vayamos bien.
+-|Copy, I'll coast into the corners.|Recibido, dejo correr el coche antes de las curvas.
+[advice] Pit wall discussing a possible stop.
+-|Okay, keep the option open.|Vale, dejad esa opción abierta.
+-|Keep me posted. I'll tell you how the tyres feel.|Id avisándome. Os digo cómo van las gomas.
+box-plan compound|Next lap for {compound}, understood.|La próxima vuelta, {compound}. Entendido.
+box-plan compound|Okay, {compound} next lap.|Vale, {compound} en la próxima.
+sc-box compound safety|{compound} under the safety car? Let me know if we're boxing.|¿{compound} con el coche de seguridad? Confirmadme si entramos.
+sc-box compound|Okay, {compound}. Waiting for the call.|Vale, {compound}. Espero a que me lo confirméis.
+box-wet|It's getting tricky. Let me know when to come in.|Se está complicando. Decidme cuándo entro.
+box-dry|Yeah, the line's drying quickly now.|Sí, ahora se está secando rápido la trazada.
+[stop] Pit stop completed.
+-|Okay, let me get these up to temperature.|Vale, dejadme que coja temperatura con estas.
+-|Thanks, guys. I'll build them up slowly.|Gracias, chicos. Voy a calentarlas poco a poco.
+compound|Right, let's see how these {compound} feel.|A ver cómo van ahora los {compound}.
+compound|Okay, I'll get some heat into the {compound}.|Vale, voy a calentar los {compound}.
+ahead >ahead|Who am I racing after that stop?|¿Con quién peleo después de la parada?
+left >laps|How many laps have I got on this set?|¿Cuántas vueltas quedan con este juego?
+[slower] Lost time during pit stop.
+-|What happened there, guys?|¿Qué ha pasado ahí, chicos?
+-|Ah, that felt like forever.|Uf, se me ha hecho eterna.
+stationary >stopTime|That was long. How long was I stopped?|Menuda parada. ¿Cuánto he estado parado?
+stationary >stopTime|What was the stop time?|¿Cuánto ha durado la parada?
+stacked|Had to wait for the other car there.|Me ha tocado esperar al otro coche.
+[cliff] Severe tyre degradation.
+-|I'm out of grip. We need to do something.|Me he quedado sin agarre. Hay que hacer algo.
+-|These tyres have fallen off a cliff.|Estas gomas han caído en picado.
+-|I'm sliding everywhere now.|Ya voy deslizando en todas partes.
+left >laps|These are gone. How much further?|Estas se han acabado. ¿Cuánto queda?
+[win] Won the race.
+-|Yes! Yes! We did it! Thank you, everyone!|¡Sí, sí, sí! ¡Lo hemos hecho! ¡Gracias a todos!
+-|Get in! What a car. Thank you so much!|¡Vamos! ¡Qué coche me habéis dado! ¡Mil gracias!
+-|We won! I love you guys!|¡Hemos ganado! ¡Os quiero, chicos!
+wet|What a race in the wet! We did it!|¡Vaya carrera en mojado! ¡Lo hemos conseguido!
+[podium] Finished on the podium.
+pos|P{pos}! That's a podium, guys!|¡P{pos}! ¡Nos subimos al podio, chicos!
+pos|P{pos}. That was hard work. Thank you, everyone.|P{pos}. Lo que ha costado. Gracias a todos.
+pos|Yes! P{pos}! See you up there!|¡Vamos! ¡P{pos}! ¡Nos vemos en el podio!
+[shockWin] Unexpected race victory.
+-|We won? We actually won? Oh my God!|¿Hemos ganado? ¿De verdad? ¡Madre mía!
+-|I can't believe it. We won this thing!|No me lo creo. ¡Hemos ganado esta carrera!
+-|We came here hoping for a good day and we won!|¡Veníamos a hacer una buena carrera y hemos ganado!
+[shockPodium] Unexpected podium finish.
+pos|P{pos} with this car! You guys are unbelievable!|¡P{pos} con este coche! ¡Sois increíbles!
+pos|Did you say P{pos}? We're on the podium!|¿Habéis dicho P{pos}? ¡Estamos en el podio!
+pos|P{pos}! Who would have put us on the podium today?|¡P{pos}! ¿Quién nos ponía hoy en el podio?
+[surprise] Finished well above expectations.
+pos|P{pos}! That was way more than I expected.|¡P{pos}! Mucho más de lo que esperaba.
+pos|I'll take P{pos} any day in this car. Thank you!|Con este coche, una P{pos} me sabe a gloria. ¡Gracias!
+pos|P{pos}! We got absolutely everything out of it.|¡P{pos}! Le hemos sacado todo al coche.

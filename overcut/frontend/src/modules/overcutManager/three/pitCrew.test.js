@@ -296,6 +296,50 @@ describe("pitCrewRig: capsule fallback, procedural car (§6.5 test 5)", () => {
     expect(crew.visible).toBe(false);
   });
 
+  it("services both P34 front axles in each LOD and restores the six hubs on release", () => {
+    const { object, frame } = setup();
+    const metrics = { wheelbaseM: 2.453, trackFrontM: 1.234, trackRearM: 1.473, wheelHubs: {}, wheelRadiusM: {} };
+    object.userData.asset = { metrics };
+    const lod = new THREE.LOD();
+    object.add(lod);
+    for (const distance of [0, 25]) {
+      const level = new THREE.Group();
+      const nodes = {};
+      for (const key of ["fl", "fr", "rl", "rr", "ml", "mr"]) {
+        const name = "wheel_" + key;
+        const hub = new THREE.Object3D();
+        const rear = key[0] === "r";
+        const radius = rear ? 0.3275 : 0.2025;
+        const track = rear ? metrics.trackRearM : metrics.trackFrontM;
+        hub.position.set((key[1] === "l" ? -1 : 1) * track / 2, radius, rear ? 0 : key[0] === "m" ? -1.993 : -metrics.wheelbaseM);
+        metrics.wheelHubs[name] = hub.position.toArray();
+        metrics.wheelRadiusM[name] = radius;
+        nodes[name] = hub;
+        level.add(hub);
+      }
+      level.userData.wheelNodes = nodes;
+      lod.addLevel(level, distance);
+    }
+    expect(carGeometryOf(object).tandem.x).toBeCloseTo(1.993 - 2.453 / 2, 6);
+    let maxTravel = 0;
+    for (let t = wheels.start; t < plan.stationary; t += 0.025) {
+      frame({ inPit: true, stopped: true, pitPhase: "STATIONARY", heading: 0, stopT: t, stopPlan: plan });
+      for (const level of lod.levels) {
+        const hubs = level.object.userData.wheelNodes;
+        expect(hubs.wheel_ml.position.x).toBeCloseTo(hubs.wheel_fl.position.x, 8);
+        expect(hubs.wheel_mr.position.x).toBeCloseTo(hubs.wheel_fr.position.x, 8);
+        maxTravel = Math.max(maxTravel, hubs.wheel_mr.position.x - metrics.trackFrontM / 2);
+      }
+    }
+    expect(maxTravel).toBeGreaterThan(0.1);
+    frame({ inPit: false, heading: 0 });
+    for (const level of lod.levels) {
+      for (const [name, node] of Object.entries(level.object.userData.wheelNodes)) {
+        expect(node.position.toArray()).toEqual(metrics.wheelHubs[name]);
+      }
+    }
+  });
+
   it("shares the capsule geometry between every post and every team (RNF-02)", () => {
     const { frame } = setup();
     frame({ inPit: true, stopped: true, pitPhase: "STATIONARY", heading: 0, stopT: wheels.start, stopPlan: plan });

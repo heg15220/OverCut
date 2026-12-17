@@ -1,0 +1,284 @@
+{
+  "1986-ags-jh21c": {
+    "colors": ["#F9F9F1","#C82629","#253A7C","#12151A"],
+    "number": "31",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"silver","rearWing":"dark","frontEnd":"silver","rearEnd":"dark","mirror":"base","rim":"gold"},
+    "labels": {"side":"EL CHARRO","cover":"EL CHARRO","nose":"EL CHARRO","rear":"EL CHARRO","front":"EL CHARRO","cockpit":"Capelli","endplate":"EL CHARRO"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.83},
+    "special": ["open-roll-hoop"],
+    "notes": "Ivan Capelli. Blanco marfil con rosa roja y tallo negro sobre el morro, recuadro pequeño en el flanco, número azul y logotipo rojo sobre alas blancas. Llanta dorada.",
+    "edition": "Dorsal 31 de Capelli. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://exclusivecarregistry.com/details/ags/jh21c/97554","views":["front3q"],"note":"Ejemplar conservado o restaurado. Las marcas pueden variar respecto a la carrera."},
+      {"url":"https://formula143.org/2022/05/19/1986-ags-jh21c-capelli/","views":["front3q"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://en.wikipedia.org/wiki/AGS_JH21C","views":[],"note":"Batalla de referencia de 2830 mm."}
+    ]
+  },
+  "1986-arrows-a8": {
+    "colors": ["#EFE1B9","#792D2C","#1B3568","#12151A"],
+    "number": "18",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"second","rim":"gold"},
+    "labels": {"side":"De Longhi","cover":"BARCLAY","nose":"BARCLAY","rear":"BARCLAY","front":"CAMOZZI","cockpit":"Boutsen","endplate":"CAMOZZI"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.794},
+    "special": ["open-roll-hoop"],
+    "notes": "Thierry Boutsen, A8 con crema y burdeos. Cinta estrecha del cockpit al borde de la cofia, marca oscura en los pontones y número de gran tamaño en los costados del morro.",
+    "edition": "Dorsal 18 de Boutsen. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://www.parabolica-racing.com/cars/arrows-a8-bmw","views":["front3q"],"note":"Ejemplar conservado o restaurado. Las marcas pueden variar respecto a la carrera."},
+      {"url":"https://www.racecarsdirect.com/Advert/Details/158755/arrows-a8-bmw-f106-race-ready-up-to-1985-comp","views":["front3q"],"note":"Ejemplar conservado o restaurado. Las marcas pueden variar respecto a la carrera."},
+      {"url":"https://www.f1technical.net/f1db/cars/553/arrows-a8","views":[],"note":"Batalla de referencia de 2794 mm."}
+    ]
+  },
+  "1986-arrows-a9": {
+    "colors": ["#EDE1C1","#7B2C27","#222E5A","#12151A"],
+    "number": "18",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"second","rim":"gold"},
+    "labels": {"side":"USF&G","cover":"BARCLAY","nose":"BARCLAY","rear":"USF&G","front":"Goodyear","cockpit":"Boutsen","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.921},
+    "special": ["open-roll-hoop"],
+    "notes": "Thierry Boutsen, A9. Cinta ancha en la transición del puesto al morro y cinta transversal tricolor cerca del eje delantero. Laterales crema con cartela USF&G.",
+    "edition": "Dorsal 18 de Boutsen. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://rallyandraces.com/2021/11/20/officina-caira-en-thierry-boutsen-op-interclassics-brussels/","views":["front"],"note":"Ejemplar conservado o restaurado. Las marcas pueden variar respecto a la carrera."},
+      {"url":"https://www.lapledger.org/cars/arrows-a9","views":[],"note":"Batalla de referencia de 2921 mm."}
+    ]
+  },
+  "1986-brabham-bt54": {
+    "colors": ["#101930","#FAF8EE","#2874AA","#12151A"],
+    "number": "7",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "labels": {"side":"olivetti","cover":"BMW","nose":"BMW","rear":"olivetti","front":"Pirelli","cockpit":"Patrese","endplate":"Pirelli"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.962},
+    "special": ["open-roll-hoop"],
+    "notes": "Riccardo Patrese. La forma del BT54 de 1985 sirve de guía para la carrocería más alta. Se interpreta el frontal de cuña blanca y la rotulación de Olivetti de la temporada siguiente. La asignación concreta en Brands Hatch es discutida.",
+    "edition": "Dorsal 7 de Patrese. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://es.motorsport.com/f1/news/brabham-equipos-contactan-regreso-f1/4333125/","views":["front"],"note":"Carrocería de la temporada anterior. Se usa solo para la forma."},
+      {"url":"https://www.riccardopatrese.com/news/8652","views":[],"note":"Referencia fotográfica de Patrese y el BT54."},
+      {"url":"https://www.riccardopatrese.com/f1-1986","views":[],"note":"Archivo de Patrese de 1986."},
+      {"url":"https://en.wikipedia.org/wiki/Brabham_BT54","views":[],"note":"Batalla estimada de 2962 mm."}
+    ]
+  },
+  "1986-brabham-bt55": {
+    "colors": ["#121B34","#FBF9F1","#3882AF","#12151A"],
+    "number": "8",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "labels": {"side":"olivetti","cover":"BMW","nose":"BMW","rear":"olivetti","front":"Pirelli","cockpit":"Warwick","endplate":"Pirelli"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":3.048},
+    "special": ["open-roll-hoop"],
+    "notes": "Derek Warwick con el BT55 de perfil bajo. Pala blanca muy larga que interrumpe el azul oscuro y dorsal en el eje. Se estiman 3.048 mm de batalla según CSCRA y FlyingLap. La cifra alternativa de 3.408 mm figura en fuentes secundarias.",
+    "edition": "Dorsal 8 de Warwick. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://ge.globo.com/motor/formula-1/blogs/f1-memoria/post/2021/01/23/brabham-skate-passou-de-revolucionario-a-fracassado-na-temporada-de-1986-da-f1.ghtml","views":["front"]},
+      {"url":"https://www.pinterest.com/pin/399976010637645622/","views":["front3q"]},
+      {"url":"https://en.wikipedia.org/wiki/Brabham_BT55","views":[],"note":"Batalla alternativa, 3408 mm."},
+      {"url":"https://www.flyinglap.com.br/brabham-bt55/","views":[],"note":"Batalla de 3048 mm."},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=2","views":[],"note":"Batalla estimada de 3048 mm. Conversión desde escala 1/32."}
+    ]
+  },
+  "1986-ferrari-f1-86": {
+    "colors": ["#C7141D","#12151A","#FBC727","#12151A"],
+    "number": "27",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"second","rearWing":"second","frontEnd":"second","rearEnd":"dark","mirror":"base","rim":"gold"},
+    "labels": {"side":"Agip","cover":"FIAT","nose":"Agip","rear":"Goodyear","front":"Agip","cockpit":"Alboreto","endplate":"Agip"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.766},
+    "special": ["open-roll-hoop"],
+    "notes": "Michele Alboreto, Hungría. Pontones recortados de color rojo liso con emergentes de radiador. Las placas negras posteriores concentran el número, Agip y los distintivos menores.",
+    "edition": "Dorsal 27 de Alboreto. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://lat.motorsport.com/f1/news/alboreto-ultimo-italiano-ganar-ferrari/6455972/","views":["side"]},
+      {"url":"https://www.ultimatecarpage.com/spec/171/Ferrari-F1-86.html","views":[],"note":"Batalla de referencia de 2766 mm."}
+    ]
+  },
+  "1986-ligier-js27": {
+    "colors": ["#164293","#FFFFF0","#74A6DB","#12151A"],
+    "number": "25",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "labels": {"side":"GITANES","cover":"GITANES","nose":"LOTO","rear":"LOTO","front":"RICARD","cockpit":"Arnoux","endplate":"RICARD"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.835},
+    "special": ["open-roll-hoop"],
+    "notes": "René Arnoux, JS27. Lengua frontal blanca asimétrica de punta larga, placas Loto azules y rojas, aletas con cuña azul media y franjas en el hombro del pontón. Nombre Gitanes y bailarina en el flanco.",
+    "edition": "Dorsal 25 de Arnoux. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://www.pinterest.com/pin/4925880822329920/","views":["side"]},
+      {"url":"https://www.carandclassic.com/car/C983102","views":["detail"]},
+      {"url":"https://en.wikipedia.org/wiki/Ligier_JS27","views":[],"note":"Batalla de referencia de 2835 mm."}
+    ]
+  },
+  "1986-lola-thl1": {
+    "colors": ["#D92227","#FBF8EE","#21529F","#12151A"],
+    "number": "15",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "labels": {"side":"TEAM HAAS","cover":"Beatrice","nose":"Beatrice","rear":"Beatrice","front":"Goodyear","cockpit":"Jones","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.72},
+    "special": ["open-roll-hoop"],
+    "notes": "Alan Jones, THL1 con turbo Hart. Toma baja y cabina bordeada en azul con un doble ribete fino blanco. Los flancos bajos muestran el nombre de la escudería.",
+    "edition": "Dorsal 15 de Jones. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://www.motorsportmagazine.com/articles/single-seaters/f1/first-haas-f1-team/","views":["side"]},
+      {"url":"https://www.gettyimages.be/detail/nieuwsfoto%27s/patrick-tambay-from-france-drives-the-lola-racing-lola-nieuwsfotos/1809482311?slot=21","views":[],"note":"Referencia del THL1 de Tambay."},
+      {"url":"https://en.wikipedia.org/wiki/Lola_THL1","views":[],"note":"Batalla de referencia de 2720 mm."}
+    ]
+  },
+  "1986-lola-thl2": {
+    "colors": ["#DE272D","#FEF9F1","#164EAD","#12151A"],
+    "number": "15",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "labels": {"side":"TENNECO","cover":"Beatrice","nose":"Ford","rear":"Ford","front":"Goodyear","cockpit":"Jones","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.794},
+    "special": ["open-roll-hoop"],
+    "notes": "Alan Jones en la versión con V6 Ford. Se prolonga la cuña azul hasta delante de la cabina y aparece la banda inferior azul y blanca. Cartelas separadas en el alerón trasero.",
+    "edition": "Dorsal 15 de Jones. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://ge.globo.com/motor/formula-1/blogs/f1-memoria/post/2021/01/27/em-1986-haas-lola-reuniu-grandes-nomes-mas-equipe-fracassou-na-unica-temporada-completa.ghtml","views":["front3q"]},
+      {"url":"https://primotipo.com/2023/08/15/lola-thl2-ford/","views":["side"]},
+      {"url":"https://www.ultimatecarpage.com/spec/1027/Beatrice-Lola-THL2-Ford.html","views":[],"note":"Batalla de referencia de 2794 mm."}
+    ]
+  },
+  "1986-mclaren-mp4-2c": {
+    "colors": ["#F9F7EE","#F23F23","#15161D","#12151A"],
+    "number": "1",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "labels": {"side":"Marlboro","cover":"Marlboro","nose":"McLaren","rear":"Marlboro","front":"Goodyear","cockpit":"Prost","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.794},
+    "special": ["open-roll-hoop"],
+    "notes": "Alain Prost. Dorsal estrecho en la zona blanca del morro, dorsal posterior sobre las placas, rojo fluorescente delimitado en V delante del puesto y paneles blancos altos en los extremos del ala.",
+    "edition": "Dorsal 1 de Prost. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://www.flickr.com/photos/figsbury/9364148933","views":["front"]},
+      {"url":"https://medium.com/formula-one-forever/1986-the-professors-lesson-on-how-to-win-an-f1-championship-2f2343bf3258","views":["side"]},
+      {"url":"https://www.ultimatecarpage.com/spec/341/McLaren-MP4-2C-TAG-Porsche.html","views":[],"note":"Batalla de referencia de 2794 mm."}
+    ]
+  },
+  "1986-minardi-m185b": {
+    "colors": ["#102039","#F3C125","#F7F4E8","#12151A"],
+    "number": "23",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"second","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "labels": {"side":"SIMOD","cover":"Minardi","nose":"SIMOD","rear":"Motori Moderni","front":"SIMOD","cockpit":"De Cesaris","endplate":"SIMOD"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.605},
+    "special": ["open-roll-hoop"],
+    "notes": "Andrea de Cesaris en Jacarepaguá. Azul negro en el monocasco y amarillo en los laterales completos de los radiadores. El Simod lateral se acompaña de una línea de texto menor.",
+    "edition": "Dorsal 23 de De Cesaris. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://www.pinterest.com/pin/440649144783891132/","views":["side"]},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=8","views":[],"note":"Batalla estimada de 2605 mm. Conversión desde escala 1/32."}
+    ]
+  },
+  "1986-minardi-m186": {
+    "colors": ["#0B1935","#F4C11C","#F8F8F5","#12151A"],
+    "number": "23",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"gold"},
+    "labels": {"side":"SIMOD","cover":"Minardi","nose":"SIMOD","rear":"Resta","front":"SIMOD","cockpit":"De Cesaris","endplate":"SIMOD"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.708},
+    "special": ["open-roll-hoop"],
+    "notes": "Andrea de Cesaris, segunda versión Motori Moderni. El amarillo se concentra en los planos superiores de las alas y la cabeza del pontón. El número se destaca sobre azul oscuro.",
+    "edition": "Dorsal 23 de De Cesaris. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://www.minardi.it/en/f-1-in-austria-the-minardi-m186-comes-back-to-thunder-with-pierluigi-martini/","views":["front"]},
+      {"url":"https://www.flyinglap.com.br/minardi-m186/","views":[],"note":"Batalla de referencia de 2708 mm."}
+    ]
+  },
+  "1986-osella-fa1f": {
+    "colors": ["#264CA4","#F6F4ED","#171D33","#12151A"],
+    "number": "21",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"accent","rearWing":"base","frontEnd":"accent","rearEnd":"base","mirror":"base","rim":"black"},
+    "labels": {"side":"mase","cover":"Osella","nose":"mase","rear":"Pirelli","front":"Pirelli","cockpit":"Ghinzani","endplate":"Pirelli"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.72},
+    "special": ["open-roll-hoop"],
+    "notes": "Piercarlo Ghinzani. Flancos rectangulares con inscripción Mase sobre fondo blanco y franja blanca alrededor del cuello. Batalla aproximada del FA1F, de documentación desigual según la carrocería.",
+    "edition": "Dorsal 21 de Ghinzani. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://forums.autosport.com/topic/215256-osella-chassis-stats/","views":["side"]},
+      {"url":"https://fr.wikipedia.org/wiki/Osella_FA1F","views":[],"note":"Batalla estimada de 2720 mm."}
+    ]
+  },
+  "1986-osella-fa1g": {
+    "colors": ["#2753A7","#F7F6F0","#D13237","#12151A"],
+    "number": "22",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "labels": {"side":"mase","cover":"JOFA","nose":"mase","rear":"Pirelli","front":"Pirelli","cockpit":"Berg","endplate":"Pirelli"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.83},
+    "special": ["open-roll-hoop"],
+    "notes": "Allen Berg con el FA1G. El blanco de la cofia se prolonga hasta detrás del arco. Número y logotipos secundarios en el lado alto del monocasco, placa Mase sobre el pontón y frontal recortado.",
+    "edition": "Dorsal 22 de Berg. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://au.motorsport.com/f1/news/allen-berg-osella-f1-1986-994744/1386372/","views":["side"]},
+      {"url":"https://fr.wikipedia.org/wiki/Osella_FA1G","views":[],"note":"Batalla de referencia de 2830 mm."}
+    ]
+  },
+  "1986-osella-fa1h": {
+    "colors": ["#185CA0","#F8F7F1","#E5BD46","#12151A"],
+    "number": "21",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "labels": {"side":"LANDIS & GYR","cover":"Osella","nose":"mase","rear":"Pirelli","front":"Pirelli","cockpit":"Ghinzani","endplate":"Pirelli"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.86},
+    "special": ["open-roll-hoop"],
+    "notes": "Piercarlo Ghinzani con el FA1H. Se toma el azul satinado de las carrocerías supervivientes como aproximación. Marcos blancos del lateral y banda blanca fina a lo largo del morro. Las marcas variaron por carrera y restauración.",
+    "edition": "Dorsal 21 de Ghinzani. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://www.iconicauctioneers.com/1986-osella-alfa-romeo-fa1-86-rec02342-5-0715","views":["front3q"],"note":"Coche de la misma familia de 1986. Color y grafismo orientativos."},
+      {"url":"https://www.gettyimages.co.uk/detail/news-photo/view-of-the-osella-squadra-corse-osella-fa1h-alfa-romeo-v8-news-photo/78977178","views":[],"note":"FA1H de Ghinzani en Brands Hatch."},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=8","views":[],"note":"Batalla estimada de 2860 mm. Conversión desde escala 1/32."}
+    ]
+  },
+  "1986-tyrrell-014": {
+    "colors": ["#F2F4F1","#191B21","#C32228","#12151A"],
+    "number": "3",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"second","rearWing":"second","frontEnd":"second","rearEnd":"second","mirror":"base","rim":"gold"},
+    "labels": {"side":"Data General","cover":"Data General","nose":"RENAULT","rear":"Data General","front":"UNIPART","cockpit":"Brundle","endplate":"UNIPART"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.756},
+    "special": ["open-roll-hoop"],
+    "notes": "Martin Brundle en Brasil. La nueva decoración blanca de Data General se aplicó al chasis 014 heredado. Negro para las alas y los paneles de rueda, contraste de pequeños filetes rojos.",
+    "edition": "Dorsal 3 de Brundle. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://racecarsdirect.com/Advert/Details/152709/198586-tyrrell-renault-014-formula-1-single-s","views":["side"],"note":"Ejemplar conservado o restaurado. Las marcas pueden variar respecto a la carrera."},
+      {"url":"https://en.wikipedia.org/wiki/Tyrrell_014","views":[],"note":"Batalla de referencia de 2756 mm."}
+    ]
+  },
+  "1986-williams-fw11": {
+    "colors": ["#F8F8F2","#192B60","#F2C628","#12151A"],
+    "number": "5",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"accent","fin":"base","frontWing":"second","rearWing":"base","frontEnd":"second","rearEnd":"base","mirror":"base","rim":"black"},
+    "labels": {"side":"Canon","cover":"Canon","nose":"Mobil","rear":"Canon","front":"Canon","cockpit":"Mansell","endplate":"Canon"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.855},
+    "special": ["open-roll-hoop"],
+    "notes": "Nigel Mansell con el FW11 del primer año. Cuña azul oscuro, tapa amarilla y bandas blancas Canon. Dorsal rojo de Mansell y escudos Honda. Batalla según el archivo de Honda.",
+    "edition": "Dorsal 5 de Mansell. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://www.formula1.com/en/latest/article.watch-live-its-mansell-vs-piquet-vs-prost-in-our-stream-of-the-1986.rOOTAf6ALrOJLmz4kYEps.html","views":["front"]},
+      {"url":"https://global.honda/en/F1/machine/1986_WilliamsHondaFW11/","views":[],"note":"Batalla de referencia de 2855 mm."}
+    ]
+  },
+  "1986-zakspeed-861": {
+    "colors": ["#D62922","#F8F9F2","#18191C","#12151A"],
+    "number": "14",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "labels": {"side":"West","cover":"West","nose":"West","rear":"West","front":"Goodyear","cockpit":"Palmer","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.82},
+    "special": ["open-roll-hoop"],
+    "notes": "Jonathan Palmer. Mancha roja continua sobre el morro, zócalo rojo sobre los pontones y límite oblicuo de los paneles blancos, bordeados de negro. El ala posterior prolonga la zona blanca.",
+    "edition": "Dorsal 14 de Palmer. Recreación gráfica de una configuración de 1986.",
+    "sources": [
+      {"url":"https://autonatives.de/motorsport-blog/motorsport-historie/zakspeed-niederzissen-drm-formel-1-dtm","views":["front3q"]},
+      {"url":"https://en.wikipedia.org/wiki/Zakspeed_861","views":[],"note":"Batalla de referencia de 2820 mm."}
+    ]
+  }
+}

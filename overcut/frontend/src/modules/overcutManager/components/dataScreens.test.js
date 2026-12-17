@@ -77,11 +77,14 @@ describe("data screens", () => {
     expect(screen.getByRole("tab", { name: /contracted|con contrato/i })).toHaveAttribute("aria-selected", "true");
   });
 
-  it("Staff hires a candidate for the selected role", () => {
+  it("RF-STF-04, RF-FIN-01 §7.2 hiring only takes effect after the staff contract is signed", () => {
     mount(Staff, career);
     const table = screen.getAllByRole("table")[1];
     const before = career.staff.technical.name;
     fireEvent.click(within(table).getAllByRole("button", { name: /hire|contratar/i })[0]);
+    expect(screen.getByRole("dialog")).toHaveTextContent(before);
+    expect(career.staff.technical.name).toBe(before);
+    fireEvent.click(screen.getByRole("button", { name: /sign contract|firmar contrato/i }));
     expect(career.staff.technical.name).not.toBe(before);
   });
 });

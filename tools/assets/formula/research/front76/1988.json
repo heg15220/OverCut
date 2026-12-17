@@ -1,0 +1,22 @@
+{
+  "1988-ags-jh23": {"nose": "wedge", "wing": "parallel", "source": [1, 0]},
+  "1988-arrows-a10b": {"nose": "box", "wing": "parallel", "source": [0, 3]},
+  "1988-benetton-b188": {"nose": "oval", "wing": "bow", "source": [0, 0]},
+  "1988-coloni-fc188": {"nose": "box", "wing": "parallel", "source": [2, 0]},
+  "1988-coloni-fc188b": {"nose": "box", "wing": "parallel", "source": [1, 0]},
+  "1988-dallara-3087": {"nose": "box", "wing": "clipped", "source": [1, 0]},
+  "1988-dallara-f188": {"nose": "point", "wing": "bow", "source": [1, 0]},
+  "1988-eurobrun-er188": {"nose": "wedge", "wing": "parallel", "source": [0, 1]},
+  "1988-ferrari-f1-87-88c": {"nose": "spade", "wing": "clipped", "source": [0, 0]},
+  "1988-ligier-js31": {"nose": "box", "wing": "parallel", "source": [0, 3]},
+  "1988-lola-lc88": {"nose": "oval", "wing": "parallel", "source": [0, 2]},
+  "1988-lotus-100t": {"nose": "wedge", "wing": "parallel", "source": [1, 0]},
+  "1988-march-881": {"nose": "point", "wing": "clipped", "source": [0, 1]},
+  "1988-minardi-m188": {"nose": "wedge", "wing": "clipped", "source": [1, 0]},
+  "1988-osella-fa1i": {"nose": "spade", "wing": "parallel", "source": [1, 0]},
+  "1988-osella-fa1l": {"nose": "wedge", "wing": "parallel", "source": [1, 0]},
+  "1988-rial-arc1": {"nose": "wedge", "wing": "parallel", "source": [0, 2]},
+  "1988-tyrrell-017": {"nose": "point", "wing": "bow", "source": [1, 0]},
+  "1988-williams-fw12": {"nose": "wedge", "wing": "clipped", "source": [0, 0]},
+  "1988-zakspeed-881": {"nose": "box", "wing": "parallel", "source": [1, 0]}
+}

@@ -82,7 +82,7 @@ export default function Podium({ year = 2024, cars = [], height = 260, label }) 
       block.castShadow = true;
       block.receiveShadow = true;
       scene.add(block);
-      disposables.push(block.geometry, ...block.material);
+      disposables.push(block.geometry, block.material[4].map, ...block.material);
       if (!entry) return;
       const procedural = buildCar({ year, color: entry.color, color2: entry.color2, name: entry.name, compound: year >= 2007 ? "soft" : null });
       const asset = entry.teamRef ? carAssetFor(year, entry.teamRef) : null;
@@ -108,9 +108,14 @@ export default function Podium({ year = 2024, cars = [], height = 260, label }) 
     disposables.push(confettiGeometry, confettiMaterial);
 
     const camera = new THREE.PerspectiveCamera(32, 2, 0.1, 200);
+    let widthBefore = 0;
+    let heightBefore = 0;
     const resize = () => {
       const width = host.clientWidth || 500;
       const h = host.clientHeight || height;
+      if (widthBefore === width && heightBefore === h) return;
+      widthBefore = width;
+      heightBefore = h;
       renderer.setSize(width, h, false);
       camera.aspect = width / h;
       camera.updateProjectionMatrix();
@@ -119,7 +124,9 @@ export default function Podium({ year = 2024, cars = [], height = 260, label }) 
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
     observer?.observe(host);
 
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let painted = false;
     let last = performance.now();
     let angle = 0.35;
     const matrix = new THREE.Matrix4();
@@ -128,12 +135,15 @@ export default function Podium({ year = 2024, cars = [], height = 260, label }) 
     const scale = new THREE.Vector3(1, 1, 1);
     const position = new THREE.Vector3();
     const loop = () => {
+      frame = requestAnimationFrame(loop);
+      if (!host.clientWidth || !host.clientHeight) return;
       const now = performance.now();
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = reduceMotion?.matches ? 0 : Math.min(0.05, (now - last) / 1000);
       last = now;
       angle += dt * 0.12;
-      const radius = 15;
-      camera.position.set(Math.sin(angle) * radius, 4.4, Math.cos(angle) * radius);
+      // Keep all three steps inside the horizontal field of view on narrow screens.
+      const radius = Math.max(15, 9.2 / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect));
+      camera.position.set(Math.sin(angle) * radius, 0.9 + radius * (3.5 / 15), Math.cos(angle) * radius);
       camera.lookAt(0, 0.9, 0);
       pieces.forEach((piece, i) => {
         piece.y -= piece.speed * dt;
@@ -147,7 +157,8 @@ export default function Podium({ year = 2024, cars = [], height = 260, label }) 
       });
       confetti.instanceMatrix.needsUpdate = true;
       renderer.render(scene, camera);
-      frame = requestAnimationFrame(loop);
+      if (painted && !host.hasAttribute("data-ready")) host.setAttribute("data-ready", "");
+      painted = true;
     };
     frame = requestAnimationFrame(loop);
 
@@ -156,6 +167,7 @@ export default function Podium({ year = 2024, cars = [], height = 260, label }) 
       observer?.disconnect();
       disposables.forEach((item) => item.dispose?.());
       renderer.dispose();
+      host.removeAttribute("data-ready");
       host.removeChild(canvas);
     };
     // A finished race's podium does not change.

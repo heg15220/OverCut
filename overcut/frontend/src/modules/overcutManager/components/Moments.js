@@ -19,20 +19,23 @@ import { canRender3D } from "../three/support";
 import { useManager } from "./context";
 import { Badge, Flag, Livery, Rating, TeamBadge, TeamStripe, Layer, layerStyle, useLayerHost, seatedDrivers } from "./atoms";
 import { EventChoices } from "./Inbox";
-import { GAME_MODE, OBJECTIVE_STATE, inboxBody, inboxTitle, money, objectiveText, ordinal, raceName, t } from "./texts";
+import { Honours, RacePoster } from "./Honours";
+import { JobContract } from "./Contract";
+import { GAME_MODE, OBJECTIVE_STATE, inboxBody, inboxTitle, money, objectiveText, ordinal, raceName, shortDate, t } from "./texts";
 import "./styles/inbox.css";
 
 const STATE_TONE = { done: "pos", "on-track": "pos", close: "warn", "off-track": "neg", failed: "neg" };
 
 const Podium = React.lazy(() => import("../three/Podium"));
 
-const Frame = ({ kicker, title, children, actions, tone = "team", stage, strap, narrow = false }) => {
+const Frame = ({ kicker, title, children, actions, tone = "team", stage, strap, narrow = false, poster }) => {
   const [anchor, host] = useLayerHost(true);
   const layer = (
     <div className="mn-mo-layer" style={layerStyle} role="dialog" aria-modal="true" aria-label={title}>
-      <div className={`mn-mo is-${tone}${stage ? " has-stage" : ""}${narrow ? " is-narrow" : ""}`}>
+      <div className={`mn-mo is-${tone}${stage ? " has-stage" : ""}${narrow ? " is-narrow" : ""}${poster ? " oc-race-card" : ""}`}>
         {stage && (
           <div className="mn-mo__stage">
+            {poster}
             {stage}
             {strap && <div className="mn-mo__strap">{strap}</div>}
           </div>
@@ -153,11 +156,10 @@ export default function Moments() {
   if (moment.type === "race") {
     const summary = career.season.results[moment.index];
     const race = career.world.races[moment.index] || {};
-    const podium = summary.rows.slice(0, 3);
+    const podium = summary.rows.filter(row => row.status === "finished" && row.position <= 3).slice(0, 3);
     const own = summary.rows.filter((row) => row.teamId === career.teamId);
-    const points = own.reduce((sum, row) => sum + (row.points || 0), 0);
+    const points = summary.teamPoints?.[career.teamId] ?? own.reduce((sum, row) => sum + (row.points || 0), 0);
     const standing = constructorStandings(career).find((row) => row.teamId === career.teamId);
-    const winnerTeam = career.world.teams[podium[0]?.teamId];
     const fallback = (
       <ol className="mn-mo-steps" aria-hidden="true">
         {[1, 0, 2].map(
@@ -175,6 +177,7 @@ export default function Moments() {
       <Frame
         kicker={t(`Ronda ${moment.index + 1} de ${career.world.races.length} · Resultado`, `Round ${moment.index + 1} of ${career.world.races.length} · Result`)}
         title={raceName(race.name || "")}
+        poster={<RacePoster summary={summary} name={race.name} teams={career.world.teams} />}
         stage={
           <PodiumStage
             year={career.year}
@@ -185,17 +188,6 @@ export default function Moments() {
             label={t("Podio", "Podium")}
             fallback={fallback}
           />
-        }
-        strap={
-          podium[0] && (
-            <>
-              <TeamStripe color={winnerTeam?.color} height={20} />
-              <span>{podium[0].name}</span>
-              <span className="mn-mo__strap-meta">
-                {t("Ganador", "Winner")} · {winnerTeam?.name}
-              </span>
-            </>
-          )
         }
         actions={
           <>
@@ -246,6 +238,19 @@ export default function Moments() {
             standing && { label: t("Constructores", "Constructors"), value: ordinal(standing.position), hint: `${standing.total} ${t("pts", "pts")}` },
           ]}
         />
+        <details className="oc-classification">
+          <summary>{t("Clasificación completa", "Full classification")}</summary>
+          <ol className="mn-mo-table">
+            {summary.rows.map(row => (
+              <li key={row.driverId} className={row.teamId === career.teamId ? "is-team" : undefined}>
+                <b>{row.status === "finished" ? row.position : t("Ab.", "DNF")}</b>
+                <TeamStripe color={career.world.teams[row.teamId]?.color} />
+                <span>{row.name}<small>{career.world.teams[row.teamId]?.name}</small></span>
+                <em>{row.points ?? 0} pts</em>
+              </li>
+            ))}
+          </ol>
+        </details>
       </Frame>
     );
   }
@@ -258,7 +263,7 @@ export default function Moments() {
       <Frame
         narrow
         tone={bad ? "neg" : item.kind === "event" ? "warn" : "team"}
-        kicker={item.kind === "event" ? t("Decisión en tu mesa", "A decision on your desk") : bad ? t("Aviso", "Warning") : t("Mensaje", "Message")}
+        kicker={[item.date && shortDate(item.date), item.kind === "event" ? t("Decisión en tu mesa", "A decision on your desk") : bad ? t("Aviso", "Warning") : t("Mensaje", "Message")].filter(Boolean).join(" · ")}
         title={inboxTitle(career, item)}
         actions={
           resolved && (
@@ -279,12 +284,14 @@ export default function Moments() {
     const constructors = constructorStandings(career);
     const drivers = driverStandings(career);
     const own = constructors.find((row) => row.teamId === career.teamId);
-    const champions = review.titles > 0;
+    const champion = review.champion || drivers[0];
+    const championTeam = review.constructorChampion || constructors[0];
     return (
+      <Honours career={career} driver={champion} constructorRow={championTeam}>
       <Frame
-        tone={champions ? "accent" : "team"}
+        tone={review.titles > 0 ? "accent" : "team"}
         kicker={t(`Final de ${career.year}`, `End of ${career.year}`)}
-        title={champions ? t("Campeones del mundo", "World champions") : t("Resumen de la temporada", "Season review")}
+        title={t("Resumen de la temporada", "Season review")}
         stage={
           <PodiumStage
             year={career.year}
@@ -354,6 +361,7 @@ export default function Moments() {
           )}
         </p>
       </Frame>
+      </Honours>
     );
   }
 
@@ -449,9 +457,7 @@ export default function Moments() {
                       <strong>{next.name}</strong>
                       <small>{t(`Coche ${carRankOf(career, next.id)}.º de ${teamCount}`, `Car ${carRankOf(career, next.id)} of ${teamCount}`)}</small>
                     </span>
-                    <button type="button" className="mn-btn mn-btn--sm" onClick={() => takeJob(offer.teamId)}>
-                      {t(`Aceptar para ${career.year + 1}`, `Accept for ${career.year + 1}`)}
-                    </button>
+                    <JobContract career={career} team={next} takeJob={takeJob} />
                   </li>
                 );
               })}

@@ -1,6 +1,13 @@
 {
   "$comment": "RF-SIM-03, RF-3D-05, RNF-07. Complemento de tyre-markings.json para los monoplazas Blender. Letras por proveedor, no por equipo ficticio. El motor expresa tres durezas en seco. Hasta 2018 se representa el nombre del compuesto, sin presuponer la selección exacta de cada GP. Los límites de las zonas de impresión se miden en radios de lienzo. Ángulos en grados, sentido horario desde las doce.",
   "editions": [
+    { "supplier": "goodyear", "from": 1976, "to": 1980, "kind": "eagle", "labels": ["GOOD YEAR", "GOOD YEAR"], "span": [110, 110], "height": 0.145, "ink": "#ecebe0" },
+    { "supplier": "dunlop", "from": 1976, "to": 1980, "kind": "classic", "labels": ["DUNLOP", "DUNLOP"], "span": [89, 89], "height": 0.144, "ink": "#eeeade" },
+    { "supplier": "goodyear", "from": 1981, "to": 1987, "kind": "eagle", "labels": ["GOOD YEAR", "EAGLE"], "span": [110, 75], "height": 0.146, "ink": "#ecebe0" },
+    { "supplier": "pirelli", "from": 1981, "to": 1986, "kind": "classic", "labels": ["PIRELLI", "PIRELLI"], "span": [72, 72], "height": 0.15, "ink": "#eeeade" },
+    { "supplier": "avon", "from": 1981, "to": 1982, "kind": "classic", "labels": ["AVON", "AVON"], "span": [64, 64], "height": 0.145, "ink": "#ecebe0" },
+    { "supplier": "bridgestone", "from": 1977, "to": 1977, "kind": "classic", "labels": ["BRIDGESTONE", "BRIDGESTONE"], "span": [113, 113], "height": 0.14, "ink": "#eeeade" },
+    { "supplier": "michelin", "from": 1977, "to": 1984, "kind": "michelin", "labels": ["MICHELIN", "MICHELIN"], "span": [98, 98], "height": 0.146, "ink": "#eeeade" },
     { "supplier": "goodyear", "from": 1988, "to": 1992, "kind": "eagle", "labels": ["GOOD YEAR", "EAGLE"], "span": [110, 75], "height": 0.146, "ink": "#ecebe0" },
     { "supplier": "goodyear", "from": 1993, "to": 1998, "kind": "eagle", "labels": ["GOOD YEAR", "EAGLE"], "span": [107, 71], "height": 0.143, "ink": "#f1cf46" },
     { "supplier": "pirelli", "from": 1989, "to": 1991, "kind": "classic", "labels": ["PIRELLI", "PIRELLI"], "span": [72, 72], "height": 0.15, "ink": "#eeeade" },
@@ -20,6 +27,25 @@
   "ring": { "radius": 0.789, "width": 0.059, "gapDeg": 9 },
   "chequers": { "cells": 18, "height": 0.134, "gapDeg": 11 },
   "wordmarks": {
+    "AVON": [
+      [0,100,124,0,205,0,227,100,158,100,156,82,92,82,71,100],
+      [-1,118,60,151,28,154,60],
+      [221,0,290,0,300,71,385,0,457,0,326,100,252,100],
+      [416,62,444,28,482,9,529,0,596,0,634,6,652,21,655,39,645,58,615,82,579,96,540,100,460,100,426,93,412,80],
+      [-1,481,65,491,47,518,28,543,22,572,23,585,32,582,45,559,67,536,77,505,79,484,75],
+      [628,100,690,0,762,0,843,60,880,0,945,0,882,100,812,100,731,40,694,100]
+    ],
+    "DUNLOP": [
+      [0,100,24,0,120,0,152,13,160,40,151,72,132,90,104,100],
+      [-1,48,77,60,23,99,23,111,30,111,49,102,67,86,77],
+      [174,0,218,0,204,62,208,74,226,79,249,75,256,64,270,0,314,0,297,73,276,95,220,100,178,95,159,75],
+      [318,100,341,0,387,0,433,59,446,0,487,0,465,100,420,100,374,41,360,100],
+      [495,100,518,0,564,0,547,75,618,75,612,100],
+      [630,66,641,30,661,9,691,0,752,0,786,12,796,34,785,72,759,94,733,100,665,100,638,89],
+      [-1,680,68,682,42,695,26,721,21,743,27,745,40,734,69,718,78,691,78],
+      [802,100,826,0,955,0,975,6,986,22,978,48,953,63,861,65,853,100],
+      [-1,868,43,873,22,924,22,933,27,929,38,917,43]
+    ],
     "GOOD YEAR": [
       [110,7,96,30,88,25,76,23,63,23,52,27,46,36,41,57,42,71,49,77,64,77,67,62,55,62,58,42,102,42,93,92,79,97,49,100,31,99,17,93,9,81,7,69,10,45,16,28,28,14,42,5,62,0,85,0,98,2],
       [126,28,136,14,147,6,164,1,179,0,194,2,207,8,213,21,214,36,209,64,202,79,189,92,174,98,155,100,137,98,126,92,119,81,117,65,120,43],

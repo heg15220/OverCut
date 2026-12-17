@@ -23,6 +23,7 @@
  */
 
 import figure from "../../data/balance/driver-figure.json";
+import driverAliases from "../../data/helmets/driver-aliases.json";
 import rawManifest from "../../data/manager-helmets.json";
 import shellEras from "../../data/helmet-shells.json";
 import { designFor } from "../../engine/packs/helmetDesigns";
@@ -47,6 +48,10 @@ export const designIndexOf = (files) => {
   files.forEach((file) => (file?.drivers || []).forEach((driver) => {
     if (!index.has(driver.driverId)) index.set(driver.driverId, driver);
   }));
+  // F1DB IDs can differ from the original helmet filenames. Keep existing saves and assets valid.
+  for (const [packId, original] of Object.entries(driverAliases)) {
+    if (!index.has(packId) && index.has(original)) index.set(packId, index.get(original));
+  }
   return index;
 };
 

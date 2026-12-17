@@ -268,6 +268,12 @@ def tusk(d,wing,s,half):
 
 
 def frontwing(d):
+    if d.year<=1982 and d.form.get('shovel'):
+        from heritage import shovel
+        return shovel(d)
+    if 1988<=d.year<=1996:
+        from classic_front import front
+        return front(d)
     if 1998<=d.year<=2009:
         from wing98 import front
         return front(d)

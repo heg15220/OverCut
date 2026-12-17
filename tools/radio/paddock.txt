@@ -1,0 +1,150 @@
+[rumour] recruitment shortlist only, no contact
+De momento, {driver} está en la lista de {team}. Nadie ha dado el primer paso.|{driver} is on the {team} shortlist. No approach yet.
+He oído el nombre de {driver} en {team}. No me consta ninguna llamada.|I've heard {driver} mentioned at {team}. I can't confirm a call.
+En {team} valoran a {driver}. De ahí a negociar hay un trecho.|{team} are considering {driver}. That's a long way from negotiations.
+Si preguntas por {driver}, en {team} solo están barajando opciones.|As for {driver}, {team} are still weighing up options.
+[approach] initial enquiry about availability
+{team} ha preguntado si {driver} está disponible. Es una primera toma de contacto.|{team} asked if {driver} is available. That's an opening enquiry.
+Ya ha habido contacto entre {team} y el entorno de {driver}. Aún están tanteando el terreno.|{team} have been in touch with the camp around {driver}. Still exploratory.
+He podido confirmar una llamada de {team} por {driver}. Nada más por ahora.|I can confirm an enquiry from {team} about {driver}. That's all so far.
+{team} quiere saber en qué condiciones podría contar con {driver}. De momento solo han preguntado.|{team} want to know what it would take to get {driver}. So far they've only asked.
+[talks] active negotiations for next year without a signature
+{driver} ya negocia con {team} para {next}. Falta la firma.|{driver} is negotiating with {team} for {next}. Nothing signed yet.
+Las conversaciones entre {team} y {driver} van en serio. Siguen discutiendo las condiciones de {next}.|{team} and {driver} are in serious talks. Terms for {next} are still being discussed.
+{team} y {driver} están negociando el contrato de {next}. Todavía puede caerse.|{team} and {driver} are negotiating a deal for {next}. It could still fall through.
+Ya hablan de cifras para {next}. Ni {team} ni {driver} han cerrado el acuerdo.|They're discussing numbers for {next}. Neither {team} nor {driver} has sealed the deal.
+[dropped] move fell through
+La opción de {driver} se ha enfriado en {team}.|The {driver} option has gone cold at {team}.
+{team} ya no sigue adelante con {driver}.|{team} are no longer pursuing {driver}.
+Podemos tachar ese movimiento. {driver} y {team} han dejado de hablar de esa posibilidad.|Cross that one off. {driver} and {team} are no longer pursuing that move.
+Por ahora descarto la llegada de {driver} a {team}.|For now I'd rule out {driver} joining {team}.
+[terms] agent willing, opening salary term and role
+Si hablamos de {year}, el punto de partida sería {terms}.|For {year}, our starting point would be {terms}.
+Estoy dispuesto a escucharos. Para {year} buscamos {terms}.|I'm ready to listen. For {year} we're looking for {terms}.
+Puedo llevarle una propuesta para {year}. Hablamos de {terms}.|I can take a proposal for {year} back to my client. We're talking about {terms}.
+Para sentarnos a negociar de cara a {year} contad con {terms}.|To get talks moving for {year}, allow for {terms}.
+[protected] protected star refuses transfer
+En estas condiciones no vamos a estudiar un cambio de equipo.|We're not considering a move on these terms.
+Gracias por el interés. Ahora mismo no hay opción de abrir esa negociación.|Thanks for the interest. We can't open those talks right now.
+Prefiero ser claro. No hay margen para ese fichaje.|I'll be direct. There's no scope for that transfer.
+No sería honesto pediros una oferta. Ese cambio no es viable ahora.|It wouldn't be fair to ask for a bid. That move isn't viable right now.
+[unwilling] agent declines the project
+El proyecto no encaja con lo que buscamos ahora.|The project doesn't fit what we want right now.
+Agradezco la llamada. En este momento tenemos otras prioridades.|I appreciate the call. We have other priorities at the moment.
+No quisiera haceros perder el tiempo. No nos interesa abrir conversaciones.|I don't want to waste your time. We're not looking to open talks.
+Entiendo lo que ofrecéis, pero no es el paso que queremos dar.|I see what you're offering, but it's not the step we're looking for.
+[alternative] agent considering a different role for a minimum salary
+Para aceptar ese papel pediríamos {salary} al año durante {duration}.|We'd want {salary} a year for {duration} to take that role.
+Podemos discutir ese rol si mantenéis {duration} y llegáis a {salary} por temporada.|We can discuss that role if you keep the term at {duration} and reach {salary} per season.
+Con {salary} anuales y un contrato de {duration}, sí lo estudiaría.|At {salary} a year on a {duration} deal, I'd consider it.
+Hay margen para cambiar el estatus. Pensad en {salary} por año, durante {duration}.|There is room on status. Think {salary} per year for {duration}.
+[fixed] unacceptable change of role
+Ese papel no es negociable, ni con una subida de sueldo.|That role is out of the question, even with a raise.
+No podemos ceder en el estatus. Hablemos de otra cosa.|We can't give ground on status. Let's discuss something else.
+Por mucho que ajustéis las cifras, ese rol no encaja.|Whatever you do with the numbers, that role doesn't work.
+El problema es el puesto que ofrecéis. El dinero no lo resuelve.|The issue is the position on offer. Money won't fix it.
+[accepted] offer accepted but contract not signed
+Las condiciones nos encajan. Queda la firma.|The terms work for us. We still need the signature.
+De acuerdo con esas cifras. Pasadnos el contrato para firmar.|We're happy with those numbers. Send the contract over for signature.
+Por nuestra parte hay acuerdo. Falta formalizarlo.|We've agreed in principle. We still need to make it official.
+Sí, aceptamos la propuesta. Vamos a por la firma.|Yes, we accept the offer. Let's get it signed.
+[counter] agent proposes revised terms
+Así no llegamos, pero con {terms} podemos avanzar.|We're not there yet, but we can move forward on {terms}.
+Os propongo un ajuste. ¿Qué os parece {terms}?|Let me suggest an adjustment. How about {terms}?
+No estamos tan lejos. Probad con {terms}.|We're not so far apart. Try {terms}.
+He revisado la oferta. Nuestra contraoferta es {terms}.|I've reviewed your offer. We're countering with {terms}.
+[rejected] offer rejected, still willing to hear another bid
+Esa oferta se queda corta. Si podéis mejorarla, os escucho.|That bid falls short. If you can improve it, I'm listening.
+No puedo aceptar esas condiciones. ¿Tenéis margen para revisarlas?|I can't accept those terms. Do you have room to revise them?
+Con eso no llegamos a un acuerdo. Dadle otra vuelta.|We can't agree to that. Take another look.
+Necesito una propuesta mejor para seguir hablando.|I need a better proposal to keep talking.
+[walked] talks ended after failed negotiations
+Hemos terminado. No habrá otra ronda.|We're done. There won't be another round.
+Ya hemos hablado suficiente. Damos por cerrada la negociación.|We've talked enough. Negotiations are closed.
+No hemos encontrado un punto de acuerdo. Lo dejamos aquí.|We haven't found common ground. Let's leave it there.
+Retiramos la propuesta y cerramos las conversaciones.|We're withdrawing the proposal and ending the talks.
+[signed] signing confirmed
+{driver} ha firmado con {team}{seat} hasta {until}.|{driver} has signed with {team}{seat} through {until}.
+Ya es oficial. {team} contará con {driver}{seat} hasta {until}.|It's official. {team} have secured {driver}{seat} through {until}.
+Contrato cerrado. {driver} se compromete con {team}{seat} hasta {until}.|Deal done. {driver} has committed to {team}{seat} through {until}.
+La firma está hecha. {driver} estará en {team}{seat} hasta {until}.|The contract is signed. {driver} will be at {team}{seat} through {until}.
+[renew] contract extension final
+{driver} seguirá en {team}{seat} hasta {until}.|{driver} is staying at {team}{seat} through {until}.
+Renovación confirmada. {driver} continúa con {team}{seat} hasta {until}.|Extension confirmed. {driver} stays with {team}{seat} through {until}.
+{team} y {driver} han renovado el contrato{seat} hasta {until}.|{team} and {driver} have extended the contract{seat} through {until}.
+{driver} ha renovado con {team}{seat} hasta {until}.|{driver} has renewed with {team}{seat} through {until}.
+[report] scout finished assessing driver ability
+He terminado de evaluar a {driver}. Nivel actual de {rating} y potencial de {ceiling}.|I've finished assessing {driver}. Current rating {rating}, potential {ceiling}.
+Ya tienes el informe de {driver}. Hoy le doy un {rating}. Puede llegar a {ceiling}.|The report on {driver} is in. I'd give a {rating} today, with room to reach {ceiling}.
+Mi valoración de {driver} es {rating}. Estimo su techo en {ceiling}.|I rate {driver} at {rating}. I'd put the ceiling at {ceiling}.
+Cierro el seguimiento de {driver} con un {rating} y un techo estimado de {ceiling}.|I'm closing the assessment of {driver} at {rating} with an estimated ceiling of {ceiling}.
+[enrolled] new academy enrolment
+{driver} empieza a trabajar en {focus} con la academia.|{driver} starts work on {focus} with the academy.
+Hemos incorporado a {driver}. El primer objetivo es mejorar en {focus}.|We've brought in {driver}. The first goal is to improve {focus}.
+Ya está en marcha el plan de {focus} para {driver}.|The {focus} programme for {driver} is underway.
+Damos la bienvenida a {driver}. Vamos a centrarnos en {focus}.|Welcome to {driver}. We'll focus on {focus}.
+[ready] first academy development review, no guaranteed seat
+Ya tenemos la primera evaluación de {driver} en {focus}.|We have the first assessment of {driver} in {focus}.
+Hemos revisado el progreso de {driver} en {focus}.|We've reviewed how {driver} is progressing in {focus}.
+Primer balance de la academia para {driver}. Hemos trabajado en {focus}.|First academy review for {driver}. We've worked on {focus}.
+El primer bloque de {focus} de {driver} ya tiene informe.|The first training block for {driver} in {focus} has been assessed.
+[failed] design failed validation
+{part} no ha superado la validación.|{part} failed validation.
+Hemos detectado problemas al validar el diseño de {part}.|We've hit problems validating the design for {part}.
+Hay que revisar el diseño de {part}. No ha pasado la prueba.|The design for {part} needs another look. It failed the test.
+La validación de {part} ha fallado. No contéis con esa mejora.|Validation failed for {part}. Don't count on that upgrade.
+[completed] design passed but fitting not confirmed
+{part} ha superado la fase de diseño.|{part} cleared the design stage.
+Ya tenemos validado el diseño de {part}.|The design for {part} is validated.
+El diseño de {part} ha pasado las pruebas.|The design for {part} passed testing.
+Podemos dar por bueno el diseño de {part}.|We can sign off the design for {part}.
+[design] commissioned engineering project with cost and lead time
+Autorizado el diseño de {part} por {cost}. Plazo de {rounds} GP.|Design approved for {part} at {cost}. Lead time is {rounds} GP.
+Luz verde para {part}. Presupuesto de {cost} y previsión de {rounds} GP.|Green light for {part}. Budget {cost}, expected in {rounds} GP.
+Empezamos a diseñar {part}. Costará {cost} y llevará {rounds} GP.|Starting work on {part}. It'll cost {cost} and take {rounds} GP.
+Reservamos {cost} para el diseño de {part}. Calculamos {rounds} GP.|We've allocated {cost} to the design for {part}. We expect {rounds} GP.
+[factory] technical director recommends development area
+Yo concentraría el próximo esfuerzo en {area}.|I'd focus the next push on {area}.
+Mi prioridad para el siguiente paquete sería {area}.|My priority for the next package would be {area}.
+Si hay que escoger un área, me quedo con {area}.|If we need to pick one area, I'd go with {area}.
+La recomendación de ingeniería es centrarnos en {area}.|Engineering recommends focusing on {area}.
+[rival] rival team's development focus
+En {team} están centrados en {area}.|{team} are focusing on {area}.
+La prioridad de {team} ahora es mejorar en {area}.|The priority at {team} right now is improving {area}.
+Todo apunta a que {team} está apostando por {area}.|It looks like {team} are investing in {area}.
+El trabajo de {team} se concentra en {area}.|Work at {team} is concentrated on {area}.
+[quota] regulated aero testing resources left
+Quedan {runs} ensayos en túnel y {items} geometrías CFD este periodo.|We have {runs} tunnel runs and {items} CFD geometries left this period.
+El saldo del periodo es de {runs} ensayos y {items} geometrías CFD.|The balance for this period is {runs} runs and {items} CFD geometries.
+Para lo que resta del periodo hay margen para {runs} ensayos y {items} geometrías CFD.|For the rest of this period there's room for {runs} runs and {items} CFD geometries.
+La asignación disponible se queda en {runs} ensayos y {items} geometrías CFD.|The remaining allocation is {runs} runs and {items} CFD geometries.
+[open] no position-based aero quota
+Este año no hay reparto de ensayos por posición.|There is no position-based testing allowance this year.
+La clasificación no determina el tiempo de túnel esta temporada.|The standings don't determine tunnel time this season.
+En este reglamento el puesto en el campeonato no limita los ensayos.|Under these rules the championship position doesn't limit testing.
+El reparto por posición no se aplica esta temporada.|Position-based allocation doesn't apply this season.
+[kept] team delivered a promised equal or better role
+Habéis cumplido lo prometido con mi papel en el equipo. Lo valoro.|You kept your word on my role in the team. I appreciate it.
+Se ha respetado el acuerdo sobre mi puesto. Gracias.|You've honoured the agreement on my position. Thank you.
+Me dijisteis que cambiaría mi papel y habéis cumplido.|You told me my role would change and you delivered.
+Habéis sido fieles a vuestra palabra. Eso me da confianza.|You've been true to your word. That builds trust.
+[broken] team broke promise on driver role
+Me prometisteis un cambio de estatus y no llegó. Eso pesa.|You promised a change in status and it never came. That matters.
+Contaba con vuestra palabra sobre mi puesto. Me habéis decepcionado.|I took your word on my role. You've let me down.
+El compromiso sobre mi papel ha quedado en nada. Lo recordaré.|That commitment on my role came to nothing. I'll remember it.
+Me cuesta confiar después de lo que pasó con mi puesto.|It's hard to trust you after what happened with my role.
+[promise] equal role promised by season end
+De acuerdo. Espero que cumpláis con el cambio de estatus antes del cierre del año.|All right. I expect the change of status by the end of the year.
+Me quedo con vuestra palabra. Revisaremos mi puesto al final de la temporada.|I'll take your word for it. We'll check my role at the end of the season.
+Cuento con dejar de ser el segundo piloto esta temporada.|I'm counting on no longer being second driver this season.
+Hemos quedado en que cambiará mi papel antes de acabar el campeonato.|We've agreed my role will change before the championship ends.
+[concern] current second driver seeks fair treatment
+Quiero saber qué tengo que hacer para competir en igualdad.|I want to know what it takes to compete on equal terms.
+Me gustaría que revisáramos mi papel de segundo piloto.|I'd like us to review my number two role.
+Necesito saber si hay margen para cambiar mi estatus.|I need to know if there's room for my status to change.
+¿Podemos hablar de mi puesto? Quiero las mismas oportunidades.|Can we talk about my role? I want the same opportunities.
+[debrief] driver wants to discuss recent results
+Hablemos de cómo ha ido el último fin de semana.|Let's talk about how the last weekend went.
+Quiero repasar la última carrera contigo.|I'd like to go through the last race with you.
+Ya hemos podido analizar lo que pasó en pista.|We've had a chance to look at what happened on track.
+Tengo delante el resultado del último gran premio.|I've got the result of the last Grand Prix in front of me.

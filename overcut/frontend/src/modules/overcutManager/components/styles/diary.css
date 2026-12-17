@@ -1,0 +1,61 @@
+.mn-root .oc-diary {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--oc-rule);
+  background:linear-gradient(115deg,#112f53,#081a34);
+  border-radius:16px;
+  padding:12px 16px;
+  margin-bottom:16px;
+}
+.oc-diary__top,.oc-diary__top > div,.oc-diary__mail,.oc-diary__mail button {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.oc-diary__top {justify-content:space-between;}
+.oc-diary__top strong {font-size:17px;}
+.oc-diary__top > div > svg {color:var(--oc-gold);}
+.oc-diary__top span {font-size:14px;color:var(--mn-text-2);}
+.oc-diary__days {
+  display:flex;
+  list-style:none;
+  position:relative;
+  gap:4px;
+  overflow-x:auto;
+  padding:3px 0 6px;
+  margin:8px 0 0;
+  scrollbar-width:thin;
+  scrollbar-color:#59749a #081933;
+}
+.oc-diary__days li {flex:1 0 74px;}
+.oc-diary__days button {
+  display:grid;
+  place-items:center;
+  width:100%;
+  gap:4px;
+  color:#e4ecfc;
+  opacity:1;
+  background:#06142aab;
+  border:1px solid #ffffff0f;
+  border-radius:8px;
+  padding:7px 2px;
+  font:500 14px var(--mn-mono);
+  cursor:default;
+}
+.oc-diary__days button:enabled,.oc-diary__mail button {cursor:pointer;}
+.oc-diary__days button:enabled:is(:hover,:focus-visible) {border-color:var(--oc-gold);background:#285588;}
+.oc-diary__days span {display:flex;align-items:center;gap:4px;font:700 11px/14px var(--mn-mono);text-transform:uppercase;opacity:.82;}
+.oc-diary__days .is-past button {color:#97b1ce;}
+.oc-diary__days .is-race button {background:repeating-linear-gradient(130deg,#ffffff06 0 6px,transparent 6px 12px),#24446b;}
+.oc-diary__days .has-mail button {color:var(--oc-gold);}
+.oc-diary__days li[aria-current] button {background:var(--oc-gold);color:var(--oc-deep);}
+.oc-diary__days li[aria-current] button:enabled:is(:hover,:focus-visible) {background:#285588;color:white;}
+.oc-diary__mail button {padding:6px 0;background:none;color:var(--oc-paper);border:0;font:inherit;font-size:13px;font-weight:600;text-align:left;}
+.oc-diary__mail button:hover {color:var(--oc-gold);}
+@media(max-width:600px){
+  .mn-root .oc-diary {padding:12px;}
+  .oc-diary__top > div {gap:6px;}
+  .oc-diary__top span {width:100%;}
+  .mn-root .oc-diary__top .mn-btn {white-space:normal;font-size:12px;min-height:36px;}
+}

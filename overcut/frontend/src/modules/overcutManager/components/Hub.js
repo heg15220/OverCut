@@ -15,10 +15,10 @@ import { canRender3D } from "../three/support";
 import { prefetchForCareer } from "../three/assets/prefetch";
 import ContinueButton from "./ContinueButton";
 import { useManager } from "./context";
-import { Flag, Meter, Sheet, TeamBadge } from "./atoms";
+import { Flag, Meter, SectionContext, Sheet, TeamBadge } from "./atoms";
 import {
   IconBriefcase, IconCalendar, IconDownload, IconExit, IconHeadset, IconHelmet, IconHome, IconInbox, IconMore,
-  IconSave, IconTransfer, IconTrophy, IconTyre,
+  IconSave, IconTransfer, IconTrophy, IconTyre, IconRadio, IconWallet, IconGauge, IconFlag,
 } from "./icons";
 import { money, raceName, shortDate, t } from "./texts";
 import logo from "../../app/components/Resources/LogoOverCut.png";
@@ -27,6 +27,7 @@ import Inbox from "./Inbox";
 import Drivers from "./Drivers";
 import Car from "./Car";
 import Market from "./Market";
+import Paddock from "./Paddock";
 import Staff from "./Staff";
 import Standings from "./Standings";
 import Calendar from "./Calendar";
@@ -41,6 +42,7 @@ const Weekend = React.lazy(loadWeekend);
 export const SECTIONS = [
   { id: "central", group: "desk", icon: IconHome, label: () => t("Central", "Home") },
   { id: "inbox", group: "desk", icon: IconInbox, label: () => t("Bandeja", "Inbox") },
+  { id: "paddock", group: "desk", icon: IconRadio, label: () => "Paddock" },
   { id: "drivers", group: "team", icon: IconHelmet, label: () => t("Pilotos", "Drivers") },
   { id: "car", group: "team", icon: IconTyre, label: () => t("Coche e I+D", "Car & R&D") },
   { id: "staff", group: "team", icon: IconHeadset, label: () => t("Personal", "Staff") },
@@ -56,7 +58,7 @@ const GROUPS = [
   { id: "season", label: () => t("Temporada", "Season") },
 ];
 
-const BODIES = { central: Central, inbox: Inbox, drivers: Drivers, car: Car, market: Market, staff: Staff, standings: Standings, calendar: Calendar, office: Office };
+const BODIES = { central: Central, inbox: Inbox, paddock: Paddock, drivers: Drivers, car: Car, market: Market, staff: Staff, standings: Standings, calendar: Calendar, office: Office };
 const PHONE_NAV = ["central", "inbox", "car", "standings"];
 
 /**
@@ -190,7 +192,7 @@ function ContextBar({ onSave, saveState }) {
         </button>
         <span className="mn-context__divider" />
         <div className="mn-context__item mn-context__round">
-          <small>{t("Temporada", "Season")} {career.year}</small>
+          <small><IconCalendar size={14} />{career.interval?.today ? shortDate(career.interval.today) : t("Temporada", "Season")} {career.year}</small>
           <strong>{roundLabel}</strong>
         </div>
         {race && (
@@ -198,7 +200,7 @@ function ContextBar({ onSave, saveState }) {
             <span className="mn-context__divider mn-context__divider--gp" />
             <button type="button" className="mn-context__item mn-context__gp mn-context__link" onClick={() => go("calendar")}>
               <small>
-                {t("Próximo GP", "Next GP")} · {shortDate(race.date)}
+                <IconFlag size={14} />{t("Próximo GP", "Next GP")} · {shortDate(race.date)}
               </small>
               <strong>
                 <Flag code={race.country} width={18} />
@@ -209,12 +211,12 @@ function ContextBar({ onSave, saveState }) {
         )}
         <span className="mn-context__spacer" />
         <div className="mn-context__item mn-context__money">
-          <small>{t("Caja", "Balance")}</small>
+          <small><IconWallet size={14} />{t("Caja", "Balance")}</small>
           <strong className={career.finances.balance < 0 ? "is-bad" : ""}>{money(career.finances.balance)}</strong>
         </div>
         <span className="mn-context__divider mn-context__divider--board" />
         <button type="button" className="mn-context__item mn-context__board mn-context__link" onClick={() => go("office")} title={career.owner ? t("Confianza de los inversores", "Investor confidence") : t("Confianza de la directiva", "Board confidence")}>
-          <small>{career.owner ? t("Inversores", "Investors") : t("Directiva", "Board")}</small>
+          <small><IconGauge size={14} />{career.owner ? t("Inversores", "Investors") : t("Directiva", "Board")}</small>
           <strong>
             <Meter value={confidence} width={64} label={t("Confianza", "Confidence")} />
             {confidence}%
@@ -290,6 +292,9 @@ export default function Hub({ backTo, fallbackMode }) {
   const host = useRef(null);
   useSiteHeader(host);
   const Body = BODIES[section.id] || Central;
+  const active = SECTIONS.find(item => item.id === section.id) || SECTIONS[0];
+  const identity = { icon: active.icon, label: GROUPS.find(group => group.id === active.group).label(),
+    number: String(SECTIONS.indexOf(active) + 1).padStart(2, "0") };
 
   return (
     <div className="mn-hub" ref={host}>
@@ -297,8 +302,10 @@ export default function Hub({ backTo, fallbackMode }) {
 
       <div className="mn-shell">
         <ContextBar onSave={() => setSaving(true)} saveState={saveState} />
-        <div className="mn-main" key={section.id}>
-          <Body params={section.params} />
+        <div className="mn-main" key={section.id} data-department={section.id}>
+          <SectionContext.Provider value={identity}>
+            <Body params={section.params} />
+          </SectionContext.Provider>
         </div>
         <footer className="mn-foot">
           <span className={`mn-source${fallbackMode ? " is-offline" : ""}`}>{fallbackMode ? t("Sin conexión", "Offline") : "f1db · CC BY 4.0"}</span>

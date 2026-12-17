@@ -1,5 +1,5 @@
 /**
- * Original Blender cars for 1988-2026 (RF-3D-01/02/04/05/06, RNF-02/03/04, §7.2).
+ * Original Blender cars for 1976-2026 (RF-3D-01/02/04/05/06, RNF-02/03/04, §7.2).
  * Keep the legacy manifest and its release tools independent. The small second index is
  * keyed by chassis, not team. Two evolutions in one year may have different rigs.
  */
@@ -31,12 +31,13 @@ export function expandFormulaCar(id, index = formula) {
   const wheelHubs = {};
   const wheelRadiusM = {};
   const wheels = {};
-  WHEELS.forEach((name, i) => {
-    const isFront = i < 2;
+  const wheelNodes = row.tandem ? [...WHEELS, "wheel_ml", "wheel_mr"] : WHEELS;
+  wheelNodes.forEach((name, i) => {
+    const isFront = i < 2 || i >= 4;
     const profile = isFront ? front : rear;
     const side = i % 2 === 0 ? -1 : 1;
     const x = side * (isFront ? trackFrontM : trackRearM) * 0.5;
-    wheelHubs[name] = [x, profile.radiusM, isFront ? -wheelbaseM : 0];
+    wheelHubs[name] = [x, profile.radiusM, i >= 4 ? -row.tandem : isFront ? -wheelbaseM : 0];
     wheelRadiusM[name] = profile.radiusM;
     wheels[name] = profile;
   });
@@ -84,7 +85,7 @@ export function expandFormulaCar(id, index = formula) {
     scale: 1,
     forwardAxis: "-Z",
     origin: "rear-axle-ground",
-    wheelNodes: WHEELS,
+    wheelNodes,
     lods: files.slice(0, 3),
     hero: { ...files[3], textureSize: index.edition === "preview-1" ? [2048, 2048] : [4096, 4096] },
     thumb: `thumbs/formula/${season}/${id}.png`,
@@ -102,6 +103,10 @@ const expand = (id) => {
   return expanded.get(id);
 };
 
+export const replacesLegacy = (season, teamRef) => {
+  const id = available.get(pair(season, teamRef))?.[0];
+  return Boolean(id && formula.cars[id].primary && formula.cars[id].replacement);
+};
 export const formulaChoices = (season, teamRef) => (available.get(pair(season, teamRef)) || []).map(expand);
 export const legacyLabel = (season, teamRef) => formula.legacy[pair(season, teamRef)]?.[1] || null;
 export const formulaFor = (season, teamRef, id) => {

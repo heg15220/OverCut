@@ -1,0 +1,57 @@
+{
+  "dialogue": {
+    "variation": 0.3,
+    "avoidRecent": 2,
+    "deadline": 0.75,
+    "trustLimit": 4,
+    "interest": 0.025,
+    "ambition": 0.02,
+    "kept": 2,
+    "broken": -3,
+    "walked": -1,
+    "signed": 1,
+    "renew": 1
+  },
+  "strategy": {
+    "specialty": 0.38,
+    "weakness": 0.8,
+    "reward": 0.65,
+    "explore": 0.21,
+    "learn": 0.36,
+    "shift": 0.42,
+    "historical": 0.32,
+    "reliabilityRisk": 0.58,
+    "correlationRisk": 0.15
+  },
+  "market": {
+    "talent": 0.72,
+    "fit": 9,
+    "results": 6,
+    "inertia": 4,
+    "noise": 3,
+    "early": 0.25,
+    "late": 0.62,
+    "bonus": 6,
+    "upward": 3,
+    "outsideInterest": 0.035,
+    "rapport": 0.045,
+    "academy": 0.07,
+    "competition": 0.035,
+    "contacts": 2,
+    "history": 48
+  },
+  "academy": {
+    "scouts": 2,
+    "capacity": 3,
+    "observations": 3,
+    "fee": 45000,
+    "tuition": 320000,
+    "uncertainty": 12,
+    "pace": 0.38,
+    "skill": 0.55,
+    "readiness": 5,
+    "maxAge": 25,
+    "qualityMin": 0.75,
+    "qualityMax": 1.25
+  }
+}

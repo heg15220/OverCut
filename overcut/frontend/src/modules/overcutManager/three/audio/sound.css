@@ -20,6 +20,18 @@
   font-size: var(--mn-fs-12);
 }
 
+.lv.is-zoned > .snd-panel[role="group"] {
+  --mix-top: calc(var(--z-play-y) + var(--z-play-h) + var(--mn-s-2));
+  top: var(--mix-top);
+  bottom: auto;
+  right: max(0px, 100% - var(--z-play-x) - var(--z-play-w));
+  z-index: 5;
+  min-width: min(100%, 240px);
+  max-width: 100%;
+  max-height: calc(100% - var(--mix-top));
+  overflow: auto;
+}
+
 .snd-row {
   display: grid;
   grid-template-columns: 72px 1fr;

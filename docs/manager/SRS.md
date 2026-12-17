@@ -6,7 +6,7 @@ Nov 22, 2026 · @Hugo
 
 ## 1. Introducción
 
-OverCut Manager será un modo de gestión de escudería para OverCut GP. Cubrirá todas las temporadas de F1 que tienen coche en el repositorio `f1-3d-assets`: 1976, década de los 80, de 1990 a 2014, 2016 y de 2018 a 2026. Cada temporada respetará los hechos reales de ese año: equipos, pilotos, calendario, reglamento y sistema de puntos. F1 Manager 24 (Frontier, 2024) sirve de referencia de género: de él se toman la arquitectura de datos, el ciclo del fin de semana y los sistemas de gestión. No se copian su marca, sus textos, su interfaz ni sus assets.
+OverCut Manager será un modo de gestión de escudería para OverCut GP. Cubre las temporadas de F1 de 1976 a 2026 con los modelos de `f1-3d-assets` y los monoplazas de OverCut. Cada temporada respetará los hechos reales de ese año: equipos, pilotos, calendario, reglamento y sistema de puntos. F1 Manager 24 (Frontier, 2024) sirve de referencia de género: de él se toman la arquitectura de datos, el ciclo del fin de semana y los sistemas de gestión. No se copian su marca, sus textos, su interfaz ni sus assets.
 
 **Punto de partida.** En `BackUp-OverCutServer` ya existe un modo Manager: el commit `0748b33` del 18/10/2026 añadió 75 ficheros y unas 22.900 líneas en `frontend/src/modules/overcutManager/`. Incluye motor de carrera vuelta a vuelta, sesiones, setup, economía, mercado y una escena 3D con three.js. Ese commit no está en el repo principal `OverCut`, cuyo último commit es del 24/08/2026. Coches y circuitos se generan por código; nada carga GLB. Esta especificación amplía ese módulo y no lo sustituye.
 
@@ -128,6 +128,8 @@ Fuera del fin de semana, el HQ se recorre en 3D (`UHQNavigationDataAsset`). Las 
 El repositorio tiene 136 GLB de coches en 30 releases y unos 200 GLB de circuitos. Solo 2012 tiene la parrilla completa. El resto de temporadas necesita coches de relleno, así que el juego debe combinar GLB reales con los coches procedurales que ya existen en `three/carModel.js`. Los binarios están en GitHub Releases con tag normalizado (`coches/2005` → `coches-2005`) y el listado en `MANIFEST.md`.
 
 ### 3.1 Coches por temporada
+
+El inventario de la tabla corresponde a la fuente original `f1-3d-assets`. El catálogo de OverCut también incluye chasis propios. Los 281 chasis y variantes de 1977–1985 y 1987 completan las 51 temporadas jugables de 1976 a 2026. El selector usa los packs validados de cada temporada (RF-CAR-01/02). Cuando falta el GLB de una variante histórica se conserva el trazado de su época (RF-3D-02/03).
 
 Recuento de equipos real hecho de memoria; se verificará contra f1db (`career_lineups.json`) al generar el pack de cada año.
 
@@ -312,7 +314,7 @@ Hay 66 requisitos en 10 módulos. Prioridad MoSCoW: M = imprescindible en v1, S 
 | RF-SIM-01 | Simulación por pasos de tiempo fijos (p. ej. 0,25 s) sobre la trazada del circuito; la vuelta a vuelta queda como modo rápido | M | Vuelta a vuelta en `race.js` |
 | RF-SIM-02 | El ritmo de cada coche sale de sus estadísticas ponderadas por el perfil del circuito (potencia, carga, equilibrado) y de los atributos del piloto | M | `car.js` |
 | RF-SIM-03 | Neumáticos: desgaste y temperatura por compuesto, caída de rendimiento (*cliff*), *graining* opcional y gestión en 5 niveles | M | Sí |
-| RF-SIM-04 | Combustible: consumo por modo de ritmo, *lift & coast*, peso que cambia el tiempo por vuelta; repostaje activo en 1994–2009 | M | Sí |
+| RF-SIM-04 | Combustible: consumo por modo de ritmo, *lift & coast*, peso que cambia el tiempo por vuelta; repostaje opcional en 1982–1983 y activo en 1994–2009 | M | Sí |
 | RF-SIM-05 | Energía: sin sistema hasta 2008, KERS 2009 y 2011–2013, ERS 2014–2025, nuevo reparto eléctrico 2026 con modo de adelantamiento manual | M | Parcial |
 | RF-SIM-06 | Aire sucio y rebufo por distancia, con efecto distinto por era (alto en 2017–2021, menor desde 2022) | M | Sí |
 | RF-SIM-07 | Adelantamiento como duelo en curva: reclamo de curva, tirada con modificadores (diferencia de ritmo, DRS, energía, riesgo, agresividad, defensa) y contraataque | M | Parcial |
@@ -418,8 +420,11 @@ Valores de memoria. Cada uno se verificará contra el reglamento FIA de su año 
 | Años | Motor | Energía | Neumáticos | Repostaje | Clasificación | Puntos | Ayudas de carrera |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1976 | 3.0 atmosférico (1,5 turbo permitido) | — | Slicks, Goodyear | No | Dos sesiones, mejor tiempo | 9-6-4-3-2-1, solo cuentan algunos resultados; constructores: mejor coche | — |
+| 1977–1978 | 3,0 atmosférico o 1,5 turbo | — | Slicks, proveedor del inscrito | Sin estrategia de repostaje | Dos sesiones | 9-6-4-3-2-1, descartes por tramos, solo el mejor coche de cada constructor | — |
+| 1979–1980 | 3,0 atmosférico o 1,5 turbo | — | Slicks | Sin estrategia de repostaje | Dos sesiones | Descartes por tramos para pilotos, suman ambos coches en constructores | — |
+| 1981–1985 | 3,0 atmosférico o 1,5 turbo | — | Slicks, incluido Avon en 1981 y 1982 | Opcional en 1982–1983, prohibido desde 1984 | Dos sesiones | 9-6-4-3-2-1, mejores 11 para pilotos | — |
 | 1986–1988 | 1,5 turbo (1986); turbo con límite y atmosféricos (1987–1988) | — | Slicks, Goodyear (Pirelli hasta 1986) | Prohibido desde 1984 | Dos sesiones | 9-6-4-3-2-1, mejores 11 de 16 | — |
-| 1990 | 3.5 atmosférico | — | Slicks | No | Dos sesiones | 9-6-4-3-2-1, mejores 11 | — |
+| 1989–1990 | 3.5 atmosférico | — | Slicks | No | Dos sesiones | 9-6-4-3-2-1, mejores 11 | — |
 | 1991–1993 | 3.5 atmosférico; ayudas electrónicas hasta 1993 | — | Slicks, Goodyear | No | Dos sesiones | 10-6-4-3-2-1, cuentan todos | SC oficial desde 1993 |
 | 1994–1997 | 3.5 (1994), 3.0 (desde 1995) | — | Slicks; Bridgestone entra en 1997 | Sí | Una hora, 12 vueltas (desde 1996) | 10-6-4-3-2-1 | SC |
 | 1998–2002 | 3.0 V10 | — | Ranurados; guerra Bridgestone–Michelin desde 2001 | Sí | Una hora, 12 vueltas | 10-6-4-3-2-1 | SC; órdenes de equipo prohibidas desde 2002 |

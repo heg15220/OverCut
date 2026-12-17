@@ -1,4 +1,28 @@
 {
+  "1993-mclaren-mp4-8": {
+    "colors": ["#FEFEFA","#FC2E23","#151C25","#14131A"],
+    "pattern": "chevron",
+    "paint": {"nose":"base","top":"second","tub":"second","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black","sill":"base"},
+    "labels": {"side":"Shell","cover":"Marlboro","nose":"Ford","rear":"Marlboro","front":"Goodyear","endplate":"KENWOOD","cockpit":"BOSS"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.902},
+    "special": [],
+    "number": "8",
+    "edition": "Ayrton Senna, Mónaco 1993. McLaren MP4/8 con motor Ford Cosworth HB y alerones de alta carga.",
+    "notes": "Morro blanco, hombro redondeado y caída larga hasta el plano inferior. El flap delantero deja una abertura curvada en la raíz y sube con fuerza hacia fuera. Dos deflectores blancos con el emblema Courtaulds cierran la vista lateral del pontón. Tapa con entrada ovalada, hombros bajos y perfil en descenso hacia el eje trasero. El trazado de los paneles y la distribución de los rótulos combinan el material de Mónaco con las vistas de estudio del chasis conservado. Las pequeñas fijaciones y la geometría no visible son interpretaciones.",
+    "sources": [
+      {"url":"https://www.formulapassion.it/motorsport/storia/f1-gp-monaco-1993-senna-re-di-monte-carlo-per-la-sesta-volta-carriera","views":["front"],"note":"Mónaco, dorsal 8. Borde de los flaps, dimensiones relativas de las alas y composición del morro.","samples":[{"views":["front"],"image":"https://storage.googleapis.com/fp-media/1/2014/04/Ayrton-Senna-McLaren-GP-Monaco-1993.jpg"}]},
+      {"url":"https://www.motorsport.com/f1/news/ecclestone-buys-senna-mclaren-monaco-gp-1036325/3084188/","views":["front3q","top","detail"],"note":"Mónaco. Vista elevada de la unión nariz-ala y del deflector.","samples":[{"views":["front3q","top","detail"],"image":"https://cdn-1.motorsport.com/images/amp/6OOX87G6/s1000/f1-monaco-gp-1993-ayrton-senna-mclaren-mp4-8-8328284.jpg"}]},
+      {"url":"https://motorsport.uol.com.br/f1/news/mclaren-da-ultima-vitoria-de-senna-em-monaco-vai-a-leilao-998374/1648564/","views":["front3q","side"],"note":"Mónaco. Toma de admisión, dorso del monocasco y placa trasera.","samples":[{"views":["front3q","side"],"image":"https://cdn-7.motorsport.com/images/amp/0mPZ7QX6/s1000/f1-monaco-gp-1993-ayrton-senna-mclaren-mp4-8-7322898.jpg"}]},
+      {"url":"https://theweek.com/91181/master-of-monaco-ayrton-senna-s-1993-mclaren-f1-car-heads-to-auction","views":["front","detail"],"note":"Escalonamiento entre planos del ala trasera.","samples":[{"views":["front","detail"],"image":"https://cdn.mos.cms.futurecdn.net/JkimaCFTHgzNFZ2vnwQxbe.jpg"}]},
+      {"url":"https://www.webmotors.com.br/wm1/noticias/mclaren-ayrton-senna-1993","views":["front3q","detail"],"note":"Transición del carenado al cockpit y detalle de los patrocinadores.","samples":[{"views":["front3q","detail"],"image":"https://www.webmotors.com.br/wp-content/uploads/2018/04/12165613/1993-mclaren-mp4-8a-archive-15.jpg"}]},
+      {"url":"https://www.motorauthority.com/news/1114983_bernie-ecclestone-pays-5m-for-sennas-race-winning-mclaren-formula-1-car","views":["side"],"note":"Estudio del chasis de subasta. Proporciones entre ejes, placas y arco de admisión.","samples":[{"views":["side"],"image":"https://cimg0.ibsrv.net/ibimg/hgm/1024x576-1/100/652/1993-mclaren-cosworth-ford-mp4-8a-formula-1-race-car_100652112.jpg"}]},
+      {"url":"https://uncrate.com/es/article/automovil-f1-mclaren-cosworth-1993-de-ayrton-senna/","views":["side"],"note":"Perfil contrario y composición del panel frontal del pontón.","samples":[{"views":["side"],"image":"https://uncrate.com/p/2018/05/senna-mclaren-cosworth-2.jpg"}]},
+      {"url":"https://www.motorauthority.com/news/1114983_bernie-ecclestone-pays-5m-for-sennas-race-winning-mclaren-formula-1-car","views":["rear3q"],"note":"Vista del difusor y del ala desde atrás.","samples":[{"views":["rear3q"],"image":"https://cimg1.ibsrv.net/ibimg/hgm/1024x576-1/100/652/1993-mclaren-cosworth-ford-mp4-8a-formula-1-race-car_100652113.jpg"}]},
+      {"url":"https://www.formula1.com/en/latest/article/the-5-most-expensive-formula-1-cars-ever-to-be-sold-at-auction-including.3UiGZfQsMwTXBxC1jAEk44","views":["front3q","detail"],"note":"Deflectores e inclinación del plano delantero.","samples":[{"views":["front3q","detail"],"image":"https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/manual/Misc/2021manual/2021BritishManualAdds/Auctionsfeature/24744101-1-38.webp"}]},
+      {"url":"https://www.bonhams.com/press_release/25998/","views":["front3q"],"note":"Bonhams. Carrocería conservada.","samples":[{"views":["front3q"],"image":"https://images1.bonhams.com/image?height=480&src=Images%2Flive%2F2018-02%2F28%2F24744101-1-38.jpg&top=0.253731343283&width=960"}]},
+      {"url":"https://www.mclaren.com/racing/heritage/formula-1/cars/1993-formula-1-mclaren-mp4-8/","views":[],"note":"Historia del MP4/8 y elección del motor."}
+    ]
+  },
   "1993-benetton-b193": {
     "colors": ["#FBC52D","#008852","#193582","#172027"],
     "pattern": "sweep",

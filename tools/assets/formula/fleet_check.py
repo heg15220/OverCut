@@ -148,8 +148,17 @@ def inspect_vehicle(key,mode='build'):
     year=INDEX[key]['year']
     check(g['id']==key and g['year']==year and g['metrics']['scaleApplied']==1,'wrong geometry')
     form=g['form']
-    for k in ('chassisLoft','noseTrace','noseRoot','cowlTrace'):
+    for k in ('chassisLoft','noseTrace','noseRoot'):
         check(len(form[k])>=2,'missing '+k)
+    if year <= 1987 and 'cowlTrace' not in form:
+        # Closed covers use the chassis panel dimensions in heritage.py.
+        # Inspect the resulting loft, which is independently probed below.
+        for field in ('deck','rearCowl','shoulder','hoop'):
+            check(form[field]>0,'missing '+field)
+        measured=g['engineCover']
+        check(measured['stations']>=2 and len(measured['sections'])>=2,'missing cover sections')
+    else:
+        check(len(form['cowlTrace'])>=2,'missing cowlTrace')
     checks=probes_for(key)
     lod0=checks[0]
     cover=lod0['cover']

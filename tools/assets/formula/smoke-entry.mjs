@@ -4,7 +4,7 @@ import { createRenderer, studioEnvironmentFor, disposeTree } from 'manager/three
 import { gltfLoader } from 'manager/three/assets/loader.js';
 import { fitLevelCompound, levelFrom, poseFlap } from 'manager/three/assets/assetCar.js';
 import { driverEyeOf } from 'manager/three/assets/steering.js';
-import { formulaFor } from 'manager/three/assets/formulaCars.js';
+import { carAssetFor } from 'manager/three/assets/manifest.js';
 import { mountDriver, driverView } from './smoke-driver.mjs';
 
 const canvas=document.querySelector('canvas');
@@ -32,7 +32,12 @@ window.inspectVehicle=async ({spec,level,views,installed=false,driver=null})=>{
   const started=performance.now();
   const model=await gltfLoader(renderer).parseAsync(data,'');
   const elapsed=performance.now()-started;
-  const asset=installed?formulaFor(spec.year,spec.teamRef,spec.id):{...spec,season:spec.year,formulaId:spec.id,steeringNode:'steering_wheel',
+  const wheelNodes=Object.keys(spec.metrics.wheelHubs);
+  const count=/^197[67]-tyrrell-p34$/.test(spec.id)?6:4;
+  // Exercise default race resolution for the primary chassis, explicit showroom selection for variants.
+  const options=installed && carAssetFor(spec.year,spec.teamRef,{formulaId:spec.id})?.primary
+    ?{}:{formulaId:spec.id};
+  const asset=installed?carAssetFor(spec.year,spec.teamRef,options):{...spec,wheelNodes,season:spec.year,formulaId:spec.id,steeringNode:'steering_wheel',
        steering:{...spec.steering,eyeM:spec.cockpit?.eyeM},
        flapNodes:spec.mounts,tyres:{status:'split',wheels:spec.profiles,supplier:spec.supplier}};
   if(installed&&(!asset||asset.formulaId!==spec.id||asset.tyres.supplier!==spec.supplier||
@@ -48,7 +53,8 @@ window.inspectVehicle=async ({spec,level,views,installed=false,driver=null})=>{
     }
   }
   const car=levelFrom(model,asset,renderer);
-  if(!car.userData.steeringNode || Object.keys(car.userData.wheelNodes).length!==4 ||
+  if(!car.userData.steeringNode || wheelNodes.length!==count || Object.keys(car.userData.wheelNodes).length!==count ||
+     wheelNodes.some(k=>!car.userData.wheelNodes[k]) ||
      !car.userData.damageNodes?.wing)throw Error('Missing mechanical pivots');
   if(car.userData.flapNodes.length!==(spec.year===2026?3:spec.year>=2011?1:0))throw Error('Flap rig');
   scene.add(car);
@@ -90,11 +96,11 @@ window.inspectVehicle=async ({spec,level,views,installed=false,driver=null})=>{
     fitLevelCompound(car,asset,spec.year,compound);
     if(!spec.supplier)return;
     const walls=car.userData.compoundBands.filter(o=>!o.userData.groove);
-    if(walls.length!==4 || walls.some(o=>!o.visible || !o.geometry.attributes.uv || !o.material.map?.isCanvasTexture))
+    if(walls.length!==count || walls.some(o=>!o.visible || !o.geometry.attributes.uv || !o.material.map?.isCanvasTexture))
       throw Error('Dynamic wall: '+spec.id+' '+walls.length);
     const treads=car.userData.treads;
     const rain=['wet','inter'].includes(compound);
-    if(treads.length!==4 || treads.some(t=>t.dry.visible===rain || Boolean(t.rain?.visible)!==rain))
+    if(treads.length!==count || treads.some(t=>t.dry.visible===rain || Boolean(t.rain?.visible)!==rain))
       throw Error('Wrong tread: '+spec.id+' '+treads.length);
   };
   if(spec.supplier)for(const compound of ['wet','inter','hard','medium','soft'])checkFit(compound);

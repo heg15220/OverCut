@@ -1,10 +1,7 @@
 /**
  * Setup: the manager's front door and the new-career wizard (Setup.js).
  *
- * Scoped to .mn-su and built only from the tokens in OvercutManager.css,
- * layer 1 (docs/manager/DESIGN.md). One bright element per view - the car on
- * its turntable - and quiet chrome around it: navy-graphite surfaces,
- * hairlines, gold only for the selection and the action that moves on.
+ * See presentation.css for the illustrated cover and desk.css for shared controls.
  */
 
 .mn-su {
@@ -42,19 +39,6 @@
 
 .mn-su-back:hover {
   color: var(--mn-text);
-}
-
-.mn-su-kicker {
-  font-size: var(--mn-fs-13);
-  font-weight: 500;
-  color: var(--mn-accent);
-}
-
-.mn-su-lead {
-  max-width: 56ch;
-  color: var(--mn-text-2);
-  font-size: var(--mn-fs-16);
-  line-height: 1.55;
 }
 
 .mn-su-hint {
@@ -105,39 +89,6 @@
 
 /* =================================================================== home */
 
-.mn-su-home__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: center;
-  gap: var(--mn-s-12);
-  padding-top: var(--mn-s-10);
-}
-
-.mn-su-home__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mn-s-5);
-}
-
-.mn-su-home__text h1 {
-  max-width: 16ch;
-  font-size: var(--mn-fs-40);
-  font-weight: 700;
-  font-stretch: 112%;
-  line-height: 1.05;
-}
-
-.mn-su-home__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mn-s-2);
-}
-
-.mn-su-home__actions .mn-btn--xl {
-  margin-right: var(--mn-s-2);
-}
-
 /* The saved career, read like a timing-screen row with the team's stripe. */
 .mn-su-resume {
   display: grid;
@@ -174,33 +125,6 @@
 .mn-su-resume__text span {
   color: var(--mn-text-2);
   font-size: var(--mn-fs-13);
-}
-
-.mn-su-loop {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--mn-s-1) 0;
-  margin: 0;
-  padding: var(--mn-s-4) 0 0;
-  border-top: 1px solid var(--mn-hairline);
-  list-style: none;
-  color: var(--mn-text-2);
-  font-size: var(--mn-fs-13);
-}
-
-.mn-su-loop li:not(:last-child)::after {
-  content: "·";
-  margin: 0 var(--mn-s-2);
-  color: var(--mn-text-3);
-}
-
-.mn-su-note {
-  color: var(--mn-text-3);
-  font-size: var(--mn-fs-12);
-}
-
-.mn-su-note .is-offline {
-  color: var(--mn-warn);
 }
 
 /* The garage: one turntable, every playable era. */
@@ -1185,108 +1109,38 @@
 /* --------------------------------------------------------------- 5. you */
 
 .mn-su-contract {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  overflow: hidden;
-  border: 1px solid var(--mn-hairline);
-  border-top: 3px solid var(--stripe);
-  border-radius: var(--mn-r-3);
-  background: var(--mn-surface-1);
+  display:grid;
+  grid-template-columns:minmax(0, 1.18fr) minmax(0,1fr);
+  gap:clamp(20px,3vw,46px);
+  align-items:start;
 }
 
-.mn-su-contract__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mn-s-5);
-  padding: var(--mn-s-6);
+.mn-su-contract__desk {
+  display:grid;
+  gap:16px;
+  min-width:0;
 }
 
-.mn-su-contract__text header {
-  display: flex;
-  align-items: center;
-  gap: var(--mn-s-3);
+.mn-su-contract__desk .mn-su-field > span {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--oc-gold);
 }
 
-.mn-su-contract__text header div {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.mn-su-contract__text small {
-  color: var(--mn-text-3);
-  font-size: var(--mn-fs-12);
-}
-
-.mn-su-contract__text header strong {
-  font-size: var(--mn-fs-28);
-  font-weight: 700;
-  font-stretch: 112%;
-  line-height: 1.05;
-}
-
-.mn-su-contract dl {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-}
-
-.mn-su-contract dl > div {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: var(--mn-s-3);
-  padding: var(--mn-s-2) 0;
-  border-bottom: 1px solid var(--mn-hairline);
-}
-
-.mn-su-contract dt {
-  color: var(--mn-text-3);
-  font-size: var(--mn-fs-13);
-}
-
-.mn-su-contract dd {
-  margin: 0;
-  font-size: var(--mn-fs-14);
-  font-weight: 500;
-}
-
-.mn-su-contract__sign {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mn-s-1);
-  margin-top: auto;
-}
-
-.mn-su-contract__sign span {
-  color: var(--mn-text-3);
-  font-size: var(--mn-fs-12);
-}
-
-.mn-su-contract__sign strong {
-  min-height: 40px;
-  padding-bottom: var(--mn-s-1);
-  border-bottom: 1px solid var(--mn-hairline-strong);
-  font-size: var(--mn-fs-28);
-  font-weight: 600;
-  font-stretch: 90%;
+.mn-su-contract__desk small {
+  font-size:14px;
+  color:var(--mn-text-2);
 }
 
 .mn-su-contract__car {
-  min-height: 280px;
-  border: 0;
-  border-left: 1px solid var(--mn-hairline);
-  border-radius: 0;
+  background:radial-gradient(ellipse at 50% 30%,#234869,transparent 65%);
+  border-radius:16px;
 }
 
 /* ============================================================= responsive */
 
 @media (max-width: 1100px) {
-  .mn-su-home__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--mn-s-8);
-    min-height: 0;
-  }
-
   .mn-su-season,
   .mn-su-team__layout,
   .mn-su-builder__layout,
@@ -1299,23 +1153,13 @@
     position: static;
   }
 
-  .mn-su-contract__car {
-    border-left: 0;
-    border-top: 1px solid var(--mn-hairline);
-  }
+  .mn-su-contract__desk { display:contents; }
+  .mn-su-contract__desk .mn-su-field { grid-row:1; }
 }
 
 @media (max-width: 760px) {
   .mn-su {
     padding: var(--mn-s-4) var(--mn-s-4) var(--mn-s-10);
-  }
-
-  .mn-su-home__text h1 {
-    font-size: var(--mn-fs-28);
-  }
-
-  .mn-su-lead {
-    font-size: var(--mn-fs-14);
   }
 
   .mn-su-resume {
@@ -1324,11 +1168,6 @@
 
   .mn-su-resume .mn-btn {
     grid-column: 1 / -1;
-  }
-
-  .mn-su-home__actions .mn-btn--xl {
-    flex: 1 1 100%;
-    margin-right: 0;
   }
 
   .mn-su-garage__stage {
@@ -1408,17 +1247,12 @@
     padding: var(--mn-s-4);
   }
 
-  .mn-su-preview__head h3,
-  .mn-su-contract__text header strong {
+  .mn-su-preview__head h3 {
     font-size: var(--mn-fs-20);
   }
 
   .mn-su-preview__facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .mn-su-contract__text {
-    padding: var(--mn-s-4);
   }
 
   .mn-su-contract__car {

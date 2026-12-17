@@ -1,0 +1,170 @@
+/* Manager desks. Live sessions never inherit a desk's palette. */
+.mn-root .mn-hub { background:var(--oc-deep); }
+.mn-root .mn-shell {
+  background:radial-gradient(ellipse at 80% 6%, #153563 0%, transparent 42%),var(--oc-deep);
+}
+.mn-root .mn-rail {
+  background:linear-gradient(160deg, #10294f, #071629 42%, #061120);
+  gap:clamp(10px,2vh,28px);
+}
+.mn-rail .mn-rail__brand strong {font:400 24px/1 var(--oc-heading); text-transform:uppercase; }
+.mn-rail .mn-rail__brand small { font-size:11px; font-weight:800; letter-spacing:.18em; color:var(--oc-gold); text-transform:uppercase; }
+.mn-rail .mn-rail__label { color:var(--mn-text-3); font:700 10px var(--mn-font); text-transform:uppercase; letter-spacing:.2em; }
+.mn-rail .mn-rail__item { border-radius: 12px; font-weight:600; transition:background .18s, color .18s; }
+.mn-rail .mn-rail__item.is-active { color:var(--oc-deep); background:var(--oc-gold); font-weight:800; }
+.mn-rail .mn-rail__item.is-active::before { display:none; }
+.mn-rail .mn-rail__item.is-active .mn-ico { color:inherit; }
+.mn-rail .mn-rail__item.is-active .mn-count { background:var(--oc-deep); color:var(--oc-gold); }
+.mn-rail .mn-rail__item:not(.is-active):hover .mn-ico { color:var(--oc-gold); }
+.mn-hub .mn-context {background:#061225f5; box-shadow:0 6px 26px #0003; backdrop-filter:blur(16px);}
+.mn-context .mn-context__item small { display:flex; align-items:center; gap:5px; }
+.mn-context__item small .mn-ico {color:var(--oc-gold);}
+.mn-root .mn-bottom {background:#07162cf7; backdrop-filter:blur(16px); border-color:var(--oc-rule);}
+.mn-root .mn-bottom button.is-active .mn-ico { color:var(--oc-gold); }
+.mn-root .mn-dock {background:linear-gradient(transparent,var(--oc-deep));}
+.mn-root .mn-main { animation:oc-reveal .27s both; }
+.mn-main[data-department="calendar"], .mn-main[data-department="standings"] { --oc-art:url("./finish.webp"); }
+.mn-main[data-department="car"], .mn-main[data-department="drivers"] { --oc-art:url("./keyart.webp"); }
+.mn-main .mn-page-head, .mn-root .at-root .at-head, .mn-root .mn-custom > header {
+  position:relative;
+  isolation:isolate;
+  padding:clamp(17px,2.1vw,36px);
+  border-radius: 20px;
+  border:1px solid var(--oc-rule);
+  background:linear-gradient(94deg,#051326 4%,#06142be8 27%,#06142b26 77%),var(--oc-art) right 48% / 78% auto no-repeat, var(--oc-blue);
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  overflow-wrap:anywhere;
+}
+.mn-main .mn-page-head__text { gap:8px; max-width:100%; text-shadow:0 2px 6px #0008; }
+.mn-root .mn-page-head h1,.mn-root .mn-su-step__head h2,.mn-root .mn-custom h1,
+.mn-root .at-root h1,.mn-root .mn-mo__head h2,.mn-root .mn-sheet__head h2,.mn-root .mn-home-next__head h2 {
+  font:400 clamp(36px,4vw,70px)/1.12 var(--oc-heading);
+  text-transform:uppercase;
+  letter-spacing:.008em;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.mn-main .mn-page-head p { color:var(--oc-paper); font-size:14px; font-weight:600; }
+.mn-main .oc-eyebrow {font-size:11px; letter-spacing:.2em;}
+.mn-main .mn-page-head__actions { min-width:0; max-width:100%; padding:6px; border-radius:14px; background:#05152dec; }
+.mn-main .mn-panel, .wk[data-desk] .mn-panel, .mn-main .mn-pd-grid section,
+.mn-root .mn-su-era, .mn-root .mn-su-preview {
+  background:linear-gradient(145deg,#102948,#091a32 70%);
+  border:1px solid var(--oc-rule);
+  border-radius:16px;
+  box-shadow:0 10px 24px #02091633;
+}
+.mn-root :is(.mn-main,.wk[data-desk]) .mn-panel__head {align-items:center;}
+.mn-root :is(.mn-main,.wk[data-desk]) .mn-panel__head h3 {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:clamp(16px,1.3vw,21px);
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.mn-root :is(.mn-main,.wk[data-desk]) .mn-panel__head h3 .mn-ico { flex:none; color:var(--oc-gold); }
+.mn-root :is(.mn-main,.wk[data-desk]) .mn-panel__head h3:not(:has(svg))::before {
+  content:""; display:block; flex:none; width:6px; height:15px; transform:skewX(-12deg); background:var(--oc-gold);
+}
+.mn-main .mn-home-next {background:linear-gradient(130deg,#102e54,#091a30 80%);}
+.mn-main .mn-home-next::before { height:0; }
+.mn-main .mn-home-next__eyebrow,.mn-main .mn-home-label {
+  color:var(--oc-gold); font-weight:800; text-transform:uppercase; font-size:11px; letter-spacing:.1em;
+}
+.mn-main .mn-home-next__head h2 { font-size:clamp(35px,3.8vw,60px); margin-block:4px; }
+.mn-main .mn-home-next__head .mn-flag {height:auto;}
+.mn-main .mn-home-track {
+  background-color:#06182f;
+  background-image:linear-gradient(#abcfff0c 1px,transparent 1px),linear-gradient(90deg,#abcfff0c 1px,transparent 1px);
+  background-size:24px 24px;
+  border:1px solid var(--oc-rule);
+  border-radius:14px;
+}
+.mn-main .mn-home-car__stage {background:radial-gradient(ellipse at 50% 34%,#305685, #07172d 75%);}
+/* RF-3D-06. Reserve a separate area for model attribution, including helmet sources. */
+.mn-main .mn-carx-stage__floor:has(.mn-showroom-frame) {
+  height:auto;
+  grid-template-columns:minmax(0,1fr);
+  background:radial-gradient(ellipse at 50% 30%,#234869,transparent 65%);
+}
+.mn-main .mn-carx-stage__floor .mn-showroom-frame { height:auto; }
+.mn-main .mn-carx-stage__floor .mn-showroom { height:clamp(210px,25vw,390px) !important; }
+.mn-root :is(.mn-main,.mn-mo,.mn-su) .mn-showroom-frame {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.mn-root :is(.mn-main,.mn-mo,.mn-su) .mn-showroom-frame :is(.mn-showroom__credit,.mn-helmet-credits) {
+  position:static;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:6px 16px;
+  font-size:11px;
+  line-height:1.45;
+  color:var(--mn-text-2);
+  opacity:1;
+  background:#061426e8;
+  text-align:left;
+}
+.mn-root .mn-mo .mn-showroom-frame {padding-bottom:68px;}
+.mn-main .mn-carx-stage__head h2 { font:400 36px/1.1 var(--oc-heading); }
+.mn-main .mn-carx-stage__head {padding-top:14px;}
+.mn-root :is(.mn-main,.mn-su,.mn-sheet,.wk[data-desk]) .mn-tabs,
+.mn-main .mn-pd-tabs { border:0; background:#061426b8; padding:5px; border-radius:16px; gap:5px; }
+.mn-root :is(.mn-main,.mn-su,.mn-sheet,.wk[data-desk]) .mn-tabs button, .mn-main .mn-pd-tabs button {
+  border-radius:12px; font-weight:700; padding-inline:15px; border-bottom:none; min-height:40px;
+}
+.mn-root :is(.mn-main,.mn-su,.mn-sheet,.wk[data-desk]) .mn-tabs button.is-active,
+.mn-main .mn-pd-tabs button[aria-pressed=true],.mn-root .mn-custom nav [aria-current=step] {
+  background:var(--oc-gold); color:var(--oc-deep); box-shadow:none;
+}
+.mn-root :is(.mn-main,.mn-su,.mn-sheet,.wk[data-desk]) :is(input:not([type]),input[type=text],select,textarea) {
+  border-radius:10px; background-color:#061426; color:var(--oc-paper); border:1px solid #aacbf357;
+}
+.mn-root :is(.mn-main,.mn-sheet,.wk[data-desk]) .mn-dt th {
+  text-transform:uppercase; font-weight:700; letter-spacing:.06em; font-size:11px;
+  color:#b8cae3; background:#07182c;
+}
+.mn-root :is(.mn-main,.mn-sheet,.wk[data-desk]) .mn-dt td { border-color:#cfe3ff14; }
+.mn-root :is(.mn-main,.mn-sheet,.wk[data-desk]) .mn-dt tr:not(.is-own):nth-child(even) td {background-color:#b3d5ff06;}
+.mn-root :is(.mn-main,.mn-sheet,.wk[data-desk]) .mn-dt tr:hover td {background-color:#214063;}
+.mn-root :is(.mn-main,.mn-sheet,.wk[data-desk]) .mn-dt tr.is-own td {background-color:#f2b70517;}
+.mn-root :is([data-department=standings],.oc-race-results) .mn-dt tbody tr:first-child td:first-child {
+  color:var(--oc-deep); background:var(--oc-gold); font-weight:900;
+}
+.mn-root .mn-su-wizard { padding-top:clamp(24px,4vh,58px); }
+.mn-root .mn-su-wizard__head { padding-bottom:18px; border-bottom:1px solid var(--oc-rule); }
+.mn-root .mn-su-era__year {font:400 clamp(54px,6vw,92px)/1 var(--oc-heading); color:var(--oc-gold);}
+.mn-root .mn-su-era { background:linear-gradient(155deg,#153964,#071932 75%); }
+.mn-root .mn-su-group .mn-su-step__head h2,.mn-root .mn-sheet__head h2 {font-size:clamp(24px,2.2vw,38px);}
+.mn-root .mn-su-years button, .mn-root .mn-su-garage__years button { border-radius:8px; min-height:36px; font-weight:700; }
+.mn-root .mn-su-years button.is-active,.mn-root .mn-su-garage__years button.is-active { background:var(--oc-gold); color:var(--oc-deep); }
+.mn-root .mn-su-choice,.mn-root .mn-su-team { border-radius:14px; }
+.mn-root .mn-su-choice.is-active,.mn-root .mn-su-team.is-active { background:#17345a; border-color:var(--oc-gold); }
+.mn-root .mn-su-wizard__foot { background:#07172cf5; backdrop-filter:blur(12px); }
+.mn-root .mn-mo-layer,.mn-root .mn-sheet-layer {background:#010916ca; backdrop-filter:blur(9px);}
+.mn-root .mn-mo,.mn-root .mn-sheet {background:linear-gradient(135deg,#102b50,#081830 78%); border:1px solid var(--oc-rule); }
+.mn-root .mn-mo__head h2 {font-size:clamp(31px,3.2vw,54px);}
+.mn-root .mn-mo__kicker {text-transform:uppercase; letter-spacing:.12em; color:var(--oc-gold); font-size:12px; font-weight:800;}
+.mn-root .mn-mo:not(.oc-race-card) .mn-mo__stage {background:linear-gradient(to top,#06162b 5%,#06162b88 75%),var(--oc-art) 78% center/cover;}
+.mn-root .mn-mo__strap {background:#061427eb; border:1px solid var(--oc-rule); border-radius:12px;}
+.wk[data-desk] .wk-body { background:linear-gradient(125deg,#041127 10%,#06142acc 85%),var(--oc-art) center/cover; }
+.wk[data-desk] .wk-head {background:#07182c;}
+.wk[data-desk] .wk-gate__choice {border-radius:16px;}
+.wk[data-desk] :is(.wk-gate,.wk-res__leader) .mn-panel__head h3 { font:400 clamp(24px,2.5vw,39px)/1.15 var(--oc-heading); text-transform:uppercase; }
+@media (max-width:780px) {
+  .mn-main .mn-home .mn-page-head { display:flex; }
+  .mn-main .mn-page-head,.mn-root .mn-custom > header, .mn-root .at-root .at-head {
+    border-radius:14px;
+    background-size:cover;
+    background-position:65% center;
+    background-image:linear-gradient(90deg,#041224f5,#04122466),var(--oc-art);
+  }
+  .mn-main .mn-page-head__actions {width:100%; justify-content:flex-start;}
+  .mn-main .mn-page-head h1 { font-size:clamp(32px,10vw,46px); }
+  .mn-root .mn-su-step__head h2 {font-size:32px;}
+  .mn-context .mn-context__item small .mn-ico {display:none;}
+}

@@ -1,0 +1,129 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "answerSec", "yellowAhead", "yellowBehind", "avoidLast", "dialogueVariation", "detailWeight",
+    "memorySec",
+    "tiredRate",
+    "cooldownSec",
+    "repeatSec",
+    "staleSec",
+    "replySec",
+    "surprisePlaces",
+    "worn",
+    "wet",
+    "lastLaps",
+    "severe",
+    "contextWeight",
+    "intentWeight",
+    "temperature",
+    "variation",
+    "history",
+    "finishMs",
+    "rate",
+    "urgentRate",
+    "pitch",
+    "quietPitch",
+    "maxVoiceSpeed",
+    "earlyEraThrough"
+  ],
+  "properties": {
+    "answerSec": { "type": "number", "exclusiveMinimum": 0 },
+    "yellowAhead": { "type": "number", "minimum": 0, "maximum": 1 },
+    "yellowBehind": { "type": "number", "minimum": 0, "maximum": 1 },
+    "avoidLast": { "type": "integer", "minimum": 1 },
+    "dialogueVariation": { "type": "number", "minimum": 0 },
+    "detailWeight": { "type": "number", "minimum": 0 },
+    "memorySec": { "type": "number", "exclusiveMinimum": 0 },
+    "tiredRate": { "type": "number", "exclusiveMinimum": 0 },
+    "cooldownSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "repeatSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "staleSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "replySec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "surprisePlaces": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "worn": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "wet": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "lastLaps": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "severe": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "contextWeight": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "intentWeight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "temperature": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "variation": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "history": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "finishMs": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "rate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "urgentRate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "pitch": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "quietPitch": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "maxVoiceSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "earlyEraThrough": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    }
+  }
+}

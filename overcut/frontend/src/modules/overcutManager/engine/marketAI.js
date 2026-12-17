@@ -38,6 +38,7 @@
 import { clamp, substream } from "../../overcutTrayectoria/engine/rng";
 import { slug } from "../../overcutTrayectoria/engine/world";
 import balance from "../data/balance/market.json";
+import paddock from "../data/balance/paddock.json";
 import { carRatingOf } from "./car";
 import { driverSalary, prizeMoney, sponsorIncome } from "./economy";
 import { inventPerson } from "./names";
@@ -176,7 +177,7 @@ export const eligibleIn = (driver, year, profiles = {}, { strictReal = false } =
  *
  * Returns { moves: [{ driverId, from, to }], invented: [ids] }.
  */
-export const fillRivalSeats = ({ world, previous, userId, locked = new Set(), fixed = {}, real = null, strict = true, desirability, beats = {}, protectedIds = new Set(), profiles = {}, stream }) => {
+export const fillRivalSeats = ({ world, previous, userId, locked = new Set(), fixed = {}, real = null, strict = true, desirability, beats = {}, protectedIds = new Set(), profiles = {}, stream, policies = {} }) => {
   const year = world.year;
   const drivers = world.drivers;
   // A team history ends before `year` takes no part (it is off next year's grid, SRS 6.1 fixed anchor).
@@ -232,7 +233,8 @@ export const fillRivalSeats = ({ world, previous, userId, locked = new Set(), fi
         place(driver, team, { until: contract.until });
         return;
       }
-      if (retains({ driver, team, desirability: desirability[team.id] ?? 0.5, beat: beats[id], isProtected: protectedIds.has(id), stream })) {
+      const competing = !strict && Object.values(policies).some(p => p.lead?.driverId === id);
+      if (retains({ competing, desirability: desirability[team.id] ?? 0.5, beat: beats[id], isProtected: protectedIds.has(id), stream })) {
         place(driver, team, {});
       }
     });
@@ -246,7 +248,13 @@ export const fillRivalSeats = ({ world, previous, userId, locked = new Set(), fi
   const scoreOf = (driver, team) => {
     if (noise[`${team.id}:${driver.id}`] === undefined) noise[`${team.id}:${driver.id}`] = stream.normal(0, balance.value.pickNoise);
     const incumbent = previous.drivers[driver.id]?.status === "grid" ? balance.value.incumbentBonus : 0;
-    return driverValue(driver) + incumbent + noise[`${team.id}:${driver.id}`] + (strict && realNext.has(driver.id) ? balance.signing.strictRealBonus : 0);
+    const lead = policies[team.id]?.lead;
+    const graduate = policies[team.id]?.prospect;
+    const promoted = graduate?.driverId === driver.id && graduate.sessions >= paddock.academy.readiness;
+    const bonus = !strict && (promoted || (lead?.driverId === driver.id && lead.stage === "talks")) ? paddock.market.bonus : 0;
+    const origin = previous.drivers[driver.id]?.teamId;
+    const upward = !strict && origin && desirability[origin] < desirability[team.id] ? paddock.market.upward : 0;
+    return driverValue(driver) + incumbent + bonus + upward + noise[`${team.id}:${driver.id}`] + (strict && realNext.has(driver.id) ? balance.signing.strictRealBonus : 0);
   };
   let open = rivals.filter((team) => team.drivers.length < 2);
   let guard = 0;
@@ -284,7 +292,9 @@ export const fillRivalSeats = ({ world, previous, userId, locked = new Set(), fi
       return;
     }
     if (strict && real && !team.custom) return;
-    const pick = candidates()
+    const prospect = policies[team.id]?.prospect;
+    const trained = !strict && prospect?.sessions >= paddock.academy.readiness && candidates().find(d => d.id === prospect.driverId);
+    const pick = trained || candidates()
       .filter((driver) => driver.age <= balance.reserves.maxAge)
       .sort((a, b) => driverValue(b) - driverValue(a) || a.id.localeCompare(b.id))[0];
     if (pick) place(pick, team, { reserve: true });
@@ -310,7 +320,8 @@ export const retainProbability = ({ desirability, beat, isProtected }) => {
   return clamp(r.base + r.tierSlope * (desirability - 0.5) + edge, r.min, r.max);
 };
 
-const retains = ({ stream, ...args }) => stream.chance(retainProbability(args));
+const retains = ({ stream, competing, ...args }) =>
+  stream.chance(Math.max(0, retainProbability(args) - (competing ? paddock.market.outsideInterest : 0)));
 
 /** Will a driver sign for a team of this desirability? (market.json signing, protected) */
 export const accepts = ({ driver, desirability, quantile, isProtected }) => {
@@ -320,7 +331,7 @@ export const accepts = ({ driver, desirability, quantile, isProtected }) => {
 };
 
 /** An invented driver, so no seat is ever left empty (a world past its data, a thin pool). */
-const inventDriver = (world, year, stream) => {
+export const inventDriver = (world, year, stream) => {
   const person = inventPerson(stream);
   const age = stream.int(20, 26);
   const careerRating = clamp(stream.normal(64, 5), 50, 80);
@@ -352,9 +363,22 @@ export const openAiMarket = (career, { nextReal = null, profiles = {} } = {}) =>
     if (!preview.drivers[driver.id]) preview.drivers[driver.id] = { ...driver, teamId: null, contract: null, status: "free" };
   });
   const locked = userLocked(career);
+  // Drivers explicitly released by the principal can negotiate with rivals.
+  const outgoing = new Set(career.market.leaving || []);
+  const home = preview.teams[career.teamId];
+  if (home && outgoing.size) {
+    home.drivers = home.drivers.filter(id => !outgoing.has(id));
+    if (outgoing.has(home.reserve)) home.reserve = null;
+    for (const id of outgoing) {
+      const d = preview.drivers[id];
+      if (d?.teamId === home.id) Object.assign(d, { teamId: null, status: "free", contract: null });
+    }
+  }
+  if (career.mode === "free") Object.keys(career.paddock?.academy.members || {}).forEach(id => locked.add(id));
   const desirability = careerDesirability(career);
   fillRivalSeats({
     world: preview,
+    policies: career.paddock?.teams,
     previous: world,
     userId: career.teamId,
     locked,

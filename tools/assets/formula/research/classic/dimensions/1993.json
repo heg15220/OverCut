@@ -1,4 +1,18 @@
 {
+  "1993-mclaren-mp4-8": {
+    "sources": [
+      "https://www.ultimatecarpage.com/spec/348/McLaren-MP4-8-Ford.html",
+      "https://www.motorauthority.com/news/1114983_bernie-ecclestone-pays-5m-for-sennas-race-winning-mclaren-formula-1-car",
+      "https://www.formulapassion.it/motorsport/storia/f1-gp-monaco-1993-senna-re-di-monte-carlo-per-la-sesta-volta-carriera",
+      "https://en.wikipedia.org/wiki/McLaren_MP4/8",
+      "https://collectorscarworld.com/throwback-mclaren-mp-4-8-f1/"
+    ],
+    "spec": {"wheelbase":[2902,0],"trackFront":[1626,0],"trackRear":[1607,0]},
+    "nominal": {"width":[2000,0],"length":[4420,0],"height":[990,0]},
+    "traces": {"side":{"source":1,"src":"https://cimg0.ibsrv.net/ibimg/hgm/1024x576-1/100/652/1993-mclaren-cosworth-ford-mp4-8a-formula-1-race-car_100652112.jpg","frame":[1024,576],"grid":[1024,208],"hubs":[256,505,861,502],"nearMinusFar":[0,0],"frontPlate":[78,186,496],"rearPlate":[855,951,366],"tip":[78,531],"roll":[546,362],"tracks":[1626,1607],"spans":[1400,1000],"sections":[299,375],"diameters":[640,654],"retain":{"front":99,"rear":83,"topR":65,"roof":64}},"front":{"source":2,"src":"https://storage.googleapis.com/fp-media/1/2014/04/Ayrton-Senna-McLaren-GP-Monaco-1993.jpg","frame":[666,446],"grid":[666,335],"hubs":[69,609,-2,478],"frontPlate":[112,607],"rearPlate":[87,390],"tracks":[1626,1607],"scaleBase":2902,"retain":{"wingF":100,"wingR":145}}},
+    "note": "La ficha de Ultimatecarpage da una batalla de 2902 mm y vías de 1626 y 1607 mm. La fuente 3 da 2845 y vías de 1690 y 1615. Se conserva la primera combinación junto a los valores nominales de longitud y anchura. Las extensiones se estiman del perfil con perspectiva residual y la vía trasera está parcialmente oculta en la vista frontal.",
+    "photo": {"front":[855,99,1],"rear":[430,83,1],"topR":[970,65,1],"roof":[995,64,1],"wingF":[1440,100,2],"wingR":[1030,145,2]}
+  },
   "1993-benetton-b193": {
     "sources": ["https://en.wikipedia.org/wiki/Benetton_B193",
                 "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1993-michael-schumacher-benetton-b-benetton-01",

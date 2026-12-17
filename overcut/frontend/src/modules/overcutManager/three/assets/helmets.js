@@ -540,8 +540,8 @@ const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load, 
       figure.add(rig.reserveWheel);
     }
   }
-  // The 1976 seat predates the first supplied, non-HANS torso.
-  const body = bodyFor(year, manifest) || (year === 1976 ? bodyFor(1980, manifest) : null);
+  // The 1970s seats predate the first supplied, non-HANS torso.
+  const body = bodyFor(year, manifest) || (year >= 1976 && year < 1980 ? bodyFor(1980, manifest) : null);
   const placeTorso = () => {
     const t = PROC.torso;
     const mesh = new THREE.Mesh(torso(), suitMaterial(suit));

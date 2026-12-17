@@ -1,0 +1,2055 @@
+{
+  "metadata": {
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "train": 720,
+    "heldOut": 60,
+    "before": 6.29794,
+    "after": 2.91302,
+    "source": "5e051139aba552a94ffab911c57ec708924d19c4b6682f79e63135413a82ea59",
+    "adapter": "dddf8d230e0b5c492873c2648eaeb74395e70ad662952679ea662faea093af29"
+  },
+  "replies": {
+    "rumour": [
+      [
+        "De momento, {driver} está en la lista de {team}. Nadie ha dado el primer paso.",
+        "{driver} is on the {team} shortlist. No approach yet."
+      ],
+      [
+        "He oído el nombre de {driver} en {team}. No me consta ninguna llamada.",
+        "I've heard {driver} mentioned at {team}. I can't confirm a call."
+      ],
+      [
+        "En {team} valoran a {driver}. De ahí a negociar hay un trecho.",
+        "{team} are considering {driver}. That's a long way from negotiations."
+      ],
+      [
+        "Si preguntas por {driver}, en {team} solo están barajando opciones.",
+        "As for {driver}, {team} are still weighing up options."
+      ]
+    ],
+    "approach": [
+      [
+        "{team} ha preguntado si {driver} está disponible. Es una primera toma de contacto.",
+        "{team} asked if {driver} is available. That's an opening enquiry."
+      ],
+      [
+        "Ya ha habido contacto entre {team} y el entorno de {driver}. Aún están tanteando el terreno.",
+        "{team} have been in touch with the camp around {driver}. Still exploratory."
+      ],
+      [
+        "He podido confirmar una llamada de {team} por {driver}. Nada más por ahora.",
+        "I can confirm an enquiry from {team} about {driver}. That's all so far."
+      ],
+      [
+        "{team} quiere saber en qué condiciones podría contar con {driver}. De momento solo han preguntado.",
+        "{team} want to know what it would take to get {driver}. So far they've only asked."
+      ]
+    ],
+    "talks": [
+      [
+        "{driver} ya negocia con {team} para {next}. Falta la firma.",
+        "{driver} is negotiating with {team} for {next}. Nothing signed yet."
+      ],
+      [
+        "Las conversaciones entre {team} y {driver} van en serio. Siguen discutiendo las condiciones de {next}.",
+        "{team} and {driver} are in serious talks. Terms for {next} are still being discussed."
+      ],
+      [
+        "{team} y {driver} están negociando el contrato de {next}. Todavía puede caerse.",
+        "{team} and {driver} are negotiating a deal for {next}. It could still fall through."
+      ],
+      [
+        "Ya hablan de cifras para {next}. Ni {team} ni {driver} han cerrado el acuerdo.",
+        "They're discussing numbers for {next}. Neither {team} nor {driver} has sealed the deal."
+      ]
+    ],
+    "dropped": [
+      [
+        "La opción de {driver} se ha enfriado en {team}.",
+        "The {driver} option has gone cold at {team}."
+      ],
+      [
+        "{team} ya no sigue adelante con {driver}.",
+        "{team} are no longer pursuing {driver}."
+      ],
+      [
+        "Podemos tachar ese movimiento. {driver} y {team} han dejado de hablar de esa posibilidad.",
+        "Cross that one off. {driver} and {team} are no longer pursuing that move."
+      ],
+      [
+        "Por ahora descarto la llegada de {driver} a {team}.",
+        "For now I'd rule out {driver} joining {team}."
+      ]
+    ],
+    "terms": [
+      [
+        "Si hablamos de {year}, el punto de partida sería {terms}.",
+        "For {year}, our starting point would be {terms}."
+      ],
+      [
+        "Estoy dispuesto a escucharos. Para {year} buscamos {terms}.",
+        "I'm ready to listen. For {year} we're looking for {terms}."
+      ],
+      [
+        "Puedo llevarle una propuesta para {year}. Hablamos de {terms}.",
+        "I can take a proposal for {year} back to my client. We're talking about {terms}."
+      ],
+      [
+        "Para sentarnos a negociar de cara a {year} contad con {terms}.",
+        "To get talks moving for {year}, allow for {terms}."
+      ]
+    ],
+    "protected": [
+      [
+        "En estas condiciones no vamos a estudiar un cambio de equipo.",
+        "We're not considering a move on these terms."
+      ],
+      [
+        "Gracias por el interés. Ahora mismo no hay opción de abrir esa negociación.",
+        "Thanks for the interest. We can't open those talks right now."
+      ],
+      [
+        "Prefiero ser claro. No hay margen para ese fichaje.",
+        "I'll be direct. There's no scope for that transfer."
+      ],
+      [
+        "No sería honesto pediros una oferta. Ese cambio no es viable ahora.",
+        "It wouldn't be fair to ask for a bid. That move isn't viable right now."
+      ]
+    ],
+    "unwilling": [
+      [
+        "El proyecto no encaja con lo que buscamos ahora.",
+        "The project doesn't fit what we want right now."
+      ],
+      [
+        "Agradezco la llamada. En este momento tenemos otras prioridades.",
+        "I appreciate the call. We have other priorities at the moment."
+      ],
+      [
+        "No quisiera haceros perder el tiempo. No nos interesa abrir conversaciones.",
+        "I don't want to waste your time. We're not looking to open talks."
+      ],
+      [
+        "Entiendo lo que ofrecéis, pero no es el paso que queremos dar.",
+        "I see what you're offering, but it's not the step we're looking for."
+      ]
+    ],
+    "alternative": [
+      [
+        "Para aceptar ese papel pediríamos {salary} al año durante {duration}.",
+        "We'd want {salary} a year for {duration} to take that role."
+      ],
+      [
+        "Podemos discutir ese rol si mantenéis {duration} y llegáis a {salary} por temporada.",
+        "We can discuss that role if you keep the term at {duration} and reach {salary} per season."
+      ],
+      [
+        "Con {salary} anuales y un contrato de {duration}, sí lo estudiaría.",
+        "At {salary} a year on a {duration} deal, I'd consider it."
+      ],
+      [
+        "Hay margen para cambiar el estatus. Pensad en {salary} por año, durante {duration}.",
+        "There is room on status. Think {salary} per year for {duration}."
+      ]
+    ],
+    "fixed": [
+      [
+        "Ese papel no es negociable, ni con una subida de sueldo.",
+        "That role is out of the question, even with a raise."
+      ],
+      [
+        "No podemos ceder en el estatus. Hablemos de otra cosa.",
+        "We can't give ground on status. Let's discuss something else."
+      ],
+      [
+        "Por mucho que ajustéis las cifras, ese rol no encaja.",
+        "Whatever you do with the numbers, that role doesn't work."
+      ],
+      [
+        "El problema es el puesto que ofrecéis. El dinero no lo resuelve.",
+        "The issue is the position on offer. Money won't fix it."
+      ]
+    ],
+    "accepted": [
+      [
+        "Las condiciones nos encajan. Queda la firma.",
+        "The terms work for us. We still need the signature."
+      ],
+      [
+        "De acuerdo con esas cifras. Pasadnos el contrato para firmar.",
+        "We're happy with those numbers. Send the contract over for signature."
+      ],
+      [
+        "Por nuestra parte hay acuerdo. Falta formalizarlo.",
+        "We've agreed in principle. We still need to make it official."
+      ],
+      [
+        "Sí, aceptamos la propuesta. Vamos a por la firma.",
+        "Yes, we accept the offer. Let's get it signed."
+      ]
+    ],
+    "counter": [
+      [
+        "Así no llegamos, pero con {terms} podemos avanzar.",
+        "We're not there yet, but we can move forward on {terms}."
+      ],
+      [
+        "Os propongo un ajuste. ¿Qué os parece {terms}?",
+        "Let me suggest an adjustment. How about {terms}?"
+      ],
+      [
+        "No estamos tan lejos. Probad con {terms}.",
+        "We're not so far apart. Try {terms}."
+      ],
+      [
+        "He revisado la oferta. Nuestra contraoferta es {terms}.",
+        "I've reviewed your offer. We're countering with {terms}."
+      ]
+    ],
+    "rejected": [
+      [
+        "Esa oferta se queda corta. Si podéis mejorarla, os escucho.",
+        "That bid falls short. If you can improve it, I'm listening."
+      ],
+      [
+        "No puedo aceptar esas condiciones. ¿Tenéis margen para revisarlas?",
+        "I can't accept those terms. Do you have room to revise them?"
+      ],
+      [
+        "Con eso no llegamos a un acuerdo. Dadle otra vuelta.",
+        "We can't agree to that. Take another look."
+      ],
+      [
+        "Necesito una propuesta mejor para seguir hablando.",
+        "I need a better proposal to keep talking."
+      ]
+    ],
+    "walked": [
+      [
+        "Hemos terminado. No habrá otra ronda.",
+        "We're done. There won't be another round."
+      ],
+      [
+        "Ya hemos hablado suficiente. Damos por cerrada la negociación.",
+        "We've talked enough. Negotiations are closed."
+      ],
+      [
+        "No hemos encontrado un punto de acuerdo. Lo dejamos aquí.",
+        "We haven't found common ground. Let's leave it there."
+      ],
+      [
+        "Retiramos la propuesta y cerramos las conversaciones.",
+        "We're withdrawing the proposal and ending the talks."
+      ]
+    ],
+    "signed": [
+      [
+        "{driver} ha firmado con {team}{seat} hasta {until}.",
+        "{driver} has signed with {team}{seat} through {until}."
+      ],
+      [
+        "Ya es oficial. {team} contará con {driver}{seat} hasta {until}.",
+        "It's official. {team} have secured {driver}{seat} through {until}."
+      ],
+      [
+        "Contrato cerrado. {driver} se compromete con {team}{seat} hasta {until}.",
+        "Deal done. {driver} has committed to {team}{seat} through {until}."
+      ],
+      [
+        "La firma está hecha. {driver} estará en {team}{seat} hasta {until}.",
+        "The contract is signed. {driver} will be at {team}{seat} through {until}."
+      ]
+    ],
+    "renew": [
+      [
+        "{driver} seguirá en {team}{seat} hasta {until}.",
+        "{driver} is staying at {team}{seat} through {until}."
+      ],
+      [
+        "Renovación confirmada. {driver} continúa con {team}{seat} hasta {until}.",
+        "Extension confirmed. {driver} stays with {team}{seat} through {until}."
+      ],
+      [
+        "{team} y {driver} han renovado el contrato{seat} hasta {until}.",
+        "{team} and {driver} have extended the contract{seat} through {until}."
+      ],
+      [
+        "{driver} ha renovado con {team}{seat} hasta {until}.",
+        "{driver} has renewed with {team}{seat} through {until}."
+      ]
+    ],
+    "report": [
+      [
+        "He terminado de evaluar a {driver}. Nivel actual de {rating} y potencial de {ceiling}.",
+        "I've finished assessing {driver}. Current rating {rating}, potential {ceiling}."
+      ],
+      [
+        "Ya tienes el informe de {driver}. Hoy le doy un {rating}. Puede llegar a {ceiling}.",
+        "The report on {driver} is in. I'd give a {rating} today, with room to reach {ceiling}."
+      ],
+      [
+        "Mi valoración de {driver} es {rating}. Estimo su techo en {ceiling}.",
+        "I rate {driver} at {rating}. I'd put the ceiling at {ceiling}."
+      ],
+      [
+        "Cierro el seguimiento de {driver} con un {rating} y un techo estimado de {ceiling}.",
+        "I'm closing the assessment of {driver} at {rating} with an estimated ceiling of {ceiling}."
+      ]
+    ],
+    "enrolled": [
+      [
+        "{driver} empieza a trabajar en {focus} con la academia.",
+        "{driver} starts work on {focus} with the academy."
+      ],
+      [
+        "Hemos incorporado a {driver}. El primer objetivo es mejorar en {focus}.",
+        "We've brought in {driver}. The first goal is to improve {focus}."
+      ],
+      [
+        "Ya está en marcha el plan de {focus} para {driver}.",
+        "The {focus} programme for {driver} is underway."
+      ],
+      [
+        "Damos la bienvenida a {driver}. Vamos a centrarnos en {focus}.",
+        "Welcome to {driver}. We'll focus on {focus}."
+      ]
+    ],
+    "ready": [
+      [
+        "Ya tenemos la primera evaluación de {driver} en {focus}.",
+        "We have the first assessment of {driver} in {focus}."
+      ],
+      [
+        "Hemos revisado el progreso de {driver} en {focus}.",
+        "We've reviewed how {driver} is progressing in {focus}."
+      ],
+      [
+        "Primer balance de la academia para {driver}. Hemos trabajado en {focus}.",
+        "First academy review for {driver}. We've worked on {focus}."
+      ],
+      [
+        "El primer bloque de {focus} de {driver} ya tiene informe.",
+        "The first training block for {driver} in {focus} has been assessed."
+      ]
+    ],
+    "failed": [
+      [
+        "{part} no ha superado la validación.",
+        "{part} failed validation."
+      ],
+      [
+        "Hemos detectado problemas al validar el diseño de {part}.",
+        "We've hit problems validating the design for {part}."
+      ],
+      [
+        "Hay que revisar el diseño de {part}. No ha pasado la prueba.",
+        "The design for {part} needs another look. It failed the test."
+      ],
+      [
+        "La validación de {part} ha fallado. No contéis con esa mejora.",
+        "Validation failed for {part}. Don't count on that upgrade."
+      ]
+    ],
+    "completed": [
+      [
+        "{part} ha superado la fase de diseño.",
+        "{part} cleared the design stage."
+      ],
+      [
+        "Ya tenemos validado el diseño de {part}.",
+        "The design for {part} is validated."
+      ],
+      [
+        "El diseño de {part} ha pasado las pruebas.",
+        "The design for {part} passed testing."
+      ],
+      [
+        "Podemos dar por bueno el diseño de {part}.",
+        "We can sign off the design for {part}."
+      ]
+    ],
+    "design": [
+      [
+        "Autorizado el diseño de {part} por {cost}. Plazo de {rounds} GP.",
+        "Design approved for {part} at {cost}. Lead time is {rounds} GP."
+      ],
+      [
+        "Luz verde para {part}. Presupuesto de {cost} y previsión de {rounds} GP.",
+        "Green light for {part}. Budget {cost}, expected in {rounds} GP."
+      ],
+      [
+        "Empezamos a diseñar {part}. Costará {cost} y llevará {rounds} GP.",
+        "Starting work on {part}. It'll cost {cost} and take {rounds} GP."
+      ],
+      [
+        "Reservamos {cost} para el diseño de {part}. Calculamos {rounds} GP.",
+        "We've allocated {cost} to the design for {part}. We expect {rounds} GP."
+      ]
+    ],
+    "factory": [
+      [
+        "Yo concentraría el próximo esfuerzo en {area}.",
+        "I'd focus the next push on {area}."
+      ],
+      [
+        "Mi prioridad para el siguiente paquete sería {area}.",
+        "My priority for the next package would be {area}."
+      ],
+      [
+        "Si hay que escoger un área, me quedo con {area}.",
+        "If we need to pick one area, I'd go with {area}."
+      ],
+      [
+        "La recomendación de ingeniería es centrarnos en {area}.",
+        "Engineering recommends focusing on {area}."
+      ]
+    ],
+    "rival": [
+      [
+        "En {team} están centrados en {area}.",
+        "{team} are focusing on {area}."
+      ],
+      [
+        "La prioridad de {team} ahora es mejorar en {area}.",
+        "The priority at {team} right now is improving {area}."
+      ],
+      [
+        "Todo apunta a que {team} está apostando por {area}.",
+        "It looks like {team} are investing in {area}."
+      ],
+      [
+        "El trabajo de {team} se concentra en {area}.",
+        "Work at {team} is concentrated on {area}."
+      ]
+    ],
+    "quota": [
+      [
+        "Quedan {runs} ensayos en túnel y {items} geometrías CFD este periodo.",
+        "We have {runs} tunnel runs and {items} CFD geometries left this period."
+      ],
+      [
+        "El saldo del periodo es de {runs} ensayos y {items} geometrías CFD.",
+        "The balance for this period is {runs} runs and {items} CFD geometries."
+      ],
+      [
+        "Para lo que resta del periodo hay margen para {runs} ensayos y {items} geometrías CFD.",
+        "For the rest of this period there's room for {runs} runs and {items} CFD geometries."
+      ],
+      [
+        "La asignación disponible se queda en {runs} ensayos y {items} geometrías CFD.",
+        "The remaining allocation is {runs} runs and {items} CFD geometries."
+      ]
+    ],
+    "open": [
+      [
+        "Este año no hay reparto de ensayos por posición.",
+        "There is no position-based testing allowance this year."
+      ],
+      [
+        "La clasificación no determina el tiempo de túnel esta temporada.",
+        "The standings don't determine tunnel time this season."
+      ],
+      [
+        "En este reglamento el puesto en el campeonato no limita los ensayos.",
+        "Under these rules the championship position doesn't limit testing."
+      ],
+      [
+        "El reparto por posición no se aplica esta temporada.",
+        "Position-based allocation doesn't apply this season."
+      ]
+    ],
+    "kept": [
+      [
+        "Habéis cumplido lo prometido con mi papel en el equipo. Lo valoro.",
+        "You kept your word on my role in the team. I appreciate it."
+      ],
+      [
+        "Se ha respetado el acuerdo sobre mi puesto. Gracias.",
+        "You've honoured the agreement on my position. Thank you."
+      ],
+      [
+        "Me dijisteis que cambiaría mi papel y habéis cumplido.",
+        "You told me my role would change and you delivered."
+      ],
+      [
+        "Habéis sido fieles a vuestra palabra. Eso me da confianza.",
+        "You've been true to your word. That builds trust."
+      ]
+    ],
+    "broken": [
+      [
+        "Me prometisteis un cambio de estatus y no llegó. Eso pesa.",
+        "You promised a change in status and it never came. That matters."
+      ],
+      [
+        "Contaba con vuestra palabra sobre mi puesto. Me habéis decepcionado.",
+        "I took your word on my role. You've let me down."
+      ],
+      [
+        "El compromiso sobre mi papel ha quedado en nada. Lo recordaré.",
+        "That commitment on my role came to nothing. I'll remember it."
+      ],
+      [
+        "Me cuesta confiar después de lo que pasó con mi puesto.",
+        "It's hard to trust you after what happened with my role."
+      ]
+    ],
+    "promise": [
+      [
+        "De acuerdo. Espero que cumpláis con el cambio de estatus antes del cierre del año.",
+        "All right. I expect the change of status by the end of the year."
+      ],
+      [
+        "Me quedo con vuestra palabra. Revisaremos mi puesto al final de la temporada.",
+        "I'll take your word for it. We'll check my role at the end of the season."
+      ],
+      [
+        "Cuento con dejar de ser el segundo piloto esta temporada.",
+        "I'm counting on no longer being second driver this season."
+      ],
+      [
+        "Hemos quedado en que cambiará mi papel antes de acabar el campeonato.",
+        "We've agreed my role will change before the championship ends."
+      ]
+    ],
+    "concern": [
+      [
+        "Quiero saber qué tengo que hacer para competir en igualdad.",
+        "I want to know what it takes to compete on equal terms."
+      ],
+      [
+        "Me gustaría que revisáramos mi papel de segundo piloto.",
+        "I'd like us to review my number two role."
+      ],
+      [
+        "Necesito saber si hay margen para cambiar mi estatus.",
+        "I need to know if there's room for my status to change."
+      ],
+      [
+        "¿Podemos hablar de mi puesto? Quiero las mismas oportunidades.",
+        "Can we talk about my role? I want the same opportunities."
+      ]
+    ],
+    "debrief": [
+      [
+        "Hablemos de cómo ha ido el último fin de semana.",
+        "Let's talk about how the last weekend went."
+      ],
+      [
+        "Quiero repasar la última carrera contigo.",
+        "I'd like to go through the last race with you."
+      ],
+      [
+        "Ya hemos podido analizar lo que pasó en pista.",
+        "We've had a chance to look at what happened on track."
+      ],
+      [
+        "Tengo delante el resultado del último gran premio.",
+        "I've got the result of the last Grand Prix in front of me."
+      ]
+    ]
+  },
+  "weights": {
+    "rumour": {
+      "sport": [
+        -0.1669,
+        0.5629,
+        0.0412,
+        -0.4371
+      ],
+      "stability": [
+        0.1781,
+        0.4472,
+        -0.0726,
+        -0.5528
+      ],
+      "status": [
+        0.17,
+        0.3978,
+        0.0344,
+        -0.6022
+      ],
+      "familiar": [
+        0.3327,
+        0.2263,
+        0.1082,
+        -0.6673
+      ],
+      "tense": [
+        0.1759,
+        0.2179,
+        0.3031,
+        -0.6969
+      ],
+      "deadline": [
+        -0.5669,
+        0.4331,
+        0.3189,
+        -0.1851
+      ],
+      "contest": [
+        0.0321,
+        -0.2626,
+        0.6153,
+        -0.3847
+      ],
+      "repeat": [
+        -0.2356,
+        0.488,
+        -0.512,
+        0.2596
+      ]
+    },
+    "approach": {
+      "sport": [
+        0.6124,
+        0.0754,
+        -0.3876,
+        -0.3001
+      ],
+      "stability": [
+        0.0407,
+        0.3409,
+        -0.6591,
+        0.2776
+      ],
+      "status": [
+        -0.1602,
+        0.1459,
+        -0.4928,
+        0.5072
+      ],
+      "familiar": [
+        0.5913,
+        -0.4087,
+        -0.0223,
+        -0.1603
+      ],
+      "tense": [
+        -0.4648,
+        -0.0774,
+        0.5352,
+        0.007
+      ],
+      "deadline": [
+        -0.1152,
+        0.2134,
+        0.4509,
+        -0.5491
+      ],
+      "contest": [
+        0.3567,
+        -0.5184,
+        0.4816,
+        -0.32
+      ],
+      "repeat": [
+        -0.1872,
+        0.5456,
+        -0.4544,
+        0.0959
+      ]
+    },
+    "talks": {
+      "sport": [
+        0.4077,
+        0.3359,
+        -0.1513,
+        -0.5923
+      ],
+      "stability": [
+        0.0899,
+        0.4771,
+        -0.0441,
+        -0.5229
+      ],
+      "status": [
+        0.5962,
+        0.0193,
+        -0.2117,
+        -0.4038
+      ],
+      "familiar": [
+        0.4481,
+        -0.0974,
+        0.2011,
+        -0.5519
+      ],
+      "tense": [
+        -0.5105,
+        -0.034,
+        0.4895,
+        0.0551
+      ],
+      "deadline": [
+        -0.578,
+        0.0682,
+        0.0878,
+        0.422
+      ],
+      "contest": [
+        0.5939,
+        -0.4061,
+        -0.0578,
+        -0.1301
+      ],
+      "repeat": [
+        -0.5793,
+        0.4207,
+        0.2786,
+        -0.12
+      ]
+    },
+    "dropped": {
+      "sport": [
+        0.4466,
+        -0.2213,
+        0.3282,
+        -0.5534
+      ],
+      "stability": [
+        -0.3667,
+        -0.217,
+        0.6333,
+        -0.0497
+      ],
+      "status": [
+        -0.3407,
+        -0.1333,
+        0.6593,
+        -0.1853
+      ],
+      "familiar": [
+        -0.4414,
+        0.5586,
+        -0.1535,
+        0.0363
+      ],
+      "tense": [
+        0.6156,
+        -0.1817,
+        -0.0495,
+        -0.3844
+      ],
+      "deadline": [
+        0.2628,
+        -0.6168,
+        -0.0292,
+        0.3832
+      ],
+      "contest": [
+        0.4597,
+        0.1919,
+        -0.5403,
+        -0.1112
+      ],
+      "repeat": [
+        -0.598,
+        0.3252,
+        -0.1292,
+        0.402
+      ]
+    },
+    "terms": {
+      "sport": [
+        -0.1484,
+        0.2547,
+        -0.5532,
+        0.4468
+      ],
+      "stability": [
+        -0.2544,
+        0.5456,
+        -0.4544,
+        0.1631
+      ],
+      "status": [
+        -0.207,
+        -0.1594,
+        0.6832,
+        -0.3168
+      ],
+      "familiar": [
+        0.5735,
+        -0.3555,
+        -0.4265,
+        0.2084
+      ],
+      "tense": [
+        -0.1813,
+        0.2496,
+        -0.5342,
+        0.4658
+      ],
+      "deadline": [
+        0.3827,
+        -0.5139,
+        -0.3548,
+        0.4861
+      ],
+      "contest": [
+        0.5022,
+        -0.1602,
+        -0.4978,
+        0.1558
+      ],
+      "repeat": [
+        0.2851,
+        -0.4277,
+        0.5713,
+        -0.4287
+      ]
+    },
+    "protected": {
+      "sport": [
+        -0.5159,
+        -0.437,
+        0.4841,
+        0.4689
+      ],
+      "stability": [
+        0.1922,
+        -0.2167,
+        0.5122,
+        -0.4878
+      ],
+      "status": [
+        -0.3456,
+        -0.1231,
+        0.6544,
+        -0.1857
+      ],
+      "familiar": [
+        -0.4794,
+        0.5206,
+        0.029,
+        -0.0702
+      ],
+      "tense": [
+        -0.4556,
+        0.0642,
+        0.5444,
+        -0.1529
+      ],
+      "deadline": [
+        0.6607,
+        -0.0828,
+        -0.3393,
+        -0.2385
+      ],
+      "contest": [
+        0.5145,
+        0.2003,
+        -0.4855,
+        -0.2293
+      ],
+      "repeat": [
+        -0.2878,
+        0.7031,
+        -0.1226,
+        -0.2928
+      ]
+    },
+    "unwilling": {
+      "sport": [
+        0.5541,
+        -0.4459,
+        0.2067,
+        -0.3149
+      ],
+      "stability": [
+        0.4136,
+        -0.5864,
+        0.317,
+        -0.1441
+      ],
+      "status": [
+        0.5393,
+        -0.4607,
+        -0.1617,
+        0.083
+      ],
+      "familiar": [
+        0.1194,
+        -0.293,
+        0.5868,
+        -0.4132
+      ],
+      "tense": [
+        0.5417,
+        -0.4407,
+        0.3572,
+        -0.4583
+      ],
+      "deadline": [
+        0.61,
+        -0.2258,
+        -0.39,
+        0.0058
+      ],
+      "contest": [
+        0.1779,
+        -0.5608,
+        0.4392,
+        -0.0564
+      ],
+      "repeat": [
+        0.3607,
+        -0.6393,
+        0.3286,
+        -0.0499
+      ]
+    },
+    "alternative": {
+      "sport": [
+        0.3309,
+        -0.5968,
+        -0.1372,
+        0.4032
+      ],
+      "stability": [
+        0.3066,
+        -0.4867,
+        -0.3332,
+        0.5133
+      ],
+      "status": [
+        0.4007,
+        0.0797,
+        -0.5993,
+        0.1189
+      ],
+      "familiar": [
+        0.0492,
+        0.1401,
+        -0.5947,
+        0.4053
+      ],
+      "tense": [
+        0.113,
+        0.2592,
+        -0.6861,
+        0.3139
+      ],
+      "deadline": [
+        0.3654,
+        0.1388,
+        -0.6346,
+        0.1304
+      ],
+      "contest": [
+        0.5209,
+        -0.4017,
+        -0.4791,
+        0.3599
+      ],
+      "repeat": [
+        0.301,
+        0.4891,
+        -0.2791,
+        -0.5109
+      ]
+    },
+    "fixed": {
+      "sport": [
+        -0.3603,
+        0.3975,
+        -0.5186,
+        0.4814
+      ],
+      "stability": [
+        -0.67,
+        0.2774,
+        0.0625,
+        0.33
+      ],
+      "status": [
+        -0.429,
+        0.0374,
+        -0.1794,
+        0.571
+      ],
+      "familiar": [
+        -0.4994,
+        0.5006,
+        -0.4845,
+        0.4834
+      ],
+      "tense": [
+        -0.5148,
+        0.2322,
+        -0.2026,
+        0.4852
+      ],
+      "deadline": [
+        -0.0228,
+        0.0396,
+        0.4916,
+        -0.5084
+      ],
+      "contest": [
+        -0.567,
+        0.3405,
+        0.433,
+        -0.2065
+      ],
+      "repeat": [
+        -0.4333,
+        0.1966,
+        -0.33,
+        0.5667
+      ]
+    },
+    "accepted": {
+      "sport": [
+        0.5033,
+        -0.4967,
+        -0.2797,
+        0.2731
+      ],
+      "stability": [
+        0.6248,
+        -0.099,
+        -0.3752,
+        -0.1506
+      ],
+      "status": [
+        0.4585,
+        -0.5415,
+        -0.0071,
+        0.0901
+      ],
+      "familiar": [
+        0.6728,
+        -0.321,
+        -0.3272,
+        -0.0245
+      ],
+      "tense": [
+        0.3832,
+        -0.6168,
+        0.0928,
+        0.1408
+      ],
+      "deadline": [
+        0.4065,
+        -0.5935,
+        0.2186,
+        -0.0317
+      ],
+      "contest": [
+        -0.0493,
+        -0.6309,
+        0.3111,
+        0.3691
+      ],
+      "repeat": [
+        0.5921,
+        -0.4079,
+        0.0031,
+        -0.1873
+      ]
+    },
+    "counter": {
+      "sport": [
+        0.2346,
+        -0.5589,
+        0.4411,
+        -0.1167
+      ],
+      "stability": [
+        0.5471,
+        0.2095,
+        -0.4529,
+        -0.3038
+      ],
+      "status": [
+        0.6621,
+        -0.3379,
+        -0.1198,
+        -0.2044
+      ],
+      "familiar": [
+        0.5641,
+        -0.4359,
+        0.2173,
+        -0.3454
+      ],
+      "tense": [
+        0.6285,
+        -0.3715,
+        0.0712,
+        -0.3282
+      ],
+      "deadline": [
+        0.5482,
+        -0.4518,
+        0.2144,
+        -0.3109
+      ],
+      "contest": [
+        0.5525,
+        -0.4475,
+        0.1341,
+        -0.239
+      ],
+      "repeat": [
+        0.4708,
+        -0.4984,
+        0.5016,
+        -0.474
+      ]
+    },
+    "rejected": {
+      "sport": [
+        0.2781,
+        0.4929,
+        -0.264,
+        -0.5071
+      ],
+      "stability": [
+        0.5185,
+        0.2414,
+        -0.4815,
+        -0.2784
+      ],
+      "status": [
+        0.2751,
+        0.3166,
+        0.0916,
+        -0.6834
+      ],
+      "familiar": [
+        -0.4484,
+        0.5516,
+        -0.2498,
+        0.1466
+      ],
+      "tense": [
+        -0.442,
+        0.558,
+        -0.1433,
+        0.0273
+      ],
+      "deadline": [
+        -0.4276,
+        0.5724,
+        -0.0903,
+        -0.0546
+      ],
+      "contest": [
+        0.1177,
+        0.4097,
+        0.0628,
+        -0.5903
+      ],
+      "repeat": [
+        -0.139,
+        0.0194,
+        -0.4402,
+        0.5598
+      ]
+    },
+    "walked": {
+      "sport": [
+        0.6546,
+        -0.0089,
+        -0.3003,
+        -0.3454
+      ],
+      "stability": [
+        -0.1136,
+        -0.1611,
+        0.6374,
+        -0.3626
+      ],
+      "status": [
+        -0.5546,
+        0.4454,
+        0.2135,
+        -0.1044
+      ],
+      "familiar": [
+        -0.1322,
+        -0.2769,
+        0.7046,
+        -0.2954
+      ],
+      "tense": [
+        -0.1759,
+        -0.4032,
+        0.5968,
+        -0.0176
+      ],
+      "deadline": [
+        0.4847,
+        -0.5153,
+        0.2463,
+        -0.2157
+      ],
+      "contest": [
+        0.5481,
+        -0.4519,
+        -0.221,
+        0.1248
+      ],
+      "repeat": [
+        -0.0263,
+        -0.4397,
+        0.5603,
+        -0.0943
+      ]
+    },
+    "signed": {
+      "sport": [
+        0.1426,
+        0.292,
+        0.2734,
+        -0.708
+      ],
+      "stability": [
+        0.3861,
+        -0.6139,
+        0.0007,
+        0.2272
+      ],
+      "status": [
+        0.1992,
+        -0.5284,
+        -0.1425,
+        0.4716
+      ],
+      "familiar": [
+        0.2507,
+        -0.4509,
+        -0.3488,
+        0.5491
+      ],
+      "tense": [
+        -0.317,
+        -0.0161,
+        -0.3335,
+        0.6665
+      ],
+      "deadline": [
+        0.5388,
+        -0.3907,
+        0.3132,
+        -0.4612
+      ],
+      "contest": [
+        0.4625,
+        0.2183,
+        -0.1432,
+        -0.5375
+      ],
+      "repeat": [
+        -0.187,
+        -0.1757,
+        -0.3187,
+        0.6813
+      ]
+    },
+    "renew": {
+      "sport": [
+        -0.5875,
+        0.1176,
+        0.0573,
+        0.4125
+      ],
+      "stability": [
+        -0.1946,
+        -0.1177,
+        0.6562,
+        -0.3438
+      ],
+      "status": [
+        -0.2526,
+        -0.1397,
+        -0.3038,
+        0.6962
+      ],
+      "familiar": [
+        -0.6324,
+        0.3009,
+        -0.0361,
+        0.3676
+      ],
+      "tense": [
+        0.1378,
+        0.4457,
+        -0.0292,
+        -0.5543
+      ],
+      "deadline": [
+        -0.1581,
+        -0.2334,
+        -0.3043,
+        0.6957
+      ],
+      "contest": [
+        0.3307,
+        0.1169,
+        -0.6693,
+        0.2218
+      ],
+      "repeat": [
+        0.4421,
+        0.0543,
+        0.0615,
+        -0.5579
+      ]
+    },
+    "report": {
+      "sport": [
+        -0.3566,
+        -0.1742,
+        -0.1126,
+        0.6434
+      ],
+      "stability": [
+        -0.1134,
+        0.5406,
+        0.0322,
+        -0.4594
+      ],
+      "status": [
+        -0.2096,
+        -0.3706,
+        -0.0492,
+        0.6294
+      ],
+      "familiar": [
+        -0.3042,
+        -0.1057,
+        -0.2859,
+        0.6958
+      ],
+      "tense": [
+        -0.5952,
+        0.169,
+        0.0215,
+        0.4048
+      ],
+      "deadline": [
+        -0.1611,
+        0.5409,
+        -0.4591,
+        0.0793
+      ],
+      "contest": [
+        -0.0087,
+        0.0175,
+        -0.5044,
+        0.4956
+      ],
+      "repeat": [
+        0.0968,
+        -0.0852,
+        -0.5058,
+        0.4942
+      ]
+    },
+    "enrolled": {
+      "sport": [
+        0.3192,
+        0.3478,
+        -0.0148,
+        -0.6522
+      ],
+      "stability": [
+        -0.722,
+        0.2067,
+        0.2374,
+        0.278
+      ],
+      "status": [
+        -0.2383,
+        -0.4342,
+        0.5658,
+        0.1066
+      ],
+      "familiar": [
+        0.5297,
+        0.1384,
+        -0.1977,
+        -0.4703
+      ],
+      "tense": [
+        -0.3463,
+        0.5965,
+        -0.4035,
+        0.1533
+      ],
+      "deadline": [
+        0.2981,
+        0.4956,
+        -0.5044,
+        -0.2894
+      ],
+      "contest": [
+        -0.5517,
+        0.4483,
+        0.3174,
+        -0.2139
+      ],
+      "repeat": [
+        0.4271,
+        0.0088,
+        -0.5729,
+        0.137
+      ]
+    },
+    "ready": {
+      "sport": [
+        0.5563,
+        -0.0772,
+        -0.4437,
+        -0.0353
+      ],
+      "stability": [
+        -0.1096,
+        0.5291,
+        0.0515,
+        -0.4709
+      ],
+      "status": [
+        0.0135,
+        0.5507,
+        -0.115,
+        -0.4493
+      ],
+      "familiar": [
+        -0.1788,
+        0.3862,
+        0.3963,
+        -0.6037
+      ],
+      "tense": [
+        -0.238,
+        0.6591,
+        -0.3409,
+        -0.0801
+      ],
+      "deadline": [
+        -0.1455,
+        0.4446,
+        0.2562,
+        -0.5554
+      ],
+      "contest": [
+        0.5029,
+        0.072,
+        -0.0778,
+        -0.4971
+      ],
+      "repeat": [
+        -0.0491,
+        0.6141,
+        -0.1791,
+        -0.3859
+      ]
+    },
+    "failed": {
+      "sport": [
+        -0.1857,
+        0.6524,
+        -0.3476,
+        -0.119
+      ],
+      "stability": [
+        -0.6204,
+        0.2016,
+        0.0393,
+        0.3796
+      ],
+      "status": [
+        0.4951,
+        0.0249,
+        -0.5049,
+        -0.015
+      ],
+      "familiar": [
+        -0.4134,
+        0.5866,
+        -0.0379,
+        -0.1352
+      ],
+      "tense": [
+        -0.5582,
+        0.0777,
+        0.0387,
+        0.4418
+      ],
+      "deadline": [
+        0.1453,
+        -0.1083,
+        -0.5185,
+        0.4815
+      ],
+      "contest": [
+        0.0952,
+        0.3645,
+        -0.6355,
+        0.1757
+      ],
+      "repeat": [
+        -0.1865,
+        -0.5981,
+        0.3828,
+        0.4019
+      ]
+    },
+    "completed": {
+      "sport": [
+        0.5979,
+        -0.0266,
+        -0.4021,
+        -0.1693
+      ],
+      "stability": [
+        0.5157,
+        -0.0614,
+        0.03,
+        -0.4843
+      ],
+      "status": [
+        -0.5319,
+        0.4681,
+        0.2575,
+        -0.1938
+      ],
+      "familiar": [
+        0.3612,
+        0.1258,
+        0.1518,
+        -0.6388
+      ],
+      "tense": [
+        -0.4504,
+        0.085,
+        0.5496,
+        -0.1842
+      ],
+      "deadline": [
+        0.4648,
+        0.1255,
+        -0.5352,
+        -0.0551
+      ],
+      "contest": [
+        -0.548,
+        0.452,
+        -0.3012,
+        0.3971
+      ],
+      "repeat": [
+        -0.5822,
+        0.3146,
+        -0.1501,
+        0.4178
+      ]
+    },
+    "design": {
+      "sport": [
+        -0.3135,
+        -0.0554,
+        -0.3155,
+        0.6845
+      ],
+      "stability": [
+        -0.0789,
+        -0.0825,
+        -0.4193,
+        0.5807
+      ],
+      "status": [
+        -0.1963,
+        0.1096,
+        -0.4567,
+        0.5433
+      ],
+      "familiar": [
+        0.16,
+        0.2531,
+        -0.7066,
+        0.2934
+      ],
+      "tense": [
+        -0.3824,
+        0.6176,
+        -0.3542,
+        0.119
+      ],
+      "deadline": [
+        0.4455,
+        0.2501,
+        -0.5545,
+        -0.1412
+      ],
+      "contest": [
+        -0.402,
+        -0.0126,
+        -0.1834,
+        0.598
+      ],
+      "repeat": [
+        -0.2257,
+        0.6618,
+        -0.3382,
+        -0.0978
+      ]
+    },
+    "factory": {
+      "sport": [
+        0.2087,
+        -0.1043,
+        0.4478,
+        -0.5522
+      ],
+      "stability": [
+        0.3927,
+        -0.6073,
+        0.1777,
+        0.0369
+      ],
+      "status": [
+        0.5689,
+        -0.0429,
+        -0.4311,
+        -0.0948
+      ],
+      "familiar": [
+        0.358,
+        0.1045,
+        0.1795,
+        -0.642
+      ],
+      "tense": [
+        0.56,
+        -0.2886,
+        0.1686,
+        -0.44
+      ],
+      "deadline": [
+        0.7343,
+        -0.2657,
+        -0.2144,
+        -0.2542
+      ],
+      "contest": [
+        0.5466,
+        -0.3218,
+        0.2286,
+        -0.4534
+      ],
+      "repeat": [
+        0.5617,
+        -0.2084,
+        -0.4383,
+        0.0851
+      ]
+    },
+    "rival": {
+      "sport": [
+        -0.1583,
+        0.5088,
+        0.081,
+        -0.4315
+      ],
+      "stability": [
+        0.1038,
+        0.4244,
+        -0.5756,
+        0.0473
+      ],
+      "status": [
+        -0.494,
+        0.506,
+        0.3761,
+        -0.3882
+      ],
+      "familiar": [
+        -0.5615,
+        0.4385,
+        0.2006,
+        -0.0776
+      ],
+      "tense": [
+        -0.5374,
+        0.3647,
+        0.4626,
+        -0.29
+      ],
+      "deadline": [
+        -0.6574,
+        0.3426,
+        -0.0231,
+        0.3379
+      ],
+      "contest": [
+        -0.189,
+        0.603,
+        -0.0169,
+        -0.397
+      ],
+      "repeat": [
+        -0.1163,
+        0.6958,
+        -0.2753,
+        -0.3042
+      ]
+    },
+    "quota": {
+      "sport": [
+        0.6036,
+        0.0313,
+        -0.3964,
+        -0.2384
+      ],
+      "stability": [
+        0.6775,
+        -0.3023,
+        -0.0527,
+        -0.3225
+      ],
+      "status": [
+        0.5575,
+        -0.4425,
+        0.1656,
+        -0.2807
+      ],
+      "familiar": [
+        -0.6442,
+        0.2751,
+        0.3558,
+        0.0132
+      ],
+      "tense": [
+        0.7006,
+        -0.2465,
+        -0.2994,
+        -0.1547
+      ],
+      "deadline": [
+        0.4819,
+        -0.5181,
+        -0.2698,
+        0.306
+      ],
+      "contest": [
+        -0.0398,
+        -0.5222,
+        0.0843,
+        0.4778
+      ],
+      "repeat": [
+        0.5892,
+        -0.0266,
+        -0.4108,
+        -0.1519
+      ]
+    },
+    "open": {
+      "sport": [
+        -0.4587,
+        0.5413,
+        0.0541,
+        -0.1367
+      ],
+      "stability": [
+        -0.1303,
+        0.3423,
+        0.394,
+        -0.606
+      ],
+      "status": [
+        -0.6092,
+        0.3908,
+        0.2449,
+        -0.0265
+      ],
+      "familiar": [
+        -0.1564,
+        0.63,
+        -0.1037,
+        -0.37
+      ],
+      "tense": [
+        -0.0669,
+        0.4909,
+        0.0851,
+        -0.5091
+      ],
+      "deadline": [
+        -0.3584,
+        0.3824,
+        -0.512,
+        0.488
+      ],
+      "contest": [
+        -0.6393,
+        0.3607,
+        0.2226,
+        0.056
+      ],
+      "repeat": [
+        0.6002,
+        0.0142,
+        -0.3998,
+        -0.2147
+      ]
+    },
+    "kept": {
+      "sport": [
+        0.3723,
+        -0.1949,
+        -0.5887,
+        0.4113
+      ],
+      "stability": [
+        -0.0109,
+        -0.3694,
+        -0.2504,
+        0.6306
+      ],
+      "status": [
+        -0.3041,
+        -0.2626,
+        -0.1292,
+        0.6959
+      ],
+      "familiar": [
+        0.1702,
+        0.0687,
+        -0.6194,
+        0.3806
+      ],
+      "tense": [
+        0.1567,
+        -0.0392,
+        -0.5588,
+        0.4412
+      ],
+      "deadline": [
+        0.385,
+        -0.6103,
+        -0.1645,
+        0.3897
+      ],
+      "contest": [
+        0.1903,
+        -0.5788,
+        -0.0327,
+        0.4212
+      ],
+      "repeat": [
+        0.076,
+        0.2642,
+        -0.6701,
+        0.3299
+      ]
+    },
+    "broken": {
+      "sport": [
+        0.6154,
+        -0.3846,
+        -0.2781,
+        0.0473
+      ],
+      "stability": [
+        -0.5472,
+        0.4528,
+        0.0656,
+        0.0288
+      ],
+      "status": [
+        0.0161,
+        -0.5249,
+        0.0337,
+        0.4751
+      ],
+      "familiar": [
+        0.444,
+        -0.556,
+        0.15,
+        -0.0381
+      ],
+      "tense": [
+        -0.2723,
+        0.6787,
+        -0.3213,
+        -0.0852
+      ],
+      "deadline": [
+        0.0744,
+        0.5875,
+        -0.4125,
+        -0.2495
+      ],
+      "contest": [
+        0.4928,
+        -0.2908,
+        -0.5072,
+        0.3052
+      ],
+      "repeat": [
+        0.2728,
+        -0.5129,
+        0.4871,
+        -0.2469
+      ]
+    },
+    "promise": {
+      "sport": [
+        -0.4655,
+        -0.1278,
+        0.5345,
+        0.0588
+      ],
+      "stability": [
+        -0.4458,
+        -0.3023,
+        0.194,
+        0.5542
+      ],
+      "status": [
+        -0.2358,
+        -0.2559,
+        -0.2524,
+        0.7441
+      ],
+      "familiar": [
+        -0.1492,
+        -0.4812,
+        0.1117,
+        0.5188
+      ],
+      "tense": [
+        -0.4867,
+        -0.4963,
+        0.4794,
+        0.5037
+      ],
+      "deadline": [
+        -0.5946,
+        0.0106,
+        0.4054,
+        0.1787
+      ],
+      "contest": [
+        -0.4465,
+        -0.1046,
+        0.5535,
+        -0.0025
+      ],
+      "repeat": [
+        -0.0943,
+        -0.4208,
+        -0.0641,
+        0.5792
+      ]
+    },
+    "concern": {
+      "sport": [
+        0.7056,
+        -0.2078,
+        -0.2944,
+        -0.2033
+      ],
+      "stability": [
+        0.1375,
+        0.2547,
+        0.3039,
+        -0.6961
+      ],
+      "status": [
+        0.5173,
+        0.0848,
+        -0.4827,
+        -0.1195
+      ],
+      "familiar": [
+        -0.1151,
+        0.5626,
+        -0.0101,
+        -0.4374
+      ],
+      "tense": [
+        0.6304,
+        -0.2951,
+        -0.3696,
+        0.0342
+      ],
+      "deadline": [
+        0.3241,
+        0.3388,
+        -0.0017,
+        -0.6612
+      ],
+      "contest": [
+        0.6472,
+        0.0215,
+        -0.3528,
+        -0.3159
+      ],
+      "repeat": [
+        -0.15,
+        0.5231,
+        -0.4769,
+        0.1038
+      ]
+    },
+    "debrief": {
+      "sport": [
+        -0.0295,
+        0.4564,
+        -0.5436,
+        0.1167
+      ],
+      "stability": [
+        0.4181,
+        0.1772,
+        -0.5819,
+        -0.0134
+      ],
+      "status": [
+        -0.326,
+        0.4685,
+        -0.5315,
+        0.389
+      ],
+      "familiar": [
+        0.0252,
+        -0.0965,
+        0.5357,
+        -0.4643
+      ],
+      "tense": [
+        -0.5391,
+        0.0267,
+        0.4609,
+        0.0515
+      ],
+      "deadline": [
+        -0.6895,
+        0.2931,
+        0.3105,
+        0.086
+      ],
+      "contest": [
+        0.1705,
+        -0.2951,
+        -0.4377,
+        0.5623
+      ],
+      "repeat": [
+        0.3462,
+        -0.1756,
+        0.4147,
+        -0.5853
+      ]
+    }
+  }
+}

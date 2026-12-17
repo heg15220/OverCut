@@ -25,7 +25,8 @@ import { steerAt } from "../../components/raceClock";
 import { createReplayBuffer, recordReplay, replayPoseAt } from "../../components/replay/replayBuffer";
 import { createRaceSession } from "../worker/raceSession";
 import { fromQuickRace, snapshot, stepOnce } from "./index";
-import { roadLockDegOf, steerFor, steerSnapshotAt, steeringEraOf, steeringSetup, viewSteerFallback } from "./steering";
+import { laneCurvature, roadLockDegOf, steerFor, steerSnapshotAt, steeringEraOf, steeringSetup, viewSteerFallback } from "./steering";
+import { LANE } from "./lateral";
 import { weekend } from "./simTestKit";
 import { weekendRaceArgs } from "../career";
 
@@ -107,6 +108,16 @@ describe("race-steering.json (RNF-07, SRS §6)", () => {
 
 describe("the steering model (RF-SIM-02)", () => {
   const setup = steeringSetup(2024, "monza", 3.6);
+
+  it("RF-SIM-07 / RF-3D-05: steers into the move and unwinds as lateral speed comes down", () => {
+    const dt = 0.25;
+    expect(laneCurvature(setup, 60, 6, dt)).toBeCloseTo(6 / 3600, 10);
+    expect(laneCurvature(setup, 60, -6, dt)).toBeCloseTo(-6 / 3600, 10);
+    expect(laneCurvature(setup, 60, 0, dt)).toBe(0);
+    expect(laneCurvature(setup, 0, 6, dt)).toBe(0);
+    const floor = setup.wheelbase / dt;
+    expect(laneCurvature(setup, floor / 2, 6, dt)).toBeCloseTo(laneCurvature(setup, floor, 6, dt) / 2, 10);
+  });
 
   it("is zero on a straight, Ackermann at walking pace, the era's ratio on the wheel, inside the lock", () => {
     expect(steerFor(setup, 0, 80)).toEqual({ steerRoad: 0, steerWheel: 0 });
@@ -214,6 +225,35 @@ describe("steering on real circuits (RF-SIM-01, RF-SIM-02, RF-3D-05)", () => {
 });
 
 describe("the snapshot contract and determinism (RF-SIM-15, RNF-05)", () => {
+  it("RF-SIM-07 / RF-3D-04/05: attack, defence and recovery follow actual acceleration even on a straight", () => {
+    const state = stepRaceOf({ seed: "lane-steer", year: 2024, teamId: "ferrari", circuit: "monza" });
+    const sim = state._sim;
+    const track = sim.side.track;
+    sim.started = true;
+    sim.active[0] = 1;
+    sim.P[0] = (track.corners[9].to + track.corners[10].from) / 2;
+    sim.v[0] = 70;
+    sim.lat[0] = 1;
+    const angle = (lane, acc) => {
+      sim.latState[0] = lane;
+      sim.side.smooth.aL[0] = acc;
+      return snapshot(state)[0];
+    };
+    const rest = angle(LANE.RACING, 0);
+    for (const lane of [LANE.ATTACK_IN, LANE.ATTACK_OUT, LANE.COVER, LANE.DEFEND, LANE.SIDE_BY_SIDE, LANE.RACING]) {
+      for (const sign of [-1, 1]) {
+        const car = angle(lane, sign * 6);
+        expect(sign * (car.steerRoad - rest.steerRoad)).toBeGreaterThan(0);
+        expect(sign * (car.steerWheel - rest.steerWheel)).toBeGreaterThan(0);
+        expect(car.steerWheel).toBeCloseTo(car.steerRoad * sim.steer.ratio, 3);
+      }
+    }
+    expect(angle(LANE.PIT, 6).steerWheel).toBe(rest.steerWheel);
+    expect(angle(LANE.PIT_EXIT, 6).steerWheel).toBe(rest.steerWheel);
+    sim.incident[0] = "spin";
+    expect(angle(LANE.DEFEND, 6).steerWheel).toBe(angle(LANE.DEFEND, 0).steerWheel);
+  });
+
   it("same seed, same steering, step by step; the cars in a corner steer to its side", () => {
     const a = stepRaceOf({ seed: "steer-det", year: 2024, teamId: "ferrari", circuit: "monza" });
     const b = stepRaceOf({ seed: "steer-det", year: 2024, teamId: "ferrari", circuit: "monza" });

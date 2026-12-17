@@ -26,6 +26,10 @@ def bodywork(d):
 
 
 def draw(b,part,d,c,l,alternate):
+    if d.id in ('2007-mclaren-mp4-22','2021-mercedes-f1-w12'):
+        from showcase_pair import paint
+        if paint(b,part,d,c,l,alternate):
+            return True
     if 1998<=d.year<=2009 and part=='mirror':
         from mirrors98 import artwork
         return artwork(b,d,c)

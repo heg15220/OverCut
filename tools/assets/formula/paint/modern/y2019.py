@@ -5,12 +5,14 @@ from paint.modern.enstone import works
 from paint.modern.faenza import chrome
 from paint.modern.grove_19 import transitional
 from paint.modern.haas_19 import rich
+from paint.modern.sf90 import sf90
 from paint.modern.silverstone import pink
 from paint.modern.woking import papaya
 from paint.modern.trim import trim
 
 
 PAINTERS = {
+    'ferrari': sf90,
     'renault': works,
     'racing-point': pink,
     'mclaren': papaya,

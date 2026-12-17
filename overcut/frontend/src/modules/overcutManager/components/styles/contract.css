@@ -1,0 +1,141 @@
+/* RF-STF-04. Isolate the light stationery from the manager's dark surfaces. */
+@font-face {
+  font-family: "OC Caveat";
+  font-weight:600;
+  font-display:swap;
+  src:url("./caveat/files/caveat-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OC Caveat";
+  font-weight:600;
+  font-display:swap;
+  src:url("./caveat/files/caveat-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range:U+0100-024F,U+1E00-1EFF;
+}
+.mn-root .oc-paper {
+  --ink:#0a2141;
+  --rule:#192b4730;
+  color:var(--ink);
+  background:linear-gradient(112deg,#fffdf5,#f5f2e7 65%,#efebdc);
+  box-shadow:0 12px 40px #01081144,0 3px 0 #c4bca7,0 5px 0 #e4dcc6;
+  overflow-wrap:anywhere;
+  border-radius:4px;
+  min-width:0;
+  width:100%;
+  container-type:inline-size;
+  text-align:left;
+  font-variant-numeric:tabular-nums;
+}
+.oc-paper__head,.oc-paper__head > span,.oc-paper__foot,.oc-paper__parties,.oc-paper__endorse {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.oc-paper__head {
+  background:linear-gradient(111deg,#08182e 70%,#153354);
+  color:var(--oc-paper);
+  padding:13px 5%;
+  border-radius:4px 4px 0 0;
+  border-bottom:4px solid var(--oc-gold);
+}
+.oc-paper__head b {font:400 25px/1 var(--oc-heading);transform:skew(-8deg);}
+.oc-paper__head b span {color:var(--oc-gold);}
+.oc-paper__head > span,.oc-paper__foot,.oc-paper__signature small {
+  font-size:11px;
+  letter-spacing:.09em;
+  font-weight:750;
+  text-transform:uppercase;
+}
+.oc-paper__head > span {border-left:1px solid #fff4;padding-left:13px;gap:7px;}
+.oc-paper__head small {margin-left:auto;font:500 12px var(--mn-mono);color:#e6e9f4;}
+.oc-paper__content {
+  padding:4% 6% 3%;
+  background:repeating-linear-gradient(124deg,transparent 0 5px,#3c57700b 5px 6px) right bottom / 32% 100% no-repeat;
+}
+.oc-paper__parties {gap:16px;}
+.oc-paper__parties > div {flex:1;min-width:0;}
+.oc-paper__parties strong {font-weight:750;font-size:15px;display:flex;align-items:center;gap:7px;}
+.oc-paper__parties strong::before {content:"";width:20px;height:5px;flex-shrink:0;background:var(--club);transform:skew(-22deg);}
+.mn-root .oc-paper__parties h2 {
+  color:var(--ink);
+  font:400 clamp(27px,6cqw,42px)/1.14 var(--oc-heading);
+  text-transform:uppercase;
+  margin:4px 0 0;
+  letter-spacing:0;
+}
+.mn-root .oc-paper__intro {margin:14px 0;color:#253959;font:17px/1.35 Georgia,serif;}
+.oc-paper__clauses {margin:0;border-top:2px solid var(--ink);}
+.oc-paper__clauses > div {
+  padding:10px 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;
+  grid-template-columns:minmax(0, .95fr) minmax(0,1.3fr);
+  align-items:baseline;
+  gap:8px;
+  line-height:1.35;
+}
+.oc-paper__clauses dt {display:flex;gap:12px;color:#364862;font-size:14px;font-weight:550;}
+.oc-paper__clauses i {flex-shrink:0;white-space:nowrap;font:500 12px/1.6 var(--mn-mono);color:#606979;}
+.oc-paper__clauses dd {margin:0;text-align:right;font-size:15px;font-weight:750;}
+.oc-paper__endorse {justify-content:space-between;margin-top:16px;}
+.oc-paper__seal {
+  display:grid;
+  place-items:center;
+  align-content:center;
+  flex:0 0 84px;
+  height:84px;
+  border-radius:50%;
+  border:4px double currentColor;
+  transform:rotate(12deg);
+  color:#325479;
+  gap:3px;
+  font:700 11px/1 var(--mn-mono);
+  letter-spacing:1px;
+}
+.oc-paper__signature {width:64%;min-width:0;}
+.oc-paper__signature strong {
+  display:block;
+  padding:0 6px;
+  font:600 clamp(30px,7cqw,42px)/1.15 "OC Caveat",cursive;
+  transform:rotate(-3deg);
+  color:#13488b;
+}
+.oc-paper__signature small {display:block;border-top:1px solid #53667c;padding-top:7px;color:#43546b;}
+.oc-paper__foot {padding:12px 6%;border-top:1px dashed #17294455;color:#425675;gap:7px;}
+.oc-paper__foot i {height:13px;flex:1;background:repeating-linear-gradient(110deg,transparent 0 4px,#11264122 4px 6px);}
+.mn-root.mn-layer-root > dialog.oc-signing {
+  position:fixed;
+  margin:auto;
+  padding:0;
+  inset:0;
+  width:min(660px,96vw);
+  max-width:none;
+  max-height:94svh;
+  background:var(--oc-blue);
+  color:var(--oc-paper);
+  border:1px solid var(--oc-rule);
+  border-radius:14px;
+  overflow:hidden;
+}
+.mn-root .oc-signing[open] {display:flex;flex-direction:column;}
+.oc-signing::backdrop {background:#020a19db;backdrop-filter:blur(8px);}
+.oc-signing__scroll {overflow:auto;overscroll-behavior:contain;padding:clamp(10px,2vw,24px);}
+.mn-ib-choice[aria-haspopup="dialog"] {position:relative;padding-right:44px;}
+.mn-ib-choice[aria-haspopup="dialog"] > svg {position:absolute;top:14px;right:14px;color:var(--oc-gold);}
+.oc-signing__buttons {
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+  padding:14px 4%;border-top:1px solid var(--oc-rule);
+}
+.mn-root .oc-signing__buttons .mn-btn {border-radius:26px;min-height:44px;white-space:normal;clip-path:none;}
+@container (max-width:480px) {
+  .oc-paper__head > span {display:none;}
+  .oc-paper__foot,.oc-paper__signature small {font-size:10px;letter-spacing:.03em;}
+  .oc-paper__clauses dt {gap:6px;font-size:13px;}
+  .oc-paper__clauses dd {font-size:14px;}
+  .oc-paper__seal {flex-basis:68px;height:68px;font-size:9px;}
+  .oc-paper__content {padding:18px 5%;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .oc-signing[open] .oc-paper {animation:oc-unfold .3s ease-out;}
+  @keyframes oc-unfold {from {transform:translateY(14px) rotate(-1deg);opacity:.2;}}
+}

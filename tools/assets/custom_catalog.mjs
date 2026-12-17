@@ -40,6 +40,15 @@ for (const r of rows(`SELECT r.circuit_layout_id id,r.circuit_id venue,r.year,r.
   layouts[r.id]={...r,years,gp:match?.[0]};
 }
 for (const r of Object.values(layouts)) r.ref = byCircuit[r.venue];
+// RF-3D-03. Historic careers are built synchronously. Keep just the packed
+// racing path, heights and pit lane here, leaving the 3D terrain lazy.
+const { atlasRace } = await import("../../overcut/frontend/src/modules/overcutManager/engine/atlasRace.js");
+const { loadSite } = await import("../../overcut/frontend/src/modules/overcutManager/components/atlas/atlasData.js");
+const { siteByLayout } = await import("../../overcut/frontend/src/modules/overcutManager/engine/atlasGrandPrix.js");
+const routes = {};
+for (const [layout, siteId] of Object.entries(siteByLayout)) {
+  if (layouts[layout]) routes[layout] = atlasRace(await loadSite(siteId));
+}
 // Madrid has no pre-2025 sketch. Project the cached bacinger/f1-circuits centreline to local metres.
 const { encodePath } = await import("../../overcut/frontend/src/modules/overcutManager/engine/atlasPath.js");
 const geo = new URL(".cache/geo/", import.meta.url);
@@ -67,5 +76,6 @@ for (const y of seasonPackYears()) {
   for (const e of pack.calendar) if (!layouts[e.layoutId]) throw Error(e.layoutId);
 }
 db.close();
+writeFileSync(new URL("atlasGrandPrixRoutes.json",data),JSON.stringify(routes)+"\n");
 writeFileSync(new URL("customCatalog.json",data),JSON.stringify({drivers,layouts,attribution})+"\n");
 console.log(Object.keys(drivers).length,Object.keys(layouts).length,Object.values(layouts).filter(r=>!r.ref).map(r=>r.id));

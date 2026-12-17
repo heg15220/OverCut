@@ -24,23 +24,65 @@ def car(key):
 
 
 class Collection(unittest.TestCase):
+    def test_mp422_open_wing(self):
+        key = '2007-mclaren-mp4-22'
+        d = car(key)
+        self.assertNotIn('bridge-wing', d.art['special'])
+        self.assertNotIn('bridgeStations', d.form)
+        spec = load(HERE / 'research' / 'wing98' / '2007.json')[key]
+        self.assertNotIn('bridge', spec)
+        self.assertTrue(spec['arch'])  # The two curved nose stays remain.
+        self.assertEqual(len(spec['split']), 1)
+        self.assertEqual(len(spec['slots']), 2)
+
     def test_inventory(self):
         new = set(selection(['all']))
         original = {key for key, row in INDEX.items() if row['existing']}
         entries = {key for key, row in INDEX.items() if row['entered']}
-        self.assertEqual(len(entries), 531)
-        self.assertEqual(len(original), 153)
-        self.assertEqual(len(new & entries), 378)
+        self.assertEqual(len(entries), 863)
+        self.assertEqual(len(original), 155)
+        self.assertEqual(len(new & entries), 708)
+        self.assertEqual({k for k in new if INDEX[k].get('replacement')},
+                         {'1993-mclaren-mp4-8', '2019-ferrari-sf90'})
         self.assertEqual(new - entries, set(SECONDARY))
         self.assertFalse(original & new)
-        self.assertEqual(new, set(files()))
-        self.assertEqual({INDEX[k]['year'] for k in entries}, set(range(1988, 2027)))
+        early = set(selection(list(map(str, range(1976, 1988)))))
+        self.assertEqual(new - early, set(files()))
+        self.assertEqual({INDEX[k]['year'] for k in entries}, set(range(1976, 2027)))
         active = primaries()
         pair = lambda k: (INDEX[k]['year'], INDEX[k]['teamRef'])
         self.assertTrue(active <= entries)
         self.assertEqual(Counter(map(pair, active)), Counter(set(map(pair, entries))))
 
-    def test_studio_pilots_for_non_playable_seasons(self):
+    def test_heritage_panels_and_tandem(self):
+        from heritage import PANEL
+
+        early = selection(list(map(str, range(1976, 1988))))
+        self.assertEqual(Counter(INDEX[k]['year'] for k in early), {
+            1976: 29, 1977: 32, 1978: 37, 1979: 39, 1980: 24, 1981: 27,
+            1982: 32, 1983: 26, 1984: 22, 1985: 22, 1986: 18, 1987: 20,
+        })
+        self.assertEqual(set(PANEL), {INDEX[k]['chassisId'] for k in early if INDEX[k]['year'] in (1976, 1986)})
+        for key in early:
+            with self.subTest(key=key):
+                d = car(key)
+                self.assertTrue(d.art['sources'])
+                self.assertEqual(len(d.wheels), 6 if key in ('1976-tyrrell-p34', '1977-tyrrell-p34') else 4)
+                self.assertLess(d.form['headY'], d.wb)
+                self.assertGreater(d.rimZ - .041, .520, 'seat stations must be strictly ascending')
+                for (x, y, z), w, r in d.wheels.values():
+                    self.assertAlmostEqual(z, r)
+                    self.assertGreater(w, 0)
+                    self.assertLessEqual(y, d.wb)
+        for key in ('1976-tyrrell-p34', '1977-tyrrell-p34'):
+            tandem = car(key)
+            for side in 'lr':
+                front, middle, rear = [tandem.wheels['wheel_' + axle + side] for axle in 'fmr']
+                self.assertAlmostEqual(front[0][1] - middle[0][1], .460)
+                self.assertEqual(front[1:], middle[1:])
+                self.assertLess(front[2], rear[2])
+
+    def test_studio_pilots_for_2015_and_2017(self):
         entries = load(HERE/'research'/'modern'/'qa-pilots.json')
         self.assertEqual(set(entries), set(selection(['2015', '2017'])))
         for key, entry in entries.items():
@@ -72,7 +114,7 @@ class Collection(unittest.TestCase):
                     self.assertGreater(half, 0)
 
     def test_one_construction_rule_per_year(self):
-        for year in range(1988, 2027):
+        for year in range(1976, 2027):
             for table, columns in [('rows', 'columns'), ('wheels', 'wheelColumns')]:
                 rows = [r for r in ENVELOPES[table] if r[0] <= year <= r[1]]
                 self.assertEqual(len(rows), 1, (table, year))
@@ -158,7 +200,8 @@ class Collection(unittest.TestCase):
         from halo import fit, profile, profiles
 
         keys = selection([str(n) for n in range(2018, 2027)])
-        self.assertEqual(len(keys), 61)
+        self.assertEqual(len(keys), 62)
+        self.assertIn('2019-ferrari-sf90', keys)
         self.assertEqual(set(keys), {k for n in range(2018, 2027) for k in profiles(n)})
         signatures = set()
         for key in keys:

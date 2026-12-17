@@ -224,6 +224,9 @@ def layers(d,part,r,s,half):
     # These are construction targets. The 5–15 mm probe is a modelling
     # check, not an assertion that the later slot rule applied in 1998.
     gaps=np.array([.0094+.0016*smooth((abs(x)-.137)/.215) for x,*_ in previous])
+    if 'slots' in r:
+        inside,outside=r['slots']
+        gaps=np.array([.001*mix(inside,outside,smooth((abs(x)-.14)/.19)) for x,*_ in previous])
     for j in range(n):
         fitted,clear=stacked_blade(previous,[p[j] for p in plan],not j,gaps,
                                   main_skin=[row[first:] for row in main] if not j else None)
@@ -248,6 +251,38 @@ def camber(column,t,curve=.034):
     return (x,y-t*c,z+h*t-4*curve*c*t*(1.-t))
 
 
+def flap_fence(d,part,s,leaves,rail):
+    """Swept fence on the outboard ends of the MP4-22 red flaps.
+
+    Both halves seat in the foil mid-surface. Leave the slot open under
+    the fence, joining only the strip over the rear edge of the first flap.
+    """
+    a,b,c=(s*.001*v for v in rail)
+    lines=[]
+    for (x0,x1),leaf,trace in zip(((a,b),(b,c)),leaves,(
+        ((.19,.001),(.42,.007),(.75,.018),(.98,.024)),
+        ((.116,.016),(.285,.024),(.65,.033),(.932,.03),(.996,.016)))):
+        for u,h in trace:
+            x=mix(x0,x1,u)
+            p=sample(leaf,[x])[0]
+            _,y,z=camber(p,u,.031)
+            lines.append([(x+s*dx,y,z+dz) for dx,dz in
+                          ((-.0017,0.),(.0017,0.),(.0014,h),(-.0014,h),(-.0017,0.))])
+    part.grid('second',lines,flip=s<0,smooth=False,wrap=True)
+    part.poly('second',lines[0][:-1],flip=s>0)
+    part.poly('second',lines[-1][:-1],flip=s<0)
+    if not d.lod:
+        part.hose('raw',[row[2] for row in lines],.00145,5)
+        # Thin adjuster over the slot, at the break in the Vodafone script.
+        first=sample(leaves[0],[s*.274])[0]
+        second=sample(leaves[1],[s*.274])[0]
+        pin=[camber(first,t,.031) for t in (.72,.932)]
+        pin.extend(camber(second,t,.031) for t in (.14,.32))
+        pin[1]=(*pin[1][:2],pin[1][2]+.0045)
+        pin[2]=(*pin[2][:2],pin[2][2]+.0035)
+        part.hose('alloy',pin,.00185,6)
+
+
 def braces(d,part,r,s,cols,leaves):
     """Thin metal bridges between each pair of curved surfaces, with an
     optional inboard pitch adjuster. Keep the fittings off the printed face.
@@ -265,6 +300,8 @@ def braces(d,part,r,s,cols,leaves):
             band=[camber(c,u,q) for c,u,q in (
                 (a,.856,curve),(a,.978,curve),(b,.214,.031),(b,.032,.031))]
             part.slab('carbon',[(x-.00145,y,z) for _,y,z in band],(.0029,0.,0.),flip=True)
+    if 'flapFence' in r:
+        flap_fence(d,part,s,leaves,r['flapFence'])
     if 'adjust' in r:
         x=s*r['adjust']*.001
         lower=leaves[-2] if len(leaves)>1 else cols

@@ -834,6 +834,23 @@
       ],
       "profile": "Los pontones blancos del C38 son cortos y compactos detrás de los tres pequeños elementos de entrada. Contrasta el volumen del capó con los laterales recogidos. Tres guías en la esquina del piso y panel inferior separado."
     },
+    "2019-ferrari-sf90": {
+      "view": {
+        "side": "e3a8f56cdf23c2ec",
+        "frontal": "73760b4578511c2d",
+        "approach": "aa17d6c3364729d8",
+        "plan": "8aaa264a083a6062",
+        "rear": "78a7c7f41673dd5a"
+      },
+      "technical": [
+        "https://www.racefans.net/2019/02/19/ferrari-sf90-technical-analysis/",
+        "https://www.racecar-engineering.com/articles/f1-ferrari-sf90-launch/"
+      ],
+      "comparison": [
+        "2018-ferrari"
+      ],
+      "profile": "Boca alta transversal y fina sobre su larguero rojo, seguida de pantalla plegada de Lenovo y túnel hacia el suelo. La comparación con el SF71H es documental, mediante las fotos del artículo de Racecar Engineering. No se emplearon mallas."
+    },
     "2019-haas-vf-19": {
       "view": {
         "side": "e5db9f65cbd1de42",

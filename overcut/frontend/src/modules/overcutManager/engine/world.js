@@ -292,7 +292,9 @@ export const buildManagerWorld = ({ bootstrap, reference: rawReference, year, se
  * enough, and the real names who are about to arrive.
  */
 export const addMarketPool = ({ world, bootstrap, reference, year, seed }) => {
-  const taken = new Set(Object.values(world.drivers).map((driver) => driver.name));
+  // The bootstrap may omit a pack's Jr. suffix. Never offer the same driver
+  // to a scout as a free agent when he is already on the grid.
+  const taken = new Set(Object.values(world.drivers).flatMap(d => [d.name, d.name.replace(/ Jr\.?$/, "")]));
   const profiles = Object.values(bootstrap.driverProfiles || {});
 
   const veterans = profiles
@@ -324,6 +326,7 @@ export const addMarketPool = ({ world, bootstrap, reference, year, seed }) => {
     const stream = substream(seed, "junior", year, profile.name);
     const rating = seasonDriverRating({ careerRating: profile.rating, seasonsRaced: 0, age, stream });
     const driver = makeDriver({ name: profile.name, rating, careerRating: profile.rating, age, nat: reference.drivers[profile.name]?.[0] || null, status: "junior", year, seed });
+    driver.debutYear = profile.firstYear;
     world.drivers[driver.id] = driver;
   });
 

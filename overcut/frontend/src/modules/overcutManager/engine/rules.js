@@ -244,7 +244,7 @@ const resolve = (eraOrYear) => {
     parcFerme: Boolean(regs.parcFerme),
     budgetCap: regs.budgetCap ?? null,
     strategy: {
-      minStops: regs.refuelling ? 1 : 0,
+      minStops: regs.refuelling && !balance.strategy.optionalRefuelling.some(({ from, to }) => year >= from && year <= to) ? 1 : 0,
       maxStops: byYear(balance.strategy.maxStops, year).value,
       twoCompoundPenalty: balance.strategy.twoCompoundPenalty,
       refuelNoStopCost: balance.strategy.refuelNoStopCost,
@@ -392,9 +392,9 @@ export const drsTimeline = (rules, { laps, zones = 1, wetness = [], neutralised 
   let previous = null;
   let restartLap = 0;
   for (let lap = 1; lap <= laps; lap += 1) {
-    restartLaps.forEach((at) => {
+    for (const at of restartLaps) {
       if (at < lap) restartLap = Math.max(restartLap, at);
-    });
+    }
     const status = drsStatus(rules, { lap, zones, sprint, restartLap, wetness: wetness[lap] ?? 0, neutralised: neutralised[lap] ?? null });
     const event = drsControlEvent(previous, status, lap);
     if (event) events.push(event);

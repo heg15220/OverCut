@@ -177,11 +177,23 @@ export const steeredCurvatureAt = (setup, track, P, lat, v) => {
 };
 
 /**
+ * RF-SIM-07 / RF-3D-05: the extra curvature of a lane change. The solver's signed acceleration
+ * excludes the sweep of the racing line and reverses as the car straightens in its new lane.
+ * a = v²κ. Below one wheelbase per step, fade the correction to zero at rest instead of
+ * dividing by a vanishing speed in a queue. The circuit curvature still applies in full.
+ */
+export const laneCurvature = (setup, v, acceleration, dt) => {
+  if (!acceleration || !(v > 0) || !(dt > 0)) return 0;
+  const floor = setup.wheelbase / dt;
+  return v >= floor ? acceleration / (v * v) : (acceleration * v) / (floor * floor * floor);
+};
+
+/**
  * The snapshot fields of a car on the road at distance share `P`, `lat` metres off the line, speed `v`:
  * { steerRoad, steerWheel } rounded to 1e-4 rad (RNF-05: byte-identical output for the same race).
  */
-export const steerSnapshotAt = (setup, track, P, lat, v, incident = null) => {
-  const out = steerFor(setup, steeredCurvatureAt(setup, track, P, lat, v), v, incident);
+export const steerSnapshotAt = (setup, track, P, lat, v, incident = null, laneKappa = 0) => {
+  const out = steerFor(setup, steeredCurvatureAt(setup, track, P, lat, v) + laneKappa, v, incident);
   return { steerRoad: round(out.steerRoad) || 0, steerWheel: round(out.steerWheel) || 0 };
 };
 

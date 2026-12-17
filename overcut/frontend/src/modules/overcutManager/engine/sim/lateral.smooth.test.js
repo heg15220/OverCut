@@ -8,6 +8,7 @@ import physicsData from "../../data/balance/race-physics.json";
 import { fromQuickRace, stepOnce } from "./index";
 import { packContext, weekend } from "./simTestKit";
 import { fightMetricsSetup, fightMetricsStep, fightMetricsSummary } from "./fightMetrics";
+import { laneBoundary } from "./lateral";
 
 const F = physicsData.duel.tactics.features;
 const LIMITS = physicsData.lateral.smooth.limits;
@@ -51,6 +52,25 @@ const withinLimits = (label, out) => {
   expect(out.jerkP95).toBeLessThanOrEqual(LIMITS.jerkP95);
   expect(out.alongsideReversalsPerSec).toBeLessThanOrEqual(LIMITS.alongsideReversalsPerSec);
 };
+
+describe("RF-SIM-07 / RF-3D-03: shared space in a fight", () => {
+  it("divides a contested gap without chasing the previous position of the other car", () => {
+    // Both want the centre. Independent clamps to the previous +/- 3 m let both aim at 0.
+    const gap = 2.4;
+    const mid = laneBoundary(-3, 3, 0, 0, gap);
+    expect(mid - gap / 2).toBeCloseTo(-1.2);
+    expect(mid + gap / 2).toBeCloseTo(1.2);
+    // The racing line sweeps under both cars. Their boundary stays fixed on the road.
+    expect(laneBoundary(-5, 1, -2, -2, gap)).toBeCloseTo(mid - 2);
+  });
+
+  it("protects the occupied lane and shares a squeeze equally even on the opposite side", () => {
+    expect(laneBoundary(-4, 2, 4, 2, 2)).toBe(1);
+    expect(laneBoundary(-2, 4, -2, -4, 2)).toBe(-1);
+    expect(laneBoundary(-1, 0.5, 2, 1, 2)).toBe(-0.25);
+    expect(laneBoundary(-0.5, 1, -1, -2, 2)).toBe(0.25);
+  });
+});
 
 describe("Smooth fights (OVERTAKE-AI §5.4.3, lateral.smooth)", () => {
   let context;

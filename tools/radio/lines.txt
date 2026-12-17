@@ -1,0 +1,153 @@
+# Training-time situation prompts. Replies are original, in English and Spanish.
+[impact] There was a hit. Check the car for damage.
+That was a hit! Can you check the car?|¡Qué golpe! ¿Podéis revisar el coche?
+I felt that one through the wheel. Check the steering.|Lo he sentido en el volante. Revisad la dirección.
+Contact. Give me a second to see how it feels.|Ha habido contacto. Dadme un segundo para ver cómo va.
+Did you see that? That really shook me.|¿Lo habéis visto? Menudo susto.
+[out] I crashed, the car is out of the race.
+That's it. I'm out. Sorry, guys.|Se acabó. Estoy fuera. Lo siento, chicos.
+I've crashed. Give me a moment.|He tenido un accidente. Dadme un momento.
+That's our race over. I can't believe it.|Se nos ha acabado la carrera. No me lo puedo creer.
+I wanted to bring this one home for you. I'm gutted.|Quería llegar a meta por vosotros. Estoy destrozado.
+[pass] Yes, got past! Keep pushing, build a gap.
+Yes! I'm through. What's the gap ahead?|¡Sí! Ya está. ¿A cuánto tengo al siguiente?
+Got past. I'll try to break away now.|Ya he pasado. Voy a intentar abrir hueco.
+That was close! I can breathe now.|¡Qué justo! Ahora puedo respirar.
+Yes! That move felt good!|¡Vamos! ¡Qué bien me ha salido esa!
+I'm ahead. Let me find my rhythm.|Estoy delante. Dejadme coger el ritmo.
+I'm through! How many laps left?|¡He pasado! ¿Cuántas vueltas quedan?
+[defence] Still ahead, defending under pressure from behind.
+Still ahead. Keep giving me the gap behind.|Sigo delante. Seguid cantándome la distancia por detrás.
+Held on! That was very close.|¡He aguantado! Ha faltado poquísimo.
+That's one attack covered. I need a clean exit now.|He tapado el hueco. Ahora necesito salir bien.
+Still ahead. Let me concentrate for a bit.|Sigo delante. Dejadme concentrarme un rato.
+I'm defending. How's our pace compared to theirs?|Estoy defendiendo. ¿Qué ritmo llevan respecto a nosotros?
+[lost] Got passed. Need to fight back, close the gap.
+I've lost the position. I'll try to stay close.|He perdido la posición. Intentaré pegarme.
+Ah, that hurts. What's their pace?|Uf, esa duele. ¿Qué ritmo llevan?
+They're through. Let me get back at them.|Me han pasado. Dejadme intentar devolvérsela.
+[pit] Copy the box call, pit this lap.
+Copy. Coming in this lap.|Recibido. Entro esta vuelta.
+Box, understood. Be ready for me.|Boxes, entendido. Estad listos.
+Coming in. Where do we come out in traffic?|Voy para dentro. ¿Salimos con tráfico?
+Okay, box. I need a good stop here.|Vale, entro. Necesito una buena parada.
+[advice] Pit window, question about the strategy and tyres.
+How much do we gain if we stop now?|¿Cuánto ganamos si paramos ahora?
+Copy. What's the traffic like after the stop?|Recibido. ¿Qué tráfico tendremos después de parar?
+How long would that set have to last?|¿Cuánto tendría que aguantar ese juego?
+[stop] Pit stop done, need tyre grip.
+Stop done. Give me a lap to feel the balance.|Parada hecha. Dadme una vuelta para ver el equilibrio.
+Okay, what's our target pace now?|Vale, ¿qué ritmo buscamos ahora?
+Right, who are we racing after that stop?|Bien, ¿con quién luchamos después de la parada?
+[cancel] Cancel pit entry, stay out.
+Copy, staying out. How much longer?|Recibido, sigo en pista. ¿Cuánto más?
+Okay, no stop. I'll look after the tyres.|Vale, no paramos. Cuidaré las gomas.
+[strategy] Change of plan. Confirm the new strategy.
+Okay, new plan. Give me a target lap time.|Vale, cambio de plan. Dadme un tiempo objetivo.
+Understood. How does that change our window?|Entendido. ¿Cómo nos cambia la ventana?
+Copy the change. I'll see what I can do.|Cambio recibido. Voy a ver qué puedo hacer.
+Okay. Let me know if we have to adjust again.|De acuerdo. Avisadme si hay que volver a ajustar.
+[sc] Safety car deployed. Caution, stay alert.
+Copy, safety car. Are we changing the plan?|Recibido, coche de seguridad. ¿Cambiamos el plan?
+Safety car. I'll keep some heat in the tyres.|Coche de seguridad. Intentaré mantener calientes las gomas.
+Okay, safety car. What happened?|Vale, coche de seguridad. ¿Qué ha pasado?
+[vsc] Virtual safety car, watch the delta.
+Virtual safety car. I'm watching the delta.|Coche de seguridad virtual. Estoy pendiente del delta.
+Copy, virtual. Keep me posted on the restart.|Recibido, virtual. Avisadme cuando se vaya a reanudar.
+Virtual. Any change to the strategy?|Virtual. ¿Algún cambio de estrategia?
+[red] Red flag. Race stopped. Caution.
+Red flag, copy. Is everyone okay?|Bandera roja, recibido. ¿Están todos bien?
+Red flag. Do we know what's happened?|Bandera roja. ¿Sabemos qué ha pasado?
+Understood, red flag. Let me know what the plan is.|Entendido, roja. Decidme cuál es el plan.
+[yellow] Yellow flags on track, be careful.
+Copy the yellow. Where's the incident?|Recibida la amarilla. ¿Dónde está el incidente?
+Yellow, understood. Let me know when it's clear.|Amarilla, entendido. Avisadme cuando esté despejado.
+Okay, yellow. I'll be careful through there.|Vale, amarilla. Pasaré con cuidado por ahí.
+[green] Green flag, start pushing again.
+Green, copy. Back on it.|Verde, recibido. Vuelvo a apretar.
+Okay, green. Let's go!|Vale, verde. ¡Vamos!
+Green flag. Give me the gap behind.|Bandera verde. Decidme la diferencia por detrás.
+[rolling] Rolling restart behind the safety car.
+Rolling restart, copy. I'll watch the tyres.|Recibido, salida lanzada. Estaré pendiente de las gomas.
+Okay, behind the safety car. Keep me posted.|Vale, detrás del coche de seguridad. Mantenedme informado.
+[win] Yes! We won the race! Fantastic, thank you team!
+We won! What a car! Thank you, everyone!|¡Hemos ganado! ¡Qué coche! ¡Gracias a todos!
+Yes! First place! I'm shaking here!|¡Sí! ¡Primeros! ¡Estoy temblando!
+We did it! That win is for everyone back at the factory!|¡Lo conseguimos! ¡Esta victoria va por toda la fábrica!
+We won! I can't wait to see you all!|¡Ganamos! ¡Qué ganas de abrazaros a todos!
+[podium] We made the podium! Great job team.
+Yes! We're on the podium! What a race!|¡Sí! ¡Estamos en el podio! ¡Qué carrera!
+A podium! I'm so proud of this team.|¡Un podio! Qué orgulloso estoy de este equipo.
+That's a podium! I gave it everything today.|¡Eso es un podio! Hoy lo he dado todo.
+[surprise] Unexpected result, better than expected. Amazing job.
+Is that really where we finished? That's incredible!|¿De verdad hemos acabado ahí? ¡Es increíble!
+I didn't think we had that in the car. Great job!|No creía que el coche diera para tanto. ¡Gran trabajo!
+We beat our target! Thanks for believing in me.|¡Superamos las previsiones! Gracias por confiar en mí.
+[penalty] A penalty from the stewards. Frustration.
+A penalty? Can you explain that one to me?|¿Una sanción? ¿Me la podéis explicar?
+That's frustrating. What do I need to do now?|Qué rabia. ¿Qué tengo que hacer ahora?
+Penalty, understood. Keep me updated on the gaps.|Sanción, entendido. Mantenedme al tanto de las diferencias.
+Okay. Let's see what we can still salvage.|Vale. Vamos a ver qué podemos salvar.
+[rain] Rain on track, watch for water and grip.
+I'm getting rain here. How long will it last?|Aquí me está lloviendo. ¿Cuánto va a durar?
+Rain now. I'll feel for grip under braking.|Ya llueve. Voy a tantear el agarre en frenada.
+It's raining. Are we expecting more water?|Está lloviendo. ¿Esperamos más agua?
+Copy, rain. What's the plan for tyres?|Recibido, lluvia. ¿Cuál es el plan de neumáticos?
+[drying] Track drying out. Tyre grip changing.
+Feels drier now. How are the others doing?|La noto más seca. ¿Qué tal van los demás?
+The line's drying. Keep an eye on the tyres.|Se está secando la trazada. Vigilad las gomas.
+It's drying out. What's the crossover looking like?|Se está secando. ¿Cuándo compensa cambiar?
+[cliff] Tyres losing grip, degradation.
+I can feel the tyres going. How much longer?|Noto que se me van las gomas. ¿Cuánto más?
+Not much grip left. Let's look at our options.|Me queda poco agarre. Veamos qué opciones tenemos.
+[puncture] Puncture, tyre damage.
+Puncture! I'm losing grip.|¡Pinchazo! Pierdo agarre.
+I've got a puncture. Check the damage.|Tengo un pinchazo. Revisad los daños.
+[shockWin] Unexpected victory. Amazing, thank you everyone!
+We won! Who would have predicted that? What a team!|¡Ganamos! ¿Quién lo habría dicho? ¡Qué equipo!
+First! I never thought we'd win today. Thank you all!|¡Primeros! No me esperaba ganar hoy. ¡Gracias a todos!
+[shockPodium] Unexpected podium. Great job, what a surprise!
+A podium in this car! You guys are unbelievable!|¡Un podio con este coche! ¡Sois increíbles!
+Did we really get on the podium? What a day!|¿De verdad hemos subido al podio? ¡Qué día!
+[extend] Change the plan, stay out longer. Tyre management.
+Understood, longer stint. I'll save the tyres.|Entendido, alargamos. Voy a cuidar los neumáticos.
+Copy, extending. What's my target now?|Recibido, alargamos. ¿Cuál es mi objetivo ahora?
+[slower] Lost time in the pit stop, frustrating.
+That felt long. How much did we lose?|Se me ha hecho larga. ¿Cuánto hemos perdido?
+Ah, that stop hurt. Who am I racing now?|Uf, esa parada duele. ¿Con quién peleo ahora?
+[wetPass] Just passed in the rain. Grip is difficult.
+I'm through! That was tricky in the wet.|¡He pasado! Qué difícil con la pista mojada.
+Yes, got past! It's slippery out here.|¡Sí, ya estoy delante! Esto resbala mucho.
+[wornDefence] Tyres losing grip while defending under pressure.
+Held them off, but these tyres are going.|He aguantado, pero se me acaban las gomas.
+Still ahead! I haven't got much grip left.|¡Sigo delante! Me queda muy poco agarre.
+[attack] Attack now, push hard and close the gap.
+Copy, pushing now. Let me know if I'm gaining.|Recibido, aprieto ya. Decidme si estoy recortando.
+Okay, I'll give it everything. Keep me posted on the gap.|Vale, voy a darlo todo. Cantadme las diferencias.
+Understood. I'll go after them.|Entendido. Voy a por ellos.
+[save] Manage tyres and conserve grip.
+I'll look after the tyres. How much do I need to save?|Cuidaré las gomas. ¿Cuánto tengo que ahorrar?
+Copy, backing off a little. Give me the target.|Recibido, levanto un poco. Dadme el objetivo.
+[defendOrder] Defend position, watch behind.
+Copy. I'll cover the inside if I need to.|Recibido. Cubriré el interior si hace falta.
+Okay, I'll defend. Talk me through the gap behind.|Vale, voy a defender. Cantadme la distancia por detrás.
+[fuelSave] Save fuel. Lift and coast.
+Understood, saving fuel. Tell me when I'm on target.|Entendido, ahorro combustible. Avisadme cuando esté en el objetivo.
+Okay, I'll lift earlier. Keep me posted on fuel.|Vale, levantaré antes. Decidme cómo vamos de combustible.
+[fightBack] Lost position under pressure and got the place back!
+Got the place back! Now let's get away.|¡He recuperado la posición! Ahora a abrir hueco.
+Yes, back in front! That was intense.|¡Sí, otra vez delante! Qué pelea.
+[sustained] Still under pressure after defending again. Tough fight.
+Had to defend again. They're not giving up!|He vuelto a defender. ¡No se rinden!
+Still ahead. I can't afford a single mistake here.|Sigo delante. Aquí no puedo cometer ni un error.
+[damage] Car damage after the incident. Assess the balance.
+I can feel the damage. What's the time loss?|Noto los daños. ¿Cuánto tiempo perdemos?
+Something's changed. Check the balance, please.|Algo ha cambiado. Revisad el equilibrio, por favor.
+@wet Water on track, difficult visibility and grip in the rain.
+@worn Tyres going away, low grip, sliding under pressure.
+@late Final laps, pushing for position, pressure from behind.
+@front Fighting for the podium, amazing result.
+@unexpected Great job team, thank you for beating our target!
+@severe Big crash. Heavy damage. Are you okay?
+@tense Incredible battle, so close, defending from attack.
+@calm Understood, confirm. Copy the message.

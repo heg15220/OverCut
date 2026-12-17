@@ -277,8 +277,8 @@ export const pitCardOf = ({ clock = null, pose = {}, realNow = 0, exitReal = nul
 export const createCardRadio = () => ({ messages: [], watch: {} });
 
 /** An order given from the card: the engineer's line now, the driver's reply radio.replyDelaySec later. */
-export const sayOrder = (memo, { carId, kind, value, at }) => {
-  memo.messages.push({ carId, from: "engineer", kind: `order.${kind}`, value, at, reply: true });
+export const sayOrder = (memo, { carId, kind, value, at, reply = true }) => {
+  memo.messages.push({ carId, from: "engineer", kind: `order.${kind}`, value, at, reply });
   return memo;
 };
 

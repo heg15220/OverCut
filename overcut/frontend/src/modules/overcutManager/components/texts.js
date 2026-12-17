@@ -20,7 +20,24 @@ export const locale = detectLocale();
 export const t = (es, en) => (locale === "es" ? es : en);
 
 export const money = (value) => formatMoney(value, locale);
-export const raceName = (name) => localizeRaceName(name, locale);
+// RF-CAR-02. Packs without a matching bootstrap date use the country as the
+// event name. Resolve that spelling for display only, preserving the race key.
+const raceAdjectives = {
+  Argentina:"Argentine", Australia:"Australian", Austria:"Austrian", Belgium:"Belgian",
+  Brazil:"Brazilian", "Great Britain":"British", Canada:"Canadian", China:"Chinese",
+  Netherlands:"Dutch", Europe:"European", France:"French", Germany:"German", Hungary:"Hungarian",
+  India:"Indian", Italy:"Italian", Japan:"Japanese", Korea:"Korean", Malaysia:"Malaysian",
+  Mexico:"Mexican", Portugal:"Portuguese", Russia:"Russian", "Saudi Arabia":"Saudi Arabian",
+  "South Africa":"South African", Spain:"Spanish", Styria:"Styrian", Sweden:"Swedish",
+  Switzerland:"Swiss", Turkey:"Turkish", Tuscany:"Tuscan",
+};
+export const raceName = (name) => {
+  if (name === "Barcelona-Catalunya Grand Prix") return t("GP de Barcelona-Catalunya", "Barcelona-Catalunya GP");
+  if (name === "United States West Grand Prix") return localizeRaceName("United States Grand Prix West", locale);
+  const country = /^(.+) Grand Prix$/.exec(name)?.[1];
+  const adjective = raceAdjectives[country];
+  return localizeRaceName(typeof adjective === "string" ? `${adjective} Grand Prix` : name, locale);
+};
 
 const MONTHS = {
   es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
@@ -115,7 +132,7 @@ export const PENALTY = {
   postRaceTime: () => t("tiempo añadido al final", "time added after the race"),
 };
 
-const OFFENCE = {
+export const OFFENCE = {
   collision: () => t("provocar una colisión", "causing a collision"),
   pitSpeeding: () => t("exceso de velocidad en el pit lane", "speeding in the pit lane"),
   unsafeRelease: () => t("salida insegura del box", "unsafe release"),
@@ -720,11 +737,11 @@ export const radioText = (career, message, names) => {
   const who = names[message.carId] || "";
   switch (message.kind) {
     case "box-wet":
-      return t(`${who}: «Está lloviendo de verdad. Box, box: ${COMPOUND[message.compound]()}».`, `${who}: "It's properly wet. Box, box: ${COMPOUND[message.compound]()}."`);
+      return t(`Ingeniero a ${who}: «Está lloviendo. Valoramos montar ${COMPOUND[message.compound]().toLowerCase()}».`, `Engineer to ${who}: "It's raining. We're considering the ${COMPOUND[message.compound]().toLowerCase()} tyre."`);
     case "box-dry":
-      return t(`${who}: «La pista se está secando, los de lluvia se están deshaciendo».`, `${who}: "Track's drying, these wets are falling apart."`);
+      return t(`Ingeniero a ${who}: «Estamos mirando el cambio a seco. ¿Cómo ves la pista?».`, `Engineer to ${who}: "Looking at dry tyres. How's the track?"`);
     case "cliff":
-      return t(`${who}: «No me quedan neumáticos».`, `${who}: "I've got no tyres left."`);
+      return t(`Ingeniero a ${who}: «Vemos mucha degradación. ¿Cómo van esas gomas?».`, `Engineer to ${who}: "We're seeing high degradation. How are those tyres?"`);
     case "sc-window":
       return t(`Ingeniero: «Coche de seguridad. Si paramos ahora, la parada sale casi gratis».`, `Engineer: "Safety car. If we stop now it's almost a free stop."`);
     case "sc-box":
@@ -736,7 +753,7 @@ export const radioText = (career, message, names) => {
     case "box-plan":
       return t(`Ingeniero a ${who}: «Box la próxima vuelta, ${COMPOUND[message.compound]()}».`, `Engineer to ${who}: "Box next lap, ${COMPOUND[message.compound]()}."`);
     case "hot":
-      return t(`${who}: «Los neumáticos están sobrecalentados, se me va la parte trasera».`, `${who}: "Tyres are overheating, the rear is going."`);
+      return t(`Ingeniero a ${who}: «Temperaturas de neumáticos altas. Cuida las gomas en la salida de curva».`, `Engineer to ${who}: "Tyre temperatures are high. Look after them on corner exit."`);
     case "fuel":
       return t(`Ingeniero a ${who}: «Vamos justos de gasolina: modo pobre o no llegamos».`, `Engineer to ${who}: "We're marginal on fuel: lean mix or we won't make it."`);
     case "battery":

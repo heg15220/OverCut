@@ -1,0 +1,15 @@
+{
+  "1996-benetton-b196": {"nose": "blunt", "wing": "twin", "source": [0]},
+  "1996-ferrari-f310": {"nose": "oval", "wing": "twin", "source": [0]},
+  "1996-footwork-fa17": {"nose": "blunt", "wing": "twin", "source": [1]},
+  "1996-forti-fg01b": {"nose": "blunt", "wing": "twin", "source": [4]},
+  "1996-forti-fg03": {"nose": "shoulder", "wing": "twin", "source": [0]},
+  "1996-jordan-196": {"nose": "blunt", "wing": "twin", "source": [0]},
+  "1996-ligier-js43": {"nose": "blunt", "wing": "twin", "source": [1]},
+  "1996-mclaren-mp4-11": {"nose": "blunt", "wing": "twin", "source": [2]},
+  "1996-mclaren-mp4-11b": {"nose": "blunt", "wing": "twin", "analog": "1996-mclaren-mp4-11"},
+  "1996-minardi-m195b": {"nose": "ellipse", "wing": "fan", "source": [3]},
+  "1996-sauber-c15": {"nose": "shoulder", "wing": "twin", "source": [1]},
+  "1996-tyrrell-024": {"nose": "blunt", "wing": "twin", "source": [0]},
+  "1996-williams-fw18": {"nose": "blunt", "wing": "twin", "source": [1]}
+}

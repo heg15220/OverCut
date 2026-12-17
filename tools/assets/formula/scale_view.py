@@ -50,6 +50,12 @@ def item(key,draft=False,*,snapshot=False):
                 row['alternateUrl']=card['sources'][source]
         origin[field]=row
     art=research(r)
+    if era=='heritage':
+        shape=art['shape']
+        published='wheelbaseM' in shape
+        ref=shape['wheelbaseM' if published else 'wheelbaseEstimateM']
+        origin['wheelbase']=dict(name='de referencia' if published else 'estimada',target=round(ref*1000))
+    middle=spec['metrics']['wheelHubs'].get('wheel_ml')
     title=art.get('displayChassis',r['chassis'])
     ratios={}
     for view in ('side','top','front'):
@@ -60,7 +66,8 @@ def item(key,draft=False,*,snapshot=False):
         width,height=struct.unpack('>II',header[16:24])
         ratios[view]=height/width
     return dict(id=key,year=r['year'],team=r['team'],name=title,aspect=ratios,
-                entry=key not in SECONDARY,exposed='exposed-engine' in art.get('special',()),
+                entry=key not in SECONDARY,tandem=-middle[2]*1000 if middle else None,
+                exposed='exposed-engine' in art.get('special',()) or bool(spec['form'].get('trumpets')),
                 mm=dim['built'],source=origin,cover=spec['engineCover'],
                 wbLimit=ENVELOPES['maxWheelbase'].get(str(r['year'])),
                 widthLimit=rules(r['year'])['width'])

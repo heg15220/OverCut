@@ -1,0 +1,10 @@
+{
+  "cooldownSec": 8, "repeatSec": 34, "staleSec": 6, "replySec": 1.15,
+  "answerSec": 2.8, "yellowAhead": 0.13, "yellowBehind": 0.015,
+  "avoidLast": 5, "dialogueVariation": 0.42, "detailWeight": 0.32,
+  "surprisePlaces": 4, "worn": 0.22, "wet": 0.23, "lastLaps": 3,
+  "severe": 0.55, "contextWeight": 0.65, "intentWeight": 0.52, "temperature": 2.4,
+  "variation": 0.11, "history": 48, "finishMs": 4800,
+  "rate": 1.04, "urgentRate": 1.16, "pitch": 1.03, "quietPitch": 0.94,
+  "maxVoiceSpeed": 2, "earlyEraThrough": 1983, "memorySec": 105, "tiredRate": 0.96
+}

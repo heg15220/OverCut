@@ -3,6 +3,7 @@
 import React from "react";
 import { IconPlay, IconRadio } from "./icons";
 import { nextAction } from "../engine/career";
+import { pendingDecision } from "../engine/interval";
 import { useManager } from "./context";
 import { raceName, t } from "./texts";
 
@@ -18,13 +19,14 @@ export default function ContinueButton({ size = "md" }) {
     );
   }
   const label = {
+    calendar: () => pendingDecision(career) ? t("Resolver decisión", "Resolve decision") : t("Avanzar calendario", "Advance calendar"),
     race: () => t(`Ir al ${raceName(action.race.name)}`, `Go to the ${raceName(action.race.name)}`),
     review: () => t("Resumen de la temporada", "Season review"),
     "new-season": () => t(`Empezar ${action.year}`, `Start ${action.year}`),
     ended: () => t("Fin de la partida", "Career over"),
   }[action.kind];
   return (
-    <button type="button" className={`mn-continue mn-continue--${size}`} onClick={advance}>
+    <button type="button" className={`mn-continue mn-continue--${size}`} onClick={() => advance()}>
       <span className="mn-continue__key" aria-hidden="true">
         <IconPlay size={14} />
       </span>

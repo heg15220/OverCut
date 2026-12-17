@@ -1,7 +1,7 @@
 /**
  * Season packs: which seasons have one and how to load it (SRS 6.3, RF-CAR-02).
  *
- * Each pack is code-split (~200 KB each, 38 seasons), so nothing is loaded at
+ * Each pack is code-split (~200 KB each, 51 seasons), so nothing is loaded at
  * startup: `seasonPackYears()` lists the seasons without touching them and
  * `ensureSeasonPack(context, year)` downloads, validates and adds one pack to
  * `context.packs` when the game needs it (the season chosen in Setup, the next
@@ -17,8 +17,19 @@ import { validateSeasonPack } from "./validatePack";
 
 const LOADERS = {
   1976: () => import(/* webpackChunkName: "season-1976" */ "../../data/seasons/1976.json"),
+  1977: () => import(/* webpackChunkName: "season-1977" */ "../../data/seasons/1977.json"),
+  1978: () => import(/* webpackChunkName: "season-1978" */ "../../data/seasons/1978.json"),
+  1979: () => import(/* webpackChunkName: "season-1979" */ "../../data/seasons/1979.json"),
+  1980: () => import(/* webpackChunkName: "season-1980" */ "../../data/seasons/1980.json"),
+  1981: () => import(/* webpackChunkName: "season-1981" */ "../../data/seasons/1981.json"),
+  1982: () => import(/* webpackChunkName: "season-1982" */ "../../data/seasons/1982.json"),
+  1983: () => import(/* webpackChunkName: "season-1983" */ "../../data/seasons/1983.json"),
+  1984: () => import(/* webpackChunkName: "season-1984" */ "../../data/seasons/1984.json"),
+  1985: () => import(/* webpackChunkName: "season-1985" */ "../../data/seasons/1985.json"),
   1986: () => import(/* webpackChunkName: "season-1986" */ "../../data/seasons/1986.json"),
+  1987: () => import(/* webpackChunkName: "season-1987" */ "../../data/seasons/1987.json"),
   1988: () => import(/* webpackChunkName: "season-1988" */ "../../data/seasons/1988.json"),
+  1989: () => import(/* webpackChunkName: "season-1989" */ "../../data/seasons/1989.json"),
   1990: () => import(/* webpackChunkName: "season-1990" */ "../../data/seasons/1990.json"),
   1991: () => import(/* webpackChunkName: "season-1991" */ "../../data/seasons/1991.json"),
   1992: () => import(/* webpackChunkName: "season-1992" */ "../../data/seasons/1992.json"),
@@ -44,7 +55,9 @@ const LOADERS = {
   2012: () => import(/* webpackChunkName: "season-2012" */ "../../data/seasons/2012.json"),
   2013: () => import(/* webpackChunkName: "season-2013" */ "../../data/seasons/2013.json"),
   2014: () => import(/* webpackChunkName: "season-2014" */ "../../data/seasons/2014.json"),
+  2015: () => import(/* webpackChunkName: "season-2015" */ "../../data/seasons/2015.json"),
   2016: () => import(/* webpackChunkName: "season-2016" */ "../../data/seasons/2016.json"),
+  2017: () => import(/* webpackChunkName: "season-2017" */ "../../data/seasons/2017.json"),
   2018: () => import(/* webpackChunkName: "season-2018" */ "../../data/seasons/2018.json"),
   2019: () => import(/* webpackChunkName: "season-2019" */ "../../data/seasons/2019.json"),
   2020: () => import(/* webpackChunkName: "season-2020" */ "../../data/seasons/2020.json"),

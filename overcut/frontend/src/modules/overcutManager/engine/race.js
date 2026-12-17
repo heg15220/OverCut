@@ -292,7 +292,7 @@ const planCost = ({ plan, laps, year, era, baseLap, wearFactor, crew = 60, laneL
   // The two-compound rule (from 2007): a dry race on one compound costs a penalty; the plan pays it up front.
   const mandatory = rules.tyres.mandatoryDryCompounds;
   if (mandatory >= 2 && new Set(plan.compounds).size < mandatory) cost += rules.strategy.twoCompoundPenalty;
-  if (refuelling && stops === 0) cost += rules.strategy.refuelNoStopCost;
+  if (refuelling && stops === 0 && rules.strategy.minStops > 0) cost += rules.strategy.refuelNoStopCost;
   const refuel = refuelling ? laps / Math.max(1, stops + 1) : 0;
   cost += stops * stopScale * ((laneLoss ?? pitLaneLoss(baseLap)) + stationaryTime({ era: era ?? year, refuel, crew, fuelOnly: refuelling && !tyreChanges, kgPerLap: fuelSpec.kgPerLap }));
   return cost;
@@ -2761,9 +2761,9 @@ export const replanFrom = (state, car, { lap = state.lap, rules = stateRules(sta
       // Every sequence of compounds for the stints after the first.
       let tails = [[]];
       for (let k = 0; k < stops; k += 1) tails = tails.flatMap((tail) => options.map((c) => [...tail, c]));
-      tails.forEach((tail) => {
+      for (const tail of tails) {
         const seq = [first, ...tail];
-        if (owed && new Set([...used, ...seq]).size < 2) return;
+        if (owed && new Set([...used, ...seq]).size < 2) continue;
         // Stint lengths by dynamic programming (the first from its own minimum).
         const n = seq.length;
         const bestAt = Array.from({ length: n }, () => new Float64Array(remaining + 1).fill(Infinity));
@@ -2784,7 +2784,7 @@ export const replanFrom = (state, car, { lap = state.lap, rules = stateRules(sta
           }
         }
         const total = bestAt[n - 1][remaining] + stops * green;
-        if (!Number.isFinite(total) || (out && total >= out.cost)) return;
+        if (!Number.isFinite(total) || (out && total >= out.cost)) continue;
         const lengths = [];
         let L = remaining;
         for (let k = n - 1; k >= 0; k -= 1) {
@@ -2798,7 +2798,7 @@ export const replanFrom = (state, car, { lap = state.lap, rules = stateRules(sta
           at.push(lapAt);
         }
         out = { cost: total, stops: at, compounds: seq };
-      });
+      }
     }
     return out;
   };

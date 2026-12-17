@@ -59,10 +59,10 @@ describe("helmet ids match the season packs (the view picks by the pack's driver
   const index = designIndexOf(designFiles.map((name) => JSON.parse(fs.readFileSync(path.join(HELMETS, name), "utf8"))));
   const modern = packs.filter((pack) => pack.year >= 1980);
 
-  it("every driver of a 1980+ pack is in drivers-1980.json under the pack id", () => {
+  it("every driver of a 1980+ pack is in drivers-1980.json directly or through its indexed design", () => {
     const listed = new Set(workList.drivers.map((driver) => driver.driverId));
     const missing = modern.flatMap((pack) =>
-      [...new Set(pack.entries.map((entry) => entry.driverId))].filter((id) => !listed.has(id)).map((id) => `${pack.year} ${id}`));
+      [...new Set(pack.entries.map((entry) => entry.driverId))].filter((id) => !listed.has(index.get(id)?.driverId)).map((id) => `${pack.year} ${id}`));
     expect(missing).toEqual([]);
   });
 

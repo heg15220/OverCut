@@ -121,6 +121,1460 @@
       "sprintWeekends": {"status": "f1db", "note": "Rondas con resultados de sprint en f1db"}
     }
   },
+  "1977": {
+    "values": {
+      "engineFormula": "3.0 NA / 1.5 turbo",
+      "engineFormulas": [
+        "1.5 V6 turbo",
+        "3.0 F12",
+        "3.0 V12",
+        "3.0 V8"
+      ],
+      "refuelling": false,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": null,
+        "bestResultsSplit": [
+          {
+            "fromRound": 1,
+            "toRound": 9,
+            "best": 8
+          },
+          {
+            "fromRound": 10,
+            "toRound": 17,
+            "best": 7
+          }
+        ],
+        "constructorsBestCarOnly": true,
+        "dropScoresConstructors": true
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "f1db",
+        "note": "Cilindrada y aspiración de los motores inscritos, contrastadas con engineFormulas."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "pending",
+        "note": "Se modela sin estrategia de repostaje hasta su reintroducción por Brabham en 1982."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "url": "https://tracinginsights.com/stats/regulations",
+        "note": "Resultados, descartes de pilotos y puntuación de constructores contrastados con las clasificaciones finales de F1DB."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
+    }
+  },
+  "1978": {
+    "values": {
+      "engineFormula": "3.0 NA / 1.5 turbo",
+      "engineFormulas": [
+        "1.5 V6 turbo",
+        "3.0 F12",
+        "3.0 V12",
+        "3.0 V8"
+      ],
+      "refuelling": false,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": null,
+        "bestResultsSplit": [
+          {
+            "fromRound": 1,
+            "toRound": 8,
+            "best": 7
+          },
+          {
+            "fromRound": 9,
+            "toRound": 16,
+            "best": 7
+          }
+        ],
+        "constructorsBestCarOnly": true,
+        "dropScoresConstructors": true
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "f1db",
+        "note": "Cilindrada y aspiración de los motores inscritos, contrastadas con engineFormulas."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "pending",
+        "note": "Se modela sin estrategia de repostaje hasta su reintroducción por Brabham en 1982."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "url": "https://tracinginsights.com/stats/regulations",
+        "note": "Resultados, descartes de pilotos y puntuación de constructores contrastados con las clasificaciones finales de F1DB."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
+    }
+  },
+  "1979": {
+    "values": {
+      "engineFormula": "3.0 NA / 1.5 turbo",
+      "engineFormulas": [
+        "1.5 V6 turbo",
+        "3.0 F12",
+        "3.0 V12",
+        "3.0 V8"
+      ],
+      "refuelling": false,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": null,
+        "bestResultsSplit": [
+          {
+            "fromRound": 1,
+            "toRound": 7,
+            "best": 4
+          },
+          {
+            "fromRound": 8,
+            "toRound": 15,
+            "best": 4
+          }
+        ],
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "f1db",
+        "note": "Cilindrada y aspiración de los motores inscritos, contrastadas con engineFormulas."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "pending",
+        "note": "Se modela sin estrategia de repostaje hasta su reintroducción por Brabham en 1982."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "url": "https://tracinginsights.com/stats/regulations",
+        "note": "Resultados, descartes de pilotos y puntuación de constructores contrastados con las clasificaciones finales de F1DB."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
+    }
+  },
+  "1980": {
+    "values": {
+      "engineFormula": "3.0 NA / 1.5 turbo",
+      "engineFormulas": [
+        "1.5 V6 turbo",
+        "3.0 F12",
+        "3.0 V12",
+        "3.0 V8"
+      ],
+      "refuelling": false,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": null,
+        "bestResultsSplit": [
+          {
+            "fromRound": 1,
+            "toRound": 7,
+            "best": 5
+          },
+          {
+            "fromRound": 8,
+            "toRound": 14,
+            "best": 5
+          }
+        ],
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "f1db",
+        "note": "Cilindrada y aspiración de los motores inscritos, contrastadas con engineFormulas."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "pending",
+        "note": "Se modela sin estrategia de repostaje hasta su reintroducción por Brabham en 1982."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "url": "https://tracinginsights.com/stats/regulations",
+        "note": "Resultados, descartes de pilotos y puntuación de constructores contrastados con las clasificaciones finales de F1DB."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
+    }
+  },
+  "1981": {
+    "values": {
+      "engineFormula": "3.0 NA / 1.5 turbo",
+      "engineFormulas": [
+        "1.5 L4 turbo",
+        "1.5 V6 turbo",
+        "3.0 V12",
+        "3.0 V8"
+      ],
+      "refuelling": false,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": 11,
+        "bestResultsSplit": null,
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "f1db",
+        "note": "Cilindrada y aspiración de los motores inscritos, contrastadas con engineFormulas."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "pending",
+        "note": "Se modela sin estrategia de repostaje hasta su reintroducción por Brabham en 1982."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "url": "https://tracinginsights.com/stats/regulations",
+        "note": "Resultados, descartes de pilotos y puntuación de constructores contrastados con las clasificaciones finales de F1DB."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
+    }
+  },
+  "1982": {
+    "values": {
+      "engineFormula": "3.0 NA / 1.5 turbo",
+      "engineFormulas": [
+        "1.5 L4 turbo",
+        "1.5 V6 turbo",
+        "3.0 V12",
+        "3.0 V8"
+      ],
+      "refuelling": true,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": 11,
+        "bestResultsSplit": null,
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "f1db",
+        "note": "Cilindrada y aspiración de los motores inscritos, contrastadas con engineFormulas."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "source",
+        "url": "https://historicdb.fia.com/sites/default/files/regulations/1728482560/formula_one_techical_regulations_1983.pdf#page=21",
+        "quote": "Refuelling during the race is forbidden.",
+        "note": "Prohibición con efecto desde enero de 1984. En 1982 y 1983 se permite repostar."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "url": "https://tracinginsights.com/stats/regulations",
+        "note": "Resultados, descartes de pilotos y puntuación de constructores contrastados con las clasificaciones finales de F1DB."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
+    }
+  },
+  "1983": {
+    "values": {
+      "engineFormula": "3.0 NA / 1.5 turbo",
+      "engineFormulas": [
+        "1.5 L4 turbo",
+        "1.5 V6 turbo",
+        "1.5 V8 turbo",
+        "3.0 V12",
+        "3.0 V8"
+      ],
+      "refuelling": true,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": 11,
+        "bestResultsSplit": null,
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "f1db",
+        "note": "Cilindrada y aspiración de los motores inscritos, contrastadas con engineFormulas."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "source",
+        "url": "https://historicdb.fia.com/sites/default/files/regulations/1728482560/formula_one_techical_regulations_1983.pdf#page=21",
+        "quote": "Refuelling during the race is forbidden.",
+        "note": "Prohibición con efecto desde enero de 1984. En 1982 y 1983 se permite repostar."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "url": "https://tracinginsights.com/stats/regulations",
+        "note": "Resultados, descartes de pilotos y puntuación de constructores contrastados con las clasificaciones finales de F1DB."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
+    }
+  },
+  "1984": {
+    "values": {
+      "engineFormula": "3.0 NA / 1.5 turbo",
+      "engineFormulas": [
+        "1.5 L4 turbo",
+        "1.5 V6 turbo",
+        "1.5 V8 turbo",
+        "3.0 V12",
+        "3.0 V8"
+      ],
+      "refuelling": false,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": 11,
+        "bestResultsSplit": null,
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "f1db",
+        "note": "Cilindrada y aspiración de los motores inscritos, contrastadas con engineFormulas."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Pit_stop",
+        "quote": "Refuelling, now banned in F1 races, was permitted until 1983, and then again from the 1994 season to the 2009 season."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "url": "https://tracinginsights.com/stats/regulations",
+        "note": "Resultados, descartes de pilotos y puntuación de constructores contrastados con las clasificaciones finales de F1DB."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      },
+      "nonScoringEntries": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/1984_Italian_Grand_Prix",
+        "quote": "Neither Gartner nor Berger were eligible for points",
+        "note": "Segundo coche fuera de la inscripción anual. Rondas del piloto con ese equipo y dorsal según F1DB."
+      }
+    },
+    "roundPointsFactor": {
+      "6": {
+        "factor": 0.5,
+        "status": "f1db",
+        "note": "Mónaco, media puntuación en los seis puestos puntuables."
+      }
+    },
+    "nonScoringEntries": [
+      {
+        "teamId": "osella",
+        "driverId": "jo-gartner",
+        "number": "30"
+      },
+      {
+        "teamId": "ats-wheels",
+        "driverId": "gerhard-berger",
+        "number": "31"
+      }
+    ]
+  },
+  "1985": {
+    "values": {
+      "engineFormula": "3.0 NA / 1.5 turbo",
+      "engineFormulas": [
+        "1.5 L4 turbo",
+        "1.5 V6 turbo",
+        "1.5 V8 turbo",
+        "3.0 V8"
+      ],
+      "refuelling": false,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": 11,
+        "bestResultsSplit": null,
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "f1db",
+        "note": "Cilindrada y aspiración de los motores inscritos, contrastadas con engineFormulas."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Pit_stop",
+        "quote": "Refuelling, now banned in F1 races, was permitted until 1983, and then again from the 1994 season to the 2009 season."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "url": "https://tracinginsights.com/stats/regulations",
+        "note": "Resultados, descartes de pilotos y puntuación de constructores contrastados con las clasificaciones finales de F1DB."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
+    }
+  },
   "1986": {
     "values": {
       "engineFormula": "1.5 turbo",
@@ -247,6 +1701,174 @@
       "sprintWeekends": {"status": "f1db", "note": "Rondas con resultados de sprint en f1db"}
     }
   },
+  "1987": {
+    "values": {
+      "engineFormula": "1.5 turbo (4 bar) / 3.5 NA",
+      "engineFormulas": [
+        "1.5 L4 turbo",
+        "1.5 V6 turbo",
+        "1.5 V8 turbo",
+        "3.5 V8"
+      ],
+      "refuelling": false,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": 11,
+        "bestResultsSplit": null,
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/1988_Formula_One_World_Championship",
+        "quote": "The turbo boost was limited at 2.5 bar (36 psi), after it had already been brought down to 4.0 bar (58 psi) for 1987."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Pit_stop",
+        "quote": "Refuelling, now banned in F1 races, was permitted until 1983, and then again from the 1994 season to the 2009 season."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "url": "https://tracinginsights.com/stats/regulations",
+        "note": "Resultados, descartes de pilotos y puntuación de constructores contrastados con las clasificaciones finales de F1DB."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      },
+      "nonScoringEntries": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/1987_Australian_Grand_Prix",
+        "quote": "Dalmas did not receive the two points for his fifth place",
+        "note": "Segundo coche fuera de la inscripción anual. Rondas del piloto con ese equipo y dorsal según F1DB."
+      }
+    },
+    "nonScoringEntries": [
+      {
+        "teamId": "lola",
+        "driverId": "yannick-dalmas",
+        "number": "29"
+      }
+    ]
+  },
   "1988": {
     "values": {
       "engineFormula": "1.5 turbo (2.5 bar) / 3.5 NA",
@@ -371,6 +1993,161 @@
         "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
       },
       "sprintWeekends": {"status": "f1db", "note": "Rondas con resultados de sprint en f1db"}
+    }
+  },
+  "1989": {
+    "gridLimit": 26,
+    "values": {
+      "engineFormula": "3.5 NA",
+      "engineFormulas": [
+        "3.5 V10",
+        "3.5 V12",
+        "3.5 V8"
+      ],
+      "refuelling": false,
+      "energySystem": "none",
+      "drs": false,
+      "activeAero": false,
+      "safetyCar": false,
+      "vsc": false,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 0,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "none",
+      "rule107": false,
+      "pointsScheme": {
+        "race": [
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": 11,
+        "bestResultsSplit": null,
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": null,
+        "engineRaceWeekends": null,
+        "gearboxRaces": null
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": false,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "pending",
+        "note": "3,5 l atmosférico desde 1989 (de memoria; motores de f1db coherentes)"
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Pit_stop",
+        "quote": "Refuelling, now banned in F1 races, was permitted until 1983, and then again from the 1994 season to the 2009 season."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system",
+        "quote": "the FIA allowed the use of 60 kW (82 PS; 80 bhp) KERS in the regulations for the 2009 Formula One season.",
+        "note": "KERS se permite por primera vez en 2009"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were introduced to Formula One by Firestone at the 1971 Spanish Grand Prix."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship",
+        "quote": "A major change in 2005 was the outlawing of tyre changes during pit stops."
+      },
+      "mandatoryDryCompounds": {
+        "status": "pending",
+        "note": "Sin obligación de usar dos compuestos antes de 2007 (de memoria)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "pending",
+        "note": "Sin regla de neumático de salida para los diez primeros (de memoria)"
+      },
+      "rule107": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/107%25_rule",
+        "quote": "The 107% rule was introduced for the 1996 season and remained in force until 2002."
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "note": "Comprobado por el generador contra los puntos de cada resultado y las clasificaciones de f1db",
+        "url": "https://tracinginsights.com/stats/standings/1989",
+        "quote": "Only each driver’s best 11 results counted towards the 1989 Drivers’ Championship."
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship",
+        "quote": "To reduce costs, a rule was introduced that each engine must last the entire race weekend.",
+        "note": "Primer límite de motores en 2004: antes, libres"
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "After the 2002 season, FIA announced that \"Team Orders that could influence the outcome of a race\" were banned, although they were sometimes still implemented discreetly."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
     }
   },
   "1990": {
@@ -3489,6 +5266,161 @@
       }
     }
   },
+  "2015": {
+    "values": {
+      "engineFormula": "1.6 V6 turbo hybrid",
+      "engineFormulas": [
+        "1.6 V6 turbo hybrid"
+      ],
+      "refuelling": false,
+      "energySystem": "ers",
+      "drs": true,
+      "activeAero": false,
+      "safetyCar": true,
+      "vsc": true,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 2,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "Q2",
+      "rule107": true,
+      "pointsScheme": {
+        "race": [
+          25,
+          18,
+          15,
+          12,
+          10,
+          8,
+          6,
+          4,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": null,
+        "bestResultsSplit": null,
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": 4,
+        "engineRaceWeekends": null,
+        "gearboxRaces": 6
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": true,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2014_Formula_One_World_Championship",
+        "quote": "The new engines were a 1.6-litre V6 format with an 8-speed semi-automatic gearbox."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Pit_stop",
+        "quote": "Refuelling, now banned in F1 races, was permitted until 1983, and then again from the 1994 season to the 2009 season."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2014_Formula_One_World_Championship",
+        "quote": "The kinetic energy recovery system—known from 2009 to 2013 as KERS, and renamed from 2014 as ERS-K—was incorporated into the design of the engine and its usage increased"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were reintroduced at the beginning of 2009, along with aerodynamic changes intended to shift the balance towards mechanical grip in an attempt to increase overtaking."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "For 2006, following the dramatic and highly political 2005 United States Grand Prix, tyre changes were permitted again."
+      },
+      "mandatoryDryCompounds": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Each driver must have used at least two different dry weather compounds during the race (including one set of the mandatory race tyres)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "The rule that had been in place since 2014, requiring drivers that advance to the third segment of qualifying to start the race on the tyres they used to set their fastest time in the second segment of qualifying, was scrapped; all drivers now have free choice of starting tyre"
+      },
+      "rule107": {
+        "status": "pending",
+        "note": "En vigor desde 2011 (de memoria)"
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "note": "Comprobado por el generador contra los puntos de cada resultado y las clasificaciones de f1db"
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://www.fia.com/sites/default/files/regulation/file/1-2015%20SPORTING%20REGULATIONS%202014-06-29.pdf",
+        "quote": "each driver may use no more than four power units during a Championship season.",
+        "note": "Cuatro unidades de potencia por piloto y caja de cambios para seis grandes premios consecutivos."
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "As of 2011, the team orders rule no longer appeared in the sporting regulations."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
+    }
+  },
   "2016": {
     "values": {
       "engineFormula": "1.6 V6 turbo hybrid",
@@ -3606,6 +5538,161 @@
         "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
       },
       "sprintWeekends": {"status": "f1db", "note": "Rondas con resultados de sprint en f1db"}
+    }
+  },
+  "2017": {
+    "values": {
+      "engineFormula": "1.6 V6 turbo hybrid",
+      "engineFormulas": [
+        "1.6 V6 turbo hybrid"
+      ],
+      "refuelling": false,
+      "energySystem": "ers",
+      "drs": true,
+      "activeAero": false,
+      "safetyCar": true,
+      "vsc": true,
+      "tyreType": "slick",
+      "tyreChangesInRace": true,
+      "mandatoryDryCompounds": 2,
+      "qualifyingRaceFuel": false,
+      "topTenStartTyres": "Q2",
+      "rule107": true,
+      "pointsScheme": {
+        "race": [
+          25,
+          18,
+          15,
+          12,
+          10,
+          8,
+          6,
+          4,
+          2,
+          1
+        ],
+        "fastestLap": 0,
+        "pole": 0,
+        "sprint": [],
+        "doubleLastRace": false,
+        "bestResults": null,
+        "bestResultsSplit": null,
+        "constructorsBestCarOnly": false,
+        "dropScoresConstructors": false
+      },
+      "budgetCap": null,
+      "aeroTestingRestriction": false,
+      "unitLimits": {
+        "enginesPerDriver": 4,
+        "engineRaceWeekends": null,
+        "gearboxRaces": 6
+      },
+      "teamOrdersBanned": false,
+      "parcFerme": true,
+      "sprintWeekends": 0
+    },
+    "provenance": {
+      "engineFormula": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2014_Formula_One_World_Championship",
+        "quote": "The new engines were a 1.6-litre V6 format with an 8-speed semi-automatic gearbox."
+      },
+      "engineFormulas": {
+        "status": "f1db",
+        "note": "Conjunto de fórmulas de los motores de f1db; el generador aborta si no coincide"
+      },
+      "refuelling": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Pit_stop",
+        "quote": "Refuelling, now banned in F1 races, was permitted until 1983, and then again from the 1994 season to the 2009 season."
+      },
+      "energySystem": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2014_Formula_One_World_Championship",
+        "quote": "The kinetic energy recovery system—known from 2009 to 2013 as KERS, and renamed from 2014 as ERS-K—was incorporated into the design of the engine and its usage increased"
+      },
+      "drs": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was used in Formula One from 2011 to 2025, with Jenson Button and Andrea Kimi Antonelli being the first and the last to use it, respectively."
+      },
+      "activeAero": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Drag_reduction_system",
+        "quote": "DRS was removed from Formula One for the 2026 season, and was replaced with an \"active aerodynamics\" system under the new 2026 regulations."
+      },
+      "safetyCar": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "Formula One officially introduced safety cars in 1993, after trials were conducted at both the French and British Grands Prix during the preceding 1992 season."
+      },
+      "vsc": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Safety_car",
+        "quote": "The system was evolved taking into account drivers' feedback and was officially introduced for the 2015 season following ratification by the World Motor Sport Council (WMSC)."
+      },
+      "tyreType": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Slick tyres were reintroduced at the beginning of 2009, along with aerodynamic changes intended to shift the balance towards mechanical grip in an attempt to increase overtaking."
+      },
+      "tyreChangesInRace": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "For 2006, following the dramatic and highly political 2005 United States Grand Prix, tyre changes were permitted again."
+      },
+      "mandatoryDryCompounds": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Formula_One_tyres",
+        "quote": "Each driver must have used at least two different dry weather compounds during the race (including one set of the mandatory race tyres)"
+      },
+      "qualifyingRaceFuel": {
+        "status": "pending"
+      },
+      "topTenStartTyres": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "The rule that had been in place since 2014, requiring drivers that advance to the third segment of qualifying to start the race on the tyres they used to set their fastest time in the second segment of qualifying, was scrapped; all drivers now have free choice of starting tyre"
+      },
+      "rule107": {
+        "status": "pending",
+        "note": "En vigor desde 2011 (de memoria)"
+      },
+      "pointsScheme": {
+        "status": "f1db",
+        "note": "Comprobado por el generador contra los puntos de cada resultado y las clasificaciones de f1db"
+      },
+      "budgetCap": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+        "quote": "The championship introduced a budget cap, with teams limited to spending a maximum of $145 million per year.",
+        "note": "Antes de 2021 no hubo techo de gasto"
+      },
+      "aeroTestingRestriction": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+        "quote": "In 2021, the championship introduced a sliding scale system to regulate aerodynamic testing."
+      },
+      "unitLimits": {
+        "status": "source",
+        "url": "https://www.fia.com/sites/default/files/2017_sporting_regulations_2017-04-30.pdf",
+        "quote": "each driver may use no more than four power units during a Championship season.",
+        "note": "Cuatro unidades de potencia por piloto y caja de cambios para seis grandes premios consecutivos."
+      },
+      "teamOrdersBanned": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Team_orders",
+        "quote": "As of 2011, the team orders rule no longer appeared in the sporting regulations."
+      },
+      "parcFerme": {
+        "status": "source",
+        "url": "https://en.wikipedia.org/wiki/Parc_fermé",
+        "quote": "According to the FIA Formula One regulations (used since 2003), the area must be sufficiently large and secure so as to prevent unauthorised access to the cars, while allowing technical checks to take place."
+      },
+      "sprintWeekends": {
+        "status": "f1db",
+        "note": "Rondas con resultados de sprint en f1db"
+      }
     }
   },
   "2018": {

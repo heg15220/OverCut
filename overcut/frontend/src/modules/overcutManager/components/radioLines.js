@@ -7,10 +7,22 @@
  */
 
 import { battleRadioText } from "./battleTexts";
-import { radioText } from "./texts";
+import { PENALTY, radioText, t } from "./texts";
+import { lineFor } from "./driverRadioNet";
+
+export const driverText = (message) => {
+  const line = lineFor(message);
+  if (!line) return "";
+  if (message.turn != null) return t(line.es, line.en);
+  const result = message.position ? t(`Posición ${message.position}. `, `Position ${message.position}. `) : "";
+  const penalty = message.penalty && PENALTY[message.penalty]?.();
+  return result + (penalty ? penalty + ". " : "") + t(line.es, line.en);
+};
 
 export const radioLine = (career, message, names = {}) => {
   if (!message) return "";
+  if (message.kind === "engineer-answer") return message.text;
+  if (message.kind === "driver-ai") return driverText(message);
   return radioText(career, message, names) || battleRadioText(message, names) || "";
 };
 

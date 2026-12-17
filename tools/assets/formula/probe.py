@@ -437,7 +437,7 @@ def rear_projection(d):
 
 
 def rim_sections(d,clouds):
-    """Measure the four physical rim flanges and bead centres before packing."""
+    """Measure each physical rim flange and bead centre before packing."""
     spec=metrology.ENVELOPES['rimMounts'].get(str(d.year))
     result={}
     for k,(i,j) in d.guide['rims'].items():
@@ -446,11 +446,13 @@ def rim_sections(d,clouds):
         x*=1 if position[0]>0 else -1
         radius=np.hypot(y,z)
         # A retained station on the bead wall, two mm below the flange OD.
-        bead=x[np.abs(radius-(d.lipRadius-.002))<1e-5]
+        small=d.id in ('1976-tyrrell-p34','1977-tyrrell-p34') and k[-2]!='r'
+        lip=.1409 if small else d.lipRadius
+        bead=x[np.abs(radius-(lip-.002))<1e-5]
         dimensions=np.array([bead.max()-bead.min(),2*radius.max(),
                              x.max()-bead.max(),bead.min()-x.min()])*1e3
-        expected=d.bead[k[-2].upper()]*1e3,d.lipRadius*2000
-        if spec:
+        expected=d.bead['R' if k[-2]=='r' else 'F']*1e3,lip*2000
+        if spec and not small:
             expected=spec[int(k[-2]=='r')],d.wheel_rules['lipDiameter']
         if not np.allclose(dimensions[:2],expected,atol=.01):
             raise ValueError(f'{k} bead spacing or lip diameter {dimensions} / {expected}')

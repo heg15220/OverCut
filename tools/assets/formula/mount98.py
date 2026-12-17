@@ -134,6 +134,35 @@ def wrap_shoulder(d,bvh,rings):
         rings[i][-1]=rings[i][0]
 
 
+def arch_sections(d,s,feet,crown,width):
+    """MP4-22. Roll the silver support from a plumb foot into the nose.
+
+    The centreline describes a quarter ellipse on each chord station.
+    Roll the foil thickness with it, so the shoulder still has section
+    where the centreline becomes horizontal under the painted cheek.
+    """
+    count=len(feet)-1
+    rings=[]
+    for angle in arc(d.level(15,9,6),0.,.5*pi):
+        rise=sin(angle)
+        turn=cos(angle)
+        row=[]
+        for j in range(2*count):
+            t=pi*j/count
+            k=min(j,2*count-j)
+            a,b,c=feet[k]
+            x,y,z=crown[k]
+            # A rolled leading lip, broad fillet at the root and a fine
+            # trailing edge. The cap must remain in the measured skin.
+            gauge=width*.5*sin(t)*(1.+.47*cos(t))
+            gauge*=1.+.21*turn**8+.39*sin(2*angle)**2
+            row.append((mix(x,a,turn)+s*gauge*turn,
+                        mix(b,y,1.-turn)-.003*sin(2*angle),
+                        mix(c,z,rise)+gauge*rise))
+        rings.append(row+row[:1])
+    return rings
+
+
 def support(d,part,r,s,bvh):
     """Loft two different rails. Their rounded edges run to a short
     aerodynamic tail. The lower rail follows the curvature of the main
@@ -169,7 +198,9 @@ def support(d,part,r,s,bvh):
     rings=[]
     if d.year==2009:
         rings=stem09(d,r,s,feet,crown,width,face)
-    for v in (() if d.year==2009 else samples(d.level(9,5,3))):
+    elif r.get('arch'):
+        rings=arch_sections(d,s,feet,crown,width)
+    for v in (() if rings else samples(d.level(9,5,3))):
         stations=[]
         for j in range(2*total):
             angle=pi*j/total
@@ -278,6 +309,18 @@ def hang(d,part,r,half):
             fork(d,part,s,r,half)
         else:
             support(d,part,r,s,bvh)
+    if r.get('arch'):
+        # A fine central splitter rises from the leading edge of the
+        # scoop. Its bottom edge follows the actual cambered centre cut.
+        _,lead,z,c,h=d.aero_section['front']['profile'][0]
+        rib=[]
+        for u,lift in ((.035,.004),(.11,.014),(.34,.023),(.68,.026),(.9,.021)):
+            base=z+h*u-.136*c*u*(1-u)
+            rib.append([(x,lead-c*u,base+v) for x,v in
+                        ((-.0017,0.),(.0017,0.),(.001,lift),(-.001,lift),(-.0017,0.))])
+        part.grid('base',rib,wrap=True,smooth=False)
+        part.poly('base',rib[0][:-1],flip=True)
+        part.poly('base',rib[-1][:-1])
     if 'shelf' in r:
         # A low transverse ledge between the sloping plates of the EJ11.
         from wings import section

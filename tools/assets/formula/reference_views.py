@@ -1,4 +1,4 @@
-"""Reproduce the four photographic viewing angles with the local Blender scenes.
+"""Reproduce photographic viewing angles with the local Blender scenes.
 
 RF-3D-01/02/04/05, SRS §7.2. The camera fit uses matching wheel centres
 and tyre silhouettes. These are inspection views, not orthographic gauges.
@@ -22,6 +22,21 @@ class Pose:
 
 
 POSES = {
+    # User's 1600 × 1200 no-bridge reference. Fit the wheel centres,
+    # crown of each tyre, rear uprights and nose, including camera roll.
+    'mp422': Pose('2007-mclaren-mp4-22', [15.654554, 62.54397, 10.366211],
+                  [[-0.95933065, -0.1384426, 0.24600478],
+                   [0.26331176, -0.12476392, 0.95660905],
+                   [-0.10174292, 0.98248034, 0.15614342]],
+                  21.68340439, [0.01846777, -0.02238607], .75),
+    # Head-on studio image of the W12 (merc3, 3000 x 1500). Fit to the
+    # neutral lip, front tyres, rear wing span and camera mast. Leave the
+    # nose tip and moving profile of the outboard flaps out of the fit.
+    'w12nose': Pose('2021-mercedes-f1-w12', [0., 7.632165, 1.075605],
+                    [[-1., 0., 0.],
+                     [0., -0.1636487, 0.9865187],
+                     [0., 0.9865187, 0.1636487]],
+                    1.048194, [0., 0.002592], 0.5),
     'f2004m': Pose('2005-ferrari-f2004m', [19.188283559, 35.908442381, 1.579447508],
                   [[-0.873053495, 0.023099993, 0.487076981],
                    [0.4856377, -0.048886427, 0.872792153],
@@ -96,13 +111,14 @@ def main(argv):
     parser.add_argument('--samples', type=int, default=23)
     parser.add_argument('--cpu', action='store_true')
     parser.add_argument('--view', action='append', choices=POSES)
+    parser.add_argument('--stage', action='append', choices=('dev','check','build'))
     args = parser.parse_args(argv)
     if args.width < 64 or args.samples < 1:
         parser.error('Invalid width or sampling')
     root = Path(__file__).resolve().parents[1] / '.cache/formula'
     for name in args.view or POSES:
         pose = POSES[name]
-        for stage in ('check', 'build'):
+        for stage in args.stage or ('check', 'build'):
             folder = root / stage / pose.chassis
             if stage == 'check' and not (folder / (pose.chassis + '.blend')).is_file():
                 continue

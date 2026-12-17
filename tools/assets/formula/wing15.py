@@ -62,6 +62,7 @@ def ribs(d,spec,half):
         keys.extend(fence.stations(d))
     if d.year>=2019:
         keys.extend((.511,.627,.758,.852))
+    keys.extend(x*.001 for x,_ in spec.get('lipTrace',()))
     if not d.lod:
         keys.extend((crown-.43*width,crown+.43*width))
         keys.extend(x+.012 for x in ends)
@@ -101,6 +102,11 @@ def profile(d,spec,x,half):
         z=mix(z,mix(floor,arch_z,smooth(v)),t)
         setback=mix(.005,.023,smooth((x-.590)/(half-.59)))
         y=mix(y,d.wb+datum.edge(d.year,x)-setback,t)
+    if 'lipTrace' in spec:
+        # W12. Separate the short roll just outside Y250 from the broad
+        # upturn ahead of the tyre, retaining the prescribed neutral lip.
+        height=datum.slew(spec['lipTrace'],x*1000,1)*.001
+        z=mix(d.floorZ+datum.LE,z0+height,smooth((x-.25)/.052))
     a,b,c=at(spec,'primary')
     chord=datum.slew([(.350,a),(.550,b),(half,c)],x,1)
     target=fence.height(d,x,half)
@@ -336,6 +342,17 @@ def junctions(d,part,s,spec,cols,leaves):
     part.rod('matte',p,q,.0076,.0062,steps=d.level(11,7,5))
     if d.lod==2:
         return
+    for level,offset,rise in spec.get('hinges',()):
+        # W12 launch wing. Narrow tabs wrap the inter-element seam.
+        # Anchor in both local chords so that they follow the arch.
+        u=s*offset*.001
+        _,a,b,c,h=sample(leaves[level-1],[u])[0]
+        _,e,f,g,l=sample(leaves[level],[u])[0]
+        root=(u,a-.79*c,b+.79*h-.015*c)
+        pivot=(u,e-.41*g,f+.41*l-.016*g)
+        tip=(u,e-.27*g,min(pivot[2]+rise*.001,datum.box(d.year,d.floorZ)[1]-.002))
+        part.rod('matte',root,pivot,.012,.017,steps=8,hint=(1,0,0),oval=.146)
+        part.rod('graphite',pivot,tip,.017,.007,steps=8,hint=(1,0,0),oval=.146)
     top=min(q[2]+.015,datum.box(d.year,d.floorZ)[1]-.001)
     head=x,q[1]-.002,top
     part.rod('brushed',q,head,.00345,steps=8)

@@ -1,0 +1,19 @@
+{
+  "1993-mclaren-mp4-8": {"nose":"wedge","wing":"scallop","source":[5,0]},
+  "1993-benetton-b193": {"nose": "ellipse", "wing": "twin", "source": [1, 0]},
+  "1993-benetton-b193b": {"nose": "ellipse", "wing": "twin", "source": [0, 3]},
+  "1993-ferrari-f93a": {"nose": "oval", "wing": "twin", "source": [0, 5]},
+  "1993-footwork-fa13b": {"nose": "shoulder", "wing": "arch", "source": [1, 0]},
+  "1993-footwork-fa14": {"nose": "ellipse", "wing": "twin", "source": [0, 5]},
+  "1993-jordan-193": {"nose": "ellipse", "wing": "twin", "source": [0, 4]},
+  "1993-larrousse-lh93": {"nose": "point", "wing": "twin", "source": [0, 3]},
+  "1993-ligier-js39": {"nose": "wedge", "wing": "parallel", "source": [0, 5]},
+  "1993-lola-t93-30": {"nose": "wedge", "wing": "clipped", "source": [0, 2]},
+  "1993-lotus-107b": {"nose": "shoulder", "wing": "arch", "source": [1, 1]},
+  "1993-march-cg911c": {"nose": "point", "wing": "clipped", "analog": "1992-march-cg911b"},
+  "1993-minardi-m193": {"nose": "shoulder", "wing": "arch", "source": [3, 0]},
+  "1993-sauber-c12": {"nose": "point", "wing": "arch", "source": [0, 3]},
+  "1993-tyrrell-020c": {"nose": "ellipse", "wing": "gull", "source": [1, 0]},
+  "1993-tyrrell-021": {"nose": "ellipse", "wing": "gull", "source": [0, 6]},
+  "1993-williams-fw15c": {"nose": "oval", "wing": "arch", "source": [0, 5]}
+}

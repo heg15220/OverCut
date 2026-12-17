@@ -9,7 +9,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   GATED_STAGES, PRACTICE_PROGRAMS, PRACTICE_RUNS, QUALI_STYLES, closeSessionReview, commitPracticeSession, commitQualifyingSession, commitShootout, completeRace, completeSprint, createSprintRace,
   createWeekendRace, currentRace, defaultPlan, entrantsFor, eraOf, gateSessionOf, isSprintWeekend, openWeekendSession, parcFermeOf, planDelta, plannedStopsForCareer, runPractice, runQualifyingSession, runSetupLap, runShootout,
-  sessionOptions, sessionsBeforeRace, setPlan, setSetup, setupStateOf, simulateGateSession, simulateToRace, sprintHasShootout, sprintRaceArgs, weekendForecast, weekendRaceArgs, weekendSessionFormat, weekendStepOf,
+  sessionOptions, sessionsBeforeRace, setPlan, setSetup, setupStateOf, simulateGateSession, simulateToRace, sprintHasShootout, sprintRaceArgs, sundayGrid, weekendForecast, weekendRaceArgs, weekendSessionFormat, weekendStepOf,
 } from "../engine/career";
 import { sessionScheduleOf } from "../engine/sessionSim/session";
 import { sprintLaps } from "../engine/sessionSim";
@@ -27,9 +27,10 @@ import { constructorStandings, driverStandings } from "../engine/standings";
 import { driversOf } from "../engine/world";
 import { useManager } from "./context";
 import { Badge, DataTable, Flag, Meter, Panel, Segmented, StatTile, Tabs, TeamBadge, TeamStripe, Tyre, readableOn } from "./atoms";
-import { IconCheck, IconClose, IconFastForward, IconFlag, IconLock, IconPlay, IconRadio } from "./icons";
+import { IconCheck, IconClose, IconFastForward, IconFlag, IconLock, IconPlay, IconRadio, IconFlagWave, IconTrophy, IconPit, IconLap, IconTimer } from "./icons";
 import { COMPOUND, PROGRAM, PROGRAM_HINT, QUALI_STYLE, lapTime, ordinal, raceName, shortDate, t } from "./texts";
 import LiveRace from "./LiveRace";
+import { RacePoster } from "./Honours";
 import { canRender3D, textureSupport } from "../three/support";
 import { gridModels, worthIt } from "../three/assets/prefetch";
 import { circuitAssetFor } from "../three/assets/manifest";
@@ -147,7 +148,7 @@ export default function Weekend() {
   };
 
   return (
-    <div className="wk" role="dialog" aria-modal="true" aria-label={raceName(race.name)} style={{ "--team-line": readableOn(team?.color, "#0e1520") }}>
+    <div className="wk" data-desk={isLive ? undefined : stage} role="dialog" aria-modal="true" aria-label={raceName(race.name)} style={{ "--team-line": readableOn(team?.color, "#0e1520") }}>
       <header className="wk-head">
         <div className="wk-head__id">
           <Flag code={race.country} width={28} />
@@ -689,7 +690,7 @@ function Grid() {
   const quali = career.weekend.qualifying;
   const sprint = career.weekend.sprint;
   // 2021-2022: the sprint's result is the grid.
-  const order = sprint?.setsGrid ? sprint.order : quali.order;
+  const order = sundayGrid(career);
   const pole = quali.times[quali.order[0]];
   const rows = order.map((id, index) => ({ id, index, driver: career.world.drivers[id], team: career.world.teams[quali.teams[id]], own: quali.teams[id] === career.teamId }));
   return (
@@ -830,7 +831,9 @@ function Strategy({ rules, onStart }) {
       else clearTimeout(idle);
     };
   }, [year, race, teams]);
-  const own = (sprint?.setsGrid ? sprint.order : quali.order).map((id, index) => ({ id, index })).filter((entry) => quali.teams[entry.id] === career.teamId);
+  const grid = sundayGrid(career);
+  const own = grid.map((id, index) => ({ id, index })).filter((entry) => quali.teams[entry.id] === career.teamId);
+  const missed = sprint?.setsGrid ? [] : drivers.filter((driver) => quali.order.includes(driver.id) && !grid.includes(driver.id));
   const best = own[0];
   const forecast = weekendForecast(career);
   const eraHint = rules.refuelling && !rules.tyres.changesInRace
@@ -861,7 +864,10 @@ function Strategy({ rules, onStart }) {
             </p>
           )}
           <p className="wk-note">{eraHint}</p>
-          {drivers.map((driver) => (
+          {missed.map((driver) => (
+            <p className="wk-note" key={driver.id}>{driver.name} · {t("Fuera de la parrilla", "Did not qualify")} (P{quali.order.indexOf(driver.id) + 1})</p>
+          ))}
+          {drivers.filter((driver) => !missed.includes(driver)).map((driver) => (
             <PlanEditor key={driver.id} driver={driver} color={color} />
           ))}
           <div className="wk-actions">
@@ -897,8 +903,8 @@ function Result({ onContinue }) {
   const summary = career.weekend.result;
   const teams = career.world.teams;
   const own = summary.rows.filter((row) => row.teamId === career.teamId);
-  const points = own.reduce((sum, row) => sum + row.points, 0);
-  const winner = summary.rows[0];
+  const points = summary.teamPoints?.[career.teamId] ?? own.reduce((sum, row) => sum + (row.points || 0), 0);
+  const podium = summary.rows.filter(row => row.status === "finished" && row.position <= 3).slice(0, 3);
   const firstRound = (summary.round ?? 1) <= 1;
   const driverPoints = Object.fromEntries(summary.rows.map((row) => [row.driverId, row.points || 0]));
   const constructors = withMoves(constructorStandings(career), (row) => summary.teamPoints?.[row.teamId], (row) => row.teamId, firstRound);
@@ -915,29 +921,31 @@ function Result({ onContinue }) {
     .filter((row) => row.stops > 0 || row.laps.length > 0);
 
   return (
-    <div className="wk-page">
+    <div className="wk-page oc-race-results">
+      <header className="wk-c12 oc-race-hero">
+        <RacePoster summary={summary} teams={teams} />
+        <ol className="oc-podium" aria-label={t("Podio", "Podium")}>
+          {podium.map(row => <li key={row.driverId}>
+            <b>0{row.position}</b><TeamBadge team={teams[row.teamId]} size={32} />
+            <div><strong>{row.name}</strong><small>{teams[row.teamId]?.name}</small></div>
+            <span>{row.points ?? 0} pts</span>
+          </li>)}
+        </ol>
+      </header>
       <div className="wk-c7">
-        <Panel title={t("Bandera a cuadros", "Chequered flag")} meta={raceName(summary.name)} className="wk-podium">
-          {canRender3D() && (
+        <Panel icon={IconFlagWave} title={t("Bandera a cuadros", "Chequered flag")} meta={teams[career.teamId].name} className="wk-podium">
+          {podium.length === 3 && canRender3D() && (
             <div className="wk-podium__stage">
-              <React.Suspense fallback={null}>
+              <React.Suspense fallback={<div className="oc-podium-loading"><IconTrophy size={30} />{t("Podio", "Podium")}</div>}>
                 <Podium
                   year={career.year}
                   height={240}
                   label={t("Podio", "Podium")}
-                  cars={summary.rows.slice(0, 3).map((row) => ({ color: teams[row.teamId]?.color, color2: teams[row.teamId]?.color2, name: teams[row.teamId]?.name }))}
+                  cars={podium.map((row) => ({ color: teams[row.teamId]?.color, color2: teams[row.teamId]?.color2, name: teams[row.teamId]?.name, teamRef: teams[row.teamId]?.custom ? null : row.teamId }))}
                 />
               </React.Suspense>
             </div>
           )}
-          <div className="wk-winner">
-            <TeamBadge team={teams[winner.teamId]} size={48} />
-            <div>
-              <small>{t("Ganador", "Winner")}</small>
-              <strong>{winner.name}</strong>
-              <span>{teams[winner.teamId]?.name}</span>
-            </div>
-          </div>
           <ul className="wk-own" aria-label={t("Tus pilotos", "Your drivers")}>
             {own.map((row) => (
               <li key={row.driverId} className={row.points > 0 ? "is-points" : ""}>
@@ -978,7 +986,7 @@ function Result({ onContinue }) {
         </div>
         <Panel
           flush
-          title={t("Mundial", "Standings")}
+          icon={IconTrophy} title={t("Mundial", "Standings")}
           action={<Tabs label={t("Mundial", "Standings")} value={view} onChange={setView} options={[{ value: "teams", label: t("Constructores", "Constructors") }, { value: "drivers", label: t("Pilotos", "Drivers") }]} />}
         >
           {view === "teams" ? (
@@ -1015,12 +1023,12 @@ function Result({ onContinue }) {
         </Panel>
       </div>
       <div className="wk-c7">
-        <Panel flush title={t("Clasificación", "Classification")} meta={t(`${summary.laps} vueltas${summary.safetyCars ? ` · ${summary.safetyCars} coche de seguridad` : ""}`, `${summary.laps} laps${summary.safetyCars ? ` · ${summary.safetyCars} safety car` : ""}`)}>
+        <Panel icon={IconTimer} flush title={t("Clasificación", "Classification")} meta={t(`${summary.laps} vueltas${summary.safetyCars ? ` · ${summary.safetyCars} coche de seguridad` : ""}`, `${summary.laps} laps${summary.safetyCars ? ` · ${summary.safetyCars} safety car` : ""}`)}>
           <SessionTable table={sessionResultTable({ kind: "race", weekend: career.weekend, entrants: entrantsFor(career), teamId: career.teamId })} teams={teams} caption={t("Clasificación", "Classification")} />
         </Panel>
       </div>
       <div className="wk-c5">
-        <Panel flush title={t("Paradas", "Pit stops")} meta={t(`${stopRows.reduce((sum, row) => sum + (row.stops || 0), 0)} en total`, `${stopRows.reduce((sum, row) => sum + (row.stops || 0), 0)} in total`)}>
+        <Panel icon={IconPit} flush title={t("Paradas", "Pit stops")} meta={t(`${stopRows.reduce((sum, row) => sum + (row.stops || 0), 0)} en total`, `${stopRows.reduce((sum, row) => sum + (row.stops || 0), 0)} in total`)}>
           <DataTable
             dense
             caption={t("Paradas", "Pit stops")}
@@ -1038,7 +1046,7 @@ function Result({ onContinue }) {
       </div>
       {summary.chart && (
         <div className="wk-c12">
-          <Panel title={t("La carrera, vuelta a vuelta", "The race, lap by lap")}>
+          <Panel icon={IconLap} title={t("La carrera, vuelta a vuelta", "The race, lap by lap")}>
             <LapChart chart={summary.chart} />
           </Panel>
         </div>

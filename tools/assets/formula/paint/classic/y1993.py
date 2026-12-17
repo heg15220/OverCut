@@ -14,7 +14,10 @@ from paint.classic.signes import venturi
 from paint.classic.silverstone import jordan92
 from paint.classic.witney import ben92_93
 
+from paint.classic.mp48 import mp48
+
 HANDLERS = {
+    '1993-mclaren-mp4-8': mp48,
     '1993-benetton-b193': ben92_93,
     '1993-benetton-b193b': ben92_93,
     '1993-ferrari-f93a': transverse,

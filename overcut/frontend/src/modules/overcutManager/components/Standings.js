@@ -4,6 +4,7 @@
  * line chart with the player's line in the team colour, and the results matrix.
  */
 
+import { IconTrophy, IconLevelUp, IconFlagWave } from "./icons";
 import React, { useMemo, useState } from "react";
 import { countingRoundsFor } from "../../overcutTrayectoria/engine/eras";
 import { constructorStandings, driverStandings } from "../engine/career";
@@ -150,7 +151,7 @@ export default function Standings() {
 
       <div className="mn-ds__grid">
         <div className="mn-ds__main">
-          <Panel flush title={isDrivers ? t("Pilotos", "Drivers") : t("Constructores", "Constructors")} meta={t(`${rows.length} en la tabla`, `${rows.length} listed`)}>
+          <Panel icon={IconTrophy} flush title={isDrivers ? t("Pilotos", "Drivers") : t("Constructores", "Constructors")} meta={t(`${rows.length} en la tabla`, `${rows.length} listed`)}>
             {rows.length ? (
               <DataTable
                 caption={isDrivers ? t("Mundial de pilotos", "Drivers' championship") : t("Mundial de constructores", "Constructors' championship")}
@@ -168,7 +169,7 @@ export default function Standings() {
         </div>
 
         <div className="mn-ds__side">
-          <Panel title={t("Puntos por ronda", "Points by round")} meta={isDrivers ? t("Los 8 primeros y los tuyos", "Top 8 and yours") : undefined}>
+          <Panel icon={IconLevelUp} title={t("Puntos por ronda", "Points by round")} meta={isDrivers ? t("Los 8 primeros y los tuyos", "Top 8 and yours") : undefined}>
             {series.length && raced > 1 ? (
               <>
                 <LineChart
@@ -209,7 +210,7 @@ export default function Standings() {
 
         {raced > 0 && rows.length > 0 && (
           <div className="mn-ds__full">
-            <Panel flush title={t("Resultados por carrera", "Results by race")} meta={isDrivers ? t("Posición en meta", "Finishing position") : t("Puntos por carrera", "Points per race")}>
+            <Panel icon={IconFlagWave} flush title={t("Resultados por carrera", "Results by race")} meta={isDrivers ? t("Posición en meta", "Finishing position") : t("Puntos por carrera", "Points per race")}>
               <div className="mn-dt-wrap">
                 <table className="mn-dt mn-dt--dense mn-se-matrix">
                   <caption className="mn-sr">{t("Resultados por carrera", "Results by race")}</caption>

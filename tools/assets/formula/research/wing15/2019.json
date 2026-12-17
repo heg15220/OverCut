@@ -18,6 +18,27 @@
     "sensor": [42, 138, 258],
     "housing": "white"
   },
+  "2019-ferrari-sf90": {
+    "sources": ["73760b4578511c2d","e3a8f56cdf23c2ec","f9a8261571d02667","293e2afe78c51bbb","4b8db8187774d3f4"],
+    "reading": "SF90 del test de febrero. La cresta interior se levanta detrás de V-Power y las dos hojas negras caen gradualmente hacia la placa. El labio rojo conserva un borde alto al exterior. Se distinguen dos parejas de separadores y dos guías inferiores.",
+    "reach": [418,454,476,493,514],
+    "primary": [138,151,173],
+    "incidence": 5,
+    "arch": [776,27,321,18],
+    "starts": [256,264,271,283],
+    "fan": 47,
+    "split": [[31,26,23,20],[38,27,21,14]],
+    "loading": [11,20,32,37],
+    "bridges": [363,461,606,825],
+    "adjuster": 599,
+    "lean": -18,
+    "relief": [342,43,11,8],
+    "trim": [334,621,4],
+    "fair": 143,
+    "sensor": [47,176,262],
+    "housing": "dark",
+    "paint": ["base","base","@frontWing","@frontFlap","@frontFlap"]
+  },
   "2019-haas-vf-19": {
     "sources": ["7a7d1136f9637b3c", "e5db9f65cbd1de42", "464082e9f64dd064", "eb77029e2d57a117"],
     "reading": "VF-19 negro y oro con Rich Energy. La salida se mantiene casi plana cerca de la rueda, con caída suave de las dos láminas superiores y ligera subida en la unión al panel negro. El primer labio ancho continúa detrás de la garganta poco profunda.",

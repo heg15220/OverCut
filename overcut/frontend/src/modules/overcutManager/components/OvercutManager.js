@@ -16,14 +16,19 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { config } from "../../../config/constants";
 import { prepareBootstrap } from "../../overcutTrayectoria/engine/world";
 import { closeWeekend, createCareer, createContext, nextAction, openOffseason, simulateWeekend, startWeekend } from "../engine/career";
-import { acceptJob, startNextSeason } from "../engine/offseason";
+import { acceptJob, openSeasonMarket, startNextSeason } from "../engine/offseason";
 import { ensureSeasonPack, ensureSeasonPacks, loadSeasonPack, seasonPackYears } from "../engine/packs/seasonPacks";
 import { unreadCount } from "../engine/inbox";
+import { advanceInterval, needsAdvance } from "../engine/interval";
+import CalendarPassage from "./CalendarPassage";
 import { deleteLocal, loadLocal, loadLocalSummary, saveLocal } from "../engine/save";
 import { ManagerContext } from "./context";
 import Setup from "./Setup";
 import { t } from "./texts";
 import "./OvercutManager.css";
+import "./styles/presentation.css";
+import "./styles/desk.css";
+import "./styles/honours.css";
 
 const loadBootstrap = async () => {
   try {
@@ -127,10 +132,14 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
   const careerRef = useRef(null);
   const [version, setVersion] = useState(0);
   const [screen, setScreen] = useState("setup");
+  React.useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [screen]);
   const [summary, setSummary] = useState(() => loadLocalSummary());
   const [section, setSection] = useState({ id: "central", params: {} });
   const [sheet, setSheet] = useState(null);
   const [moments, setMoments] = useState([]);
+  const [passage, setPassage] = useState(null);
   const [weekendOpen, setWeekendOpen] = useState(false);
   const [saveState, setSaveState] = useState("idle");
   const [error, setError] = useState(null);
@@ -206,6 +215,17 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
 
   const enterCareer = useCallback(
     (career, welcome = true) => {
+      if (!welcome && !career.ended) {
+        const context = contextRef.current;
+        // A v6 save did not store the debut year of a real junior.
+        for (const driver of Object.values(career.world.drivers)) {
+          if (driver.real && driver.status === "junior" && !driver.debutYear) {
+            const first = context.bootstrap.driverProfiles[driver.name]?.firstYear;
+            if (first) driver.debutYear = first;
+          }
+        }
+        openSeasonMarket(context, career);
+      }
       careerRef.current = career;
       setScreen("hub");
       setSection({ id: "central", params: {} });
@@ -258,6 +278,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     if (careerRef.current) saveLocal(careerRef.current);
     careerRef.current = null;
     setScreen("setup");
+    setPassage(null);
     setMoments([]);
     setWeekendOpen(false);
     setSummary(loadLocalSummary());
@@ -277,31 +298,47 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     (options) => {
       const career = careerRef.current;
       if (!career) return;
-      const { stops } = closeWeekend(career);
+      const { stops } = closeWeekend(career, contextRef.current, { interactive: true });
       setWeekendOpen(false);
+      if (needsAdvance(career)) go("central");
       const index = career.season.results.length - 1;
       const result = options?.showResult === true && index >= 0 ? [{ type: "race", index }] : [];
       pushMoments([...result, ...momentsFromStops(career, stops)]);
       bump();
       persist();
     },
-    [bump, persist, pushMoments],
+    [bump, go, persist, pushMoments],
   );
 
   /** Simulate the next weekend without opening it. */
   const quickWeekend = useCallback(() => {
     const career = careerRef.current;
-    if (!career || career.ended) return;
+    if (!career || career.ended || needsAdvance(career)) return;
     simulateWeekend(career);
     finishWeekend({ showResult: true });
   }, [finishWeekend]);
 
+  const finishPassage = useCallback(() => {
+    setPassage(null);
+    pushMoments(passage.notices);
+  }, [passage, pushMoments]);
+
   /** The Continue button: whatever comes next in the season. */
-  const advance = useCallback(() => {
+  const advance = useCallback((step) => {
     const career = careerRef.current;
-    if (!career) return;
+    if (!career || passage) return;
     const action = nextAction(career);
-    if (action.kind === "race") {
+    if (action.kind === "calendar") {
+      // RF-CAR-03, RF-INB-01/02. Persist the actual stop immediately. Playback
+      // only delays presentation, never the simulation or a pending decision.
+      const from = career.interval.today;
+      const stops = act(c => advanceInterval(c, step));
+      const to = career.interval.today;
+      if (section.id !== "calendar" && section.id !== "central") go("calendar");
+      const notices = momentsFromStops(career, stops);
+      if (from === to || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) pushMoments(notices);
+      else setPassage({ from, to, notices, race: action.race });
+    } else if (action.kind === "race") {
       act((c) => startWeekend(c));
       setWeekendOpen(true);
     } else if (action.kind === "review") {
@@ -318,7 +355,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     } else if (action.kind === "ended") {
       pushMoments([{ type: "ended" }]);
     }
-  }, [act, go, pushMoments]);
+  }, [act, go, pushMoments, section.id, passage]);
 
   const toOffseason = useCallback(() => {
     const result = act((c) => openOffseason(c));
@@ -402,6 +439,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
             <Hub backTo={backTo} fallbackMode={fallbackMode} />
           </React.Suspense>
         )}
+        {passage && <CalendarPassage {...passage} onFinish={finishPassage} />}
         {error && (
           <div className="mn-toast mn-toast--bad" role="alert">
             <span>{error === "load" ? t("No se pudo cargar la partida guardada.", "The saved career could not be loaded.") : t("Algo ha fallado al crear la partida.", "Something went wrong creating the career.")}</span>

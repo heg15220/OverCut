@@ -1,24 +1,43 @@
-# Monoplazas de OverCut de 1988 a 2026
+# Monoplazas de OverCut de 1976 a 2026
 
-**Studio 4** cubre 39 años de monoplazas. El catálogo tiene 531 entradas de competición. Se conservan los 153 coches anteriores y se incorporan 378 chasis o variantes con modelos propios. Las 381 escenas incluyen además el prototipo FIRST F189 de 1989 y los estudios hipotéticos March CG911C de 1993 y Larrousse LH95 de 1995. Los tres se guardan fuera de la parrilla. El [calendario de temporadas jugables](../../../overcut/frontend/src/modules/overcutManager/data/seasons/README.md) tiene su propio alcance.
+**Catálogo local de Studio 6.** Las 51 temporadas suman 863 chasis y variantes de competición en 667 combinaciones de temporada y constructor. Conviven 155 coches anteriores y 708 modelos propios. Las 711 escenas incluyen además el prototipo FIRST F189 de 1989 y los estudios hipotéticos March CG911C de 1993 y Larrousse LH95 de 1995. Los tres se guardan fuera de la parrilla. El [calendario de temporadas jugables](../../../overcut/frontend/src/modules/overcutManager/data/seasons/README.md) tiene su propio alcance.
 
 Alcance del [SRS, apartados 7.2 y 7.3](../../../docs/manager/SRS.md) y [ADR-001](../../../docs/manager/ADR-001-pila-3d.md) · RF-3D-01, RF-3D-02, RF-3D-04, RF-3D-05, RF-3D-06, RNF-02, RNF-03 y RNF-04. El trabajo afecta a los modelos y a su representación. Las dimensiones visuales se mantienen separadas del cálculo de colisiones y del rendimiento de cada temporada.
 
-## Instalar en el Manager
+## Ampliación de 1977–1985 y 1987
 
-Descarga la [colección privada Studio 4](https://github.com/heg15220/overcut-manager-assets/releases/tag/formula-20261216-1976-2026-studio-4). Se puede instalar directamente, incluso en una copia del proyecto que carezca de las entregas previas de coches. La colección abarca los modelos de competición, el coche de seguridad y sus miniaturas. Los circuitos y los demás recursos del Manager se distribuyen aparte.
+Los [281 modelos adicionales](research/heritage/README.md) aportan 1.124 GLB y 281 miniaturas. Cada chasis se instala con sus tres niveles de carrera y la versión de exposición. Para la primera integración sobre el índice de 427 modelos propios ejecuta los controles de la sección de generación y usa el siguiente comando desde esta carpeta con los diez años juntos.
 
-1. Descarga los cinco paquetes `OverCut-F1-Web-*.zip`, `OverCut-Manager-Originales-1976-2026.zip`, `OverCut-Manager-Safety-Car.zip` y `SHA256SUMS.txt`. Usa los archivos de la misma edición que los [índices del juego](../../../overcut/frontend/src/modules/overcutManager/data). Las sumas SHA-256 permiten identificar cada descarga.
-2. Con el frontend detenido, extrae los siete ZIP en `overcut/frontend/public/manager-assets/` conservando las rutas internas. Los modelos propios se colocan en `cars/formula/<año>/` y `thumbs/formula/<año>/`, los originales en `cars/<año>/` y `thumbs/`, y el coche de seguridad en `safety-car/` junto con su miniatura en `thumbs/`. Mantén las carpetas de los demás activos.
-3. Los archivos `formula-assets.json`, `manager-assets.json` y `safety-car.json` se incluyen en el código y se adjuntan a la entrega como referencia. El [inventario](../../../docs/manager/validation/monoplazas-distribucion-studio-4.json) recoge el tamaño y el número de ficheros de cada tipo. La [nota de integración](../../../docs/manager/MONOPLAZAS-REANUDAR.md) describe el alcance de esta revisión y las limitaciones de las fuentes.
+```powershell
+& $py -B publish.py --install --update 1977 1978 1979 1980 1981 1982 1983 1984 1985 1987
+```
 
-| Paquetes instalables | GLB | Miniaturas | Contenido |
-| --- | ---: | ---: | --- |
-| 5 Web | 1.512 | 378 | Tres niveles de carrera y una exposición por modelo propio |
-| Originales | 584 | 158 | Archivos de la colección anterior, incluidas variantes fuera del índice activo |
-| Safety-Car | 3 | 1 | Coche de seguridad |
+En la exportación local se usaron 16 vistas de revisión de 640 píxeles y 3 muestras. Los parámetros de render de estas vistas y de la miniatura son independientes de los niveles de geometría del juego. La ampliación de la colección privada corresponde a la huella `3bd69eab0876d8f0`.
 
-Para editar los coches se ofrecen además cinco ZIP `Blender` con las 381 escenas propias y cinco ZIP `GLB` con tres resoluciones por escena sin el empaquetado web. Estos últimos incluyen también las versiones web de los tres estudios bajo `Estudios/`. Los diez paquetes de trabajo son opcionales para jugar. La distribución de los paquetes y sus materiales es privada. En el repositorio de código se conservan el generador, los datos, los enlaces y los resultados históricos de las pruebas.
+## Studio 6
+
+La [selección de cuatro coches](../../../outputs/OverCut-F1-1988-2026/index.html#studio-6) reúne dos revisiones de morro y alerón delantero, el [MP4-22](research/pair/MP422.md) y el [W12](research/pair/W12.md), junto a dos construcciones nuevas en Blender, el [MP4/8](research/pair/MP48.md) y el [SF90](research/pair/SF90.md). Cada coche tiene tres niveles de carrera, un GLB de expositor y un archivo de Blender editable.
+
+Se guardan los 157 modelos originales con su manifiesto. La marca `replacement` de las dos nuevas construcciones sustituye las entradas correspondientes en carrera, expositor y créditos. La sustitución solo se activa para la variante principal de la temporada y el equipo. La restricción de uso privado se mantiene incluso cuando existe una versión archivada.
+
+## Studio 5 en la instalación local
+
+En la [galería](../../../outputs/OverCut-F1-1988-2026/index.html#studio-5) el filtro de novedades reúne 236 escenas. El nombre histórico del directorio de salida se mantiene para conservar los enlaces. Las temporadas de 1977 a 1985 y 1987 quedan fuera del catálogo. La galería incluye 1989 aunque esa temporada carece de paquete jugable.
+
+- Los [dos modelos de Hamilton](research/pair/README.md) son el McLaren MP4-22 de 2007 con frontal abierto y el Mercedes W12 de 2021. Las fichas explican los cambios de geometría, los elementos pintados y la configuración tomada como referencia.
+- Las [secciones delanteras de 1988 a 1996](research/front76/README.md) distinguen la caída de la punta, el perfil de las alas y el contorno de las placas. De las 187 escenas de este bloque, 184 pertenecen al catálogo de competición.
+- Las [47 fichas de 1976 y 1986](research/heritage/README.md) se combinan con [los paneles de cada chasis](heritage.py). Se conservan las entradas anteriores del 312T, B186, 98T y 015. Los coches con más de una variante disponen de selector en el expositor.
+- El P34 tiene seis nodos de rueda, con dos pares directrices. La distancia del segundo eje al trasero se guarda en `tandem`. En el Manager se calcula su ángulo a partir de la distancia de cada eje para que las dos parejas describan la misma curva. En boxes, ambas ruedas delanteras de cada lado comparten el tiempo de servicio. Se mantienen los cuatro tiempos de esquina del simulador.
+
+## Instalar la edición publicada Studio 6
+
+La [release privada de Studio 6](https://github.com/heg15220/overcut-manager-assets/releases/tag/formula-20261216-1976-2026-studio-6) conserva los paquetes originales y añade los intervalos `1977-1979`, `1980-1982`, `1983-1985` y `1987-1987`. El paquete anterior `1976-1986` solo contiene los dos años de sus extremos. Los archivos con el prefijo `anterior-` documentan el índice anterior.
+
+1. Verifica los ficheros con `SHA256SUMS.txt`. Si partes del código `82548ffbe`, extrae `OverCut-Manager-Codigo-3bd69eab0876d8f0.zip` en la raíz de una copia limpia del proyecto. Incluye los datos de las temporadas y el índice actualizado.
+2. Para una instalación completa de los coches, descarga los diez ZIP `OverCut-F1-Web-*`, `OverCut-Manager-Originales-1976-2026.zip` y `OverCut-Manager-Safety-Car.zip`. Con el frontend detenido, extrae los doce en `overcut/frontend/public/manager-assets/` conservando sus rutas internas. Si ya tenías Studio 6 con huella `0eaf63d3201f4f07`, solo necesitas los cuatro paquetes Web de la ampliación además del código actualizado.
+3. Conserva los demás recursos. Los circuitos y los cascos se distribuyen por separado. El inventario `distribucion.json` recoge los tamaños y cantidades.
+
+Los diez ZIP Blender contienen 711 escenas editables y los diez ZIP GLB incluyen las mallas de trabajo y las variantes de estudio. La galería de clásicos se puede abrir sin el juego. Extrae su ZIP y abre `index.html`. Para tener enlaces a los modelos desde la galería, extrae los ZIP Blender y Web de la ampliación junto al archivo HTML. La distribución es privada.
 
 ## Chasis de 1998 a 2009
 
@@ -80,20 +99,20 @@ foreach ($kind in 'Web','GLB','Blender','hashes') {
 }
 ```
 
-En `outputs/OverCut-F1-1988-2026/`, abre `index.html` para la galería, `medidas.html` para superponer dos coches a escala o `comparar.html` para revisar las ediciones por temporada y ángulo. Las vistas de juego solo se activan al existir recibos de carga de los mismos GLB. El comparador utiliza los renders locales de `build` y, si existen, los de `studio-2-comparison`, `studio-3-comparison` y `check`. Conserva las carpetas de caché al mover estos visores.
+En `outputs/OverCut-F1-1988-2026/`, abre `index.html` para la galería, `medidas.html` para superponer dos coches a escala o `comparar.html` para revisar las ediciones por temporada y ángulo. Las vistas de juego solo se activan al existir recibos de carga de los mismos GLB. El comparador utiliza los renders locales de `build` y, si existen, los de `studio-2-comparison`, `studio-3-comparison`, `studio-4-comparison` y `check`. Conserva las carpetas de caché al mover estos visores.
 
 El paso opcional [reference_views.py](reference_views.py) coloca la misma cámara en las dos ediciones para el Ferrari F2004M, el [Red Bull RB5 en Montmeló](https://commons.wikimedia.org/wiki/File:Vettel_Spain_2009.jpg) y dos vistas del [Mercedes W12 de presentación](https://www.caranddriver.com/es/formula-1/a35692569/f1-mercedes-w12-presentacion/). El ángulo sirve para comparar siluetas y decoración. El F2004M es la adaptación de competición de 2005. Se conserva el Ferrari de 2004 ya existente.
 
-Para una regeneración completa, el paso `hashes` vuelve a leer los ZIP, coteja cada miembro y la instalación y escribe las sumas en `../.cache/formula/release-studio-4/`. La publicación en GitHub es una operación aparte.
+Para una regeneración completa, el paso `hashes` vuelve a leer los ZIP, coteja cada miembro y la instalación y escribe las sumas en `../.cache/formula/release-studio-6/`. La publicación en GitHub es una operación aparte.
 
 ### Entrega a partir de varias ediciones
 
 Para actualizar el visor de medidas con escenas de distintas ediciones, ejecuta `& $py -B scale_view.py --snapshot`. El visor muestra las cotas guardadas con cada escena y requiere todas las vistas de los chasis seleccionados. La orden sin opciones sigue exigiendo una generación completa con la versión actual del código.
 
-Para reproducir el tipo de distribución de Studio 4 usa la instalación completa del Manager y las escenas correspondientes en `../.cache/formula/build/`. Los ZIP Web se construyen desde la carpeta pública. Las fuentes y los GLB sin empaquetar proceden de cada directorio de producción. Esta operación permite conservar coches de ediciones anteriores cuando solo ha cambiado un grupo. Mantén juntos los binarios y sus fuentes.
+Para preparar la distribución de Studio 6 usa la instalación completa del Manager y las escenas correspondientes en `../.cache/formula/build/`. Los ZIP Web se construyen desde la carpeta pública. Las fuentes y los GLB sin empaquetar proceden de cada directorio de producción. Esta operación permite conservar coches de ediciones anteriores cuando solo ha cambiado un grupo. Mantén juntos los binarios y sus fuentes.
 
 ```powershell
 & $py -B installed_release.py all
 ```
 
-[installed_release.py](installed_release.py) escribe 17 ZIP, los tres índices del juego, `distribucion.json` y `SHA256SUMS.txt` en `../.cache/formula/release-studio-4/`. Para actualizar solo los paquetes que abarcan 1998–2009, ejecuta `& $py -B installed_release.py 1996 2002 metadata` si los demás ZIP ya están preparados. Los años de la orden son los iniciales de cada intervalo de empaquetado. El paso `metadata` incorpora todos los grupos al inventario. La preparación de la distribución no ejecuta la batería de pruebas de juego ni publica la Release.
+[installed_release.py](installed_release.py) prepara 29 ZIP y los índices de una reconstrucción completa en `../.cache/formula/release-studio-6/`. Agrupa los primeros doce años en cuatro bloques de tres años. La release ampliada conserva la partición de los seis paquetes Web anteriores y añade cuatro para evitar descargar de nuevo las temporadas ya instaladas. Para instalar una edición usa la partición indicada en su propio inventario. La preparación local de los paquetes no publica la release.

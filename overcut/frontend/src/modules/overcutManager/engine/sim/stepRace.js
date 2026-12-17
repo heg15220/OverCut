@@ -75,7 +75,7 @@ import { byYear, raceBalance } from "../rules";
 import { calibrationFor, damageOf, RELIABILITY } from "../incidents";
 import { circuitFor } from "../venue";
 import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, confirmContact, contactClaim, contactConfirmed, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
-import { alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, smoothSetup, stepLateral } from "./lateral";
+import { LANE, alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, smoothSetup, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
@@ -86,7 +86,7 @@ import { stageAt, stageInfoAt, stopEvents } from "./pitStop";
 import { contactDepth, fieldReport, planFieldGrip, raceField, stepRaceField } from "./raceField";
 import { STATES, WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
-import { NO_STEER, steerSnapshotAt, steeringSetup } from "./steering";
+import { NO_STEER, laneCurvature, steerSnapshotAt, steeringSetup } from "./steering";
 import { aeroSetup, wingsOf } from "./aero";
 import { anyFeatureOn, circuitClassOf, defenceStep, diveStep, featureOn, latRingPush, tacticsBlockOf, tacticsSetup, towPullOutStep } from "./tactics";
 import { cornerRatioOf, downforceCutOf, dragCutOf, towStep, wakePhysicsSetup } from "./wakePhysics";
@@ -1154,8 +1154,7 @@ const beginLap = (state, i, lap, t) => {
     sim.failTau[i] = at;
     sim.failReason[i] = failure.reason;
     sim.failCorner[i] = corner ?? 0;
-    // INC-3 (§4.4): a progressive failure shows first - limping with smoke for its symptomSec before it stops, on the
-    // same lap (same retirement, same moment of the lap as before; an early failure has a shorter symptom).
+    // INC-3: the planned distance is an upper bound. A car losing power also has a wall-clock limit in race time.
     if (sim.crash && failure.reason === "mechanical" && car.failure && car.failure.mode === "progressive" && car.failure.symptomSec > 0) {
       sim.crash.symptomTau[i] = Math.max(0.001, at - car.failure.symptomSec / sim.budget[i]);
     }
@@ -1371,6 +1370,68 @@ const retireCar = (state, i, reason, corner) => {
   sim.active[i] = 0;
   sim.inPit[i] = 0;
   if (sim.duelOther[i] >= 0) endDuel(sim, i);
+};
+
+// RF-SIM-09. Resolve failures before building the traffic ring, even if a car
+// is stationary and will never cross its next distance-based checkpoint.
+const failureTraffic = (state) => {
+  const sim = state._sim;
+  const C = sim.crash;
+  if (!C) return;
+  for (let i = 0; i < sim.n; i++) {
+    if (!sim.active[i]) continue;
+    const car = state.cars[i];
+    const lap = sim.laps[i] + 1;
+    const failing = C.failPhase[i] === 1;
+    if (failing && sim.clock - C.failSince[i] >= C.data.retired.limpMaxSec) {
+      sim.failTau[i] = -1;
+      retireCar(state, i, "mechanical", null);
+      failurePhase(state, i, 2, (event) => pushEvent(state, lap, event));
+      continue;
+    }
+    const broken = car.retireAtLine && lap >= car.retireAtLine;
+    if (broken && !C.limpSince[i]) C.limpSince[i] = sim.clock;
+    if (broken && sim.clock - C.limpSince[i] >= RACE_DAMAGE.suspension.limpMaxSec) {
+      retireCar(state, i, car.suspensionFailure ? "mechanical" : "collision", car.retireCorner ?? null);
+      continue;
+    }
+    if (sim.inPit[i] || C.off[i] || !(failing || broken || (car.puncture && sim.delay[i] > 0))) {
+      C.pullSide[i] = 0;
+      continue;
+    }
+    if (C.pullSide[i]) continue;
+    if (sim.duelOther[i] >= 0) endDuel(sim, i);
+    // Choose only once. If already alongside, move away from the neighbour.
+    const mid = (roomAt(sim.side, sim.P[i], 1) + roomAt(sim.side, sim.P[i], -1)) / 2;
+    let sign = sim.lat[i] >= mid ? 1 : -1;
+    for (const j of [sim.behind[i], sim.ahead[i]]) {
+      if (j < 0 || !sim.active[j] || sim.inPit[j]) continue;
+      const gap = Math.abs(sim.P[i] - sim.P[j]);
+      if (Math.abs(gap - Math.round(gap)) * sim.tables.length < sim.side.spec.carLength) {
+        sign = sim.lat[i] >= sim.lat[j] ? 1 : -1;
+        break;
+      }
+    }
+    C.pullSide[i] = sign;
+  }
+};
+
+// Reserve the same clear side for approaching traffic. Otherwise a second
+// attacker can box in the first follower and pin the whole train to the edge.
+const routeAroundFailures = (sim) => {
+  const C = sim.crash;
+  if (!C) return;
+  C.bypassSide.fill(0);
+  for (let k = 0; k < sim.ringSize; k++) {
+    const i = sim.ring[k];
+    if (!C.pullSide[i] || sim.pitCall[i]) continue;
+    let distance = 0;
+    for (let j = sim.behind[i]; j >= 0 && j !== i; j = sim.behind[j]) {
+      distance += sim.gapM[j];
+      if (distance > C.data.retired.bypassApproachM || C.pullSide[j] || sim.pitCall[j]) break;
+      C.bypassSide[j] = C.pullSide[i];
+    }
+  }
 };
 
 // ------------------------------------------------------------------ a step
@@ -1726,14 +1787,11 @@ const advance = (state, i) => {
     car.overtakeActive = deploying;
   }
   // INC-2 (§4.3): a broken suspension limps (race-damage.json suspension.limpShare) to the line, or for limpMaxSec and
-  // then pulls over (checkpoints): it retires as before, in the same lap.
+  // then pulls over (failureTraffic): it retires in the same lap.
   if (car.parts) {
     const limping = Boolean(car.retireAtLine) && sim.laps[i] + 1 >= car.retireAtLine;
     sim.crash.limp[i] = limping || (car.puncture && sim.delay[i] > 0) || sim.crash.failPhase[i] === 1 ? 1 : 0;
-    if (limping) {
-      mult *= RACE_DAMAGE.suspension.limpShare;
-      if (!(sim.crash.limpSince[i] > 0)) sim.crash.limpSince[i] = sim.clock;
-    }
+    if (limping) mult *= RACE_DAMAGE.suspension.limpShare;
   }
   // INC-3 (§4.4): the symptom of a progressive failure - the power or grip left (car.failure.limp).
   if (sim.crash && sim.crash.failPhase[i] === 1 && car.failure) {
@@ -1795,10 +1853,16 @@ const advance = (state, i) => {
   }
   const Pfree = P1;
   sim.heldBy[i] = HELD_BY.NONE;
+  // A stricken car yields its place without a duel. The box gate below,
+  // the next car's gap and all neutralisation limits remain in force.
+  const bypass = a >= 0 && !sc && !sim.red && sim.crash && sim.crash.pullSide[a] &&
+    !sim.crash.pullSide[i] && !sim.inPit[a] && !sim.pitCall[a] &&
+    Math.abs(sim.lat[i] - sim.lat[a]) >= sim.side.spec.separation - 1e-9;
 
   // Nobody drives through the car in front (unless passing it or lapping it).
   if (a >= 0 && sim.inPit[i] === 0) {
     const exempt =
+      bypass ||
       (sim.duelOther[i] === a && (sim.duelRole[i] === ROLE.PASSING || sim.duelRole[i] === ROLE.YIELDING || sim.duelRole[i] === ROLE.SIDE_BY_SIDE)) ||
       (sim.lapDiff[i] < 0 && !sc) ||
       (sim.lapDiff[i] > 0 && !sc && gapM < balance.traffic.minGapMetres) ||
@@ -1809,7 +1873,7 @@ const advance = (state, i) => {
     // the geometry of OVT-1 decides). Before, a car out of the tow was held minGapMetres (1.5 lengths) behind even
     // beside the other one and could never get alongside.
     const pending = Boolean(sim.passPending && sim.passPending[i] && sim.passPending[i].b === a);
-    const beside = !exempt && !pending && Boolean(sim.ovt && sim.ovt.towPullOut) && Math.abs(sim.lat[i] - sim.lat[a]) >= sim.side.spec.carWidth;
+    const beside = !exempt && !pending && !sim.crash?.bypassSide[i] && Boolean(sim.ovt && sim.ovt.towPullOut) && Math.abs(sim.lat[i] - sim.lat[a]) >= sim.side.spec.carWidth;
     if (beside) {
       // Up to level, never exactly on it (LEVEL_EPS, a fraction of a millimetre): two cars tied on P have no order -
       // the one in front then measured the car beside it as "ahead" at frac(0) = 0 instead of a lap, held itself where
@@ -1901,7 +1965,7 @@ const advance = (state, i) => {
   }
   if (
     a >= 0 && sim.inPit[i] === 0 && sim.minFollowSec > 0 && sim.clock - sim.followSince[i] >= sim.followSettleSec && !sc && !N && !sim.red &&
-    sim.lapDiff[i] === 0 && !unlapExempt(sim, i)
+    sim.lapDiff[i] === 0 && !bypass && !unlapExempt(sim, i)
   ) {
     const ahead = sim.P0[i] + frac(sim.P[a] - sim.P0[i]);
     const limit = Math.min(ahead - balance.traffic.minGapMetres / tables.length, ahead - (sim.P[a] - placeAgo(sim, a, sim.minFollowSec)));
@@ -2205,10 +2269,8 @@ const checkpoints = (state, i, from, to) => {
   // SIM-8 trafico-sesion: a session's car has no first-corner plan, no pit wall and no duels.
   const session = sim.mode === SIM_MODE.SESSION;
 
-  // RF-SIM-09: a suspension broken in a touch - the car limps to the line and stops there (INC-2: or pulls over after
-  // race-damage.json suspension.limpMaxSec of limping, whichever comes first: same retirement, same lap).
-  const limpedOut = Boolean(sim.crash) && sim.crash.limpSince[i] > 0 && sim.clock - sim.crash.limpSince[i] >= RACE_DAMAGE.suspension.limpMaxSec;
-  if (car.retireAtLine && lap >= car.retireAtLine && (to >= RETIRE_AT_LINE_TAU || limpedOut)) {
+  // RF-SIM-09: the line can come before the independent time limit in failureTraffic.
+  if (car.retireAtLine && lap >= car.retireAtLine && to >= RETIRE_AT_LINE_TAU) {
     retireCar(state, i, car.suspensionFailure ? "mechanical" : "collision", car.retireCorner ?? null);
     return;
   }
@@ -3382,12 +3444,14 @@ export const stepOnce = (state) => {
   sim.clock += sim.dt;
   sim.steps += 1;
   if (sim.lane.traffic) sim.lane.traffic.departed.length = 0;
+  failureTraffic(state);
   if (state.safetyCar && state.safetyCar.since === undefined) state.safetyCar.since = scSince(state);
 
   // SIM-5: a new neutralisation taken on, the safety car moved and the VSC clock run before the cars move.
   neutralStep(state, pushEvent);
   buildRing(sim);
   const first = measureGaps(sim);
+  routeAroundFailures(sim);
   neutralLeader(state);
   for (let i = 0; i < sim.n; i += 1) {
     sim.P0[i] = sim.P[i];
@@ -3849,7 +3913,7 @@ export const snapshot = (state) => {
     ...aeroFlagsOf(state, i),
     // RF-SIM-01 / RF-SIM-02 / RF-3D-05 (steering.js; contract with three/): road-wheel and steering-wheel angle (rad,
     // + = right) from the path the car drives where it is, the era's ratio and lock; null in the pit lane.
-    ...steerOf(sim, i),
+    ...steerOf(sim, i, cv?.motion),
     };
   });
   // SIM-3 / F1M24-GAMEPLAY §1.7 `snapshot.start` (on the array, so `snapshot(state)[i]` stays per car).
@@ -3902,12 +3966,17 @@ const limpOf = (sim, i, car, limp) => {
  * place and speed past the flag) from the curvature of its path at its share and lateral offset, the speed and the
  * error being paid; NO_STEER (both null) in the pit lane, out of the race once it started, or without the racing line's geometry.
  */
-const steerOf = (sim, i) => {
+const steerOf = (sim, i, motion) => {
   if (!sim.steer || sim.inPit[i] !== 0 || !sim.side || !sim.side.track) return NO_STEER;
   const cool = sim.cool[i] === 1;
   // Before the lights every car is on the grid or on the formation lap (not yet `active`): steered like on the road.
   if (!cool && !sim.active[i] && sim.started) return NO_STEER;
-  return steerSnapshotAt(sim.steer, sim.side.track, cool ? sim.coolP[i] : sim.P[i], cool ? sim.coolLat[i] : sim.lat[i], cool ? sim.coolV[i] : sim.v[i], sim.incident[i]);
+  // RF-SIM-07: include the move out, the correction alongside and the return to the racing line.
+  // Read only the bounded acceleration after separation. Never steer towards a speculative target.
+  const lane = sim.latState[i];
+  const moving = sim.started && !cool && !motion && !sim.incident[i] && lane !== LANE.PIT && lane !== LANE.PIT_EXIT;
+  const extra = moving ? laneCurvature(sim.steer, sim.v[i], sim.side.smooth?.aL[i], sim.dt) : 0;
+  return steerSnapshotAt(sim.steer, sim.side.track, cool ? sim.coolP[i] : sim.P[i], cool ? sim.coolLat[i] : sim.lat[i], cool ? sim.coolV[i] : sim.v[i], sim.incident[i], extra);
 };
 
 /** SIM-C4 (AUD-C9): car `i`'s weave offset now (m, 3 decimals), 0 when nobody weaves. */

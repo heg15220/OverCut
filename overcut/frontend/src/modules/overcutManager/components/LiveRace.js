@@ -104,7 +104,8 @@ import { applyTick, createRaceClient, mirrorOf } from "../engine/worker/raceClie
 import { circuitFor } from "../engine/venue";
 import { useManager } from "./context";
 import { Segmented, Tyre } from "./atoms";
-import { EventBanner, Feed, HudMiniMap, PitTimer, PlaybackBar, SectorBars, SpeedCallout, StatusStrip, TimingTower } from "./Broadcast";
+import { EventBanner, HudMiniMap, PitTimer, PlaybackBar, SectorBars, SpeedCallout, StatusStrip, TimingTower } from "./Broadcast";
+import RadioChat, { radioOrderText, useRadioDetails } from "./RadioChat";
 import { mirrorTyreC } from "./tyreTempHud";
 import { createBannerQueue, currentBanner, dismissBanner, drsBanners, drsCalls, eventBanners, lapCallouts, offerBanners, offerReplay } from "./hudBanners";
 import { createPitClock, setPitEstimate, stepPitClock } from "./pitTimer";
@@ -117,7 +118,7 @@ import { PACING } from "../three/cutPacing";
 import { countdownReplacesBanners, createSectorClock, hasSectorTimes, incidentOf, lapCountdownOf, lapSectorsOf, lastLapOf, raceInLap, raceOutLap, sectorClockBest, sectorClockSectors, stepSectorClock, stopsOf, towerModeName, towerModesFor, yellowFlag } from "./tower";
 import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, engineChunk, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, raceTriggers, reasonText, segmentName, speedsOf, stepCar, viewName, viewsOf } from "./playback";
 import useAutoSpeed from "./useAutoSpeed";
-import { IconFastForward, IconFlag, IconHeadset, IconBattle, IconLock, IconShuffle } from "./icons";
+import { IconFastForward, IconFlag, IconHeadset, IconBattle, IconLock, IconShuffle, IconRadio } from "./icons";
 import { createTowerTiming, lifePercent, observeTyres, tyresAt } from "./raceReadouts";
 import { IconLap, IconNextEvent } from "./icons";
 import "./styles/weekend.css";
@@ -128,7 +129,7 @@ import { useRaceAudio } from "../three/audio";
 import SoundControl from "../three/audio/SoundControl";
 
 import { battlesIn, carAt, clockModeOf, computedUntil, createContinuity, eventTime, leaderLap, liveCarAt, liveSafetyCarAt, liveSafetyCarWindows, liveVscAt, liveYellowsAt, nextLiveTau, raceEndTime, safetyCarWindows, standingsAt } from "./raceClock";
-import { FoldToggle, ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
+import { ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
 import { cardOpenOf, foldKeyOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
 import { SC_HUD, scInThisLap, scMapPose, scPhaseLabel, scPhaseOf, vscDeltaOf, vscEnding } from "./hudSafetyCar";
 import { lightsOutOf, procedureLimit, replayTimelineOf, startProcedureOf, startStateAt, startTimelineOf } from "./startLights";
@@ -147,6 +148,9 @@ import FlagBanner from "./FlagBanner";
 import { flagBannerOf } from "./flagBannerModel";
 import { carAtPose, damageMapOf, incidentRadioOf, mirrorIncident, rowMarkOf } from "./incidentModel";
 import { radioLine, worded } from "./radioLines";
+import { createDriverChannel, teamCalls } from "./driverRadio";
+import { useDriverVoice } from "./useDriverVoice";
+import driverRadioConfig from "../data/balance/driver-radio.json";
 import { installHudPreview, previewCar, previewCountdown, previewEvents, previewFrame } from "./hudPreview";
 import { BROADCAST, battleTrendOf, broadcastViewOf, lapClockOf, radioNowOf, rpmScaleOf, showsIn, telemetryFrameOf } from "./broadcastModel";
 // HUD-R2: the pit-board skin of the zoned HUD, last so it dresses what the blocks' own sheets lay out.
@@ -259,6 +263,7 @@ const quickSource = (state) => {
   const startTimeline = replayTimelineOf({ rules: rulesOf(state.era, state.year), seed: state.seed ?? `${state.year}` });
   const source = {
     kind: "quick",
+    driverChannel: createDriverChannel(),
     current: state,
     circuit,
     lapRef,
@@ -273,7 +278,7 @@ const quickSource = (state) => {
     rows: (tau) => standingsAt(state.cars, tau, circuit, lapRef),
     sample: (car, tau) => carAt(car, tau, circuit, lapRef),
     eventTime: (event, leaderId) => timeOf(event, leaderId),
-    radioTime: (message) => state.cars.find((car) => car.id === message.carId)?.history?.[message.lap - 1]?.end ?? Infinity,
+    radioTime: (message) => message.token ? message.at : state.cars.find((car) => car.id === message.carId)?.history?.[message.lap - 1]?.end ?? Infinity,
     scWindows: (leaderId) => safetyCarWindows(state.events, Object.fromEntries(state.cars.map((car) => [car.id, car])), circuit, leaderId),
     duels: () => [],
     yellows: () => [],
@@ -341,6 +346,7 @@ const stepSource = (client, mirror) => {
   };
   const source = {
     kind: client.kind,
+    driverChannel: createDriverChannel(),
     current: mirror,
     circuit,
     lapRef,
@@ -497,6 +503,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const current = source.current;
   const { circuit, lapRef } = source;
   const userCars = current.cars.filter((car) => car.isUser);
+  const { driverChannel } = source;
+  const hasResultRadio = useRef(false);
 
   const [, setFrame] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -569,6 +577,12 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const [cardFolds, setCardFolds] = useState({});
   const [towerOpen, setTowerOpen] = useState(false);
   const [feedOpen, setFeedOpen] = useState(HUD.layout.blocks.side.feedOpen);
+  const radioButton = useRef(null);
+  const chatOrders = useRef([]);
+  const closeChat = () => {
+    setFeedOpen(false);
+    radioButton.current?.focus({ preventScroll: true });
+  };
   // tower-modes (HUD-2): hud.json's order for the year; sectors only when the engine times them.
   const sectorTimes = hasSectorTimes(current.cars);
   // VIEW-16 (HUD-C2): a step race's history has no sector times; the view times them on the engine's trace.
@@ -743,7 +757,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   useEffect(() => {
     if (!done) return undefined;
     finishedRef.current = true;
-    const id = setTimeout(() => finish.current(source.finalState()), LIVE_VIEW.finish.handBackRealMs);
+    const delay = hasResultRadio.current ? Math.max(driverRadioConfig.finishMs, LIVE_VIEW.finish.handBackRealMs) : LIVE_VIEW.finish.handBackRealMs;
+    const id = setTimeout(() => finish.current(source.finalState()), delay);
     return () => clearTimeout(id);
   }, [done, source]);
 
@@ -805,7 +820,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const feed = [...visibleEvents.filter((event) => !event.preview), ...held].filter((event) => worthTelling(event, byId, positions));
   // A step race: in race-time order (events and duels come from two logs).
   if (source.steps) feed.sort((a, b) => (a.at ?? 0) - (b.at ?? 0));
-  const recent = feed.slice(-16).reverse();
+  const recent = feed.slice(-16);
   const scWindow = source.scWindows(leader?.car.id).find((w) => tau.current >= w.from && tau.current < w.to);
   const fastest = visibleEvents.filter((event) => event.type === "fastest").pop();
   // RF-SIM-10: a red-flag neutralisation is a spell with `red` (step race) or a red flag
@@ -988,7 +1003,17 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // Race3D draws), on the replay mix. The rest (camera, events, start) is this repaint's.
   // AUD-C3 (HUD-C2): the engineer's messages heard so far, each with its car and the side of its panel (your first card
   // on the left, the second on the right; hud.json layout) for the radio's pan (audio.json ui.radio, AUD-C-2).
-  const audioRadio = radioForAudio(current.radio, (message) => source.radioTime(message) <= tau.current, userCars);
+  const towerRules = rulesOf(current.era, current.year);
+  const towerTiming = useMemo(() => createTowerTiming(source.lapRef), [source]);
+  const relatives = towerTiming(rows, tau.current);
+  const responses = driverChannel.update({
+    race: current, rows, events: [...visibleEvents, ...held], now: tau.current, lap: displayLap, wetness, focusId, relatives,
+    life: (row) => tyresAt(row.car, row.pose, towerRules).life, eventTime: eventAt, radioTime: source.radioTime,
+    final: current.finished && tau.current >= raceEnd ? source.finalState() || current : null,
+    neutral: Boolean(redFlag || scWindow), minImpact: HUD.incidents.radio.impactMinSeverity,
+  });
+  hasResultRadio.current = Boolean(responses[responses.length - 1]?.result);
+  const audioRadio = radioForAudio([...(current.radio || []), ...responses], (message) => source.radioTime(message) <= tau.current, userCars);
   // HUD-C3 (hooks of AUD-C-3 / AUD-C-4, F1M24-CHINA §1.5 «Spray»): the engine's weather in the §1.5 shape (the
   // worker's weatherNow renamed, nothing computed) and each car's spray when the worker sends it; absent, null.
   const frameWeather = source.steps ? frameWeatherOf(current.weatherNow) : null;
@@ -1039,6 +1064,15 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // ---- player calls: through the engine (the worker for a step race), RF-CMD-01/02
   const command = (name, ...callArgs) => {
     source.command(name, ...callArgs);
+    driverChannel.order(name, callArgs[0], tau.current, displayLap, callArgs[1]);
+    const text = radioOrderText(name, callArgs[1]);
+    if (text && byId[callArgs[0]]?.isUser) {
+      chatOrders.current.push({
+        key: `order-${callArgs[0]}-${tau.current}-${name}-${chatOrders.current.length}`,
+        at: tau.current, lap: displayLap, kind: "radio", message: { carId: callArgs[0], kind: "order" }, text,
+      });
+      if (chatOrders.current.length > driverRadioConfig.history) chatOrders.current.shift();
+    }
     repaint();
   };
   const skip = (fn) => () => {
@@ -1105,7 +1139,6 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const towerOrder = rows.map((row) => ({ id: row.car.id, out: Boolean(row.out || row.pose.gone) }));
 
   // tower-modes (HUD-2): what each mode shows, read from the lap history up to the clock.
-  const towerRules = rulesOf(current.era, current.year);
   const timedEvents = visibleEvents.map((event) => ({
     type: event.type,
     carId: event.carId,
@@ -1131,8 +1164,6 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const ownSectorBest = (car) => (liveSectors ? sectorClockBest(sectorClocks.current.get(car.id)) : ownBestSectors(car));
   const sectorsOf = (car) => (liveSectors ? sectorClockSectors(sectorClocks.current.get(car.id)) : lapSectorsOf(car, tau.current));
   const raceBestSectors = towerMode === "sectors" ? current.cars.map(ownSectorBest).reduce((best, own) => best.map((value, index) => Math.min(value, own[index])), [Infinity, Infinity, Infinity]) : null;
-  const towerTiming = useMemo(() => createTowerTiming(source.lapRef), [source]);
-  const relatives = towerTiming(rows, tau.current);
   const towerRows = rows.map((row, index) => {
     const relative = relatives[index];
     const { pose } = row;
@@ -1198,17 +1229,26 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
 
   const over = current.finished && tau.current >= raceEnd;
 
-  // ---- the feed: radio and commentary, newest first (RF-CMD-03)
+  // RF-CMD-03: chronological team conversation and track commentary.
   const leaderId = leader?.car.id;
   // INC-6 (RF-CMD-03, RNF-08): the team radio as it is heard - the engine's calls and the view's own words for your
   // incidents (incidentModel.incidentRadioOf), in race order, and never a message without words (radioLines.worded:
   // the battle radio and the spray call reached the plate empty, HUD-R2 open item).
-  const teamRadio = worded([...(current.radio || []), ...incidentRadioOf(visibleEvents, userCars.map((car) => car.id))], career, names).sort((a, b) => source.radioTime(a) - source.radioTime(b));
-  const feedEntries = [
+  const incidents = incidentRadioOf(visibleEvents, userCars.map((car) => car.id))
+    .filter((msg) => !["incident-out", "incident-impact"].includes(msg.kind) ||
+      !responses.some((r) => r.carId === msg.carId && r.at === msg.at && ["out", "impact"].includes(r.topic)));
+  const teamRadio = worded([...teamCalls(current.radio, responses, source.radioTime), ...incidents, ...responses], career, names)
+    .sort((a, b) => source.radioTime(a) - source.radioTime(b));
+  const feedEntries = feedOpen || !shell.canZone || shell.box.h < HUD.layout.minViewportPx.h || shell.box.w < HUD.layout.minViewportPx.w ? [
+    ...chatOrders.current.filter((entry) => entry.at <= tau.current),
     ...teamRadio
-      .filter((message) => source.radioTime(message) <= tau.current)
-      .slice(-8)
-      .map((message, index) => ({ key: `r-${message.lap}-${message.kind}-${index}`, at: source.radioTime(message), lap: message.lap, kind: "radio", alert: false, text: radioLine(career, message, names) })),
+      .filter((message) => (!message.carId || byId[message.carId]?.isUser) && source.radioTime(message) <= tau.current)
+      .slice(-driverRadioConfig.history)
+      .map((message) => ({
+        key: message.token || `r-${source.radioTime(message)}-${message.carId}-${message.kind}-${message.otherId}`,
+        at: source.radioTime(message), lap: message.lap, kind: "radio", message,
+        text: radioLine(career, message, names),
+      })),
     ...recent.map((event, index) => ({
       key: `e-${event.lap}-${event.type}-${event.carId}-${index}`,
       at: event.at ?? source.eventTime(event, leaderId),
@@ -1218,8 +1258,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       text: commentary(event, names, current.track),
     })),
   ]
-    .sort((a, b) => (b.at ?? 0) - (a.at ?? 0))
-    .slice(0, 24);
+    .sort((a, b) => (a.at ?? 0) - (b.at ?? 0)) : [];
 
   // ---- HUD-3 event banners: one at a time, at the race time the engine gives (hudBanners.js)
   const leaderEnds = (leader?.car.history || []).filter((entry) => !entry.retired).map((entry) => entry.end);
@@ -1271,7 +1310,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // HUD-PIT HP-2 (§3.2 «Radio», RF-CMD-03): the card's radio channel - the orders given from the cards and the engineer's calls.
   const cardRadio = useRef(null);
   if (!cardRadio.current) cardRadio.current = createCardRadio();
-  const onSaid = (said) => sayOrder(cardRadio.current, { ...said, at: now() / 1000 });
+  const onSaid = (said) => sayOrder(cardRadio.current, { ...said, at: now() / 1000, reply: false });
   const pitCar = pitDialogId ? byId[pitDialogId] : null;
   const pitRow = pitCar ? rowOf[pitCar.id] : null;
   const closePitDialog = () => setPitDialogId(null);
@@ -1299,7 +1338,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // A banner may be several laps later than the action (a steward decision).
   const recording = banner && in3D && HUD.banners.replay.enabled ? archive.find(banner.replayEvent) : null;
   const clip = banner && in3D ? offerReplay(bannerQueue.current, hasAction(recording) ? recording : null, realNow) : null;
-  const replayDrivers = { names, drivers: byId, year: current.year, round: current.race?.round, grandPrixId: current.race?.grandPrixId };
+  const replayDrivers = useRadioDetails(source);
   const onBannerReplay = clip
     ? (shown) => {
         const trigger = BANNER_REPLAY[shown.kind] || shown.kind;
@@ -1343,6 +1382,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const radioOn = hudLive && !replay && BROADCAST.radio.enabled
     ? radioNowOf(teamRadio.filter((message) => userCars.some((car) => car.id === message.carId) || !message.carId), source.radioTime, tau.current, BROADCAST.radio.showSec)
     : null;
+  const voice = useDriverVoice(radioOn?.message, audio, !replay && playing && !auto.held, speed, userCars);
 
   // Match an onboard fight to its actual driver. On other cameras keep
   // the director's headline battle.
@@ -1364,7 +1404,9 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     towerRows: towerRowsShown({ rows: towerRows, open: towerOpen }),
     towerFlag: true,
     towerModes: towerModes.length > 1,
-    feedOpen,
+    feedOpen: false,
+    radioAccess: !replay,
+    radioChat: feedOpen && !replay,
     map: cameraMode !== "map",
     centre: showBand ? "telemetry" : showPlate ? "plate" : null,
     centrePlate: showBand && showPlate,
@@ -1535,9 +1577,15 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
           <FlagBanner banner={flagBanner} />
         </div>
       )}
-      {zones.rects?.radio && radioOn && (
+      {zones.rects?.radio && feedOpen && !replay && (
+        <div className="bc-zone rc-zone" data-zone="radio">
+          <RadioChat entries={feedEntries} details={replayDrivers} onClose={closeChat} />
+        </div>
+      )}
+      {zones.rects?.radio && !feedOpen && radioOn && (
         <div className="bc-zone" data-zone="radio" key={`radio-${radioOn.at}`}>
-          <RadioPlate radio={radioOn} name={byId[radioOn.message.carId]?.name || t("Muro", "Pit wall")} color={byId[radioOn.message.carId]?.color || userCars[0]?.color} text={radioLine(career, radioOn.message, names)} />
+          <RadioPlate radio={radioOn} details={replayDrivers} onOpen={() => setFeedOpen(true)}
+            name={byId[radioOn.message.carId]?.name || t("Muro", "Pit wall")} color={byId[radioOn.message.carId]?.color || userCars[0]?.color} text={radioLine(career, radioOn.message, names)} />
         </div>
       )}
 
@@ -1634,13 +1682,17 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       )}
 
       <aside className={`lv-side${zoned && !feedOpen ? " is-feed-closed" : ""}`} aria-label={t("Pista", "Track")}>
-        {zoned && (
+        {zoned && !replay && (
           <span className="lv-side__radio">
-            <FoldToggle open={feedOpen} onToggle={setFeedOpen} what={t("la radio", "the radio")} />
+            <button type="button" ref={radioButton} className="rc-toggle" aria-expanded={feedOpen}
+              aria-label={feedOpen ? t("Plegar la radio", "Collapse radio") : t("Desplegar la radio", "Expand radio")}
+              onClick={() => setFeedOpen((open) => !open)}>
+              <IconRadio size={15} /> Radio
+            </button>
           </span>
         )}
         {cameraMode !== "map" && <HudMiniMap circuit={circuit} cars={stageCars} focusId={tvSubjectId} rules={raceRules} box={shell.box} zoned={zoned} label={t("Minimapa", "Mini map")} />}
-        <Feed entries={feedEntries} />
+        {!zoned && !replay && <RadioChat entries={feedEntries} details={replayDrivers} />}
       </aside>
 
       <PlaybackBar
@@ -1671,7 +1723,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
           <IconFastForward size={16} />
           {t("Al final", "To the flag")}
         </button>
-        <SoundControl audio={audio} />
+        <SoundControl audio={audio} driverVoice={voice} />
         <ImmersiveToggle shell={shell} />
       </PlaybackBar>
     </div>

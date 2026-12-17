@@ -239,7 +239,10 @@ def nose(b,d):
         flag(b,.5,.795,.716,.036)
         b.word('TOMMY HILFIGER',.5,.763,.672,.012,'bold',ink,stretch=True)
         supplier(b,.5,.857,.689,.022,ink)
-        star(b,.5,.931,.715,.062,ink,'#71777C' if y==2019 else '#ADB7C4')
+        if y==2021:
+            star(b,.5,.931,.656,.065,ink,'#ADB7C4')
+        else:
+            star(b,.5,.931,.715,.062,ink,'#71777C')
 
 
 def wings(b,part,d):
@@ -282,9 +285,14 @@ def wings(b,part,d):
                     (.684,'#CED8DC'),(.858,metal),(1,'#C6CED7')],horizontal=True)
             flap_oil(b,d,.544,.384,DARK)
         elif y==2021:
-            wash(b,[(0,DARK),(.139,DARK),(.216,cyan),(.79,'#00B9B4'),(.882,DARK),(1,DARK)],
-                 horizontal=True)
-            flap_oil(b,d,.517,.369,PAPER)
+            # The turquoise field wraps two independent vanes. Curve the
+            # inner border and leave the outer carbon and adjuster exposed.
+            field=arc((.279,.0),(.205,.021),(.187,.32),(.161,.5))
+            field+=arc((.161,.5),(.127,.77),(.085,.995),(.141,.993))
+            field+=arc((.141,.993),(.412,.998),(.654,.932),(.733,.86))
+            b.path([(1-u,v) for u,v in field+[(.73,.5),(.713,0)]],cyan)
+            b.word('PETRONAS',.555,.252,.304,.248,'bold',PAPER,stretch=True)
+            b.word('SYNTIUM',.571,.713,.281,.312,'fast',PAPER,stretch=True)
         else:
             blade=arc((.057,.689),(.307,.753),(.676,.629),(.923,.946))
             b.path(blade+[(.175,.982),(.081,.909)],cyan)

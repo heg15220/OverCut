@@ -28,35 +28,16 @@ import { setObjectives } from "./board";
 import { startingStaff } from "./market";
 import { constructorStandings, emptySeason, driverStandings } from "./standings";
 import { developmentNewSeason, pendingNextGains, regulationCutCar } from "./development";
-import { worldForSeason } from "./packs/packWorld";
+import { realWorldFor } from "./seasonMarket";
 import { financeNewSeason } from "./finance";
 import { deliverHistoryEvents } from "./history";
-import { addInventedJuniors, buildManagerWorld, fillEmptySeats, prestigeFor, refreshRating, teamsByPace } from "./world";
-import { MARKET, beatsMateOf, desirabilityOf, fillRivalSeats, marketOpen, openAiMarket, protectedDrivers } from "./marketAI";
+import { addInventedJuniors, fillEmptySeats, prestigeFor, refreshRating, teamsByPace } from "./world";
+import { MARKET, beatsMateOf, desirabilityOf, fillRivalSeats, protectedDrivers } from "./marketAI";
+import { initPaddock } from "./paddock";
 import { PHASES, seasonMixOf } from "./career";
 import { pullSkills } from "./drivers/skills";
 
-const realWorldFor = (context, year, seed) => {
-  const { bootstrap } = context;
-  // A season with a pack is built from it, whatever the bootstrap holds (RF-CAR-02, RF-CAR-03).
-  if (context.packs?.[year]) return worldForSeason({ bootstrap, reference: context.reference, year, seed, packs: context.packs });
-  if (year > bootstrap.lastDataYear || !(bootstrap.lineupsByYear[String(year)] || []).length) return null;
-  return buildManagerWorld({ bootstrap, reference: context.reference, year, seed });
-};
-
-/**
- * RF-STF-04, SRS 6.5: once the market is open (market.json openShare of the season),
- * the rivals draw up next year's line-ups and announce renewals and pre-contracts
- * (marketAI.js openAiMarket). Strict mode follows next year's real world when the
- * game has it (its pack is loaded with the current one). Idempotent; returns the
- * plan, or null before the market opens or for a spectator.
- */
-export const openSeasonMarket = (context, career, { force = false } = {}) => {
-  if (career.spectator || (!force && !marketOpen(career))) return null;
-  if (career.market.ai?.year === career.year + 1) return career.market.ai;
-  const nextReal = realWorldFor(context, career.year + 1, career.seed);
-  return openAiMarket(career, { nextReal, profiles: context.bootstrap.driverProfiles || {} });
-};
+export { openSeasonMarket } from "./seasonMarket";
 
 /** A season score for growth: how a driver did against the car and the team-mate. */
 const seasonScores = (career) => {
@@ -205,6 +186,7 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
   const signed = career.market.signed;
   const leaving = new Set(career.market.leaving);
   const userTeam = teams[userId];
+  const developing = new Set(Object.values(career.paddock?.teams || {}).map(t => t.prospect?.driverId).filter(Boolean));
 
   // Merge in anyone history brings that we have never met.
   if (real) {
@@ -246,6 +228,12 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
     const driver = drivers[id];
     const deal = signed[id];
     if (!driver || !userTeam) return;
+    if (!deal && previous.teams[userId].reserve === id && !userTeam.reserve) {
+      driver.status = "reserve";
+      driver.teamId = userId;
+      userTeam.reserve = id;
+      return;
+    }
     if (deal) {
       driver.contract = { teamId: userId, until: year + deal.years - 1, salary: deal.salary, role: deal.role };
       if (deal.seat === "reserve") {
@@ -293,7 +281,8 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
     world: { year, teams, drivers },
     previous: before,
     userId,
-    locked: userNext,
+    locked: strict ? userNext : new Set([...userNext, ...Object.keys(career.paddock?.academy.members || {})]),
+    policies: career.paddock?.teams,
     fixed,
     real,
     strict,
@@ -334,10 +323,10 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
   else {
     // History's new prospects come on to the market.
     Object.values(real.drivers).forEach((driver) => {
-      if (driver.status === "junior" && drivers[driver.id]?.status !== "grid") drivers[driver.id] = { ...driver };
+      if (driver.status === "junior" && !drivers[driver.id]?.teamId && !career.paddock?.academy.members[driver.id] && !developing.has(driver.id)) drivers[driver.id] = { ...driver };
     });
   }
-  trimPool(world);
+  trimPool(world, career.paddock?.academy, developing);
   fillEmptySeats(world, year);
   Object.values(world.teams).forEach((team) => {
     team.drivers.forEach((id) => {
@@ -401,6 +390,7 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
   deliverHistoryEvents(career);
   // RF-FIN-01..05, RF-HQ-01: new books, finished deals dropped, new offers, HQ into the new season.
   financeNewSeason(career);
+  initPaddock(career);
   return career;
 };
 
@@ -415,11 +405,14 @@ const aiNextGains = (team, stream) => {
 };
 
 /** Keep the market a market: the best free agents and prospects, and nobody long gone. */
-const trimPool = (world) => {
+const trimPool = (world, academy, developing) => {
   const seated = new Set(Object.values(world.teams).flatMap((team) => [...team.drivers, team.reserve].filter(Boolean)));
   const free = Object.values(world.drivers).filter((driver) => !seated.has(driver.id) && driver.status === "free").sort((a, b) => b.rating - a.rating);
   const juniors = Object.values(world.drivers).filter((driver) => !seated.has(driver.id) && driver.status === "junior").sort((a, b) => b.talent - a.talent);
   const keep = new Set([...seated, ...free.slice(0, 16).map((driver) => driver.id), ...juniors.slice(0, 16).map((driver) => driver.id)]);
+  Object.keys(academy?.members || {}).forEach(id => keep.add(id));
+  developing.forEach(id => keep.add(id));
+  academy?.scouts.forEach(scout => { if (scout.assignment) keep.add(scout.assignment); });
   Object.keys(world.drivers).forEach((id) => {
     if (!keep.has(id)) delete world.drivers[id];
   });

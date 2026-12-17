@@ -528,12 +528,14 @@
           }
         },
         "retired": {
-          "type": "object", "additionalProperties": false, "required": ["yawRateDegS", "parkDecelG", "parkLateralMs", "parkOffEdgeM", "parkCrawlKmh", "limpShare", "status", "source"],
+          "type": "object", "additionalProperties": false, "required": ["yawRateDegS", "parkDecelG", "parkLateralMs", "parkOffEdgeM", "parkCrawlKmh", "limpShare", "limpMaxSec", "bypassApproachM", "status", "source"],
           "properties": {
             "$comment": {"type": "string"},
             "yawRateDegS": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
             "parkDecelG": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
             "parkLateralMs": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
+            "limpMaxSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 90},
+            "bypassApproachM": {"type": "number", "exclusiveMinimum": 0, "maximum": 300},
             "parkOffEdgeM": {"type": "number", "minimum": 0, "maximum": 50},
             "parkCrawlKmh": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
             "limpShare": {"type": "number", "minimum": 0, "maximum": 1},

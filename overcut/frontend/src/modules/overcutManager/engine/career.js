@@ -47,6 +47,10 @@ import { formAfterRace, formRiskOf, moraleDrift, ownIncidentsOf, pressureOf } fr
 import { FEELINGS, SLIDERS, feelingsOf, idealSetup, neutralSetup, practiceRun, satisfactionOf, setupLapTime } from "./setup";
 import anchorBalance from "../data/balance/historical-anchors.json";
 import { raceSkillsOf } from "./drivers/skills";
+import { advancePaddock, initPaddock } from "./paddock";
+import { beginInterval, needsAdvance } from "./interval";
+import { MARKET } from "./marketAI";
+import { openSeasonMarket } from "./seasonMarket";
 
 export const MANAGER_GAME = "overcut-manager";
 /**
@@ -54,7 +58,7 @@ export const MANAGER_GAME = "overcut-manager";
  * v3: books, sponsors, HQ (RF-FIN, RF-HQ); v4: historical mode (RF-CAR-05); v5: the twelve driver attributes
  * (RF-STF-02); v6: driver form (INC-4, RF-STF-05). save.js migrates older saves.
  */
-export const MANAGER_VERSION = 6;
+export const MANAGER_VERSION = 7; // v7: constructor policies, conversations, scouts and academy.
 
 /**
  * RF-CAR-05: Histórico estricto or Libre. Strict (the default, data/balance/historical-anchors.json):
@@ -262,6 +266,7 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
   if (!personalized && isRegulationReset(year + 1)) addInbox(career, { kind: "regulations", year: year + 1 });
   // RF-INB-02: historical events already due at the start of the career.
   deliverHistoryEvents(career);
+  initPaddock(career);
   return career;
 };
 
@@ -419,10 +424,12 @@ export const PRACTICE_PROGRAMS = ["setup", "longrun", "quali"];
 export const QUALI_STYLES = ["safe", "normal", "push"];
 
 export const startWeekend = (career) => {
+  if (needsAdvance(career)) return null;
   if (career.phase === PHASES.PRESEASON) career.phase = PHASES.RACING;
   const race = currentRace(career);
   if (!race || career.ended) return null;
   if (career.weekend?.round === career.round) return career.weekend;
+  delete career.interval;
   career.weekend = { round: career.round, stage: "practice", practice: null, qualifying: null, plans: {}, result: null, setups: {}, runs: {} };
   return career.weekend;
 };
@@ -964,6 +971,14 @@ export const setPlan = (career, driverId, plan) => {
   return career;
 };
 
+/** RF-WKD-02. Keep the full Saturday classification, including non-qualifiers. */
+export const sundayGrid = (career) => {
+  const { sprint, qualifying } = career.weekend;
+  const order = sprint?.setsGrid ? sprint.order : qualifying.order;
+  const limit = !career.customSeason && (currentRace(career)?.gridLimit ?? rulesFor(eraOf(career)).regulations.gridLimit);
+  return limit ? order.slice(0, limit) : order;
+};
+
 /**
  * Sunday's race arguments (race.js createRace / sim createStepRace take the same):
  * the grid, every car's plan, crews and strategists, the weekend seed. Plain data
@@ -977,7 +992,11 @@ export const weekendRaceArgs = (career) => {
   if (!weekend.qualifying) runQualifyingSession(career, {});
   const race = currentRace(career);
   // SRS 6.1/6.4 fixed anchors: only the real starters (Indianapolis 2005: the six Bridgestone cars).
-  const entrants = raceStarters(career, entrantsFor(career));
+  const source = sundayGrid(career);
+  const eligible = raceStarters(career, entrantsFor(career));
+  const entrants = !weekend.sprint?.setsGrid && source.length < weekend.qualifying.order.length
+    ? eligible.filter((entrant) => source.includes(entrant.id))
+    : eligible;
   const stream = substream(weekendSeed(career), "plans");
   const base = defaultPlan(career);
   const plans = {};
@@ -995,7 +1014,6 @@ export const weekendRaceArgs = (career) => {
   });
   const { crews, strategists } = crewsFor(career);
   // Anyone who has lost their seat since Saturday starts from the back. 2021-2022: the sprint sets the grid.
-  const source = weekend.sprint?.setsGrid ? weekend.sprint.order : weekend.qualifying.order;
   const grid = source.filter((id) => entrants.some((entrant) => entrant.id === id));
   entrants.forEach((entrant) => {
     if (!grid.includes(entrant.id)) grid.push(entrant.id);
@@ -1078,7 +1096,7 @@ export const completeRace = (career, state) => {
   const names = Object.fromEntries(state.cars.map((car) => [car.id, car.name]));
   const classification = classificationOf(state);
   const fastestLap = state.fastestLap?.carId || null;
-  const scored = scoreRace({ rows: classification, fastestLapDriverId: fastestLap, year: career.year, era: eraOf(career),
+  const scored = scoreRace({ round: career.round + 1, rows: classification, fastestLapDriverId: fastestLap, year: career.year, era: eraOf(career),
     poleDriverId: weekend.qualifying?.order?.[0], finalRound: career.round === career.world.races.length - 1 });
   // The sprint's points count for the round they were scored in (2021-).
   const sprint = weekend.sprint || null;
@@ -1208,7 +1226,7 @@ const afterRaceMorale = (career, summary, state) => {
 
 /** The whole weekend in one go, with the strategist's plan and safe choices. */
 export const simulateWeekend = (career) => {
-  startWeekend(career);
+  if (!startWeekend(career)) return null;
   if (!career.weekend.practice) runPractice(career, {});
   if (!career.weekend.qualifying) runQualifyingSession(career, {});
   if (career.customSeason && isSprintWeekend(career) && !career.weekend.sprint) completeSprint(career, createSprintRace(career));
@@ -1224,7 +1242,7 @@ export const simulateWeekend = (career) => {
  * parts, rivals develop, money moves, the board reacts and something may land
  * on the desk. Returns the stops the interface should show.
  */
-export const closeWeekend = (career) => {
+export const closeWeekend = (career, context = null, { interactive = false } = {}) => {
   const weekend = career.weekend;
   if (!weekend?.result) return { stops: [] };
   career.flags = { stops: [] };
@@ -1244,7 +1262,7 @@ export const closeWeekend = (career) => {
   boardAfterRace(career, summary);
   if (career.ended && !career.jobOffers.length) career.jobOffers = generateJobOffers(career, "sacked");
 
-  const marketRound = Math.ceil(raceCount * 0.55);
+  const marketRound = Math.ceil(raceCount * MARKET.openShare);
   if (!career.customSeason && career.round + 1 === marketRound) addInbox(career, { kind: "market-open", year: career.year + 1, stop: false });
   if (!career.customSeason && career.round + 1 === raceCount - 3) {
     const expiring = driversOf(career.world, career.teamId).filter((driver) => driver.contract && driver.contract.until <= career.year);
@@ -1254,9 +1272,12 @@ export const closeWeekend = (career) => {
   career.weekend = null;
   career.round += 1;
   career.globalRound += 1;
-  if (!career.ended) maybeEvent(career);
-  // RF-INB-02: historical events due before the next GP.
-  deliverHistoryEvents(career);
+  if (!interactive || !beginInterval(career)) {
+    if (!career.ended) maybeEvent(career);
+    deliverHistoryEvents(career);
+  }
+  advancePaddock(career, summary);
+  if (context && !career.ended) openSeasonMarket(context, career);
 
   if (career.round >= raceCount) endSeason(career);
   return { stops: career.flags.stops, summary };
@@ -1408,6 +1429,7 @@ export const nextAction = (career) => {
   if (career.phase === PHASES.OFFSEASON) return { kind: "new-season", year: career.year + 1 };
   const race = currentRace(career);
   if (!race) return { kind: "review" };
+  if (needsAdvance(career)) return { kind: "calendar", race };
   return { kind: "race", race, stage: career.weekend?.round === career.round ? career.weekend.stage : "preview" };
 };
 

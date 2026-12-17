@@ -156,6 +156,183 @@
       }
     ]
   },
+  "2019-ferrari-sf90": {
+    "colors": [
+      "#E82921",
+      "#A6151F",
+      "#FFCC0F",
+      "#111214"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "frontEnd": "base",
+      "rearWing": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "halo": "carbon",
+      "rim": "steel",
+      "spanFlaps": true,
+      "uvCowlSill": 0.249,
+      "flapRear": "dark",
+      "sill": "dark"
+    },
+    "labels": {
+      "side": "Shell",
+      "cover": "Mission Winnow",
+      "nose": "AMD",
+      "rear": "Mission Winnow",
+      "front": "V-Power",
+      "endplate": "MAHLE",
+      "cockpit": "HUBLOT"
+    },
+    "shape": {
+      "nose": "thumb",
+      "pod": "undercut",
+      "intake": "triangle",
+      "fin": "cut",
+      "exhaust": "single",
+      "wheelbaseEstimateM": 3.653
+    },
+    "special": [
+      "high-side-inlets",
+      "outwash-wing",
+      "high-cameras",
+      "axle-vanes",
+      "s-duct"
+    ],
+    "notes": "Sebastian Vettel, Barcelona, febrero de 2019. Rojo mate, nariz corta con pulgar y dos canales altos, cinco planos con caída exterior y dos deflectores inferiores. Toma cenital triangular, pontones de entrada rectangular elevada, brazo inferior rojo, lateral recortado y aleta con cuña negra sobre el cinco blanco. Se excluyen la capa de Singapur y las parrillas de sensores de pruebas.",
+    "number": "5",
+    "sources": [
+      {
+        "url": "https://www.formula1.com/en/latest/article/f1-pre-season-testing-vettel-heads-sainz-at-the-end-of-day-1.2JJU5sSZJ2MC4w0HzkYVhK",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2019/Testing/BarcelonaTestOne/DayOne/1017344088-SUT-20190218-Formel1_Test_00941Barcelona-16x9.webp",
+        "sha256": "e3a8f56cdf23c2ec6dffda8d78d2c957b8410fc9eb6ef882b0360ae3605e5b98",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/f1-winter-testing-vettel-leads-day-1-at-midway-point.5ZYLgwrzRcSlNHykE8wzp2",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2019/Testing/BarcelonaTestOne/DayOne/1017343566-SUT-20190218-MS2_2925-16x9.webp",
+        "sha256": "73760b4578511c2d7a6c343245f4dac1d01bb49989018ffd3b1484d0a921d603",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=7#2019_04_349",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_349_2019-02-26_w0900.webp",
+        "sha256": "aa17d6c3364729d82a01b9c773bedb7a41701fc2190863dbcb2ddc4a036ff2ba",
+        "views": [
+          "front3q",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_016",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_016_2019-02-27_w0900.webp",
+        "sha256": "78a7c7f41673dd5a6c72d7b74f93e9de44a37b6f48f0d119f3f294953490f0dd",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=7#2019_04_350",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_350_2019-02-26_w0900.webp",
+        "sha256": "adfd5beb75198ad656def9d93716129e5a019a8d7f3197983c3d83e4746eca4e",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/test-2-day-1-the-best-imagery-from-barcelona.6tzZGz0SAZaMMAiWDR1uzY",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2019/Testing/BarcelonaTestTwo/DayOne/1017358816-LAT-20190226-_56I4889-16x9.webp",
+        "sha256": "293e2afe78c51bbbea37bd1a32a39c938a8c91d364fe24b74baf1dfedac5ff30",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_248",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_248_2019-03-01_w0900.webp",
+        "sha256": "8aaa264a083a606232e5eb2f26d3846490dbc0d5ef205695012c2e8892617064",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_013",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_013_2019-02-27_w0900.webp",
+        "sha256": "0d0f1db52fc5f98df477d19833ea861ccc8635ccf36f1f9581fb3b3a5d5cdb5b",
+        "views": [
+          "cockpit",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_135",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_135_2019-02-27_w0900.webp",
+        "sha256": "4bef15f8a5d625f0fd818b71ae27b78c01e01147ada04f01a547ea186e2c162b",
+        "views": [
+          "front3q",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_247",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_247_2019-03-01_w0900.webp",
+        "sha256": "f9a8261571d0266728b7b4ee715d63454c7bb0790558aa00b96f8764bf2a1988",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=7#2019_04_333",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_333_2019-02-26_w0900.webp",
+        "sha256": "a55e88bf294413eb7c1e7f643a31fe2af965261d53b2f1644a79d2743b16fd71",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-how-the-data-shows-its-advantage-ferrari-after-test-1.5aStps2ifXG0epMbEju5rv",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2019/Testing/BarcelonaTestOne/DayThree/1017348287-SUT-20190220-Formel1_Test_00921Barcelona-16x9.webp",
+        "sha256": "4b8db8187774d3f42676aee69befec1a63e0978b956cd3759a485215e5614816",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.racefans.net/2019/02/19/ferrari-sf90-technical-analysis/",
+        "views": [],
+        "note": "Ala de descarga exterior, puente sobre los deflectores y cubierta trasera."
+      },
+      {
+        "url": "https://www.racecar-engineering.com/articles/f1-ferrari-sf90-launch/",
+        "views": [],
+        "note": "Interpretación del suelo y los deflectores de presentación frente a la variante del test."
+      },
+      {
+        "url": "https://www.formula1.com/es-ES/latest/article/mercedes-ferrari-and-red-bull-analysing-the-top-three-teams%27-2019-cars.4jH8dBiwETug4j1LyC3P1w",
+        "views": [],
+        "note": "Boca alta de los pontones y toma cenital triangular reducida."
+      },
+      {
+        "url": "https://f1-gate.com/renault/f1_48231.html",
+        "views": [],
+        "note": "Estimación publicada de la batalla y el ?ngulo durante los ensayos."
+      }
+    ]
+  },
   "2019-haas-vf-19": {
     "colors": [
       "#17191C",

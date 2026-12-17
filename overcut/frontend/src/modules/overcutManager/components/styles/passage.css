@@ -1,0 +1,111 @@
+.mn-root .oc-passage {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  padding:12px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:rgba(2,10,23,.85);
+  backdrop-filter:blur(8px);
+  --cell:clamp(62px,13vw,96px);
+}
+.oc-passage__card {
+  width:min(660px,100%);
+  min-width:0;
+  overflow:hidden;
+  color:#fff;
+  text-align:center;
+  border:1px solid #ffffff36;
+  border-radius:20px;
+  background:linear-gradient(180deg,#0719319c,#061729 75%),url("./garage.webp") center 44% / cover;
+  box-shadow:0 24px 80px #0009;
+  animation:oc-passage-enter .2s ease-out both;
+}
+.oc-passage__label,.oc-passage__footer {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.oc-passage__label,.oc-passage__footer small {
+  color:#ffcb18;
+  font-size:11px;
+  letter-spacing:.14em;
+  font-weight:800;
+  text-transform:uppercase;
+}
+.oc-passage__label { justify-content:center; padding-top:clamp(12px,4vh,30px); }
+.oc-passage time {
+  display:block;
+  margin:7px 0 18px;
+  font-size:clamp(21px,5vw,36px);
+  font-weight:850;
+  letter-spacing:-.04em;
+}
+.oc-passage time::first-letter { text-transform:uppercase; }
+.oc-passage__window {
+  position:relative;
+  overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 22% 78%,transparent);
+}
+.oc-passage__window::before {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 50%;
+  width:var(--cell);
+  transform:translateX(-50%);
+  background:linear-gradient(150deg,#ffdc45,#ffb500);
+  clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);
+}
+.oc-passage__strip {
+  display:flex;
+  position:relative;
+  left:50%;
+  width:var(--cell);
+  animation:oc-days var(--travel) linear both;
+}
+.oc-passage__strip > div {
+  flex:0 0 100%;
+  color:#bfcee6;
+  font-size:12px;
+  text-transform:uppercase;
+  font-weight:700;
+  padding:14px 0;
+  font-variant-numeric:tabular-nums;
+}
+.oc-passage__strip b {
+  display:block;
+  font-size:clamp(26px,6vw,42px);
+  line-height:1.15;
+  letter-spacing:-.04em;
+}
+.oc-passage__strip .is-current { color:#081831; }
+.oc-passage__rail {
+  height:3px;
+  background:#ffffff25;
+  margin:22px 5% 0;
+}
+.oc-passage__rail div {
+  height:100%;
+  transform-origin:left;
+  background:#ffcb18;
+  box-shadow:0 0 12px #ffc400a6;
+  animation:oc-fill-days var(--travel) linear both;
+}
+.oc-passage__footer { text-align:left; padding:16px 5% 20px; }
+.oc-passage__footer > div { flex:1; overflow-wrap:anywhere; }
+.oc-passage__footer strong { display:block; font-size:clamp(13px,3vw,18px); }
+.oc-passage__footer button:focus-visible { outline:2px solid #ffcb18; outline-offset:3px; }
+@keyframes oc-passage-enter {
+  from { opacity:.4; transform:translateY(12px); }
+}
+@keyframes oc-days {
+  from { transform:translateX(-450%); }
+  to { transform:translateX(calc(-450% + var(--end))); }
+}
+@keyframes oc-fill-days {
+  from { transform:scaleX(0); }
+  to { transform:scaleX(1); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .oc-passage__card,.oc-passage__strip,.oc-passage__rail div { animation-duration:0s; }
+}

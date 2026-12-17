@@ -24,7 +24,7 @@ import {
   regulationVoteAllowed, seasonEvents,
 } from ".";
 
-const PLAYABLE = [1976, 1986, 1988, ...Array.from({ length: 25 }, (_, i) => 1990 + i), 2016, ...Array.from({ length: 9 }, (_, i) => 2018 + i)];
+const PLAYABLE = Array.from({ length: 51 }, (_, i) => 1976 + i);
 
 let packs = {};
 let context = null;
@@ -39,8 +39,8 @@ const career = (year, teamId, extra = {}) => ({ ...createCareer(context, { year,
 const tyreOf = (pack, round, teamId) => pack.entries.find((entry) => entry.round === round && entry.teamId === teamId)?.tyreSupplier;
 
 describe("curated events (RF-INB-02, SRS 6.3)", () => {
-  it("cover the 38 playable seasons with 5 to 12 dated, sourced, bilingual events", () => {
-    expect(PLAYABLE).toHaveLength(38);
+  it("cover the 51 playable seasons with 5 to 12 dated, sourced, bilingual events", () => {
+    expect(PLAYABLE).toHaveLength(51);
     PLAYABLE.forEach((year) => {
       const events = curated[String(year)];
       expect(events && events.length).toBeGreaterThanOrEqual(5);

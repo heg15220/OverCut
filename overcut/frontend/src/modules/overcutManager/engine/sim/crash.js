@@ -214,6 +214,8 @@ export const crashSetup = ({ track, tables, side, n, year, seed, data = CRASH })
     marshal: new Int32Array(n).fill(-1),
     // INC-2: 1 while a racing car limps (broken suspension to the line, a puncture to the pits), for the watchers.
     limp: new Uint8Array(n),
+    pullSide: new Int8Array(n),
+    bypassSide: new Int8Array(n),
     limpSince: new Float64Array(n),
     // INC-3 in the step mode (§4.4): a failure's phase - 0 none, 1 symptom (progressive: limping with smoke growing),
     // 2 stopped (retired; the smoke fades) - since when, and where on the lap a progressive one starts showing.
@@ -373,9 +375,9 @@ export const startRetired = (state, i, { crash = false, turn = 0 } = {}) => {
     C.smokeUntil[i] = sim.clock + C.data.spin.smokeSec;
     return;
   }
-  // Pull over to the side with the wider run-off where it is.
+  // Keep the side already chosen while losing power. Never cut back across the pack.
   const k = cellOf(C, C.P[i]);
-  C.turn[i] = C.widthR[k] >= C.widthL[k] ? 1 : -1;
+  C.turn[i] = C.pullSide[i] || (C.widthR[k] >= C.widthL[k] ? 1 : -1);
   C.cause[i] = CAUSE.PARK;
   C.phase[i] = PH.PARK;
   C.motion[i] = MOTION.LIMP;
@@ -587,7 +589,10 @@ const subStep = (state, i, h, push) => {
     vy = blocked ? 0 : -offSide * D.wide.backRateMs;
     C.yaw[i] = Math.atan2(vy, Math.max(1, vs));
   } else if (phase === PH.PARK) {
-    const target = C.turn[i] > 0 ? at(C, C.edgeR, P) + D.retired.parkOffEdgeM : at(C, C.edgeL, P) - D.retired.parkOffEdgeM;
+    // Narrow street tracks can have less run-off than the requested parking offset.
+    const width = C.turn[i] > 0 ? C.widthR[cellOf(C, P)] : C.widthL[cellOf(C, P)];
+    const offset = Math.min(D.retired.parkOffEdgeM, Math.max(0, width - sim.side.spec.carWidth / 2));
+    const target = C.turn[i] > 0 ? at(C, C.edgeR, P) + offset : at(C, C.edgeL, P) - offset;
     const there = C.turn[i] > 0 ? C.y[i] >= target : C.y[i] <= target;
     const crawl = D.retired.parkCrawlKmh / 3.6;
     vs = there ? Math.max(0, vs - D.retired.parkDecelG * G_ACCEL * h) : Math.max(Math.min(vs, crawl), vs - D.retired.parkDecelG * G_ACCEL * h);

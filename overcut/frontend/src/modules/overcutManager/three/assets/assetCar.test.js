@@ -158,6 +158,64 @@ describe("RF-3D-05 · asset car", () => {
     });
   });
 
+  it("retains the four standard hubs for older imports with an empty wheel list", () => {
+    const level = levelFrom(fakeGltf(), { ...asset, wheelNodes: [] });
+    expect(Object.keys(level.userData.wheelNodes)).toEqual(WHEELS);
+  });
+
+  it("steers both P34 front axles about a common turning centre in every LOD", async () => {
+    const wheelNodes = [...WHEELS, "wheel_ml", "wheel_mr"];
+    const wheelbaseM = 2.453;
+    const wheelHubs = {};
+    const wheelRadiusM = {};
+    for (const name of wheelNodes) {
+      const rear = name.startsWith("wheel_r");
+      const radius = rear ? 0.33 : 0.2025;
+      const axle = rear ? 0 : name.startsWith("wheel_m") ? 1.993 : wheelbaseM;
+      wheelHubs[name] = [name.endsWith("l") ? -0.617 : 0.617, radius, -axle];
+      wheelRadiusM[name] = radius;
+    }
+    const model = { ...asset, season: 1976, formulaId: "1976-tyrrell-p34", wheelNodes, metrics: { wheelbaseM, wheelHubs, wheelRadiusM } };
+    loadGltf.mockImplementation(async () => {
+      const scene = new THREE.Group();
+      for (const name of wheelNodes) {
+        const hub = new THREE.Object3D();
+        hub.name = name;
+        hub.position.fromArray(wheelHubs[name]);
+        const carrier = hub.clone();
+        carrier.name = name.replace("wheel_", "carrier_");
+        scene.add(hub, carrier);
+      }
+      return { scene };
+    });
+    const car = createAssetCar({ asset: model, placeholder: placeholder(), renderer: null, year: 1976 });
+    car.userData.upgradeFor(0);
+    await flush();
+    expect(car.userData.wheels).toHaveLength(6);
+    for (const wheel of car.userData.wheels) {
+      wheel.spin.rotation.z = -1 / wheel.radius;
+      if (wheel.steer) wheel.pivot.rotation.y = 0.32;
+    }
+    car.userData.sync();
+    const lod = car.children.find((child) => child.isLOD);
+    expect(lod.levels).toHaveLength(3);
+    for (const { object } of lod.levels) {
+      const { wheelNodes: hubs, wheelCarriers, suspension } = object.userData;
+      for (const side of ["l", "r"]) {
+        const front = hubs["wheel_f" + side];
+        const middle = hubs["wheel_m" + side];
+        const carrier = wheelCarriers[middle.name];
+        expect(Math.tan(middle.rotation.y) / 1.993).toBeCloseTo(Math.tan(front.rotation.y) / wheelbaseM, 8);
+        expect(front.rotation.y).toBeCloseTo(0.32, 8);
+        expect(middle.rotation.x).toBeCloseTo(-1 / 0.2025, 8);
+        expect(carrier.rotation.x).toBeCloseTo(0, 9);
+        expect(carrier.rotation.y).toBe(middle.rotation.y);
+        expect(hubs["wheel_r" + side].rotation.y).toBe(0);
+        expect(suspension.find((part) => part.node === middle).corner).toBe(side === "l" ? 0 : 1);
+      }
+    }
+  });
+
   it("steers each upright with suspension travel but never spins it or takes it off at a stop", async () => {
     const gltf = fakeGltf();
     const upright = gltf.scene.getObjectByName("wheel_fl").clone();

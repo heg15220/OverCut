@@ -1,0 +1,459 @@
+{
+  "1976-boro-001": {
+    "colors": ["#F5F5EF","#D34B29","#191C23","#12151A"],
+    "number": "37",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"HB","cover":"HB ALARMSYSTEMEN","nose":"HB","rear":"ALARMSYSTEMEN","front":"Goodyear","cockpit":"Perkins","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.565},
+    "special": ["open-roll-hoop"],
+    "notes": "Monaco, Larry Perkins. Blanco sin franjas de fábrica. Pareja HB de dos tonos sobre el frontal y letras condensadas en el borde alto del puesto. Ford expuesto detrás del arco.",
+    "edition": "Dorsal 37 de Perkins. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.formule1.nl/nieuws/het-vergeten-f1-team-van-de-broers-hoogenboom-trots-overheerst-deel-2/","views":["top"]},
+      {"url":"https://fr.wikipedia.org/wiki/Boro_001","views":[],"note":"Batalla de referencia de 2565 mm."}
+    ]
+  },
+  "1976-brabham-bt44b": {
+    "colors": ["#F1F4F7","#153B77","#F6C427","#12151A"],
+    "number": "32",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"RAM","cover":"TISSOT","nose":"RAM","rear":"Goodyear","front":"Champion","cockpit":"Kessel","endplate":"Champion"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.413},
+    "special": [],
+    "notes": "Inscripción privada de RAM con Loris Kessel. Filete azul que recorre la arista del pontón blanco, dorsal negro retrasado y toma alta. La batalla se aproxima por la del BT44.",
+    "edition": "Dorsal 32 de Kessel. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://continental-circus.blogspot.com/2010/05/end-loris-kessel-1950-2010.html","views":["side"]},
+      {"url":"https://boutiqueautomoto.com/index.php?controller=product&id_lang=2&id_product=11247","views":["side"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://www.ultimatecarpage.com/spec/70/Brabham-BT44.html","views":[],"note":"Batalla estimada de 2413 mm."}
+    ]
+  },
+  "1976-brabham-bt45": {
+    "colors": ["#A41222","#172947","#80CBEA","#12151A"],
+    "number": "7",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"MARTINI","cover":"MARTINI","nose":"MARTINI","rear":"MARTINI","front":"AGIP","cockpit":"Reutemann","endplate":"AGIP"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.464},
+    "special": ["open-roll-hoop"],
+    "notes": "Paul Ricard, Carlos Reutemann. Pala envolvente con cinco bandas frías y centro rojo, carenados de los retrovisores en rojo y tomas de aire de los cilindros opuestos a ambos lados.",
+    "edition": "Dorsal 7 de Reutemann. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.pinterest.com/pin/440649144784550260/","views":["front3q"]},
+      {"url":"https://www.ultimatecarpage.com/spec/4303/Brabham-BT45-Alfa-Romeo.html","views":[],"note":"Batalla de referencia de 2464 mm."}
+    ]
+  },
+  "1976-brm-p201b": {
+    "colors": ["#F3F4ED","#1284DA","#E63D27","#12151A"],
+    "number": "14",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"accent","fin":"base","frontWing":"second","rearWing":"second","frontEnd":"second","rearEnd":"second","mirror":"base","rim":"alloy"},
+    "labels": {"side":"STANLEY","cover":"BRM","nose":"BRM","rear":"STANLEY BRM","front":"Goodyear","cockpit":"Ashley","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.591},
+    "special": [],
+    "notes": "Interlagos, Ian Ashley. Cubierta blanca triangular sobre cuñas de azul vivo, boca posterior de admisión roja y dorsal en rectángulo blanco a la altura de los radiadores. La batalla parte del P201.",
+    "edition": "Dorsal 14 de Ashley. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://formula143.org/2023/10/21/1976-brm-p201b-ashley/","views":["front3q"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://tracinginsights.com/stats/chassis/brm-p201b","views":[],"note":"Inscripción del P201B de 1976."},
+      {"url":"https://www.ultimatecarpage.com/spec/693/BRM-P201.html","views":[],"note":"Batalla estimada de 2591 mm."}
+    ]
+  },
+  "1976-ensign-n174": {
+    "colors": ["#BD1826","#F8F5EC","#182333","#12151A"],
+    "number": "22",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"silver","frontEnd":"base","rearEnd":"silver","mirror":"base","rim":"alloy"},
+    "labels": {"side":"JOHN DAY MODEL CARS","cover":"NORRIS","nose":"Goodyear","rear":"Goodyear","front":"Champion","cockpit":"Amon","endplate":"Champion"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.565},
+    "special": [],
+    "notes": "Long Beach, Chris Amon. Pala roja y carrocería alta con Norris a lo largo del habitáculo. El pequeño rótulo longitudinal distingue la versión de la posterior de Amon.",
+    "edition": "Dorsal 22 de Amon. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://boutiqueautomoto.com/index.php?controller=product&id_lang=2&id_product=2516","views":["front3q"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://www.flyinglap.com.br/ensign-n174-75/","views":[],"note":"Batalla de referencia de 2565 mm."}
+    ]
+  },
+  "1976-ensign-n176": {
+    "colors": ["#D52320","#FFF7DC","#171E2A","#12151A"],
+    "number": "22",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"silver","frontEnd":"base","rearEnd":"silver","mirror":"base","rim":"alloy"},
+    "labels": {"side":"Valvoline","cover":"Ensign","nose":"Valvoline","rear":"Goodyear","front":"Champion","cockpit":"Amon","endplate":"Champion"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.616},
+    "special": ["open-roll-hoop"],
+    "notes": "Zolder, Chris Amon. Cintura de la carrocería despejada y motor a la vista. Cifra blanca al extremo trasero de la plancha lateral, radiadores oblicuos y ala trasera metálica.",
+    "edition": "Dorsal 22 de Amon. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://formula143.org/2020/04/25/1976-ensign-n176-amon/","views":["side"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=3","views":[],"note":"Batalla estimada de 2616 mm. Conversión desde escala 1/32."}
+    ]
+  },
+  "1976-ferrari-312t2": {
+    "colors": ["#CC1722","#F7F4EA","#FFCF29","#12151A"],
+    "number": "1",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"second","fin":"base","frontWing":"silver","rearWing":"silver","frontEnd":"silver","rearEnd":"silver","mirror":"base","rim":"alloy"},
+    "labels": {"side":"Agip","cover":"FIAT","nose":"Agip","rear":"Goodyear","front":"Agip","cockpit":"Lauda","endplate":"Agip"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.56,"lengthM":4.316,"widthM":1.93},
+    "special": ["open-roll-hoop"],
+    "notes": "Niki Lauda, Monza. Tomas a ambos lados de la cabeza y área blanca en los hombros. Alas de chapa pulida y par de paneles amarillos en los extremos delanteros. Se conserva el 312T instalado.",
+    "edition": "Dorsal 1 de Lauda. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.pinterest.com/pin/432556739186872320/","views":["front"]},
+      {"url":"https://www.ferrari.com/en-EN/formula1/1000-gp-italian-1976","views":["detail"]},
+      {"url":"https://www.f1technical.net/f1db/cars/351/ferrari-312t2","views":[],"note":"Batalla de referencia de 2560 mm."}
+    ]
+  },
+  "1976-fittipaldi-fd03": {
+    "colors": ["#C1C5C9","#253957","#F0B728","#12151A"],
+    "number": "31",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"silver","frontEnd":"base","rearEnd":"silver","mirror":"base","rim":"alloy"},
+    "labels": {"side":"Copersucar","cover":"Brasil","nose":"Copersucar","rear":"Goodyear","front":"Copersucar","cockpit":"Hoffmann","endplate":"Copersucar"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.341},
+    "special": [],
+    "notes": "Monoplaza de Ingo Hoffmann. Franja azul en el borde del puesto y tres bandas cálidas y verdes sobre el pontón plateado. El dorsal ocupa el círculo del carenado alto. El nombre sigue al catálogo aunque otras fuentes denominan FD02 a este coche.",
+    "edition": "Dorsal 31 de Hoffmann. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://blogmranderson.blogspot.com/","views":["side"]},
+      {"url":"https://www.lapledger.org/cars/fittipaldi-fd03","views":[],"note":"Batalla estimada de 2341 mm."}
+    ]
+  },
+  "1976-fittipaldi-fd04": {
+    "colors": ["#D1D1CC","#136248","#E37825","#12151A"],
+    "number": "30",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"silver","rearWing":"silver","frontEnd":"silver","rearEnd":"silver","mirror":"base","rim":"alloy"},
+    "labels": {"side":"Copersucar","cover":"Copersucar","nose":"Brasil","rear":"Goodyear","front":"Copersucar","cockpit":"Fittipaldi","endplate":"Copersucar"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.506},
+    "special": [],
+    "notes": "Emerson Fittipaldi, configuración inicial de 1976. La franja junto al piloto se ensancha en verde, amarillo y naranja hacia el plano trasero. Dorsal azul en la plancha baja. Batalla aproximada del FD04 a partir del compendio CSCRA.",
+    "edition": "Dorsal 30 de Fittipaldi. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://ge.globo.com/motor/formula-1/blogs/f1-memoria/post/2021/01/25/ha-45-anos-emerson-estreou-na-copersucar-com-esperancas-mas-depois-veio-a-frustracao.ghtml","views":["front3q"]},
+      {"url":"https://ck-modelcars.de/en/spark-1-43-emerson-fittipaldi-copersucar-fd04-no30-brazil-gp-formula-1-1976-s3937/p-55967/","views":["side"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://library.revsinstitute.org/emerson-fittipaldi/634858","views":["detail"]},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=5","views":[],"note":"Batalla estimada de 2506 mm. Conversión desde escala 1/32."}
+    ]
+  },
+  "1976-hesketh-308d": {
+    "colors": ["#F6F5E9","#42A4DD","#E22A2A","#12151A"],
+    "number": "24",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"second","rearWing":"silver","frontEnd":"second","rearEnd":"silver","mirror":"base","rim":"alloy"},
+    "labels": {"side":"Penthouse","cover":"RIZLA+","nose":"Penthouse","rear":"Goodyear","front":"RIZLA+","cockpit":"Ertl","endplate":"RIZLA+"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.54},
+    "special": ["open-roll-hoop"],
+    "notes": "Zandvoort, Harald Ertl. Azul celeste en toda la pala del morro, letras blancas a la altura del piloto, número rojo sobre el lateral blanco y franja amarilla. Se simplifica la ilustración del capó a un motivo de cabecera.",
+    "edition": "Dorsal 24 de Ertl. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://boutiqueautomoto.com/index.php?controller=product&id_lang=1&id_product=10281","views":["front3q"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://www.miniatures-minichamps.com/gb/sold-out/915127773-hesketh-308d-24-f1-pays-bas-1976-harald-ertl-spark-s2242.html","views":["side"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=5","views":[],"note":"Batalla de referencia de 2540 mm. Conversión desde escala 1/32."}
+    ]
+  },
+  "1976-kojima-ke007": {
+    "colors": ["#13151F","#292935","#BA2332","#12151A"],
+    "number": "51",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"KOJIMA","cover":"DUNLOP","nose":"KOJIMA","rear":"DUNLOP","front":"DUNLOP","cockpit":"Hasemi","endplate":"DUNLOP"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.5},
+    "special": ["open-roll-hoop"],
+    "notes": "Fuji, Masahiro Hasemi. Superficies negras mate, radiadores cortos, pequeños bloques de rotulación junto al dorsal blanco. Ala oscura con Dunlop en amarillo en el extremo.",
+    "edition": "Dorsal 51 de Hasemi. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://jafmate.jp/car/traffic_topics_20260605_1199264.html","views":["front3q"]},
+      {"url":"https://www.formule1.nl/nieuws/longread-japanse-sensatie-in-76/","views":["front"]},
+      {"url":"https://www.ultimatecarpage.com/spec/6412/Kojima-KE007-Cosworth.html","views":[],"note":"Batalla de referencia de 2500 mm."}
+    ]
+  },
+  "1976-ligier-js5": {
+    "colors": ["#234C9C","#FCFAF0","#0F1931","#12151A"],
+    "number": "26",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"second","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"GITANES","cover":"MATRA","nose":"GITANES","rear":"GITANES","front":"Goodyear","cockpit":"Laffite","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.608},
+    "special": [],
+    "notes": "Jacques Laffite, configuración de comienzo de año. Toma excepcionalmente alta y ancha con la bailarina sobre fondo blanco ribeteado. Vista lateral azul con el 26 negro dentro de un área blanca.",
+    "edition": "Dorsal 26 de Laffite. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://oneimagef1.wordpress.com/2014/04/08/jacques-laffite-ligier-js5-1976/","views":["side"]},
+      {"url":"https://www.f1technical.net/f1db/cars/355/ligier-js5","views":[],"note":"Batalla de referencia de 2608 mm."}
+    ]
+  },
+  "1976-lotus-77": {
+    "colors": ["#101014","#D7AB55","#E12622","#12151A"],
+    "number": "5",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"gold"},
+    "labels": {"side":"John Player Special","cover":"John Player Special","nose":"JPS","rear":"John Player Special","front":"Goodyear","cockpit":"Andretti","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.616},
+    "special": ["open-roll-hoop"],
+    "notes": "Mario Andretti, versión de final de temporada. Doble ribete oro, recuadro de bandera británica sobre el número y emblema en el morro. La longitud entre ejes variaba con la configuración del tren delantero.",
+    "edition": "Dorsal 5 de Andretti. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://soymotor.com/f1/articulos/los-lotus-de-john-player-special-cuando-todas-las-piezas-encajan","views":["front3q"]},
+      {"url":"https://petrolicious.com/blogs/articles/go-on-an-f1-flashback-with-a-rain-soaked-1976-japanese-grand-prix?srsltid=AfmBOoqVYU6GlUFTMc-laFEB9_R3ScuNcOqo4LF01T4z397e5P481vIe","views":["detail"]},
+      {"url":"https://www.ultimatecarpage.com/spec/5243/Lotus-77-Cosworth.html","views":[],"note":"Batalla de referencia de 2616 mm."}
+    ]
+  },
+  "1976-maki-f102a": {
+    "colors": ["#131922","#D6A52A","#EEECE1","#12151A"],
+    "number": "54",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"FUJITA","cover":"MAKI","nose":"FUJITA","rear":"MITSUBISHI","front":"FUJITA","cockpit":"Trimmer","endplate":"FUJITA"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.54},
+    "special": ["open-roll-hoop"],
+    "notes": "Tony Trimmer, Fuji. Número sobre panel blanco, hombro dorado detrás del piloto y láminas delanteras negras con inscripción de Fujita. La referencia de escala es el Maki F101C anterior.",
+    "edition": "Dorsal 54 de Trimmer. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.pinterest.com/pin/tony-trimmer-maki-f102a-at-japanese-gp-highres-professional-motorsports-photography--697424692323405936/","views":["side"]},
+      {"url":"https://www.pinterest.com/pin/maki-f102-tony-trimmer--8514686787798283/","views":["front"]},
+      {"url":"https://www.f1forgottendrivers.com/tony-trimmer-f1/840_tony-trimmer-maki-cosworth-f102a-japanese-gp-mount-fuji-1976-source-ebay/","views":["front"]},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=6","views":[],"note":"Batalla estimada de 2540 mm. Conversión desde escala 1/32."}
+    ]
+  },
+  "1976-march-761": {
+    "colors": ["#1E54A0","#FFB728","#F9F5E7","#12151A"],
+    "number": "10",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"accent","rearWing":"second","frontEnd":"accent","rearEnd":"second","mirror":"base","rim":"alloy"},
+    "labels": {"side":"NATIONAL · HARRIS","cover":"Peterson","nose":"DUCKHAMS","rear":"DUCKHAMS","front":"DUCKHAMS","cockpit":"Peterson","endplate":"DUCKHAMS"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.589},
+    "special": ["open-roll-hoop"],
+    "notes": "Ronnie Peterson, GP británico. Se toma la variante azul y amarilla de las galerías de arte con entradas laterales y plancha vertical. El 761 tuvo varias batallas. Se elige el extremo corto de la horquilla de CSCRA para 1976.",
+    "edition": "Dorsal 10 de Peterson. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://livecarmodel.com/products/1-43-march-761-no-10-british-gp-1976-ronnie-peterson-red.html","views":["side"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=6","views":[],"note":"Batalla estimada de 2589 mm. Conversión desde escala 1/32."}
+    ]
+  },
+  "1976-mclaren-m23d": {
+    "colors": ["#F9F9EF","#F5461D","#19191D","#12151A"],
+    "number": "11",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"Marlboro","cover":"Marlboro","nose":"Marlboro","rear":"Marlboro","front":"TEXACO","cockpit":"Hunt","endplate":"TEXACO"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.743},
+    "special": ["open-roll-hoop"],
+    "notes": "James Hunt, configuración de Jarama con la parte alta del motor descubierta. Rojo fluorescente desde el puesto hacia atrás, quiebros en el morro y dorsal de filete oscuro. Batalla de la versión 1976 del M23 según CSCRA.",
+    "edition": "Dorsal 11 de Hunt. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.motorsport.com/f1/news/mclaren-spanish-gp-1976-controversy/4787390/","views":["front3q"]},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=7","views":[],"note":"Batalla estimada de 2743 mm. Conversión desde escala 1/32."}
+    ]
+  },
+  "1976-mclaren-m26": {
+    "colors": ["#F7F6ED","#F34122","#131518","#12151A"],
+    "number": "12",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"Marlboro","cover":"TEXACO","nose":"Marlboro","rear":"Marlboro","front":"TEXACO","cockpit":"Mass","endplate":"TEXACO"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.743},
+    "special": ["open-roll-hoop"],
+    "notes": "Jochen Mass, M26 de Zandvoort. Se representa el coche de desarrollo de 1976 con morro más fino, V frontal más larga y letras negras en los laterales blancos. No se emplea la versión con dorsal 1 de 1977.",
+    "edition": "Dorsal 12 de Mass. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.racingsportscars.com/type/photo/McLaren/M26.html?cat=2","views":[],"note":"Archivo fotográfico. M26/1, Mass en Zandvoort."},
+      {"url":"https://www.motorsportmagazine.com/archive/article/october-1976/64/dutch-grand-prix-13/","views":[],"note":"Crónica fotográfica del GP de los Países Bajos."},
+      {"url":"https://www.ultimatecarpage.com/spec/332/McLaren-M26-Cosworth.html","views":[],"note":"Batalla estimada de 2743 mm."}
+    ]
+  },
+  "1976-parnelli-vpj4b": {
+    "colors": ["#F6F6F2","#1E388F","#C42626","#12151A"],
+    "number": "27",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"VEL'S PARNELLI JONES","cover":"VPJ","nose":"Parnelli","rear":"PARNELLI JONES","front":"Goodyear","cockpit":"Andretti","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.54},
+    "special": [],
+    "notes": "Kyalami, Mario Andretti. Configuración de fondo blanco, pequeña bandera estadounidense sobre ambos pontones y dorsal negro en la toma. La batalla se aproxima con la del VPJ4 previo.",
+    "edition": "Dorsal 27 de Andretti. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.racingmodelismo.com/en/formula-1-escala-1-43/9106-parnelli-vpj4-south-african-gp-1976-mario-andretti-spark-scale-1-43-s1893.html","views":["side"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://www.ultimatecarpage.com/spec/5888/Parnelli-VPJ4-Cosworth.html","views":[],"note":"Batalla estimada de 2540 mm."}
+    ]
+  },
+  "1976-penske-pc3": {
+    "colors": ["#FAF9F3","#D52826","#1B4198","#12151A"],
+    "number": "28",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"accent","rearWing":"base","frontEnd":"accent","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"TRAVELERS CHECKS","cover":"FIRST NATIONAL CITY","nose":"FIRST NATIONAL CITY","rear":"FIRST NATIONAL CITY","front":"Goodyear","cockpit":"Watson","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.692},
+    "special": [],
+    "notes": "John Watson, configuración inicial de Penske. Parte superior roja y toma alta sobre la línea blanca, zócalo azul y número en cartela blanca detrás del patrocinador. Motor parcialmente expuesto.",
+    "edition": "Dorsal 28 de Watson. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://fr.motorsport.com/f1/news/retro-1976-unique-victoire-penske/4363152/","views":["side"]},
+      {"url":"https://unomag.ru/s7224-penske-pc3-gp-monaco-watson-1976","views":["front3q"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://www.lapledger.org/cars/penske-pc3","views":[],"note":"Batalla de referencia de 2692 mm."}
+    ]
+  },
+  "1976-penske-pc4": {
+    "colors": ["#F2F1E7","#CC2322","#153974","#12151A"],
+    "number": "28",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"accent","rearWing":"base","frontEnd":"accent","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"TRAVELERS CHECKS","cover":"FIRST NATIONAL CITY","nose":"FIRST NATIONAL CITY","rear":"FIRST NATIONAL CITY","front":"Goodyear","cockpit":"Watson","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.692},
+    "special": ["open-roll-hoop"],
+    "notes": "John Watson en Austria. El frontal en flecha prolonga el rojo de la zona alta. Bandera estadounidense en la cofia que lleva el dorsal sobre rectángulo blanco, y zócalo azul.",
+    "edition": "Dorsal 28 de Watson. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://fr.motorsport.com/f1/news/retro-1976-unique-victoire-penske/4363152/","views":["side"]},
+      {"url":"https://www.ultimatecarpage.com/spec/4684/Penske-PC4-Cosworth.html","views":[],"note":"Batalla de referencia de 2692 mm."}
+    ]
+  },
+  "1976-shadow-dn3b": {
+    "colors": ["#CF242B","#FCFBF4","#191D24","#12151A"],
+    "number": "40",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"P.R. REILLY","cover":"Shadow","nose":"P.R. REILLY","rear":"Shadow","front":"Goodyear","cockpit":"Wilds","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.667},
+    "special": ["open-roll-hoop"],
+    "notes": "Mike Wilds, intento de clasificación en Brands Hatch. Se conserva el rojo del equipo privado descrito en la crónica de la prueba. El tamaño y la ubicación del texto se han inferido.",
+    "edition": "Dorsal 40 de Wilds. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.motorsportmagazine.com/archive/article/august-1976/28/notes-cars-brands-hatch/","views":[],"note":"Color de la inscripción privada documentado en la crónica de la carrera."},
+      {"url":"https://www.racingsportscars.com/f1/1976/Brands_Hatch-1976-07-18-040a.jpg","views":[],"note":"Archivo de Mike Wilds, dorsal 40."},
+      {"url":"https://www.lapledger.org/cars/shadow-dn3b","views":[],"note":"Batalla de referencia de 2667 mm."}
+    ]
+  },
+  "1976-shadow-dn5b": {
+    "colors": ["#111317","#E3532E","#FFFFEE","#12151A"],
+    "number": "16",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"Shadow","cover":"Shadow","nose":"Shadow","rear":"Shadow","front":"Goodyear","cockpit":"Pryce","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.667},
+    "special": [],
+    "notes": "Tom Pryce, versión temprana. Pala negra y capota con dorsal naranja y fileteado blanco. Las bandas de color se mantienen en el larguero del lateral y la trasera.",
+    "edition": "Dorsal 16 de Pryce. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.miniatures-minichamps.com/gb/sold-out/915126777-shadow-dn5b-16-f1-bresil-1976-tom-pryce-spark-s3837.html","views":["front3q"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://it.pinterest.com/pin/the-iconic-1976-monaco-grand-prix--47850814773667228/","views":["detail"]},
+      {"url":"https://www.ultimatecarpage.com/spec/6289/Shadow-DN5B-Cosworth.html","views":[],"note":"Batalla de referencia de 2667 mm."}
+    ]
+  },
+  "1976-shadow-dn8": {
+    "colors": ["#11151A","#009AD9","#DD3129","#12151A"],
+    "number": "16",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"Tabatip","cover":"F&S PROPERTIES","nose":"F&S PROPERTIES","rear":"F&S PROPERTIES","front":"Goodyear","cockpit":"Pryce","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.667},
+    "special": ["open-roll-hoop"],
+    "notes": "Tom Pryce, Mosport. Capó descubierto bajo con cinta azul siguiendo el borde del habitáculo y banda roja en el eje. Dorsales blancos y placas rojas sobre fondo oscuro.",
+    "edition": "Dorsal 16 de Pryce. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.coches-miniaturas.es/shadow/p/239439-shadow-dn8-1-43-spark-gp-kanada-1976-16-t-pryce-1-43.html","views":["front3q"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://www.racingsportscars.com/f1/photo/Mosport-1976-10-03.html","views":[],"note":"Galería del GP de Canadá."},
+      {"url":"https://www.ultimatecarpage.com/spec/466/Shadow-DN8-Cosworth.html","views":[],"note":"Batalla estimada de 2667 mm."}
+    ]
+  },
+  "1976-surtees-ts16": {
+    "colors": ["#F2C118","#12151B","#D92520","#12151A"],
+    "number": "13",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"dark","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"SHELLSPORT","cover":"DIVINA","nose":"DIVINA","rear":"SHELLSPORT","front":"Shell","cockpit":"Galica","endplate":"Shell"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.502},
+    "special": ["open-roll-hoop"],
+    "notes": "Divina Galica en Brands Hatch. Se toma el amarillo descrito en la crónica y la foto de boxes, con nombre en negro y cifra 13 en el centro de la pala. Se aproxima la batalla mediante el TS16/4.",
+    "edition": "Dorsal 13 de Galica. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://in.pinterest.com/pin/1976-divina-galica-surtees-ts16-ford--440649144783920570/","views":["front"]},
+      {"url":"https://www.formulacritica.it/news/71933791750/dai-giochi-olimpici-alla-f1-la-storia-di-divina-galica","views":["side"]},
+      {"url":"https://www.speedweek.com/a/formel-1/divina-galica-die-gp-pilotin-mit-startnummer-13","views":["front3q"]},
+      {"url":"https://www.motorsportmagazine.com/archive/article/august-1976/28/notes-cars-brands-hatch/","views":[],"note":"Color de la inscripción privada documentado en la crónica de la carrera."},
+      {"url":"https://www.flyinglap.com.br/surtees-ts16-4/","views":[],"note":"Batalla estimada de 2502 mm."}
+    ]
+  },
+  "1976-surtees-ts19": {
+    "colors": ["#F8F7F0","#222126","#BD9351","#12151A"],
+    "number": "19",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"durex","cover":"LONDON","nose":"durex","rear":"durex","front":"Goodyear","cockpit":"Jones","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.502},
+    "special": ["open-roll-hoop"],
+    "notes": "Alan Jones, Nürburgring. Caras exteriores blancas, labios laterales negros separados con oro y texto en minúsculas en el borde de ataque de la pala.",
+    "edition": "Dorsal 19 de Jones. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.pinterest.com/pin/685813849493088941/","views":["front3q"]},
+      {"url":"https://www.miniatures-minichamps.com/gb/sold-out/4013-surtees-ts19-f1-japon-1976-4eme-alan-jones-spark-s4013.html","views":["front3q"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://en.wikipedia.org/wiki/Surtees_TS19","views":[],"note":"Batalla de referencia de 2502 mm."}
+    ]
+  },
+  "1976-tyrrell-007": {
+    "colors": ["#163B7E","#F8F9F3","#EFC92F","#12151A"],
+    "number": "3",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"elf","cover":"elf","nose":"elf","rear":"Goodyear","front":"Goodyear","cockpit":"Scheckter","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.591},
+    "special": [],
+    "notes": "Jody Scheckter con el cuatro ruedas de inicio de temporada. Dorsal negro en panel blanco, toma elevada y franja blanca a lo largo del carenado superior del motor.",
+    "edition": "Dorsal 3 de Scheckter. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.salracing.com/story/2024/4/jody-scheckters-1975-tyrrell-007","views":["side"],"note":"Ejemplar conservado o restaurado. Las marcas pueden variar respecto a la carrera."},
+      {"url":"https://www.lapledger.org/cars/tyrrell-007","views":[],"note":"Batalla de referencia de 2591 mm."}
+    ]
+  },
+  "1976-tyrrell-p34": {
+    "colors": ["#164080","#F3F4F0","#F1C32C","#12151A"],
+    "number": "3",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"elf","cover":"elf","nose":"elf","rear":"elf","front":"Goodyear","cockpit":"Scheckter","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.453},
+    "special": ["open-roll-hoop"],
+    "notes": "Jody Scheckter en Suecia. El 3 de borde fino y el taco amarillo ocupan el lateral detrás de las ventanas de las ruedas delanteras. La marca blanca se extiende por la pala azul completa.",
+    "edition": "Dorsal 3 de Scheckter. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://stormweels.blogspot.com/2013/10/a-masterpiece-with-6-wheels-tyrrell-p34.html","views":["side"]},
+      {"url":"https://www.pinterest.com/pin/405675878933746882/","views":["front"]},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=10","views":[],"note":"Distancia del eje trasero a cada tren delantero. Escala 1/32."},
+      {"url":"https://www.ultimatecarpage.com/spec/703/Tyrrell-P34-Cosworth.html","views":[],"note":"Batalla de referencia de 2453 mm."}
+    ]
+  },
+  "1976-wolf-williams-fw04": {
+    "colors": ["#12213C","#F6F4EA","#D49C36","#12151A"],
+    "number": "25",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"alloy"},
+    "labels": {"side":"MAPFRE","cover":"MAPFRE","nose":"MAPFRE","rear":"Goodyear","front":"MAPFRE","cockpit":"Zapico","endplate":"MAPFRE"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.54},
+    "special": ["open-roll-hoop"],
+    "notes": "Emilio Zapico en el Jarama. Frontal oscuro con el número en una cartela ancha blanca de frente al radiador. Rótulos blancos y rueda de garganta negra.",
+    "edition": "Dorsal 25 de Zapico. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.dazn.com/es-ES/news/motor/todos-pilotos-espanoles-historia-f1-lista-completa-nombres-datos-curiosidades/t27t9yddxt114u1yxtf6wcfc","views":["front"]},
+      {"url":"https://en.wikipedia.org/wiki/Williams_FW04","views":[],"note":"Batalla de referencia de 2540 mm."}
+    ]
+  },
+  "1976-wolf-williams-fw05": {
+    "colors": ["#12192B","#B08847","#E3DED3","#12151A"],
+    "number": "20",
+    "pattern": "solid",
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"gold"},
+    "labels": {"side":"Walter Wolf","cover":"WILLIAMS","nose":"WOLF","rear":"Goodyear","front":"Goodyear","cockpit":"Ickx","endplate":"Goodyear"},
+    "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseEstimateM":2.565},
+    "special": ["open-roll-hoop"],
+    "notes": "Jacky Ickx, versión de 1976. Oro fino sobre azul negruzco. Enmarcado doble y dorso ennegrecido, pontón corto y radiadores con metal visible. Se usa el Williams FW05 del compendio CSCRA.",
+    "edition": "Dorsal 20 de Ickx. Recreación gráfica de una configuración de 1976.",
+    "sources": [
+      {"url":"https://www.modellinoshop.it/en/auto-143/28564-spark-model-s4045-wolf-williams-fw05-jickx-1976-n20-16th-south-african-gp-143-modellino.html","views":["front3q"],"note":"Miniatura a escala. Referencia secundaria de color y colocación de rótulos."},
+      {"url":"https://www.classicdriver.com/en/car/williams/fw05/1976/762355","views":["front3q"],"note":"Ejemplar conservado o restaurado. Las marcas pueden variar respecto a la carrera."},
+      {"url":"https://www.cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=10","views":[],"note":"Batalla estimada de 2565 mm. Conversión desde escala 1/32."}
+    ]
+  }
+}

@@ -178,8 +178,19 @@
         "release": { "mean": 2.5, "sd": 0.4, "errorChance": 0.004, "delay": [1, 4] }
       },
       {
-        "from": 1982, "to": 1993,
-        "target": { "median": 8.5, "ver": "NV", "measure": "stationary", "note": "sin dato publicado (§4.5); valor que tenía race-eras.json pit.stationary. Ruedas con pistola neumática, sin repostaje (1982-83 opcional: el modelo lo deja desactivado, era-defaults)." },
+        "from": 1982, "to": 1983,
+        "target": { "median": 8.5, "ver": "NV", "measure": "stationary", "note": "sin dato publicado (§4.5); valor que tenía race-eras.json pit.stationary. Ruedas con pistola neumática, repostaje opcional en paralelo." },
+        "marks": { "mean": 0, "sd": 0, "errorChance": 0.008, "delay": [0.3, 1.2] },
+        "jackUp": { "mean": 0.89, "sd": 0.12, "errorChance": 0.003, "delay": [1, 3] },
+        "wheel": { "mean": 5.36, "sd": 0.5, "errorChance": 0.005, "delay": [1.5, 8] },
+        "wing": { "adjust": 2.5, "change": 12 },
+        "refuel": { "engage": 2.4, "flowLps": 24, "flowSource": "Estimación de juego a partir de los 120 litros en 4-5 segundos que recuerda Patrese en Austria 1982, con conexión y dispersión estimadas. https://f1archive2007.narod.ru/Books/1982.The.inside.story.of.an.astonishing.Grand.Prix.season.PDF.English.pdf#page=122", "sd": 0.6, "errorChance": 0.01, "delay": [2, 8] },
+        "jackDown": { "mean": 0.49, "sd": 0.1 },
+        "release": { "mean": 1.19, "sd": 0.2, "errorChance": 0.003, "delay": [0.5, 2.5] }
+      },
+      {
+        "from": 1984, "to": 1993,
+        "target": { "median": 8.5, "ver": "NV", "measure": "stationary", "note": "sin dato publicado (§4.5); valor que tenía race-eras.json pit.stationary. Ruedas con pistola neumática, sin repostaje." },
         "marks": { "mean": 0, "sd": 0, "errorChance": 0.008, "delay": [0.3, 1.2] },
         "jackUp": { "mean": 0.89, "sd": 0.12, "errorChance": 0.003, "delay": [1, 3] },
         "wheel": { "mean": 5.36, "sd": 0.5, "errorChance": 0.005, "delay": [1.5, 8] },

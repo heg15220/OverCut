@@ -50,7 +50,13 @@ describe("Office", () => {
     expect(career.hq.log[0].kind).toBe("upgrade-start");
     tab(/sponsors|patrocinio/i);
     const before = career.finances.sponsors.length;
-    fireEvent.click(screen.getAllByRole("button", { name: /^sign$|^firmar$/i })[0]);
+    const review = screen.getAllByRole("button", { name: /review contract|ver contrato/i })[0];
+    fireEvent.click(review);
+    expect(screen.getByRole("dialog")).toHaveTextContent("USD");
+    fireEvent.click(screen.getByRole("button", { name: /^(back|volver)$/i }));
+    expect(career.finances.sponsors.length).toBe(before);
+    fireEvent.click(review);
+    fireEvent.click(screen.getByRole("button", { name: /sign contract|firmar contrato/i }));
     expect(career.finances.sponsors.length).toBe(before + 1);
   });
 

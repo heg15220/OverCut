@@ -37,6 +37,7 @@
   "2018-toro-rosso-str13": {"keel":[55,16,69,58,49,698],"deck":3,"camera":[264,416,167],"mouth":[42,10,50,0,0,"nose"],"sole":121},
   "2018-williams-fw41": {"keel":[48,16,72,56,56,687],"deck":1,"camera":[266,428,165],"duct":[85,12,1],"sole":121,"returnPaint":true,"pitotY":228,"wrap":[87,0.21,0.019]},
   "2019-alfa-romeo-c38": {"keel":[55,24,43,32,38,801],"deck":3,"camera":[251,411,167],"ports":[97,226,42,143,17,145,131,0.2],"mouth":[96,40,113,0,0,"carbon"],"chin":[235,104],"recess":22},
+  "2019-ferrari-sf90": {"keel":[52,22,63,59,45,652],"deck":1,"camera":[314,416,167],"sole":122,"returnPaint":true,"pitotY":208},
   "2019-haas-vf-19": {"keel":[51,20,67,56,47,665],"deck":1,"camera":[312,418,165],"sole":121,"pitotY":221},
   "2019-mclaren-mcl34": {"keel":[53,28,39,26,31,805],"deck":8,"camera":[263,396,172],"ports":[104,228,48,139,49,137,156,0.22],"mouth":[88,39,133,0,1,"carbon"],"cape":[114,186,187,131,56,37,1],"chin":[231,109],"recess":21,"pitotY":175},
   "2019-mercedes-f1-w10": {"keel":[44,46,3,7,17,877],"deck":4,"camera":[259,438,176],"mouth":[34,9,36,0,1,"nose"],"cape":[136,239,187,115,62,27,0],"duct":[96,14,1],"sole":76,"returnPaint":true,"fins":[1,43,108,"carbon"],"pitotY":216},
@@ -58,6 +59,6 @@
   "2021-aston-martin-amr21": {"keel":[48,38,5,8,17,848],"deck":5,"camera":[247,432,175],"mouth":[33,9,32,0,1,"nose"],"cape":[153,226,187,124,69,32,0],"duct":[96,12,1],"sole":76,"returnPaint":true,"fins":[1,41,108,"base"],"pitotY":114},
   "2021-ferrari-sf21": {"keel":[59,21,65,59,49,761],"deck":2,"camera":[344,421,172],"cape":[197,236,185,152,66,34,1],"duct":[89,11,1],"sole":121,"fins":[4,28,58,"base"],"returnPaint":true,"pitotY":88},
   "2021-haas-vf-21": {"keel":[51,19,69,55,52,667],"deck":3,"camera":[309,410,172],"pitotY":269},
-  "2021-mercedes-f1-w12": {"keel":[45,42,5,8,18,894],"deck":6,"camera":[253,425,173],"cape":[159,195,187,104,72,32,1],"duct":[99,14,1],"sole":76,"returnPaint":true,"fins":[1,41,103,"carbon"]},
+  "2021-mercedes-f1-w12": {"keel":[53,86,7,9,23,895],"deck":3,"camera":[253,425,173],"cape":[235,159,194,52,89,52,2],"duct":[99,14,1],"sole":123,"returnPaint":true,"fins":[1,41,103,"carbon"]},
   "2021-williams-fw43b": {"keel":[54,19,68,59,48,764],"deck":2,"camera":[259,414,172],"cape":[217,238,182,132,62,30,1],"pitotY":222}
 }

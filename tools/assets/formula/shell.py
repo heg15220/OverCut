@@ -234,6 +234,9 @@ def nose_shell(d):
     from forebody import fair, crown, angle_table, close_tip
     if d.venturi:
         from foreflow import close as close_tip, station, profile
+    if 1988<=d.year<=1996:
+        from classic_front import shape
+        row=shape(d,row,tip)
     row=close_tip(d,fair(d,row,root,wb,tip))
     d.guide['nose']=row
     # Top, sides and lower surface have separate UV islands. Join them on the
@@ -468,7 +471,7 @@ def tub(d):
                 x,_,end=section[0]
                 lip.append((x+s*.002,y,end+.005))
             inside.append([(s*x,y,zz) for x,zz in ((.05,b+.023),(gap*.965,b+.066),(gap*.964,t-.045))]+section[:1])
-        if 1998<=d.year<=2009:
+        if d.year<=1996 or 1998<=d.year<=2009:
             d.guide.setdefault('mirrorTub',{})[s]=rows
         skin_start=len(skin.pts)
         skin.grid(d.finish.side('@cockpit',s),rows,flip=s<0,
@@ -529,6 +532,15 @@ def cooling_mouth(p,d,centre,wr,hr,style,face,shell='cover'):
         points=[]
         for a in arc(n):
             u,v=signed(sin(a),exponent),signed(cos(a),exponent)
+            if d.year<=1996 and abs(x)<.001 and face=='duct':
+                if d.feature('high-arched-airbox'):
+                    # A radiused crown above straighter sides and a flatter sill.
+                    u*=1.-.095*max(0.,v)+.088*max(0.,-v)
+                    if v<0:
+                        v=-abs(v)**.62
+                elif d.feature('wide-airbox'):
+                    v=signed(cos(a),.58)
+                    u=signed(sin(a),.81)
             if style=='triangle':
                 u*=.914-.413*v
                 v=.95*v-.15*u*u

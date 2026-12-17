@@ -12,6 +12,7 @@
  * the table, because a team principal is judged by it, but it is unofficial.
  */
 
+import { counted, nonScoring } from "./packs/points";
 import { countingRoundsFor, eraProfileFor } from "../../overcutTrayectoria/engine/eras";
 import { adjustConstructorStandings, adjustDriverStandings } from "./history";
 
@@ -24,7 +25,7 @@ const bestCarOnly = (year) => year < 1979;
  * Points for one classification. `rows` are in finishing order with a status;
  * returns driverId -> points and teamId -> points.
  */
-export const scoreRace = ({ rows, fastestLapDriverId, poleDriverId, finalRound = false, year, era: given = null }) => {
+export const scoreRace = ({ rows, fastestLapDriverId, poleDriverId, finalRound = false, round, year, era: given = null }) => {
   // A pack season brings its own points scheme (RF-CAR-02); otherwise the era's.
   const era = given || eraProfileFor(year);
   const oneCar = era.constructorsBestCarOnly ?? bestCarOnly(year);
@@ -32,7 +33,7 @@ export const scoreRace = ({ rows, fastestLapDriverId, poleDriverId, finalRound =
   const teamPoints = {};
   const scoredTeams = new Set();
   rows.forEach((row) => {
-    if (row.status !== "finished") return;
+    if (row.status !== "finished" || nonScoring(era.regulations, row, round)) return;
     const value = era.points[row.position - 1] ?? 0;
     if (!value) return;
     driverPoints[row.driverId] = (driverPoints[row.driverId] || 0) + value;
@@ -44,7 +45,7 @@ export const scoreRace = ({ rows, fastestLapDriverId, poleDriverId, finalRound =
   const rule = era.fastestLap;
   if (rule.point > 0 && fastestLapDriverId) {
     const row = rows.find((entry) => entry.driverId === fastestLapDriverId);
-    if (row && (!rule.requiresTopTen || (row.status === "finished" && row.position <= 10))) {
+    if (row && !nonScoring(era.regulations, row, round) && (!rule.requiresTopTen || (row.status === "finished" && row.position <= 10))) {
       driverPoints[row.driverId] = (driverPoints[row.driverId] || 0) + rule.point;
       if (!oneCar) teamPoints[row.teamId] = (teamPoints[row.teamId] || 0) + rule.point;
     }
@@ -100,11 +101,12 @@ const compare = (a, b) => b.total - a.total || b.wins - a.wins || b.podiums - a.
 
 export const driverStandings = (career) => {
   const season = career.season;
-  const counting = career.customSeason ? career.world.races.length : countingRoundsFor(season.year, career.world.races.length || 1);
+  const rounds = career.world.races.length;
+  const scheme = career.customSeason ? {} : career.world.regulations?.pointsScheme ||
+    { bestResults: countingRoundsFor(season.year, rounds || 1) };
   const rows = Object.values(season.drivers)
     .map((row) => {
-      const sorted = [...row.points].sort((a, b) => b - a);
-      const total = sorted.slice(0, counting).reduce((sum, value) => sum + value, 0);
+      const total = counted(Object.fromEntries(row.points.map((value, i) => [i + 1, value])), scheme, rounds);
       const gross = row.points.reduce((sum, value) => sum + value, 0);
       return { ...row, total, gross, dropped: gross - total };
     })
@@ -119,7 +121,11 @@ export const constructorStandings = (career) => {
   const rows = Object.keys(career.world.teams)
     .map((teamId) => {
       const row = season.teams[teamId] || { teamId, points: 0, wins: 0, podiums: 0, best: null };
-      return { ...row, teamId, total: row.points };
+      const scheme = career.world.regulations?.pointsScheme;
+      const total = !career.customSeason && scheme?.dropScoresConstructors
+        ? counted(Object.fromEntries(season.results.map((race, i) => [i + 1, race.teamPoints?.[teamId] || 0])), scheme, season.results.length)
+        : row.points;
+      return { ...row, teamId, total };
     })
     .sort(compare)
     .map((row, index) => ({ ...row, position: index + 1 }));

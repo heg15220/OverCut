@@ -25,7 +25,7 @@ import { WHEELS, expectedStationary, planStop, stageAt, stageInfoAt, stopEraFor,
 
 const FIELDED = [1976, 1988, 1998, 2005, 2008, 2012, 2016, 2024];
 const SAMPLES = {
-  "1982-1993": [1986, 1990, 1993],
+  "1984-1993": [1986, 1990, 1993],
   "1994-2009": [1998, 2004, 2008],
   "2010-2010": [2010],
   "2011-2012": [2011, 2012],
@@ -123,6 +123,16 @@ describe("RF-SIM-12 / RF-STF-07 · stages, roles and the crew", () => {
     expect(at.wing.start).toBe(at.wheels.start);
     expect(at.jackDown.start).toBeCloseTo(at.wheels.start + Math.max(at.wheels.duration, at.wing.duration), 10);
     expect(plan.stationary).toBeCloseTo(at.release.start + at.release.duration, 10);
+  });
+
+  it.each([1982, 1983])("%i allows running through or refuelling in parallel with the wheels", (year) => {
+    const rules = rulesFor(eraWithRegulations(year, packs[year].regulations));
+    expect(rules.strategy.minStops).toBe(0);
+    const plan = planStop({ rules, tyres: true, refuelLaps: 28, stream: createStream("early-fuel") });
+    const fuel = plan.stages.find((s) => s.stage === "refuel");
+    expect(fuel.start).toBe(plan.stages.find((s) => s.stage === "wheels").start);
+    expect(fuel.duration).toBeGreaterThan(0);
+    expect(rulesFor(1984).refuelling).toBe(false);
   });
 
   it("refuelling runs alongside the wheels (1994-2009) and decides the stop", () => {

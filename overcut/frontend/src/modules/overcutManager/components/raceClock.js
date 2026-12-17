@@ -679,7 +679,9 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   const centre = poseAt(circuit, d);
   if (retiredNow) {
     sim.retired = true;
-    if (tau - last.end > RETIRED.hideAfterSec) sim.gone = true;
+    const blocking = (sim.motion === MOTION.CRASHED || sim.motion === MOTION.STOPPED || sim.motion === MOTION.PARKED) &&
+      (sim.surface === 0 || sim.surface === 1);
+    if (tau - last.end > (blocking ? RETIRED.blockedSec : RETIRED.hideAfterSec)) sim.gone = true;
   }
   return { ...lateral(centre, lat), roadHeading: centre.heading, progress, laps: done, lateral: lat, duel: b.duel[index], ...sim };
 };

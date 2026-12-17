@@ -12,7 +12,9 @@ from series import STUDIO, load, require_current
 
 WORK=CACHE/'build'
 DEST=CACHE/('release-'+STUDIO)
-RANGES=[(1988,1990),(1991,1995),(1996,2001),(2002,2016),(2017,2026)]
+# Bound the raw scene and editable archives as well as the smaller web deliveries.
+RANGES=[(1976,1978),(1979,1981),(1982,1984),(1985,1987),
+        (1988,1990),(1991,1995),(1996,2001),(2002,2016),(2017,2026)]
 IDS=[k for k,r in INDEX.items() if not r['existing']]
 KINDS=('Web','GLB','Blender')
 

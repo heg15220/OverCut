@@ -103,6 +103,7 @@
       { "from": 1982, "to": 2026, "value": 3 }
     ],
     "twoCompoundPenalty": 30,
+    "optionalRefuelling": [{ "from": 1982, "to": 1983 }],
     "refuelNoStopCost": 200,
     "fastestLapStopWindow": 3,
     "minStintLaps": 2,

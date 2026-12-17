@@ -28,13 +28,15 @@ const carOnly=JSON.parse(fs.readFileSync(path.join(here,'research/modern/qa-pilo
 const localData=file=>JSON.parse(fs.readFileSync(path.join(front,'src/modules/overcutManager/data',file),'utf8').replace(/^\uFEFF/,''));
 function testDriver(spec){
   const historic=spec.year>=1998&&spec.year<=2009;
-  if(!withDriver||(!historic&&spec.year<2015))return null;
+  const classic=spec.id==='1993-mclaren-mp4-8';
+  if(!withDriver||(!classic&&!historic&&spec.year<2015))return null;
   const entries=spec.year===2015||spec.year===2017
     ?[carOnly[spec.id]].filter(Boolean):localData('seasons/'+spec.year+'.json').entries;
   const entry=entries.find(
     e=>e.teamId===spec.teamRef && String(e.carNumber)===String(spec.number));
   if(!entry)throw Error('Missing season entry '+spec.id);
-  const guide=JSON.parse(fs.readFileSync(path.join(here,historic?'research/v10':'research/modern',spec.year+'.json'),'utf8'));
+  const group=classic?'classic':historic?'v10':'modern';
+  const guide=JSON.parse(fs.readFileSync(path.join(here,'research',group,spec.year+'.json'),'utf8'));
   const [color,color2]=guide[spec.id].colors;
   return {driverId:entry.driverId,year:spec.year,team:{id:spec.teamRef,color,color2}};
 }

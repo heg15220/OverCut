@@ -11,8 +11,13 @@ STATIC = ROOT / 'overcut/frontend/public/manager-assets'
 CACHE = HERE.parent / '.cache'
 DB = CACHE / 'f1db/f1db.db'
 
+# The previous imports stay byte-for-byte intact in manager-assets.json.
+# Only these exact chassis are superseded by original Blender work.
+REPLACEMENTS = {'1993-mclaren-mp4-8', '2019-ferrari-sf90'}
+
 # The old manifest aggregates names. Use sourceFile, not the combined chassis label.
 LEGACY = {
+    (1976, 'ferrari'): 'ferrari-312t', (1986, 'tyrrell'): 'tyrrell-015',
     (1990, 'benetton'): 'benetton-b190', (1994, 'ferrari'): 'ferrari-412t1',
     (2002, 'ferrari'): 'ferrari-f2002', (2002, 'jaguar'): 'jaguar-r3',
     (2003, 'renault'): 'renault-r23', (2004, 'mclaren'): 'mclaren-mp4-19',
@@ -49,11 +54,11 @@ def camera_entrants(db, models):
 def export():
     db = sqlite3.connect(DB.as_uri() + '?mode=ro', uri=True)
     installed = {(row['season'], row['teamRef']): row for row in read(DATA / 'manager-assets.json')['cars']
-                 if row['season'] >= 1988 and not row.get('formulaId')}
+                 if row['season'] >= 1976 and not row.get('formulaId')}
     roster = collections.defaultdict(list)
     for year, team, number in db.execute('''
            select r.year, d.constructor_id, d.driver_number
-           from race r join race_result d on r.id = d.race_id where r.year between 1988 and 2026
+           from race r join race_result d on r.id = d.race_id where r.year between 1976 and 2026
            group by r.year, d.constructor_id, d.driver_number
            order by r.year, d.constructor_id, count(*) desc, min(r.round), cast(d.driver_number as int)'''):
         if number is not None:
@@ -62,7 +67,7 @@ def export():
     for year, team, name, chassis_id, chassis in db.execute('''
            select distinct e.year, e.constructor_id, t.name, c.id, c.name
            from season_entrant_chassis e join chassis c on c.id=e.chassis_id
-           join constructor t on t.id=e.constructor_id where e.year between 1988 and 2026
+           join constructor t on t.id=e.constructor_id where e.year between 1976 and 2026
            order by e.year, e.constructor_id, c.id'''):
         old = installed.get((year, team))
         existing = bool(old and LEGACY.get((year, team), chassis_id) == chassis_id)
@@ -70,6 +75,14 @@ def export():
             raise ValueError(f'Legacy file absent: {year} {team}')
         tyres = [row[0] for row in db.execute('''select distinct tyre_manufacturer_id
                      from season_entrant_tyre_manufacturer where year=? and constructor_id=? order by 1''', (year, team))]
+        if (year, team) == (1976, 'tyrrell'):
+            # The Japanese private entry used different tyres from the works cars.
+            tyres = ['goodyear']
+        if year in (*range(1977, 1986), 1987):
+            # Prefer the tyre supplier actually fitted most often.
+            count = dict(db.execute('''select tyre_manufacturer_id,count(*) from race_result join race
+                on race.id=race_id where race.year=? and constructor_id=? group by 1''',(year,team)))
+            tyres.sort(key=lambda brand:-count.get(brand,0))
         engines = [row[0] for row in db.execute('''select distinct e.full_name from season_entrant_engine se
                      join engine e on e.id=se.engine_id where year=? and se.constructor_id=? order by 1''', (year, team))]
         # A season entry does not identify the engine of the one-off F3000
@@ -77,14 +90,18 @@ def export():
         if (year, chassis_id) == (1988, 'dallara-3087'):
             engines = ['Ford Cosworth DFV 3.0 V8']
         numbers = roster[year, team]
-        models.append(dict(id=f'{year}-{chassis_id}', year=year, teamRef=team, team=name, chassisId=chassis_id,
+        key = f'{year}-{chassis_id}'
+        replacement = existing and key in REPLACEMENTS
+        models.append(dict(id=key, year=year, teamRef=team, team=name, chassisId=chassis_id,
                            chassis=chassis, tyres=tyres, engines=engines, numbers=numbers,
-                           existing=existing, entered=bool(numbers)))
+                           existing=existing and not replacement, entered=bool(numbers),
+                           **({'replacement': True} if replacement else {})))
     entrants = camera_entrants(db, models)
     db.close()
-    assert len(installed) == sum(row['existing'] for row in models)
+    assert {r['id'] for r in models if r.get('replacement')} == REPLACEMENTS
+    assert len(installed) == sum(row['existing'] for row in models) + len(REPLACEMENTS)
     assert len({row['id'] for row in models}) == len(models)
-    for year in range(1988, 2027):
+    for year in range(1976, 2027):
         file = DATA / 'seasons' / f'{year}.json'
         if file.exists():
             pack = {(team['id'], c['id']) for team in read(file)['teams'] for c in team['chassis']}
@@ -95,7 +112,8 @@ def export():
     matches = ',\n'.join(f'  "{key}": {json.dumps(value)}' for key, value in entrants.items())
     (HERE / 'research' / 'modern' / 'qa-pilots.json').write_text(
         '{\n' + matches + '\n}\n', encoding='utf8', newline='\n')
-    print(len(models), 'models,', len(installed), 'installed,', len(models) - len(installed), 'remaining')
+    print(len(models), 'models,', len(installed)-len(REPLACEMENTS), 'retained,',
+          sum(not row['existing'] for row in models), 'Blender scenes')
     print([x['id'] for x in models if not x['entered']])
 
 

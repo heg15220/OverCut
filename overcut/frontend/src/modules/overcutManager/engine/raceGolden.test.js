@@ -61,6 +61,11 @@
  * 2026-12-10 (wp/drv-ml, DRV-ML; RF-STF-03, RF-SIM-02): the pack drivers' rating is the trained model's media and its
  * extraction over the car enters the pace (drivers/model.js, driver-model.json engine): every race moves.
  * Regenerated with WRITE_GOLDEN=1 on purpose.
+ *
+ * 2026-12-17 (RF-SIM-04, RNF-05): c3cd942c7 calibrated the fixed top gear for 2014+
+ * (seasonTopShare 1.01 -> 0.977). lapFuelOf uses those ratios. Restoring only the old
+ * powertrain data on 82548ffbe reproduced all 48 prior fingerprints. The 16 updated
+ * cases are the 2015, 2021, 2024 and 2026 races, identical to unmodified 82548ffbe.
  */
 
 import crypto from "crypto";

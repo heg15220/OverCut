@@ -7,6 +7,7 @@
 import React, { useMemo, useState } from "react";
 import { markAllRead, markRead } from "../engine/inbox";
 import { resolveEvent } from "../engine/events";
+import { ContractButton, contractAmount } from "./Contract";
 import { useManager } from "./context";
 import { Badge, EmptyState, PageHeader, Panel, Tabs } from "./atoms";
 import { IconAlert, IconArrowDown, IconArrowUp, IconCheck, IconInbox, IconTyre, IconWallet } from "./icons";
@@ -137,22 +138,33 @@ export function EventChoices({ item, onDone }) {
     <div className="mn-ib-choices" role="group" aria-label={t("Opciones", "Options")}>
       {item.event.options.map((option) => {
         const effects = effectsOf(item.event, option);
-        return (
-          <button
-            type="button"
-            key={option}
-            className="mn-ib-choice"
-            onClick={() => {
-              act((c) => resolveEvent(c, item.id, option));
-              onDone?.();
-            }}
-          >
+        const decide = () => {
+          act((c) => resolveEvent(c, item.id, option));
+          onDone?.();
+        };
+        const content = (
+          <>
             <strong>{text.options[option] || option}</strong>
             <span className="mn-ib-choice__effects">
               {effects.length ? effects.map((effect, index) => <EffectChip key={index} effect={effect} career={career} />) : <span className="mn-ib-effect is-neutral">{t("Sin cambios", "No change")}</span>}
             </span>
-          </button>
+          </>
         );
+        if (item.event.template === "sponsor-offer" && option !== "decline") {
+          const counter = option === "negotiate";
+          const amount = effects.find(effect => effect.type === "money").amount;
+          return <ContractButton key={option} className="mn-ib-choice" kind="sponsor"
+            team={career.world.teams[career.teamId]} manager={career.managerName} year={career.year}
+            title={counter ? t("Contraoferta de patrocinio", "Sponsorship counteroffer") : t("Contrato de patrocinio", "Sponsorship agreement")}
+            party={counter ? t("Si el patrocinador acepta, el acuerdo entra en vigor de inmediato. Si rechaza la propuesta, se retira.",
+              "The deal takes effect immediately if the sponsor accepts. Otherwise the sponsor walks away.")
+              : t("El patrocinador tendrá presencia en el monoplaza hasta final de temporada.", "The sponsor will appear on the car until the end of the season.")}
+            terms={[[t("Hasta final de", "Through season"), career.year],
+              [t("Por GP", "Per GP"), contractAmount(amount)]]}
+            action={counter ? t("Enviar contraoferta", "Send counteroffer") : undefined}
+            onSign={decide}>{content}</ContractButton>;
+        }
+        return <button type="button" key={option} className="mn-ib-choice" onClick={decide}>{content}</button>;
       })}
     </div>
   );
@@ -161,7 +173,7 @@ export function EventChoices({ item, onDone }) {
 function Message({ career, item, onBack }) {
   const category = inboxCategory(item);
   const source = item.kind === "history-event" ? FINANCE_INBOX["history-event"].source(career, item) : null;
-  const when = item.kind === "history-event" && item.date ? shortDate(item.date) : `${t("Ronda", "Round")} ${Math.min(item.round + 1, career.world.races.length)} · ${item.year}`;
+  const when = item.date ? shortDate(item.date) : `${t("Ronda", "Round")} ${Math.min(item.round + 1, career.world.races.length)} · ${item.year}`;
   const badge = {
     decision: item.event?.resolved ? <Badge tone="neutral">{t("Decidido", "Decided")}</Badge> : <Badge tone="warn" dot>{t("Decisión pendiente", "Decision pending")}</Badge>,
     history: <Badge tone={item.sensitive ? "neutral" : "info"}>{historyLabel(item)}</Badge>,
@@ -197,10 +209,10 @@ function Message({ career, item, onBack }) {
 }
 
 export default function Inbox() {
-  const { career, act } = useManager();
+  const { career, act, section } = useManager();
   const [filter, setFilter] = useState("all");
-  const [openId, setOpenId] = useState(career.inbox[0]?.id || null);
-  const [reading, setReading] = useState(false);
+  const [openId, setOpenId] = useState(section?.params?.inboxId || career.inbox[0]?.id || null);
+  const [reading, setReading] = useState(!!section?.params?.inboxId);
   const counts = useMemo(() => {
     const out = { all: career.inbox.length, decision: 0, history: 0, alert: 0, team: 0 };
     career.inbox.forEach((item) => {

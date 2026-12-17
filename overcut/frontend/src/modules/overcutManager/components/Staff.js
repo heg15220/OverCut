@@ -4,8 +4,10 @@
  * selected role's card at the side.
  */
 
+import { IconHeadset, IconTransfer, IconBriefcase } from "./icons";
 import React, { useMemo, useState } from "react";
 import { STAFF_ROLES, hireStaff, staffCandidates } from "../engine/market";
+import { ContractButton, contractAmount } from "./Contract";
 import { roundMoney } from "../engine/economy";
 import { useManager } from "./context";
 import { Badge, DataTable, Flag, PageHeader, Panel, Rating, Tabs } from "./atoms";
@@ -36,7 +38,7 @@ export default function Staff() {
       <PageHeader title={t("Personal", "Staff")} meta={t(`${STAFF_ROLES.length} puestos · nómina ${perYear(payroll)}`, `${STAFF_ROLES.length} roles · payroll ${perYear(payroll)}`)} />
       <div className="mn-ds__grid">
         <div className="mn-ds__main">
-          <Panel flush title={t("Tu equipo técnico", "Your senior staff")} meta={t("Elige un puesto para ver candidatos", "Pick a role to see candidates")}>
+          <Panel icon={IconHeadset} flush title={t("Tu equipo técnico", "Your senior staff")} meta={t("Elige un puesto para ver candidatos", "Pick a role to see candidates")}>
             <DataTable
               className="mn-ds-selectable"
               caption={t("Tu equipo técnico", "Your senior staff")}
@@ -68,7 +70,7 @@ export default function Staff() {
             />
           </Panel>
 
-          <Panel flush title={t("Candidatos", "Candidates")} meta={t("Los mejores prefieren los equipos grandes", "The best prefer the big teams")}>
+          <Panel icon={IconTransfer} flush title={t("Candidatos", "Candidates")} meta={t("Los mejores prefieren los equipos grandes", "The best prefer the big teams")}>
             <div className="mn-ds__filters">
               <Tabs label={t("Puesto", "Role")} value={role} onChange={setRole} options={STAFF_ROLES.map((key) => ({ value: key, label: STAFF[key]() }))} />
             </div>
@@ -96,11 +98,17 @@ export default function Staff() {
                   key: "hire",
                   label: "",
                   align: "right",
-                  width: 104,
+                  width: 122,
                   render: (row) => (
-                    <button type="button" className="mn-btn mn-btn--sm" onClick={() => hire(row)}>
-                      {t("Contratar", "Hire")}
-                    </button>
+                    <ContractButton kind="staff" team={career.world.teams[career.teamId]} manager={career.managerName}
+                      year={career.year} onSign={() => hire(row)} title={t("Contrato técnico", "Staff contract")}
+                      party={t(`${row.name} se incorpora al equipo técnico con efecto inmediato.`, `${row.name} joins the technical team with immediate effect.`)}
+                      terms={[
+                        [t("Puesto", "Role"), STAFF[row.role]()],
+                        [t("Salario anual", "Annual salary"), contractAmount(row.salary)],
+                        current && [t("Sustituye a", "Replaces"), current.name],
+                        current && [t("Indemnización inmediata", "Severance due now"), contractAmount(severance)],
+                      ]}>{t("Contratar", "Hire")}</ContractButton>
                   ),
                 },
               ]}
@@ -111,7 +119,7 @@ export default function Staff() {
         </div>
 
         <div className="mn-ds__side">
-          <Panel title={STAFF[role]()}>
+          <Panel icon={IconBriefcase} title={STAFF[role]()}>
             {current ? (
               <div className="mn-mk-card">
                 <div className="mn-mk-card__id">

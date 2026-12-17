@@ -145,9 +145,11 @@ const carGeometryOf = (object) => {
     const half = metrics.wheelbaseM / 2;
     const tracks = [metrics.trackFrontM, metrics.trackRearM].filter(Number.isFinite);
     const radii = Object.values(metrics.wheelRadiusM || {}).filter(Number.isFinite);
+    const middle = metrics.wheelHubs?.wheel_ml;
     return {
       frontX: half,
       rearX: -half,
+      ...(middle && { tandem: { x: -middle[2] - half, trackHalf: Math.abs(middle[0]), radius: metrics.wheelRadiusM.wheel_ml } }),
       trackHalf: tracks.length ? Math.max(...tracks) / 2 : PIT_CREW.defaultGeometry.trackHalf,
       wheelRadius: radii.length ? Math.max(...radii) : PIT_CREW.defaultGeometry.wheelRadius,
     };
@@ -185,9 +187,11 @@ const movableWheelsOf = (object) => {
     const carScale = object.getWorldScale(new THREE.Vector3()).x || 1;
     lod.levels.forEach((level) => {
       const nodes = level.object.userData.wheelNodes || {};
-      WHEELS.forEach((wheel) => {
-        const node = nodes[`wheel_${wheel}`];
+      Object.entries(nodes).forEach(([name, node]) => {
         if (!node) return;
+        // The P34's two adjacent front hubs share the same side's stop timing.
+        const wheel = name.slice(6).replace(/^m/, "f");
+        if (!WHEELS.includes(wheel)) return;
         // The GLB frame: the axle is the node's parent X (assetCar.js sync); outward = the side its rest x is on;
         // `unit` turns car metres into the parent's units (once per stop, RNF-02).
         const parentScale = node.parent ? node.parent.getWorldScale(new THREE.Vector3()).x || carScale : carScale;
@@ -346,9 +350,17 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
       record.members.push(member);
     });
     // Spare and old wheels per corner (a generic tyre, or the wheel tool of the manifest), and the lights gantry.
-    record.spares = {};
+    record.spares = [];
     if (record.layout.tyres) {
-      WHEELS.forEach((wheel) => {
+      const g = record.layout.geometry;
+      const hubs = g.tandem ? [...WHEELS, "ml", "mr"] : WHEELS;
+      hubs.forEach((hub) => {
+        const wheel = hub.replace(/^m/, "f");
+        const front = wheel[0] === "f";
+        const small = front && g.tandem;
+        const axle = hub[0] === "m" ? g.tandem.x : front ? g.frontX : g.rearX;
+        const radius = small ? g.tandem.radius : g.wheelRadius;
+        const halfTrack = small ? g.tandem.trackHalf : g.trackHalf;
         const make = (compound) => {
           const tool = toolObject("wheel");
           if (tool) {
@@ -369,7 +381,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
         spare.visible = false;
         old.visible = false;
         record.group.add(spare, old);
-        record.spares[wheel] = { spare, old };
+        record.spares.push({ wheel, spare, old, axle, radius, halfTrack });
       });
     }
     record.gantry = null;
@@ -474,19 +486,16 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     }
     if (record.spares && L.tyres) {
       const g = L.geometry;
-      const scale = g.wheelRadius;
-      WHEELS.forEach((wheel) => {
-        const pair = record.spares[wheel];
+      record.spares.forEach(({ wheel, spare, old, axle, radius, halfTrack }) => {
         const ws = state.wheels[wheel];
         const side = wheel[1] === "l" ? -1 : 1;
-        const axle = wheel[0] === "f" ? g.frontX : g.rearX;
         const place = (obj, slot) => {
           obj.visible = slot.visible;
-          obj.position.set(axle + slot.dx, slot.y, side * (g.trackHalf + slot.out));
-          obj.scale.setScalar(obj.isMesh && obj.geometry === tyreGeometry ? scale : scale / wheelToolRadius);
+          obj.position.set(axle + slot.dx, slot.y + (radius - g.wheelRadius), side * (halfTrack + slot.out));
+          obj.scale.setScalar(obj.isMesh && obj.geometry === tyreGeometry ? radius : radius / wheelToolRadius);
         };
-        place(pair.spare, ws.spare);
-        place(pair.old, ws.old);
+        place(spare, ws.spare);
+        place(old, ws.old);
       });
     }
     if (record.gantry) {

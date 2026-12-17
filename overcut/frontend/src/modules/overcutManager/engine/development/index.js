@@ -21,9 +21,11 @@
 
 import { clamp, substream } from "../../../overcutTrayectoria/engine/rng";
 import DEV from "../../data/balance/development.json";
+import { logPaddock } from "../paddockLog";
 import { costCapFor } from "../economy";
 import { addInbox } from "../inbox";
 import { ledger } from "../market";
+import { allocateDevelopment } from "../paddockPolicy";
 import { constructorStandings } from "../standings";
 import { eraWithRegulations } from "../packs/packWorld";
 import { rulesFor } from "../rules";
@@ -305,6 +307,7 @@ export const startDesign = (career, request) => {
     season: quote.target === "next" ? career.year + 1 : career.year,
   };
   career.rd.designs.push(entry);
+  logPaddock(career, { topic: "design", teamId: team.id, part: entry.part, cost: entry.cost, rounds: entry.rounds });
   charge(career, quote.cost, { part: quote.part, stage: "design", pace: quote.pace });
   spendAero(career, quote.aeroCost);
   return { ok: true, design: entry };
@@ -535,6 +538,7 @@ export const rivalDevelopmentStep = (career, step) => {
       next.aero = Math.round(clamp(team.car.aero + (next.aero - team.car.aero) * factor, 20, 100) * 10) / 10;
     }
     // INC-3 (INCIDENTS §4.5): the rival's upgrades are as immature as the player's at the normal pace.
+    allocateDevelopment(career, team, next, era, positions[team.id]);
     const before = statsSnapshot(team);
     followCar(team, next);
     immaturityFromStep(team, before);

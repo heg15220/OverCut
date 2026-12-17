@@ -26,6 +26,7 @@
  * list regulation values still marked "pending" (de memoria, sin verificar).
  */
 
+import { counted, nonScoring } from "./points";
 import Ajv from "ajv";
 import schema from "../../data/seasons/season-pack.schema.json";
 import eraRules from "../../data/seasons/curated/era-rules.json";
@@ -156,11 +157,22 @@ const checkReferences = (pack, errors) => {
 const checkRegulationsAgainstData = (pack, errors) => {
   const { regulations, calendar, entries, teams } = pack;
 
+  for (const extra of regulations.nonScoringEntries || []) {
+    const rounds = entries.filter((row) => row.teamId === extra.teamId && row.driverId === extra.driverId &&
+      String(row.carNumber) === extra.number).map((row) => row.round);
+    if (!sameJson(rounds, extra.rounds)) errors.push(`nonScoringEntries: dorsal o rondas incorrectos para ${extra.driverId}`);
+  }
   const usedSuppliers = [...new Set(entries.map((entry) => entry.tyreSupplier))].sort();
   if (!sameJson(usedSuppliers, [...regulations.tyreSuppliers].sort())) {
     errors.push(`regulations.tyreSuppliers ${JSON.stringify(regulations.tyreSuppliers)} no coincide con los inscritos ${JSON.stringify(usedSuppliers)}`);
   }
   calendar.forEach((race) => {
+    if (regulations.gridLimit && race.resultsAvailable) {
+      const positions = pack.realResults.filter((r) => r.round === race.round && r.grid > 0).map((r) => r.grid);
+      if (new Set(positions).size !== regulations.gridLimit || Math.max(...positions) !== regulations.gridLimit) {
+        errors.push(`regulations.gridLimit no coincide con la parrilla de la ronda ${race.round}`);
+      }
+    }
     if (!regulations.qualifyingFormats.includes(race.qualifyingFormat)) {
       errors.push(`calendar: la ronda ${race.round} usa clasificación ${race.qualifyingFormat}, no declarada en regulations.qualifyingFormats`);
     }
@@ -175,15 +187,6 @@ const checkRegulationsAgainstData = (pack, errors) => {
       }
     })
   );
-};
-
-/** A season total under the dropped-scores rules: best N, or best N of each block of rounds (1976). */
-const counted = (byRound, scheme, lastRound) => {
-  const best = (values, n) => [...values].sort((a, b) => b - a).slice(0, n).reduce((sum, value) => sum + value, 0);
-  const span = (from, to) => Array.from({ length: to - from + 1 }, (_, index) => byRound[from + index] || 0);
-  if (scheme.bestResultsSplit) return scheme.bestResultsSplit.reduce((sum, block) => sum + best(span(block.fromRound, block.toRound), block.best), 0);
-  if (scheme.bestResults) return best(span(1, lastRound), scheme.bestResults);
-  return Object.values(byRound).reduce((sum, value) => sum + value, 0);
 };
 
 /**
@@ -231,6 +234,7 @@ const checkPoints = (pack, errors) => {
     if (result.position !== null && result.position <= pointsScheme.race.length) expected = pointsScheme.race[result.position - 1];
     if (result.position !== null && result.fastestLap && pointsScheme.fastestLap && result.position <= 10) expected += pointsScheme.fastestLap;
     expected *= factor[result.round] ?? 1;
+    if (nonScoring(pack.regulations, result, result.round)) expected = 0;
     if (Math.abs(result.points - expected) > 1e-9) {
       errors.push(`points: ${result.driverId} en la ronda ${result.round} tiene ${result.points} y el esquema da ${expected}`);
     }

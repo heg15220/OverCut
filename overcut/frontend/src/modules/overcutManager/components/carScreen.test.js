@@ -43,13 +43,21 @@ describe("Car screen", () => {
     expect(screen.getByText(/design office expertise/i)).toBeInTheDocument();
     expect(screen.getByText(/customer: cannot develop the engine/i)).toBeInTheDocument();
     expect(screen.getAllByText(/MGU-H/).length).toBeGreaterThan(0);
-    // RF-3D-06 stage: Williams 2016 has no GLB in the manifest, so the procedural car says so.
-    expect(screen.getByText(/procedural model of the 2016 era/i)).toBeInTheDocument();
+    // RF-3D-06: the current catalogue includes the Williams FW38.
+    expect(screen.getByRole("heading", { name: "FW38" })).toBeInTheDocument();
+    expect(screen.queryByText(/procedural model of the 2016 era/i)).toBeNull();
     fireEvent.click(screen.getByRole("radio", { name: /front wing/i }));
     fireEvent.click(screen.getByRole("radio", { name: /intense/i }));
     fireEvent.click(screen.getByRole("button", { name: /commission design/i }));
     expect(career.rd.designs).toHaveLength(1);
     expect(career.rd.designs[0]).toMatchObject({ part: "frontWing", pace: "intense" });
+  });
+
+  it("RF-3D-06, RNF-09 identifies the fallback for a custom entry without a GLB", () => {
+    const career = createCareer(context, { year: 2016, teamId: "williams", seed: "ui-custom" });
+    career.world.teams[career.teamId].custom = true;
+    render(<Harness career={career} />);
+    expect(screen.getByText(/procedural model of the 2016 era/i)).toBeInTheDocument();
   });
 
   it("builds two units of a design and fits them, and shows aero allocation from 2021", () => {

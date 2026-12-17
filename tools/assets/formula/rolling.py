@@ -10,7 +10,7 @@ def tyre(d,wheel,key,at,w,r,s):
     n=d.level(96,56,28)
     h=w*.5
     rim=d.lipRadius-.0045
-    front=key.startswith('wheel_f')
+    front=key.startswith(('wheel_f','wheel_m'))
     seat=d.rim_width['F' if front else 'R']/w
     nominal=d.nominalF if front else d.nominalR
     shoulder=min(.921,nominal/w) if nominal else (.812 if front else .86)
@@ -125,7 +125,7 @@ def fairing(d,fixed,at,outer,s,treatment):
 def corner(d,key,at,w,r):
     x,y,z=at
     s=-1 if x<0 else 1
-    front=key.startswith('wheel_f')
+    front=key.startswith(('wheel_f','wheel_m'))
     hub=d.part(key,at)
     tyre(d,hub,key,at,w,r,s)
     outer=w*.5*s
@@ -374,7 +374,11 @@ def wishbones(d):
     for key,(at,w,r) in d.wheels.items():
         x,y,z=at
         s=-1 if x<0 else 1
-        f=key.startswith('wheel_f')
+        f=key.startswith(('wheel_f','wheel_m'))
+        if f and d.id in ('1976-tyrrell-p34','1977-tyrrell-p34'):
+            from heritage import tandem
+            tandem(d,p,at,w,s)
+            continue
         lowline=not f and d.id=='2011-williams-fw33'
         fork=.242 if f else .131
         if d.old and d.early_chassis:
@@ -494,6 +498,9 @@ def wishbones(d):
                     toe=.018 if d.feature('triple-keel') and fy>y else foot
                     anchor=(s*toe,fy,level+.006)
                 arm(anchor,outer,rad)
+                if d.year<=1996 and d.lod<2:
+                    from period_detail import joint
+                    joint(d,p,anchor,outer,rad)
                 if not f:
                     p.rod('carbon',(0,fy,anchor[2]),anchor,.024,.016,steps=7)
         pull=d.feature('pullrod-front') if f else d.feature('pullrod-rear') or (
@@ -514,5 +521,12 @@ def wishbones(d):
 def rolling(d):
     d.profiles={}
     for key,(at,w,r) in d.wheels.items():
-        corner(d,key,at,w,r)
+        # Both sets of P34 front rims are 10 inches, unlike the rear pair.
+        original=d.lipRadius
+        if d.id in ('1976-tyrrell-p34','1977-tyrrell-p34') and not key.startswith('wheel_r'):
+            d.lipRadius=.1409
+        try:
+            corner(d,key,at,w,r)
+        finally:
+            d.lipRadius=original
     wishbones(d)

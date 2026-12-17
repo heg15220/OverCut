@@ -4,6 +4,8 @@
   "maxWheelbase": {"2022":3600,"2023":3600,"2024":3600,"2025":3600,"2026":3400},
   "_wheelbase": "XF to XR, mm, FIA 2022-25 art. 3.4.2 and 2026 C2.3.3. Do not extrapolate to previous seasons. Width in 2022+ excludes the tyre and rim assemblies. The bodywork is checked independently of the stance.",
   "rows": [
+    [1976,1982,1200,1200,800,1500,1100,1000,"ground",2150,0],
+    [1983,1987,1200,1200,600,1500,1000,1000,"ground",2150,0],
     [1988,1990,1200,1200,600,1500,1000,1000,"ground",2150,0],
     [1991,1991,1200,1000,500,1400,1000,1000,"ground",2150,0],
     [1992,1992,1200,1000,500,1400,1000,1000,"ground",2150,0],
@@ -25,6 +27,8 @@
   "_wheels": "Millimetres. Width range is for a complete mounted wheel, except 2022-25 (mounted tyre). Blank means no limit inferred. Width guides for 2026 are estimates allowing sidewall bulge outside the documented 334/420.3 rims. Nominal tread is distinct from a shoulder, a tyre seat or a complete wheel. 2022-25 rim outer widths include an estimated flange allowance on the published bead spacing.",
   "wheelColumns": ["from","to","minF","maxF","minR","maxR","dryMax","lipDiameter","rimF","rimR","guideF","guideR","treadF","treadR"],
   "wheels": [
+    [1976,1982,null,457.2,null,457.2,null,null,null,null,257,442,null,null],
+    [1983,1987,null,457.2,null,457.2,660.4,null,null,null,295,426,null,null],
     [1988,1992,null,457.2,null,457.2,660.4,null,null,null,302,428,null,null],
     [1993,1997,null,381,null,381,660.4,null,null,null,299,375,null,null],
     [1998,1999,305,380,365,380,660,null,null,null,312,374,265,325],

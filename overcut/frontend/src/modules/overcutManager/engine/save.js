@@ -20,6 +20,7 @@ import { ensureFinance } from "./finance";
 import { ensureHq } from "./hq";
 import { ensureSkills } from "./drivers/skills";
 import { ensureForm } from "./drivers/form";
+import { initPaddock } from "./paddock";
 
 const LOCAL_KEY = "overcutManagerSave.v1";
 const CLOUD_KEY = "overcutManagerCloudCode";
@@ -66,6 +67,10 @@ export const MIGRATIONS = {
   // (mature): nothing to add, the field's next upgrades bring it (engine/development/maturity.js).
   5: (career) => {
     Object.values(career.world?.drivers || {}).forEach((driver) => ensureForm(driver));
+    return career;
+  },
+  6: (career) => {
+    initPaddock(career);
     return career;
   },
 };

@@ -15,6 +15,7 @@
  *   grid           every car on pace
  */
 
+import { IconGauge, IconWrench, IconFrontWing, IconGearbox, IconHelmet, IconBolt, IconLevelUp, IconTimer } from "./icons";
 import React, { useMemo, useState } from "react";
 import { AREAS, carRatingOf, fieldBestOf, fieldMeanOf, isRegulationReset, reliabilityOf, slotsFor, biasesOf } from "../engine/car";
 import { PHASES, eraOf } from "../engine/career";
@@ -198,7 +199,7 @@ function Performance({ team, teams }) {
   const parts = team.parts;
   const drivers = team.drivers.map((id) => career.world.drivers[id]);
   return (
-    <Panel className="mn-carx-perf" title={t("Rendimiento", "Performance")} meta={t("frente a la parrilla", "against the field")}>
+    <Panel icon={IconGauge} className="mn-carx-perf" title={t("Rendimiento", "Performance")} meta={t("frente a la parrilla", "against the field")}>
       <ul className="mn-carx-areas">
         {AREAS.map((area) => {
           const rank = [...teams].sort((a, b) => b.car[area] - a.car[area]).findIndex((entry) => entry.id === team.id) + 1;
@@ -249,7 +250,7 @@ function Loadout({ part: picked, onPick, field }) {
   const short = (name) => (name ? name.split(" ").slice(-1)[0] : "");
 
   return (
-    <Panel
+    <Panel icon={IconWrench}
       className="mn-carx-loadout"
       flush
       title={t("Montaje por coche", "Car loadout")}
@@ -331,7 +332,7 @@ function PartDetail({ part, field }) {
   };
 
   return (
-    <Panel className="mn-carx-part" title={PART[part]()} meta={fitted ? t(`v${fitted.version} montada · ${designs.length} ${designs.length === 1 ? "diseño" : "diseños"}`, `v${fitted.version} fitted · ${designs.length} ${designs.length === 1 ? "design" : "designs"}`) : undefined}>
+    <Panel icon={IconFrontWing} className="mn-carx-part" title={PART[part]()} meta={fitted ? t(`v${fitted.version} montada · ${designs.length} ${designs.length === 1 ? "diseño" : "diseños"}`, `v${fitted.version} fitted · ${designs.length} ${designs.length === 1 ? "design" : "designs"}`) : undefined}>
       <div className="mn-carx-part__body">
         <div className="mn-carx-part__stats">
           <h4>{t("Estadísticas frente a la parrilla", "Stats against the field")}</h4>
@@ -601,7 +602,7 @@ function Factory() {
   const KIND = { design: t("Diseño", "Design"), project: t("Proyecto", "Project"), build: t("Fabricación", "Build") };
 
   return (
-    <Panel className="mn-carx-factory" title={t("En la fábrica", "In the factory")} meta={t(`${busy}/${slots} diseños a la vez`, `${busy}/${slots} designs at once`)}>
+    <Panel icon={IconGearbox} className="mn-carx-factory" title={t("En la fábrica", "In the factory")} meta={t(`${busy}/${slots} diseños a la vez`, `${busy}/${slots} designs at once`)}>
       {items.length ? (
         <div className="mn-carx-timeline" style={{ "--span": span }}>
           <div className="mn-carx-timeline__axis" aria-hidden="true">
@@ -669,13 +670,13 @@ function Units() {
   const open = canFitNow(career);
   if (!components.length) {
     return (
-      <Panel className="mn-carx-units" title={t("Unidades por piloto", "Units per driver")}>
+      <Panel icon={IconHelmet} className="mn-carx-units" title={t("Unidades por piloto", "Units per driver")}>
         <EmptyState compact title={t("Esta era no limita motores ni cajas", "This era does not limit engines or gearboxes")} />
       </Panel>
     );
   }
   return (
-    <Panel className="mn-carx-units" title={t("Unidades por piloto", "Units per driver")} meta={t("usadas / cupo de la era", "used / era allocation")}>
+    <Panel icon={IconHelmet} className="mn-carx-units" title={t("Unidades por piloto", "Units per driver")} meta={t("usadas / cupo de la era", "used / era allocation")}>
       {team.drivers.map((driverId) => {
         const driver = career.world.drivers[driverId];
         const rows = unitsOfDriver(career, driverId);
@@ -734,7 +735,7 @@ function SupplyAndAero() {
   const banned = testingBanned(career.year);
 
   return (
-    <Panel className="mn-carx-supply" title={t("Motor y recursos", "Engine and resources")}>
+    <Panel icon={IconBolt} className="mn-carx-supply" title={t("Motor y recursos", "Engine and resources")}>
       <dl className="mn-carx-facts">
         <div>
           <dt>{t("Proveedor de motor", "Engine supplier")}</dt>
@@ -796,7 +797,7 @@ function Expertise({ part: picked, onPick }) {
   const parts = career.world.teams[career.teamId].parts;
   const table = parts.expertise || {};
   return (
-    <Panel className="mn-carx-expertise" title={t("Expertise de la oficina técnica", "Design office expertise")} meta={`0–${DEV.expertise.max}`}>
+    <Panel icon={IconLevelUp} className="mn-carx-expertise" title={t("Expertise de la oficina técnica", "Design office expertise")} meta={`0–${DEV.expertise.max}`}>
       <ul className="mn-carx-exp">
         {parts.list.map((part) => {
           const values = Object.values(table[part] || {});
@@ -823,7 +824,7 @@ function PaceGrid({ ranked, own }) {
   const low = carRatingOf(ranked[ranked.length - 1].car) - 3;
   const high = carRatingOf(ranked[0].car) + 1;
   return (
-    <Panel className="mn-carx-grid" title={t("La parrilla, por ritmo", "The grid, on pace")}>
+    <Panel icon={IconTimer} className="mn-carx-grid" title={t("La parrilla, por ritmo", "The grid, on pace")}>
       <ol className="mn-carx-pace">
         {ranked.map((entry, index) => (
           <li key={entry.id} className={entry.id === own ? "is-own" : ""}>

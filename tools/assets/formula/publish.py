@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import time
 from design import HERE, CACHE, DATA, ASSETS, INDEX, research, load
 from series import STUDIO, guard, sha, require_current, selection
 
@@ -25,6 +26,16 @@ def atomic(dest,src=None,content=None):
         shutil.copyfile(src,interim)
     else:
         interim.write_bytes(content)
+    # On Windows a running frontend can hold a thumbnail open briefly.
+    # Keep the old file intact and retry only the final atomic rename.
+    for delay in (.05, .1, .2, .4, .8):
+        try:
+            interim.replace(dest)
+            return
+        except PermissionError as exc:
+            if getattr(exc,'winerror',None) not in (5,32):
+                raise
+            time.sleep(delay)
     interim.replace(dest)
 
 
@@ -108,6 +119,14 @@ def rows_for(ids,stage='build',strict=True):
             metrics={k:m[k] for k in ('lengthM','widthM','heightM','wheelbaseM','trackFrontM','trackRearM','noseZ','tailZ')},
             tyres=wheels,controls=controls_id,centre=steer['centre'],screen=steer['screen'],
             cockpit=visuals['cockpit']['rimM'],mounts=visuals['mounts'])
+        if car.get('replacement'):
+            records[key]['replacement']=True
+        if 'wheel_ml' in m['wheelHubs']:
+            if not (slots['wheel_ml']==slots['wheel_mr']==slots['wheel_fl']
+                    and m['wheelHubs']['wheel_ml'][2]==m['wheelHubs']['wheel_mr'][2]
+                    and -m['wheelbaseM'] < m['wheelHubs']['wheel_ml'][2] < 0):
+                raise ValueError('Incompatible tandem axle: '+key)
+            records[key]['tandem']=-m['wheelHubs']['wheel_ml'][2]
         if car['year']>=2018:
             records[key]['seating']={k:visuals['cockpit'][k] for k in ('headM','eyeM')}
     manifest['hash']=signature(manifest)
@@ -129,10 +148,19 @@ def amend(installed,update):
     for doc in (installed,update):
         if signature(doc)!=doc['hash']:
             raise ValueError('Formula manifest checksum mismatch')
-    if installed['version']!=update['version'] or installed['legacy']!=update['legacy']:
+    if installed['version']!=update['version']:
         raise ValueError('This installation requires a full publish')
+    for pair,entry in installed['legacy'].items():
+        if update['legacy'].get(pair)==entry:
+            continue
+        key=entry[0]
+        replacement=update['cars'].get(key,{})
+        if (pair in update['legacy'] or not INDEX.get(key,{}).get('replacement')
+                or not replacement.get('replacement') or not replacement.get('primary')
+                or pair!=key[:5]+replacement['team']):
+            raise ValueError('Missing or changed legacy entry: '+pair)
     eligible=[k for k,car in INDEX.items() if not car['existing'] and car['entered']]
-    if set(installed['cars'])!=set(eligible) or not set(update['cars']).issubset(eligible):
+    if set(installed['cars']) | set(update['cars']) != set(eligible):
         raise ValueError('Incompatible catalogue')
     merged=dict(update,profiles=[],controls=[],cars={})
     for key in eligible:

@@ -473,6 +473,404 @@
       "xaAheadMm": 75
     }
   },
+  "2019-ferrari-sf90": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://api.fia.com/sites/default/files/2019_technical_regulations_-_2019-03-12.pdf#page=80",
+      "https://f1-gate.com/renault/f1_48231.html",
+      "https://www.formula1.com/en/latest/article/f1-pre-season-testing-vettel-heads-sainz-at-the-end-of-day-1.2JJU5sSZJ2MC4w0HzkYVhK",
+      "https://www.formula1.com/en/latest/article/f1-winter-testing-vettel-leads-day-1-at-midway-point.5ZYLgwrzRcSlNHykE8wzp2",
+      "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_016",
+      "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_248"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3653,
+        60,
+        2
+      ],
+      "front": [
+        1230,
+        55,
+        3
+      ],
+      "plateAft": [
+        675,
+        80,
+        3
+      ],
+      "height": [
+        1110,
+        85,
+        3
+      ],
+      "topR": [
+        955,
+        85,
+        3
+      ],
+      "wingF": [
+        2045,
+        125,
+        4
+      ],
+      "wingR": [
+        1090,
+        90,
+        5
+      ],
+      "trackFront": [
+        1645,
+        90,
+        4
+      ],
+      "trackRear": [
+        1580,
+        90,
+        5
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "e3a8f56cdf23c2ec",
+        "source": 3,
+        "width": 1100,
+        "front": [
+          825,
+          372,
+          63.5
+        ],
+        "rear": [
+          140,
+          383,
+          63.3
+        ],
+        "nose": [
+          1070,
+          406
+        ],
+        "plateAft": [
+          16,
+          268
+        ],
+        "roof": [
+          480,
+          225
+        ],
+        "wingTop": [
+          119,
+          252
+        ],
+        "farFront": [
+          851,
+          366
+        ],
+        "frontDepth": 0.5,
+        "plateDepth": 0.163,
+        "wingDepth": 0.15,
+        "skip": [
+          "wheelbase"
+        ],
+        "error": 1.28,
+        "setup": {
+          "source": 2,
+          "rake": 1.64,
+          "rearHeight": 113,
+          "floor": 46,
+          "error": 36
+        },
+        "plate": [
+          [
+            912,
+            418
+          ],
+          [
+            913,
+            380
+          ],
+          [
+            969,
+            377
+          ],
+          [
+            1017,
+            379
+          ],
+          [
+            1024,
+            383
+          ],
+          [
+            1024,
+            413
+          ],
+          [
+            1021,
+            419
+          ]
+        ],
+        "backPlate": [
+          [
+            16,
+            268
+          ],
+          [
+            52,
+            267
+          ],
+          [
+            68,
+            255
+          ],
+          [
+            119,
+            251
+          ],
+          [
+            137,
+            292
+          ],
+          [
+            127,
+            324
+          ],
+          [
+            78,
+            375
+          ],
+          [
+            57,
+            374
+          ],
+          [
+            40,
+            332
+          ]
+        ],
+        "upperSkin": [
+          [
+            507,
+            244
+          ],
+          [
+            439,
+            244
+          ],
+          [
+            321,
+            243
+          ],
+          [
+            252,
+            270
+          ],
+          [
+            186,
+            296
+          ],
+          [
+            198,
+            336
+          ],
+          [
+            263,
+            321
+          ],
+          [
+            345,
+            282
+          ],
+          [
+            447,
+            271
+          ]
+        ],
+        "shoulder": [
+          [
+            580,
+            332
+          ],
+          [
+            492,
+            314
+          ],
+          [
+            409,
+            321
+          ],
+          [
+            311,
+            341
+          ]
+        ]
+      },
+      "frontal": {
+        "sha256Prefix": "73760b4578511c2d",
+        "source": 4,
+        "width": 1100,
+        "span": [
+          [
+            189,
+            502
+          ],
+          [
+            994,
+            489
+          ]
+        ],
+        "vertical": [
+          [
+            [
+              267,
+              265
+            ],
+            [
+              267,
+              528
+            ]
+          ],
+          [
+            [
+              914,
+              250
+            ],
+            [
+              914,
+              514
+            ]
+          ]
+        ],
+        "error": 1.21
+      },
+      "trailing": {
+        "sha256Prefix": "78a7c7f41673dd5a",
+        "source": 5,
+        "width": 1100,
+        "span": [
+          [
+            259,
+            307
+          ],
+          [
+            603,
+            301
+          ]
+        ],
+        "vertical": [
+          [
+            [
+              205,
+              376
+            ],
+            [
+              205,
+              586
+            ]
+          ],
+          [
+            [
+              704,
+              374
+            ],
+            [
+              704,
+              587
+            ]
+          ]
+        ],
+        "error": 1.31
+      },
+      "plan": {
+        "sha256Prefix": "8aaa264a083a6062",
+        "source": 6,
+        "width": 830,
+        "front": [
+          201,
+          246
+        ],
+        "rear": [
+          634,
+          247
+        ],
+        "diameterF": [
+          [
+            162,
+            246
+          ],
+          [
+            241,
+            246
+          ]
+        ],
+        "diameterR": [
+          [
+            592,
+            247
+          ],
+          [
+            674,
+            247
+          ]
+        ],
+        "error": 1.34
+      }
+    },
+    "trackEvidence": {
+      "trackFront": [
+        {
+          "anchor": "frontal",
+          "error": 1.32
+        }
+      ],
+      "trackRear": [
+        {
+          "anchor": "trailing",
+          "error": 1.26
+        }
+      ]
+    },
+    "note": "SF90 con el 5 de Vettel en los ensayos de Barcelona. Las alturas se trasladan al plano estático. La batalla publicada de 3653 mm y el rake son estimaciones, la planta es oblicua y el ángulo de giro introduce incertidumbre adicional al estimar las vías. La luz de lluvia sobresale respecto de las placas.",
+    "noseGuide": {
+      "regulation": 1,
+      "article": "15.5.6",
+      "photos": [
+        "e3a8f56cdf23c2ec",
+        "73760b4578511c2d",
+        "293e2afe78c51bbb",
+        "4b8db8187774d3f4"
+      ],
+      "note": "Pulgar redondeado y dos hombros altos bajo el escudo. Los dos soportes rojos envuelven el paso de aire."
+    },
+    "loftGuide": {
+      "photos": [
+        "e3a8f56cdf23c2ec",
+        "8aaa264a083a6062",
+        "73760b4578511c2d",
+        "aa17d6c3364729d8"
+      ],
+      "comparison": "https://www.racefans.net/2019/02/19/ferrari-sf90-technical-analysis/",
+      "note": "Caída continua desde el conducto superior hacia el eje. Zona de transición ancha detrás del apéndice y cámaras altas.",
+      "xaAheadMm": 84
+    }
+  },
   "2019-haas-vf-19": {
     "sources": [
       "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",

@@ -29,7 +29,7 @@ import { loadSeasonPack, seasonPackYears } from "./packs/seasonPacks";
 import { eraRulesFor, satisfiesEraRule } from "./packs/validatePack";
 import { blanketsFor } from "./tyres/thermal";
 
-const SWEEP = [1976, 1988, 1993, 1994, 2005, 2008, 2009, 2010, 2012, 2014, 2015, 2021, 2024, 2026];
+const SWEEP = [1976, 1982, 1983, 1984, 1988, 1993, 1994, 2005, 2008, 2009, 2010, 2012, 2014, 2015, 2021, 2024, 2026];
 
 let packs = {};
 let context = null;
@@ -45,7 +45,7 @@ const getPath = (object, path) => path.split(".").reduce((value, key) => (value 
 /** What race.js decided by year before fase 3, kept here as the reference the data must reproduce. */
 const legacy = {
   compounds: (year) => (year < 1982 ? ["dry"] : year < 2007 ? ["soft", "hard"] : ["soft", "medium", "hard"]),
-  refuelling: (year) => year >= 1994 && year <= 2009,
+  refuelling: (year) => year === 1982 || year === 1983 || (year >= 1994 && year <= 2009),
   energy: (year) => (year >= 2014 ? "ers" : year === 2009 || (year >= 2011 && year <= 2013) ? "kers" : null),
   dirtyAir: (year) => (year < 1968 ? 0.12 : year < 1977 ? 0.22 : year < 2022 ? 0.42 : 0.24),
   blankets: (year) => year >= 1995,
@@ -100,12 +100,11 @@ describe("SRS 6.2 / RNF-07 · the resolver reads data, not years", () => {
       // WP7 (RF-SIM-12): the stop is by stages now (engine/sim/pitStop.test.js calibrates it per era);
       // here only the era rule: fuel lengthens the stop only where refuelling is legal.
       const dry = stationaryTime({ year, refuel: 0, crew: 70 });
-      const fuelled = stationaryTime({ year, refuel: 12, crew: 70 });
+      const fuelled = stationaryTime({ year, refuel: year === 1982 || year === 1983 ? 36 : 12, crew: 70 });
       expect(fuelled - dry > 1e-9).toBe(legacy.refuelling(year));
-      if (year <= 2025) {
-        expect(rules.drs.enabled).toBe(features.drs);
-        expect(energyEra(year)).toBe(legacy.energy(year));
-      }
+      if (year > 2025) continue;
+      expect(rules.drs.enabled).toBe(features.drs);
+      expect(energyEra(year)).toBe(legacy.energy(year));
     }
   });
 
@@ -146,7 +145,7 @@ describe("criterio 7.2 · no rule outside its era (sweep)", () => {
     const rules = rulesFor(packs[year] ? eraWithRegulations(year, packs[year].regulations) : eraProfileFor(year));
     const commands = commandsFor(rules);
     expect(rules.drs.enabled).toBe(year >= 2011 && year <= 2025);
-    expect(rules.refuelling).toBe(year >= 1994 && year <= 2009);
+    expect(rules.refuelling).toBe(legacy.refuelling(year));
     expect(rules.raceControl.vsc).toBe(year >= 2015);
     expect(rules.raceControl.safetyCar).toBe(year >= 1993);
     expect(rules.energy.kers).toBe(year === 2009 || (year >= 2011 && year <= 2013));
@@ -177,9 +176,9 @@ describe("SIM-5 reglas-sc-era · the safety-car and VSC procedure only in its er
     }
   });
 
-  it("walks the 38 seasons: no SC procedure before 1993, no VSC warning before 2015, closed keys only", () => {
+  it("walks the 51 seasons: no SC procedure before 1993, no VSC warning before 2015, closed keys only", () => {
     const years = seasonPackYears();
-    expect(years).toHaveLength(38);
+    expect(years).toHaveLength(51);
     years.forEach((year) => {
       const rules = rulesFor(eraWithRegulations(year, packs[year].regulations));
       const { sc, vscEndingWarn } = rules.raceControl;
@@ -462,7 +461,7 @@ describe("RF-SIM-04 / RF-SIM-12 · stops by era", () => {
     const pits = state.events.filter((event) => event.type === "pit");
     expect(pits.length).toBeGreaterThan(0);
     pits.forEach((event) => expect(event.refuel).toBeGreaterThan(0));
-    if (dry) pits.filter((event) => !event.repair).forEach((event) => expect(event.tyres).toBe(false));
+    pits.filter((event) => dry && !event.repair).forEach((event) => expect(event.tyres).toBe(false));
     state.cars.forEach((car) => expect(new Set(car.plan.compounds).size).toBe(1));
   });
 
@@ -553,7 +552,8 @@ describe("criterio 7.2 · whole races produce only era-legal events", () => {
         // Time penalties reach the classification.
         state.cars.filter((car) => car.status === "finished").forEach((car) => {
           const owed = car.penalties.filter((penalty) => penalty.atFlag).reduce((sum, penalty) => sum + (penalty.seconds || 0), 0);
-          if (owed > 0) expect(car.penalty).toBeGreaterThanOrEqual(owed);
+          if (owed <= 0) return;
+          expect(car.penalty).toBeGreaterThanOrEqual(owed);
         });
       });
       expect(seen.red?.size).toBeGreaterThan(0);
@@ -586,7 +586,7 @@ describe("SIM-7 errores-visibles · track limits only in their era (criterio 7.2
     }
   });
 
-  it("walks the 38 seasons: the procedure only from 2023, its penalties only types the era has, tactics by era", () => {
+  it("walks the 51 seasons: the procedure only from 2023, its penalties only types the era has, tactics by era", () => {
     seasonPackYears().forEach((year) => {
       const era = eraWithRegulations(year, packs[year].regulations);
       const rules = rulesFor(era);
@@ -605,31 +605,36 @@ describe("SIM-7 errores-visibles · track limits only in their era (criterio 7.2
 /**
  * SIM-C4 · GS-12 (F1M24-CHINA §1.5 «Mensajes de mojado», «DRS habilitado», §2.9; RF-SIM-10, RF-SIM-08, SRS §6.2,
  * criterio 7.2): the wet start only where the era has a safety car and the procedure, its standing start only from
- * 2017, DRS closed by a declared WET TRACK, and no rule outside its era over the 38 seasons.
+ * 2017, DRS closed by a declared WET TRACK, and no rule outside its era over the 51 seasons.
  */
 describe("SIM-C4 GS-12 · wet start, wet race control and DRS with WET TRACK (criterio 7.2)", () => {
   it("has wetStart for every year: null without a safety car, sourced or pending with a note", () => {
     for (let year = 1950; year <= 2026; year += 1) {
       const regs = defaultRegulationsFor(year);
       expect(regs).toHaveProperty("wetStart");
-      if (year < 1993) expect({ year, value: regs.wetStart }).toEqual({ year, value: null });
+      if (year >= 1993) continue;
+      expect({ year, value: regs.wetStart }).toEqual({ year, value: null });
     }
     eraDefaults.fields.wetStart.forEach((row) => {
       expect(["source", "pending"]).toContain(row.status);
-      if (row.status === "pending") expect(row.note).toEqual(expect.any(String));
-      if (row.status === "source" && row.value) expect(row.url).toMatch(/^https:\/\/www\.fia\.com\//);
+    });
+    eraDefaults.fields.wetStart.filter((row) => row.status === "pending").forEach((row) => {
+      expect(row.note).toEqual(expect.any(String));
+    });
+    eraDefaults.fields.wetStart.filter((row) => row.status === "source" && row.value).forEach((row) => {
+      expect(row.url).toMatch(/^https:\/\/www\.fia\.com\//);
     });
   });
 
-  it("walks the 38 seasons: wet start only with a safety car, standing start only from 2017, DRS only 2011-2025", () => {
+  it("walks the 51 seasons: wet start only with a safety car, standing start only from 2017, DRS only 2011-2025", () => {
     const years = seasonPackYears();
-    expect(years).toHaveLength(38);
+    expect(years).toHaveLength(51);
     years.forEach((year) => {
       const rules = rulesFor(eraWithRegulations(year, packs[year].regulations));
       const wet = rules.raceControl.wetStart;
       expect({ year, wet: Boolean(wet) }).toEqual({ year, wet: year >= 1993 });
       expect({ year, standing: Boolean(wet && wet.standingAfter) }).toEqual({ year, standing: year >= 2017 });
-      if (wet) expect(Object.keys(wet).sort()).toEqual(["behindSc", "intersAllowed", "standingAfter", "wetTyresMandatory"]);
+      expect(Object.keys(wet || {}).sort()).toEqual(year >= 1993 ? ["behindSc", "intersAllowed", "standingAfter", "wetTyresMandatory"] : []);
       expect({ year, drs: rules.drs.enabled }).toEqual({ year, drs: year >= 2011 && year <= 2025 });
       // A declared WET TRACK never opens DRS, and in an era without DRS nothing changes.
       const status = drsStatus(rules, { lap: 30, zones: 2, wetTrack: true });
@@ -658,7 +663,8 @@ describe("SIM-C4 GS-12 · wet start, wet race control and DRS with WET TRACK (cr
     const carried = simBalance.penalties.retiredToGrid;
     carried.eras.forEach((row) => {
       expect(["source", "pending"]).toContain(row.status);
-      if (row.value) expect(row.from).toBeGreaterThanOrEqual(2014);
+      if (!row.value) return;
+      expect(row.from).toBeGreaterThanOrEqual(2014);
     });
     expect(carried.pending).toContain("places");
   });

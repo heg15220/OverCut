@@ -223,6 +223,7 @@ function frames(){
       const idx=mix?j:i,m=c.mm;
       const guides=svg('g',{color:tone(idx),opacity:mix?.76:.85});
       const stations=edge?[origin-m.width/2,origin+m.width/2]:[origin,origin+m.wheelbase];
+      if(!edge&&c.tandem)stations.push(origin+c.tandem);
       for(const x of stations)guides.append(svg('line',{x1:x,y1:103,x2:x,y2:h-123,class:'guide'}));
       if(!mix){
         const label=edge?mm(m.width)+' mm':mm(m.wheelbase)+' mm';
@@ -244,7 +245,7 @@ function values(id,rows){
     th.scope='row';th.textContent=title;tr.append(th);
     const [a,b]=cars.map(c=>{
       const n=read(c),td=document.createElement('td');
-      td.textContent=mm(n);
+      td.textContent=Number.isFinite(n)?mm(n):'—';
       const ref=c.source[key];
       if(ref){
         const foot=document.createElement('small'),source=document.createElement(ref.source?'a':'span');
@@ -263,7 +264,7 @@ function values(id,rows){
     });
     const td=document.createElement('td'),delta=Math.round(b)-Math.round(a);
     td.className='delta';
-    td.textContent=(delta>0?'+':'')+mm(delta);
+    td.textContent=Number.isFinite(a)&&Number.isFinite(b)?(delta>0?'+':'')+mm(delta):'—';
     tr.append(td);div.append(tr);
   }
 }
@@ -305,6 +306,10 @@ function show(){
   values('metrics',[
     ['Largo total',c=>c.mm.length,'length'],['Ancho con ruedas',c=>c.mm.width,'width'],
     ['Altura total',c=>c.mm.height],['Batalla',c=>c.mm.wheelbase,'wheelbase'],
+    ...((a.tandem||b.tandem)?[
+      ['Eje intermedio desde el trasero',c=>c.tandem],
+      ['Distancia entre ejes delanteros',c=>c.tandem?c.mm.wheelbase-c.tandem:null]
+    ]:[]),
     ['Vía delantera',c=>c.mm.trackFront,'trackFront'],['Vía trasera',c=>c.mm.trackRear,'trackRear'],
     ['Voladizo delantero',c=>c.mm.front,'front'],['Voladizo trasero',c=>c.mm.rear,'rear'],
     ['Ala delantera',c=>c.mm.wingF,'wingF'],['Ala trasera',c=>c.mm.wingR,'wingR'],
@@ -314,7 +319,7 @@ function show(){
   values('cowl',[
     ['Largo de la cubierta',c=>c.cover.length],['Ancho máximo',c=>c.cover.maxWidth],
     ['Extremo superior',c=>c.cover.peak],...[250,750,1250].map(y=>
-      ['Hombro a '+mm(y),c=>c.cover.sections.find(p=>p[0]===y)[2]])
+      ['Hombro a '+mm(y),c=>c.cover.sections.find(p=>p[0]===y)?.[2]])
   ]);
   for(const [letter,car] of [['A',a],['B',b]]){
     const ref=car.year<2011?'con ruedas completas':car.year<2022?'sin neumáticos, con llantas':'sin neumáticos ni llantas';

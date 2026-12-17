@@ -501,12 +501,13 @@
       "lodM": 220
     },
     "retired": {
-      "$comment": "INCIDENTS INC-5 §5 (RF-3D-04): un coche retirado sin pose del motor (repetición rápida, rastro sin el contrato §3) rueda hasta el lado de la pista en rollSec (rollM a lo largo, hasta parkM de lado) en vez de saltar 10 m, y se oculta hideAfterSec después (antes: 1,2 vueltas). Con el contrato lo coloca el motor (PARKED). Diseño propio (NV).",
+      "$comment": "INCIDENTS INC-5 §5 (RF-3D-04). Tiempos desde el abandono según el reloj de la imagen. Se oculta el coche inmovilizado en asfalto o piano tras blockedSec y el resto tras hideAfterSec. Sin pose del motor rueda hasta el lateral en rollSec. Valores de diseño (NV).",
       "status": "design",
       "rollSec": 5,
       "rollM": 45,
       "parkM": 10,
-      "hideAfterSec": 110
+      "blockedSec": 8,
+      "hideAfterSec": 16
     },
     "strays": {
       "$comment": "VIEW-10 (malla flotante): auditoría de la escena de three/fx/strays.js. Todo lo que Race3D.js cuelga de la escena lleva dueño (userData.owner); una malla visible sin dueño es un error del código y se oculta. Dentro del GLB del circuito, una malla pequeña (lado mayor < maxSizeM) cuya base queda más de minAboveM por encima de la pista más cercana flota en el aire y se oculta (el objeto rojo de la salida de Shanghái, F1M24-CHINA §2.5). Diseño propio.",

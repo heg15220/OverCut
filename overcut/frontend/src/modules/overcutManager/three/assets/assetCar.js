@@ -2,8 +2,8 @@
  * A processed car GLB as the race view wants a car (RF-3D-01, RF-3D-05).
  *
  * The pipeline delivers every car the same way: metres, Y up, nose to -Z,
- * origin on the rear axle at ground level, and four wheel nodes (wheel_fl,
- * wheel_fr, wheel_rl, wheel_rr) whose origin is the hub. The procedural cars
+ * origin on the rear axle at ground level, and wheel nodes (wheel_fl, wheel_fr,
+ * wheel_rl, wheel_rr, plus wheel_ml/mr for a tandem) at the hubs. The procedural cars
  * the view already draws face +X with the origin mid-wheelbase, and expose
  * `userData.wheels` as { pivot, spin, steer, radius } (spin about z, steer
  * about y). This wraps a GLB in that same contract, so `Race3D` moves a real
@@ -81,6 +81,8 @@ const sharpen = (root, anisotropy) => {
 
 const TYRE_MARKINGS_RUBBER = TYRE_MARKINGS.rubber;
 const WHEEL_NODES = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"];
+// A few older imports declare an empty list. Keep looking for the standard hubs.
+const wheelNamesOf = (asset) => asset.wheelNodes?.length ? asset.wheelNodes : WHEEL_NODES;
 
 /**
  * One shared plain-rubber material per colour (tyre-markings.json rubber), for the tyre sidewalls of a GLB the
@@ -178,11 +180,13 @@ export const compoundBandsOf = (node, year = 2024, profile = null, nativeWall = 
 
 /** Wheel proxies with the procedural car's interface; `sync` copies them onto every LOD level. */
 const wheelProxies = (asset) =>
-  WHEEL_NODES.map((name) => {
+  wheelNamesOf(asset).map((name) => {
     const pivot = new THREE.Object3D();
     const spin = new THREE.Object3D();
     pivot.add(spin);
-    return { name, pivot, spin, steer: name.startsWith("wheel_f"), radius: asset.metrics?.wheelRadiusM?.[name] || 0.33 };
+    const tandem = name.startsWith("wheel_m");
+    const steeringRatio = tandem ? -asset.metrics.wheelHubs[name][2] / asset.metrics.wheelbaseM : 1;
+    return { name, pivot, spin, steeringRatio, steer: tandem || name.startsWith("wheel_f"), radius: asset.metrics?.wheelRadiusM?.[name] || 0.33 };
   });
 
 /** One LOD level: the GLB scene turned to face +X and centred on the middle of the wheelbase. */
@@ -214,7 +218,7 @@ export const levelFrom = (gltf, asset, renderer = null) => {
   hideGlbDriver(scene, asset);
   const wheels = {};
   const carriers = {};
-  WHEEL_NODES.forEach((name) => {
+  wheelNamesOf(asset).forEach((name) => {
     const node = scene.getObjectByName(name);
     if (node) {
       // Steer (Y) outside camber (Z, INCIDENTS INC-5 damage) outside the spin (X): with no camber the same as YXZ.
@@ -243,7 +247,8 @@ export const levelFrom = (gltf, asset, renderer = null) => {
     const up = new THREE.Vector3(0, 1, 0).applyMatrix3(inverse);
     const radius = asset.metrics?.wheelRadiusM?.[name];
     const rest = hub && radius > 0 ? radius - at.y : 0;
-    return { node, x: at.x, z: at.z, corner: WHEEL_NODES.indexOf(name), rest, up: { x: up.x, y: up.y, z: up.z }, applied: 0 };
+    const corner = WHEEL_NODES.indexOf(name.replace("wheel_m", "wheel_f"));
+    return { node, x: at.x, z: at.z, corner, rest, up: { x: up.x, y: up.y, z: up.z }, applied: 0 };
   });
   Object.entries(carriers).forEach(([name, carrier]) => {
     const suspension = holder.userData.suspension;
@@ -458,7 +463,8 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
         if (!node) return;
         // Proxy spin is about +Z of the +X-forward frame = +X of the GLB frame.
         node.rotation.x = proxy.spin.rotation.z;
-        node.rotation.y = proxy.steer ? proxy.pivot.rotation.y : 0;
+        const steer = proxy.steer ? proxy.pivot.rotation.y : 0;
+        node.rotation.y = proxy.steeringRatio === 1 ? steer : Math.atan(proxy.steeringRatio * Math.tan(steer));
         const fixed = level.userData.wheelCarriers[proxy.name];
         if (fixed) fixed.rotation.y = node.rotation.y;
       });

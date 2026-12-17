@@ -767,10 +767,12 @@
       "source": "V: toque GAS-Sauber, Baréin 91:50 (rueda con rueda, trompo del Sauber de ≈ 360° en 0,8-1 s); toque por detrás en China 39:50 (alerón y restos). Reparto de diseño, NV."
     },
     "retired": {
-      "$comment": "Abandonos, solo para la vista (el abandono ya está contado en race.js retire): accidente y choque → trompo hacia el exterior a la velocidad del coche con yawRateDegS hasta la barrera o hasta parar (CRASHED); avería, combustible y suspensión rota → frena a parkDecelG, se aparta hacia la escapatoria más ancha a parkLateralMs hasta parkOffEdgeM más allá del borde y se para (PARKED); por debajo de parkCrawlKmh sigue rodando a esa velocidad hasta salir de la pista.",
+      "$comment": "RF-SIM-09. Una avería progresiva limita la marcha a limpMaxSec desde el primer síntoma. El grupo que llega a bypassApproachM reserva un paso por el lado libre. Tras el abandono, el coche conserva el lado elegido y frena a parkDecelG hasta estacionar donde permita la barrera. Los accidentes conservan el deslizamiento hasta detenerse.",
       "yawRateDegS": 240,
-      "parkDecelG": 0.35,
-      "parkLateralMs": 2.5,
+      "parkDecelG": 0.55,
+      "parkLateralMs": 3.5,
+      "limpMaxSec": 10,
+      "bypassApproachM": 85,
       "parkOffEdgeM": 4,
       "parkCrawlKmh": 15,
       "limpShare": 0.3,

@@ -1,0 +1,18 @@
+{
+  "1994-ferrari-412t1b": {"nose": "oval", "wing": "twin", "source": [0, 1]},
+  "1994-footwork-fa15": {"nose": "shoulder", "wing": "twin", "source": [0, 0]},
+  "1994-jordan-194": {"nose": "oval", "wing": "arch", "source": [0, 1]},
+  "1994-larrousse-lh94": {"nose": "point", "wing": "twin", "source": [0, 0]},
+  "1994-ligier-js39b": {"nose": "wedge", "wing": "bow", "source": [1, 4]},
+  "1994-lotus-107c": {"nose": "oval", "wing": "arch", "source": [5, 0]},
+  "1994-lotus-109": {"nose": "oval", "wing": "arch", "source": [0, 1]},
+  "1994-mclaren-mp4-9": {"nose": "point", "wing": "clipped", "source": [0, 2]},
+  "1994-minardi-m193b": {"nose": "shoulder", "wing": "arch", "source": [2, 0]},
+  "1994-minardi-m194": {"nose": "wedge", "wing": "clipped", "source": [1, 0]},
+  "1994-pacific-pr01": {"nose": "ellipse", "wing": "twin", "source": [0, 0]},
+  "1994-sauber-c13": {"nose": "oval", "wing": "arch", "source": [0, 1]},
+  "1994-simtek-s941": {"nose": "wedge", "wing": "clipped", "source": [0, 1]},
+  "1994-tyrrell-022": {"nose": "oval", "wing": "arch", "source": [0, 2]},
+  "1994-williams-fw16": {"nose": "point", "wing": "arch", "source": [0, 0]},
+  "1994-williams-fw16b": {"nose": "point", "wing": "arch", "source": [0, 3]}
+}

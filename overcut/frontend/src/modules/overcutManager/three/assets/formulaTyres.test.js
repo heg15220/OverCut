@@ -13,6 +13,7 @@ const material = (year, supplier) => compoundBandMaterial("dry", year, true, sup
 
 describe("OverCut period tyres", () => {
   it("uses the actual supplier per constructor even within one season", () => {
+    expect(material(1981, "avon").userData.marking.texts).toEqual(["AVON", "AVON"]);
     const michelin = material(2004, "michelin");
     const potenza = material(2004, "bridgestone");
     expect(michelin).not.toBe(potenza);
@@ -32,7 +33,7 @@ describe("OverCut period tyres", () => {
 
   it("assigns each published chassis a compatible edition, without touching the old preview", () => {
     const issued = Object.entries(fleet.cars).filter(([, row]) => row.supplier);
-    expect(issued.length).toBe(fleet.edition === "preview-1" ? 0 : 378);
+    expect(issued.length).toBe(fleet.edition === "preview-1" ? 0 : 708);
     for (const [id, row] of issued) {
       const { season, tyres } = expandFormulaCar(id);
       expect(tyres.supplier).toBe(row.supplier);

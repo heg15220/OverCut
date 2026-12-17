@@ -170,6 +170,20 @@
         "teamOrdersBanned": {"type": "boolean"},
         "parcFerme": {"type": "boolean"},
         "sprintWeekends": {"type": "integer", "minimum": 0},
+        "gridLimit": {"type": "integer", "minimum": 1},
+        "nonScoringEntries": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["driverId", "teamId", "number", "rounds"],
+            "properties": {
+              "driverId": {"type": "string", "minLength": 1},
+              "teamId": {"type": "string", "minLength": 1},
+              "number": {"type": "string", "pattern": "^[0-9]+$"},
+              "rounds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}}
+            }
+          }
+        },
         "pitLaneSpeed": {
           "$comment": "RF-SIM-12 / SRS 6.2 (WP6): límite de velocidad del pit lane en carrera, km/h (null = sin límite), por periodos con fecha de inicio y excepciones por id de circuito de f1db. Sale de curated/era-defaults.json.",
           "type": "array",
@@ -214,6 +228,8 @@
           "teamOrdersBanned",
           "parcFerme",
           "sprintWeekends",
+          "gridLimit",
+          "nonScoringEntries",
           "pitLaneSpeed"
         ]
       },

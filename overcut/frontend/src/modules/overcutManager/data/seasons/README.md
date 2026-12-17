@@ -4,7 +4,11 @@ Un JSON por temporada (`<año>.json`). Es la única fuente de parrilla, calendar
 ratings y eventos de esa temporada. Sin pack válido, la temporada no se puede jugar
 (`engine/packs/seasonPacks.js` lo valida al cargarlo).
 
-Hay pack para las 38 temporadas jugables (SRS 1.3): 1976, 1986, 1988, 1990–2014, 2016 y 2018–2026.
+Hay 51 packs consecutivos de 1976 a 2026 (SRS 1.3). Los de 1977–1985 y 1987 reúnen 156 grandes premios y 172 inscripciones de constructores por temporada. Los equipos con participación parcial se mantienen en el calendario y quedan fuera de la elección de escudería. En los circuitos sin GLB compatible se conserva la representación generada por el motor.
+
+Para 1976–1987, cuando hay pilotos sin clasificar (DNQ o DNPQ), la última posición de la parrilla real de esa ronda determina el corte de la clasificación simulada. La regla de 1989 usa el límite fijo verificado de 26. El modo personalizado conserva su propia parrilla y su puntuación.
+
+En 1984 y 1987, `nonScoringEntries` identifica los segundos coches que no podían puntuar. El generador cruza equipo, piloto y dorsal con F1DB para determinar las rondas. Se conserva la posición del coche en la carrera. Los puntos de quienes le siguen corresponden a sus puestos originales.
 
 | Fichero | Qué es | Cómo cambia |
 | --- | --- | --- |
@@ -21,14 +25,16 @@ Hay pack para las 38 temporadas jugables (SRS 1.3): 1976, 1986, 1988, 1990–201
 
 - `regulations.engineFormulas`: conjunto de fórmulas de motor de f1db (en 1976–1999 conviven V8/V10/V12/F12 y en 2006
   Toro Rosso corrió con un V10 restringido); `engineFormula` queda como descripción del reglamento.
-- `pointsScheme.bestResultsSplit` (1976: mejores 7 de las rondas 1–8 y 7 de las 9–16) y
+- `pointsScheme.bestResultsSplit` (1976–1980, por ejemplo en 1976, mejores 7 de las rondas 1–8 y 7 de las 9–16) y
   `pointsScheme.dropScoresConstructors` (si los descartes también valen para constructores).
-- `calendar[].pointsFactor` (factor real de la ronda: 0,5 en Australia 1991, Malasia 2009 y Bélgica 2021; 2 en Abu
+- `calendar[].pointsFactor` (factor real de la ronda: 0,5 en Mónaco 1984, Australia 1991, Malasia 2009 y Bélgica 2021; 2 en Abu
   Dabi 2014) y `calendar[].resultsAvailable` (la temporada en curso: f1db aún no tiene esas carreras).
 - `entries[].projected`: en las rondas sin disputar, la parrilla es la de la última ronda con resultados.
 - `sprintResults` y `standingsAdjustments` (1995 Benetton y Williams en Brasil, 2000 McLaren en Austria, 2007 McLaren,
   2018 Force India, 2020 Racing Point).
 - `qualifyingFormats` admite `ELIMINATION` (2016, rondas 1–2).
+- `gridLimit` es opcional. En 1989 se comprueban los 26 puestos de cada parrilla en F1DB.
+  Los tiempos de la partida deciden quién sale el domingo. El modo personalizado conserva la parrilla elegida.
 - Eventos: `body` y `effect` opcionales.
 
 ## Regenerar
@@ -41,7 +47,11 @@ unzip f1db-sqlite.zip                      # -> f1db.db
 # 2. Generar (desde la raíz del repo OverCut): todas las temporadas de curated/regulations.json, o --years
 python overcut/src/main/resources/scripts/generate_season_packs.py --f1db f1db.db --all
 
-# 3. Validar
+# 3. Actualizar los pilotos del modo personalizado y las trazadas Atlas por ID de variante.
+# Requiere Node 24+ y los datos de tools/assets/.cache/geo.
+node tools/assets/custom_catalog.mjs f1db.db
+
+# 4. Validar
 cd overcut/frontend && CI=true npx react-scripts test --watchAll=false --testPathPattern overcutManager/engine/packs
 ```
 

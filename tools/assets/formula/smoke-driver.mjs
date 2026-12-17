@@ -3,7 +3,7 @@
  * camera, skinning, asset resolver and racewear selection.
  */
 import * as THREE from 'three';
-import { dressDriver, seatFor, setOwnHeadHidden } from 'manager/three/assets/helmets.js';
+import { dressDriver, headAboveRimFor, seatFor, setOwnHeadHidden } from 'manager/three/assets/helmets.js';
 import { driverEyeOf, glbPointToCar } from 'manager/three/assets/steering.js';
 import { gripsTurned, wheelFrameOf } from 'manager/three/steeringRig.js';
 import { gltfLoader } from 'manager/three/assets/loader.js';
@@ -21,7 +21,8 @@ export async function mountDriver(car,asset,spec,driver,renderer,level) {
   const haloCar=spec.year>=2018;
   if(haloCar&&(!headM||!eyeM||diff(seat.head,glbPointToCar(headM,base))>1e-5||
        diff(eye,glbPointToCar(eyeM,base))>1e-5))throw Error('Incorrect seat '+spec.id);
-  if(!haloCar&&(!eye||!seat?.head||Math.abs(seat.head[1]-rimM-.03)>1e-5||
+  const headOffset=headAboveRimFor(spec.year);
+  if(!haloCar&&(!eye||!seat?.head||headOffset===null||Math.abs(seat.head[1]-rimM-headOffset)>1e-5||
       ![...eye,...seat.head].every(Number.isFinite)))throw Error('Incorrect period seat '+spec.id);
   const frame=wheelFrameOf(seat.wheel);
   Object.assign(car.userData,{asset,steeringFrame:frame,shown:true});
@@ -66,7 +67,7 @@ export async function mountDriver(car,asset,spec,driver,renderer,level) {
     delete report.lineMm;
     delete report.turnedLineMm;
     if(!(report.helmetHeightMm>220&&report.helmetHeightMm<310&&report.gripMm<1&&
-        report.lowerMm===-30&&report.capMm>mm(rimM)+100))
+        report.lowerMm===-mm(headOffset)&&report.capMm>mm(rimM)+100))
       throw Error('Period helmet or grip '+spec.id+' '+JSON.stringify(report));
     return {report,seat,eye};
   }

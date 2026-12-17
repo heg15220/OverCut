@@ -7,7 +7,8 @@
  * them (engineSamples.js), saved per viewer (mixer.js). Texts in ES and EN (RNF-08).
  */
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { t } from "../../components/texts";
 import "./sound.css";
 
@@ -18,8 +19,28 @@ const Speaker = ({ muted }) => (
   </svg>
 );
 
-export default function SoundControl({ audio }) {
+export default function SoundControl({ audio, driverVoice }) {
   const [open, setOpen] = useState(false);
+  const trigger = useRef(null);
+  const panel = useRef(null);
+  const host = open && trigger.current?.closest(".lv.is-zoned");
+  useEffect(() => {
+    if (!open) return undefined;
+    panel.current?.focus();
+    const dismiss = (event) => {
+      if (event.type === "keydown") {
+        if (event.key !== "Escape") return;
+        trigger.current?.focus();
+      } else if (panel.current?.contains(event.target) || trigger.current?.contains(event.target)) return;
+      setOpen(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", dismiss);
+    };
+  }, [open]);
   if (!audio.supported) return null;
   const { settings, update, enabled, enable } = audio;
   const silent = !enabled || settings.muted;
@@ -39,9 +60,12 @@ export default function SoundControl({ audio }) {
     </label>
   );
 
+  // The zoned toolbar has a clip-path and scrolls horizontally. Keep the mix inside the immersive host.
+  const showPanel = (children) => host ? createPortal(children, host) : children;
   return (
     <div className="snd">
       <button
+        ref={trigger}
         type="button"
         className="mn-btn mn-btn--sm mn-btn--ghost"
         onClick={onButton}
@@ -52,8 +76,8 @@ export default function SoundControl({ audio }) {
         <Speaker muted={silent} />
         <span className="wk-hide-md">{enabled ? t("Sonido", "Sound") : t("Activar sonido", "Sound on")}</span>
       </button>
-      {enabled && open && (
-        <div className="snd-panel" role="group" aria-label={t("Mezcla de sonido", "Sound mix")}>
+      {enabled && open && showPanel(
+        <div ref={panel} tabIndex={-1} className="snd-panel" role="group" aria-label={t("Mezcla de sonido", "Sound mix")}>
           <label className="snd-row snd-row--check">
             <input type="checkbox" checked={settings.muted} onChange={(event) => update({ muted: event.target.checked })} />
             <span>{t("Silenciar", "Mute")}</span>
@@ -62,6 +86,13 @@ export default function SoundControl({ audio }) {
           {slider("engine", t("Motores", "Engines"))}
           {slider("ambience", t("Ambiente", "Ambience"))}
           {slider("ui", t("Interfaz y radio", "Interface and radio"))}
+          {driverVoice && (
+            <label className="snd-row snd-row--check">
+              <input type="checkbox" checked={driverVoice.enabled && driverVoice.available} disabled={!driverVoice.available}
+                onChange={(event) => driverVoice.setEnabled(event.target.checked)} />
+              <span>{driverVoice.available ? t("Voz del piloto", "Driver voice") : t("Sin voz local para este idioma", "No local voice for this language")}</span>
+            </label>
+          )}
           {slider("music", t("Música de los menús", "Menu music"))}
           <label className="snd-row snd-row--check">
             <input type="checkbox" checked={Boolean(settings.uiMuted)} onChange={(event) => update({ uiMuted: event.target.checked })} />

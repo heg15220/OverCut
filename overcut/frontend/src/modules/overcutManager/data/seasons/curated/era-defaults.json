@@ -2,7 +2,7 @@
   "_doc": "Reglamento por defecto para los años SIN pack de temporada (SRS 6.2, RNF-07, criterio 7.2). Mismas claves cerradas que `regulations` del pack (season-pack.schema.json) más `compounds`, `penaltyTypes`, `redFlag` y `unitPenalties`, que el pack aún no describe. engine/rules.js lo lee cuando la era no trae `regulations`; con pack, manda el pack y de aquí solo salen los campos que el pack no tiene. Cada campo es una lista de tramos {from, to, value}; los años fuera de 1950-2026 usan el tramo más cercano. Los umbrales de refuelling, energySystem, drs, safetyCar, vsc, mandatoryDryCompounds, qualifyingFormats y compounds reproducen los que race.js tenía en código antes de la fase 3 (salvo DRS 2026: aero activa, ver `_amendments`). Valores 'pending' = de memoria, por verificar contra el reglamento FIA antes de fijarlos en un pack. Un test (engine/rules.test.js) comprueba que cada año cumple curated/era-rules.json.",
   "_amendments": [
     "2026: race.js leía era.features.drs (year >= 2011) y daba DRS en 2026; aquí drs=false y activeAero=true, como dice SRS 6.2 y era-rules.json.",
-    "1982-1983: el repostaje era legal (Brabham lo usó); SRS 6.2 dice 'prohibido desde 1984'. El modelo lo deja desactivado, como hacía race.js; enmienda propuesta: refuelling=true opcional en 1982-1983 cuando haya pack.",
+    "1982-1983: el repostaje era legal (Brabham lo usó); SRS 6.2 dice 'prohibido desde 1984'. El modelo permite estrategias con o sin repostaje en ambos años.",
     "2010-2013: los diez primeros salen con el neumático de Q3 (no Q2), ya propuesto en CLAUDE.md.",
     "Fase 5 (packs de todas las temporadas): teamOrdersBanned pasa a 2003-2010 (la prohibición se anunció tras la temporada 2002) y los proveedores de 1976 son los de f1db (Bridgestone y Dunlop corrieron en Japón); techo de gasto 2021-2023, 2025 y 2026 verificado.",
     "SIM-C0 (F1M24-CHINA GS-08): drsProcedure por años, leído en los reglamentos FIA 2011 (técnico, art. 3.18.2), 2018 (art. 21.5) y 2024 (art. 22.1); el resto pending. El agua sigue cerrando el DRS con drs.wetLimit de race-eras.json (la FIA lo deja a criterio del director de carrera por visibilidad). Tras un VSC el motor espera como tras un SC, aunque el texto FIA solo dice 'safety car period': pending hasta leer la redacción de cada año.",
@@ -22,7 +22,9 @@
       { "from": 2025, "to": 2026, "value": [{ "fromDate": null, "race": 80, "circuits": { "monaco": 60 } }], "status": "pending", "note": "La FIA propuso para 2025 subir a 80 los pit lanes a 60 con medidas de seguridad (the-race.com, V); inferido de f1db que se aplicó en Singapur (29,6 s en 2024 → 24,1 s en 2025) y Zandvoort (21,2 → 18,0); Mónaco sigue a 60 (sin cambio en f1db)." }
     ],
     "refuelling": [
-      { "from": 1950, "to": 1993, "value": false },
+      { "from": 1950, "to": 1981, "value": false },
+      { "from": 1982, "to": 1983, "value": true },
+      { "from": 1984, "to": 1993, "value": false },
       { "from": 1994, "to": 2009, "value": true },
       { "from": 2010, "to": 2026, "value": false }
     ],

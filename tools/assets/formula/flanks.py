@@ -506,6 +506,8 @@ def pods(d):
         upper=rings[-4 if d.lod==0 else -3 if d.lod==1 else -2]
         pos=min(range(4,10),key=lambda j:abs(abs(upper[j][0])-d.form.get('mirrorX',.517)-.025))
         d.guide.setdefault('mirror',{})[s]=upper[pos]
+        if d.year<=1996:
+            d.guide.setdefault('periodDeck',{})[s]=rings
         p.grid('matte',[r[:4] for r in rings],flip=s<0)
         p.grid(d.finish.side('@deck',s),[r[3:11] for r in rings],flip=s<0,
                uv=lambda v,u,t:(ratio(v[1],stations[0][0],d.podY) if s>0 else ratio(v[1],d.podY,stations[0][0]),1-u))
@@ -612,6 +614,9 @@ def pods(d):
         throat=[lip[-1],mouth(w-.021,h-.05,-.015,up),mouth(w*.89,h*.94,-.106,up),mouth(w*.81,h*.873,-.202,up)]
         p.grid('weave',[ring+[ring[0]] for ring in throat],flip=s<0,wrap=True,tile=(8,2),
                shade=lambda q,u,v:.94-v*.822)
+        if d.year<=1996 and d.lod<2:
+            from period_detail import radiator
+            radiator(d,p,s,throat)
         interior_grille(p,throat[-1],flip=s<0)
         if d.feature('split-side-inlets') or d.form.get('topPorts'):
             from shell import cooling_mouth
@@ -631,7 +636,7 @@ def pods(d):
                 a=(xavg,d.podY-.048,zavg+up+h*(zavg-min(x[2] for x in last)))
                 b=(xavg,d.podY-.048,zavg+up-h*(zavg-min(x[2] for x in last)))
                 p.rod('graphite',a,b,.005,steps=7)
-            if not d.lod and not d.feature('detached-intakes'):
+            if not d.lod and d.year>1996 and not d.feature('detached-intakes'):
                 # Slanted core behind the lip.
                 for j in range(-5,6):
                     xx=xavg+.018*j
@@ -1061,7 +1066,10 @@ def plumbing(d):
         station=-.2275 if d.year>=2017 else -.1775 if d.year>=2014 else y0+.074
         height=d.floorZ+.45 if d.year>=2014 else .475
         tailpipe((0,station,height),.059,.55,.051)
-        if 2016<=d.year<=2021:
+        if d.id=='2019-ferrari-sf90':
+            # Barcelona test configuration. Single wastegate above the turbine exit.
+            tailpipe((0,station,height+.084),.024,.538,.052)
+        elif 2016<=d.year<=2021:
             for s in SIDES:
                 tailpipe((s*.062,station,height-.063),.018,.538,.052)
     else:
@@ -1091,7 +1099,7 @@ def plumbing(d):
                 tailpipe((s*.142,y0+.13,.225),.031,.714,.012)
                 if d.feature('quad-pipes'):
                     tailpipe((s*.208,y0+.144,.235),.029,.669,.016)
-    if d.feature('exposed-engine'):
+    if d.feature('exposed-engine') and d.year>=1988:
         from paint.classic.exposed import build as exposed_engine
         exposed_engine(d,p)
     if d.feature('deck-trumpets'):

@@ -2,7 +2,7 @@
  * Season packs (SRS fases 1 y 5): criterio 7.2 "cada temporada jugable carga su
  * pack y pasa la validación" and "ninguna regla fuera de su era", plus the
  * "Fijo" anchors of 6.1/6.4 checked against the f1db data inside each pack, for
- * every playable season (SRS 1.3: 1976, 1986, 1988, 1990-2014, 2016, 2018-2026).
+ * every playable season (SRS 1.3: 1976-2026).
  */
 
 import pack2005 from "../../data/seasons/2005.json";
@@ -13,13 +13,14 @@ import regulations from "../../data/seasons/curated/regulations.json";
 import { validateSeasonPack, eraRulesFor, standingsFromResults } from "./validatePack";
 import { ensureSeasonPack, hasSeasonPack, loadSeasonPack, seasonPackYears, pendingRegulations, entriesForRound, SeasonPackError } from "./seasonPacks";
 
-const PLAYABLE = [1976, 1986, 1988, ...Array.from({ length: 25 }, (_, i) => 1990 + i), 2016, ...Array.from({ length: 9 }, (_, i) => 2018 + i)];
+const PLAYABLE = Array.from({ length: 51 }, (_, i) => 1976 + i);
 
 /** Teams that raced at least one Grand Prix, from f1db v2026.20.0 (SRS 3.1 was written from memory). */
 const TEAMS_RACED = {
-  1976: 19, 1986: 14, 1988: 18, 1990: 19, 1991: 18, 1992: 16, 1993: 13, 1994: 14, 1995: 13, 1996: 11, 1997: 12, 1998: 11, 1999: 11,
+  1976: 19, 1977: 21, 1978: 20, 1979: 18, 1980: 15, 1981: 17, 1982: 17, 1983: 16, 1984: 15, 1985: 17, 1986: 14, 1987: 16,
+  1988: 18, 1989: 20, 1990: 19, 1991: 18, 1992: 16, 1993: 13, 1994: 14, 1995: 13, 1996: 11, 1997: 12, 1998: 11, 1999: 11,
   2000: 11, 2001: 11, 2002: 11, 2003: 10, 2004: 10, 2005: 10, 2006: 11, 2007: 11, 2008: 11, 2009: 10, 2010: 12, 2011: 12, 2012: 12,
-  2013: 11, 2014: 11, 2016: 11, 2018: 10, 2019: 10, 2020: 10, 2021: 10, 2022: 10, 2023: 10, 2024: 10, 2025: 10, 2026: 11,
+  2013: 11, 2014: 11, 2015: 10, 2016: 11, 2017: 10, 2018: 10, 2019: 10, 2020: 10, 2021: 10, 2022: 10, 2023: 10, 2024: 10, 2025: 10, 2026: 11,
 };
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -54,7 +55,7 @@ describe("every playable season has a valid pack (criterio 7.2)", () => {
 
   test("a season without a pack cannot be played", async () => {
     await expect(loadSeasonPack(1999 + 100)).rejects.toBeInstanceOf(SeasonPackError);
-    await expect(loadSeasonPack(2017)).rejects.toBeInstanceOf(SeasonPackError);
+    await expect(loadSeasonPack(1975)).rejects.toBeInstanceOf(SeasonPackError);
   });
 
   test("every pack event comes from the curated list (years without events have none)", () => {
@@ -82,7 +83,7 @@ describe("lazy loading (SRS 6.3, RF-CAR-02)", () => {
     expect(Object.keys(context.packs)).toEqual(["1988"]);
     expect(pack.year).toBe(1988);
     expect(await ensureSeasonPack(context, 1988)).toBe(pack);
-    expect(await ensureSeasonPack(context, 2017)).toBeNull();
+    expect(await ensureSeasonPack(context, 1975)).toBeNull();
     expect(Object.keys(context.packs)).toEqual(["1988"]);
   });
 });
@@ -92,7 +93,7 @@ describe("criterio 7.2 · no rule outside its era, in every pack", () => {
     const r = PACKS[year].regulations;
     expect(r.drs).toBe(year >= 2011 && year <= 2025);
     expect(r.activeAero).toBe(year === 2026);
-    expect(r.refuelling).toBe(year >= 1994 && year <= 2009);
+    expect(r.refuelling).toBe(year === 1982 || year === 1983 || (year >= 1994 && year <= 2009));
     expect(r.safetyCar).toBe(year >= 1993);
     expect(r.vsc).toBe(year >= 2015);
     expect(r.energySystem === "kers").toBe(year === 2009 || (year >= 2011 && year <= 2013));
@@ -109,7 +110,7 @@ describe("criterio 7.2 · no rule outside its era, in every pack", () => {
     expect(r.qualifyingRaceFuel).toBe(year >= 2003 && year <= 2009);
     // The calendar's real points factor is only ever half or double points where history says so.
     const factors = PACKS[year].calendar.filter((race) => race.pointsFactor !== 1).map((race) => [race.grandPrixId, race.pointsFactor]);
-    expect(factors).toEqual({ 1991: [["australia", 0.5]], 2009: [["malaysia", 0.5]], 2014: [["abu-dhabi", 2]], 2021: [["belgium", 0.5]] }[year] || []);
+    expect(factors).toEqual({ 1984: [["monaco", 0.5]], 1991: [["australia", 0.5]], 2009: [["malaysia", 0.5]], 2014: [["abu-dhabi", 2]], 2021: [["belgium", 0.5]] }[year] || []);
   });
 
   test("the validator rejects a rule outside its era", () => {
@@ -131,6 +132,12 @@ describe("criterio 7.2 · no rule outside its era, in every pack", () => {
 
 describe("the validator catches what must never happen", () => {
   const errorsOf = (pack) => validateSeasonPack(pack).errors.join("\n");
+
+  test("RF-WKD-02 · the qualifying cut must agree with the historical grid, not the entry list", () => {
+    const pack = clone(PACKS[1989]);
+    pack.regulations.gridLimit = 38;
+    expect(errorsOf(pack)).toMatch(/gridLimit/);
+  });
 
   test("DRS in 2008 is outside its era", () => {
     const pack = clone(pack2008);
@@ -223,6 +230,12 @@ describe("historical anchors hold in the data (SRS 3.1, 6.1, 6.4)", () => {
       expect({ year, teams: raced.size }).toEqual({ year, teams: TEAMS_RACED[year] });
       expect(PACKS[year].teams).toHaveLength(TEAMS_RACED[year]);
     });
+  });
+
+  test("a non-scoring entry must match the driver's actual car number and rounds", () => {
+    const pack = clone(PACKS[1984]);
+    pack.regulations.nonScoringEntries[0].number = "999";
+    expect(validateSeasonPack(pack).errors.join("\n")).toMatch(/nonScoringEntries/);
   });
 
   test("1976: Nürburgring on the calendar; Lauda misses Austria and the Netherlands and is back at Monza", () => {

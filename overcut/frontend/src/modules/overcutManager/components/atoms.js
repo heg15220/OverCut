@@ -129,11 +129,11 @@ export const Pill = ({ tone = "muted", children }) => <span className={`mn-pill 
  * title (a count, a date); `flush` drops the body padding so a DataTable or a
  * picture can run to the edges.
  */
-export const Panel = ({ title, action, children, className = "", meta, flush = false, as: Tag = "section", ...rest }) => (
+export const Panel = ({ title, icon: Icon, action, children, className = "", meta, flush = false, as: Tag = "section", ...rest }) => (
   <Tag className={`mn-panel${flush ? " mn-panel--flush" : ""} ${className}`.trim()} {...rest}>
     {(title || action) && (
       <header className="mn-panel__head">
-        {title && <h3>{title}</h3>}
+        {title && <h3>{Icon && <Icon size={20} />}{title}</h3>}
         {meta !== undefined && <span className="mn-panel__meta">{meta}</span>}
         {action}
       </header>
@@ -282,9 +282,11 @@ export const TeamStripe = ({ color, height = 16 }) => (
 );
 
 /** The title row of a screen: what it is, a quiet line of context, the screen's actions. */
+export const SectionContext = React.createContext(null);
 export const PageHeader = ({ title, meta, actions, children }) => (
   <header className="mn-page-head">
     <div className="mn-page-head__text">
+      <SectionContext.Consumer>{info => info && <div className="oc-eyebrow"><info.icon size={18}/>{info.label}<i />{info.number}</div>}</SectionContext.Consumer>
       <h1>{title}</h1>
       {meta && <p>{meta}</p>}
     </div>

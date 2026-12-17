@@ -12,6 +12,8 @@
 
 import { clamp, substream } from "../../overcutTrayectoria/engine/rng";
 import { PACE_AREAS } from "./car";
+import { promiseRole, logPaddock } from "./paddockLog";
+import { roleDelivered } from "./paddockDialogue";
 import { moneyScale, roundMoney } from "./economy";
 import { ensureHq, syncFacility } from "./hq";
 import { addInbox } from "./inbox";
@@ -76,8 +78,7 @@ const TEMPLATES = {
       },
       promise: (career, params) => {
         const driver = career.world.drivers[params.driverId];
-        driver.morale = clamp(driver.morale + 6, 0, 100);
-        career.promises.push({ kind: "role", driverId: params.driverId, year: career.year });
+        if (promiseRole(career, params.driverId)) driver.morale = clamp(driver.morale + 6, 0, 100);
         return { outcome: "promise" };
       },
       keep: (career, params) => {
@@ -309,7 +310,7 @@ const addSponsor = (career, perRace) => {
 };
 
 /** Maybe put an event on the desk. Returns the inbox id, or null. */
-export const maybeEvent = (career) => {
+export const maybeEvent = (career, date = null) => {
   if (career.ended) return null;
   const stream = substream(career.seed, "event", career.year, career.round);
   if (!stream.chance(0.42)) return null;
@@ -322,7 +323,7 @@ export const maybeEvent = (career) => {
   const event = { id: `ev-${career.serial.events}`, template: templateId, params, options: Object.keys(template.options), resolved: null };
   cooldown[templateId] = career.globalRound;
   career.eventCooldown = cooldown;
-  return addInbox(career, { kind: "event", event, stop: true });
+  return addInbox(career, { kind: "event", event, stop: true, ...(date && { date }) });
 };
 
 /** The player's answer. */
@@ -344,7 +345,11 @@ export const settlePromises = (career) => {
   career.promises = (career.promises || []).filter((promise) => {
     if (promise.year !== career.year) return true;
     const driver = career.world.drivers[promise.driverId];
-    if (promise.kind === "role" && driver && driver.contract?.role === "second") driver.morale = clamp(driver.morale - 15, 0, 100);
+    if (promise.kind === "role" && driver) {
+      const kept = roleDelivered(career, driver);
+      if (!kept) driver.morale = clamp(driver.morale - 15, 0, 100);
+      logPaddock(career, { topic: kept ? "kept" : "broken", teamId: career.teamId, driverId: driver.id });
+    }
     return false;
   });
 };

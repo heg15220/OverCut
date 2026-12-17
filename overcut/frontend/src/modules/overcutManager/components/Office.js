@@ -19,9 +19,10 @@ import { useManager } from "./context";
 import { Badge, DataTable, EmptyState, Meter, PageHeader, Panel, StatTile, Tabs, TeamStripe } from "./atoms";
 import { Amount, Delta, Facts } from "./dataScreen";
 import LineChart from "./lineChart";
-import { IconLevelUp, IconWrench } from "./icons";
+import { IconLevelUp, IconWrench, IconStar, IconGauge, IconTrophy, IconWallet, IconLock, IconGearbox, IconBook, IconBriefcase, IconTransfer } from "./icons";
 import { CAP_STATE, CONFIDENCE_REASON, HQ_EFFECT_SHORT, OBJECTIVE_STATE, SPONSOR_BONUS, TX_KIND, money, objectiveText, ordinal, pick, t } from "./texts";
 import "./styles/office.css";
+import { ContractButton, contractAmount, contractPeriod } from "./Contract";
 
 const CATEGORY = Object.fromEntries(CATEGORIES.map((category) => [category.id, category]));
 const categoryLabel = (id) => pick(CATEGORY[id], id);
@@ -69,7 +70,7 @@ const BoardTab = ({ career }) => {
       </div>
 
       <div className="mn-ds__main">
-        <Panel flush title={t("Objetivos de la temporada", "Season objectives")} meta={t(`Lo que espera ${who} en ${career.year}`, `What ${who} expect in ${career.year}`)}>
+        <Panel icon={IconStar} flush title={t("Objetivos de la temporada", "Season objectives")} meta={t(`Lo que espera ${who} en ${career.year}`, `What ${who} expect in ${career.year}`)}>
           <DataTable
             caption={t("Objetivos", "Objectives")}
             rowKey={(row) => row.id}
@@ -91,7 +92,7 @@ const BoardTab = ({ career }) => {
             empty={t("Sin objetivos este año", "No objectives this year")}
           />
         </Panel>
-        <Panel title={t("Confianza", "Confidence")} meta={points.length > 1 ? t(`Últimos ${points.length} cambios`, `Last ${points.length} changes`) : undefined}>
+        <Panel icon={IconGauge} title={t("Confianza", "Confidence")} meta={points.length > 1 ? t(`Últimos ${points.length} cambios`, `Last ${points.length} changes`) : undefined}>
           {points.length > 1 ? (
             <LineChart
               ariaLabel={t(`Confianza de ${Math.round(points[0].confidence)}% a ${confidence}% en ${points.length} cambios`, `Confidence from ${Math.round(points[0].confidence)}% to ${confidence}% over ${points.length} changes`)}
@@ -131,7 +132,7 @@ const BoardTab = ({ career }) => {
 };
 
 const Record = ({ career }) => (
-  <Panel flush title={t("Historial", "Record")} meta={career.trophies.length ? t(`${career.trophies.length} títulos`, `${career.trophies.length} titles`) : undefined}>
+  <Panel icon={IconTrophy} flush title={t("Historial", "Record")} meta={career.trophies.length ? t(`${career.trophies.length} títulos`, `${career.trophies.length} titles`) : undefined}>
     {career.trophies.length > 0 && (
       <ul className="mn-of-trophies">
         {career.trophies.map((trophy) => (
@@ -233,7 +234,7 @@ const BudgetTab = ({ career }) => {
         <StatTile label={t("Margen para el coche", "Room for the car")} value={money(budget.developmentRoom)} hint={budget.cap.active ? t("según el techo y la caja", "by the cap and the cash") : t("tras costes fijos y reserva", "after fixed costs and reserve")} />
       </div>
       <div className="mn-ds__main">
-        <Panel flush title={t("Presupuesto por categoría", "Budget by category")} meta={String(career.year)}>
+        <Panel icon={IconWallet} flush title={t("Presupuesto por categoría", "Budget by category")} meta={String(career.year)}>
           <DataTable
             className="mn-ds-totals"
             caption={t("Presupuesto por categoría", "Budget by category")}
@@ -271,7 +272,7 @@ const BudgetTab = ({ career }) => {
         </Panel>
       </div>
       <div className="mn-ds__side">
-        <Panel title={t("Techo de gasto", "Cost cap")}>
+        <Panel icon={IconLock} title={t("Techo de gasto", "Cost cap")}>
           {budget.cap.active ? (
             <CapGauge cap={budget.cap} />
           ) : (
@@ -293,7 +294,7 @@ const BudgetTab = ({ career }) => {
           )}
         </Panel>
         {(team.engine || supply > 0) && (
-          <Panel title={t("Motor", "Engine")}>
+          <Panel icon={IconGearbox} title={t("Motor", "Engine")}>
             <Facts
               label={t("Motor", "Engine")}
               items={[
@@ -330,7 +331,7 @@ const LedgerTab = ({ career }) => {
   return (
     <div className="mn-ds__grid">
       <div className="mn-ds__main mn-of-ledger">
-        <Panel
+        <Panel icon={IconBook}
           flush
           title={t("Movimientos", "Transactions")}
           meta={
@@ -575,7 +576,7 @@ const SponsorsTab = ({ career, act }) => {
         <StatTile label={t("Ofertas", "Offers")} value={offers.length} hint={offers.length ? t("esperando respuesta", "awaiting an answer") : t("ninguna ahora", "none right now")} />
       </div>
       <div className="mn-ds__main">
-        <Panel flush title={t("Contratos", "Deals")} meta={t("Marcas genéricas (RF-FIN-05)", "Generic brands (RF-FIN-05)")}>
+        <Panel icon={IconBriefcase} flush title={t("Contratos", "Deals")} meta={t("Marcas genéricas (RF-FIN-05)", "Generic brands (RF-FIN-05)")}>
           {deals.length ? (
             <DataTable
               caption={t("Contratos de patrocinio", "Sponsor deals")}
@@ -607,7 +608,7 @@ const SponsorsTab = ({ career, act }) => {
         </Panel>
       </div>
       <div className="mn-ds__side">
-        <Panel title={t("Ofertas", "Offers")} meta={slots <= 0 ? t("Sin huecos", "No slots") : undefined}>
+        <Panel icon={IconTransfer} title={t("Ofertas", "Offers")} meta={slots <= 0 ? t("Sin huecos", "No slots") : undefined}>
           {message && (
             <p className={`mn-ds-flash${message.bad ? " is-bad" : ""}`} role="status">
               {message.text}
@@ -630,17 +631,22 @@ const SponsorsTab = ({ career, act }) => {
                     ]}
                   />
                   <div className="mn-of-offers__actions">
-                    <button
-                      type="button"
-                      className="mn-btn mn-btn--sm"
+                    <ContractButton kind="sponsor" team={career.world.teams[career.teamId]} year={career.year} manager={career.managerName}
+                      title={t("Contrato de patrocinio", "Sponsorship agreement")}
+                      party={t(`${sponsorName(offer)} aporta una cantidad fija por Gran Premio y primas por objetivos cumplidos.`,
+                        `${sponsorName(offer)} pays a fixed amount per Grand Prix plus bonuses for meeting targets.`)}
+                      terms={[
+                        [t("Categoría", "Tier"), tierLabel(offer.tier)],
+                        [t("Temporadas", "Seasons"), contractPeriod(career.year, offer.years)],
+                        [t("Fijo por GP", "Base per GP"), contractAmount(offer.perRace)],
+                        ...offer.bonuses.map(bonus => [bonusText(career, bonus), "+" + contractAmount(bonus.amount)]),
+                      ]}
                       disabled={slots <= 0}
-                      onClick={() => {
+                      onSign={() => {
                         const result = act((c) => acceptSponsorOffer(c, offer.id));
                         setMessage(result?.ok ? { text: t("Contrato firmado", "Deal signed") } : { text: t("No quedan huecos", "No slots left"), bad: true });
                       }}
-                    >
-                      {t("Firmar", "Sign")}
-                    </button>
+                    />
                     <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={() => act((c) => declineSponsorOffer(c, offer.id))}>
                       {t("Rechazar", "Decline")}
                     </button>

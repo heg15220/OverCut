@@ -16,9 +16,11 @@ import { circuitFor } from "../engine/venue";
 import { raceRainChance } from "../engine/weather";
 import { pathOf, poseAt } from "../engine/trackGeometry";
 import { useManager } from "./context";
+import { JobContract } from "./Contract";
 import { Badge, Bar, DataTable, EmptyState, Flag, Livery, Meter, PageHeader, Panel, Rating, StatTile, Tabs, TeamBadge, TeamStripe, seatedDrivers } from "./atoms";
-import { IconAlert, IconChevronRight, IconFastForward, IconRain } from "./icons";
+import { IconAlert, IconChevronRight, IconFastForward, IconRain, IconTyre, IconTrophy, IconBriefcase, IconInbox, IconRadio, IconFlagWave } from "./icons";
 import ContinueButton from "./ContinueButton";
+import SeasonDiary from "./SeasonDiary";
 import { AREA, OBJECTIVE_STATE, gapText, inboxTitle, money, newsText, objectiveText, ordinal, raceName, shortDate, t } from "./texts";
 
 export default function Central() {
@@ -32,6 +34,7 @@ export default function Central() {
         meta={career.customSeason ? [career.customSeason.name, career.year, races + " GP"].join(" · ") :
           t(`Temporada ${career.year} · ${races} Grandes Premios`, `${career.year} season · ${races} Grands Prix`)}
       />
+      {!winter && <SeasonDiary />}
       <div className="mn-home__grid">
         {winter ? <WinterDesk /> : <NextRace />}
         <CarCard />
@@ -161,7 +164,7 @@ function CarCard() {
   return (
     <Panel
       className="mn-home-car"
-      title={t(`Coche de ${career.year}`, `${career.year} car`)}
+      icon={IconTyre} title={t(`Coche de ${career.year}`, `${career.year} car`)}
       meta={t(`${rank}.º de ${total} en ritmo`, `${rank} of ${total} on pace`)}
       action={
         <button type="button" className="mn-link" onClick={() => go("car")}>
@@ -289,7 +292,7 @@ function MiniStandings() {
   return (
     <Panel
       className="mn-home-standings"
-      title={t("Mundial", "Championship")}
+      icon={IconTrophy} title={t("Mundial", "Championship")}
       action={
         <button type="button" className="mn-link" onClick={() => go("standings")}>
           {t("Clasificación completa", "Full standings")}
@@ -322,7 +325,7 @@ function LastRace() {
   if (!last) {
     const previous = career.history[career.history.length - 1];
     return (
-      <Panel className="mn-home-last" title={t("Último resultado", "Last result")}>
+      <Panel icon={IconFlagWave} className="mn-home-last" title={t("Último resultado", "Last result")}>
         {previous ? (
           <p className="mn-hint">{t(`${previous.year}: ${previous.teamName} terminó ${ordinal(previous.position)} con ${previous.points} puntos`, `${previous.year}: ${previous.teamName} finished P${previous.position} with ${previous.points} points`)}</p>
         ) : (
@@ -337,7 +340,7 @@ function LastRace() {
   return (
     <Panel
       className="mn-home-last"
-      title={raceName(last.name)}
+      icon={IconFlagWave} title={raceName(last.name)}
       meta={
         <span className="mn-home-weather">
           {last.weather !== "dry" && <IconRain size={14} />}
@@ -381,7 +384,7 @@ function Objectives() {
   return (
     <Panel
       className="mn-home-board"
-      title={career.owner ? t("Inversores", "Investors") : t("Directiva", "Board")}
+      icon={IconBriefcase} title={career.owner ? t("Inversores", "Investors") : t("Directiva", "Board")}
       action={
         <button type="button" className="mn-link" onClick={() => go("office")}>
           {t("Oficina", "Office")}
@@ -419,7 +422,7 @@ function InboxHighlights() {
   return (
     <Panel
       className="mn-home-inbox"
-      title={t("Bandeja", "Inbox")}
+      icon={IconInbox} title={t("Bandeja", "Inbox")}
       meta={unread > 0 ? t(`${unread} sin leer`, `${unread} unread`) : undefined}
       action={
         <button type="button" className="mn-link" onClick={() => go("inbox")}>
@@ -453,7 +456,7 @@ function News() {
   const { career } = useManager();
   const news = career.news.slice(0, 6);
   return (
-    <Panel className="mn-home-news" title={t("Paddock", "Paddock")}>
+    <Panel icon={IconRadio} className="mn-home-news" title={t("Paddock", "Paddock")}>
       {news.length ? (
         <ul className="mn-home-feed">
           {news.map((item) => (
@@ -524,9 +527,7 @@ function WinterDesk() {
               <div key={offer.id} className="mn-home-offer">
                 <TeamBadge team={team} size={28} />
                 <span>{team.name}</span>
-                <button type="button" className="mn-btn mn-btn--sm" onClick={() => takeJob(team.id)}>
-                  {t(`Fichar para ${career.year + 1}`, `Join for ${career.year + 1}`)}
-                </button>
+                <JobContract career={career} team={team} takeJob={takeJob} />
               </div>
             );
           })}

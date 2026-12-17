@@ -77,6 +77,8 @@ describe("OvercutManager", () => {
     fireEvent.click(screen.getByText("Next"));
     fireEvent.change(screen.getByLabelText("Race P1"), { target: { value: "31" } });
     fireEvent.click(screen.getByText("Start championship"));
+    expect(screen.getByRole("dialog", { name: "Championship entry" })).toHaveTextContent("Juan Manuel Fangio");
+    fireEvent.click(screen.getByText("Sign and start"));
     expect(await screen.findByRole("button", { name: /let's get to work/i })).toBeInTheDocument();
     expect(screen.getByTestId("manager-root")).toHaveTextContent("OverCut Cup");
   });
@@ -87,6 +89,7 @@ describe("OvercutManager", () => {
     fireEvent.click(screen.getByRole("button", { name: /^ferrari/i }));
     fireEvent.click(screen.getByRole("button", { name: /next/i }));
     fireEvent.change(screen.getByPlaceholderText(/your name/i), { target: { value: "Mattia" } });
+    expect(screen.getByRole("article", { name: "Team principal contract" })).toHaveTextContent("Mattia");
     fireEvent.click(screen.getByRole("button", { name: /sign the contract/i }));
 
     expect(await screen.findByRole("button", { name: /let's get to work/i })).toBeInTheDocument();
@@ -128,6 +131,18 @@ describe("OvercutManager", () => {
     expect(screen.getByText(/chequered flag/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^continue$/i }));
     expect(screen.queryByText(/chequered flag/i)).not.toBeInTheDocument();
+    // RF-INB-01/02, RF-CAR-03. Both daily and automatic progression live on the desk.
+    const diary = screen.getByRole("region", { name: "Season diary" });
+    expect(diary).toHaveTextContent("Until next update");
+    const today = within(diary).getByRole("listitem", { current: "date" });
+    fireEvent.click(within(diary).getByRole("button", { name: "One day" }));
+    // RF-CAR-03, RF-INB-01/02. Skipping playback must not spend another day.
+    const passage = screen.getByRole("dialog", { name: "Advancing the calendar" });
+    const advanced = within(diary).getByRole("listitem", { current: "date" });
+    fireEvent.click(within(passage).getByRole("button", { name: "Skip" }));
+    expect(passage).not.toBeInTheDocument();
+    expect(within(diary).getByRole("listitem", { current: "date" })).toBe(advanced);
+    expect(within(diary).getByRole("listitem", { current: "date" })).not.toBe(today);
   }, 30000);
 
   it("runs the race live from the pit wall", async () => {

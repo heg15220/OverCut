@@ -4,7 +4,8 @@ import { ensureSeasonPack, seasonPackYears } from "../../engine/packs/seasonPack
 import { baseCalendar, baseGrid, basePoints, byDriver, byTrack, maxLaps, prepareCustomSeason, validPoints } from "../../engine/customSeason";
 import { t } from "../texts";
 import { TeamBadge } from "../atoms";
-import { IconCalendar, IconHelmet, IconTrophy, IconFlag, IconArrowLeft, IconArrowRight, IconPlay } from "../icons";
+import { IconCalendar, IconHelmet, IconTrophy, IconFlag, IconArrowLeft, IconArrowRight } from "../icons";
+import { ContractButton } from "../Contract";
 import { Schedule, Lineup, Scoring } from "./Editors";
 import "./custom.css";
 
@@ -112,8 +113,17 @@ export default function CustomSetup({engine, seed, onBack, onStart, summary}) {
           : step===3 && summary && <small>{t("Al empezar se reemplazará el autoguardado.","Starting will replace your autosave.")}</small>}
         {step<3 ? <button className="mn-btn mn-btn--primary" disabled={!!issues[step]} onClick={()=>go(step+1)}>
           {t("Siguiente","Next")}<IconArrowRight size={16}/></button>
-          : <button className="mn-btn mn-btn--primary" onClick={start} disabled={problem>=0 || busy}><IconPlay size={16}/>
-            {busy ? t("Preparando…","Preparing…") : t("Empezar campeonato","Start championship")}</button>}
+          : <ContractButton className="mn-btn mn-btn--primary" kind="entry" year={year} team={team}
+              manager={managerName.trim() || "Team Principal"} title={t("Inscripción en el campeonato", "Championship entry")}
+              party={t(`${team.name} participará en ${name.trim()} bajo la dirección de ${managerName.trim() || "Team Principal"}.`,
+                `${team.name} enters ${name.trim()} under the management of ${managerName.trim() || "Team Principal"}.`)}
+              terms={[
+                [t("Temporada", "Season"), year],
+                [t("Grandes Premios", "Grands Prix"), calendar.length],
+                [t("Pilotos", "Drivers"), roster.seats.map(s=>byDriver[s.id].name).join(" · ")],
+              ]}
+              onSign={start} action={t("Firmar y empezar", "Sign and start")} disabled={problem>=0 || busy}>
+            {busy ? t("Preparando…","Preparing…") : t("Empezar campeonato","Start championship")}</ContractButton>}
       </footer>
     </fieldset>}
   </div>;

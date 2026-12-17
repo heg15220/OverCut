@@ -5,7 +5,7 @@ import { circuitProfile } from "../../overcutTrayectoria/engine/circuits";
 import { makeDriver } from "./world";
 import { packCalendar, selectableTeams, worldForSeason } from "./packs/packWorld";
 import { ensureSeasonPacks } from "./packs/seasonPacks";
-import { elevationProfileCm, encodePath } from "./atlasPath";
+import { atlasRace } from "./atlasRace";
 import pitLanes from "../data/atlasPitLanes.json";
 import { circuitFor } from "./venue";
 import { layoutBySite, siteByLayout } from "./atlasGrandPrix";
@@ -68,12 +68,7 @@ function driverSnapshot({id, year}, worlds, seed) {
   return { ...makeDriver({id, name:info.name, nat:info.nat, age, rating, careerRating:info.rating, year, seed}), sourceYear:year };
 }
 
-export function atlasRace(site) {
-  const pit = pitLanes[site.id];
-  return { atlasId:site.id, atlasRevision:site.revision, atlasWidth:site.width,
-    atlasPit:pit && pit.revision === site.revision ? pit : null,
-    atlasPath:encodePath(site), atlasElevationCm:elevationProfileCm(site.points), lengthKm:(site.measured || site.length) / 1000 };
-}
+export { atlasRace };
 
 // RF-3D-03, RNF-06, §7.2. Only unstarted weekends may adopt a newer
 // surveyed centreline. A missing offline chunk leaves its saved path usable.

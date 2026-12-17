@@ -59,7 +59,8 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
   const playW = Math.max(0, Math.min(pct(B.play.maxWidthPct, w), playTo - playFrom));
   const play = { x: playFrom + (playTo - playFrom - playW) / 2, y: e, w: playW, h: B.play.heightPx };
 
-  const sideH = (map ? B.side.mapHeightPx : 0) + (feedOpen ? pct(B.side.feedHeightPct, h) + (map ? g : 0) : 0);
+  const sideH = (map ? B.side.mapHeightPx : state.radioAccess ? broadcast.radio.toggleHeightPx : 0)
+    + (feedOpen ? pct(B.side.feedHeightPct, h) + (map ? g : 0) : 0);
   const side = { x: w - e - B.side.widthPx, y: h - e - sideH, w: B.side.widthPx, h: sideH };
 
   // Your cards along the bottom, between the left edge and the side column: the first on the left,
@@ -106,7 +107,7 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
       const open = cardRects.filter((rect) => rect.h > B.cards.foldedHeightPx);
       const left = Math.max(g, ...open.filter((rect) => rect.x + rect.w / 2 < w / 2).map((rect) => rect.x + rect.w + g));
       // HUD-PIT HP-1: moving sideways, the (wider) onboard band stops short of the radio's column.
-      const radioLeft = state.radio ? w - e - broadcast.radio.widthPx - g : w - e;
+      const radioLeft = state.radio ? w - e - Math.min(B.side.widthPx, broadcast.radio.widthPx) - g : w - e;
       const right = Math.min(w - g, radioLeft, ...open.filter((rect) => rect.x + rect.w / 2 >= w / 2).map((rect) => rect.x - g));
       centre.w = Math.max(0, Math.min(cw, right - left));
       centre.x = Math.min(Math.max(centre.x, left), right - centre.w);
@@ -126,12 +127,6 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
   // HUD-PIT HP-1: the wider onboard band can reach under the radio's column at 1280 px - the radio climbs over it.
   if (centre && centre.w > 0) solid.push(centre);
   let radio = null;
-  if (state.radio) {
-    const spec = broadcast.radio;
-    radio = { x: w - e - spec.widthPx, y: (sideH > 0 ? side.y : h - e) - g - spec.heightPx, w: spec.widthPx, h: spec.heightPx };
-    for (let guard = 0, blocker = firstHit(radio); guard < 4 && blocker; guard += 1, blocker = firstHit(radio)) radio.y = blocker.y - g - spec.heightPx;
-    if (radio.y < status.y + status.h + g) radio = null;
-  }
 
   // FLAG-HUD: the flag graphic under the playback bar, in the span the tower and the conditions leave free; never
   // at the bottom, where the onboard band and the driver cards live.
@@ -143,6 +138,23 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
     flag = fw > 0 ? { x: from + (to - from - fw) / 2, y: play.y + play.h + g, w: fw, h: flagSpec.heightPx } : null;
   }
 
+  if (state.radio || state.radioChat) {
+    const spec = broadcast.radio;
+    const right = w - e;
+    const floor = sideH ? side.y : h - e;
+    // Keep the map and cards accessible. Use the narrow side column on short screens.
+    const compact = !state.radioChat && spec.widthPx > status.w;
+    const liveHeight = compact ? spec.compactHeightPx : spec.heightPx;
+    for (const width of [compact ? spec.compactWidthPx : spec.widthPx, B.side.widthPx]) {
+      const x = right - width;
+      const top = Math.max(status.y + status.h, flag && flag.x + flag.w > x ? flag.y + flag.h : 0) + g;
+      const bottom = Math.min(floor, ...[centre, midRect, ...cardRects].filter((r) => r && r.x + r.w > x).map((r) => r.y)) - g;
+      const height = Math.min(bottom - top, state.radioChat ? spec.chatHeightPx : liveHeight);
+      if (height < liveHeight || (state.radioChat && width > B.side.widthPx && height < 2 * liveHeight)) continue;
+      radio = { x, y: bottom - height, w: width, h: height };
+      break;
+    }
+  }
   return { zoned: true, w, h, rects: { tower, status, play, side: sideH > 0 ? side : null, cards: cardRects, mid: midRect, centre, radio, flag } };
 };
 

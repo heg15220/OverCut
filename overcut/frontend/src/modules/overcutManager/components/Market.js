@@ -5,15 +5,14 @@
  * negotiate button at the side; the negotiation itself opens a wide Sheet.
  */
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { ATTRIBUTE_KEYS } from "../../overcutTrayectoria/engine/attributes";
 import { buyoutFee, marketStatusOf, seatsFor } from "../engine/market";
-import { isProtected, marketOpen } from "../engine/marketAI";
-import { openSeasonMarket } from "../engine/offseason";
+import { isProtected } from "../engine/marketAI";
 import { useManager } from "./context";
 import { Badge, Bar, DataTable, EmptyState, Flag, IconButton, Meter, PageHeader, Panel, Rating, Segmented, Tabs, TeamStripe } from "./atoms";
 import { Facts, revealOnPhone } from "./dataScreen";
-import { IconStar } from "./icons";
+import { IconStar, IconTransfer, IconHelmet, IconBriefcase } from "./icons";
 import { DRIVER_ATTRIBUTE, ROLE, money, t } from "./texts";
 import Negotiation from "./Negotiation";
 import DriverModelPanel from "./DriverModelPanel";
@@ -41,12 +40,7 @@ const StarOn = (props) => <IconStar filled {...props} />;
 const StarOff = (props) => <IconStar {...props} />;
 
 export default function Market() {
-  const { career, act, version, engine } = useManager();
-  // RF-STF-04, SRS 6.5: once the market opens, the rivals renew and announce their pre-contracts.
-  const open = marketOpen(career);
-  useEffect(() => {
-    if (engine && open && !career.spectator && career.market.ai?.year !== career.year + 1) act((c) => openSeasonMarket(engine, c));
-  }, [engine, open, career, act]);
+  const { career, act, version, go } = useManager();
   const [filter, setFilter] = useState("available");
   const [sort, setSort] = useState("rating");
   const [talking, setTalking] = useState(null);
@@ -90,11 +84,12 @@ export default function Market() {
     <div className="mn-ds mn-market2">
       <PageHeader
         title={t("Mercado", "Market")}
+        actions={<button type="button" className="mn-btn" onClick={() => go("paddock", { tab: "academy" })}>{t("Ojeo y academia", "Scouting & academy")}</button>}
         meta={t(`Fichajes para ${career.year + 1} · asientos titulares cubiertos ${seats.race}/2`, `Signings for ${career.year + 1} · race seats filled ${seats.race}/2`)}
       />
       <div className="mn-ds__grid">
         <div className="mn-ds__main">
-          <Panel flush title={t("Mercado de pilotos", "Driver market")} meta={t(`${list.length} pilotos`, `${list.length} drivers`)}>
+          <Panel icon={IconTransfer} flush title={t("Mercado de pilotos", "Driver market")} meta={t(`${list.length} pilotos`, `${list.length} drivers`)}>
             <div className="mn-ds__filters">
               <Tabs label={t("Filtro", "Filter")} value={filter} onChange={setFilter} options={FILTERS.map((entry) => ({ value: entry.value, label: entry.label(), count: counts[entry.value] }))} />
               <div className="mn-ds__controls">
@@ -190,7 +185,7 @@ export default function Market() {
 
         <div className="mn-ds__side" ref={side}>
           <DriverCard career={career} driver={focus} best={best} onTalk={setTalking} onStar={toggleShortlist} />
-          <Panel flush title={t(`Plantilla ${career.year + 1}`, `${career.year + 1} line-up`)}>
+          <Panel icon={IconHelmet} flush title={t(`Plantilla ${career.year + 1}`, `${career.year + 1} line-up`)}>
             <div className="mn-mk-seats">
               <span>{t("Asientos titulares", "Race seats")}</span>
               <Meter value={(seats.race / 2) * 100} tone={seats.race >= 2 ? "pos" : "warn"} width="100%" label={t("Asientos titulares", "Race seats")} />
@@ -225,7 +220,7 @@ export default function Market() {
 function DriverCard({ career, driver, best, onTalk, onStar }) {
   if (!driver) {
     return (
-      <Panel title={t("Ficha", "Profile")}>
+      <Panel icon={IconBriefcase} title={t("Ficha", "Profile")}>
         <EmptyState compact title={t("Elige un piloto de la tabla", "Pick a driver from the table")} />
       </Panel>
     );
@@ -239,7 +234,7 @@ function DriverCard({ career, driver, best, onTalk, onStar }) {
   const dealTeam = deal ? career.world.teams[deal.teamId] : null;
   const top = status !== "own" && isProtected(career.world, driver.id);
   return (
-    <Panel title={t("Ficha", "Profile")} action={<Badge tone={STATUS_TONE[status] || "neutral"} dot>{STATUS_LABEL[status] ? STATUS_LABEL[status]() : status}</Badge>}>
+    <Panel icon={IconBriefcase} title={t("Ficha", "Profile")} action={<Badge tone={STATUS_TONE[status] || "neutral"} dot>{STATUS_LABEL[status] ? STATUS_LABEL[status]() : status}</Badge>}>
       <div className="mn-mk-card">
         <div className="mn-mk-card__id">
           <Rating value={driver.rating} size="lg" />

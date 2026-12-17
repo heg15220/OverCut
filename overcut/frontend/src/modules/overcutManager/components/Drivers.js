@@ -4,6 +4,7 @@
  * and what you can do about his contract.
  */
 
+import { IconHelmet } from "./icons";
 import React, { useMemo, useState } from "react";
 import { ATTRIBUTE_KEYS } from "../../overcutTrayectoria/engine/attributes";
 import { PHASES } from "../engine/career";
@@ -209,7 +210,7 @@ export default function Drivers() {
             </Panel>
           );
         })}
-        <Panel className="mn-pp-reserve" title={t("Piloto reserva", "Reserve driver")}>
+        <Panel icon={IconHelmet} className="mn-pp-reserve" title={t("Piloto reserva", "Reserve driver")}>
           {reserve ? (
             <DriverCard driver={reserve} compact best={best} />
           ) : (

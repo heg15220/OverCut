@@ -25,6 +25,7 @@ import { bt } from "./broadcastTexts";
 import { BROADCAST, arcPath, arcPoint, deltaText, lapToneOf, rpmTicksOf, runningText, speakingOf, waveOf } from "./broadcastModel";
 import { IconBattle, IconGauge, IconGearbox, IconGapClosing, IconGapOpening, IconRadio } from "./icons";
 import { EnergyGauge } from "./energyGauge";
+import { RadioAvatar, radioSubject, radioTurns } from "./RadioChat";
 import "./styles/broadcast.css";
 
 /** A per-frame channel: publish(frame) from the animation loop, subscribe(fn) from the readouts. */
@@ -418,25 +419,32 @@ export const lapText = (seconds) => {
 };
 
 /** Your team's radio: who, the words, a waveform (static with prefers-reduced-motion). */
-export const RadioPlate = ({ radio, name, color, text, bars = BROADCAST.radio.bars }) => {
+export const RadioPlate = ({ radio, name, color, text, details, onOpen, bars = BROADCAST.radio.bars }) => {
   const wave = useMemo(() => (radio ? waveOf(`${radio.at}-${radio.message?.carId ?? ""}-${radio.message?.kind ?? ""}`, bars) : []), [radio, bars]);
   if (!radio) return null;
   // HUD-R: the waveform moves only while the message is being spoken, then holds still (no loop without life).
   const speaking = speakingOf(radio.age, text);
+  const { message } = radio;
+  const turns = radioTurns(message, text, name);
+  const line = turns[turns.length - 1];
   return (
-    <section key={radio.at} className="bc-radio" data-testid="radio-plate" data-speaking={speaking ? "" : undefined} role="status" aria-live="polite" style={{ "--rail": readableOn(color || "#808080", "#0e1520") }}>
+    <section key={radio.at} className="bc-radio rc-live" data-testid="radio-plate" data-speaking={speaking ? "" : undefined} role="status" aria-live="polite" style={{ "--rail": readableOn(color || "#808080", "#0e1520") }}>
+      <RadioAvatar pilot={line.pilot} id={message.carId} details={details} />
       <header className="bc-radio__head">
-        <i aria-hidden="true" />
         <IconRadio size={16} className="bc-radio__icon" />
-        <span>{t("Radio", "Radio")}</span>
-        <b>{name}</b>
+        <strong>{radioSubject(message)}</strong>
+        <span className="bc-radio__wave" aria-hidden="true">
+          {wave.map((value, index) => (
+            <i key={index} style={{ "--h": value, "--d": `${(index % 6) * 70}ms` }} />
+          ))}
+        </span>
       </header>
-      <p className="bc-radio__text">{text}</p>
-      <span className="bc-radio__wave" aria-hidden="true">
-        {wave.map((value, index) => (
-          <i key={index} style={{ "--h": value, "--d": `${(index % 6) * 70}ms` }} />
-        ))}
-      </span>
+      <div className="rc-speaker">
+        <b>{line.pilot ? (message.early ? t("A bordo", "On board") : t("Piloto", "Driver")) : t("Ingeniero", "Engineer")}</b>
+        <span>{name}</span>
+      </div>
+      <p className="bc-radio__text">{line.text}</p>
+      {onOpen && <button className="rc-open" type="button" onClick={onOpen} aria-label={t("Abrir conversación de radio", "Open radio conversation")} />}
     </section>
   );
 };

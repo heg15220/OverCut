@@ -1,0 +1,19 @@
+{
+  "1995-benetton-b195": {"nose": "ellipse", "wing": "twin", "source": [0, 0]},
+  "1995-ferrari-412t2": {"nose": "oval", "wing": "clipped", "source": [0, 0]},
+  "1995-footwork-fa16": {"nose": "shoulder", "wing": "twin", "source": [0, 0]},
+  "1995-forti-fg01": {"nose": "shoulder", "wing": "twin", "source": [0, 1]},
+  "1995-jordan-195": {"nose": "oval", "wing": "arch", "source": [0, 3]},
+  "1995-larrousse-lh95": {"nose": "ellipse", "wing": "twin", "analog": "1994-larrousse-lh94"},
+  "1995-ligier-js41": {"nose": "ellipse", "wing": "twin", "source": [0, 1]},
+  "1995-mclaren-mp4-10": {"nose": "blunt", "wing": "twin", "source": [5, 0]},
+  "1995-mclaren-mp4-10b": {"nose": "blunt", "wing": "twin", "source": [0, 0]},
+  "1995-mclaren-mp4-10c": {"nose": "blunt", "wing": "twin", "source": [0, 0]},
+  "1995-minardi-m195": {"nose": "ellipse", "wing": "fan", "source": [0, 0]},
+  "1995-pacific-pr02": {"nose": "shoulder", "wing": "arch", "source": [0, 1]},
+  "1995-sauber-c14": {"nose": "ellipse", "wing": "twin", "source": [0, 0]},
+  "1995-simtek-s951": {"nose": "shoulder", "wing": "arch", "source": [0, 1]},
+  "1995-tyrrell-023": {"nose": "oval", "wing": "parallel", "source": [0, 0]},
+  "1995-williams-fw17": {"nose": "ellipse", "wing": "twin", "source": [0, 0]},
+  "1995-williams-fw17b": {"nose": "ellipse", "wing": "twin", "source": [0, 0]}
+}

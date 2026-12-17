@@ -22,6 +22,8 @@ MARKINGS = load(DATA / 'balance/tyre-markings.json')
 
 
 def group(year):
+    if year <= 1987:
+        return 'heritage'
     return 'classic' if year<=1995 else 'v10' if year<=2009 else 'modern'
 
 
@@ -43,7 +45,11 @@ class Design:
         self.art=artwork
         self.drawn_panels=[]
         self.paint_flap=False
-        self.form=form=shape_of(self.id)
+        if row['year'] <= 1987:
+            from heritage import configuration
+            self.form=form=configuration(row,artwork)
+        else:
+            self.form=form=shape_of(self.id)
         self.year=y=row['year']
         self.team=row['teamRef']
         self.shape=shape=artwork.get('shape',{})
@@ -140,6 +146,9 @@ class Design:
             for s in (-1,1):
                 key='wheel_'+axle+('l' if s<0 else 'r')
                 self.wheels[key]=((s*track/2,self.wb if f else 0,radius),tw,radius)
+        if self.id in ('1976-tyrrell-p34','1977-tyrrell-p34'):
+            for side,sign in (('l',-1),('r',1)):
+                self.wheels['wheel_m'+side]=((sign*self.axles[0]/2,1.993,self.radF),self.tyreF,self.radF)
         # Station of the head. Front and rear bulkheads follow its position so that
         # the cockpit and hands stay aligned when the blueprint changes wheelbase.
         self.headY=form.get('headY',self.wb*(.567 if y<=1990 else .552 if self.old else .524 if y<2010 else .533))

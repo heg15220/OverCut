@@ -304,15 +304,13 @@ describe("era coherence of the shells (SRS §6)", () => {
     ["data/helmet-shells.json (pipeline era data)", normaliseManifest({}, shellEras)],
   ];
   it.each(manifests)("%s: no HANS posts before 2003, no Zylon strip before 2011", (name, manifest) => {
-    manifest.shells.forEach((shell) => {
-      if (shell.features?.hans) expect(shell.from).toBeGreaterThanOrEqual(2003);
-      if (shell.features?.zylon) expect(shell.from).toBeGreaterThanOrEqual(2011);
-    });
-    for (let year = 1980; year <= 2026; year += 1) {
-      const shell = shellFor(year, manifest);
-      if (!shell) continue;
-      if (year < 2003) expect(shell.features?.hans).toBeFalsy();
-      if (year < 2011) expect(shell.features?.zylon).toBeFalsy();
+    for (const [feature, firstYear] of [["hans", 2003], ["zylon", 2011]]) {
+      for (const shell of manifest.shells.filter((item) => item.features?.[feature])) {
+        expect(shell.from).toBeGreaterThanOrEqual(firstYear);
+      }
+      for (let year = 1976; year < firstYear; year += 1) {
+        expect(shellFor(year, manifest)?.features?.[feature]).toBeFalsy();
+      }
     }
   });
 
@@ -320,11 +318,11 @@ describe("era coherence of the shells (SRS §6)", () => {
     const shells = [...manifest.shells].sort((a, b) => a.from - b.from);
     shells.forEach((shell, k) => {
       expect(shell.from).toBeLessThanOrEqual(shell.to);
-      if (k > 0) expect(shell.from).toBeGreaterThan(shells[k - 1].to);
+      expect(shell.from).toBeGreaterThan(shells[k - 1]?.to ?? -Infinity);
     });
     const ids = new Set(shells.map((shell) => shell.id));
-    manifest.helmets.forEach((helmet) => {
-      if (helmet.shell) expect(ids.has(helmet.shell)).toBe(true);
+    manifest.helmets.filter((helmet) => helmet.shell).forEach((helmet) => {
+      expect(ids.has(helmet.shell)).toBe(true);
     });
   });
 });
@@ -350,10 +348,10 @@ describe("seating (RF-3D-05)", () => {
     carManifest.cars.forEach((car) => {
       const row = cockpitData.cars[`${car.season}-${car.teamRef}`];
       expect(row).toBeDefined();
-      if (row.status === "measured") {
-        expect(row.rimM).toBeGreaterThan(0.45);
-        expect(row.rimM).toBeLessThan(1.0);
-      }
+    });
+    Object.values(cockpitData.cars).filter((row) => row.status === "measured").forEach((row) => {
+      expect(row.rimM).toBeGreaterThan(0.45);
+      expect(row.rimM).toBeLessThan(1.0);
     });
   });
 
@@ -361,7 +359,7 @@ describe("seating (RF-3D-05)", () => {
     const eras = figure.seat.headAboveRimM.eras;
     eras.forEach((era, k) => {
       expect(era.from).toBeLessThanOrEqual(era.to);
-      if (k > 0) expect(era.from).toBe(eras[k - 1].to + 1);
+      expect(era.from).toBe(k === 0 ? eras[0].from : eras[k - 1].to + 1);
     });
     expect(eras[0].from).toBeLessThanOrEqual(1950);
     expect(eras[eras.length - 1].to).toBeGreaterThanOrEqual(2026);
@@ -601,6 +599,8 @@ describe("the pipeline's manifest with the era design files", () => {
 
   it("uses the GLB of a data design marked fallback (flag colours), not of the team-colour pick", () => {
     const flagged = helmetFor({ driverId: "dave-kennedy", year: 1980, team: { color: "#123456" } }, { index: eraIndex, manifest });
+    const fromPack = helmetFor({ driverId: "david-kennedy", year: 1980 }, { index: eraIndex, manifest });
+    expect(fromPack.asset).toEqual(flagged.asset);
     expect(flagged.match).toBe("season");
     expect(flagged.design.fallback).toBe(true);
     expect(flagged.asset).toBeTruthy();

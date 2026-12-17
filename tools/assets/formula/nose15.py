@@ -335,6 +335,10 @@ class _Forebody:
     def project(self,point,u=0.,v=0.):
         x,y,_=point
         breadth=_interp(self.plan,y)
+        if self.d.id=='2021-mercedes-f1-w12':
+            # Use a constant chart width across the circular Mercedes boss.
+            # An outline-relative UV would squeeze the emblem at both poles.
+            breadth=_blend(.109,breadth,_ease((self.tip-y-.222)/.044))
         return _fraction(x,breadth,-breadth),_fraction(y,self.tip,self.root)
 
     def geometry(self):

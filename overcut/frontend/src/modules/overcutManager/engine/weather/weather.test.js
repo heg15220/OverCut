@@ -238,7 +238,7 @@ describe("RF-SIM-11 · both race modes in the rain (SRS 4.2)", () => {
 
 describe("GS-13 · water evacuation by tyre generation (RF-SIM-03, RF-SIM-11, SRS §6; Pirelli, OpenF1 9668)", () => {
   const EV = W.grip.evacuation;
-  const PLAYABLE = [1976, 1986, 1988, ...Array.from({ length: 25 }, (_, k) => 1990 + k), 2016, ...Array.from({ length: 9 }, (_, k) => 2018 + k)];
+  const PLAYABLE = Array.from({ length: 51 }, (_, i) => 1976 + i);
 
   it("the eras are ordered, contiguous, cover every playable season and cite a source when measured", () => {
     EV.eras.forEach((era, k) => {

@@ -5,7 +5,9 @@ from reference_views import POSES
 from series import STUDIO
 
 OUTPUT=HERE.parents[2]/'outputs/OverCut-F1-1988-2026'
-STAGES=(('studio-2-comparison','Studio 2'), ('studio-3-comparison','Studio 3'),
+STAGES=(('studio-6-bridge','Studio 6 · Con puente'), ('studio-5-comparison','Studio 5'),
+        ('studio-4-comparison','Studio 4'), ('studio-3-comparison','Studio 3'),
+        ('studio-2-comparison','Studio 2'),
         ('check','Primer modelo'))
 CURRENT=CACHE/'build'
 STANDARD=('hero','side','left','front','rear','top','back','wheel','frontwing','rearwing',
@@ -61,7 +63,8 @@ const root='../../tools/assets/.cache/formula/';
 const select=$('cars');
 const views={hero:'Perspectiva',side:'Perfil',left:'Izquierda',front:'Frente',rear:'Trasera',top:'Planta',back:'Tres cuartos',wheel:'Rueda',frontwing:'Ala delantera',rearwing:'Ala trasera',cockpit:'Habitáculo',snout:'Morro',engine:'Tapa motor',radiator:'Pontón',gearbox:'Difusor',under:'Fondo'};
 Object.assign(views,{'match-f2004m':'Referencia · Ferrari','match-rb5':'Referencia · Montmeló',
-  'match-w12f':'Referencia · Frontal','match-w12r':'Referencia · Zaga'});
+  'match-mp422':'Referencia · Frontal del MP4-22',
+  'match-w12f':'Referencia · Tres cuartos','match-w12r':'Referencia · Zaga','match-w12nose':'Referencia · Frontal'});
 const gameShots={hero:'Perspectiva',profile:'Piloto',eye:'A bordo',visor:'Visera',grips:'Volante',headon:'Frontal',bow:'Morro',cockpitHigh:'Desde arriba',back:'Zaga',podium:'Presentación'};
 for(const [key,name] of Object.entries(gameShots))views['webgl-hero-'+key]='Juego · '+name;
 for(const year of new Set(data.map(c=>c.id.slice(0,4))))$('season').add(new Option(year,year));
@@ -73,7 +76,7 @@ function populate(id){
 }
 const [initial,angle]=location.hash.slice(1).split(',');
 let view=Object.hasOwn(views,angle)?angle:'hero';
-let stage='studio-2-comparison';
+let stage='studio-5-comparison';
 function show(){
   const c=byKey.get(select.value),v=c.shots;
   if(!v[view])view='hero';
@@ -111,7 +114,7 @@ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);select.onchange=sho
 $('stage').onchange=()=>{stage=$('stage').value;show()};
 $('season').onchange=()=>{populate(select.value);show()};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-populate(byKey.has(initial)?initial:'2005-ferrari-f2004m');
+populate(byKey.has(initial)?initial:'2007-mclaren-mp4-22');
 show();
 </script></html>"""
 

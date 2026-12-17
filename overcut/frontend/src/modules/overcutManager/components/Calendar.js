@@ -11,9 +11,10 @@ import { rulesFor } from "../engine/rules";
 import { circuitFor } from "../engine/venue";
 import { pathOf, poseAt } from "../engine/trackGeometry";
 import { useManager } from "./context";
+import SeasonDiary from "./SeasonDiary";
 import { Badge, DataTable, EmptyState, Flag, PageHeader, Panel, Sheet, TeamStripe } from "./atoms";
 import { Facts, revealOnPhone } from "./dataScreen";
-import { IconRain } from "./icons";
+import { IconRain, IconBook, IconCalendar, IconFlagWave } from "./icons";
 import { TYRE_SUPPLIER, gapText, ordinal, raceName, shortDate, t } from "./texts";
 import "./styles/season.css";
 
@@ -140,7 +141,7 @@ function EraPanel({ career }) {
   const no = t("No", "No");
   const raceControl = [rules.raceControl.safetyCar && "SC", rules.raceControl.vsc && "VSC"].filter(Boolean).join(" · ") || t("Solo banderas", "Flags only");
   return (
-    <Panel title={t(`Reglamento ${career.year}`, `${career.year} rules`)} meta={rules.source === "pack" ? t("del pack de temporada", "from the season pack") : t("por era", "by era")}>
+    <Panel icon={IconBook} title={t(`Reglamento ${career.year}`, `${career.year} rules`)} meta={rules.source === "pack" ? t("del pack de temporada", "from the season pack") : t("por era", "by era")}>
       <Facts
         label={t("Reglamento", "Rules")}
         items={[
@@ -169,7 +170,7 @@ function RoundDetail({ career, index, circuit, onOpen }) {
   const state = result ? "done" : index === career.round ? "now" : "next";
   const drs = rulesFor(career.year).drs.enabled;
   return (
-    <Panel
+    <Panel icon={IconCalendar}
       className="mn-se-detail"
       title={
         <span className="mn-se-detail__title">
@@ -258,6 +259,7 @@ export default function Calendar() {
         )}
       />
 
+      <SeasonDiary />
       <ol className="mn-se-timeline" aria-label={t("Temporada", "Season")} ref={strip}>
         {rows.map(({ race, index, result }) => {
           const own = ownResult(career, result);
@@ -278,7 +280,7 @@ export default function Calendar() {
 
       <div className="mn-ds__grid">
         <div className="mn-ds__main">
-          <Panel flush title={t("Grandes Premios", "Grands Prix")} meta={t("Elige una ronda para ver el detalle", "Pick a round for the detail")}>
+          <Panel icon={IconFlagWave} flush title={t("Grandes Premios", "Grands Prix")} meta={t("Elige una ronda para ver el detalle", "Pick a round for the detail")}>
             <DataTable
               className="mn-se-rounds"
               caption={t(`Calendario ${career.year}`, `${career.year} calendar`)}

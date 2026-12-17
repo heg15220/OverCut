@@ -41,6 +41,15 @@ class Car(Design):
         wings(self)
         cockpit(self)
         bodywork(self)
+        if self.id in ('2007-mclaren-mp4-22','2021-mercedes-f1-w12'):
+            from showcase_pair import detail
+            detail(self)
+        if 1988<=self.year<=1996:
+            from period_detail import detail
+            detail(self)
+        if self.year <= 1987:
+            from heritage import detail
+            detail(self)
 
     def fit(self):
         self.lod=0

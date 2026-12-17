@@ -16,11 +16,13 @@
  * stayed at a team, which is the length of his first contract.
  */
 
-import { clamp } from "../../../overcutTrayectoria/engine/rng";
+import { clamp, substream } from "../../../overcutTrayectoria/engine/rng";
+import { inventDriver } from "../marketAI";
 import { isTurboFormula } from "../turboBoost";
 import { eraProfileFor } from "../../../overcutTrayectoria/engine/eras";
 import { circuitProfile } from "../../../overcutTrayectoria/engine/circuits";
 import balance from "../../data/balance/pack-world.json";
+import atlasRoutes from "../../data/atlasGrandPrixRoutes.json";
 import anchorBalance from "../../data/balance/historical-anchors.json";
 import { carFromRating } from "../car";
 import { ratingFromModel } from "../drivers/model";
@@ -95,6 +97,11 @@ export const packCalendar = ({ pack, reference }) => {
     (round[entry.teamId] = round[entry.teamId] || []).push(entry.driverId);
   });
   return pack.calendar.map((event) => {
+    // RF-WKD-02. Historical qualifying cuts varied by venue. A short field alone
+    // (withdrawals or DNS) says nothing about the available places on Sunday.
+    const results = pack.year < 1988 ? (pack.realResults || []).filter((row) => row.round === event.round) : [];
+    const gridLimit = results.some((row) => row.status === "DNQ" || row.status === "DNPQ")
+      ? Math.max(...results.map((row) => row.grid || 0)) : 0;
     const facts = byDate[event.date.slice(5)] || {};
     const name = facts.name || `${event.name} Grand Prix`;
     const profile = circuitProfile(name);
@@ -107,6 +114,7 @@ export const packCalendar = ({ pack, reference }) => {
     const fallbackLap = event.lengthKm ? Math.round((event.lengthKm / lerp(180, 215, clamp((pack.year - 1990) / 30, 0, 1))) * 3600 * 100) / 100 : 90;
     return {
       round: event.round,
+      ...(gridLimit ? { gridLimit } : {}),
       name,
       country: event.country || profile.country,
       date: event.date,
@@ -124,6 +132,9 @@ export const packCalendar = ({ pack, reference }) => {
       location: event.place || facts.location || null,
       packCircuitId: event.circuitId,
       layoutId: event.layoutId,
+      // Only the exact historic layout can use the surveyed path. Keep the
+      // official distance, reference lap and date of this Grand Prix.
+      ...atlasRoutes[event.layoutId],
       lengthKm: event.lengthKm,
       // f1db's circuit type (RACE, ROAD, STREET): the real pass targets are kept by it (driver-attributes.json measured).
       circuitType: event.circuitType || null,
@@ -448,8 +459,17 @@ export const buildPackWorld = ({ pack, bootstrap, reference: rawReference, seed 
     anchors: anchorsFromPack(pack),
     pack: { year, schemaVersion: pack.schemaVersion, packVersion: pack.packVersion, ratings: pack.ratings.method, balance: balance.version },
   };
-  if (bootstrap?.driverProfiles) addMarketPool({ world, bootstrap, reference, year, seed });
+  // RF-STF-06: some historic entries had only one car. Fill administrative
+  // vacancies from this pack before opening the junior pool. Never call a
+  // future debutant or retired veteran just to pad a one-car programme.
   fillEmptySeats(world, year);
+  const vacancies = Object.values(teams).reduce((n, team) => n + Math.max(0, 2 - team.drivers.length), 0);
+  if (vacancies) {
+    const stream = substream("pack-cover", year);
+    for (let i = 0; i < vacancies; i++) inventDriver(world, year, stream);
+    fillEmptySeats(world, year);
+  }
+  if (bootstrap?.driverProfiles) addMarketPool({ world, bootstrap, reference, year, seed });
   return world;
 };
 

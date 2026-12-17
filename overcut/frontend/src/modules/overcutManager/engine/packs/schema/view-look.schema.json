@@ -1103,13 +1103,14 @@
         "retired": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["$comment", "status", "rollSec", "rollM", "parkM", "hideAfterSec"],
+          "required": ["$comment", "status", "rollSec", "rollM", "parkM", "blockedSec", "hideAfterSec"],
           "properties": {
             "$comment": { "type": "string" },
             "status": { "$ref": "#/definitions/status" },
             "rollSec": { "$ref": "#/definitions/positive" },
             "rollM": { "$ref": "#/definitions/nonNegative" },
             "parkM": { "$ref": "#/definitions/nonNegative" },
+            "blockedSec": { "$ref": "#/definitions/positive" },
             "hideAfterSec": { "$ref": "#/definitions/positive" }
           }
         },

@@ -27,7 +27,7 @@
     "bentLossSec": 0.6,
     "breakPerLap": 0.01,
     "limpShare": 0.45,
-    "limpMaxSec": 15,
+    "limpMaxSec": 10,
     "status": "pending",
     "source": "NV: diseño propio; frecuencia de rotura sin medir (f1db no separa la suspensión doblada)."
   },
