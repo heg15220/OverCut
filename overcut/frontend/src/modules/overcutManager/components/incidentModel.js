@@ -292,21 +292,18 @@ const eventMark = (event, carId) => {
 export const rowMarkOf = ({ carId, pose = null, out = false, fastest = false, events = [], tau = 0, map = null } = {}, hud = HUD) => {
   const spec = hud.incidents.marks;
   const found = new Map();
-  let investigation = false;
+  const investigations = new Set();
   (events || []).forEach((event) => {
     const at = event.at ?? 0;
     if (!Number.isFinite(at) || at > tau) return;
-    if (event.carId === carId) {
-      if (event.type === "investigation") investigation = true;
-      else if (event.type === "penalty" || event.type === "no-action") investigation = false;
-    }
+    updateInvestigations(investigations, carId, event);
     const kind = eventMark(event, carId);
     if (!kind) return;
     // A retirement keeps its cause for good; every other event holds for holdSec of race time.
     const lasting = event.type === "dnf";
     if (lasting || tau - at <= spec.holdSec) found.set(kind, { recent: !lasting });
   });
-  if (investigation) found.set("investigation", { recent: true });
+  if (investigations.size) found.set("investigation", { recent: true });
   if (out && !found.has("crash") && !found.has("failure")) found.set("retired", { recent: false });
   if (map) {
     const motionMark = MOTION_MARK[map.motion];
@@ -322,6 +319,14 @@ export const rowMarkOf = ({ carId, pose = null, out = false, fastest = false, ev
 
 /** The colour family of a mark: neg, warn, info, best or quiet (the words always go with it). */
 export const markTone = (kind) => ({ crash: "neg", failure: "neg", penalty: "neg", spin: "warn", off: "warn", limp: "warn", damage: "warn", contact: "warn", investigation: "warn", pit: "info", fastest: "best", retired: "quiet" })[kind] || "quiet";
+
+// Both parties remain under review, even when the ruling reverses their order.
+export function updateInvestigations(open, id, event) {
+  if (event.carId !== id && !(event.offence === "collision" && event.otherId === id)) return;
+  const key = event.caseId ?? event.offence ?? "legacy";
+  if (event.type === "investigation") open.add(key);
+  if (event.type === "penalty" || event.type === "no-action") open.delete(key);
+}
 
 /** The words of a mark (title and screen reader). */
 export const markWords = (kind) => INCIDENT.mark[kind]?.() ?? "";

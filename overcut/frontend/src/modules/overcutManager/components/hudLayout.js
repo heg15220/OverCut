@@ -36,9 +36,10 @@ const pct = (value, of) => (value / 100) * of;
  * `radio` - the team radio plate is up (hud.json broadcast); `flag` - race control's flag graphic is up
  * (FLAG-HUD, hud.json flagBanner.layout): top centre under the playback bar, between the tower and the conditions.
  */
-export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HUD.broadcast, flagSpec = HUD.flagBanner?.layout) => {
+export const hudZonesOf = ({ w, h: fullHeight }, state = {}, layout = LAYOUT, broadcast = HUD.broadcast, flagSpec = HUD.flagBanner?.layout) => {
   const min = layout.minViewportPx;
-  if (!(w >= min.w && h >= min.h)) return { zoned: false, w, h, rects: null };
+  if (!(w >= min.w && fullHeight >= min.h)) return { zoned: false, w, h: fullHeight, rects: null };
+  const h = fullHeight - (state.stripHeight || 0);
   const { cards = [], mid = false, towerRows = layout.blocks.tower.foldedRows, towerFlag = true, towerModes = true, feedOpen = layout.blocks.side.feedOpen, map = true } = state;
   const g = layout.gapPx;
   // HUD-R2: the blocks sit flush on the window's edges (edgePx, 0: a broadcast frame, not floating boxes); gapPx is

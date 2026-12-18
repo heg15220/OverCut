@@ -24,7 +24,7 @@
  */
 
 import React, { useEffect, useRef, useState } from "react";
-import { mixEffect, rulesOf, tyreSpec } from "../engine/race";
+import { mixEffect, nextPitPenalty, rulesOf, tyreSpec } from "../engine/race";
 import { lifePercent, tyresAt } from "./raceReadouts";
 import { DEFENCE_KEYS, RISK_KEYS } from "../engine/sim";
 import RACE_ERAS from "../data/balance/race-eras.json";
@@ -200,6 +200,26 @@ const PitClock = ({ clock }) => (
     )}
   </div>
 );
+
+/** RF-SIM-10, RF-CMD-02. A hold lasts until explicitly released for this case. */
+export function PenaltyControl({ car, paused, command }) {
+  const serving = car.penalties?.find(p => p.serving);
+  const p = serving || nextPitPenalty(car);
+  if (!p) return null;
+  const last = p.remaining === 1;
+  const label = serving ? t("En cumplimiento", "Serving") : paused ? t("Plazo en pausa", "Clock paused")
+    : last ? t("Entra ya o DSQ", "Pit now or DSQ") : t(`${p.remaining} vueltas`, `${p.remaining} laps`);
+  return <div className="oc-tia-order" data-urgent={!paused && !serving && last} data-hold={Boolean(p.hold)}>
+    <strong>TIA · {p.type === "driveThrough" ? "Drive-through" : `Stop & Go ${p.seconds} s`}</strong>
+    <span role="status">{p.hold && !serving && t("Aplazado · ", "On hold · ")}{label}</span>
+    {!serving && <button type="button" className="mn-btn mn-btn--sm"
+      title={p.hold ? t("Cumplir en la próxima entrada permitida", "Serve at next permitted entry")
+        : t("Seguir en pista hasta que ordenes entrar. El plazo sigue corriendo.", "Stay out until you order entry. The deadline still applies.")}
+      onClick={() => command("setPenaltyHold", car.id, p.caseId, !p.hold)}>
+      {p.hold ? t("Cumplir", "Serve") : t("Aplazar", "Hold")}
+    </button>}
+  </div>;
+}
 
 export default function DriverCard({
   car, row, state, commands, command, steps, supports = null, pitThisLap, focused, onFocus, onPitDialog, flag = null, vscDelta = null, clock = 0, zone, fold = null,
@@ -639,7 +659,7 @@ export default function DriverCard({
           </div>
         )}
         <div className="dc-ident">
-          <span className="lv-card__pos">{position}</span>
+          <span className="lv-card__pos">{car.retireReason === "disqualified" ? "DSQ" : position}</span>
           <CarDamageMap map={damageMap || CLEAN_MAP} size={14} mini />
           <span className="lv-card__name">
             {car.name}
@@ -714,7 +734,9 @@ export default function DriverCard({
             </div>
           )}
           <div className="lv-box dc-pit">
-            {car.pitRequest ? (
+            {car.penalties?.some(p => p.serving) || nextPitPenalty(car) ? (
+              <PenaltyControl car={car} paused={Boolean(state.safetyCar)} command={command} />
+            ) : car.pitRequest ? (
               <button type="button" className="mn-btn mn-btn--sm lv-box__called" onClick={() => {
                 command("cancelPit", car.id);
                 if (onSaid) onSaid({ carId: car.id, kind: "cancel", value: null });

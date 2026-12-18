@@ -394,6 +394,6 @@
 .lv.is-zoned > .lv-cards > .lv-card[data-zone="card0"],
 .lv.is-zoned > .lv-cards > .lv-card[data-zone="card1"] {
   top: auto;
-  bottom: var(--z-gap);
+  bottom: calc(var(--z-gap) + var(--strip, 0px));
   height: auto;
 }

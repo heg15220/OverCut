@@ -158,6 +158,9 @@ import { onboardHidden, useOnboardHud } from "./onboardHud";
 import "./styles/hudR2.css";
 import "./styles/liveInstruments.css";
 import "./styles/raceControls.css";
+import { RaceBreak, useRaceBreak } from "./RaceBreak";
+import RaceDock from "./RaceDock";
+import "./styles/raceViewport.css";
 
 // three.js is only fetched when a race is watched in 3D, so the rest of OverCut stays light.
 import CircuitLoading, { CircuitScene, useCircuitView } from "./CircuitLoading";
@@ -178,6 +181,7 @@ const code = (name = "") => {
 
 /** Events the feed shows: everything at the front, everything about you, every race-control call. */
 const worthTelling = (event, carsById, positions) => {
+  if (event.tia) return true;
   if (["sc", "vsc", "sc-in", "rain", "drying", "flag", "lead", "yellow", "red", "restart"].includes(event.type)) return true;
   const car = carsById[event.carId];
   const other = carsById[event.otherId];
@@ -224,6 +228,7 @@ const QUICK_COMMANDS = {
   setBoost,
   // RF-CMD-01: a part of a player's car back to its automatic engineer (race.js setAuto).
   setAuto: RACE.setAuto,
+  setPenaltyHold: RACE.setPenaltyHold,
   requestPit,
   cancelPit,
   delayStop,
@@ -423,7 +428,7 @@ export default function LiveRace({ state, args, onFinished, title }) {
 
 function LiveQuickRace({ state, onFinished, title }) {
   const source = useMemo(() => quickSource(state), [state]);
-  return <RaceView source={source} onFinished={onFinished} title={title} />;
+  return <RaceView source={source} onFinished={onFinished} title={title} sprint={state.sprint} />;
 }
 
 /** RF-WKD-02 live: the step race built and run in the race worker from the career's arguments. */
@@ -484,10 +489,10 @@ function LiveStepRace({ args, onFinished, title }) {
   }, [args]);
   if (error) return <div className="lv-loading">{t(`Error del motor de carrera: ${error}`, `Race engine error: ${error}`)}</div>;
   if (!source) return <CircuitLoading phase="engine" race={args.race} year={args.year} session={title || t("Carrera", "Race")} />;
-  return <RaceView source={source} onFinished={onFinished} title={title} />;
+  return <RaceView source={source} onFinished={onFinished} title={title} sprint={args.sprint} />;
 }
 
-function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
+function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) {
   const { career } = useManager();
   // HUD-R: window.__ocHud for the browser checks of the incident states (development only; hudPreview.js).
   useEffect(() => installHudPreview(), []);
@@ -573,7 +578,9 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   );
   // VIEW-01: the shell (zones, immersive) and what the viewer has folded.
   const rootRef = useRef(null);
-  const shell = useHudShell(rootRef);
+  const shell = useHudShell(rootRef, { compactLive: true });
+  const [panel, setPanel] = useState(null);
+  const compact = shell.immersive && !shell.canZone;
   const [cardFolds, setCardFolds] = useState({});
   const [towerOpen, setTowerOpen] = useState(false);
   const [feedOpen, setFeedOpen] = useState(HUD.layout.blocks.side.feedOpen);
@@ -609,6 +616,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   if (!bannerQueue.current) bannerQueue.current = createBannerQueue();
   const replayClock = useRef(0);
   const [replay, setReplay] = useState(null);
+  const drawer = compact && !replay ? panel : null;
   const replayRef = useRef(null);
   replayRef.current = replay;
   // GS-01: the continuity guard over every pose the view draws (live-view.json continuity), and a skip
@@ -1139,7 +1147,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const towerOrder = rows.map((row) => ({ id: row.car.id, out: Boolean(row.out || row.pose.gone) }));
 
   // tower-modes (HUD-2): what each mode shows, read from the lap history up to the clock.
-  const timedEvents = visibleEvents.map((event) => ({
+  // Building every driver's timing marks scans the race log. Defer that work
+  // on phones until the tower is opened, while the race clock keeps sampling.
+  const showTower = !compact || drawer === "tower";
+  const timedEvents = !showTower ? [] : visibleEvents.map((event) => ({
     type: event.type,
     carId: event.carId,
     // INC-6: a car-to-car impact names the other car `other` (§3.2): the other car gets its contact mark too.
@@ -1163,8 +1174,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // VIEW-16 (HUD-C2): in a step race the sector times are the view's own timing of the engine's trace.
   const ownSectorBest = (car) => (liveSectors ? sectorClockBest(sectorClocks.current.get(car.id)) : ownBestSectors(car));
   const sectorsOf = (car) => (liveSectors ? sectorClockSectors(sectorClocks.current.get(car.id)) : lapSectorsOf(car, tau.current));
-  const raceBestSectors = towerMode === "sectors" ? current.cars.map(ownSectorBest).reduce((best, own) => best.map((value, index) => Math.min(value, own[index])), [Infinity, Infinity, Infinity]) : null;
-  const towerRows = rows.map((row, index) => {
+  const raceBestSectors = showTower && towerMode === "sectors" ? current.cars.map(ownSectorBest).reduce((best, own) => best.map((value, index) => Math.min(value, own[index])), [Infinity, Infinity, Infinity]) : null;
+  const towerRows = !showTower ? [] : rows.map((row, index) => {
     const relative = relatives[index];
     const { pose } = row;
     // INC-6: the car at the clock of the pictures (the trail's §3.1 motion, smoke, limp and `dm`), then the dev preview over it.
@@ -1172,7 +1183,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     const tyre = tyresAt(car, pose, towerRules);
     const out = row.out;
     let value;
-    if (out) value = STATUS[car.retireReason] ? STATUS[car.retireReason]() : t("Ab", "Out");
+    if (out) value = car.retireReason === "disqualified" ? "DSQ" : STATUS[car.retireReason] ? STATUS[car.retireReason]() : t("Ab", "Out");
     else if (pose.inPit) value = t("En boxes", "In pit");
     else if (towerMode === "tyres") value = <Tyre compound={tyre.compound} age={Math.floor(tyre.age)} size={18} />;
     else if (towerMode === "tyresPct") {
@@ -1239,7 +1250,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       !responses.some((r) => r.carId === msg.carId && r.at === msg.at && ["out", "impact"].includes(r.topic)));
   const teamRadio = worded([...teamCalls(current.radio, responses, source.radioTime), ...incidents, ...responses], career, names)
     .sort((a, b) => source.radioTime(a) - source.radioTime(b));
-  const feedEntries = feedOpen || !shell.canZone || shell.box.h < HUD.layout.minViewportPx.h || shell.box.w < HUD.layout.minViewportPx.w ? [
+  const feedEntries = (compact ? drawer === "radio" : feedOpen || !shell.canZone || shell.box.h < HUD.layout.minViewportPx.h || shell.box.w < HUD.layout.minViewportPx.w) ? [
     ...chatOrders.current.filter((entry) => entry.at <= tau.current),
     ...teamRadio
       .filter((message) => (!message.carId || byId[message.carId]?.isUser) && source.radioTime(message) <= tau.current)
@@ -1254,7 +1265,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       at: event.at ?? source.eventTime(event, leaderId),
       lap: event.lap,
       kind: "race",
-      alert: ALERTS.includes(event.type) || Boolean(byId[event.carId]?.isUser),
+      alert: Boolean(event.tia) || ALERTS.includes(event.type) || Boolean(byId[event.carId]?.isUser),
       text: commentary(event, names, current.track),
     })),
   ]
@@ -1341,7 +1352,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const replayDrivers = useRadioDetails(source);
   const onBannerReplay = clip
     ? (shown) => {
-        const trigger = BANNER_REPLAY[shown.kind] || shown.kind;
+        const trigger = clip.type === "pass" ? "pass" : BANNER_REPLAY[shown.kind] || shown.kind;
         const config = trigger === "incident" || trigger === "contact" ? INCIDENT_REPLAY : REPLAY;
         const plan = planReplay({ trigger, event: clip, at: clip.at }, clip, { year: current.year, seed: current.seed ?? 0, config });
         if (!plan) return;
@@ -1413,7 +1424,14 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     radio: Boolean(radioOn) && !feedOpen,
     flag: Boolean(flagBanner),
   };
-  const zones = shell.canZone ? hudZonesOf(shell.box, zoneState) : { zoned: false };
+  const spot = useRaceBreak({
+    lap: displayLap, laps: current.laps, fraction: leaderProgress - Math.floor(leaderProgress),
+    green: flag.kind === "green", sprint: sprint || current.sprint,
+    blocked: !source.steps || !playing || auto.held || !!replay || !!pitCar || pitEntries.length > 0 ||
+      sceneView.loading || leaderFinished || over || !hudLive,
+  });
+  const stripHeight = spot.active ? (shell.box.h < 500 ? 48 : shell.box.h < 700 ? 60 : 78) : 0;
+  const zones = shell.canZone ? hudZonesOf(shell.box, { ...zoneState, stripHeight }) : { zoned: false };
   const zoned = Boolean(zones.zoned);
   const clockMode = clockModeOf({ replay: Boolean(replay) });
 
@@ -1423,12 +1441,14 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const orderIcons = { free: IconBattle, hold: IconLock, swap: IconShuffle };
 
   return (
-    <ImmersiveHost active={shell.immersive} portal={shell.canZone}>
+    <ImmersiveHost active={shell.immersive} portal={shell.canImmerse}>
     <div
       ref={rootRef}
       data-loading-3d={sceneView.loading ? "" : undefined}
       className={`lv lv--race${in3D ? " is-3d" : ""}${replay ? " is-replay" : ""}${zoned ? " is-zoned" : ""}${shell.immersive ? " is-immersive" : ""}`}
-      style={{ ...zoneStyleOf(zones), "--hud-fade": String(Math.round(hudFade * 1000) / 1000) }}
+      style={{ ...zoneStyleOf(zones), "--hud-fade": String(Math.round(hudFade * 1000) / 1000), "--strip": stripHeight + "px" }}
+      data-pocket={compact ? drawer || "track" : undefined}
+      data-break={spot.active?.id}
       data-engine={source.kind}
       data-onboard={showBand ? "instruments" : hideInstruments ? "clean" : undefined}
       data-start={startNow.phase}
@@ -1440,6 +1460,11 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       data-continuity={continuity.stats.corrected}
       data-testid="live-race"
     >
+      {compact && !replay && (
+        <RaceDock panel={drawer} setPanel={setPanel} drivers={userCars} rows={rowOf} code={code}
+          lap={displayLap} laps={current.laps} flag={flag} orders={zoneState.mid}
+          radio={radioOn && radioLine(career, radioOn.message, names)} />
+      )}
       <StatusStrip flag={flag} clock={clock} airTemp={conditions.airC} rainChance={rainChance ?? current.weather.forecast ?? 0} rainRate={frameWeather?.rainRate} cloud={frameWeather?.radar?.cloud} change={change} trackTemp={trackTemp} wetness={wetness} waterMm={conditions.waterMm} rubber={conditions.rubber} rubberBand={conditions.rubberLevel ?? null} notes={[current.year, ...eraNotes].join(" · ")} raceControl={raceControlNow} />
       {frameWeather?.radar && <WeatherRadar radar={frameWeather.radar} surface={frameWeather.surface} circuit={circuit} />}
 
@@ -1538,6 +1563,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
             onSeek={(seconds) => { replayClock.current = replay.plan.stingSec + Math.max(0, Math.min(replay.plan.contentSec - 0.001, seconds)); }}
           />
         )}
+        {spot.active && <RaceBreak key={spot.active.id} slot={spot.active} close={spot.close} circuit={circuit} race={current.race} lap={displayLap} laps={current.laps} />}
         {battleOn && (
           <div className="lv-chip lv-chip--battle" key={battleKey}>
             <BattleGraphic
@@ -1589,7 +1615,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         </div>
       )}
 
-      <TimingTower
+      {showTower && <TimingTower
         label={t("Torre de tiempos", "Timing tower")}
         title={title}
         subtitle={
@@ -1599,12 +1625,12 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         }
         modes={{ value: towerMode, onChange: setTowerMode, options: towerModes.map((value) => ({ value, label: towerModeName(value) })) }}
         rows={towerRows}
-        onPick={setFocusId}
+        onPick={(id) => { setFocusId(id); if (compact) setPanel(null); }}
         flag={flag}
-        fold={zoned ? { open: towerOpen, onToggle: setTowerOpen, rows: HUD.layout.blocks.tower.foldedRows } : null}
+        fold={zoned || compact ? { open: towerOpen, onToggle: setTowerOpen, rows: HUD.layout.blocks.tower.foldedRows } : null}
         countdown={countdown}
         lap={{ now: displayLap, of: current.laps }}
-      />
+      />}
 
       <section className="lv-cards" aria-label={t("Órdenes", "Orders")}>
         {userCars.map((car, index) => (
@@ -1691,8 +1717,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
             </button>
           </span>
         )}
-        {cameraMode !== "map" && <HudMiniMap circuit={circuit} cars={stageCars} focusId={tvSubjectId} rules={raceRules} box={shell.box} zoned={zoned} label={t("Minimapa", "Mini map")} />}
-        {!zoned && !replay && <RadioChat entries={feedEntries} details={replayDrivers} />}
+        {!compact && cameraMode !== "map" && <HudMiniMap circuit={circuit} cars={stageCars} focusId={tvSubjectId} rules={raceRules} box={shell.box} zoned={zoned} label={t("Minimapa", "Mini map")} />}
+        {!zoned && !replay && (!compact || drawer === "radio") && <RadioChat entries={feedEntries} details={replayDrivers} onClose={compact ? () => setPanel(null) : undefined} />}
       </aside>
 
       <PlaybackBar

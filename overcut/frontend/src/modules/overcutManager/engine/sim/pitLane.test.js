@@ -749,7 +749,11 @@ describe("PIT-C1 · GS-15 the estimate is the stopwatch (RF-SIM-12, RF-CMD-02, R
       keys.forEach((i) => {
         if (sim.inPit[i] !== 0 && lane.prof[i]) {
           const tStop = lane.prof[i].tStop;
-          before[i] = { end: lane.enteredAt[i] + lane.prof[i].T + (tStop >= 0 ? lane.stopFor[i] : 0) + sim.side.exitWait[i], stopFor: lane.stopFor[i], entered: lane.enteredAt[i] };
+          // RF-SIM-10/12. Atlas stretches the driving clock when blocked. Queue
+          // time already included in stopFor must not be added a second time.
+          const flow = lane.prof[i].flow;
+          const transit = flow ? flow.delay - lane.queue[i] : 0;
+          before[i] = { end: lane.enteredAt[i] + lane.prof[i].T + (tStop >= 0 ? lane.stopFor[i] : 0) + sim.side.exitWait[i] + transit, stopFor: lane.stopFor[i], entered: lane.enteredAt[i] };
         }
       });
       const wasIn = rec.step();

@@ -67,6 +67,7 @@ import {
 } from "./weather";
 import { circuitFor } from "./venue";
 import { boostEffectOf, boostLevelsFor } from "./turboBoost";
+import { reviewCase, reviewDelay } from "./tia";
 import { WET_CONTROL, commandsFor, drsControlEvent, drsOpen, drsStatus, penaltyFor, pitLaneSpeedFor, raceBalance as BALANCE, rulesFor, wetDrsClosed } from "./rules";
 import { boxQueue, circuitIdOf, pitLaneFor, previewPit, scTrainSpacingSec } from "./sim/pitLane";
 import { expectedStationary, planStop } from "./sim/pitStop";
@@ -1150,6 +1151,7 @@ export const applyGridPenalties = (grid, penalties = {}, rules, events = []) => 
 /** The cars in race order: most laps first, then least elapsed time. */
 export const runningOrder = (state) =>
   [...state.cars].sort((a, b) => {
+    if ((a.retireReason === "disqualified") !== (b.retireReason === "disqualified")) return a.retireReason === "disqualified" ? 1 : -1;
     const running = (car) => (car.status === "running" || car.status === "finished" ? 1 : 0);
     if (running(a) !== running(b)) return running(b) - running(a);
     if (running(a) === 0) return (b.retiredLap ?? 0) - (a.retiredLap ?? 0);
@@ -1896,13 +1898,13 @@ export const judgeTrackLimits = (state, car, corner, { lap = state.lap, raceLap 
   if (deleted) car.lapDeleted = true;
   pushEvent(state, { type: "track-limits", carId: car.id, corner: corner ?? null, strike, deleted }, lap);
   if (procedure.race.blackWhiteAt && strike === procedure.race.blackWhiteAt) {
-    pushEvent(state, { type: "black-white", carId: car.id, offence: "trackLimits" }, lap);
+    pushEvent(state, { type: "black-white", carId: car.id, offence: "trackLimits", tia: true, strike, corner }, lap);
     if (car.isUser) pushRadio(state, car, "track-limits", { strike }, lap, TRACK_LIMITS.radioCooldownLaps);
   }
   const step = procedure.race.penalties.find((row) => row.at === strike);
   if (!step) return;
   const type = rules.raceControl.penaltyTypes.includes(step.type) ? step.type : penaltyFor(rules, "trackLimits");
-  if (type) givePenalty(state, car, "trackLimits", type, raceLap);
+  if (type) givePenalty(state, car, "trackLimits", type, raceLap, { tia: true, strike, corner, finding: "limits" });
 };
 
 /**
@@ -1985,7 +1987,7 @@ export const jumpStartChecks = (state, cars, lap = state.lap) => {
   const control = controlStream(state);
   const jump = BALANCE.penalties.offences.jumpStart;
   cars.forEach((car) => {
-    if (control.chance(jump.chancePerCar)) investigate(state, car, "jumpStart", null, lap);
+    if (control.chance(jump.chancePerCar)) investigate(state, car, "jumpStart", null, lap, { source: "simulation" });
   });
 };
 
@@ -2223,11 +2225,12 @@ export const stepLap = (state) => {
   const running = before.filter((car) => car.status === "running");
 
   // ---- penalties served in the pit lane: drive-through and stop-go (RF-SIM-10)
-  running.forEach((car) => servePitPenalty(state, car, rules, sc));
+  running.forEach((car) => servePitPenalty(state, car, sc));
 
   // ---- pit stops at the end of the lap
   const boxByTeam = {};
   running.forEach((car) => {
+    if (car.pit?.penalty) return;
     // SIM-5 (era-defaults.json scPitClosed): no stop on the lap the safety car came out in the eras that closed the lane.
     if (pitClosedFor(state, car, rules, lap)) return;
     const decision = pitDecision(state, car, wetness, stream);
@@ -2269,8 +2272,13 @@ export const stepLap = (state) => {
   resolveTraffic(state, running, beforeIndex, stream, wetness);
   blueFlags(state, running, baseLap);
 
-  // ---- red flag: a heavy crash this lap, or rain no car can race in (RF-SIM-10)
   rainRedFlagCheck(state, wetness, lap);
+  // Count this line before announcing new decisions at it. Crossings under
+  // a suspension or neutralisation never use up a driver's allowance.
+  if (!sc && !state.safetyCar && !state.pendingRed) {
+    running.forEach(car => { if (!car.pit) penaltyCrossing(state, car, lap); });
+  }
+  // ---- red flag: a heavy crash this lap, or rain no car can race in (RF-SIM-10)
   if (state.pendingRed) {
     redFlag(state, running.filter((car) => car.status === "running"), state.pendingRed, wetness, lapStart);
     state.pendingRed = null;
@@ -2357,42 +2365,52 @@ export const waveYellow = (state, corner, carId, lap = state.lap) => {
  * `penaltyTypes`). `otherId` is the other car in a collision. `lap` is the race's lap
  * the stewards count from (the step simulator passes the leader's).
  */
-export const investigate = (state, car, offence, otherId = null, lap = state.lap) => {
-  const control = controlStream(state);
-  const [from, to] = BALANCE.penalties.decisionLaps;
+export const investigate = (state, car, offence, otherId = null, lap = state.lap, cause = null) => {
   if (!state.investigations) state.investigations = [];
-  state.investigations.push({ carId: car.id, offence, lap, decideLap: lap + control.int(from, to), otherId });
-  pushEvent(state, { type: "investigation", carId: car.id, otherId, offence }, lap);
+  lap = Math.min(lap, state.laps ?? lap);
+  const caseId = (state.tiaSerial || 0) + 1;
+  state.tiaSerial = caseId;
+  const decideLap = Math.min(state.laps ?? Infinity, lap + reviewDelay(offence, cause));
+  const dossier = { tia: true, caseId, carId: car.id, otherId, offence, incidentLap: lap,
+    corner: cause?.corner ?? null, cause: cause ? { ...cause } : null };
+  state.investigations.push({ ...dossier, lap, decideLap });
+  pushEvent(state, { type: "investigation", ...dossier }, lap);
 };
 
-/** RF-SIM-10: a contact in a fight - the stewards may look at the attacker (race-control stream). */
-export const collisionInvestigation = (state, car, otherId, lap = state.lap) => {
-  const collision = BALANCE.penalties.offences.collision;
-  if (car.status === "running" && controlStream(state).chance(collision.investigate)) investigate(state, car, "collision", otherId, lap);
+/** RF-SIM-10: one case per confirmed impact, never one per damage recipient. */
+export const collisionInvestigation = (state, car, otherId, lap = state.lap, cause = null) => {
+  if (otherId == null || car.id === otherId || !cause?.contact) return;
+  investigate(state, car, "collision", otherId, lap, cause);
 };
 
 /** RF-SIM-10: the stewards decide every investigation due by race lap `lap`, with the era's penalties only. */
-export const decideInvestigations = (state, rules, lap = state.lap) => {
+export const decideInvestigations = (state, rules, lap = state.lap, final = false) => {
   if (!state.investigations?.length) return;
-  const control = controlStream(state);
-  const due = state.investigations.filter((item) => item.decideLap <= lap);
-  state.investigations = state.investigations.filter((item) => item.decideLap > lap);
+  const due = state.investigations.filter(item => final || item.decideLap <= lap);
+  state.investigations = state.investigations.filter(item => !final && item.decideLap > lap);
   due.forEach((item) => {
-    const car = state.cars.find((entry) => entry.id === item.carId);
-    if (!car || car.status !== "running") return;
     const spec = BALANCE.penalties.offences[item.offence];
-    const guilty = spec.guilty === undefined || control.chance(spec.guilty);
-    const type = guilty ? penaltyFor(rules, item.offence) : null;
-    if (!type) {
-      pushEvent(state, { type: "no-action", carId: car.id, offence: item.offence }, lap);
+    const ruling = reviewCase(item, rules, spec);
+    const carId = ruling.defender ? item.otherId : item.carId;
+    const otherId = ruling.defender ? item.carId : item.otherId;
+    const car = state.cars.find(entry => entry.id === carId);
+    const carry = car?.status === "retired" && car.retireReason !== "disqualified" && canCarryPenalty(rules.year) &&
+      Number.isFinite(simBalance.penalties.retiredToGrid.places[ruling.type]);
+    const eligible = car && (car.status === "running" || car.status === "finished" || carry);
+    const report = { tia: true, caseId: item.caseId, incidentLap: item.lap, otherId,
+      corner: item.corner, cause: item.cause, finding: ruling.reason, mitigated: ruling.mitigated,
+      scores: ruling.scores, atFlag: final };
+    if (!ruling.type || !eligible) {
+      if (ruling.type && !eligible) report.finding = "retired";
+      pushEvent(state, { type: "no-action", carId, offence: item.offence, ...report }, lap);
       return;
     }
-    givePenalty(state, car, item.offence, type, lap);
+    givePenalty(state, car, item.offence, ruling.type, lap, report);
   });
 };
 
 /** Book a penalty on a car (RF-SIM-10): pit-lane penalties wait for the box, time penalties for the next stop or the flag. */
-const givePenalty = (state, car, offence, type, lap = state.lap) => {
+const givePenalty = (state, car, offence, type, lap = state.lap, report = {}) => {
   const seconds = BALANCE.penalties.seconds;
   const penalty = { type, offence, lap, served: false };
   if (type === "time5" || type === "time10") {
@@ -2405,35 +2423,99 @@ const givePenalty = (state, car, offence, type, lap = state.lap) => {
   } else {
     penalty.kind = "pit";
     penalty.seconds = type === "stopGo" ? seconds.stopGo : 0;
-    penalty.dueLap = lap + BALANCE.penalties.serveWithinLaps;
+    penalty.caseId = report.caseId;
+    if (report.atFlag || state.laps - lap < stateRules(state).raceControl.pitConversionLaps) {
+      penalty.convertSeconds = BALANCE.penalties.unserved[type];
+    } else {
+      penalty.remaining = BALANCE.penalties.serveWithinLaps;
+    }
   }
   if (!car.penalties) car.penalties = [];
   car.penalties.push(penalty);
-  pushEvent(state, { type: "penalty", carId: car.id, offence, penalty: type, seconds: penalty.seconds }, lap);
+  pushEvent(state, { type: "penalty", carId: car.id, offence, penalty: type, seconds: penalty.seconds,
+    ...(penalty.convertSeconds ? { convertSeconds: penalty.convertSeconds } : {}), ...report }, lap);
+  if (penalty.kind === "pit" && car.status === "running") penaltyRadio(state, car, penalty, lap);
 };
 
-/**
- * RF-SIM-10: the drive-through or stop-go a car must serve on lap `lap`, if any: given
- * on an earlier lap, never behind the safety car, never on the last lap.
- */
-export const duePitPenalty = (state, car, sc = state.safetyCar, lap = state.lap) => {
-  if (sc || !car.penalties?.length) return null;
-  const penalty = car.penalties.find((item) => item.kind === "pit" && !item.served && item.lap < lap);
-  if (!penalty || lap >= state.laps) return null;
-  return penalty;
+const outstanding = p => p.kind === "pit" && !p.served && !p.convertSeconds && !p.serving && !p.expired;
+export const nextPitPenalty = car => car.penalties?.find(outstanding);
+
+function penaltyRadio(state, car, p, lap, kind = "tia-pit") {
+  if (!car.isUser || !state.radio) return;
+  pushRadio(state, car, kind, { penalty: p.type, remaining: p.remaining, convertSeconds: p.convertSeconds,
+    paused: Boolean(state.safetyCar || state._sim?.red), hold: Boolean(p.hold), caseId: p.caseId }, lap, 0);
+}
+
+/** RF-CMD-02. Hold only the selected case, never the next one after a delayed command. */
+export const setPenaltyHold = (state, carId, caseId, hold) => {
+  const car = state.cars.find(c => c.id === carId);
+  if (!car?.isUser || car.status !== "running" || state.finished || typeof hold !== "boolean") return state;
+  const p = nextPitPenalty(car);
+  if (!p || p.caseId !== caseId || Boolean(p.hold) === hold) return state;
+  p.hold = hold;
+  penaltyRadio(state, car, p, state._sim?.leaderLap ?? state.lap);
+  return state;
+};
+
+/** RF-SIM-10. Each driver may cross the control line twice on track. The
+ * third eligible crossing triggers TIA's black flag, not a mechanical DNF. */
+export const penaltyCrossing = (state, car, lap) => {
+  if (!car.penalties?.length || car.status !== "running" || state.safetyCar || state._sim?.red) return false;
+  for (const p of car.penalties) {
+    if (!outstanding(p) || p.lastCrossing >= lap) continue;
+    p.lastCrossing = lap;
+    p.remaining = (p.remaining ?? BALANCE.penalties.serveWithinLaps) - 1;
+    const notice = { tia: true, carId: car.id, penalty: p.type, sanctionId: p.caseId, remaining: p.remaining };
+    if (p.remaining > 0) {
+      pushEvent(state, { ...notice, type: "penalty-warning" }, lap);
+      penaltyRadio(state, car, p, lap);
+      continue;
+    }
+    p.expired = true;
+    car.status = "retired";
+    car.retireReason = "disqualified";
+    car.retiredLap = lap;
+    car.retireShare = 1;
+    car.pitRequest = null;
+    car.bestLap = null;
+    if (state.fastestLap?.carId === car.id) {
+      state.fastestLap = null;
+      for (const candidate of state.cars) {
+        if (!Number.isFinite(candidate.bestLap) || candidate.bestLap >= (state.fastestLap?.time ?? Infinity)) continue;
+        const best = candidate.history?.find(h => Math.abs(h.end - h.start - candidate.bestLap) < 1e-6);
+        state.fastestLap = { carId: candidate.id, time: candidate.bestLap, lap: best?.lap ?? candidate.lastLapRaced };
+      }
+    }
+    pushEvent(state, { ...notice, type: "black-flag", finding: "expired" }, lap);
+    penaltyRadio(state, car, p, lap, "tia-dsq");
+    return true;
+  }
+  return false;
+};
+
+export const duePitPenalty = (state, car, sc = state.safetyCar) => {
+  if (sc || state.safetyCar || state._sim?.red || car.status !== "running") return null;
+  const penalty = nextPitPenalty(car);
+  return penalty && !penalty.hold ? penalty : null;
 };
 
 /** Mark a pit-lane penalty served (`loss` = the seconds it cost) with its event. */
 export const markPenaltyServed = (state, car, penalty, loss, lap = state.lap) => {
+  if (penalty.served) return;
+  delete penalty.serving;
   penalty.served = true;
-  pushEvent(state, { type: "penalty-served", carId: car.id, penalty: penalty.type, seconds: Math.round(loss * 10) / 10 }, lap);
+  pushEvent(state, { type: "penalty-served", tia: true, sanctionId: penalty.caseId, carId: car.id, penalty: penalty.type, seconds: Math.round(loss * 10) / 10 }, lap);
+  penaltyRadio(state, car, penalty, lap, "tia-served");
 };
 
-/** A drive-through or stop-go is served the lap after it is given, never behind the safety car. */
-const servePitPenalty = (state, car, rules, sc) => {
+/** A sanction takes a separate transit, even if a tyre stop was planned. */
+const servePitPenalty = (state, car, sc) => {
   const penalty = duePitPenalty(state, car, sc);
   if (!penalty) return;
-  const loss = pitLaneLoss(state, null, { through: penalty.type !== "stopGo" }) + penalty.seconds;
+  const lane = pitLaneLoss(state, null, { through: penalty.type !== "stopGo" });
+  const loss = lane + penalty.seconds;
+  car.pit = { lane, stationary: penalty.seconds, penalty: penalty.type };
+  if (car.plan.stops.includes(state.lap)) delayStop(state, car.id);
   car.lapTime += loss;
   markPenaltyServed(state, car, penalty, loss);
 };
@@ -2445,8 +2527,8 @@ const pitLaneOffences = (state, car, stacked, lap = state.lap) => {
   const control = controlStream(state);
   const { pitSpeeding, unsafeRelease } = BALANCE.penalties.offences;
   const year = stateRules(state).year;
-  if (year >= pitSpeeding.from && control.chance(pitSpeeding.chancePerStop)) investigate(state, car, "pitSpeeding", null, lap);
-  else if (year >= unsafeRelease.from && control.chance(stacked ? unsafeRelease.chanceStacked : unsafeRelease.chancePerStop)) investigate(state, car, "unsafeRelease", null, lap);
+  if (year >= pitSpeeding.from && control.chance(pitSpeeding.chancePerStop)) investigate(state, car, "pitSpeeding", null, lap, { source: "simulation" });
+  else if (year >= unsafeRelease.from && control.chance(stacked ? unsafeRelease.chanceStacked : unsafeRelease.chancePerStop)) investigate(state, car, "unsafeRelease", null, lap, { source: "simulation" });
 };
 
 /**
@@ -3152,8 +3234,8 @@ const resolveTraffic = (state, running, beforeIndex, stream, wetness) => {
         const outcome = contactOutcome(stream);
         if (outcome.kind === "retire") retire(state, victim, "collision", { corner });
         else victim.time += applyContact(state, victim, outcome, { otherId: victim === car ? ahead.id : car.id, corner, stream });
-        // The stewards look at the move: the attacker is the one under investigation (RF-SIM-10).
-        collisionInvestigation(state, car, ahead.id);
+        // The lap model knows that they touched, not whose line caused it.
+        collisionInvestigation(state, car, ahead.id, state.lap, { contact: true, corner, source: "lap" });
       } else {
         ahead.time = Math.max(ahead.time, car.time + 0.15);
         pushEvent(state, {
@@ -3238,9 +3320,8 @@ export const radioFor = (state, car, wetness, lap = state.lap) => {
   if (rules.energy.overtakeMode && car.battery !== null && car.gapAhead !== null && car.gapAhead < rules.energy.balance.overtakeGap && car.ersMode !== "overtake") {
     pushRadio(state, car, "overtake", {}, lap);
   }
-  if (car.penalties?.some((penalty) => !penalty.served && penalty.kind === "pit")) pushRadio(state, car, "penalty", {}, lap);
   const nextStop = car.plan.stops.find((stop) => stop > lap);
-  if (nextStop && nextStop - lap === 1 && !isWetTyre(car.compound)) pushRadio(state, car, "box-plan", { compound: nextPlannedCompound(car, rules) }, lap);
+  if (nextStop && nextStop - lap === 1 && !isWetTyre(car.compound) && !nextPitPenalty(car)) pushRadio(state, car, "box-plan", { compound: nextPlannedCompound(car, rules) }, lap);
 };
 
 /**
@@ -3249,6 +3330,7 @@ export const radioFor = (state, car, wetness, lap = state.lap) => {
  */
 export const finishRace = (state) => {
   const rules = stateRules(state);
+  decideInvestigations(state, rules, state.lap, true);
   state.finished = true;
   state.cars.forEach((car) => {
     if (car.status === "running") car.status = "finished";
@@ -3277,6 +3359,7 @@ export const finishRace = (state) => {
       if (penalty.served) return;
       if (penalty.kind === "time" || penalty.kind === "post") owed += penalty.seconds;
       else if (penalty.kind === "pit") owed += unserved[penalty.type] ?? 0;
+      if (penalty.serving) delete penalty.serving;
       penalty.served = true;
       penalty.atFlag = true;
     });
@@ -3305,16 +3388,18 @@ export const finishRace = (state) => {
  * penalty a retired car could not serve (a +5/+10 s, a drive-through or a stop-go, given before or after it stopped)
  * becomes grid places at its next race, in the eras where the rules say so (race-sim.json penalties.retiredToGrid;
  * places pending). The engine only books it - a `penalty-carried` event and state.carriedGridPenalties
- * {carId: places} - for career.js to pass on as createRace's gridPenalties (pending). No draw: the stewards' "may"
+ * {carId: places} - for career.js to pass on as createRace's gridPenalties. No draw: the stewards' "may"
  * is read as always (pending).
  */
+const canCarryPenalty = year => simBalance.penalties?.retiredToGrid?.eras
+  .some(era => year >= era.from && year <= era.to && era.value === true);
+
 export const carryRetiredPenalties = (state, rules = stateRules(state)) => {
   const spec = simBalance.penalties && simBalance.penalties.retiredToGrid;
   const year = rules.year ?? state.year;
-  const row = spec && spec.eras.find((era) => year >= era.from && year <= era.to);
-  if (!row || row.value !== true) return;
+  if (!canCarryPenalty(year)) return;
   state.cars.forEach((car) => {
-    if (car.status !== "retired" || !car.penalties?.length) return;
+    if (car.status !== "retired" || car.retireReason === "disqualified" || !car.penalties?.length) return;
     let places = 0;
     car.penalties.forEach((penalty) => {
       if (penalty.served || penalty.kind === "post" || !Number.isFinite(spec.places[penalty.type])) return;
@@ -3325,7 +3410,7 @@ export const carryRetiredPenalties = (state, rules = stateRules(state)) => {
     if (places <= 0) return;
     if (!state.carriedGridPenalties) state.carriedGridPenalties = {};
     state.carriedGridPenalties[car.id] = (state.carriedGridPenalties[car.id] || 0) + places;
-    pushEvent(state, { type: "penalty-carried", carId: car.id, places });
+    pushEvent(state, { type: "penalty-carried", carId: car.id, places, tia: true });
   });
 };
 

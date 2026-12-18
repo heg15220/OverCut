@@ -37,14 +37,14 @@ import {
 } from "../sim";
 import { pitClockOf, setAuto, stopPlanOf } from "../sim/stepRace";
 import { packDamage } from "../sim/crash";
-import { commandsFor, rulesOf } from "../race";
+import { commandsFor, rulesOf, setPenaltyHold } from "../race";
 import { deployNeutralisation } from "../sim/safetyCar";
 
 /**
  * RF-CMD-01/02: the orders the view may send, by name (the sim setters). HUD-PIT HP-0 (§7): `setBoost` (RF-CMD-01,
  * engine/turboBoost.js), checked by `ORDER_GUARDS` before it reaches the sim.
  */
-export const COMMANDS = { setMode, setMix, setErs, setBoost, setAuto, requestPit, cancelPit, delayStop, skipStop, setTeamOrder, setDefence, setOvertakeRisk, setTactics };
+export const COMMANDS = { setMode, setMix, setErs, setBoost, setAuto, requestPit, cancelPit, delayStop, skipStop, setPenaltyHold, setTeamOrder, setDefence, setOvertakeRisk, setTactics };
 
 /**
  * PF-3 (docs/manager/PISTA-FLUIDA.md), development builds only: bring out a safety car (or the VSC) now, as race.js does
@@ -93,7 +93,7 @@ export const HP0_TRAIL_KEYS = ["soc", "dk", "hk", "drsEligible", "aeroAvailable"
 export const INC_TRAIL_KEYS = ["yw", "mo", "sf", "sk", "skr", "dm", "lp"];
 
 /** Events "saltar al siguiente evento" stops at (RF-CMD-04): passes, stops, incidents, flags. */
-export const NEXT_EVENT_TYPES = ["pass", "pit", "dnf", "sc", "vsc", "sc-in", "rain", "lead", "contact", "mistake", "flag", "yellow", "red", "restart", "penalty", "swap"];
+export const NEXT_EVENT_TYPES = ["pass", "pit", "dnf", "sc", "vsc", "sc-in", "rain", "lead", "contact", "mistake", "flag", "yellow", "red", "restart", "penalty", "penalty-warning", "black-flag", "swap"];
 
 /** Car fields the view keeps on its side; history goes as new line crossings only. */
 const carPatch = (car) => {

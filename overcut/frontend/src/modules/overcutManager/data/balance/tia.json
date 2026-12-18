@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "simulation": {
+    "closureScaleMs": 12,
+    "lateralScaleMs": 3,
+    "insideOverlap": 0.62,
+    "outsideOverlap": 1,
+    "rearGapLengths": 0.76,
+    "minClosingMs": 2.4,
+    "minLateralMs": 0.58,
+    "minDominanceMs": 0.45,
+    "minorLossSeconds": 0.35,
+    "strongClosingMs": 9,
+    "minConfidence": 0.89,
+    "minMargin": 0.72,
+    "wetFrom": 0.35,
+    "reviewLaps": { "technical": 1, "contact": 2, "complex": 3 }
+  },
+  "standards": {
+    "modernFrom": 2025,
+    "baselineFrom": 2024,
+    "measuredPitFrom": 2026,
+    "driveThroughKmh": 6,
+    "stopGoAboveKmh": 15
+  }
+}

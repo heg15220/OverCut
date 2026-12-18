@@ -93,8 +93,10 @@ export const ConsentProvider = ({ children }) => {
   return <ConsentContext.Provider value={value}>{children}</ConsentContext.Provider>;
 };
 
+export const useOptionalConsent = () => useContext(ConsentContext);
+
 export const useConsent = () => {
-  const ctx = useContext(ConsentContext);
+  const ctx = useOptionalConsent();
   if (!ctx) throw new Error("useConsent must be used within <ConsentProvider/>");
   return ctx;
 };

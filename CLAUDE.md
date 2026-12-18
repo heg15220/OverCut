@@ -2,6 +2,8 @@
 
 ## OverCut Manager: la especificación manda
 
+Para retomar el trabajo del mánager, leer [el cierre de TIA, publicidad y HUD del 18 de diciembre de 2026](docs/manager/REANUDAR.md).
+
 Todo trabajo sobre el modo Manager (simulación, gestión, datos de temporadas, 3D, assets) se rige por la
 especificación de requisitos completa, que se carga entera aquí:
 

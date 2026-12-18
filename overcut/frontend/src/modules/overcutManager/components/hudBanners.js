@@ -26,7 +26,7 @@
 import HUD from "../data/balance/hud.json";
 import { drsOpen } from "../engine/rules";
 import { controlText, drsReasonText } from "./hudRaceControl";
-import { FAILURE, INCIDENT, lapTime, t } from "./texts";
+import { FAILURE, INCIDENT, lapTime, t, tiaWords } from "./texts";
 
 /** INC-6: a failing part in words - the units of units.js (INCIDENT.component) or the failure rows of race-reliability.json (FAILURE: cooling, engineInternal...). */
 const componentWords = (component) => (component ? INCIDENT.component[component]?.() ?? FAILURE[component]?.() ?? null : null);
@@ -85,7 +85,8 @@ export const eventBanners = ({ events = [], timeOf = (event) => event.at ?? 0, p
     return Boolean(times && times.some((at) => at >= from && at <= event.confirmedAt));
   };
   events.forEach((event) => {
-    const kind = EVENT_KINDS[event.type];
+    const kind = event.tia && ["penalty-carried", "penalty-warning", "penalty-served", "black-flag"].includes(event.type) ? "penalty"
+      : event.tia && ["no-action", "black-white"].includes(event.type) ? "investigation" : EVENT_KINDS[event.type];
     if (!kind || !bannerOn(kind, hud)) return;
     if (kind === "pass" && undone(event)) return;
     const spec = kindSpec(kind, hud);
@@ -100,7 +101,7 @@ export const eventBanners = ({ events = [], timeOf = (event) => event.at ?? 0, p
     const at = kind === "pass" && Number.isFinite(event.confirmedAt) ? event.confirmedAt : timeOf(event);
     if (!Number.isFinite(at)) return;
     out.push({
-      key: `${event.type}:${event.carId ?? ""}:${otherId ?? ""}:${event.lap ?? ""}:${event.kind ?? event.offence ?? ""}:${Math.round(at * 1000)}`,
+      key: event.caseId ? `tia:${event.caseId}:${event.type}` : `${event.type}:${event.carId ?? ""}:${otherId ?? ""}:${event.lap ?? ""}:${event.kind ?? event.offence ?? ""}:${Math.round(at * 1000)}`,
       replayEvent: event,
       kind,
       at,
@@ -246,6 +247,7 @@ export const currentBanner = (queue, realNow, tau = Infinity, hud = HUD) => {
 
 /** The plain line includes the names. The replay card puts them by the helmets and keeps the detail separately. */
 export const bannerText = (banner, names = {}) => {
+  if (banner.replayEvent?.tia) return tiaWords(banner.replayEvent, names);
   const a = names[banner.carId] || "";
   const b = names[banner.otherId] || "";
   const d = banner.detail || {};

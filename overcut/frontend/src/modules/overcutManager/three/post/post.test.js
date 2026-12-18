@@ -11,7 +11,7 @@ import LOOK from "../../data/balance/view-look.json";
 import { gradeColour, gradeFor, GradeShader, applyGrade } from "./grade";
 import { createExposure, stepExposure, cutExposure, evOf, targetEvFor, exposureMultiplier, meanLuminanceOf, sceneLuminanceFrom } from "./exposure";
 import { blurParams, blurImage, blurTapsFor, flowAt, MotionBlurShader, applyBlur } from "./motionBlur";
-import { postPlanFor, createPostChain, meterFor, qualityFor } from "./chain";
+import { postPlanFor, createPostChain, livePixelRatio, meterFor, qualityFor } from "./chain";
 import { exposureFor } from "../studio";
 
 const luma = (rgb) => LOOK.grade.lumaWeights.reduce((sum, w, k) => sum + w * rgb[k], 0);
@@ -190,6 +190,15 @@ describe("cadena de post por calidad", () => {
     expect(postPlanFor("low")).toEqual([]);
     expect(postPlanFor("medium")).toEqual(["render", "motionBlur", "output", "grade"]);
     expect(postPlanFor("high")).toContain("motionBlur");
+  });
+
+  it("RNF-02 · el límite de píxeles en baja respeta la rotación y la resolución de escritorio", () => {
+    expect(livePixelRatio("low", 2, 390, 746)).toBe(1.5);
+    const ratio = livePixelRatio("low", 2, 1180, 820);
+    expect(ratio).toBe(livePixelRatio("low", 2, 820, 1180));
+    expect(1180 * 820 * ratio ** 2).toBeCloseTo(LOOK.quality.lowTargetPixels);
+    expect(livePixelRatio("low", 1, 1366, 1024)).toBe(1);
+    expect(livePixelRatio("medium", 2, 1920, 1080)).toBe(2);
   });
 
   it("sin post, render() dibuja directo con el renderer", async () => {

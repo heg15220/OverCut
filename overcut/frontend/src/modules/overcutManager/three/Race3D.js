@@ -123,7 +123,7 @@ import { updateCloudSky, smoothCloudLight } from "./lighting/cloudShadow";
 import { attachRainLights, flashPhaseOf, harvestingOf, pitLimitKmhFor, pitPhaseOf, rainLightLevel } from "./lighting/carLights";
 import { createWetPaint, wetPaintFor } from "./lighting/wetCar";
 import { wetnessOfDepth } from "../engine/weather";
-import { createPostChain, qualityFor, renderMask } from "./post/chain";
+import { createPostChain, livePixelRatio, qualityFor, renderMask } from "./post/chain";
 import { cutExposure, createExposure, exposureMultiplier, sceneLuminanceFrom, stepExposure } from "./post/exposure";
 import { gradeFor } from "./post/grade";
 import { blurParams } from "./post/motionBlur";
@@ -333,6 +333,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     overlay.className = "mn-race3d__tags";
     host.appendChild(overlay);
     const renderer = createRenderer(canvas);
+    const nativeRatio = renderer.getPixelRatio();
     const scene = new THREE.Scene();
     scene.environmentIntensity = 0.55;
     const sky = new THREE.Color("#8fb6dc");
@@ -443,7 +444,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
       if (!width || !height || (width === lastWidth && height === lastHeight)) return;
       lastWidth = width;
       lastHeight = height;
-      renderer.setSize(width, height, false);
+      renderer.setDrawingBufferSize(width, height, livePixelRatio(level, nativeRatio, width, height));
       state.post?.setSize(width, height);
       if (state.mask) state.mask.target.setSize(Math.max(1, Math.round(width / 2)), Math.max(1, Math.round(height / 2)));
       camera.aspect = width / height;

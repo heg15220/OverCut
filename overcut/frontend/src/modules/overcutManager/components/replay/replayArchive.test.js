@@ -14,6 +14,15 @@ const setup = () => {
   return desk;
 };
 
+test("RF-SIM-10 · TIA can sanction the defender and close cases out of order", () => {
+  const desk = setup();
+  const hit = desk.remember({ type: "contact", carId: "b", otherId: "a" }, 12);
+  const opening = { type: "investigation", caseId: 7, carId: "a", otherId: "b", offence: "collision" };
+  expect(desk.remember(opening, 12)).toBe(hit);
+  expect(desk.remember({ type: "no-action", caseId: 8, carId: "a", offence: "collision" }, 30)).toBeUndefined();
+  expect(desk.remember({ type: "penalty", caseId: 7, carId: "b", offence: "collision" }, 60)).toBe(hit);
+});
+
 test("the button gets 15 real seconds from the first playable frame, including a burst at ×16", () => {
   const desk = setup();
   const pass = { type: "pass", carId: "a", otherId: "b", at: 12 };
@@ -86,6 +95,18 @@ test("a decision links back through the investigation, even in reverse order and
   expect(hit.at).toBe(11.8);
   expect(hasAction(hit)).toBe(true);
   expect(desk.remember({ type: "penalty", carId: "a", offence: "speeding" }, 180)).toBeUndefined();
+});
+
+test("TIA matches the pass under yellow, never a nearby impact or an unrelated release", () => {
+  const desk = setup();
+  const pair = { carId: "a", otherId: "b" };
+  const pass = desk.remember({ ...pair, type: "pass" }, 12);
+  desk.remember({ ...pair, type: "impact" }, 12);
+  const request = { ...pair, tia: true, type: "investigation", caseId: 7, offence: "yellowPass" };
+  expect(pass).toBeTruthy();
+  expect(desk.remember({ ...request, offence: "unsafeRelease" }, 12)).toBeNull();
+  expect(desk.remember(request, 12)).toBe(pass);
+  expect(desk.remember({ ...request, type: "penalty" }, 90)).toBe(pass);
 });
 
 test("a seek never fabricates a lead-in or offers a clip after the event", () => {

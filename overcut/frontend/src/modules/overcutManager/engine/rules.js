@@ -231,6 +231,8 @@ const resolve = (eraOrYear) => {
       // deleted in qualifying. Null in an era without it (era-defaults.json trackLimits): nobody is judged.
       trackLimits: trackLimitsOf(regs.trackLimits),
       penaltyTypes,
+      pitConversionLaps: year >= balance.penalties.pitConversion.modernFrom
+        ? balance.penalties.pitConversion.modernLaps : balance.penalties.pitConversion.legacyLaps,
       pitPenalties: penaltyTypes.filter((type) => PIT_PENALTIES.has(type)),
       timePenalties: penaltyTypes.filter((type) => type === "time5" || type === "time10"),
     },

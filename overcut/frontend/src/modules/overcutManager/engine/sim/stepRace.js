@@ -68,7 +68,7 @@ import {
   applyContact, applyPitStop, budgetBeforeService, cancelPit as quickCancelPit, createRace, decideInvestigations, investigate, pitStopTime, delayStop as quickDelayStop, skipStop as quickSkipStop, duePitPenalty, energyStep, jumpStartChecks, markPenaltyServed, mixEffect, modeEffect, pitLaneLoss,
   rainRedFlagCheck, redFlagRestart, redFlagTyres, requestPit as quickRequestPit, restartProcedureOf, setErs as quickSetErs, setMix as quickSetMix, setAuto as quickSetAuto, setBoost as quickSetBoost, boostOfCar,
   setMode as quickSetMode, setTeamOrder as quickSetTeamOrder, showRedFlag, spotOn, stateRules, waveYellow,
-  activeDebris, applyDebrisPuncture, debrisPass, judgeTrackLimits, rollFloorDamage, rollTrackLimits, setTactics as quickSetTactics, tacticTime,
+  activeDebris, applyDebrisPuncture, collisionInvestigation, debrisPass, judgeTrackLimits, rollFloorDamage, rollTrackLimits, setTactics as quickSetTactics, tacticTime,
   cleanAirOf, launchLapOf, tyreLifeUsed,
 } from "../race";
 import { byYear, raceBalance } from "../rules";
@@ -84,6 +84,8 @@ import { buildTrackTables, dAt, dirtyAt, fullBinsOf, inCorner, isStreetCircuit, 
 import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, atlasLaneRules, atlasLaneStep, atlasRelease, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, rejoinAccel, sampleProfile, timeAtS } from "./pitLane";
 import { stageAt, stageInfoAt, stopEvents } from "./pitStop";
 import { contactDepth, fieldReport, planFieldGrip, raceField, stepRaceField } from "./raceField";
+import { contactEvidence } from "../tia";
+import { penaltyCrossing } from "../race";
 import { STATES, WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
 import { NO_STEER, laneCurvature, steerSnapshotAt, steeringSetup } from "./steering";
@@ -257,6 +259,8 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     laps: new Int32Array(n),
     P: new Float64Array(n),
     P0: new Float64Array(n),
+    approachV: new Float64Array(n),
+    approachLatV: new Float64Array(n),
     tau0: new Float64Array(n),
     budget: new Float64Array(n),
     // WP3: share of the budget over the physical trace, spent by band (race-physics.json `budget`).
@@ -1263,6 +1267,14 @@ const endLap = (state, i, lap, tc) => {
   if (sim.lapFlags[i] & 64) entry.deleted = true;
   car.history.push(entry);
   car.pit = null;
+  if (!sim.inPit[i] && penaltyCrossing(state, car, lap)) {
+    entry.retired = true;
+    entry.share = 1;
+    sim.active[i] = 0;
+    if (sim.duelOther[i] >= 0) endDuel(sim, i);
+    if (sim.crash) startRetired(state, i, { crash: false, turn: 0 });
+    return false;
+  }
   if (!(sim.lapFlags[i] & 71) && (car.bestLap === null || lapTime < car.bestLap)) car.bestLap = lapTime;
 
   // Timing at the line: who crossed this line just before, and the leader.
@@ -1456,7 +1468,7 @@ const raceKey = (state, i) => {
   const car = state.cars[i];
   if (car.status === "finished") return 1e6 - car.time * 1e-3;
   if (car.status === "running") return state._sim.P[i];
-  return -1e6 + (car.retiredLap ?? 0);
+  return car.retireReason === "disqualified" ? -2e6 : -1e6 + (car.retiredLap ?? 0);
 };
 
 const sortOrder = (state) => {
@@ -2235,11 +2247,23 @@ export const openingContacts = (state) => {
       const other = group.find((j) => j !== i && sim.t1Tau[j] >= 0 && sim.tau[j] >= sim.openingFrom && contactConfirmed(sim, i, j));
       if (other !== undefined) hits.push({ i, other });
     }
+    // Both cars can be in the damage plan. Freeze both velocities before
+    // retiring either and report each confirmed pair only once.
+    const cases = new Map();
+    for (const { i, other } of hits) {
+      const key = Math.min(i, other) * sim.n + Math.max(i, other);
+      if (cases.has(key)) continue;
+      const outcome = state.turnOne.outcomes[state.cars[i].id];
+      cases.set(key, { i, other, evidence: contactEvidence(state, i, other, state.turnOne.corner, null, outcome, true, group.length > 2) });
+    }
     for (const { i, other } of hits) {
       sim.t1Tau[i] = -1;
       const from = state.events.length;
       firstCorner(state, i, other, 1);
       confirmContact(state, i, other, from);
+    }
+    for (const { i, other, evidence } of cases.values()) {
+      collisionInvestigation(state, state.cars[i], state.cars[other].id, 1, evidence);
     }
   }
   if (!pending) sim.openingGroups.length = 0;
@@ -2429,7 +2453,7 @@ const callPit = (state, i, lap) => {
   sim.pitCall[i] = 0;
   sim.pitCallOf[i] = { lap, penalty: null, decision: null };
   if (sim.red) return;
-  const penalty = duePitPenalty(state, car, state.safetyCar, lap);
+  const penalty = duePitPenalty(state, car);
   if (penalty) {
     sim.pitCall[i] = 1;
     sim.pitCallOf[i].penalty = penalty;
@@ -2460,16 +2484,17 @@ const enterPit = (state, i, lap) => {
   // RF-SIM-10: a drive-through or stop-go is driven through the pit lane (race.js duePitPenalty). HP-4 capa 2: the
   // call made at the approach (callPit); a penalty given since, or the player's call after it (pitRequest, no draw:
   // race.js pitDecision answers it first), is still taken here - without the approach.
-  const penalty = (called && called.penalty) || duePitPenalty(state, car, state.safetyCar, lap);
+  // A hold, SC or VSC can arrive between the approach and the entry line.
+  const penalty = duePitPenalty(state, car);
   if (penalty) {
     const stopGo = penalty.type === "stopGo";
     const lane = pitLaneLoss(state, null, { through: !stopGo });
-    if (!sim.lane.traffic) markPenaltyServed(state, car, penalty, lane + penalty.seconds, lap);
+    penalty.serving = true;
     // The lane cannot serve a penalty and a stop at once: a stop planned for this lap waits one.
     if (car.plan.stops.includes(lap) && lap + 1 < state.laps) car.plan = { ...car.plan, stops: car.plan.stops.map((stop) => (stop === lap ? lap + 1 : stop)) };
     car.pit = { lane, stationary: penalty.seconds, penalty: penalty.type };
     intoLane(state, i, entered, { stop: stopGo, stationary: penalty.seconds, queue: 0, plan: null });
-    if (sim.lane.traffic) sim.lane.cars.prof[i].flow.sanction = { penalty, loss: lane + penalty.seconds, lap };
+    sim.lane.cars.prof[i].sanction = { penalty, loss: lane + penalty.seconds, lap };
     return;
   }
 
@@ -2643,17 +2668,14 @@ const carComing = (state, i) => {
     if (j === i || sim.inPit[j] === 0 || !cars.prof[j]) continue;
     if (cars.phase[j] === PHASE.STATIONARY || cars.phase[j] === PHASE.QUEUE) continue;
     const d = cars.boxS[i] - cars.s[j];
-    if (d > 0 && d < gap) return true;
+    if (d > 0 && d < gap) return { otherId: state.cars[j].id, distance: d };
   }
   return false;
 };
 
 /** RF-SIM-10: the stewards look at a pit-lane offence (race.js investigate), with what the lane saw. */
 const investigateWithCause = (state, car, offence, cause) => {
-  investigate(state, car, offence, null, state._sim.leaderLap);
-  state.investigations[state.investigations.length - 1].cause = cause;
-  const event = state.events[state.events.length - 1];
-  if (event && event.type === "investigation" && event.carId === car.id) event.cause = cause;
+  investigate(state, car, offence, cause.otherId ?? null, state._sim.leaderLap, cause);
 };
 
 /** One step of car `i` in the pit lane: the profile, the stop, the line, the release and the exit. */
@@ -2682,16 +2704,15 @@ const advanceInLane = (state, i) => {
     applyPitStop(state, car, booking.decision, booking.stop, { lap: booking.lap, queue: cars.queue[i], rules: sim.rules, booking });
     flow.booking = null;
   }
-  if (leaving && flow?.sanction) {
-    const { penalty, loss, lap } = flow.sanction;
-    markPenaltyServed(state, car, penalty, loss, lap);
-    flow.sanction = null;
-  }
-  const traffic = leaving && flow ? atlasRelease(sim, i) : "clear";
-  if (leaving && (flow ? traffic !== "clear" : carComing(state, i))) {
+  const witness = leaving && flow ? {} : null;
+  const traffic = witness ? atlasRelease(sim, i, witness) : "clear";
+  const approaching = traffic === "yield"
+    ? { otherId: state.cars[witness.index].id, distance: witness.distance }
+    : leaving && !flow && carComing(state, i);
+  if (leaving && (flow ? traffic !== "clear" : approaching)) {
     const miss = traffic !== "occupied" && sim.streams.crew.next() < PIT_LANE_BALANCE.unsafeRelease.crewMissChance * Math.max(0, sim.balance.pitRelease.crewCeiling - car.crew / sim.balance.pitRelease.crewScale);
     if (miss) {
-      if (L.judgesRelease) investigateWithCause(state, car, "unsafeRelease", { metres: PIT_LANE_BALANCE.unsafeRelease.gapMetres });
+      if (L.judgesRelease) investigateWithCause(state, car, "unsafeRelease", { metres: PIT_LANE_BALANCE.unsafeRelease.gapMetres, traffic: true, ...approaching });
     } else {
       const hold = PIT_LANE_BALANCE.unsafeRelease.holdSeconds;
       cars.stopFor[i] += hold;
@@ -2748,6 +2769,12 @@ const advanceInLane = (state, i) => {
     if (flow) flow.lineDelay = delay0 + (flow.delay - delay0) * (lineS - s0) / (s1 - s0);
     const tc = nominal + (flow ? flow.lineDelay : 0);
     sim.laps[i] += 1;
+    // At the chequered flag there is no pit exit step. Credit the transit,
+    // or a stop actually completed before the line, exactly once.
+    if (sim.laps[i] >= state.laps && prof.sanction && (tStop < 0 || beforeLine)) {
+      const { penalty, loss, lap } = prof.sanction;
+      markPenaltyServed(state, car, penalty, loss, lap);
+    }
     sim.tau[i] = 0;
     sim.P[i] = sim.laps[i];
     const going = endLap(state, i, sim.laps[i], Math.min(t1, tc));
@@ -2797,10 +2824,9 @@ const advanceInLane = (state, i) => {
       L.exitT0[i] = Math.min(t1, tEnd);
       exitLineStep(state, i);
     }
-    if (flow?.sanction) {
-      const { penalty, loss, lap } = flow.sanction;
+    if (prof.sanction) {
+      const { penalty, loss, lap } = prof.sanction;
       markPenaltyServed(state, car, penalty, loss, lap);
-      flow.sanction = null;
     }
     // RF-SIM-10: late on the limiter is only an offence if the car really went over it (held up in the lane, it never did).
     if (cars.over[i] && L.judgesSpeeding && Math.round(cars.maxInZone[i] * 3.6 * 10) / 10 > L.kmh) investigateWithCause(state, car, "pitSpeeding", { kmh: Math.round(cars.maxInZone[i] * 3.6 * 10) / 10, limit: L.kmh });
@@ -2878,6 +2904,49 @@ export const laneStateOf = (state, carId) => {
 
 /** Circular "d is inside the zone" on the unit lap. */
 const inZone = (d, zone) => (zone.from <= zone.to ? d >= zone.from && d <= zone.to : d >= zone.from || d <= zone.to);
+
+const yellowCrossing = (state, a, b) => {
+  const sim = state._sim;
+  if (state.safetyCar || sim.red || sim.P0[a] > sim.P0[b] || sim.P[a] <= sim.P[b]) return null;
+  if ([a, b].some(i => !sim.active[i] || sim.inPit[i] || sim.crash?.off?.[i] || sim.crash?.limp?.[i] ||
+    sim.incident?.[i] || state.cars[i].puncture || state.cars[i].failure || !(sim.v[i] > 0))) return null;
+  const zone = sim.yellows.find(z => z.until >= sim.clock && [a,b].every(i =>
+    inZone(frac(sim.P0[i]), z) && inZone(frac(sim.P[i]), z)));
+  return zone ? { lap: sim.leaderLap, corner: zone.corner, yellow: true, crossed: true,
+    competitive: true, double: Boolean(zone.double) } : null;
+};
+
+/** RF-SIM-10. A pass is announced once clear, possibly after the yellow has
+ * expired. Store the crossing with the pending attempt, never on the car. */
+export function judgeYellowPasses(state, firstEvent) {
+  const sim = state._sim;
+  if (sim.rules.year < raceBalance.penalties.offences.yellowPass.from) return;
+  if (firstEvent === undefined) {
+    for (let a = 0; a < sim.n; a++) {
+      const pending = sim.passPending?.[a];
+      const event = pending?.event ?? sim.spEvent?.[a];
+      if (event?.type !== "pass") continue;
+      const b = pending?.b ?? sim.spOther[a];
+      if (b < 0) continue;
+      if (sim.P[a] <= sim.P[b]) {
+        if (event.yellowCrossing) delete event.yellowCrossing;
+      } else if (sim.P0[a] <= sim.P0[b]) {
+        const cause = yellowCrossing(state, a, b);
+        if (cause) event.yellowCrossing = cause;
+      }
+    }
+    return;
+  }
+  for (let k = firstEvent; k < state.events.length; k++) {
+    const pass = state.events[k];
+    if (pass.type !== "pass" || pass.undoes) continue;
+    const a = state.cars.findIndex(c => c.id === pass.carId);
+    const b = state.cars.findIndex(c => c.id === pass.otherId);
+    if (a < 0 || b < 0 || sim.P[a] <= sim.P[b]) continue;
+    const cause = pass.yellowCrossing ?? yellowCrossing(state, a, b);
+    if (cause) investigate(state, state.cars[a], "yellowPass", pass.otherId, cause.lap, cause);
+  }
+}
 
 /** SIM-4: the timing sector (1-based) of distance share `s`, against the circuit's sector starts. */
 const sectorAt = (sim, s) => {
@@ -3453,6 +3522,10 @@ export const stepOnce = (state) => {
   const first = measureGaps(sim);
   routeAroundFailures(sim);
   neutralLeader(state);
+  // RF-SIM-10. Preserve velocities before the following and spacing solvers
+  // slow or separate the pair. P0 and side.prev hold the matching positions.
+  sim.approachV.set(sim.v);
+  sim.approachLatV.set(sim.side.nV);
   for (let i = 0; i < sim.n; i += 1) {
     sim.P0[i] = sim.P[i];
     sim.tau0[i] = sim.tau[i];
@@ -3510,6 +3583,8 @@ export const stepOnce = (state) => {
   const exitWatch = sim.lane.exitShare0;
   for (let i = 0; i < sim.n; i += 1) if (Number.isFinite(exitWatch[i]) && sim.lane.exitT0[i] < sim.clock) exitLineStep(state, i);
   // SIM-C2 (GS-04): the phases of the passes driven on a DRS straight, told when made (before they are settled).
+  const firstPassEvent = state.events.length;
+  if (sim.rules.year >= raceBalance.penalties.offences.yellowPass.from) judgeYellowPasses(state);
   straightPassStep(state);
   settleDuels(state);
   // OVT-1 (OVERTAKE-AI §5.4, §5.5, §5.6): the claims at their apex or exit are judged on the road, SIDE_BY_SIDE goes on -
@@ -3517,26 +3592,30 @@ export const stepOnce = (state) => {
   if (sim.ovt) defenceExitStep(state);
   // SIM-C3 (VIEW-09): the passes made on the road this step are told.
   passTellStep(state);
+  if (state.events.length > firstPassEvent) judgeYellowPasses(state, firstPassEvent);
   raceControl(state);
   // SIM-5: the safety car's phase changes once the field has moved (train grouped, lapped cars through, lights off).
   neutralAfter(state, pushEvent);
   mirrorNeutral(state);
   // SIM-4 (§1.7): the duel events of this step and every car's battle state (no roll, nothing the race reads).
   duelWatch(state);
-  battleStep(state);
   // SIM-2 (RF-SIM-07): sideways, inside the measured asphalt, nobody on top of anybody (lateral.js).
   stepLateral(sim, ROLE.NONE, physicsData.mistake, sim.balance.blueFlags.yieldShare);
   openingContacts(state);
   claimTouchStep(state);
+  // A confirmed contact can retire a car or neutralise the field this step.
+  battleStep(state);
   driveStep(state);
   if (sim.field) stepRaceField(state);
   if (sim.cooling > 0) coolStep(state);
   sortOrder(state);
   state.clock = sim.clock;
   // Safety-car spells in race time, for the view and the timing.
-  if (state.safetyCar && sim.scOpen && Boolean(sim.scOpen.red) !== Boolean(state.safetyCar.red)) {
-    // A red flag replacing a safety car, or a rolling restart after one: a new spell.
-    sim.scOpen.to = sim.clock;
+  if (state.safetyCar && sim.scOpen && (Boolean(sim.scOpen.red) !== Boolean(state.safetyCar.red) ||
+      sim.scOpen.virtual !== Boolean(state.safetyCar.virtual))) {
+    // VSC to physical SC (or a red flag/restart) changes the applicable rules.
+    // The old interval ends exactly where the new one begins.
+    sim.scOpen.to = sim.clock - sim.dt;
     sim.scOpen = null;
   }
   if (state.safetyCar && !sim.scOpen) {

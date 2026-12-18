@@ -40,6 +40,7 @@ import HUD_DATA from "../data/balance/hud.json";
 import { Flag, Segmented, Tabs, Tyre, readableOn } from "./atoms";
 import { IconAlert, IconArrowDown, IconArrowRight, IconArrowUp, IconChevronLeft, IconChevronRight, IconFlag, IconPlay, IconRadio } from "./icons";
 import { MARK_ICON, bannerIconOf, bannerToneOf } from "./incidentIcons";
+import "./styles/tia.css";
 import { markTone, markWords } from "./incidentModel";
 import { DUR, TweenNumber, reducedMotion } from "./motion";
 import { IconBattle, IconCamera, IconCloud, IconDroplet, IconPause, IconRain, IconSafetyCar, IconSun, IconThermometer } from "./icons";
@@ -672,6 +673,27 @@ export const EventBanner = ({ banner, names = {}, drivers, year, round, grandPri
   // A verdict may name just the investigated driver. The clip has both cars and the lap of the contact.
   const lap = clip?.lap ?? banner.replayEvent?.lap;
   const subjects = [banner.carId, banner.otherId, clip?.carId, clip?.otherId];
+  if (banner.replayEvent?.tia) {
+    const type = banner.replayEvent.type;
+    return (
+      <section className={onReplay ? "lv-eventbanner oc-tia mn-replay-offer" : "lv-eventbanner oc-tia"} role="status" aria-live="polite" aria-atomic="true"
+        data-kind={banner.kind} data-verdict={type} key={banner.key}>
+        <div className="oc-tia__head">
+          <b>TIA</b><strong>{words.title}</strong><small>{words.meta}</small>
+        </div>
+        <div className="oc-tia__body">
+          {onReplay ? <ReplayDrivers ids={subjects} names={names} drivers={drivers} year={year} round={round} grandPrixId={grandPrixId} />
+            : <b>{words.subject}</b>}
+          <div className="oc-tia__reason">
+            <span>{onReplay && words.liable && <strong>{words.liable} · </strong>}{words.reason}</span>
+            {onReplay && <button type="button" onClick={() => onReplay(banner)}>
+              <IconPlay size={14}/>{t("Ver repetición", "Watch replay")}
+            </button>}
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <div className={onReplay ? "lv-eventbanner mn-replay-offer" : "lv-eventbanner"} role="status" aria-live="polite" data-kind={banner.kind} data-tone={bannerToneOf(banner)} data-own={banner.own ? "" : undefined} key={banner.key}>
       {onReplay ? (

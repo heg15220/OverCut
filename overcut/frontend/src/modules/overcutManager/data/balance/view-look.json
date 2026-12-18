@@ -140,6 +140,8 @@
     "status": "design",
     "default": "medium",
     "coarsePointer": "low",
+    "lowMaxPixelRatio": 1.5,
+    "lowTargetPixels": 1300000,
     "levels": {
       "low": { "post": false, "motionBlur": false, "blurTaps": 0, "grade": false, "autoExposure": false },
       "medium": { "post": true, "motionBlur": true, "blurTaps": 6, "grade": true, "autoExposure": true },

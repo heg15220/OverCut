@@ -8,6 +8,15 @@ const createSlot = (id, overrides = {}) => ({
   ...overrides,
 });
 
+// Live GPs only. Fractions of the leader's distance, end exclusive.
+// Set imageUrl and targetUrl together to replace a local OverCut promotion.
+export const RACE_BREAKS = [
+  createSlot("race-games", { provider: "overcut", from: 0.30, until: 0.45, durationMs: 12000,
+    title: "OverCut Games", es: "Pon a prueba tu talento", en: "Put your skills to the test", targetUrl: "#/overcutgames-info", imageUrl: "" }),
+  createSlot("race-history", { provider: "overcut", from: 0.65, until: 0.80, durationMs: 12000,
+    title: "OverCut F1Hub", es: "Explora los circuitos", en: "Explore the circuits", targetUrl: "#/circuits", imageUrl: "" }),
+];
+
 export const DESKTOP_AD_VIGNETTE_SLOTS = [
   createSlot("desktop-left-top", {
     side: "left",

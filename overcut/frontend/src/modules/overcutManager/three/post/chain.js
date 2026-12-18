@@ -23,6 +23,13 @@ export const qualityFor = (asked, env = typeof window !== "undefined" ? window :
   return coarse ? LOOK.quality.coarsePointer : LOOK.quality.default;
 };
 
+/** RNF-02. Limit supersampling on touch screens, retaining at least one sample per CSS pixel. */
+export const livePixelRatio = (level, ratio, width, height) => {
+  if (level !== "low") return ratio;
+  const { lowMaxPixelRatio, lowTargetPixels } = LOOK.quality;
+  return Math.min(ratio, lowMaxPixelRatio, Math.max(1, Math.sqrt(lowTargetPixels / (width * height))));
+};
+
 /** Whether the meter pass runs at a level: auto exposure on and a grade pass after it (never the last pass). */
 export const meterFor = (quality = "medium") => {
   const level = LOOK.quality.levels[quality] || LOOK.quality.levels.medium;

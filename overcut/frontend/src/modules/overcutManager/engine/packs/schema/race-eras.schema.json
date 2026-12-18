@@ -250,7 +250,29 @@
       "type": "object"
     },
     "penalties": {
-      "type": "object"
+      "type": "object",
+      "required": ["serveWithinLaps", "pitConversion", "unserved"],
+      "properties": {
+        "serveWithinLaps": { "type": "integer", "minimum": 1 },
+        "pitConversion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["modernFrom", "modernLaps", "legacyLaps"],
+          "properties": {
+            "modernFrom": { "type": "integer" },
+            "modernLaps": { "type": "integer", "minimum": 1 },
+            "legacyLaps": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "unserved": {
+          "type": "object",
+          "required": ["driveThrough", "stopGo"],
+          "properties": {
+            "driveThrough": { "type": "number", "exclusiveMinimum": 0 },
+            "stopGo": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
     },
     "trackLimits": {
       "type": "object",

@@ -205,7 +205,7 @@ export const sessionResultTable = ({ kind, weekend, entrants = [], teamId = null
   const source = kind === "sprint" ? weekend.sprint : kind === "race" ? weekend.result : null;
   if (!source?.rows?.length) return empty;
   const rows = source.rows.map((row, index) => base(row.driverId, index, { ...row, id: row.driverId, position: row.position ?? index + 1, fastest: kind === "race" && row.driverId === source.fastestLap }));
-  return { kind, rows, segments: [], best: null, segmentBest: [], leader: rows[0], timed: true };
+  return { kind, rows, segments: [], best: null, segmentBest: [], leader: rows[0], timed: true, decisions: source.decisions };
 };
 
 /** Places gained or lost, with the arrow (the race result screens use it too). */

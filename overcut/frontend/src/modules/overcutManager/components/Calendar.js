@@ -114,7 +114,7 @@ const ownResult = (career, result) => {
   if (!result) return null;
   const own = result.rows.filter((row) => row.teamId === career.teamId);
   const best = own.filter((row) => row.status === "finished").sort((a, b) => a.position - b.position)[0];
-  if (!best) return { tone: "neg", text: t("Abandono", "DNF"), key: "dnf" };
+  if (!best) return { tone: "neg", text: own.some(row => row.status === "disqualified") ? "DSQ" : t("Abandono", "DNF"), key: "dnf" };
   if (best.position === 1) return { tone: "accent", text: ordinal(1), key: "win" };
   if (best.position <= 3) return { tone: "pos", text: ordinal(best.position), key: "podium" };
   return { tone: own.some((row) => row.points > 0) ? "neutral" : "muted", text: ordinal(best.position), key: own.some((row) => row.points > 0) ? "points" : "none" };

@@ -45,14 +45,14 @@ export const scoreRace = ({ rows, fastestLapDriverId, poleDriverId, finalRound =
   const rule = era.fastestLap;
   if (rule.point > 0 && fastestLapDriverId) {
     const row = rows.find((entry) => entry.driverId === fastestLapDriverId);
-    if (row && !nonScoring(era.regulations, row, round) && (!rule.requiresTopTen || (row.status === "finished" && row.position <= 10))) {
+    if (row && row.status !== "disqualified" && !nonScoring(era.regulations, row, round) && (!rule.requiresTopTen || (row.status === "finished" && row.position <= 10))) {
       driverPoints[row.driverId] = (driverPoints[row.driverId] || 0) + rule.point;
       if (!oneCar) teamPoints[row.teamId] = (teamPoints[row.teamId] || 0) + rule.point;
     }
   }
   if (era.regulations?.pointsScheme?.personalized) {
     const pole = rows.find(row => row.driverId === poleDriverId);
-    if (pole && era.polePoints) {
+    if (pole && pole.status !== "disqualified" && era.polePoints) {
       driverPoints[pole.driverId] = (driverPoints[pole.driverId] || 0) + era.polePoints;
       teamPoints[pole.teamId] = (teamPoints[pole.teamId] || 0) + era.polePoints;
     }
@@ -80,7 +80,8 @@ export const recordRace = (season, summary) => {
       if (row.position === 1) driver.wins += 1;
       if (row.position <= 3) driver.podiums += 1;
       driver.best = driver.best === null ? row.position : Math.min(driver.best, row.position);
-    } else driver.dnfs += 1;
+    } else if (row.status === "disqualified") driver.disqualifications = (driver.disqualifications || 0) + 1;
+    else driver.dnfs += 1;
     if (row.grid === 1) driver.poles += 1;
     if (row.driverId === summary.fastestLap) driver.fastest += 1;
 

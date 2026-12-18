@@ -140,7 +140,7 @@ describe("VIEW-01 · the race drawn in zones on a big window", () => {
     fireEvent.click(screen.getByRole("button", { name: new RegExp(`unfold ${users[1].name}`, "i") }));
     expect(screen.getByRole("region", { name: users[1].name })).not.toHaveClass("is-collapsed");
     // The radio opens on demand.
-    fireEvent.click(screen.getByRole("button", { name: /unfold the radio/i }));
+    fireEvent.click(screen.getByRole("button", { name: /expand radio/i }));
     expect(screen.getByRole("complementary", { name: /track/i })).not.toHaveClass("is-feed-closed");
     // Esc leaves the immersive mode: the same view, back in the page.
     fireEvent.keyDown(window, { key: HUD.layout.immersive.exitKey });
@@ -154,7 +154,7 @@ describe("VIEW-01 · the race drawn in zones on a big window", () => {
     expect(screen.queryByTestId("immersive-layer")).toBeNull();
   });
 
-  it("on a small window nothing changes: no zones, every card open, inline in the page", () => {
+  it("RF-CMD-02/03/04, RNF-09 · tablet opens one panel at a time and keeps the race on rotation", () => {
     setWindow(1024, 768);
     jest.useFakeTimers();
     const state = createRace({ ...args, seed: `${args.seed}-small` });
@@ -169,6 +169,20 @@ describe("VIEW-01 · the race drawn in zones on a big window", () => {
     });
     const live = screen.getByTestId("live-race");
     expect(live).not.toHaveClass("is-zoned");
+    expect(live).toHaveAttribute("data-pocket", "track");
+    const buttons = within(screen.getByRole("navigation", { name: /race panels/i })).getAllByRole("button");
+    fireEvent.click(buttons[0]);
+    expect(live).toHaveAttribute("data-pocket", "card0");
+    setWindow(390, 844);
+    fireEvent(window, new Event("resize"));
+    expect(screen.getByTestId("live-race")).toBe(live);
+    expect(live).toHaveAttribute("data-pocket", "card0");
+    fireEvent.click(buttons[1]);
+    expect(live).toHaveAttribute("data-pocket", "card1");
+    fireEvent.click(buttons[1]);
+    expect(live).toHaveAttribute("data-pocket", "track");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(live).not.toHaveClass("is-immersive");
     expect(screen.queryByTestId("immersive-layer")).toBeNull();
     users.forEach((car) => expect(screen.getByRole("region", { name: car.name })).not.toHaveClass("is-collapsed"));
     expect(screen.queryByRole("button", { name: /unfold/i })).toBeNull();

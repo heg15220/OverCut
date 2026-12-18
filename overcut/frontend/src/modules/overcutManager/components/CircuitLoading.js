@@ -69,7 +69,7 @@ function LoadingProgress({ stage, label }) {
   );
 }
 
-const Track = React.memo(function Track({ circuit }) {
+export const Track = React.memo(function Track({ circuit }) {
   const d = useMemo(() => circuit?.points?.length ? pathOf(circuit.points) : "", [circuit]);
   if (!d || !circuit.box) return null;
   const { minX, maxX, minY, maxY } = circuit.box;

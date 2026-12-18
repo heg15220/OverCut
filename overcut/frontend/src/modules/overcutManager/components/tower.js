@@ -20,6 +20,7 @@
 
 import HUD from "../data/balance/hud.json";
 import { locale, t } from "./texts";
+import { updateInvestigations } from "./incidentModel";
 
 export { HUD };
 
@@ -175,19 +176,16 @@ export const flagWords = (kind) =>
 export const incidentOf = (carId, events, tau, pose = null, hud = HUD) => {
   const cfg = hud.tower.flags.incident;
   if (pose?.incident) return true;
-  let open = false;
+  const open = new Set();
   let recent = false;
   (events || []).forEach((event) => {
     const at = event.at ?? 0;
     if (at > tau) return;
     const involved = event.carId === carId || event.otherId === carId;
-    if (cfg.investigation && event.carId === carId) {
-      if (event.type === "investigation") open = true;
-      else if (event.type === "penalty" || event.type === "no-action") open = false;
-    }
+    if (cfg.investigation) updateInvestigations(open, carId, event);
     if (involved && cfg.events.includes(event.type) && tau - at <= cfg.holdSec) recent = true;
   });
-  return open || recent;
+  return open.size > 0 || recent;
 };
 
 /** Race: on the lap after a stop (the last lap at the line had one and the car is out of the lane). */

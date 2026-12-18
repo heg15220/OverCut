@@ -62,6 +62,12 @@
  * extraction over the car enters the pace (drivers/model.js, driver-model.json engine): every race moves.
  * Regenerated with WRITE_GOLDEN=1 on purpose.
  *
+ * RF-SIM-10/15, RF-CMD-02/03, RNF-05, SRS 7.2: dedicated penalty transits
+ * now appear in pit history, consume their own lap and honour late conversions.
+ * 2026-12-18 (RF-SIM-09/10, RNF-05, SRS 7.2): TIA adds case IDs, publishes
+ * dismissals and adjudicates outstanding offences at the flag. The control
+ * stream no longer draws a review delay, a suspect or a guilty verdict.
+ *
  * 2026-12-17 (RF-SIM-04, RNF-05): c3cd942c7 calibrated the fixed top gear for 2014+
  * (seasonTopShare 1.01 -> 0.977). lapFuelOf uses those ratios. Restoring only the old
  * powertrain data on 82548ffbe reproduced all 48 prior fingerprints. The 16 updated
@@ -136,8 +142,6 @@ const hot = (fn) => {
   const { offences } = raceBalance.penalties;
   const saved = JSON.parse(JSON.stringify({ offences, red: raceBalance.raceControl.redFlag }));
   offences.jumpStart.chancePerCar = 0.3;
-  offences.collision.investigate = 1;
-  offences.collision.guilty = 1;
   offences.pitSpeeding.chancePerStop = 0.2;
   offences.unsafeRelease.chancePerStop = 0.2;
   raceBalance.raceControl.redFlag.crashChance = 0.6;

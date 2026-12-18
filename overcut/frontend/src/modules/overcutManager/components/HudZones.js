@@ -58,11 +58,13 @@ export const useBoxSize = (ref, fallback, key = null) => {
  * layout of always), the view's own `box` size, and the immersive switch (on by default where it can
  * be, hud.json layout.immersive; the exit key leaves it unless a dialog is open).
  */
-export const useHudShell = (rootRef, { defaultOn = true } = {}, layout = LAYOUT) => {
+export const useHudShell = (rootRef, { defaultOn = true, compactLive = false } = {}, layout = LAYOUT) => {
   const win = useWindowSize();
-  const canZone = win.w >= layout.minViewportPx.w && win.h >= layout.minViewportPx.h;
+  const touchTablet = compactLive && win.w <= 1366 && typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)")?.matches;
+  const canZone = !touchTablet && win.w >= layout.minViewportPx.w && win.h >= layout.minViewportPx.h;
   const [immersivePick, setImmersive] = useState(null);
-  const immersive = Boolean(layout.immersive.enabled && canZone && (immersivePick ?? (layout.immersive.default && defaultOn)));
+  const canImmerse = canZone || compactLive;
+  const immersive = Boolean(layout.immersive.enabled && canImmerse && (immersivePick ?? (layout.immersive.default && defaultOn)));
   useEffect(() => {
     if (!immersive || typeof window === "undefined") return undefined;
     const onKey = (event) => {
@@ -74,7 +76,7 @@ export const useHudShell = (rootRef, { defaultOn = true } = {}, layout = LAYOUT)
     return () => window.removeEventListener("keydown", onKey);
   }, [immersive, layout.immersive.exitKey]);
   const box = useBoxSize(rootRef, immersive ? win : null, canZone);
-  return { canZone, immersive, setImmersive, box: box || win };
+  return { canZone, canImmerse, immersive, setImmersive, box: box || win };
 };
 
 /**
@@ -137,10 +139,11 @@ export const FoldToggle = ({ open, onToggle, what }) => (
 
 /** VIEW-01: in and out of the immersive live mode (over the site header and the GP stepper). */
 export const ImmersiveToggle = ({ shell, layout = LAYOUT }) =>
-  shell.canZone && layout.immersive.enabled ? (
+  (shell.canImmerse ?? shell.canZone) && layout.immersive.enabled ? (
     <button
       type="button"
       className="mn-btn mn-btn--sm mn-btn--ghost lv-play__immersive"
+      aria-label={shell.immersive ? t("Salir del modo directo", "Leave live mode") : t("Modo directo a pantalla completa", "Full-window live mode")}
       aria-pressed={shell.immersive}
       onClick={() => shell.setImmersive(!shell.immersive)}
       title={shell.immersive ? t("Salir del modo directo (Esc)", "Leave live mode (Esc)") : t("Modo directo a pantalla completa", "Full-window live mode")}

@@ -71,7 +71,7 @@
   "nextEvent": {
     "$comment": "RF-CMD-04 «saltar al siguiente evento». race: tipos de evento del motor de carrera a los que para (se mandan al worker, raceSession next). session: tipos de evento de engine/sessionSim; ownSession: solo si son de un coche propio; también para cuando un coche propio cambia de fase. maxSimSec: tope de un salto en sesión.",
     "status": "behaviour",
-    "race": ["pass", "pit", "dnf", "sc", "vsc", "sc-in", "rain", "lead", "contact", "mistake", "flag", "yellow", "red", "restart", "penalty", "swap"],
+    "race": ["pass", "pit", "dnf", "sc", "vsc", "sc-in", "rain", "lead", "contact", "mistake", "flag", "yellow", "red", "restart", "penalty", "penalty-warning", "black-flag", "swap"],
     "session": ["best", "flag", "segment-over"],
     "ownSession": ["out", "run", "pb", "abort", "eliminated"],
     "maxSimSec": 3600

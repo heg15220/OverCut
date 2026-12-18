@@ -1,0 +1,150 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "simulation",
+    "standards"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "closureScaleMs",
+        "lateralScaleMs",
+        "minClosingMs",
+        "minLateralMs",
+        "minDominanceMs",
+        "strongClosingMs",
+        "insideOverlap",
+        "outsideOverlap",
+        "rearGapLengths",
+        "minConfidence",
+        "minMargin",
+        "wetFrom",
+        "minorLossSeconds",
+        "reviewLaps"
+      ],
+      "properties": {
+        "closureScaleMs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lateralScaleMs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minClosingMs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minLateralMs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minDominanceMs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "strongClosingMs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "insideOverlap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "outsideOverlap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rearGapLengths": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minConfidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minMargin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "wetFrom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minorLossSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "reviewLaps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "technical",
+            "contact",
+            "complex"
+          ],
+          "properties": {
+            "technical": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "contact": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "complex": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "standards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modernFrom",
+        "baselineFrom",
+        "measuredPitFrom",
+        "driveThroughKmh",
+        "stopGoAboveKmh"
+      ],
+      "properties": {
+        "modernFrom": {
+          "type": "integer",
+          "minimum": 1950
+        },
+        "baselineFrom": {
+          "type": "integer",
+          "minimum": 1950
+        },
+        "measuredPitFrom": {
+          "type": "integer",
+          "minimum": 1950
+        },
+        "driveThroughKmh": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stopGoAboveKmh": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}

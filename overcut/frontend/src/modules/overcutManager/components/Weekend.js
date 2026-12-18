@@ -31,6 +31,7 @@ import { IconCheck, IconClose, IconFastForward, IconFlag, IconLock, IconPlay, Ic
 import { COMPOUND, PROGRAM, PROGRAM_HINT, QUALI_STYLE, lapTime, ordinal, raceName, shortDate, t } from "./texts";
 import LiveRace from "./LiveRace";
 import { RacePoster } from "./Honours";
+import TiaDecisions from "./TiaDecisions";
 import { canRender3D, textureSupport } from "../three/support";
 import { gridModels, worthIt } from "../three/assets/prefetch";
 import { circuitAssetFor } from "../three/assets/manifest";
@@ -269,7 +270,9 @@ function WeekendResults({ kind, onContinue }) {
   const table = sessionResultTable({ kind, weekend: career.weekend, entrants: entrantsFor(career), teamId: career.teamId, segmentNames: segments });
   // practice-goals-summary (WKD-2, RF-WKD-03): what practice left the player's drivers.
   const summary = kind === "practice" ? practiceSummaryOf({ weekend: career.weekend, drivers: driversOf(career.world, career.teamId) }) : undefined;
-  return <SessionResults table={table} teams={career.world.teams} meta={raceName(currentRace(career).name)} summary={summary} onContinue={onContinue} />;
+  return <SessionResults table={table} teams={career.world.teams} meta={raceName(currentRace(career).name)} summary={summary} onContinue={onContinue}>
+    {table.decisions?.length > 0 && <TiaDecisions summary={table} />}
+  </SessionResults>;
 }
 
 const SLIDER_TEXT = {
@@ -704,7 +707,7 @@ function Grid() {
         { key: "driver", label: t("Piloto", "Driver"), render: (row) => <DriverName name={row.driver?.name} color={row.team?.color} /> },
         { key: "team", label: t("Equipo", "Team"), className: "wk-hide-sm", render: (row) => <span className="mn-muted">{row.team?.name}</span> },
         sprint?.setsGrid
-          ? { key: "sprint", label: t("Sprint", "Sprint"), align: "right", mono: true, render: (row) => { const entry = sprint.rows.find((item) => item.driverId === row.id); return entry?.status === "finished" ? `P${entry.position}${entry.points ? ` · ${entry.points} pts` : ""}` : t("Ab.", "DNF"); } }
+          ? { key: "sprint", label: t("Sprint", "Sprint"), align: "right", mono: true, render: (row) => { const entry = sprint.rows.find((item) => item.driverId === row.id); return entry?.status === "finished" ? `P${entry.position}${entry.points ? ` · ${entry.points} pts` : ""}` : entry?.status === "disqualified" ? "DSQ" : t("Ab.", "DNF"); } }
           : { key: "time", label: t("Tiempo", "Time"), align: "right", mono: true, render: (row) => (row.id === quali.order[0] ? lapTime(pole) : Number.isFinite(quali.times[row.id]) ? `+${(quali.times[row.id] - pole).toFixed(3)}` : "—") },
       ]}
     />
@@ -860,7 +863,7 @@ function Strategy({ rules, onStart }) {
         <Panel title={t("Estrategia", "Strategy")}>
           {sprint && (
             <p className="wk-note">
-              {t("Sprint", "Sprint")}: {sprint.rows.filter((row) => row.teamId === career.teamId).map((row) => `${row.name} ${row.status === "finished" ? `P${row.position}` : t("Ab.", "DNF")}${row.points ? ` (${row.points} pts)` : ""}`).join(" · ")}
+              {t("Sprint", "Sprint")}: {sprint.rows.filter((row) => row.teamId === career.teamId).map((row) => `${row.name} ${row.status === "finished" ? `P${row.position}` : row.status === "disqualified" ? "DSQ" : t("Ab.", "DNF")}${row.points ? ` (${row.points} pts)` : ""}`).join(" · ")}
             </p>
           )}
           <p className="wk-note">{eraHint}</p>
@@ -932,6 +935,7 @@ function Result({ onContinue }) {
           </li>)}
         </ol>
       </header>
+      <div className="wk-c12"><TiaDecisions summary={summary} /></div>
       <div className="wk-c7">
         <Panel icon={IconFlagWave} title={t("Bandera a cuadros", "Chequered flag")} meta={teams[career.teamId].name} className="wk-podium">
           {podium.length === 3 && canRender3D() && (
@@ -949,7 +953,7 @@ function Result({ onContinue }) {
           <ul className="wk-own" aria-label={t("Tus pilotos", "Your drivers")}>
             {own.map((row) => (
               <li key={row.driverId} className={row.points > 0 ? "is-points" : ""}>
-                <b>{row.status === "finished" ? ordinal(row.position) : t("Ab.", "DNF")}</b>
+                <b>{row.status === "finished" ? ordinal(row.position) : row.status === "disqualified" ? "DSQ" : t("Ab.", "DNF")}</b>
                 <span>{row.name}</span>
                 <small>
                   {t("Salía", "Started")} {ordinal(row.grid)} · {row.points} {t("pts", "pts")}

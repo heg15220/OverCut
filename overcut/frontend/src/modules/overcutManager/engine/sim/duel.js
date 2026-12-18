@@ -100,6 +100,7 @@
 
 import { clamp } from "../../../overcutTrayectoria/engine/rng";
 import { applyContact, collisionInvestigation, energyPush, tyreLifeUsed } from "../race";
+import { contactEvidence } from "../tia";
 import { contactConfirmMetres, contactOutcome, contactRetireShare, crowdFactor, crowdWindowMetres } from "../incidents";
 import { coldForPass, gripC, windowFor } from "../tyres/thermal";
 import { drsOpen } from "../rules";
@@ -143,6 +144,7 @@ export const battleSetup = (n, timingTau) => ({
   duelCorner: new Int32Array(n),
   duelLine: new Int8Array(n),
   duelQueue: [],
+  reportedAttempts: new Map(),
   // The gaps at the last line (for "you're catching him" / "he's coming"), and the radio's quiet times.
   lineAheadGap: new Float64Array(n).fill(NaN),
   lineAheadOf: new Int32Array(n).fill(-1),
@@ -177,6 +179,13 @@ export const confirmTimeOf = (sim, a, fromTau) => {
 /** SIM-4: a `duel` event of the attacker `a` on `b` (§1.7). */
 const duelEvent = (state, a, b, phase, extra = {}) => {
   const sim = state._sim;
+  // Contact and the normal queue can both close the same attempt. Keep the
+  // identity at its opening, even if a third car changes the attacker's target.
+  const pair = a * sim.n + b;
+  if (phase === "start") sim.reportedAttempts.set(pair, sim.attemptN[a]);
+  const attempt = sim.reportedAttempts.get(pair);
+  if (attempt === undefined) return;
+  if (phase === "resolved") sim.reportedAttempts.delete(pair);
   pushEvent(state, sim.laps[a] + 1, {
     type: "duel",
     phase,
@@ -184,7 +193,7 @@ const duelEvent = (state, a, b, phase, extra = {}) => {
     otherId: state.cars[b].id,
     side: sim.duelLine[a] < 0 ? "outside" : "inside",
     corner: sim.duelCorner[a] || null,
-    attempt: sim.attemptN[a],
+    attempt,
     t: r3(sim.clock),
     ...extra,
   });
@@ -215,6 +224,7 @@ export const duelGeometrySetup = (n) => ({
   claimVictim: new Int32Array(n).fill(-1),
   claimCorner: new Int32Array(n),
   claimSign: new Int8Array(n),
+  reviewEntry: new Array(n).fill(null),
   squeezeUntil: new Float64Array(n),
   // The time the squeeze costs, paid as a lift (stepRace advance, squeeze.liftFactor).
   squeezeDelay: new Float64Array(n),
@@ -309,7 +319,8 @@ export const resetFight = (sim, i) => {
 };
 
 /** SIM-8: leave the claim's incident (a touch or a squeeze) for the exit of the corner, on the attacker `a`. */
-const leaveClaim = (sim, a, b, kind, victim, zone) => {
+const leaveClaim = (sim, a, b, kind, victim, zone, entry = null) => {
+  sim.reviewEntry[a] = entry;
   sim.claimDue[a] = 0;
   sim.claimTau[a] = zone.exitTau;
   sim.claimKind[a] = kind;
@@ -320,6 +331,7 @@ const leaveClaim = (sim, a, b, kind, victim, zone) => {
 };
 
 const clearClaim = (sim, a) => {
+  sim.reviewEntry[a] = null;
   sim.claimTau[a] = -1;
   sim.claimDue[a] = 0;
   sim.claimKind[a] = CLAIM.NONE;
@@ -340,13 +352,14 @@ export const resolveClaim = (state, a) => {
   const victim = sim.claimVictim[a];
   const corner = sim.claimCorner[a] || null;
   const sign = sim.claimSign[a];
+  const entry = sim.reviewEntry[a];
   clearClaim(sim, a);
   const lap = sim.laps[a] + 1;
   if (b < 0 || !sim.active[a] || !sim.active[b] || sim.inPit[a] !== 0 || sim.inPit[b] !== 0) return;
   // Neutralised before the exit (safety car, VSC, red flag): the fight is off, and so is what it left there.
   if (state.safetyCar || sim.red) return;
   if (kind === CLAIM.CONTACT_EXIT || kind === CLAIM.CONTACT_ENTRY) {
-    contact(state, a, b, corner, sim.streams.duel, lap, kind === CLAIM.CONTACT_ENTRY ? "entryInside" : "exitOutside");
+    contact(state, a, b, corner, sim.streams.duel, lap, kind === CLAIM.CONTACT_ENTRY ? "entryInside" : "exitOutside", entry);
     sim.cooldownUntil[a] = sim.clock + sim.balance.duel.cooldownSec;
     return;
   }
@@ -1120,7 +1133,7 @@ export const endDuel = (sim, i) => {
  * (engine/incidents.js contactOutcome via race.js applyContact: retirement, broken suspension,
  * puncture, front wing or time), paid on the road as a delay; debris may bring race control.
  */
-const contact = (state, a, b, corner, stream, lap, kind = "entryInside") => {
+const contact = (state, a, b, corner, stream, lap, kind, entry) => {
   const sim = state._sim;
   if (!contactConfirmed(sim, a, b)) {
     if (sim.tac) sim.tac.contactH[a] = 1;
@@ -1130,6 +1143,7 @@ const contact = (state, a, b, corner, stream, lap, kind = "entryInside") => {
   let outcome = contactOutcome(stream);
   // OVT-1 (OVERTAKE-AI §5.12): which touches end the race - the shape of this claim's touch, normalised by era.
   if (sim.ovt && sim.ovt.contactShape) outcome = shapedOutcome(state, a, outcome);
+  const evidence = contactEvidence(state, a, b, corner, entry, outcome);
   // INC-1 (INCIDENTS §4.2): with the crash physics, who takes the outcome comes from the pair's geometry (nose against
   // tail: the car behind its wing, the car in front the puncture or the spin); the draws above are the same, in order.
   const victim = sim.contactVictim ? sim.contactVictim(a, b, drawn, outcome.kind) : drawn;
@@ -1147,7 +1161,7 @@ const contact = (state, a, b, corner, stream, lap, kind = "entryInside") => {
     if (sim.contactSpin) sim.contactSpin(victim, other, outcome, 0, corner);
     sim.retireAt(victim, "collision", corner);
     confirmContact(state, a, b, from);
-    stewards(state, a, b);
+    collisionInvestigation(state, state.cars[a], state.cars[b].id, sim.leaderLap, evidence);
     return;
   }
   const car = state.cars[victim];
@@ -1156,7 +1170,7 @@ const contact = (state, a, b, corner, stream, lap, kind = "entryInside") => {
   sim.delay[victim] += sim.contactSpin ? sim.contactSpin(victim, other, outcome, lost, corner) : lost;
   confirmContact(state, a, b, from);
   sim.afterIncident();
-  stewards(state, a, b);
+  collisionInvestigation(state, state.cars[a], state.cars[b].id, sim.leaderLap, evidence);
 };
 
 /** RF-SIM-09 / RF-3D-03. The very same oriented boxes as the lateral
@@ -1186,9 +1200,6 @@ export const confirmContact = (state, a, b, from) => {
     }
   }
 };
-
-/** RF-SIM-10: after a contact the stewards may look at the attacker (the quick mode's rule and stream). */
-const stewards = (state, a, b) => collisionInvestigation(state, state.cars[a], state.cars[b].id, state._sim.leaderLap);
 
 const round = (value) => Math.round(value * 100) / 100;
 
@@ -1411,7 +1422,7 @@ const settleDuel = (state, i, plan, straight) => {
   const third = plan.third >= 0 && !(sim.spPlan && sim.spPlan[plan.third]) && (!plan.deferred || (sim.behind[i] === plan.third && sim.active[plan.third] && sim.inPit[plan.third] === 0 && sim.duelRole[plan.third] === ROLE.NONE && sim.spZone[plan.third] === 0)) ? plan.third : -1;
   if (roll < contactChance) {
     if (!sim.claimTau) {
-      contact(state, i, ahead, zone.corner, stream, lap, "entryInside");
+      contact(state, i, ahead, zone.corner, stream, lap, "entryInside", entry);
       sim.cooldownUntil[i] = sim.clock + d.cooldownSec;
       return;
     }
@@ -1420,14 +1431,14 @@ const settleDuel = (state, i, plan, straight) => {
       // their boxes are together (claimTouchStep) - or at the corner's exit at the latest; not at the attack point.
       closeLive(sim, ahead);
       holdCorner(state, i, ahead, zone, side, covered, alongside, style);
-      leaveClaim(sim, i, ahead, CLAIM.CONTACT_ENTRY, -1, zone);
+      leaveClaim(sim, i, ahead, CLAIM.CONTACT_ENTRY, -1, zone, entry);
       logDuel(state, { ...entry, outcome: "claim-contact" });
       return;
     }
     // On the outside: through the corner side by side, the touch at its exit; no pass, no switchback.
     closeLive(sim, ahead);
     holdCorner(state, i, ahead, zone, side, covered, alongside, style);
-    leaveClaim(sim, i, ahead, CLAIM.CONTACT_EXIT, -1, zone);
+    leaveClaim(sim, i, ahead, CLAIM.CONTACT_EXIT, -1, zone, entry);
     logDuel(state, { ...entry, outcome: "claim-contact" });
     return;
   }

@@ -267,7 +267,8 @@ export const radioNowOf = (messages = [], timeOf = (message) => message.at, tau 
   (messages || []).forEach((message) => {
     const at = timeOf(message);
     if (!Number.isFinite(at) || at > tau || tau - at > showSec) return;
-    if (at >= bestAt) {
+    // RF-CMD-03. A routine call on the same tick must not mask a deadline.
+    if (at > bestAt || (at === bestAt && (!best?.kind?.startsWith("tia-") || message.kind?.startsWith("tia-")))) {
       best = message;
       bestAt = at;
     }

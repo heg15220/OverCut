@@ -532,11 +532,9 @@ describe("criterio 7.2 · whole races produce only era-legal events", () => {
   });
 
   it("stays era-legal with race control turned up (red flags, investigations, penalties)", () => {
-    const { offences, decisionLaps } = raceBalance.penalties;
-    const saved = JSON.parse(JSON.stringify({ offences, decisionLaps, red: raceBalance.raceControl.redFlag }));
+    const { offences } = raceBalance.penalties;
+    const saved = JSON.parse(JSON.stringify({ offences, red: raceBalance.raceControl.redFlag }));
     offences.jumpStart.chancePerCar = 0.3;
-    offences.collision.investigate = 1;
-    offences.collision.guilty = 1;
     offences.pitSpeeding.chancePerStop = 0.2;
     offences.unsafeRelease.chancePerStop = 0.2;
     raceBalance.raceControl.redFlag.crashChance = 0.6;

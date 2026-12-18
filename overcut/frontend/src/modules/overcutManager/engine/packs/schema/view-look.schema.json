@@ -343,12 +343,14 @@
     "quality": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "default", "coarsePointer", "levels"],
+      "required": ["$comment", "status", "default", "coarsePointer", "lowMaxPixelRatio", "lowTargetPixels", "levels"],
       "properties": {
         "$comment": { "type": "string" },
         "status": { "$ref": "#/definitions/status" },
         "default": { "enum": ["low", "medium", "high"] },
         "coarsePointer": { "enum": ["low", "medium", "high"] },
+        "lowMaxPixelRatio": { "type": "number", "minimum": 1, "maximum": 2 },
+        "lowTargetPixels": { "type": "integer", "minimum": 1 },
         "levels": {
           "type": "object",
           "additionalProperties": false,

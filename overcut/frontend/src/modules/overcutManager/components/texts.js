@@ -68,6 +68,7 @@ export const gapText = (row) => {
 };
 
 export const STATUS = {
+  disqualified: () => t("Descalificado", "Disqualified"),
   mechanical: () => t("Avería", "Mechanical"),
   accident: () => t("Accidente", "Accident"),
   collision: () => t("Colisión", "Collision"),
@@ -133,6 +134,7 @@ export const PENALTY = {
 };
 
 export const OFFENCE = {
+  yellowPass: () => t("adelantamiento con amarilla", "overtaking under yellow"),
   collision: () => t("provocar una colisión", "causing a collision"),
   pitSpeeding: () => t("exceso de velocidad en el pit lane", "speeding in the pit lane"),
   unsafeRelease: () => t("salida insegura del box", "unsafe release"),
@@ -581,7 +583,7 @@ export const eventText = (career, event) => {
       };
     case "rule-clarification":
       return {
-        title: t("La FIA cuestiona una pieza", "The FIA questions a part"),
+        title: t("La TIA cuestiona una pieza", "The TIA questions a part"),
         body: t(`Una aclaración técnica afecta a tu ${AREA[p.area]().toLowerCase()}. Recurrir cuesta ${money(p.cost)} y puede salir mal.`, `A technical clarification hits your ${AREA[p.area]().toLowerCase()}. An appeal costs ${money(p.cost)} and may fail.`),
         options: { comply: t("Acatar y modificar", "Comply and modify"), appeal: t("Recurrir", "Appeal") },
       };
@@ -736,6 +738,24 @@ export const OBJECTIVE_STATE = {
 export const radioText = (career, message, names) => {
   const who = names[message.carId] || "";
   switch (message.kind) {
+    case "tia-dsq":
+      return t(`${who}, bandera negra. La TIA nos descalifica por no cumplir la sanción. Retira el coche.`,
+        `${who}, black flag. TIA has disqualified us for missing the penalty. Retire the car.`);
+    case "tia-served":
+      return t(`${who}, sanción cumplida. Volvemos al plan de carrera.`, `${who}, penalty served. Back to our race plan.`);
+    case "tia-pit": {
+      const name = PENALTY[message.penalty]();
+      if (message.convertSeconds) return t(`${who}, el ${name} se convierte en ${message.convertSeconds} segundos en meta. No entres por la sanción.`,
+        `${who}, the ${name} converts to ${message.convertSeconds} seconds at the flag. Stay out for this penalty.`);
+      if (message.paused) return t(`${who}, plazo del ${name} en pausa. Espera a la bandera verde.`,
+        `${who}, the ${name} deadline is suspended. Wait for green.`);
+      const instruction = message.penalty === "driveThrough" ? t("Pasa por boxes sin parar.", "Drive through the pit lane without stopping.")
+        : t("Detente diez segundos en el box. Sin trabajo en el coche.", "Stop at our box for ten seconds. No work on the car.");
+      const order = message.hold ? t("Has aplazado la entrada.", "Entry on hold.") : instruction;
+      const time = message.remaining === 1 ? t("Última oportunidad. Si cruzas meta en pista, bandera negra.", "Last chance. Cross the line on track and it’s a black flag.")
+        : t(`Quedan ${message.remaining} vueltas para cumplir.`, `${message.remaining} laps left to serve.`);
+      return `${who}, ${name}. ${order} ${time}`;
+    }
     case "box-wet":
       return t(`Ingeniero a ${who}: «Está lloviendo. Valoramos montar ${COMPOUND[message.compound]().toLowerCase()}».`, `Engineer to ${who}: "It's raining. We're considering the ${COMPOUND[message.compound]().toLowerCase()} tyre."`);
     case "box-dry":
@@ -846,7 +866,74 @@ export const incidentRadioText = (message, names = {}) => {
 export const duelEvent = (duel) =>
   duel.outcome === "defended" || duel.outcome === "switchback-failed" ? { type: "defended", lap: duel.lap, carId: duel.attacker, otherId: duel.defender, corner: duel.corner ?? null } : null;
 
+// RF-SIM-10, RNF-08/09. One vocabulary for the HUD, feed and signed-off decisions.
+export function tiaWords(event, names = {}) {
+  const { type, caseId, finding, penalty, offence, cause, corner, strike, incidentLap } = event;
+  const who = names[event.carId] || event.carId;
+  const other = names[event.otherId] || event.otherId;
+  if (["penalty-warning", "black-flag", "penalty-served"].includes(type)) {
+    const dsq = type === "black-flag";
+    const served = type === "penalty-served";
+    const title = dsq ? t("Bandera negra · DSQ", "Black flag · DSQ")
+      : served ? t("Sanción cumplida", "Penalty served")
+      : event.remaining === 1 ? t("Última oportunidad", "Last chance") : t("Sanción pendiente", "Penalty due");
+    const name = PENALTY[penalty]?.() || penalty;
+    const reason = dsq ? t(`Descalificado por no cumplir el ${name}`, `Disqualified for failing to serve the ${name}`)
+      : served ? name : event.remaining === 1 ? t(`${name} · Entra antes de cruzar meta o recibirás bandera negra`, `${name} · Pit before crossing the line or face a black flag`)
+      : t(`${name} · Quedan ${event.remaining} vueltas`, `${name} · ${event.remaining} laps left`);
+    const meta = [event.sanctionId && `#${event.sanctionId}`, `${t("V", "L")}${event.lap}`].filter(Boolean).join(" · ");
+    return { title, subject: who, meta, reason, line: `${who} · ${reason}` };
+  }
+  if (type === "penalty-carried") {
+    const reason = t(`Pierde ${event.places} puestos en la próxima parrilla`, `${event.places}-place drop at the next Grand Prix`);
+    return { title: t("Sanción pendiente", "Penalty carried over"), subject: who, meta: t("Parrilla", "Grid"), reason, line: `${who} · ${reason}` };
+  }
+  const title = type === "investigation" ? t("Investigación", "Investigation")
+    : type === "black-white" ? t("Último aviso", "Final warning")
+    : type === "no-action" ? t("Sin sanción", "No further action")
+    : t("Sanción", "Penalty") + " · " + (penalty === "postRaceTime" ? `+${event.seconds} s` : PENALTY[penalty]?.() || penalty);
+  const liable = type === "penalty" && other ? t(`Sancionado · ${who}`, `Penalised · ${who}`) : null;
+  const subject = [liable || who, other].filter(Boolean).join(type === "penalty" ? " · " : " / ");
+  const detail = {
+    doubleYellow: t("Doble amarilla en el puesto de comisarios", "Double yellow at the marshal post"),
+    yellow: t("Amarilla en el puesto de comisarios", "Single yellow at the marshal post"),
+    rear: t("Alcance por detrás", "Rear-end contact"),
+    squeeze: t("Cerró el espacio al rival", "Closed the other car’s line"),
+    dive: t("Frenada tardía sin control suficiente", "Uncontrolled late braking"),
+    braking: t("Cambio de trayectoria en frenada", "Moved under braking"),
+    shared: t("Sin responsabilidad predominante", "No predominant fault"),
+    insufficient: t("Pruebas insuficientes", "Insufficient evidence"),
+    minor: t("Roce sin consecuencia apreciable", "Minor contact without material effect"),
+    notApplicable: t("Sin sanción aplicable en esta temporada", "No applicable sanction this season"),
+    retired: t("Piloto retirado, sin sanción en carrera", "Retired driver, no in-race penalty"),
+    speed: `${cause?.kmh} km/h · ${t("límite", "limit")} ${cause?.limit} km/h`,
+    release: t("Salida con tráfico en el carril rápido", "Released into fast-lane traffic"),
+    withinLimit: t("Velocidad dentro del límite", "Speed within limit"),
+    clear: t("Carril despejado", "Lane clear"),
+  }[finding];
+  const label = offence === "collision" ? t("Contacto", "Contact") : OFFENCE[offence]?.() || offence;
+  const lap = incidentLap ?? event.lap;
+  const meta = [caseId && `#${caseId}`, lap && `${t("V", "L")}${lap}`, corner && `${t("C", "T")}${corner}`].filter(Boolean).join(" · ");
+  const conversion = event.convertSeconds && t(`+${event.convertSeconds} s en meta`, `+${event.convertSeconds} s at the flag`);
+  const reason = [label, strike && `×${strike}`, detail, event.mitigated && t("Con atenuantes", "Mitigated"), conversion].filter(Boolean).join(" · ");
+  const evidence = [
+    Number.isFinite(cause?.distance) && t(`Tráfico a ${cause.distance.toFixed(1)} m`, `Traffic ${cause.distance.toFixed(1)} m away`),
+    Number.isFinite(cause?.closure) && `${t("Diferencia de velocidad", "Speed difference")} ${Math.abs(cause.closure * 3.6).toFixed(1)} km/h`,
+    Number.isFinite(cause?.overlap) && `${t("Solapamiento", "Overlap")} ${Math.round(100 * Math.min(1, cause.overlap))}%`,
+    cause?.line === "inside" && t("Ataque interior", "Inside attack"),
+    cause?.line === "outside" && t("Ataque exterior", "Outside attack"),
+    cause?.opening && t("Salida", "Race start"),
+    cause?.crowd && t("En grupo", "In a pack"),
+    cause?.wet && t("Pista mojada", "Wet track"),
+  ].filter(Boolean).join(" · ");
+  return { title, subject, liable, meta, reason, evidence, line: [subject, reason].filter(Boolean).join(" · ") };
+}
+
 export const commentary = (event, names, track) => {
+  if (event.tia) {
+    const words = tiaWords(event, names);
+    return `TIA ${words.meta} · ${words.title} · ${words.line}`;
+  }
   const a = names[event.carId] || "";
   const b = names[event.otherId] || "";
   const where = event.corner ? cornerLabel(event.corner, track) : "";

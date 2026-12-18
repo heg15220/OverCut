@@ -96,7 +96,8 @@ const topics = [
   [["green"], "Bandera verde", "Green flag"],
   [["sc", "rolling"], "Coche de seguridad", "Safety car"],
   [["vsc"], "VSC", "VSC"],
-  [["penalty"], "Sanción", "Penalty"],
+  [["penalty", "tia-pit", "tia-served"], "Sanción", "Penalty"],
+  [["tia-dsq"], "Bandera negra", "Black flag"],
   [["win", "podium", "shockWin", "shockPodium", "surprise"], "Meta", "Finish"],
 ];
 

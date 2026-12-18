@@ -284,6 +284,17 @@ export const eraOf = (career) => {
 
 export const currentRace = (career) => career.world.races[career.round] || null;
 
+/** RF-SIM-10, RNF-06. Retain the findings, not the live feature vectors. */
+const decisionsOf = state => (state.events || [])
+  .filter(e => e.tia && e.type !== "investigation" && e.type !== "penalty-warning")
+  .map(({ scores, cause, ...decision }) => ({
+    ...decision,
+    ...(Number.isFinite(cause?.kmh) ? { cause: { kmh: cause.kmh, limit: cause.limit } } : {}),
+    ...(Number.isFinite(cause?.distance) ? { cause: { distance: cause.distance } } : {}),
+    ...(Number.isFinite(cause?.closure) ? { cause: { closure: cause.closure, overlap: cause.overlap,
+      line: cause.line, wet: cause.wet, opening: cause.opening, crowd: cause.crowd } } : {}),
+  }));
+
 /** Every car on the grid as the race engine wants it. */
 /** Is this team run by the player (a spectator career has no player)? */
 const playerRuns = (career, teamId) => !career.spectator && teamId === career.teamId;
@@ -940,7 +951,8 @@ export const completeSprint = (career, state) => {
   });
   const finished = rows.filter((row) => row.status === "finished").map((row) => row.driverId);
   const others = rows.filter((row) => row.status !== "finished").map((row) => row.driverId);
-  weekend.sprint = { laps: state.laps, rows, driverPoints, teamPoints, order: [...finished, ...others], setsGrid: !sprintHasShootout(career) };
+  transferPenalties(career, state, true);
+  weekend.sprint = { laps: state.laps, rows, driverPoints, teamPoints, order: [...finished, ...others], setsGrid: !sprintHasShootout(career), decisions: decisionsOf(state) };
   weekend.stage = "strategy";
   reviewSession(weekend, "sprint");
   return weekend.sprint;
@@ -1034,7 +1046,7 @@ export const weekendRaceArgs = (career) => {
     forecastAccuracy: forecastAccuracyOf(career),
     rubber: sundayRubber(career),
     // RF-SIM-14: places lost for units over the era's allocation, set after the previous race.
-    gridPenalties: gridPenaltiesFor(career, entrants),
+    gridPenalties: raceGridPenalties(career, entrants),
     // A played qualifying: the tyre each of the top ten set its time on (2010-2021).
     ...(weekend.qualifying.startTyres && Object.keys(weekend.qualifying.startTyres).length ? { startTyres: weekend.qualifying.startTyres } : {}),
   };
@@ -1081,6 +1093,31 @@ export const planDelta = (career, plan) => {
   const best = suggestPlan(args);
   return Math.max(0, evaluatePlan({ ...args, plan }) - best.cost);
 };
+
+/** RF-SIM-10/14. A preview never consumes grid drops. A non-entrant keeps
+ * their outstanding sanction until their next Grand Prix, even after a transfer. */
+export function raceGridPenalties(career, entrants) {
+  const places = { ...gridPenaltiesFor(career, entrants) };
+  for (const { id } of entrants) {
+    const owed = career.tiaGrid?.[id];
+    if (owed > 0) places[id] = (places[id] || 0) + owed;
+  }
+  return places;
+}
+
+export function transferPenalties(career, state, sprint) {
+  if (!career.tiaGrid && !state.carriedGridPenalties) return;
+  const pending = { ...career.tiaGrid };
+  if (!sprint) {
+    for (const event of state.events) {
+      if (event.type === "grid-penalty") delete pending[event.carId];
+    }
+  }
+  for (const [id, places] of Object.entries(state.carriedGridPenalties || {})) {
+    pending[id] = (pending[id] || 0) + places;
+  }
+  career.tiaGrid = pending;
+}
 
 /** Commit a finished race to the season. */
 export const completeRace = (career, state) => {
@@ -1138,8 +1175,10 @@ export const completeRace = (career, state) => {
     pole: weekend.qualifying?.order?.[0] || null,
     teamPoints,
     safetyCars: state.events.filter((event) => event.type === "sc").length,
-    ...(sprint ? { sprint: { laps: sprint.laps, winner: sprint.rows[0]?.driverId || null } } : {}),
+    decisions: decisionsOf(state),
+    ...(sprint ? { sprint: { laps: sprint.laps, winner: sprint.rows[0]?.driverId || null, decisions: sprint.decisions } } : {}),
   };
+  transferPenalties(career, state, false);
   recordRace(career.season, summary);
   // The lap chart lives on the weekend only - the season keeps the summary, saves stay small.
   // RF-DEV-08: the race's incidents, for the damage closeWeekend applies.

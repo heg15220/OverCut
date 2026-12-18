@@ -194,15 +194,16 @@
     }
   },
   "penalties": {
-    "$comment": "RF-SIM-10, new. Cada infracción toma la primera sanción de su lista que exista en la era (era-defaults.json penaltyTypes); si ninguna existe, sin acción. Las de pasar por boxes se cumplen en serveWithinLaps vueltas o se convierten en tiempo al final.",
+    "$comment": "RF-SIM-10. La TIA elige dentro de las sanciones de la era. La primera compatible sirve de reserva. yellowPass usa la guía 2026 B1.8.4 y se limita a ese reglamento hasta contrastar tarifas anteriores.",
     "seconds": { "time5": 5, "time10": 10, "stopGo": 10 },
     "unserved": { "driveThrough": 20, "stopGo": 30 },
     "serveWithinLaps": 3,
-    "decisionLaps": [1, 3],
+    "pitConversion": { "modernFrom": 2014, "modernLaps": 3, "legacyLaps": 5 },
     "offences": {
-      "collision": { "from": 1950, "investigate": 0.55, "guilty": 0.55, "penalties": ["time10", "driveThrough", "stopGo"] },
-      "pitSpeeding": { "from": 1994, "chancePerStop": 0.005, "penalties": ["time5", "driveThrough"] },
-      "unsafeRelease": { "from": 2011, "chancePerStop": 0.003, "chanceStacked": 0.06, "penalties": ["time5", "driveThrough"] },
+      "yellowPass": { "from": 2026, "penalties": ["time10", "driveThrough", "stopGo"] },
+      "collision": { "from": 1950, "penalties": ["time10", "time5", "driveThrough", "stopGo"] },
+      "pitSpeeding": { "from": 1994, "chancePerStop": 0.005, "penalties": ["time5", "driveThrough", "stopGo"] },
+      "unsafeRelease": { "from": 2011, "chancePerStop": 0.003, "chanceStacked": 0.06, "penalties": ["time5", "time10", "driveThrough"] },
       "jumpStart": { "from": 1950, "chancePerCar": 0.002, "penalties": ["time5", "driveThrough", "postRaceTime"], "postRaceSeconds": 60 },
       "pitExitLine": {
         "$comment": "PIT-2 (incorporacion-pit, docs/manager/F1M24-GAMEPLAY.md §2.2): pisar con un neumático la línea blanca de la salida del pit lane. Regla: FIA ISC Anexo L, cap. IV, 6(c); en carrera 5 s o 10 s (FIA 2025 Formula 1 Penalty and Point Guidelines, 14-05-2025, https://www.fia.com/sites/default/files/2025_f1_guidelines_penalty_points_overview_-_14_may_clean_0.pdf, V). `from` pendiente: no se ha leído en qué año entra la línea de salida en el Anexo L ni en el reglamento deportivo de F1; mientras sea null nadie la juzga y engine/sim/pitLane.js exitLineOffence no tira ningún número (RNF-05: las semillas de antes no cambian). chancePerExit y aggressionPerZ: NV (orden de magnitud), por salida del pit lane, escalado por la agresividad del piloto (engine/drivers/skills.js skillZ).",

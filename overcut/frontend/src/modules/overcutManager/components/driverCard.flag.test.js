@@ -30,6 +30,8 @@ describe("HUD-4 · live: the flag", () => {
         <LiveRace state={state} onFinished={() => {}} title="Race" />
       </ManagerContext.Provider>,
     );
+    // RF-3D-04, RNF-09: the compact race mounts the tower on demand.
+    fireEvent.click(screen.getByRole("button", { name: /^Timing$/i }));
     fireEvent.click(screen.getByRole("button", { name: /to the flag/i }));
     act(() => {
       jest.advanceTimersByTime(200);

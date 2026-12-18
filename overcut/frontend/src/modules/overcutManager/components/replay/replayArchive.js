@@ -7,7 +7,7 @@ const incidentTypes = new Set(["impact", "contact", "partLost", "failure", "dnf"
 const supported = new Set([...incidentTypes, "pass", "mistake", "pit", "finished", "fastest", "flag"]);
 const otherOf = (event) => event.otherId ?? event.other ?? null;
 const involved = (clip, id) => clip.carId === id || (id != null && clip.otherId === id);
-const caseId = (event) => JSON.stringify([event.carId, event.offence]);
+const caseId = (event) => event.caseId ?? JSON.stringify([event.carId, event.offence]);
 
 export const createReplayArchive = (source, config = REPLAY) => {
   const ring = createReplayBuffer(config);
@@ -57,8 +57,11 @@ export const createReplayArchive = (source, config = REPLAY) => {
     }
     const other = otherOf(event);
     if (event.type === "investigation") {
+      const pass = event.offence === "yellowPass";
+      if (event.tia && !pass && event.offence !== "collision") return null;
       const match = clips.slice().reverse().find((clip) =>
-        (clip.type === "contact" || clip.type === "impact") && involved(clip, event.carId) &&
+        (pass ? clip.type === "pass" && clip.carId === event.carId : clip.type === "contact" || clip.type === "impact") &&
+        involved(clip, event.carId) &&
         (other == null || involved(clip, other)) && Math.abs(clip.at - at) <= config.postSec);
       if (match && (event.offence === "collision" || other != null)) {
         if (!pending.has(key)) pending.set(key, []);

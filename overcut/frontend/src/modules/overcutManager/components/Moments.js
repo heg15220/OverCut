@@ -20,6 +20,7 @@ import { useManager } from "./context";
 import { Badge, Flag, Livery, Rating, TeamBadge, TeamStripe, Layer, layerStyle, useLayerHost, seatedDrivers } from "./atoms";
 import { EventChoices } from "./Inbox";
 import { Honours, RacePoster } from "./Honours";
+import TiaDecisions from "./TiaDecisions";
 import { JobContract } from "./Contract";
 import { GAME_MODE, OBJECTIVE_STATE, inboxBody, inboxTitle, money, objectiveText, ordinal, raceName, shortDate, t } from "./texts";
 import "./styles/inbox.css";
@@ -207,6 +208,7 @@ export default function Moments() {
           </>
         }
       >
+        <TiaDecisions summary={summary} />
         <ol className="mn-mo-table" aria-label={t("Podio", "Podium")}>
           {podium.map((row, index) => (
             <li key={row.driverId}>
@@ -222,7 +224,7 @@ export default function Moments() {
           <ul className="mn-mo-table is-own">
             {own.map((row) => (
               <li key={row.driverId} className={row.points > 0 ? "is-points" : ""}>
-                <b>{row.status === "finished" ? row.position : t("Ab.", "DNF")}</b>
+                <b>{row.status === "finished" ? row.position : row.status === "disqualified" ? "DSQ" : t("Ab.", "DNF")}</b>
                 <TeamStripe color={team.color} />
                 <span>{row.name}</span>
                 <em>
@@ -243,7 +245,7 @@ export default function Moments() {
           <ol className="mn-mo-table">
             {summary.rows.map(row => (
               <li key={row.driverId} className={row.teamId === career.teamId ? "is-team" : undefined}>
-                <b>{row.status === "finished" ? row.position : t("Ab.", "DNF")}</b>
+                <b>{row.status === "finished" ? row.position : row.status === "disqualified" ? "DSQ" : t("Ab.", "DNF")}</b>
                 <TeamStripe color={career.world.teams[row.teamId]?.color} />
                 <span>{row.name}<small>{career.world.teams[row.teamId]?.name}</small></span>
                 <em>{row.points ?? 0} pts</em>

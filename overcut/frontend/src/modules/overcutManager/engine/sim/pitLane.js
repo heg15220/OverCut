@@ -504,7 +504,7 @@ const passesBox = (lane, i, parkedAt) => {
 // The fastest car keeps the right of way. A crew error may force it
 // to yield, never send a departing car into a car already alongside.
 // A team-mate waiting a full car length short cannot hold up its leader.
-export const atlasRelease = (sim, i) => {
+export const atlasRelease = (sim, i, witness) => {
   const { lane } = sim;
   const { cars, traffic } = lane;
   let approaching = false;
@@ -513,7 +513,13 @@ export const atlasRelease = (sim, i) => {
     const d = cars.boxS[i] - cars.s[j];
     if (Math.abs(d) < traffic.gap - 1e-8) return "occupied";
     if (d > 0 && d < LANE.unsafeRelease.gapMetres && cars.v[j] > 0 &&
-      passesBox(lane, j, cars.boxS[i])) approaching = true;
+      passesBox(lane, j, cars.boxS[i])) {
+      if (witness && (!approaching || d < witness.distance)) {
+        witness.index = j;
+        witness.distance = d;
+      }
+      approaching = true;
+    }
   }
   return approaching ? "yield" : "clear";
 };
