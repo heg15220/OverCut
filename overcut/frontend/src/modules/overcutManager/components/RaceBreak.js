@@ -1,7 +1,7 @@
 /** RF-WKD-02, RF-3D-04, RNF-02/05/08/09. Presentation only, never advances the simulator. */
 import React, { useEffect, useState } from "react";
-import { useOptionalConsent } from "../../../cookies/ConsentContext";
-import { AD_VIGNETTES_ENABLED, RACE_BREAKS } from "../../common/components/AdVignetteConfig";
+import AdSenseUnit, { useAdvertisingAllowed } from "../../common/components/AdSenseUnit";
+import { adDevice, googleUnit, RACE_BREAKS } from "../../common/components/AdVignetteConfig";
 import logo from "../../app/components/Resources/LogoOverCut.png";
 import { Track } from "./CircuitLoading";
 import { IconClose, IconExternal } from "./icons";
@@ -14,8 +14,16 @@ export function raceSlot({ lap, laps, fraction, green, sprint, blocked }) {
   return RACE_BREAKS.find(slot => distance >= slot.from && distance < slot.until) || null;
 }
 
-export function useRaceBreak(frame) {
-  const consent = useOptionalConsent();
+// Local manual check (RF-WKD-02, RF-CMD-04). Never change the production windows.
+const previewStart = process.env.NODE_ENV === "development" && process.env.REACT_APP_PREVIEW_RACE_BREAKS === "true";
+
+function openingSlot({ lap, laps, green, sprint, blocked }, { active, shown }) {
+  if (!green || blocked || sprint || lap < 1 || lap > 2 || lap >= laps) return null;
+  return active || RACE_BREAKS.find(slot => !shown.includes(slot.id)) || null;
+}
+
+export function useRaceBreak(frame, preview = previewStart) {
+  const allowed = useAdvertisingAllowed();
   const [visible, setVisible] = useState(() => !document.hidden);
   const [state, setState] = useState({ shown: [], active: null });
   useEffect(() => {
@@ -23,8 +31,13 @@ export function useRaceBreak(frame) {
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
-  const slot = AD_VIGNETTES_ENABLED && consent?.loaded && consent.ads && !consent.bannerOpen && visible
-    ? raceSlot(frame) : null;
+  const candidate = allowed && visible
+    ? (preview ? openingSlot(frame, state) : raceSlot(frame)) : null;
+  const device = adDevice(frame.width || window.innerWidth, frame.height || window.innerHeight,
+    window.matchMedia?.("(pointer: coarse)")?.matches);
+  const unit = candidate && !preview ? googleUnit(candidate, device) : null;
+  // Only a player pause can open a Google placement. House promotions run in live play.
+  const slot = unit ? (frame.paused && !frame.drawerOpen ? candidate : null) : (frame.paused ? null : candidate);
   // A missed opportunity expires. Pausing, replaying or rotating cannot restart the timer.
   useEffect(() => {
     setState(old => {
@@ -35,15 +48,36 @@ export function useRaceBreak(frame) {
   }, [slot]);
   const active = state.active === slot ? slot : null;
   useEffect(() => {
-    if (!active) return undefined;
+    if (!active || unit) return undefined;
     const timeout = setTimeout(() => setState(old => old.active === active ? { ...old, active: null } : old), active.durationMs);
     return () => clearTimeout(timeout);
-  }, [active]);
-  return { active, close: () => setState(old => ({ ...old, active: null })) };
+  }, [active, unit]);
+  const adHeight = device === "desktop" ? 90 : device === "tablet" ? 60 : 50;
+  // Keep the game and its controls 150 CSS pixels away from the Google creative.
+  const pausedHeight = adHeight + 150;
+  return { active, unit, device, pausedHeight, close: () => setState(old => ({ ...old, active: null })) };
 }
 
-export function RaceBreak({ slot, close, circuit, race, lap, laps }) {
+export function RaceBreak({ slot, close, circuit, race, lap, laps, unit, device }) {
   const label = t("Publicidad", "Advertisement");
+  if (unit) return (
+    <aside className="gp-break gp-break--paused" aria-label={label} data-slot={slot.id} data-device={device}>
+      <div className="gp-break__summary">
+        <Track circuit={circuit} />
+        <div>
+          <small>{t("Pausa", "Paused")} · {t("Vuelta", "Lap")} {lap} / {laps}</small>
+          <strong>{raceName(race.name)}</strong>
+        </div>
+      </div>
+      <small>{label}</small>
+      <AdSenseUnit unit={unit}>
+        <a className="oc-ad-house" data-provider="overcut" href={slot.targetUrl} target="_blank" rel="noopener noreferrer">
+          <img src={logo} alt="" />
+          <span><strong>{slot.title}</strong>{t(slot.es, slot.en)}</span>
+        </a>
+      </AdSenseUnit>
+    </aside>
+  );
   return (
     <aside className="gp-break" aria-label={label} data-slot={slot.id} data-provider={slot.provider}
       style={{ "--duration": slot.durationMs + "ms" }}>

@@ -3,14 +3,15 @@ import React from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useOptionalConsent } from "../../../cookies/ConsentContext";
 import { RACE_BREAKS } from "../../common/components/AdVignetteConfig";
+import * as config from "../../common/components/AdVignetteConfig";
 import { raceSlot, useRaceBreak } from "./RaceBreak";
 import { hudZonesOf } from "./hudLayout";
 
 jest.mock("../../../cookies/ConsentContext", () => ({ useOptionalConsent: jest.fn() }));
 
 const frame = { green: true, laps: 60, lap: 19, fraction: 0 };
-function Probe(props) {
-  const { active, close } = useRaceBreak({ ...frame, ...props });
+function Probe({ preview, ...props }) {
+  const { active, close } = useRaceBreak({ ...frame, ...props }, preview);
   return active ? <button type="button" onClick={close}>{active.id}</button> : null;
 }
 
@@ -18,7 +19,44 @@ beforeEach(() => {
   jest.useFakeTimers();
   useOptionalConsent.mockReturnValue({ loaded: true, ads: true });
 });
-afterEach(() => jest.useRealTimers());
+afterEach(() => {
+  jest.restoreAllMocks();
+  jest.useRealTimers();
+});
+
+test("RF-WKD-02 · Google only opens on player pause, once per window and without a timer", () => {
+  jest.spyOn(config, "googleUnit").mockReturnValue("1111111111");
+  const { rerender } = render(<Probe />);
+  expect(screen.queryByRole("button")).toBeNull();
+  rerender(<Probe paused />);
+  act(() => jest.advanceTimersByTime(60000));
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[0].id);
+  rerender(<Probe />);
+  expect(screen.queryByRole("button")).toBeNull();
+  rerender(<Probe paused />);
+  expect(screen.queryByRole("button")).toBeNull();
+  rerender(<Probe lap={40} paused />);
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[1].id);
+  rerender(<Probe lap={40} paused blocked />);
+  expect(screen.queryByRole("button")).toBeNull();
+});
+
+test("RF-WKD-02 · opening preview shows both slots once after lights out, with consent", () => {
+  useOptionalConsent.mockReturnValue({ loaded: true, ads: false });
+  const { rerender } = render(<Probe lap={1} preview />);
+  expect(screen.queryByRole("button")).toBeNull();
+  useOptionalConsent.mockReturnValue({ loaded: true, ads: true });
+  rerender(<Probe lap={1} preview green={false} />);
+  expect(screen.queryByRole("button")).toBeNull();
+  rerender(<Probe lap={1} preview />);
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[0].id);
+  act(() => jest.advanceTimersByTime(RACE_BREAKS[0].durationMs));
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[1].id);
+  fireEvent.click(screen.getByRole("button"));
+  expect(screen.queryByRole("button")).toBeNull();
+  rerender(<Probe lap={19} preview />);
+  expect(screen.queryByRole("button")).toBeNull();
+});
 
 test("only two windows between 30% and 80% of a GP, never on the opening or final lap", () => {
   expect(RACE_BREAKS).toHaveLength(2);
@@ -102,7 +140,7 @@ test("leaving the window removes the strip immediately, including a skip to the 
   expect(screen.queryByRole("button")).toBeNull();
 });
 
-test.each([[1101,560,60],[1280,720,78],[1920,1080,78]])("reserves the strip on %i x %i", (w,h,stripHeight) => {
+test.each([[1101,560,60],[1280,720,78],[1920,1080,78],[1280,720,240],[1920,1080,240]])("reserves the strip on %i x %i", (w,h,stripHeight) => {
   const zones = hudZonesOf({ w,h }, { cards: [{ open: true },{ open: false }], mid: true, map: true, stripHeight });
   expect(zones.zoned).toBe(true);
   for (const rect of [...zones.rects.cards, zones.rects.mid, zones.rects.side]) {

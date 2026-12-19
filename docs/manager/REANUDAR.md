@@ -1,12 +1,15 @@
-# OverCut Manager · cierre del 18 de diciembre de 2026
+# OverCut Manager · cierre del 19 de diciembre de 2026
 
-Rama [wp/overtake-ai](https://github.com/heg15220/OverCut/tree/wp/overtake-ai). El punto de partida fue `10a4e7f3c`. La [entrega privada TIA y HUD](https://github.com/heg15220/overcut-manager-assets/releases/tag/manager-20261218-tia-hud) identifica el commit de este cierre y contiene el modelo, herramientas y capturas.
+Rama [wp/overtake-ai](https://github.com/heg15220/OverCut/tree/wp/overtake-ai). La [entrega privada de publicidad y móvil](https://github.com/heg15220/overcut-manager-assets/releases/tag/manager-20261219-mobile-ads) parte de `b51aeb35e` y complementa la [entrega de TIA y HUD](https://github.com/heg15220/overcut-manager-assets/releases/tag/manager-20261218-tia-hud).
 
 ## Objetivo
 
 Mantener una dirección de carrera coherente con las pruebas físicas y el reglamento de cada temporada, sin perder fluidez ni acceso a las órdenes en teléfonos y tabletas. Poder mostrar dos campañas durante el GP sin interrumpir la simulación.
 
 ## Hasta dónde llegamos
+
+- Los [paneles compartidos](../PUBLICIDAD.md) eligen formato por dispositivo. `AD_VIGNETTES_ENABLED=false` quita toda la publicidad. Con el interruptor general activo y AdSense desactivado se mantienen las campañas propias si hay consentimiento. En carrera, Google solo tiene espacio durante pausas manuales en las dos ventanas previstas. La vista previa desde la salida requiere `REACT_APP_PREVIEW_RACE_BREAKS=true` en desarrollo.
+- «Al final» se mantiene visible en la esquina superior derecha del HUD compacto al desplazar la barra. Se probó con Playwright en cinco tamaños, con salto a meta en mapa y TV. La última tanda de publicidad y HUD pasó 140 pruebas en 10 suites y ESLint. Requisitos RF-WKD-02, RF-CMD-04, RF-3D-04 y RNF-09. El motor y los datos del apartado 7.2 del SRS se mantienen.
 
 - [TIA v2](TIA.md) integra expedientes, avisos por radio, resoluciones, historial y resultados. El modelo del navegador está en `data/tia.model.json` dentro del módulo. Entrenamiento y validación en `tools/tia/`. El entrenamiento usa escenarios sintéticos y una referencia histórica para calibrar sanciones.
 - El drive-through y el stop & go se cumplen por defecto en la primera oportunidad permitida. Aplazar y Cumplir permiten intervenir. Al tercer cruce válido sin entrar se aplica bandera negra automática. Los puntos del sprint previo se conservan. Los 5 o 10 segundos pendientes se cumplen antes del servicio o se suman al final.
@@ -17,7 +20,7 @@ Mantener una dirección de carrera coherente con las pruebas físicas y el regla
 
 1. Comprobar si siguen activos los puertos 8080 y 3000 y entrar en [el mánager local](http://localhost:3000/#/careerMode/manager). Probar Android e iOS reales en ambas orientaciones con 22 coches, lluvia y cámara TV. Medir los FPS y los tiempos de fotograma. Objetivo RNF-02 de 30 fps en móvil con calidad baja.
 2. Revisar la simulación rápida de 22 coches y 70 vueltas. RNF-01 sigue por encima de 2 s tanto en la referencia como en la integración. Las cifras están en TIA.md.
-3. Mantener las promociones internas mientras no se asignen creatividades externas. Repetir las comprobaciones del consentimiento y de las ventanas al cambiarlas.
+3. Revisar la altura de la cabecera en horizontal y las superposiciones entre los paneles y el aviso de repetición. Antes de activar AdSense, configurar los identificadores reales y la plataforma de consentimiento certificada. La prueba de Google se hizo con respuestas simuladas.
 
 ## Recuperación de modelos
 

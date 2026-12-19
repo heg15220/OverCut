@@ -1,30 +1,25 @@
 import React from "react";
-import { useConsent } from "../../../cookies/ConsentContext";
-import { AD_VIGNETTES_ENABLED } from "./AdVignetteConfig";
+import logo from "../../app/components/Resources/LogoOverCut.png";
+import AdSenseUnit from "./AdSenseUnit";
+import { googleUnit, RACE_BREAKS } from "./AdVignetteConfig";
 
-const AdPreviewCard = ({ slot, className = "" }) => {
-  const { loaded, ads } = useConsent();
-  const advertisingAllowed = AD_VIGNETTES_ENABLED && loaded && ads;
-  const canLink = advertisingAllowed && slot?.targetUrl;
-  const RootTag = canLink ? "a" : "article";
-  const rootProps = canLink
-    ? { href: slot.targetUrl, target: "_blank", rel: "noreferrer" }
-    : {};
+const promotions = [
+  ...RACE_BREAKS,
+  { title: "OverCut Manager", es: "Dirige tu escudería", en: "Manage your team", targetUrl: "#/careerMode/manager" },
+  { title: "OverCut", es: "Empieza tu trayectoria", en: "Start your career", targetUrl: "#/careerMode" },
+];
 
-  if (!advertisingAllowed) {
-    return null;
-  }
-
+export default function AdPreviewCard({ slot, device, locale, index = 0 }) {
+  const promo = slot.targetUrl ? slot : promotions[index];
   return (
-    <RootTag
-      {...rootProps}
-      className={["overcut-ad-card", className].filter(Boolean).join(" ")}
-      data-provider={slot?.provider || "placeholder"}
-      data-ad-consent="granted"
-      data-linked={canLink ? "true" : "false"}
-      aria-label="Publicidad"
-    />
+    <article className="overcut-ad-card" data-slot={slot.id}>
+      <small>{locale === "es" ? "Publicidad" : "Advertisements"}</small>
+      <AdSenseUnit unit={googleUnit(slot, device)}>
+        <a className="oc-ad-house" data-provider="overcut" href={promo.targetUrl} target="_blank" rel="noopener noreferrer">
+          <img src={logo} alt="" />
+          <span><strong>{promo.title || "OverCut"}</strong>{promo[locale]}</span>
+        </a>
+      </AdSenseUnit>
+    </article>
   );
-};
-
-export default AdPreviewCard;
+}

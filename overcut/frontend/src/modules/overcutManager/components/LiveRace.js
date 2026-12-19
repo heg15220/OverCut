@@ -1427,10 +1427,12 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   const spot = useRaceBreak({
     lap: displayLap, laps: current.laps, fraction: leaderProgress - Math.floor(leaderProgress),
     green: flag.kind === "green", sprint: sprint || current.sprint,
-    blocked: !source.steps || !playing || auto.held || !!replay || !!pitCar || pitEntries.length > 0 ||
+    paused: !playing, drawerOpen: compact && !!drawer, width: shell.box.w, height: shell.box.h,
+    blocked: !source.steps || auto.held || !!replay || !!pitCar || pitEntries.length > 0 ||
       sceneView.loading || leaderFinished || over || !hudLive,
   });
-  const stripHeight = spot.active ? (shell.box.h < 500 ? 48 : shell.box.h < 700 ? 60 : 78) : 0;
+  const stripHeight = !spot.active ? 0 : spot.unit ? spot.pausedHeight :
+    (shell.box.h < 500 ? 48 : shell.box.h < 700 ? 60 : 78);
   const zones = shell.canZone ? hudZonesOf(shell.box, { ...zoneState, stripHeight }) : { zoned: false };
   const zoned = Boolean(zones.zoned);
   const clockMode = clockModeOf({ replay: Boolean(replay) });
@@ -1439,6 +1441,13 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   const orderOptions = commands.teamOrders;
   const ORDER_LABEL = { free: t("Libres", "Race"), hold: t("Mantener", "Hold"), swap: t("Intercambiar", "Swap") };
   const orderIcons = { free: IconBattle, hold: IconLock, swap: IconShuffle };
+
+  const finishButton = (
+    <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost lv-play__finish" onClick={skip(source.toFlag)} disabled={over}>
+      <IconFastForward size={16} />
+      {t("Al final", "To the flag")}
+    </button>
+  );
 
   return (
     <ImmersiveHost active={shell.immersive} portal={shell.canImmerse}>
@@ -1563,7 +1572,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
             onSeek={(seconds) => { replayClock.current = replay.plan.stingSec + Math.max(0, Math.min(replay.plan.contentSec - 0.001, seconds)); }}
           />
         )}
-        {spot.active && <RaceBreak key={spot.active.id} slot={spot.active} close={spot.close} circuit={circuit} race={current.race} lap={displayLap} laps={current.laps} />}
+        {spot.active && <RaceBreak key={spot.active.id} slot={spot.active} unit={spot.unit} device={spot.device}
+          close={spot.close} circuit={circuit} race={current.race} lap={displayLap} laps={current.laps} />}
         {battleOn && (
           <div className="lv-chip lv-chip--battle" key={battleKey}>
             <BattleGraphic
@@ -1745,13 +1755,11 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
           <IconLap size={16} />
           <span className="wk-hide-md">{t("Una vuelta", "One lap")}</span>
         </button>
-        <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={skip(source.toFlag)} disabled={over}>
-          <IconFastForward size={16} />
-          {t("Al final", "To the flag")}
-        </button>
+        {!compact && finishButton}
         <SoundControl audio={audio} driverVoice={voice} />
         <ImmersiveToggle shell={shell} />
       </PlaybackBar>
+      {compact && finishButton}
     </div>
     </ImmersiveHost>
   );

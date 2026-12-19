@@ -1,66 +1,50 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useState } from "react";
 import AdPreviewCard from "./AdPreviewCard";
+import { useAdvertisingAllowed } from "./AdSenseUnit";
 import {
-  DESKTOP_AD_VIGNETTE_SLOTS,
-  MOBILE_BOTTOM_AD_VIGNETTE_SLOT,
-  TABLET_AD_VIGNETTE_SLOTS,
+  adLayout, BOTTOM_SLOTS, DESKTOP_AD_VIGNETTE_SLOTS, TABLET_AD_VIGNETTE_SLOTS,
 } from "./AdVignetteConfig";
 import "./AdVignetteLayout.css";
 
-const resolveLocale = () => {
-  const lang = navigator.language || navigator.userLanguage || "es";
-  return lang.toLowerCase().startsWith("es") ? "es" : "en";
-};
+const measure = placement => adLayout(window.innerWidth, window.innerHeight,
+  window.matchMedia?.("(pointer: coarse)")?.matches, placement);
 
-const splitBySide = (slots) => ({
-  left: slots.filter((slot) => slot.side === "left"),
-  right: slots.filter((slot) => slot.side === "right"),
-});
+function usePanelLayout(placement) {
+  const [layout, setLayout] = useState(() => measure(placement));
+  useEffect(() => {
+    const update = () => {
+      const next = measure(placement);
+      setLayout(old => old.device === next.device && old.rails === next.rails ? old : next);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [placement]);
+  return layout;
+}
 
-const AdColumn = ({ side, desktopSlots, tabletSlots, locale }) => (
-  <aside className={`overcut-ad-column overcut-ad-column--${side}`} aria-label="Publicidad">
-    <div className="overcut-ad-column__desktop">
-      {desktopSlots.map((slot) => (
-        <AdPreviewCard key={slot.id} slot={slot} locale={locale} className="overcut-ad-card--rail" />
+export default function AdVignetteLayout({ children, page = "games", placement = "auto" }) {
+  const allowed = useAdvertisingAllowed();
+  const { device, rails } = usePanelLayout(placement);
+  const locale = navigator.language?.toLowerCase().startsWith("es") ? "es" : "en";
+  const slots = device === "desktop" ? DESKTOP_AD_VIGNETTE_SLOTS : TABLET_AD_VIGNETTE_SLOTS;
+  const column = side => allowed && rails && (
+    <aside className={`overcut-ad-column overcut-ad-column--${side}`}>
+      {slots.map((slot, index) => slot.side === side && (
+        <AdPreviewCard key={slot.id} slot={slot} device={device} locale={locale} index={index} />
       ))}
-    </div>
-    <div className="overcut-ad-column__tablet">
-      {tabletSlots.map((slot) => (
-        <AdPreviewCard key={slot.id} slot={slot} locale={locale} className="overcut-ad-card--tablet" />
-      ))}
-    </div>
-  </aside>
-);
-
-const AdVignetteLayout = ({ children, page = "games", placement = "auto" }) => {
-  const locale = useMemo(resolveLocale, []);
-  const desktopSlots = useMemo(() => splitBySide(DESKTOP_AD_VIGNETTE_SLOTS), []);
-  const tabletSlots = useMemo(() => splitBySide(TABLET_AD_VIGNETTE_SLOTS), []);
+    </aside>
+  );
 
   return (
-    <section className={`overcut-ad-layout overcut-ad-layout--${page} overcut-ad-layout--${placement}`}>
-      <AdColumn
-        side="left"
-        desktopSlots={desktopSlots.left}
-        tabletSlots={tabletSlots.left}
-        locale={locale}
-      />
+    <section className={`overcut-ad-layout overcut-ad-layout--${page} overcut-ad-layout--${placement}`}
+      data-device={device} data-panels={allowed ? (rails ? "rails" : "bottom") : "off"}>
+      {column("left")}
       <main className="overcut-ad-layout__content">{children}</main>
-      <AdColumn
-        side="right"
-        desktopSlots={desktopSlots.right}
-        tabletSlots={tabletSlots.right}
-        locale={locale}
-      />
-      <div className="overcut-ad-layout__mobile-bottom" aria-label="Publicidad">
-        <AdPreviewCard
-          slot={MOBILE_BOTTOM_AD_VIGNETTE_SLOT}
-          locale={locale}
-          className="overcut-ad-card--mobile-bottom"
-        />
+      {column("right")}
+      <div className="overcut-ad-layout__mobile-bottom">
+        {allowed && !rails && <AdPreviewCard slot={BOTTOM_SLOTS[device]} device={device} locale={locale} />}
       </div>
     </section>
   );
-};
-
-export default AdVignetteLayout;
+}

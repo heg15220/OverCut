@@ -86,6 +86,28 @@
 /* A stable layer for portrait, landscape and split-screen tablets. */
 body:has(.lv-immersive-root .lv--race) { overflow: hidden; }
 .overcut-ad-layout:has(.lv--race, .lv-host-anchor.is-away) > .overcut-ad-layout__mobile-bottom { display: none; }
+.gp-break.gp-break--paused {
+  box-sizing: border-box;
+  justify-content: center;
+  grid-template-columns: min(100%, var(--banner-width, 728px));
+  grid-template-rows: 130px 19px calc(var(--strip) - 150px);
+  text-align: center;
+}
+.gp-break__summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: left;
+  padding: 8px;
+}
+.gp-break__summary .oc-load__track { width: 30%; height: 85px; flex: none; }
+.gp-break__summary small { color: #ffca14; }
+.gp-break__summary strong { margin-top: 5px; }
+.gp-break--paused[data-device="tablet"] { --banner-width: 468px; }
+.gp-break--paused[data-device="mobile"] { --banner-width: 320px; }
+.gp-break--paused > small { align-self: center; }
+.gp-break--paused::after { content: none; }
 .lv-immersive-root:has(.lv--race) {
   top: env(safe-area-inset-top,0px) !important;
   bottom: env(safe-area-inset-bottom,0px) !important;
@@ -94,6 +116,7 @@ body:has(.lv-immersive-root .lv--race) { overflow: hidden; }
 }
 .lv.lv--race[data-pocket] {
   --transport: 44px;
+  --finish-width: 94px;
   --dock: 54px;
   --panel-room: calc(100% - var(--transport) - var(--dock) - var(--strip) - 36px);
   --panel-base: calc(var(--dock) + var(--strip));
@@ -122,7 +145,8 @@ body:has(.lv-immersive-root .lv--race) { overflow: hidden; }
 .lv.lv--race[data-pocket] .lv-overlay > * { max-width: 100%; }
 .lv.lv--race[data-pocket] > .lv-play {
   position: absolute;
-  inset: 0 0 auto;
+  inset: 0 var(--finish-width) auto 0;
+  width: auto;
   z-index: 8;
   display: flex;
   flex-flow: row nowrap;
@@ -137,6 +161,28 @@ body:has(.lv-immersive-root .lv--race) { overflow: hidden; }
   background: #0c1421;
   clip-path: none;
 }
+/* RF-CMD-04 · Keep the finish action outside the scrolling transport controls. */
+.lv.lv--race[data-pocket] > .lv-play__finish {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: 8;
+  box-sizing: border-box;
+  width: var(--finish-width);
+  height: var(--transport);
+  padding: 0 4px;
+  gap: 5px;
+  border: 0;
+  border-left: 1px solid #42536a;
+  border-radius: 0;
+  background: #16263e;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.lv[data-pocket] > .lv-play__finish svg { color: #ffca14; }
+.lv[data-pocket] > .lv-play__finish:active { background: #284468; }
+.lv[data-pocket] > .lv-play__finish:focus-visible { outline: 2px solid #ffca14; outline-offset: -3px; }
 .lv[data-pocket] .lv-play::-webkit-scrollbar { display: none; }
 .lv[data-pocket] .lv-play > *, .lv[data-pocket] .lv-play .lv-play__skips {
   flex: none;
@@ -175,6 +221,9 @@ body:has(.lv-immersive-root .lv--race) { overflow: hidden; }
   border-top: 1px solid #344352;
   justify-content: space-evenly;
 }
+.lv.lv--race[data-pocket]:has(.gp-break--paused) > .lv-stage { bottom: 0; }
+.lv.lv--race[data-pocket]:has(.gp-break--paused) .gp-dock { bottom: var(--strip); }
+.lv.lv--race[data-pocket]:has(.gp-break--paused) .lv-chip--battle { display: none; }
 .gp-dock button { flex: 1; flex-direction: column; font-size: 11px; line-height: 1; border-right: 1px solid #ffffff15; }
 .gp-dock button strong { border-left: 3px solid; padding-left: 5px; font-size: 16px; }
 .gp-dock button[aria-expanded=true] { background: #ffca14; color: #071123; }

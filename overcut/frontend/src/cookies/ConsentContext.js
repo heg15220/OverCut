@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { resetAdSense } from "../modules/common/components/adSenseScript";
 import { getConsent, saveConsent } from "../backend/consentService";
 import { loadScriptOnce, insertRawScriptOnce, unloadAllByPrefix } from "./ScriptManager";
 
@@ -9,6 +10,7 @@ export const ConsentProvider = ({ children }) => {
   const [preferences, setPreferences] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [ads, setAds] = useState(false);
+  const revision = useRef(0);
 
   // UI
   const [bannerOpen, setBannerOpen] = useState(true);   // muestra/oculta la modal
@@ -18,6 +20,7 @@ export const ConsentProvider = ({ children }) => {
   useEffect(() => {
     getConsent(
       (dto) => {
+        if (revision.current) return;
         setPreferences(!!dto.preferences);
         setAnalytics(!!dto.analytics);
         setAds(!!dto.ads);
@@ -26,6 +29,7 @@ export const ConsentProvider = ({ children }) => {
         setLoaded(true);
       },
       () => {
+        if (revision.current) return;
         setLoaded(true);
         setBannerOpen(true);
       }
@@ -48,31 +52,32 @@ export const ConsentProvider = ({ children }) => {
       unloadAllByPrefix("ga:");
     }
 
-    if (ads) {
-      loadScriptOnce("ads:gtm", "https://www.googletagmanager.com/gtm.js?id=GTM-YYYYYYY");
-    } else {
-      unloadAllByPrefix("ads:");
-    }
+    if (!ads) resetAdSense();
   }, [loaded, analytics, ads]);
 
-  const setAndPersist = (next) =>
+  const setAndPersist = useCallback((next) => {
+    const request = ++revision.current;
+    if (!next.ads) setAds(false);
+    setLoaded(true);
     saveConsent(next, () => {
+      if (revision.current !== request) return;
       setPreferences(!!next.preferences);
       setAnalytics(!!next.analytics);
       setAds(!!next.ads);
     });
+  }, []);
 
-  const acceptAll = () => {
+  const acceptAll = useCallback(() => {
     setAndPersist({ preferences: true, analytics: true, ads: true });
     setBannerOpen(false);
     setConfigOpen(false);
-  };
+  }, [setAndPersist]);
 
-  const rejectAll = () => {
+  const rejectAll = useCallback(() => {
     setAndPersist({ preferences: false, analytics: false, ads: false });
     setBannerOpen(false);
     setConfigOpen(false);
-  };
+  }, [setAndPersist]);
 
   // Reabrir modal directamente en "Configurar" desde cualquier parte (p.ej. footer)
   const openConfig = () => {
@@ -88,7 +93,7 @@ export const ConsentProvider = ({ children }) => {
     openConfig,
     acceptAll, rejectAll,
     save: (flags) => setAndPersist(flags),
-  }), [loaded, preferences, analytics, ads, bannerOpen, configOpen]);
+  }), [loaded, preferences, analytics, ads, bannerOpen, configOpen, acceptAll, rejectAll, setAndPersist]);
 
   return <ConsentContext.Provider value={value}>{children}</ConsentContext.Provider>;
 };

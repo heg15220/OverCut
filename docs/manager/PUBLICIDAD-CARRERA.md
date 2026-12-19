@@ -11,9 +11,15 @@ El panel se integra en la vista en directo del mánager. La carrera sigue avanza
 
 Cada espacio aparece como máximo una vez por GP en directo. El cierre, un cambio de bandera, la pausa, los boxes del jugador, una repetición o el final de la ventana retiran el panel. El giro de pantalla conserva el temporizador. Solo puede empezar con bandera verde y la pestaña visible. Si se salta una ventana entera, se pierde esa oportunidad. La primera vuelta, la última, los sprints, las carreras simuladas al instante y las demás sesiones quedan excluidos.
 
-## Sustituir las promociones
+## Anuncios de Google
 
-Editar [RACE_BREAKS](../../overcut/frontend/src/modules/common/components/AdVignetteConfig.js). Cada campaña tiene un identificador único, una duración en milisegundos, un enlace y textos en español e inglés. Al indicar una imagen en `imageUrl`, el panel muestra esa creatividad con `title` como texto alternativo. Para una campaña propia de texto, dejar la imagen vacía y configurar `title`, `es`, `en` y `targetUrl`. El enlace se abre en otra pestaña. Las campañas iniciales usan recursos de OverCut y no requieren una cuenta de anuncios. El panel no añade un SDK ni envía métricas de impresiones.
+La [configuración compartida de publicidad](../PUBLICIDAD.md) también se aplica al GP. Con AdSense activado y un bloque válido para el dispositivo, la oportunidad se abre cuando el jugador pausa la carrera dentro de una de las dos ventanas. El bloque permanece durante la pausa y se retira al reanudar. Las pausas automáticas del juego quedan excluidas. Cada ventana se consume una sola vez. Si el jugador sigue corriendo sin pausar, no se solicita ese anuncio. Los 12 segundos de la tabla corresponden exclusivamente a las promociones internas en directo.
+
+Con `REACT_APP_PREVIEW_RACE_BREAKS=true` en desarrollo se prueban ambas promociones internas desde la salida. Esta prueba tiene prioridad sobre AdSense en carrera y se ignora en producción.
+
+## Sustituir las promociones internas
+
+Editar [RACE_BREAKS](../../overcut/frontend/src/modules/common/components/AdVignetteConfig.js). Cada campaña tiene un identificador único, una duración en milisegundos, un enlace y textos en español e inglés. Al indicar una imagen en `imageUrl`, el panel muestra esa creatividad con `title` como texto alternativo. Para una campaña propia de texto, dejar la imagen vacía y configurar `title`, `es`, `en` y `targetUrl`. El enlace se abre en otra pestaña. Las campañas internas usan recursos de OverCut y no requieren una cuenta de anuncios.
 
 ## Comprobación
 

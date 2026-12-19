@@ -1,8 +1,36 @@
 export const AD_VIGNETTES_ENABLED = true;
+// Frontend build settings. The public publisher ID and responsive display
+// unit IDs come from AdSense. Invalid or missing IDs keep the house creative.
+export const ADSENSE_ENABLED = process.env.REACT_APP_ADSENSE_ENABLED === "true";
+export const ADSENSE_CLIENT = process.env.REACT_APP_ADSENSE_CLIENT || "";
+const units = {
+  desktop: process.env.REACT_APP_ADSENSE_SLOT_DESKTOP,
+  tablet: process.env.REACT_APP_ADSENSE_SLOT_TABLET,
+  mobile: process.env.REACT_APP_ADSENSE_SLOT_MOBILE,
+};
+
+export function googleUnit(slot, device) {
+  const id = slot?.units?.[device] || slot?.adUnitId || units[device];
+  if (!AD_VIGNETTES_ENABLED || !ADSENSE_ENABLED || !/^ca-pub-\d{16}$/.test(ADSENSE_CLIENT)) return null;
+  return /^\d{10}$/.test(id) ? id : null;
+}
+
+export function adDevice(width, height, touch) {
+  const short = Math.min(width, height);
+  if (width < 600 || (short < 540 && width < 1000)) return "mobile";
+  if (width < 1200 || (touch && width <= 1366)) return "tablet";
+  return "desktop";
+}
+
+export function adLayout(width, height, touch, placement) {
+  const device = adDevice(width, height, touch);
+  const rails = placement !== "bottom" && device !== "mobile" && width >= 1000 && width > height;
+  return { device, rails };
+}
 
 const createSlot = (id, overrides = {}) => ({
   id,
-  provider: "google-ads-ready",
+  provider: "overcut",
   adUnitId: "",
   targetUrl: "",
   ...overrides,
@@ -21,22 +49,22 @@ export const DESKTOP_AD_VIGNETTE_SLOTS = [
   createSlot("desktop-left-top", {
     side: "left",
     sizeLabel: "Desktop rail",
-    fallbackSize: "160 x 280",
+    fallbackSize: "160 x 300",
   }),
   createSlot("desktop-left-bottom", {
     side: "left",
     sizeLabel: "Desktop rail",
-    fallbackSize: "160 x 280",
+    fallbackSize: "160 x 300",
   }),
   createSlot("desktop-right-top", {
     side: "right",
     sizeLabel: "Desktop rail",
-    fallbackSize: "160 x 280",
+    fallbackSize: "160 x 300",
   }),
   createSlot("desktop-right-bottom", {
     side: "right",
     sizeLabel: "Desktop rail",
-    fallbackSize: "160 x 280",
+    fallbackSize: "160 x 300",
   }),
 ];
 
@@ -67,3 +95,9 @@ export const MOBILE_BOTTOM_AD_VIGNETTE_SLOT = createSlot("mobile-bottom", {
   sizeLabel: "Mobile bottom",
   fallbackSize: "Adaptive",
 });
+
+export const BOTTOM_SLOTS = {
+  mobile: MOBILE_BOTTOM_AD_VIGNETTE_SLOT,
+  tablet: createSlot("tablet-bottom"),
+  desktop: createSlot("desktop-bottom"),
+};
