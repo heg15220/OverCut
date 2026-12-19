@@ -109,9 +109,14 @@ const deliveredOf = (career) => new Set(career.historical?.delivered || []);
 
 /** The events due now and not delivered yet, in date order (pure). */
 export const dueHistoryEvents = (career, { events, through } = {}) => {
+  // A custom calendar has no mapping to the real championship's round numbers.
+  if (career.customSeason) return [];
   const delivered = deliveredOf(career);
   return eventsOf(career, events)
     .filter((event) => !delivered.has(event.id) && isDue(event, career))
+    // Mid-season reports sometimes give away a winner in the headline alone.
+    // Grid effects remain independent of mail delivery.
+    .filter(event => !event.round || event.round <= career.round || event.round === 1 || event.preRace || effectOf(event, career))
     // The grid uses the constraints directly. A dated race report in the
     // interactive diary must wait for the race, even for a fixed entry change.
     .filter(event => !through || event.date <= through)

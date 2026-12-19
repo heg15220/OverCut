@@ -45,7 +45,7 @@ export function conversation(c, e) {
   const template = model.replies[intent]?.[e.line ?? 0]?.[locale === "es" ? 0 : 1];
   if (!template || (e.intent && intent !== e.intent)) return unknown;
   const goal = ambitionOf(c, e.driverId);
-  const role = ROLE[e.role]?.()?.toLowerCase();
+  const role = e.seat === "reserve" ? t("reserva","reserve") : ROLE[e.role]?.()?.toLowerCase();
   const duration = e.years === 1 ? t("un año", "one year") : e.years + t(" años", " years");
   const terms = e.salary && role && e.years ? money(e.salary) + t(" al año durante ", " per year for ") + duration + ", " + role : null;
   const slots = {
@@ -84,7 +84,8 @@ export function conversation(c, e) {
     case "role":
       return reply(t(`¿Aceptaría ${who} un cambio a ${role}?`, `Would ${who} switch to ${role}?`), agent,
         e.salary && t(`Quedan ${e.remaining} rondas.`, `${e.remaining} rounds left.`));
-    case "offer": return reply(t(`Oferta a ${who}`, `Offer for ${who}`), agent, intent === "accepted" && terms + ".");
+    case "offer": return reply(t(`Oferta a ${who}`, `Offer for ${who}`), agent, intent === "accepted" && terms + ".",
+      e.bonus > 0 && ["accepted","counter"].includes(intent) && t(`La prima de ${money(e.bonus)} se abona al firmar.`, `The ${money(e.bonus)} bonus is due on signature.`));
     case "debrief": return reply(t("¿Cómo lo ves?", "How do you see things?"), who, raceFeedback(e.result, goal),
       e.mate?.name && e.result?.status === "finished" && t(`${e.mate.name} terminó en P${e.mate.position}.`, `${e.mate.name} finished P${e.mate.position}.`),
       e.pending && e.role === "second" && t("Tenemos pendiente el compromiso sobre mi puesto.", "We still have that commitment about my role."));

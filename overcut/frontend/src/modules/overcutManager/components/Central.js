@@ -436,7 +436,7 @@ function InboxHighlights() {
             const decide = item.kind === "event" && !item.event?.resolved;
             return (
               <li key={item.id}>
-                <button type="button" className={item.read ? "" : "is-unread"} onClick={() => go("inbox")}>
+                <button type="button" className={item.read ? "" : "is-unread"} onClick={() => go("inbox", { inboxId: item.id })}>
                   <i className="mn-home-list__dot" aria-hidden="true" />
                   <span>{inboxTitle(career, item)}</span>
                   {decide ? <Badge tone="accent">{t("Decidir", "Decide")}</Badge> : <IconChevronRight size={16} />}

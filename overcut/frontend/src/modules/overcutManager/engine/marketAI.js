@@ -233,7 +233,7 @@ export const fillRivalSeats = ({ world, previous, userId, locked = new Set(), fi
         place(driver, team, { until: contract.until });
         return;
       }
-      const competing = !strict && Object.values(policies).some(p => p.lead?.driverId === id);
+      const competing = !strict && Object.values(policies).some(p => p.lead?.driverId === id && p.lead.stage !== "rumour");
       if (retains({ competing, desirability: desirability[team.id] ?? 0.5, beat: beats[id], isProtected: protectedIds.has(id), stream })) {
         place(driver, team, {});
       }

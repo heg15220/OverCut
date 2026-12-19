@@ -14,6 +14,7 @@ import {
   startProject, startableYears, entrantsFor,
 } from "./career";
 import { startNextSeason } from "./offseason";
+import { raceReportOf } from "./teamReports";
 import { askingTerms, makeOffer, signDriver, marketStatusOf } from "./market";
 import { resolveEvent } from "./events";
 import { requestPit, runningOrder, setMode, stepLap, suggestPlan, tyreTime } from "./race";
@@ -190,8 +191,11 @@ describe("a season and the next", () => {
     playSeason(career);
     if (career.ended) return;
     openOffseason(career);
+    const lastMail = career.inbox.find(item => item.kind === "race-report");
+    const lastReport = raceReportOf(career, lastMail);
     startNextSeason(extended, career);
     expect(career.year).toBe(2025);
+    expect(raceReportOf(career, career.inbox.find(item => item.id === lastMail.id))).toEqual(lastReport);
     expect(career.world.drivers["lewis-hamilton"].teamId).toBe("ferrari");
     expect(career.world.drivers["carlos-sainz"].teamId).toBe("mercedes");
   });

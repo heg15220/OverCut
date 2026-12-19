@@ -22,6 +22,7 @@ import {
 import { driverSalary, prizeMoney, roundMoney, sponsorIncome } from "./economy";
 import { BACKERS, HEADQUARTERS, enginesFor, shortCode } from "./identity";
 import { addInbox, addNews } from "./inbox";
+import { fileRaceReport, fileWelcome } from "./teamReports";
 import { ledger, startingStaff, userTeam } from "./market";
 import { boardAfterRace, checkJobSecurity, generateJobOffers, seasonReview, setObjectives } from "./board";
 import { maybeEvent, settlePromises } from "./events";
@@ -260,7 +261,7 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
   createFinance(career);
 
   setObjectives(career);
-  addInbox(career, { kind: "welcome", teamId: team.id, year, owner });
+  fileWelcome(career);
   addInbox(career, { kind: "objectives" });
   addNews(career, { kind: owner ? "new-team" : "new-principal", teamId: team.id, manager: career.managerName });
   if (!personalized && isRegulationReset(year + 1)) addInbox(career, { kind: "regulations", year: year + 1 });
@@ -1297,8 +1298,10 @@ export const closeWeekend = (career, context = null, { interactive = false } = {
   developmentAfterRace(career);
   rivalDevelopment(career);
   // RF-FIN-01/03: sponsorship, prize instalment, bonuses, hospitality, engine sales, fixed costs and damage.
-  financeAfterRace(career, summary);
+  const confidence = career.board.confidence;
+  const settlement = financeAfterRace(career, summary);
   boardAfterRace(career, summary);
+  fileRaceReport(career, settlement, confidence);
   if (career.ended && !career.jobOffers.length) career.jobOffers = generateJobOffers(career, "sacked");
 
   const marketRound = Math.ceil(raceCount * MARKET.openShare);

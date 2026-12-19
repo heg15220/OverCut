@@ -18,6 +18,25 @@
   "properties": {
     "$comment": { "$ref": "#/definitions/comment" },
     "version": { "const": 1 },
+    "negotiation": {
+      "type": "object",
+      "required": ["validRounds", "cooldown", "leadWeight", "continuityWeight", "contactPremium", "talksPremium", "premiumCap", "floor", "priority", "concession", "reserveCost", "bonusLimit"],
+      "properties": {
+        "validRounds": { "type": "integer", "minimum": 1 },
+        "cooldown": { "type": "integer", "minimum": 1 },
+        "leadWeight": { "$ref": "#/definitions/nonNegative" },
+        "continuityWeight": { "$ref": "#/definitions/share" },
+        "contactPremium": { "$ref": "#/definitions/share" },
+        "talksPremium": { "$ref": "#/definitions/share" },
+        "premiumCap": { "$ref": "#/definitions/share" },
+        "floor": { "$ref": "#/definitions/share" },
+        "priority": { "$ref": "#/definitions/share" },
+        "concession": { "$ref": "#/definitions/share" },
+        "reserveCost": { "$ref": "#/definitions/share" },
+        "bonusLimit": { "$ref": "#/definitions/share" }
+      },
+      "additionalProperties": false
+    },
     "real": {
       "type": "object",
       "additionalProperties": false,

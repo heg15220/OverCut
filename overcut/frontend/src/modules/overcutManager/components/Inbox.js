@@ -4,16 +4,18 @@
  * history, delivered on its date with its source. Styles: ./styles/inbox.css.
  */
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { markAllRead, markRead } from "../engine/inbox";
 import { resolveEvent } from "../engine/events";
+import { raceReportOf } from "../engine/teamReports";
 import { ContractButton, contractAmount } from "./Contract";
 import { useManager } from "./context";
 import { Badge, EmptyState, PageHeader, Panel, Tabs } from "./atoms";
 import { IconAlert, IconArrowDown, IconArrowUp, IconCheck, IconInbox, IconTyre, IconWallet } from "./icons";
-import { IconArrowLeft, IconBook, IconExternal, IconFork } from "./icons";
+import { IconArrowLeft, IconBook, IconExternal, IconFork, IconHelmet, IconFlag, IconTrophy } from "./icons";
+import { liveBriefs, LiveBrief, RaceReport, Objectives, Links } from "./InboxReports";
 import { effectsOf } from "./eventEffects";
-import { AREA, FINANCE_INBOX, eventOutcome, eventText, inboxBody, inboxTitle, money, shortDate, t } from "./texts";
+import { AREA, FINANCE_INBOX, eventOutcome, eventText, historyLabel, inboxBody, inboxTitle, money, shortDate, t } from "./texts";
 import "./styles/inbox.css";
 
 const ALERTS = new Set(["board-warning", "investors-warning", "sacked", "investors-out", "bankrupt", "part-damage", "unit-penalty", "cost-cap-breach", "cost-cap-fine", "rd-failed", "design-failed"]);
@@ -22,6 +24,7 @@ const CAR = new Set(["rd-done", "design-done", "parts-built", "upgrade-done", "u
 
 /** Which shelf a message sits on: a decision, history, a warning, or the rest of the team's mail. */
 export const inboxCategory = (item) => {
+  if (item.live || item.kind === "race-report") return "report";
   if (item.kind === "event") return "decision";
   if (item.kind === "history-event") return "history";
   if (ALERTS.has(item.kind)) return "alert";
@@ -29,6 +32,10 @@ export const inboxCategory = (item) => {
 };
 
 const iconFor = (item) => {
+  if (item.kind === "track") return IconFlag;
+  if (item.kind === "operations") return IconWallet;
+  if (item.kind === "lineup") return IconHelmet;
+  if (item.kind === "race-report") return IconTrophy;
   const category = inboxCategory(item);
   if (category === "decision") return IconFork;
   if (category === "history") return IconBook;
@@ -38,11 +45,21 @@ const iconFor = (item) => {
   return IconInbox;
 };
 
-const historyLabel = (item) =>
-  item.sensitive ? t("En memoria", "In memoriam") : item.anchor === "guided" ? t("En la historia real", "In real history") : t("Historia", "History");
+const sender = item => {
+  if (item.kind === "history-event") return historyLabel(item);
+  if (item.kind === "event") return item.event.resolved ? t("Decidido", "Decided") : t("Decisión pendiente", "Pending decision");
+  if (item.kind === "race-report") return t("Informe de carrera", "Race report");
+  if (item.kind === "track") return t("Muro de boxes", "Pit wall");
+  if (item.kind === "lineup" || ["expiring","market-open"].includes(item.kind)) return t("Dirección deportiva", "Sporting director");
+  if (["objectives","board-warning","board-midseason","welcome"].includes(item.kind)) return t("Directiva", "Board");
+  if (FINANCE.has(item.kind) || item.kind === "operations") return t("Operaciones", "Operations");
+  if (CAR.has(item.kind) || ["part-damage","unit-penalty","design-failed","rd-failed"].includes(item.kind)) return t("Ingeniería", "Engineering");
+  return t("Equipo", "Team");
+};
 
 /** The title without the history label in front of it (the label is drawn as a badge). */
 const titleOf = (career, item) => {
+  if (item.live) return item.title;
   const title = inboxTitle(career, item);
   if (item.kind !== "history-event") return title;
   const [, ...rest] = title.split(" · ");
@@ -173,12 +190,14 @@ export function EventChoices({ item, onDone }) {
 function Message({ career, item, onBack }) {
   const category = inboxCategory(item);
   const source = item.kind === "history-event" ? FINANCE_INBOX["history-event"].source(career, item) : null;
-  const when = item.date ? shortDate(item.date) : `${t("Ronda", "Round")} ${Math.min(item.round + 1, career.world.races.length)} · ${item.year}`;
+  const when = item.live ? t("Actualizado con tu partida", "Current save") : item.date
+    ? `${shortDate(item.date)} · ${item.year}` : `${t("Ronda", "Round")} ${item.round + 1} · ${item.year}`;
   const badge = {
     decision: item.event?.resolved ? <Badge tone="neutral">{t("Decidido", "Decided")}</Badge> : <Badge tone="warn" dot>{t("Decisión pendiente", "Decision pending")}</Badge>,
     history: <Badge tone={item.sensitive ? "neutral" : "info"}>{historyLabel(item)}</Badge>,
+    report: <Badge tone="accent">{sender(item)}</Badge>,
     alert: <Badge tone="neg" dot>{t("Aviso", "Warning")}</Badge>,
-    team: <Badge tone="neutral">{t("Equipo", "Team")}</Badge>,
+    team: <Badge tone="neutral">{sender(item)}</Badge>,
   }[category];
   return (
     <article className={`mn-ib-message is-${category}`}>
@@ -189,12 +208,20 @@ function Message({ career, item, onBack }) {
       <header className="mn-ib-message__head">
         <div className="mn-ib-message__tags">
           {badge}
-          {item.kind === "history-event" && item.constraint && <Badge tone="neutral">{t("Hecho fijo de la temporada", "Fixed fact of the season")}</Badge>}
           <span className="mn-ib-message__when">{when}</span>
         </div>
         <h2>{titleOf(career, item)}</h2>
       </header>
-      <p className="mn-ib-message__body">{inboxBody(career, item)}</p>
+      {item.live ? <LiveBrief career={career} kind={item.kind} /> :
+        <p className="mn-ib-message__body">{inboxBody(career, item)}</p>}
+      {item.kind === "race-report" && <RaceReport report={item.report} />}
+      {item.kind === "objectives" && item.year === career.year && <Objectives career={career} />}
+      {item.kind === "history-event" && !item.sensitive &&
+        <aside className="mn-ib-note">{t("Esta nota describe la temporada real. Consulta los informes de carrera para ver los resultados de tu partida.",
+          "This note describes the real season. Race reports show the results of your save.")}</aside>}
+      {CAR.has(item.kind) && <Links links={[["car",t("Coche e I+D","Car and R&D")]]} />}
+      {FINANCE.has(item.kind) && <Links links={[["office",t("Oficina","Office")]]} />}
+      {["market-open","expiring","talks-closed"].includes(item.kind) && <Links links={[["market",t("Mercado","Market")]]} />}
       {item.kind === "event" && <EventChoices item={item} />}
       {source && (
         <a className="mn-ib-source" href={source} target="_blank" rel="noopener noreferrer">
@@ -208,76 +235,108 @@ function Message({ career, item, onBack }) {
   );
 }
 
+const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const waitingForReply = item => item.kind === "event" && !item.event.resolved;
+const previewOf = (career, item) => item.preview || inboxBody(career, item);
+
 export default function Inbox() {
   const { career, act, section } = useManager();
+  const linkedId = section?.params?.inboxId;
   const [filter, setFilter] = useState("all");
-  const [openId, setOpenId] = useState(section?.params?.inboxId || career.inbox[0]?.id || null);
-  const [reading, setReading] = useState(!!section?.params?.inboxId);
-  const counts = useMemo(() => {
-    const out = { all: career.inbox.length, decision: 0, history: 0, alert: 0, team: 0 };
-    career.inbox.forEach((item) => {
-      out[inboxCategory(item)] += 1;
-    });
-    return out;
-    // career.version re-counts after every change to the career.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [career.inbox, career.inbox.length, career.version]);
-  const unread = career.inbox.filter((item) => !item.read).length;
-  const pending = career.inbox.filter((item) => item.kind === "event" && !item.event.resolved).length;
-  const list = career.inbox.filter((item) => filter === "all" || inboxCategory(item) === filter || (filter === "team" && inboxCategory(item) === "alert"));
-  const open = career.inbox.find((item) => item.id === openId) || null;
-  const choose = (item) => {
+  const [query, setQuery] = useState("");
+  const [openId, setOpenId] = useState(linkedId);
+  const [reading, setReading] = useState(!!linkedId);
+  const grid = useRef(null);
+  useEffect(() => {
+    if (!reading || !window.matchMedia) return undefined;
+    const landscape = window.matchMedia("(max-width: 900px) and (max-height: 500px)");
+    const showReader = () => {
+      if (window.innerWidth <= 900) grid.current?.scrollIntoView?.({ block: "start" });
+    };
+    const frame = window.requestAnimationFrame(showReader);
+    landscape.addEventListener?.("change", showReader);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      landscape.removeEventListener?.("change", showReader);
+    };
+  }, [reading, openId]);
+  const mail = career.inbox.map(item => item.kind === "race-report" ? { ...item, report: raceReportOf(career, item) } : item);
+  const linked = mail.find(item => item.id === linkedId);
+  useEffect(() => {
+    if (linked && !linked.read) act(c => markRead(c, linked.id));
+  }, [linked, act]);
+
+  const briefs = liveBriefs(career);
+  const urgent = mail.filter(item => waitingForReply(item) || (!item.read && inboxCategory(item) === "alert"));
+  const rest = mail.filter(item => !urgent.includes(item));
+  const recent = rest.find(item => item.kind === "race-report" && item.year === career.year && !item.read);
+  const ordered = [...urgent, ...(recent ? [recent] : []), ...briefs, ...rest.filter(item => item !== recent)];
+  const term = normalize(query.trim());
+  const matches = term ? ordered.filter(item => normalize([
+    sender(item), titleOf(career, item), previewOf(career, item), item.year,
+    item.date && shortDate(item.date), item.report?.fastest, item.report?.pole,
+  ].join(" ")).includes(term)) : ordered;
+  const tabs = [
+    ["all", t("Todo", "All")],
+    ["report", t("Informes", "Reports")],
+    ["decision", t("Decisiones", "Decisions")],
+    ["team", t("Equipo", "Team")],
+    ["history", t("Historia", "History")],
+  ];
+  const byCategory = category => category === "all" ? matches : matches.filter(item =>
+    inboxCategory(item) === category || (category === "team" && inboxCategory(item) === "alert"));
+  const list = byCategory(filter);
+  const open = list.find(item => item.id === openId) || list[0];
+  const choose = item => {
     setOpenId(item.id);
     setReading(true);
-    if (!item.read) act((c) => markRead(c, item.id));
+    if (!item.read) act(c => markRead(c, item.id));
   };
+  const unread = mail.filter(item => !item.read).length;
+  const pending = mail.filter(waitingForReply).length;
   const meta = [
     t(`${unread} sin leer`, `${unread} unread`),
-    pending ? t(`${pending} ${pending === 1 ? "decisión pendiente" : "decisiones pendientes"}`, `${pending} ${pending === 1 ? "decision" : "decisions"} pending`) : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+    pending ? t(`${pending} por resolver`, `${pending} pending`) : null,
+  ].filter(Boolean).join(" · ");
 
   return (
-    <div className="mn-ib" data-view={reading ? "message" : "list"}>
-      <PageHeader
-        title={t("Bandeja", "Inbox")}
-        meta={meta}
-        actions={
-          <button type="button" className="mn-btn mn-btn--ghost mn-btn--sm" onClick={() => act((c) => markAllRead(c))} disabled={!unread}>
-            {t("Marcar todo como leído", "Mark all as read")}
-          </button>
-        }
-      />
-      <div className="mn-ib__grid">
+    <div className="mn-ib" data-view={reading && open ? "message" : "list"}>
+      <PageHeader title={t("Bandeja", "Inbox")} meta={meta} actions={
+        <button type="button" className="mn-btn mn-btn--ghost mn-btn--sm" onClick={() => act(c => markAllRead(c))} disabled={!unread}>
+          <IconCheck size={16} />{t("Marcar todo como leído", "Mark all as read")}
+        </button>
+      } />
+      <div className="mn-ib__grid" ref={grid}>
         <Panel flush className="mn-ib__list">
           <div className="mn-ib__tabs">
-            <Tabs
-              label={t("Filtrar", "Filter")}
-              value={filter}
-              onChange={setFilter}
-              options={[
-                { value: "all", label: t("Todo", "All"), count: counts.all },
-                { value: "decision", label: t("Decisiones", "Decisions"), count: counts.decision },
-                { value: "history", label: t("Historia", "History"), count: counts.history },
-                { value: "team", label: t("Equipo", "Team"), count: counts.team + counts.alert },
-              ]}
-            />
+            <input type="search" value={query} aria-label={t("Buscar en la bandeja","Search inbox")}
+              placeholder={t("Buscar por piloto, GP o asunto…","Search driver, GP or subject…")}
+              onChange={event => { setQuery(event.target.value); setOpenId(null); setReading(false); }} />
+            <Tabs label={t("Filtrar", "Filter")} value={filter}
+              onChange={value => { setFilter(value); setOpenId(null); setReading(false); }}
+              options={tabs.map(([value, name]) => ({ value, label: name, count: byCategory(value).length }))} />
           </div>
           {list.length ? (
-            <ul className="mn-ib-rows">
-              {list.map((item) => {
+            <ul className="mn-ib-rows" key={filter}>
+              {list.map(item => {
                 const Icon = iconFor(item);
                 const category = inboxCategory(item);
-                const waiting = item.kind === "event" && !item.event.resolved;
+                const waiting = waitingForReply(item);
+                const selected = open?.id === item.id;
                 return (
                   <li key={item.id}>
-                    <button type="button" className={`mn-ib-row is-${category}${waiting ? " is-waiting" : ""}${item.read ? "" : " is-unread"}${item.id === openId ? " is-open" : ""}`} onClick={() => choose(item)} aria-current={item.id === openId ? "true" : undefined}>
+                    <button type="button" className={`mn-ib-row is-${category}${waiting ? " is-waiting" : ""}${item.read ? "" : " is-unread"}${selected ? " is-open" : ""}`}
+                      onClick={() => choose(item)} aria-current={selected ? "true" : undefined}>
                       <i className="mn-ib-row__dot" aria-label={item.read ? undefined : t("Sin leer", "Unread")} />
-                      <Icon size={16} className="mn-ib-row__icon" />
-                      <span className="mn-ib-row__title">{titleOf(career, item)}</span>
+                      <Icon size={19} className="mn-ib-row__icon" />
+                      <span className="mn-ib-row__copy">
+                        <span className="mn-ib-row__from">{sender(item)}</span>
+                        <span className="mn-ib-row__title">{titleOf(career, item)}</span>
+                        <span className="mn-ib-row__preview">{previewOf(career, item)}</span>
+                      </span>
                       <span className="mn-ib-row__meta">
-                        {waiting ? <Badge tone="warn">{t("Decidir", "Decide")}</Badge> : `R${Math.min(item.round + 1, career.world.races.length)}`}
+                        {item.live ? <b>{t("Ahora", "Live")}</b> : item.date ? shortDate(item.date) : `R${item.round + 1}`}
+                        {!item.live && item.year !== career.year && <small>{item.year}</small>}
                       </span>
                     </button>
                   </li>
@@ -285,11 +344,11 @@ export default function Inbox() {
               })}
             </ul>
           ) : (
-            <EmptyState compact title={t("Nada en esta bandeja", "Nothing on this shelf")} body={t("Los mensajes llegan entre carrera y carrera.", "Messages arrive between races.")} />
+            <EmptyState compact title={t("Sin mensajes", "No messages")} body={term ? t("Prueba con otro término o filtro.", "Try another search or filter.") : t("Los mensajes llegan a medida que avanza la temporada.", "Messages arrive as the season progresses.")} />
           )}
         </Panel>
         <Panel className="mn-ib__reader">
-          {open ? <Message career={career} item={open} onBack={() => setReading(false)} /> : <EmptyState title={t("Elige un mensaje", "Pick a message")} />}
+          {open ? <Message key={open.id} career={career} item={open} onBack={() => setReading(false)} /> : <EmptyState title={t("Elige un mensaje", "Pick a message")} />}
         </Panel>
       </div>
     </div>

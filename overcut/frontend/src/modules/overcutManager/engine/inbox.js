@@ -8,7 +8,15 @@ export const addInbox = (career, item) => {
   career.serial.inbox += 1;
   const id = `msg-${career.serial.inbox}`;
   career.inbox.unshift({ id, year: career.year, round: career.round, read: false, ...item });
-  if (career.inbox.length > 120) career.inbox.length = 120;
+  // A pending decision must remain reachable even after a long season of reports.
+  if (career.inbox.length > 120) {
+    for (let i = career.inbox.length - 1; i >= 0; i -= 1) {
+      const message = career.inbox[i];
+      if (message.kind === "event" && !message.event.resolved) continue;
+      career.inbox.splice(i, 1);
+      break;
+    }
+  }
   if (item.stop) career.flags.stops = [...(career.flags.stops || []), { kind: item.kind, id }];
   return id;
 };

@@ -311,6 +311,7 @@ export const addMarketPool = ({ world, bootstrap, reference, year, seed }) => {
 
   veterans.forEach(({ profile, age, rating }) => {
     const driver = makeDriver({ name: profile.name, rating, careerRating: profile.rating, age, nat: reference.drivers[profile.name]?.[0] || null, status: "free", year, seed });
+    if (profile.lastYear < year) driver.lastActive = profile.lastYear;
     world.drivers[driver.id] = driver;
   });
 

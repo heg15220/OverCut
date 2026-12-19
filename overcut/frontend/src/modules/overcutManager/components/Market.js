@@ -15,6 +15,7 @@ import { Facts, revealOnPhone } from "./dataScreen";
 import { IconStar, IconTransfer, IconHelmet, IconBriefcase } from "./icons";
 import { DRIVER_ATTRIBUTE, ROLE, money, t } from "./texts";
 import Negotiation from "./Negotiation";
+import { MarketDesk, MarketOutlook } from "./MarketDesk";
 import DriverModelPanel from "./DriverModelPanel";
 import "./styles/market.css";
 
@@ -53,10 +54,10 @@ export default function Market() {
       Object.values(career.world.drivers)
         .filter((driver) => driver.status !== "retired")
         .map((driver) => ({ driver, status: marketStatusOf(career, driver) }))
-        .filter((entry) => entry.status !== "own"),
+        .filter((entry) => entry.status !== "own" && !career.market.signed[entry.driver.id]),
     [career, version], // eslint-disable-line react-hooks/exhaustive-deps
   );
-  const counts = Object.fromEntries(FILTERS.map((entry) => [entry.value, entry.test ? pool.filter((row) => entry.test(row.status)).length : career.market.shortlist.length]));
+  const counts = Object.fromEntries(FILTERS.map((entry) => [entry.value, pool.filter(row => entry.test ? entry.test(row.status) : career.market.shortlist.includes(row.driver.id)).length]));
   const list = useMemo(() => {
     const spec = FILTERS.find((entry) => entry.value === filter);
     const filtered = pool.filter((row) => (spec.test ? spec.test(row.status) : career.market.shortlist.includes(row.driver.id)));
@@ -70,7 +71,14 @@ export default function Market() {
       c.market.shortlist = has ? c.market.shortlist.filter((entry) => entry !== id) : [...c.market.shortlist, id];
     });
 
-  const focus = (selected && career.world.drivers[selected]) || list[0]?.driver || null;
+  const focus = list.find(row => row.driver.id === selected)?.driver || list[0]?.driver || null;
+  const pickDriver = id => {
+    const entry = pool.find(row => row.driver.id === id);
+    if (!entry) return;
+    setFilter(FILTERS.find(option => option.test?.(entry.status))?.value || "available");
+    setSelected(id);
+    window.requestAnimationFrame(() => side.current?.scrollIntoView?.({ block: "start" }));
+  };
   const signed = Object.values(career.market.signed);
   const best = useMemo(() => {
     const out = {};
@@ -87,6 +95,7 @@ export default function Market() {
         actions={<button type="button" className="mn-btn" onClick={() => go("paddock", { tab: "academy" })}>{t("Ojeo y academia", "Scouting & academy")}</button>}
         meta={t(`Fichajes para ${career.year + 1} · asientos titulares cubiertos ${seats.race}/2`, `Signings for ${career.year + 1} · race seats filled ${seats.race}/2`)}
       />
+      <MarketDesk select={pickDriver} negotiate={setTalking} />
       <div className="mn-ds__grid">
         <div className="mn-ds__main">
           <Panel icon={IconTransfer} flush title={t("Mercado de pilotos", "Driver market")} meta={t(`${list.length} pilotos`, `${list.length} drivers`)}>
@@ -127,7 +136,8 @@ export default function Market() {
                           <strong>{driver.name}</strong>
                           <small>
                             {STATUS_LABEL[status] ? STATUS_LABEL[status]() : status}
-                            {career.market.talks[driver.id]?.agreed ? ` · ${t("acuerdo", "agreed")}` : ""}
+                            {career.market.talks[driver.id]?.agreed ? ` · ${t("pendiente de firma", "awaiting signature")}` : ""}
+                            {career.market.talks[driver.id]?.counter ? ` · ${t("contraoferta","counter-offer")}` : ""}
                             {career.market.talks[driver.id]?.walked ? ` · ${t("rompió", "walked")}` : ""}
                           </small>
                         </span>
@@ -191,6 +201,9 @@ export default function Market() {
               <Meter value={(seats.race / 2) * 100} tone={seats.race >= 2 ? "pos" : "warn"} width="100%" label={t("Asientos titulares", "Race seats")} />
               <b>{seats.race}/2</b>
             </div>
+            {Object.entries(career.market.talks).filter(([,talk]) => talk.agreed?.start === "next").map(([id,talk]) =>
+              <div className="mn-mk-pad" key={id}><button type="button" className="mn-btn mn-btn--ghost mn-btn--sm" onClick={() => setTalking(id)}>
+                {career.world.drivers[id]?.name} · {money(talk.agreed.salary)} · {t("Falta firmar","Awaiting signature")}</button></div>)}
             {signed.length ? (
               <DataTable
                 dense
@@ -204,9 +217,9 @@ export default function Market() {
                 ]}
                 rows={signed}
               />
-            ) : (
+            ) : !Object.values(career.market.talks).some(talk => talk.agreed?.start === "next") && (
               <div className="mn-mk-pad">
-                <EmptyState compact title={t("Sin fichajes para el año que viene", "No signings for next year yet")} body={t("Si al empezar la temporada te falta un piloto, el equipo contratará al mejor libre disponible.", "If you are a driver short when the season starts, the team signs the best free agent available.")} />
+                <EmptyState compact title={t("Sin nuevas incorporaciones firmadas", "No new signings yet")} body={t("Solo los contratos firmados reservan un asiento.", "Only signed contracts secure a seat.")} />
               </div>
             )}
           </Panel>
@@ -246,6 +259,7 @@ function DriverCard({ career, driver, best, onTalk, onStar }) {
             </small>
           </span>
         </div>
+        {!deal && <MarketOutlook driver={driver} />}
         <div className="mn-mk-attrs">
           {ATTRIBUTE_KEYS.map((key) => {
             const value = driver.attributes?.[key];
@@ -258,18 +272,19 @@ function DriverCard({ career, driver, best, onTalk, onStar }) {
           label={t("Contrato", "Contract")}
           items={[
             [t("Contrato", "Contract"), driver.contract && status !== "free" ? t(`hasta ${driver.contract.until}`, `until ${driver.contract.until}`) : t("ninguno", "none")],
+            status === "free" && driver.lastActive ? [t("Última temporada en pista","Last season on the grid"), driver.lastActive] : null,
             driver.contract?.salary ? [t("Salario actual", "Current salary"), <span className="mn-ds-mono">{money(driver.contract.salary)}</span>] : null,
             fee > 0 && !top ? [t("Cláusula de salida", "Release fee"), <span className="mn-ds-mono">{money(fee)}</span>] : null,
-            top ? [t("Protegido", "Protected"), t("Entre los mejores de la parrilla: su equipo no vende el contrato", "Among the best on the grid: his team will not sell the contract")] : null,
+            top ? [t("Protegido", "Protected"), status === "contracted" ? t("Su equipo no vende el contrato", "His team will not sell the contract") : t("Exige ser piloto n.º 1 y un proyecto competitivo","Requires number one status and a competitive project")] : null,
             dealTeam ? [t("Precontrato", "Pre-contract"), t(`${dealTeam.name}, hasta ${deal.until}`, `${dealTeam.name}, until ${deal.until}`)] : null,
             [t("Techo", "Ceiling"), driver.scouted ? Math.round(driver.talent) : t("sin ojear", "not scouted")],
-            talks?.agreed ? [t("Negociación", "Talks"), <Badge tone="pos">{t("Acuerdo", "Agreed")}</Badge>] : null,
+            talks?.agreed ? [t("Negociación", "Talks"), <Badge tone="warn">{t("Pendiente de firma", "Awaiting signature")}</Badge>] : null,
             talks?.walked ? [t("Negociación", "Talks"), <Badge tone="neg">{t("Rompió", "Walked")}</Badge>] : null,
           ]}
         />
         <div className="mn-mk-card__actions">
           <button type="button" className="mn-btn mn-btn--primary" onClick={() => onTalk(driver.id)} disabled={talks?.walked || status === "precontract"}>
-            {t("Negociar", "Negotiate")}
+            {talks?.agreed ? t("Revisar preacuerdo","Review terms") : t("Negociar", "Negotiate")}
           </button>
           <button type="button" className="mn-btn mn-btn--ghost" onClick={() => onStar(driver.id)} aria-pressed={on}>
             <IconStar filled={on} size={16} />

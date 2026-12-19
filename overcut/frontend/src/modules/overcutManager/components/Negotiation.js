@@ -4,7 +4,9 @@
  * starts and which seat he takes - and the agent's patience in between.
  */
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
+import { MARKET } from "../engine/marketAI";
+import { AgentDesk } from "./MarketDesk";
 import { PHASES } from "../engine/career";
 import { eligibleYear } from "../engine/academy";
 import { ROLES, askingTerms, buyoutFee, makeOffer, marketStatusOf, releaseCompensation, signDriver, userTeam } from "../engine/market";
@@ -20,7 +22,7 @@ export default function Negotiation({ driverId, onClose }) {
   const { career, act } = useManager();
   const driver = career.world.drivers[driverId];
   const status = driver ? marketStatusOf(career, driver) : null;
-  const ask = useMemo(() => (driver ? career.market.talks[driverId]?.ask || askingTerms(career, driver) : null), [career, driver, driverId]);
+  const ask = driver && (career.market.talks[driverId]?.ask || askingTerms(career, driver));
   const last = career.paddock?.history[0];
   const proposal = last?.topic === "role" && last.driverId === driverId && last.salary && last.year === career.year
     && last.round === career.round ? last : null;
@@ -31,10 +33,11 @@ export default function Negotiation({ driverId, onClose }) {
   const [role, setRole] = useState(draft?.role || ask?.role || "equal");
   const winter = career.phase === PHASES.OFFSEASON || career.phase === PHASES.REVIEW;
   const canStartNow = !winter && ["free", "junior", "reserve"].includes(status) && eligibleYear(career, driver) <= career.year;
-  const [start, setStart] = useState(canStartNow && saved?.agreed?.start !== "next" ? "now" : "next");
-  const [seat, setSeat] = useState("race");
+  const [start, setStart] = useState(draft?.start || (canStartNow ? "now" : "next"));
+  const [seat, setSeat] = useState(draft?.seat || (status === "own" && driver.status === "reserve" ? "reserve" : "race"));
+  const [bonus, setBonus] = useState(draft?.bonus ?? 0);
   const current = driversOf(career.world, career.teamId);
-  const [replace, setReplace] = useState(current[current.length - 1]?.id || null);
+  const [replace, setReplace] = useState(draft?.replace || current[current.length - 1]?.id || null);
   const [answer, setAnswer] = useState(null);
   const [error, setError] = useState(null);
   if (!driver || !ask) return null;
@@ -53,15 +56,22 @@ export default function Negotiation({ driverId, onClose }) {
   const max = Math.round(ask.salary * 1.6);
   const askAt = ((ask.salary - min) / (max - min)) * 100;
   const versus = Math.round(((salary - ask.salary) / ask.salary) * 100);
+  const immediate = bonus + fee + (outgoing && !reserve ? releaseCompensation(career, outgoing) : 0);
+  const maxBonus = Math.round(ask.salary * MARKET.negotiation.bonusLimit);
+  const apply = terms => {
+    setSalary(terms.salary);
+    setYears(terms.years);
+    setRole(terms.role);
+    setBonus(terms.bonus || 0);
+    if (terms.seat) setSeat(terms.seat);
+    setError(null);
+  };
 
   const offer = () => {
-    const result = act((c) => makeOffer(c, driverId, { salary, years, role, start }));
+    const result = act((c) => makeOffer(c, driverId, { salary, years, role, start, seat, bonus,
+      ...(start === "now" && !reserve && outgoing && { replace: outgoing.id }) }));
     setAnswer(result);
-    if (result?.status === "counter") {
-      setSalary(result.counter.salary);
-      setRole(result.counter.role);
-      setYears(result.counter.years);
-    }
+    if (result?.status === "counter") apply(result.counter);
   };
 
   const sign = () => {
@@ -71,7 +81,8 @@ export default function Negotiation({ driverId, onClose }) {
   };
 
   const answerText = {
-    accepted: t("Trato hecho. Solo falta firmar.", "Deal. It only needs signing."),
+    accepted: t("Preacuerdo. El asiento se confirma al firmar.", "Terms agreed. Sign to confirm the seat."),
+    error: t("Revisa las condiciones de la oferta.", "Review the proposed terms."),
     counter: t("Contraoferta: hemos ajustado tu oferta a lo que pide. Revísala y vuelve a intentarlo.", "Counter-offer: your offer now shows what he wants. Review it and try again."),
     rejected: t("Muy lejos de lo que pide.", "Far from what he wants."),
     walked: t("Se ha cansado de negociar contigo.", "He has had enough of talking to you."),
@@ -134,11 +145,12 @@ export default function Negotiation({ driverId, onClose }) {
             </span>
             <small>{t(`Rondas: ${rounds}/${ask.patience}`, `Rounds: ${rounds}/${ask.patience}`)}</small>
           </div>
-          {answer && <p className={`mn-nego__answer is-${tone[answer.status] || "neutral"}`}>{answerText[answer.status] || ""}</p>}
+          <AgentDesk driver={driver} apply={apply} />
+          {answer && (!career.paddock || ["error","precontract"].includes(answer.status)) && <p className={`mn-nego__answer is-${tone[answer.status] || "neutral"}`}>{answerText[answer.status] || ""}</p>}
         </section>
 
         <section className="mn-nego__offer" aria-label={t("Tu oferta", "Your offer")}>
-          <h4>{t("Tu oferta", "Your offer")}</h4>
+          <h4>{agreed ? t("Preacuerdo pendiente de firma","Agreed terms awaiting signature") : talks?.counter ? t("Revisar contraoferta","Review counter-offer") : t("Tu oferta", "Your offer")}</h4>
           <label className="mn-nego__salary">
             <span className="mn-nego__label">
               {t("Salario por temporada", "Salary per season")}
@@ -151,6 +163,11 @@ export default function Negotiation({ driverId, onClose }) {
               <input type="range" disabled={!!agreed} min={min} max={max} step={Math.max(1000, Math.round(ask.salary / 100))} value={salary} onChange={(event) => setSalary(Number(event.target.value))} />
               <i aria-hidden="true" title={t("Lo que pide", "What he asks")} />
             </span>
+          </label>
+          <label className="mn-nego__field">
+            <span className="mn-nego__label">{t("Prima de firma", "Signing bonus")} <b>{money(bonus)}</b></span>
+            <input type="range" min={0} max={maxBonus} step={Math.max(1,Math.floor(maxBonus / 30))}
+              disabled={!!agreed} value={bonus} onChange={event => setBonus(Number(event.target.value))} />
           </label>
           <div className="mn-nego__field">
             <span className="mn-nego__label">{t("Años", "Years")}</span>
@@ -169,21 +186,21 @@ export default function Negotiation({ driverId, onClose }) {
                   value={start}
                   onChange={setStart}
                   options={[
-                    { value: "now", label: t("Ahora", "Now"), disabled: !canStartNow },
-                    { value: "next", label: String(career.year + 1) },
+                    { value: "now", label: t("Ahora", "Now"), disabled: !canStartNow || !!agreed },
+                    { value: "next", label: String(career.year + 1), disabled: !!agreed },
                   ]}
                 />
               </div>
               <div className="mn-nego__field">
                 <span className="mn-nego__label">{t("Asiento", "Seat")}</span>
-                <Segmented label={t("Asiento", "Seat")} value={seat} onChange={setSeat} options={[{ value: "race", label: t("Titular", "Race seat") }, { value: "reserve", label: t("Reserva", "Reserve") }]} />
+                <Segmented label={t("Asiento", "Seat")} value={seat} onChange={setSeat} options={[{ value: "race", label: t("Titular", "Race seat"), disabled: !!agreed }, { value: "reserve", label: t("Reserva", "Reserve"), disabled: !!agreed }]} />
               </div>
             </div>
           )}
           {!own && start === "now" && seat === "race" && current.length >= 2 && (
             <label className="mn-nego__field">
               <span className="mn-nego__label">{t("Sustituye a", "Replaces")}</span>
-              <select className="mn-nego__select" value={replace || ""} onChange={(event) => setReplace(event.target.value)}>
+              <select className="mn-nego__select" disabled={!!agreed} value={replace || ""} onChange={(event) => setReplace(event.target.value)}>
                 {current.map((entry) => (
                   <option key={entry.id} value={entry.id}>
                     {entry.name}
@@ -192,7 +209,12 @@ export default function Negotiation({ driverId, onClose }) {
               </select>
             </label>
           )}
-          {error && <p className="mn-error">{error === "full" ? t("No queda plaza para ese rol. Libera un asiento o cambia de rol.", "No vacancy. Release a driver or change seats.") : error === "early" ? t("Disponible desde ", "Available from ") + eligibleYear(career, driver) : error === "money" ? t("No tienes dinero para la cláusula.", "You cannot afford the release fee.") : error === "not-now" ? t("Solo puede venir la próxima temporada.", "He can only join next season.") : t("No se pudo cerrar el fichaje.", "The signing could not be completed.")}</p>}
+          <dl className="mn-md-cost">
+            <div><dt>{t("Salarios garantizados","Guaranteed salaries")}</dt><dd>{money(years * salary)}</dd></div>
+            <div><dt>{t("Pago al firmar","Due on signing")}</dt><dd>{money(immediate)}</dd></div>
+            <div><dt>{t("Caja tras la firma","Cash after signing")}</dt><dd className={immediate > career.finances.balance ? "is-neg" : ""}>{money(career.finances.balance - immediate)}</dd></div>
+          </dl>
+          {error && <p className="mn-error">{error === "full" ? t("No queda plaza para ese rol. Libera un asiento antes de firmar.", "No vacancy. Release a driver before signing.") : error === "early" ? t("Disponible desde ", "Available from ") + eligibleYear(career, driver) : error === "money" ? t("Caja insuficiente para pagar la firma.", "Insufficient cash for signing.") : error === "not-now" ? t("Solo puede venir la próxima temporada.", "He can only join next season.") : t("No se pudo cerrar el fichaje.", "The signing could not be completed.")}</p>}
         </section>
 
         <footer className="mn-nego__actions">
@@ -207,6 +229,7 @@ export default function Negotiation({ driverId, onClose }) {
                 [t("Asiento", "Seat"), reserve ? t("Reserva", "Reserve") : t("Titular", "Race seat")],
                 !reserve && [t("Estatus", "Status"), ROLE[agreed.role]()],
                 [t("Salario anual", "Annual salary"), contractAmount(agreed.salary)],
+                bonus > 0 && [t("Prima de firma", "Signing bonus"), contractAmount(bonus)],
                 fee > 0 && [t("Cláusula de salida", "Release fee"), contractAmount(fee)],
                 outgoing && [t("Sustituye a", "Replaces"), outgoing.name],
                 outgoing && !reserve && [t("Indemnización", "Compensation"), contractAmount(releaseCompensation(career, outgoing))],
@@ -216,6 +239,7 @@ export default function Negotiation({ driverId, onClose }) {
               {t("Hacer oferta", "Make offer")}
             </button>
           )}
+          {talks?.counter && <button className="mn-btn mn-btn--ghost" type="button" onClick={() => apply(talks.counter)}>{t("Recuperar contraoferta","Restore counter-offer")}</button>}
           <button type="button" className="mn-btn mn-btn--ghost" onClick={onClose}>
             {t("Cerrar", "Close")}
           </button>

@@ -642,6 +642,7 @@
           "round": {"$ref": "#/definitions/nullableInt"},
           "anchor": {"enum": ["fixed", "guided"]},
           "kind": {"enum": ["constraint", "note"]},
+          "preRace": {"type": "boolean", "description": "Editorially checked for release before the race, including both title and body."},
           "sensitive": {"type": "boolean"},
           "verification": {"enum": ["data", "source", "pending"]},
           "title": {"$ref": "#/definitions/text"},

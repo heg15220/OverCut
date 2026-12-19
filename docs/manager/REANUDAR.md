@@ -1,5 +1,15 @@
 # OverCut Manager · cierre del 19 de diciembre de 2026
 
+## Bandeja, mercado y paddock
+
+La [entrega privada de bandeja y mercado](https://github.com/heg15220/overcut-manager-assets/releases/tag/manager-20261219-inbox-market) complementa la de publicidad y móvil. Contiene la actualización de código, los seis modelos JSON, las capturas, los resultados de validación del diálogo y el inventario de recursos web. Los GLB mantienen las versiones de las entregas anteriores.
+
+- La bandeja separa los informes vivos de equipo, operaciones y pilotos del archivo histórico. Los informes de GP nacen al cerrar la prueba. El año en curso aprovecha la clasificación guardada y al cambiar de temporada se archivan las cifras del equipo. Las partidas anteriores no reconstruyen liquidaciones de GP pasados.
+- Mercado comparte rumores, contactos y conversaciones con Paddock. Los preacuerdos quedan pendientes de firma. La [documentación de negociación](PADDOCK.md) explica el modelo de continuidad entrenado con datos de f1db, las reglas de oferta y los límites de la validación.
+- En Renault 2018 se probó en navegador la separación entre historia y resultado simulado. Para 2019 se negoció con Alonso, se reabrió el preacuerdo y se firmó el segundo asiento. Las pruebas finales de integración pasaron en 11 suites con 137 pruebas. La validación de diálogos abarcó 11.564 comprobaciones por idioma en español e inglés.
+
+## Entrega anterior de publicidad y móvil
+
 Rama [wp/overtake-ai](https://github.com/heg15220/OverCut/tree/wp/overtake-ai). La [entrega privada de publicidad y móvil](https://github.com/heg15220/overcut-manager-assets/releases/tag/manager-20261219-mobile-ads) parte de `b51aeb35e` y complementa la [entrega de TIA y HUD](https://github.com/heg15220/overcut-manager-assets/releases/tag/manager-20261218-tia-hud).
 
 ## Objetivo

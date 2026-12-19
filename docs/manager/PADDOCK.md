@@ -18,6 +18,22 @@ RF-STF-04. Cada equipo evalúa candidatos por nivel, potencial, resultados frent
 
 En el cierre de fin de semana del Manager, `closeWeekend(career, context)` resuelve el mercado al llegar al porcentaje de calendario fijado por `market.openShare`. El contexto permite consultar la siguiente temporada. La operación es idempotente. El modo Histórico sigue las plantillas del pack y en Libre las conversaciones y la formación influyen en las elecciones de las escuderías. Solo una firma o un precontrato generan un anuncio confirmado. Las respuestas son diálogos guiados en español e inglés. El historial conserva hasta 48 intervenciones como hechos fechados.
 
+### Mercado y negociaciones desde la ficha
+
+En **Equipo → Mercado → Radar del paddock** se pueden contrastar los rumores que genera `engine/paddock.js`. Cada constructor valora la disponibilidad, el coste deportivo de atraer al piloto, el interés de otros equipos y sus propias preferencias. Un rumor sin confirmar no encarece las demandas del agente ni reduce la probabilidad de renovación. La competencia empieza a pesar tras un contacto. Al firmar el jugador, las candidaturas rivales abiertas para ese piloto se retiran.
+
+El botón **Negociar** abre la conversación con el representante. Sus respuestas proceden del mismo historial y selector de diálogo que Paddock. **Consultar al agente** consume un contacto. **Explorar otro rol** permite presupuestar una alternativa sin gastar paciencia. Cada oferta guarda los términos propuestos junto a la respuesta. El representante evalúa continuidad, estatus y competitividad según las prioridades del piloto, además del salario, duración, prima, asiento y competencia. Los coeficientes de negociación son reglas de simulación ajustables en `data/balance/market.json`.
+
+El preacuerdo conserva el asiento, la fecha de inicio, el rol, el sueldo, la duración y la prima. Queda pendiente hasta firmar. Caduca al cerrar el segundo GP posterior a la oferta o al cambiar de temporada. Los rivales pueden anticiparse. Tras una ruptura se puede volver a intentar pasados tres GP, si sigue disponible. El pago inmediato suma la prima de firma, la cláusula y la indemnización que procedan. La prima se registra una sola vez en salarios fuera del techo de gasto. El motor comprueba disponibilidad, plazas y fondos antes del primer cargo.
+
+### Estimación de continuidad
+
+Para reproducir el entrenamiento, ejecutar `node tools/train_market.cjs` en la raíz. Usa los packs locales derivados de [f1db](https://github.com/f1db/f1db) bajo CC BY 4.0. El resultado se guarda en `data/market-continuity.model.json`. El modelo de regresión logística regularizada estima la probabilidad de repetir constructor principal entre quienes participan al año siguiente. Los cambios de identidad de constructor se cuentan como cambios de equipo. Se excluyen quienes no vuelven y las participaciones de menos de tres rondas con el equipo principal.
+
+El entrenamiento usa 766 observaciones piloto-temporada de 1976 a 2016. La validación temporal usa 138 de 2017 a 2024 y observa el resultado hasta 2025. El error de Brier es 0,18217 frente a 0,20395 usando la media de entrenamiento constante. Un valor menor representa menos error. Esta evaluación se refiere a temporadas terminadas. No mide la exactitud de los rumores, la naturalidad del diálogo ni la probabilidad de aceptar una oferta privada.
+
+En partida se usan edad, época, posición relativa del constructor, participación y puntos frente al compañero. Al inicio se aproxima la clasificación con el ritmo del coche y se toma una comparación neutral entre compañeros. Cada GP aporta datos simulados. La continuidad orienta a los rivales y modifica la disposición a cambiar o renovar. Para pilotos libres y promesas sin asiento no se calcula. El modo histórico mantiene las reglas de las plantillas del año siguiente.
+
 ## Formación y ascenso
 
 RF-STF-02/06/08 y RF-FIN-01. Dos ojeadores pueden trabajar simultáneamente. Cada informe cuesta dinero y tarda tres GP. La calidad del ojeador influye en la incertidumbre inicial. Cada visita reduce o conserva el intervalo anterior hasta revelar el potencial. Los informes concluidos también se reflejan en Mercado.

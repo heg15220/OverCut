@@ -9,6 +9,7 @@
 import { localizeRaceName } from "../../overcutTrayectoria/engine/circuits";
 import { formatMoney } from "../engine/economy";
 import { findHistoryEvent } from "../engine/history";
+import { raceReportOf } from "../engine/teamReports";
 
 const detectLocale = () => {
   if (typeof navigator === "undefined") return "es";
@@ -458,8 +459,14 @@ const driverName = (career, id) => career.world.drivers[id]?.name || id;
 
 export const inboxTitle = (career, item) => {
   switch (item.kind) {
+    case "talks-closed":
+      return t("Negociación cerrada", "Talks closed") + " · " + driverName(career, item.driverId);
+    case "race-report": {
+      const report = raceReportOf(career, item);
+      return `${raceName(report.race)} · ${report.team} · ${report.points} pts`;
+    }
     case "welcome":
-      return item.owner ? t(`Bienvenido a ${teamName(career, item.teamId)}`, `Welcome to ${teamName(career, item.teamId)}`) : t(`Nuevo jefe de equipo de ${teamName(career, item.teamId)}`, `New team principal of ${teamName(career, item.teamId)}`);
+      return item.owner ? t(`Bienvenido a ${item.team || teamName(career, item.teamId)}`, `Welcome to ${item.team || teamName(career, item.teamId)}`) : t(`Nuevo jefe de equipo de ${item.team || teamName(career, item.teamId)}`, `New team principal of ${item.team || teamName(career, item.teamId)}`);
     case "objectives":
       return career.owner ? t("Lo que esperan los inversores", "What the investors expect") : t("Los objetivos de la directiva", "The board's objectives");
     case "regulations":
@@ -507,12 +514,38 @@ export const inboxTitle = (career, item) => {
 
 export const inboxBody = (career, item) => {
   switch (item.kind) {
+    case "talks-closed": {
+      const name = driverName(career,item.driverId);
+      return item.rival ? t(`${name} ha firmado con ${item.rival}. Tu propuesta queda sin efecto.`, `${name} has signed with ${item.rival}. Your offer has lapsed.`)
+        : t(`Ha vencido el plazo de la negociación con ${name}. Consulta su disponibilidad antes de presentar otra oferta.`, `The deadline for talks with ${name} has passed. Check availability before bidding again.`);
+    }
+    case "race-report": {
+      const { winner, team, rows, points, sprint } = raceReportOf(career, item);
+      const result = rows.map(row => `${row.name} · ${row.status === "finished" ? "P" + row.position : gapText(row)}`).join(", ");
+      const win = winner ? t(`${winner} ganó la carrera. `, `${winner} won the race. `) : "";
+      const tally = sprint
+        ? t(`${team} sumó ${points} puntos entre el sprint y la carrera.`, `${team} scored ${points} points across the sprint and race.`)
+        : t(`${team} sumó ${points} puntos en el GP.`, `${team} scored ${points} points in the GP.`);
+      return win + tally + (result ? " " + result + "." : "");
+    }
     case "welcome":
+      if (item.drivers?.length && Number.isFinite(item.balance)) {
+        const lineup = new Intl.ListFormat(locale).format(item.drivers);
+        const cash = money(item.balance);
+        return t(`Arrancas la temporada ${item.year} al frente de ${item.team} con ${cash} en caja. Tus pilotos al tomar el mando son ${lineup}.`,
+          `You start ${item.year} in charge of ${item.team} with ${cash} in cash. Your opening line-up includes ${lineup}.`);
+      }
       return item.owner
         ? t("El equipo existe porque tú lo has creado. Los inversores han puesto el dinero; tú pones todo lo demás: coche, pilotos, personal y resultados.", "The team exists because you created it. The investors put up the money; you bring everything else: car, drivers, staff and results.")
         : t("La directiva te ha dado las llaves. Desde el muro de boxes decides la estrategia; desde la fábrica, el coche; en el mercado, quién lo conduce.", "The board has handed you the keys. From the pit wall you call the strategy; at the factory, the car; on the market, who drives it.");
-    case "objectives":
-      return t("Los tienes en la Oficina. La confianza sube y baja carrera a carrera según el resultado y la clasificación.", "They are in the Office. Confidence moves race by race with the results and the table.");
+    case "objectives": {
+      if (item.year !== career.year) return t(`Objetivos de la temporada ${item.year}. Consulta el balance del año en el historial.`, `Objectives for ${item.year}. See the season review in your history.`);
+      const target = career.board.objectives.find(o => o.type === "constructors");
+      const rival = career.board.objectives.find(o => o.type === "rival");
+      const goals = [target, rival].filter(Boolean).map(o => objectiveText(career, o) + ".").join(" ");
+      const support = Math.round(career.board.confidence);
+      return [goals, t(`Confianza actual de la directiva del ${support}%.`, `Current board confidence is ${support}%.`)].filter(Boolean).join(" ");
+    }
     case "regulations":
       return t("El año que viene el reglamento cambia mucho: lo que lleves de ventaja apenas se conserva, y el trabajo en el coche nuevo rinde más que nunca.", "Next year the rules change hard: little of any advantage carries over, and work on the new car pays more than ever.");
     case "rd-done":
@@ -1062,6 +1095,7 @@ export const TX_KIND = {
   development: () => t("Desarrollo", "Development"),
   release: () => t("Indemnización", "Compensation"),
   buyout: () => t("Cláusula", "Release fee"),
+  "signing-bonus": () => t("Prima de firma", "Signing bonus"),
   severance: () => t("Despido", "Severance"),
   "staff-fee": () => t("Traspaso de personal", "Staff fee"),
   appeal: () => t("Recurso", "Appeal"),
@@ -1130,16 +1164,22 @@ const historyText = (item) => {
   return { title: pick(event?.title), body: pick(event?.body), source: event?.source || null };
 };
 
-/** Fixed facts read as history; guided ones as what happened in the real season (RF-HIS-00: sensitive ones as a sober note). */
-const historyLabel = (item) =>
-  item.sensitive ? t("En memoria", "In memoriam") : item.anchor === "guided" ? t("En la historia real", "In real history") : t("Historia", "History");
+/** RF-HIS-00. A real result never describes the outcome of the user's race. */
+export const historyLabel = (item) =>
+  item.sensitive ? t("En memoria", "In memoriam") : t("Archivo histórico", "Historical archive");
 
 FINANCE_INBOX["history-event"] = {
   title: (career, item) => `${historyLabel(item)} · ${historyText(item).title || item.eventId}`,
   body: (career, item) => {
     const { body } = historyText(item);
-    const note = item.constraint ? t(" Es un hecho fijo de la temporada: la simulación lo respeta.", " It is a fixed fact of the season: the simulation follows it.") : "";
-    return `${shortDate(item.date)}. ${body}${note}`;
+    const event = findHistoryEvent(item.eventYear ?? item.year, item.eventId);
+    // Some rule announcements also recap the real Sunday. Keep that recap
+    // out of the pre-race brief, including when reopening an older save.
+    if (!item.sensitive && !event?.preRace && event?.round && item.year === career.year && event.round > career.season.results.length) {
+      return t("Referencia del campeonato real. La crónica histórica estará disponible al terminar este Gran Premio.",
+        "Real championship reference. The historical account will be available after this Grand Prix.");
+    }
+    return body;
   },
   source: (career, item) => historyText(item).source,
 };

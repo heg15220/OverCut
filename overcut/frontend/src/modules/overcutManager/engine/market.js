@@ -32,6 +32,8 @@ import { MARKET, careerDesirability, isProtected } from "./marketAI";
 import { eligibleYear } from "./academy";
 import { logPaddock, recordSigning } from "./paddockLog";
 import { ambitionOf, hasPromise } from "./paddockDialogue";
+import { leverage } from "./marketIntelligence";
+import { addInbox } from "./inbox";
 import paddock from "../data/balance/paddock.json";
 
 export const ROLES = ["first", "equal", "second"];
@@ -79,6 +81,7 @@ export const askingTerms = (career, driver) => {
   const elite = driver.rating >= A.eliteRating;
   const status = marketStatusOf(career, driver);
   const top = !own && isProtected(career.world, driver.id);
+  const { premium, loyalty } = leverage(career, driver);
 
   let interest = A.base + A.desirabilityWeight * desirability;
   if (status === "free" || status === "junior" || status === "reserve") interest += A.availableBonus;
@@ -95,7 +98,7 @@ export const askingTerms = (career, driver) => {
     if (goal === "sport") interest += (2 * desirability - 1) * paddock.dialogue.ambition;
   }
   if (career.paddock?.academy.members[driver.id]) interest += paddock.market.academy;
-  if (Object.values(career.paddock?.teams || {}).some(p => p.lead?.driverId === driver.id && p.lead.stage === "talks")) interest -= paddock.market.competition;
+  interest += (own ? loyalty : -loyalty) - premium;
   interest = clamp(interest, 0, 1);
 
   const mates = driversOf(career.world, team.id).filter((mate) => mate.id !== driver.id);
@@ -106,7 +109,7 @@ export const askingTerms = (career, driver) => {
     : !promised && driver.rating <= bestMate - A.secondGap ? "second" : "equal";
 
   const base = driverSalary(driver.rating, team.prestige, career.year);
-  const salary = roundMoney(base * (A.salaryHigh - A.salarySlope * interest) * (status === "junior" ? A.juniorShare : 1));
+  const salary = roundMoney(base * (A.salaryHigh - A.salarySlope * interest) * (1 + premium) * (status === "junior" ? A.juniorShare : 1));
   const years = contractYearsForAge(driver.age);
   const patience = A.patienceBase + Math.round(interest * A.patienceSpan);
 
@@ -114,13 +117,59 @@ export const askingTerms = (career, driver) => {
   if (status === "precontract") reason = "precontract";
   else if (top && (status === "contracted" || desirability < MARKET.protected.minDesirability)) reason = "protected";
   else if (!own && interest < A.minInterest) reason = "interest";
-  return { salary, role, years, interest, desirability, patience, willing: !reason, reason, protected: top };
+  return { salary, role, years, interest, desirability, patience, willing: !reason, reason, protected: top, premium };
 };
 
 const contractYearsForAge = (age) => (MARKET.signing.contractYears.find((row) => age <= row.maxAge) || { years: 1 }).years;
 
 // How well an offered role meets the asked one (market.json offer.roleScore).
 const ROLE_SCORE = MARKET.offer.roleScore;
+const N = MARKET.negotiation;
+
+// Same utility calculation for a real bid, a role enquiry and a counter.
+export function assessOffer(c, d, ask, offer, rounds = 0) {
+  const O = MARKET.offer;
+  const priority = ambitionOf(c, d.id);
+  const grid = d.status === "grid";
+  const demotion = grid && offer.seat === "reserve";
+  const role = ROLE_SCORE[ask.role][offer.role] ?? 0;
+  const mismatch = Math.abs(offer.years - ask.years);
+  const years = clamp(1 - O.yearPenalty * mismatch, 0.5, 1);
+  const priorityCost = priority === "status" ? (1 - role) : priority === "stability"
+    ? Math.max(0, ask.years - offer.years) : 1 - ask.desirability;
+  const extras = grid ? N.priority * priorityCost + (demotion ? N.reserveCost : 0) : 0;
+  const base = role * O.roleWeight + years * O.yearsWeight + ask.interest * O.interestWeight - O.offset - extras;
+  const annualBonus = (offer.bonus || 0) / offer.years;
+  const ratio = (offer.salary + annualBonus) / Math.max(1, ask.salary);
+  const floor = grid ? N.floor + extras - rounds * N.concession : 0;
+  const minimum = Math.max(floor, (O.accept - base) / O.moneyWeight);
+  const locked = (ask.protected && (offer.role !== "first" || demotion)) ||
+    (hasPromise(c, d.id) && offer.role === "second");
+  const reason = demotion ? "reserve" : locked || role < 1 ? "role" : mismatch ? "years"
+    : ask.premium ? "competition" : "salary";
+  return { reason, score: base + Math.min(ratio, O.moneyCap) * O.moneyWeight,
+    accept: !locked && minimum <= O.moneyCap && ratio >= minimum,
+    salary: locked || minimum > O.moneyCap ? null : Math.ceil(minimum * ask.salary - annualBonus) };
+}
+
+export function advanceNegotiations(c) {
+  for (const [id, talks] of Object.entries(c.market.talks)) {
+    const rival = c.market.precontracts?.[id];
+    const renewed = c.market.ai?.renewals?.includes(id) && talks.askUntil !== c.world.drivers[id]?.contract?.until;
+    const expired = talks.untilRound != null && c.round >= talks.untilRound;
+    if (rival || renewed || expired) {
+      if (!talks.walked) addInbox(c, { kind: "talks-closed", driverId: id,
+        rival: c.world.teams[rival?.teamId || (renewed && c.world.drivers[id].teamId)]?.name });
+      delete c.market.talks[id];
+    } else if (!talks.walked && !talks.agreed && c.world.drivers[id]) {
+      talks.ask = askingTerms(c, c.world.drivers[id]);
+      if (talks.counter && !assessOffer(c,c.world.drivers[id],talks.ask,talks.counter,talks.rounds).accept) {
+        delete talks.counter;
+        talks.revised = true;
+      }
+    }
+  }
+}
 
 /**
  * One round of a negotiation. `offer` is { salary, years, role, start } where
@@ -130,10 +179,22 @@ const ROLE_SCORE = MARKET.offer.roleScore;
 export const makeOffer = (career, driverId, offer) => {
   if (career.market.precontracts?.[driverId]) return { status: "precontract" };
   if (career.market.signed[driverId]) return { status: "error" };
+  const driver = career.world.drivers[driverId];
+  if (!driver || driver.status === "retired" || !ROLES.includes(offer?.role) ||
+      ![1, 2, 3].includes(offer.years) || !Number.isFinite(offer.salary) || offer.salary <= 0 ||
+      ![undefined,"now","next"].includes(offer.start) || ![undefined,"race","reserve"].includes(offer.seat) ||
+      !Number.isFinite(offer.bonus ?? 0) || (offer.bonus ?? 0) < 0 ||
+      (offer.bonus || 0) > Math.round((career.market.talks[driverId]?.ask || askingTerms(career, driver)).salary * N.bonusLimit))
+    return { status: "error" };
+  const previous = career.market.talks[driverId];
+  if (previous?.agreed) return { status: "accepted", ask: previous.ask };
+  if (previous?.walked) return { status: "walked", ask: previous.ask };
   const result = respondToOffer(career, driverId, offer);
   const terms = career.market.talks[driverId]?.agreed || result.counter || offer;
   if (result.ask) logPaddock(career, { topic: "offer", driverId, teamId: career.teamId, status: result.status,
-    salary: terms.salary, years: terms.years, role: terms.role });
+    salary: terms.salary, years: terms.years, role: terms.role, seat: terms.seat, bonus: terms.bonus,
+    bid: { salary: offer.salary, years: offer.years, role: offer.role, bonus: offer.bonus, seat: offer.seat, start: offer.start },
+    reason: result.reason });
   return result;
 };
 
@@ -142,39 +203,43 @@ const respondToOffer = (career, driverId, offer) => {
   if (!driver) return { status: "error" };
   const talks = career.market.talks[driverId] || { rounds: 0, walked: false, ask: askingTerms(career, driver) };
   career.market.talks[driverId] = talks;
+  talks.askUntil = driver.contract?.until;
+  talks.untilRound = career.round + N.validRounds;
   const ask = talks.ask;
-  if (talks.walked) return { status: "walked", ask };
-  if (talks.agreed) return { status: "accepted", ask };
+  delete talks.revised;
   delete talks.counter;
   if (!ask.willing) {
     talks.walked = true;
+    talks.untilRound = career.round + N.cooldown;
     return { status: ask.reason === "protected" ? "protected" : ask.reason === "precontract" ? "precontract" : "not-interested", ask };
   }
 
   const O = MARKET.offer;
-  const money = clamp(offer.salary / Math.max(1, ask.salary), 0, O.moneyCap);
-  const role = ROLE_SCORE[ask.role][offer.role] ?? 0.5;
-  const years = clamp(1 - O.yearPenalty * Math.abs((offer.years || 1) - ask.years), 0.5, 1);
-  const score = money * O.moneyWeight + role * O.roleWeight + years * O.yearsWeight + ask.interest * O.interestWeight - O.offset;
+  const { score, accept, reason } = assessOffer(career, driver, ask, offer, talks.rounds);
   talks.rounds += 1;
   talks.last = { ...offer, score };
 
-  if (score >= O.accept && (!ask.protected || offer.role === "first")) {
+  if (accept) {
     talks.agreed = { ...offer };
     return { status: "accepted", ask, score };
   }
   if (talks.rounds >= ask.patience || score < O.reject) {
     talks.walked = talks.rounds >= ask.patience;
-    return { status: talks.walked ? "walked" : "rejected", ask, score };
+    if (talks.walked) talks.untilRound = career.round + N.cooldown;
+    return { status: talks.walked ? "walked" : "rejected", ask, score, reason };
   }
   // Meet in the middle, a little on their side.
   const counter = {
-    salary: roundMoney(Math.max(offer.salary, ask.salary * (MARKET.offer.counterBase + Math.max(0, MARKET.offer.accept - score) * MARKET.offer.counterSlope))),
+    ...offer,
+    salary: roundMoney(Math.max(offer.salary, ask.salary * (O.counterBase + Math.max(0, O.accept - score) * O.counterSlope) - (offer.bonus || 0) / ask.years)),
     role: ROLE_SCORE[ask.role][offer.role] >= 1 ? offer.role : ask.role,
     years: ask.years,
+    ...(offer.seat === "reserve" && driver.status === "grid" && { seat: "race" }),
   };
+  const minimum = assessOffer(career, driver, ask, counter, talks.rounds).salary;
+  counter.salary = Math.max(minimum || 0, counter.salary);
   talks.counter = counter;
-  return { status: "counter", ask, counter, score };
+  return { status: "counter", ask, counter, score, reason };
 };
 
 /** Seats the player's team has for a given season. */
@@ -204,12 +269,27 @@ export const signDriver = (career, driverId, { start = "next", seat = "race", re
   const fee = status === "contracted" ? buyoutFee(career, driver) : 0;
   if (status === "precontract") return { error: "precontract" };
   if (career.market.signed[driverId]) return { error: "signed" };
+  if ((terms.start && terms.start !== start) || (terms.seat && terms.seat !== seat) ||
+      !["now","next"].includes(start) || !["race","reserve"].includes(seat) ||
+      (terms.replace && start === "now" && seat === "race" && terms.replace !== replace))
+    return { error: "terms" };
+  if (status === "retired" || (status === "contracted" && isProtected(career.world, driverId))) return { error: "no-deal" };
+  if (start === "now" && (["contracted", "expiring", "own"].includes(status) || ["offseason", "review"].includes(career.phase))) return { error: "not-now" };
   if (status !== "own" && eligibleYear(career, driver) > career.year + Number(start === "next")) return { error: "early" };
   const futureSeat = status === "own" ? (driver.status === "reserve" ? "reserve" : "race") : seat;
   const outgoing = status === "own" ? driverId : start === "now" ? (seat === "reserve" ? team.reserve : replace || team.drivers[1]) : null;
   const held = career.world.drivers[outgoing]?.contract?.until > career.year && !career.market.leaving.includes(outgoing);
   const extendsIntoNextSeason = start === "next" || terms.years > 1 || status === "own";
   if (extendsIntoNextSeason && !held && seatsFor(career, "next")[futureSeat] >= (futureSeat === "race" ? 2 : 1)) return { error: "full" };
+  const bonus = terms.bonus ?? 0;
+  const compensation = start === "now" && seat === "race" && team.drivers.length >= 2
+    ? releaseCompensation(career, career.world.drivers[team.drivers.includes(replace) ? replace : team.drivers[team.drivers.length - 1]]) : 0;
+  const upfront = fee + compensation + bonus;
+  if (!Number.isFinite(upfront) || bonus < 0 || (upfront > 0 && career.finances.balance < upfront)) return { error: "money" };
+  if (bonus > 0) {
+    career.finances.balance -= bonus;
+    ledger(career, -bonus, "signing-bonus", { driverId });
+  }
 
   if (status === "own") {
     // A renewal runs from next season: `years` more seasons after this one.
@@ -222,12 +302,10 @@ export const signDriver = (career, driverId, { start = "next", seat = "race", re
   }
 
   if (start === "now") {
-    if (status === "contracted" || status === "expiring") return { error: "not-now" };
     if (seat === "race") {
       const current = driversOf(career.world, team.id);
       if (current.length >= 2) {
         const out = current.find(d => d.id === replace) || current[current.length - 1];
-        const compensation = releaseCompensation(career, out);
         career.finances.balance -= compensation;
         ledger(career, -compensation, "release");
         releaseDriver(career.world, out);
@@ -250,11 +328,11 @@ export const signDriver = (career, driverId, { start = "next", seat = "race", re
   }
 
   if (fee > 0) {
-    if (career.finances.balance < fee) return { error: "money" };
     career.finances.balance -= fee;
     ledger(career, -fee, "buyout");
   }
   career.market.signed[driverId] = { driverId, salary: terms.salary, years: terms.years, role: terms.role, seat, fee };
+  if (bonus) career.market.signed[driverId].bonus = bonus;
   recordSigning(career, driverId, seat, career.year + terms.years);
   delete career.market.talks[driverId];
   return { ok: true, fee };

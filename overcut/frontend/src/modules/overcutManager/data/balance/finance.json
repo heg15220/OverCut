@@ -34,6 +34,7 @@
     "development": { "category": "development", "byMeta": [{ "key": "stage", "value": "emergency", "category": "incidents", "note": "Pieza de emergencia tras un accidente (engine/development): daño de carrera, cuenta para el techo." }] },
     "release": { "category": "salaries", "countsForCap": false },
     "buyout": { "category": "salaries", "countsForCap": false },
+    "signing-bonus": { "category": "salaries", "countsForCap": false },
     "severance": { "category": "salaries", "countsForCap": false },
     "staff-fee": { "category": "other" },
     "appeal": { "category": "penalties" },

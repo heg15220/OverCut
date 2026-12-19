@@ -1106,10 +1106,10 @@
       "source": "https://github.com/f1db/f1db/releases/tag/v2026.20.0" }
   ],
   "2018": [
-    { "id": "2018-halo", "date": "2018-03-25", "round": 1, "anchor": "fixed", "kind": "constraint", "sensitive": false, "verification": "data",
+    { "id": "2018-halo", "date": "2018-03-25", "round": 1, "anchor": "fixed", "kind": "constraint", "sensitive": false, "verification": "source", "preRace": true,
       "title": {"es": "Debuta el halo", "en": "The halo makes its debut"},
-      "body": {"es": "Vettel gana en Melbourne con una estrategia de coche de seguridad virtual.", "en": "Vettel wins in Melbourne with a virtual safety car strategy."},
-      "source": "https://en.wikipedia.org/wiki/2018_Australian_Grand_Prix" },
+      "body": {"es": "El halo se incorpora a los monoplazas de 2018 para reforzar la protección frontal del habitáculo. Australia abre la primera temporada con este sistema.", "en": "The halo joins the 2018 cars to provide additional frontal cockpit protection. Australia opens the first season with the system."},
+      "source": "https://www.fia.com/news/f1-strategy-group-meeting-fia-confirms-halo-system-use-2018-fia-formula-one-world-championship" },
     { "id": "2018-baku-red-bull-collision", "date": "2018-04-29", "round": 4, "anchor": "guided", "kind": "note", "sensitive": false, "verification": "data",
       "title": {"es": "Bakú: Verstappen y Ricciardo chocan entre sí", "en": "Baku: Verstappen and Ricciardo collide with each other"},
       "body": {"es": "Hamilton gana tras el pinchazo de Bottas a pocas vueltas del final.", "en": "Hamilton wins after Bottas's late puncture."},

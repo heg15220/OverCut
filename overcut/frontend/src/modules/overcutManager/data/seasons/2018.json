@@ -11538,16 +11538,17 @@
    "anchor": "fixed",
    "kind": "constraint",
    "sensitive": false,
-   "verification": "data",
+   "verification": "source",
+   "preRace": true,
    "title": {
     "es": "Debuta el halo",
     "en": "The halo makes its debut"
    },
    "body": {
-    "es": "Vettel gana en Melbourne con una estrategia de coche de seguridad virtual.",
-    "en": "Vettel wins in Melbourne with a virtual safety car strategy."
+    "es": "El halo se incorpora a los monoplazas de 2018 para reforzar la protección frontal del habitáculo. Australia abre la primera temporada con este sistema.",
+    "en": "The halo joins the 2018 cars to provide additional frontal cockpit protection. Australia opens the first season with the system."
    },
-   "source": "https://en.wikipedia.org/wiki/2018_Australian_Grand_Prix"
+   "source": "https://www.fia.com/news/f1-strategy-group-meeting-fia-confirms-halo-system-use-2018-fia-formula-one-world-championship"
   },
   {
    "id": "2018-baku-red-bull-collision",

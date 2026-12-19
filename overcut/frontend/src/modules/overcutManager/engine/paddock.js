@@ -6,7 +6,8 @@ import { teamPolicy, chooseFocus, observeDevelopment } from "./paddockPolicy";
 import { logPaddock, promiseRole } from "./paddockLog";
 import { lastResult, hasPromise } from "./paddockDialogue";
 import { beatsMateOf, careerDesirability, MARKET } from "./marketAI";
-import { askingTerms, buyoutFee, marketStatusOf } from "./market";
+import { advanceNegotiations, assessOffer, askingTerms, buyoutFee, marketStatusOf } from "./market";
+import { continuityTable } from "./marketIntelligence";
 import { aeroResourcesOf, designQuote, seatCar } from "./development";
 import { partSpec, statArea } from "./development/parts";
 import { buildingAvailable, hqEffect } from "./hq";
@@ -24,7 +25,10 @@ function updateLeads(c) {
   if (!nextSeason(c) || c.market.ai || c.round >= marketRound(c)) return;
   const appeal = careerDesirability(c);
   const ahead = beatsMateOf(c);
-  const drivers = Object.values(c.world.drivers).filter(d => moving(c, d) && !p.academy.members[d.id]);
+  const outlook = continuityTable(c);
+  const drivers = Object.values(c.world.drivers).filter(d => moving(c, d) && !p.academy.members[d.id]
+    && !(c.mode !== "free" && d.status === "free" && d.lastActive < c.year));
+  const demand = new Map();
   const progress = c.round / marketRound(c);
   for (const team of Object.values(c.world.teams)) {
     if (team.id === c.teamId || team.partial) continue;
@@ -37,13 +41,22 @@ function updateLeads(c) {
       const room = Math.max(0, d.talent - d.rating);
       const fit = Math.max(0, (appeal[d.teamId] || 0) - appeal[team.id]);
       const continuity = policy.lead?.driverId === d.id ? B.inertia : 0;
+      // Lower-budget teams pursue attainable targets. A crowded auction
+      // makes alternatives attractive without ruling out bidding wars.
+      const competition = (demand.get(d.id) || 0) * B.bonus * (1 - policy.ambition / 2);
+      const budget = MARKET.asking.eliteRating - B.fit * (1 - appeal[team.id]);
+      const stretch = Math.max(0, d.rating - budget) * (1 - policy.ambition);
+      const inactivity = d.status === "free" ? B.inertia * Math.max(1,c.year - (d.lastActive || c.year)) : 0;
       const score = d.rating + policy.youth * B.talent * room - fit * B.fit
-        + (ahead[d.id] && c.round ? B.results : 0) + continuity + stream.normal(0, B.noise);
+        - competition - stretch - inactivity
+        + (ahead[d.id] && c.round ? B.results : 0) + continuity + stream.normal(0, B.noise)
+        + MARKET.negotiation.leadWeight * (0.5 - (outlook[d.id]?.continuity ?? 0.5));
       return { driverId: d.id, score };
     });
     const target = candidates.sort((a, b) => b.score - a.score)[0];
     if (!target) { policy.lead = null; continue; }
     const driverId = target.driverId;
+    demand.set(driverId, (demand.get(driverId) || 0) + 1);
     const since = policy.lead?.driverId === driverId ? policy.lead.since : c.round;
     const stage = progress >= B.late && since < c.round ? "talks" : progress >= B.early ? "approach" : "rumour";
     policy.lead = { driverId, stage, since };
@@ -93,6 +106,7 @@ export function advancePaddock(c, summary) {
   p.contacts = [];
   advanceAcademy(c);
   updatePlans(c, summary);
+  advanceNegotiations(c);
   for (const [teamId, old] of Object.entries(p.watching)) {
     const lead = p.teams[teamId]?.lead;
     if (lead?.driverId !== old.driverId) {
@@ -128,6 +142,7 @@ export function marketDecisions(c) {
     const { teamId, until } = c.world.drivers[driverId].contract;
     logPaddock(c, { topic: "renew", driverId, teamId, until });
   }
+  advanceNegotiations(c);
 }
 
 export function engineeringReport(c, teamId) {
@@ -200,11 +215,9 @@ export function askPaddock(c, teamId, topic, driverId = null) {
     // At the requested term, price the trade between salary and status with
     // the very same acceptance function as an offer. This is not an offer.
     const role = ask.role === "equal" ? (hasPromise(c, driverId) ? "first" : "second") : "equal";
-    const o = MARKET.offer;
-    const share = (o.accept + o.offset - o.roleScore[ask.role][role] * o.roleWeight
-      - o.yearsWeight - ask.interest * o.interestWeight) / o.moneyWeight;
+    const price = assessOffer(c, driver, ask, { ...ask, role }, talks?.rounds).salary;
     Object.assign(entry, { driverId, role, years: ask.years,
-      salary: !ask.protected && share <= o.moneyCap ? Math.ceil(Math.max(1, share) * ask.salary) : null,
+      salary: price == null ? null : Math.max(price, ask.salary),
       remaining: ask.patience - (talks?.rounds || 0) });
   } else if (topic === "debrief" || topic === "promise") {
     const driver = c.world.drivers[driverId];

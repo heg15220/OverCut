@@ -24,6 +24,7 @@ import { growAttributes } from "../../overcutTrayectoria/engine/attributes";
 import { AREAS, PACE_AREAS, carRatingOf, fieldMeanOf, nextYearCar, roundCar } from "./car";
 import { driverSalary, prizeMoney, sponsorIncome } from "./economy";
 import { addInbox, addNews } from "./inbox";
+import { archiveRaceReports, fileWelcome } from "./teamReports";
 import { setObjectives } from "./board";
 import { startingStaff } from "./market";
 import { constructorStandings, emptySeason, driverStandings } from "./standings";
@@ -90,6 +91,7 @@ const pullTowards = (driver, rating, pull) => {
  * the principal to another team (a job offer accepted).
  */
 export const startNextSeason = (context, career, { teamId = career.teamId } = {}) => {
+  archiveRaceReports(career);
   const year = career.year + 1;
   const stream = substream(career.seed, "turnover", year);
   const previous = career.world;
@@ -371,7 +373,7 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
     career.ended = null;
     career.board.confidence = 62;
     addNews(career, { kind: "new-principal", teamId: target, manager: career.managerName });
-    addInbox(career, { kind: "welcome", teamId: target, year, owner: false });
+    fileWelcome(career);
   }
 
   // RF-DEV-01..08, RF-SIM-14: new parts for every team, the player's expertise, units and the ATR order.

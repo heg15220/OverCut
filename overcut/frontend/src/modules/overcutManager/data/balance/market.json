@@ -15,6 +15,12 @@
     "tolerance": 0.05
   },
   "openShare": 0.55,
+  "negotiation": {
+    "validRounds": 2, "cooldown": 3, "leadWeight": 8, "continuityWeight": 0.16,
+    "contactPremium": 0.02, "talksPremium": 0.05, "premiumCap": 0.14,
+    "floor": 0.94, "priority": 0.04, "concession": 0.025, "reserveCost": 0.12,
+    "bonusLimit": 0.3
+  },
   "desirability": {
     "$comment": "Lo atractivo que es un equipo para un piloto, 0..1: media ponderada de su coche (puesto por rating entre los equipos), su clasificación de constructores (la simulada si ya hay resultados; si no, el puesto del coche), su presupuesto (patrocinio + premios, economy.js, frente al más rico) y su fábrica (team.facility 1..5). Pesos NV: la suma es 1 y el coche pesa más porque el reparto real de quién se queda por tercio de la clasificación (real.stayByTier) es lo que reproduce la retención.",
     "car": 0.4,
