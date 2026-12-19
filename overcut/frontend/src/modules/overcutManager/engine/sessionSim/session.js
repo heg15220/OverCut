@@ -97,7 +97,7 @@
 import { clamp, createStream } from "../../../overcutTrayectoria/engine/rng";
 import { fieldMomentsOf, qualifyingAnchorOf, qualifyingPaceOf, raceFuelOf, tyreTime } from "../race";
 import { byYear, pitLaneSpeedFor, rulesFor } from "../rules";
-import { setupDistance } from "../setup";
+import { cleanSetup, neutralSetup, satisfactionOf, setupDistance, setupLapTime } from "../setup";
 import { buildProfile, circuitIdOf, garageExitAt, garageExitProfile, laneGeometry, limitSpeed, pitLinesFor, PIT_LANE_BALANCE, sampleProfile } from "../sim/pitLane";
 import { distanceAtTimeShare, timeShareAtDistance } from "../trackGeometry";
 import { circuitFor } from "../venue";
@@ -478,7 +478,7 @@ const metresToEntry = (state, share, thisLap, record = null) => {
 export const createSession = ({
   kind, entrants, race, era, seed, wetness: fixedWetness, practice = {}, raceFuel = {}, runOrder = null, sectorShares = [1 / 3, 2 / 3], pitEntryShare = null, tyres = null,
   liveClimate = false, forecastAccuracy, weatherStart = null,
-  sessionName = null, setups = null, crews = null, circuit = null, traffic = true,
+  sessionName = null, setups = null, setupTargets = null, setupProfile = null, setupMode = "open", crews = null, circuit = null, traffic = true,
 }) => {
   // RF-SIM-11: a numeric override is a controlled fixed-weather scenario, including a forced dry run.
   const wetness = fixedWetness ?? 0;
@@ -511,13 +511,13 @@ export const createSession = ({
     eliminated: false,
     results: [],
     // trabajo-garaje: the setup on the car (sliders) and its crew rating, when the weekend gives them.
-    setup: setups?.[entrant.id] ? { ...setups[entrant.id] } : null,
+    setup: setupMode === "fixed" ? neutralSetup() : setups?.[entrant.id] ? { ...setups[entrant.id] } : null,
     crew: Number.isFinite(crews?.[entrant.teamId]) ? crews[entrant.teamId] : null,
     box: boxOf(entrant.teamId),
   }));
   const lane = laneOf({ circuit: built, race, era, baseLap: race.baseLap, pitEntryShare });
   const state = {
-    kind,
+    kind, setupMode, setupTargets, setupProfile,
     format: format.format,
     combine: format.combine,
     segments: format.segments,
@@ -713,8 +713,9 @@ export const sanitisePlan = (state, car, plan = {}) => {
   const compound = mandatoryDryTyre(state) || (car.tyres.some((set) => set.compound === plan.compound) ? plan.compound : defaultCompound(state));
   const out = { programme, laps, push, fuel, compound, set: segment.newTyre ? "new" : plan.set === "used" ? "used" : "new", style: STYLES.includes(plan.style) ? plan.style : spec.style };
   if (segment.fuelBurn) out.burn = burn;
-  // trabajo-garaje: a setup asked for the run (sliders 0..100), kept as given.
-  if (plan.setup && typeof plan.setup === "object") out.setup = { ...plan.setup };
+  if (state.setupMode !== "fixed" && plan.setup && typeof plan.setup === "object") {
+    out.setup = state.setupTargets ? cleanSetup(plan.setup) : { ...plan.setup };
+  }
   return out;
 };
 
@@ -1457,6 +1458,7 @@ const endLap = (state, car) => {
     const times = car.run.times;
     const summary = {
       carId: car.id,
+      ...(state.kind === "practice" && car.setup ? { setup: { ...car.setup } } : {}),
       programme: car.run.plan.programme,
       compound: set.compound,
       fuel: car.run.plan.fuel,
@@ -1483,6 +1485,11 @@ const leave = (state, car, plan, at) => {
   if (segment.raceFuel && car.declaredFuel === null) car.declaredFuel = plan.fuel;
   car.fuel = plan.fuel;
   if (plan.setup) car.setup = { ...plan.setup };
+  const target = state.setupTargets?.[car.id];
+  if (state.kind === "practice" && state.setupMode !== "fixed" && target && car.setup) {
+    car.baseWithoutSetup ??= car.base;
+    car.base = car.baseWithoutSetup + setupLapTime(satisfactionOf(car.setup, target, state.setupProfile));
+  }
   car.run = { plan, set, pushes: 0, timed: 0, burned: 0, times: [], from: round3(at) };
   car.boxRequest = false;
   // SES-2: rolled out, down the lane from the box, then onto the track when the exit is clear.
@@ -2555,7 +2562,7 @@ const ORDERS = {
     return true;
   },
   /** The engineers take the car for the rest of the segment (skip). */
-  autopilot: (state, car) => {
+  autopilot: (state, car, setup) => {
     car.auto = true;
     const segment = currentSegment(state);
     if (!segment.singleLap && car.best === null && !car.record && !car.aiPlans.length) {
@@ -2563,6 +2570,9 @@ const ORDERS = {
       car.aiPlans = [{ at: state.clock, plan: { programme, push: 1, compound: defaultCompound(state), set: "new", style: B.programmes[programme].style, laps: 4 } }];
     } else {
       car.aiPlans = car.aiPlans.filter((plan) => plan.at >= state.clock);
+    }
+    if (setup && state.kind === "practice" && state.setupMode !== "fixed") {
+      for (const entry of car.aiPlans) entry.plan.setup = cleanSetup(setup);
     }
     return true;
   },
@@ -2669,6 +2679,10 @@ export const carStatus = (state, carId, tau = state.clock) => {
     else phase = live.kind === "push" || live.kind === "timed" ? (live.aborted ? "cool" : "flying") : live.kind === "burn" ? "cool" : live.kind;
   } else if (car.pending && !car.pending.slot) phase = "queued";
   const { runPhase, garageExit, boxRequest } = runPhaseOf(state, car, live, tau);
+  // Only a confirmed departure has a committed work order. Its clock starts on
+  // return to the garage, exactly as in readyFor(), not when the button is pressed.
+  const work = phase === "queued" && !state.flag && !state.over && car.lastRun
+    ? garageWorkOf(state, carId, car.pending.plan) : null;
   const elapsed = live ? tau - live.start : null;
   // Sector lines passed on a timed lap.
   const sectors = [];
@@ -2684,6 +2698,7 @@ export const carStatus = (state, carId, tau = state.clock) => {
   const bestSoFar = timed.length ? Math.min(...timed.map((entry) => entry.flying)) : null;
   return {
     car, phase, runPhase, garageExit, boxRequest, localClock: localClockOf(state, tau),
+    ...(work && work.readyAt > tau ? { garageWork: { ...work, remaining: work.readyAt - tau } } : {}),
     // SES-8: the car ahead within the traffic window at the last step, and what it does to this lap.
     traffic: live && car.record === live ? car.traffic : null,
     record: live, elapsed, sectors, laps: done.length, timedLaps: timed.length, best: bestSoFar, lastLap: timed.length ? timed[timed.length - 1].flying : null,

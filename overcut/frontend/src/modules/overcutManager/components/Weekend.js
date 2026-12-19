@@ -7,16 +7,17 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  GATED_STAGES, PRACTICE_PROGRAMS, PRACTICE_RUNS, QUALI_STYLES, closeSessionReview, commitPracticeSession, commitQualifyingSession, commitShootout, completeRace, completeSprint, createSprintRace,
+  GATED_STAGES, PRACTICE_PROGRAMS, QUALI_STYLES, closeSessionReview, commitPracticeSession, commitQualifyingSession, commitShootout, completeRace, completeSprint, createSprintRace,
   createWeekendRace, currentRace, defaultPlan, entrantsFor, eraOf, gateSessionOf, isSprintWeekend, openWeekendSession, parcFermeOf, planDelta, plannedStopsForCareer, runPractice, runQualifyingSession, runSetupLap, runShootout,
-  sessionOptions, sessionsBeforeRace, setPlan, setSetup, setupStateOf, simulateGateSession, simulateToRace, sprintHasShootout, sprintRaceArgs, sundayGrid, weekendForecast, weekendRaceArgs, weekendSessionFormat, weekendStepOf,
+  sessionOptions, sessionsBeforeRace, setPlan, setupStateOf, simulateGateSession, simulateToRace, sprintHasShootout, sprintRaceArgs, sundayGrid, weekendForecast, weekendRaceArgs, weekendSessionFormat, weekendStepOf,
 } from "../engine/career";
 import { sessionScheduleOf } from "../engine/sessionSim/session";
 import { sprintLaps } from "../engine/sessionSim";
 import SessionGate, { clockText } from "./SessionGate";
 import SessionResults, { Move, SessionTable, practiceSummaryOf, sessionResultTable } from "./SessionResults";
 import Transition from "./Transition";
-import { FEELINGS, SLIDERS } from "../engine/setup";
+import { FEELINGS, setupModeOf } from "../engine/setup";
+import SetupBench, { FEELING_TEXT } from "./SetupBench";
 import CircuitCard from "./CircuitCard";
 import SessionLive from "./SessionLive";
 import { circuitFor } from "../engine/venue";
@@ -55,7 +56,7 @@ const qualifyingFormat = (career) => {
 
 /** RF-WKD-01: the weekend as this era runs it. */
 const sessionPlan = (rules, race, career) => ({
-  practice: [t("Libres", "Practice"), t("Tandas y puesta a punto", "Runs and setup")],
+  practice: [t("Libres", "Practice"), setupModeOf(career) === "fixed" ? "Fixed" : t("Open · Reglajes", "Open · Setup")],
   qualifying: [t("Clasificación", "Qualifying"), qualifyingFormat(career)],
   sprint: [t("Sprint", "Sprint"), sprintHasShootout(career) ? t("Shootout y sprint", "Shootout and sprint") : t("Decide la parrilla", "Sets the grid")],
   strategy: [t("Estrategia", "Strategy"), rules.refuelling ? t("Con repostaje", "Refuelling") : rules.tyres.mandatoryDryCompounds >= 2 ? t("Dos compuestos", "Two compounds") : t("Paradas", "Pit stops")],
@@ -246,6 +247,7 @@ const gateDetails = (career, kind) => {
   const start = scheduleText(career, kind);
   if (start) details.push([t("Hora local", "Local time"), start]);
   if (kind === "qualifying") details.push([t("Formato", "Format"), qualifyingFormat(career)]);
+  if (kind === "practice") details.push([t("Reglajes", "Car setup"), setupModeOf(career) === "fixed" ? t("Fixed · Iguales para todos", "Fixed · Same for all") : t("Open · Ajuste por piloto", "Open · Per driver")]);
   if (kind === "practice" || kind === "shootout") {
     const format = weekendSessionFormat(career, kind);
     const minutes = format.segments.map((segment) => Math.round(segment.duration / 60));
@@ -269,27 +271,12 @@ function WeekendResults({ kind, onContinue }) {
   const segments = kind === "qualifying" || kind === "shootout" ? weekendSessionFormat(career, kind).segments.map((segment) => segment.name) : [];
   const table = sessionResultTable({ kind, weekend: career.weekend, entrants: entrantsFor(career), teamId: career.teamId, segmentNames: segments });
   // practice-goals-summary (WKD-2, RF-WKD-03): what practice left the player's drivers.
-  const summary = kind === "practice" ? practiceSummaryOf({ weekend: career.weekend, drivers: driversOf(career.world, career.teamId) }) : undefined;
+  const summary = kind === "practice" && setupModeOf(career) === "open" ? practiceSummaryOf({ weekend: career.weekend, drivers: driversOf(career.world, career.teamId) }) : undefined;
   return <SessionResults table={table} teams={career.world.teams} meta={raceName(currentRace(career).name)} summary={summary} onContinue={onContinue}>
+    {kind === "practice" && setupModeOf(career) === "fixed" && <Panel title="Fixed">{t("Toda la parrilla conserva el mismo reglaje para el resto del fin de semana.", "The entire field keeps the same setup for the rest of the weekend.")}</Panel>}
     {table.decisions?.length > 0 && <TiaDecisions summary={table} />}
   </SessionResults>;
 }
-
-const SLIDER_TEXT = {
-  frontWing: () => [t("Alerón delantero", "Front wing"), t("Más: morro más incisivo en curva", "More: a sharper front in corners")],
-  rearWing: () => [t("Alerón trasero", "Rear wing"), t("Más: trasera estable y tracción, menos punta", "More: a planted rear and traction, less top speed")],
-  antiRoll: () => [t("Barras estabilizadoras", "Anti-roll distribution"), t("Más rígido delante: menos tracción, más giro", "Stiffer front: less traction, more rotation")],
-  camber: () => [t("Caída", "Camber"), t("Más: agarre en apoyo, peor frenada en recta", "More: grip in long corners, less in braking")],
-  toe: () => [t("Convergencia", "Toe-out"), t("Más: respuesta en la entrada, estabilidad en frenada", "More: turn-in response, braking stability")],
-};
-
-const FEELING_TEXT = {
-  oversteer: () => t("Sobreviraje", "Oversteer"),
-  braking: () => t("Frenada", "Braking"),
-  cornering: () => t("Paso por curva", "Cornering"),
-  traction: () => t("Tracción", "Traction"),
-  straights: () => t("Rectas", "Straights"),
-};
 
 /** A driver's name with the team stripe, as every list on these screens shows it. */
 const DriverName = ({ name, color }) => (
@@ -298,87 +285,6 @@ const DriverName = ({ name, color }) => (
     <span>{name}</span>
   </span>
 );
-
-/**
- * One driver's setup work: the five settings, and the driver's last report on the five
- * feelings - where each is now (the tick) and where the engineers now think the driver
- * wants it (the band). Each run in the session narrows the band (RF-WKD-03); the sliders
- * only move while the car is in the garage.
- */
-function SetupBench({ driver, color, phase }) {
-  const { career, act } = useManager();
-  const { setup, runs } = setupStateOf(career, driver.id);
-  const maxRuns = PRACTICE_RUNS + 1;
-  const report = runs.report;
-  const inGarage = !phase || phase === "garage";
-  const sessionRuns = career.weekend.practiceRuns?.[driver.id];
-  return (
-    <section className="wk-bench" aria-label={driver.name}>
-      <header className="wk-bench__head">
-        <strong>
-          <TeamStripe color={color} height={18} />
-          {driver.name}
-        </strong>
-        <span className="wk-bench__meta">
-          {inGarage ? (
-            <Badge tone="neutral">{t("En el garaje", "In the garage")}</Badge>
-          ) : (
-            <Badge tone="warn" dot>
-              {t("En pista: ajustes bloqueados", "On track: setup locked")}
-            </Badge>
-          )}
-          <span>
-            {t("Informes", "Reports")} {Math.min(runs.count, maxRuns)}/{maxRuns}
-            {runs.history?.length ? ` · ${t("satisfacción", "satisfaction")} ${runs.history.join(" → ")}%` : ""}
-          </span>
-        </span>
-      </header>
-      <div className="wk-bench__grid">
-        <div className="wk-bench__col">
-          <h4>{t("Ajustes", "Settings")}</h4>
-          {SLIDERS.map((slider) => {
-            const [label, hint] = SLIDER_TEXT[slider]();
-            return (
-              <label key={slider} className={`wk-slider${inGarage ? "" : " is-locked"}`} title={hint}>
-                <span>
-                  {label} <b>{setup[slider]}</b>
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={setup[slider]}
-                  disabled={!inGarage}
-                  aria-label={`${label} ${driver.name}`}
-                  onChange={(event) => act((c) => setSetup(c, driver.id, { ...setup, [slider]: Number(event.target.value) }))}
-                />
-              </label>
-            );
-          })}
-        </div>
-        <div className="wk-bench__col">
-          <h4>{t("Lo que cuenta el piloto", "What the driver reports")}</h4>
-          {FEELINGS.map((feeling) => {
-            const entry = report?.[feeling];
-            const good = entry && entry.now >= entry.lo && entry.now <= entry.hi;
-            return (
-              <div key={feeling} className={`wk-feel${entry ? (good ? " is-good" : " is-off") : ""}`}>
-                <span>{FEELING_TEXT[feeling]()}</span>
-                <div className="wk-feel__track">
-                  {entry && <em style={{ left: `${entry.lo * 100}%`, width: `${Math.max(2, (entry.hi - entry.lo) * 100)}%` }} />}
-                  {entry && <i style={{ left: `${entry.now * 100}%` }} />}
-                </div>
-              </div>
-            );
-          })}
-          {!report && <p className="wk-note">{t("Saca al piloto a pista: al volver al box cuenta cómo va el coche.", "Send the driver out: back in the garage he reports how the car feels.")}</p>}
-          {runs.count >= maxRuns && <p className="wk-note">{t("Los ingenieros ya no sacan más de las tandas: el resto es ritmo y neumáticos.", "The engineers learn nothing more from runs: the rest is pace and tyres.")}</p>}
-          {sessionRuns?.length ? <p className="wk-note">{t(`${sessionRuns.length} tandas en libres`, `${sessionRuns.length} practice runs`)}</p> : null}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /** The weekend's entrants as the session view wants them. */
 const sessionEntrants = (career) =>
@@ -429,22 +335,25 @@ function WeekendSessionLive({ kind, onDone }) {
   );
 }
 
-/**
- * Friday: the session itself - your drivers go out on the plan you give them (RF-WKD-03) -
- * with the setup bench underneath (each run back in the garage brings a report), the
- * circuit and the forecast.
- */
+/** Keep the session mounted and stop its clock while the setup bench is open. */
 function Practice({ rules }) {
   const { career, act } = useManager();
   const race = currentRace(career);
-  const drivers = driversOf(career.world, career.teamId);
-  const color = career.world.teams[career.teamId]?.color;
   const setup = useSessionSetup(career, "practice");
+  const drivers = setup.entrants.filter(e => e.isUser);
+  const fixed = setupModeOf(career) === "fixed";
+  const [selected, select] = useState(fixed ? null : drivers[0]?.id);
+  const driver = drivers.find(entry => entry.id === selected);
   const [phases, setPhases] = useState({});
+  const bar = useRef(null);
+  const show = id => {
+    select(id);
+    bar.current?.closest(".wk-body")?.scrollTo?.(0, 0);
+  };
   const forecast = weekendForecast(career);
   const overtaking = race.profile.overtaking >= 0.7 ? t("Fácil", "Easy") : race.profile.overtaking >= 0.4 ? t("Posible", "Possible") : t("Casi imposible", "Nearly impossible");
   const onRun = (event) => {
-    if (event.laps > 0) act((c) => runSetupLap(c, event.carId, event.programme));
+    if (!fixed && event.laps > 0) act((c) => runSetupLap(c, event.carId, event.programme, event));
   };
   const onDone = (result) => {
     const programmes = Object.fromEntries(drivers.map((driver) => [driver.id, mostRun(result.runs[driver.id])]));
@@ -452,9 +361,28 @@ function Practice({ rules }) {
   };
   return (
     <>
-      <div className="wk-live-slot">
+      <div className="oc-lab-wrap" ref={bar}>
+        <div className="oc-lab-bar">
+          {fixed ? <><IconLock size={19}/><b>Fixed</b>{t("Mismo reglaje para toda la parrilla", "Identical setup across the grid")}</> : <>
+            <b>Open · {t("Reglajes", "Setup")}</b>
+            {drivers.map(d => <button key={d.id} type="button" aria-pressed={selected === d.id} onClick={() => show(d.id)}>
+              {d.name} {career.weekend.runs?.[d.id]?.last && <span>{Math.round(career.weekend.runs[d.id].last.score * 100)}%</span>}
+            </button>)}
+            {driver && <button type="button" className="oc-lab-go" onClick={() => show(null)}><IconPlay size={16}/>{t("Ir a pista", "Go to track")}</button>}
+          </>}
+        </div>
+        {driver && <SetupBench driver={driver} phase={phases[driver.id]} />}
+        {driver && <div className="oc-lab-foot">
+          <span>{t("Sesión en pausa. El último ajuste seleccionado se utilizará en clasificación y carrera.", "Session paused. The selected setup carries over to qualifying and the race.")}</span>
+          <button type="button" className="oc-lab-go" onClick={() => show(null)}>{t("Planificar tanda", "Plan run")} <IconPlay size={16}/></button>
+        </div>}
+      </div>
+      <div className="wk-live-slot" hidden={!!driver}>
         <SessionLive
           kind="practice"
+          editing={!!driver}
+          onTune={fixed ? undefined : show}
+          setupFor={fixed ? undefined : id => setupStateOf(career, id).setup}
           compact
           options={setup.options}
           entrants={setup.entrants}
@@ -470,12 +398,9 @@ function Practice({ rules }) {
       </div>
       <div className="wk-page">
         <div className="wk-c7">
-          <Panel title={t("Puesta a punto", "Setup")} meta={t("Solo con el coche en el garaje", "Only with the car in the garage")}>
-            {drivers.map((driver) => (
-              <SetupBench key={driver.id} driver={driver} color={color} phase={phases[driver.id]} />
-            ))}
+          <Panel title={t("Sesión de libres", "Practice session")}>
             <div className="wk-actions">
-              <p className="mn-hint">{t("Sin salir a pista, los ingenieros montan su propia puesta a punto.", "Skip the running and the engineers fit their own setup.")}</p>
+              {!fixed && <p className="mn-hint">{t("Si saltas los libres, los ingenieros ajustarán los coches que no hayas tocado.", "If you skip practice, engineers will tune untouched cars.")}</p>}
               <button type="button" className="mn-btn" onClick={() => act((c) => runPractice(c, Object.fromEntries(drivers.map((driver) => [driver.id, "setup"]))))}>
                 <IconFastForward size={16} />
                 {t("Saltar los libres", "Skip practice")}
@@ -493,7 +418,7 @@ function Practice({ rules }) {
             </div>
           </Panel>
           <Panel title={t("Programas", "Programmes")}>
-            {PRACTICE_PROGRAMS.map((program) => (
+            {(fixed ? [] : PRACTICE_PROGRAMS).map((program) => (
               <p key={program} className="wk-note">
                 <b>{PROGRAM[program]()}</b> · {PROGRAM_HINT[program]()}
               </p>
@@ -558,7 +483,7 @@ function Qualifying({ rules, onLive }) {
                     ))}
                   </div>
                 ) : (
-                  !entry && <p className="wk-note">{t("Sin datos de libres.", "No practice data.")}</p>
+                  !entry && <p className="wk-note">{setupModeOf(career) === "fixed" ? t("Fixed · Reglaje común para toda la parrilla", "Fixed · Shared grid setup") : t("Sin datos de libres.", "No practice data.")}</p>
                 )}
               </section>
             );

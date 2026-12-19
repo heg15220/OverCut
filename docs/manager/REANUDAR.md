@@ -1,5 +1,15 @@
 # OverCut Manager · cierre del 19 de diciembre de 2026
 
+## Reglajes de libres y preparación en el garaje
+
+La [entrega privada de reglajes y garaje](https://github.com/heg15220/overcut-manager-assets/releases/tag/manager-20261219-setup-garage) continúa la de bandeja y mercado en `wp/overtake-ai`. Incluye los datos de equilibrio, el esquema, los modelos de ejecución y capturas de escritorio y móvil. Los 7.110 recursos web conservan los hashes de la entrega anterior.
+
+- Al crear una partida normal o personalizada se elige Open o Fixed. Las partidas anteriores se cargan en Open. Fixed aplica el mismo reglaje a toda la parrilla y anula las bonificaciones de puesta a punto.
+- En Open cada piloto prueba cinco ajustes. El objetivo combina el perfil del GP, la geometría del circuito y las preferencias del piloto. Las tandas cronometradas estrechan la zona estimada. El resultado se aplica al ritmo en libres, clasificación y carrera. Los valores de equilibrio son aproximaciones de simulación. Las pruebas comparan Monza y Mónaco en seco con las mismas condiciones.
+- Al pedir otra salida, la tarjeta muestra el trabajo pendiente y el tiempo hasta la salida del garaje. El reloj cuenta desde el regreso al box. La barra reparte el presupuesto de tiempo de `sessions.json` entre las tareas y separa el recorrido posterior por el pit lane. Se puede cancelar la salida mientras el coche sigue en el garaje.
+
+Referencias del SRS para retomar la validación por temporada y dispositivo — RF-CAR-01/02/06, RF-WKD-02/03/04/07, RNF-05/07/09 y §7.2.
+
 ## Bandeja, mercado y paddock
 
 La [entrega privada de bandeja y mercado](https://github.com/heg15220/overcut-manager-assets/releases/tag/manager-20261219-inbox-market) complementa la de publicidad y móvil. Contiene la actualización de código, los seis modelos JSON, las capturas, los resultados de validación del diálogo y el inventario de recursos web. Los GLB mantienen las versiones de las entregas anteriores.

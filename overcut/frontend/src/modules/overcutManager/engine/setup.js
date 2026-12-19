@@ -18,18 +18,27 @@
  * mistakes.
  */
 
+import tuning from "../data/balance/setup.json";
 import { clamp, createStream } from "../../overcutTrayectoria/engine/rng";
 
 export const SLIDERS = ["frontWing", "rearWing", "antiRoll", "camber", "toe"];
 export const FEELINGS = ["oversteer", "braking", "cornering", "traction", "straights"];
 
 /** How each feeling responds to each setting (columns follow SLIDERS). */
-const MIX = {
-  oversteer: [0.45, -0.45, 0.25, 0.1, 0],
-  braking: [0.15, 0.35, -0.1, 0.25, 0.25],
-  cornering: [0.35, 0.25, 0, 0.2, 0.2],
-  traction: [0, 0.45, -0.35, 0.2, 0],
-  straights: [-0.5, -0.5, 0, 0, 0],
+const MIX = tuning.mix;
+
+export const setupModeOf = career => career?.setupMode === "fixed" ? "fixed" : "open";
+export const cleanSetup = setup => Object.fromEntries(SLIDERS.map(key =>
+  [key, Number.isFinite(setup?.[key]) ? clamp(Math.round(setup[key]), 0, 100) : 50]));
+
+// The same normalised front load axis is controlled by ride height on early cars.
+export const scaleOf = (slider, year, value) => {
+  const key = year < 1990 && slider === "frontWing" ? "height" : slider;
+  const [min, max] = tuning.scales[key];
+  const n = min + (max - min) * value / 100;
+  if (key === "height") return n.toFixed(1) + " mm";
+  if (key === "antiRoll") return n.toFixed(2);
+  return n.toFixed(2) + "°";
 };
 
 /** Range of each feeling over all possible setups, for normalising to 0..1. */
@@ -76,13 +85,30 @@ export const idealSetup = ({ driverId, profile = {}, seed }) => {
 export const feelingScores = (setup, ideal) => {
   const now = feelingsOf(setup);
   const want = feelingsOf(ideal);
-  return Object.fromEntries(FEELINGS.map((feeling) => [feeling, clamp(1 - Math.abs(now[feeling] - want[feeling]) / 0.22, 0, 1)]));
+  return Object.fromEntries(FEELINGS.map((feeling) => [feeling, clamp(1 - Math.abs(now[feeling] - want[feeling]) / tuning.tolerance, 0, 1)]));
 };
 
-/** Overall satisfaction, 0..1: the mean of the five feelings. */
-export const satisfactionOf = (setup, ideal) => {
+/** Straight-line losses matter most at power tracks, lateral grip at aero tracks. */
+export const satisfactionOf = (setup, ideal, profile = {}) => {
   const scores = feelingScores(setup, ideal);
-  return FEELINGS.reduce((sum, feeling) => sum + scores[feeling], 0) / FEELINGS.length;
+  const bias = ((profile.aero ?? 0.6) - (profile.power ?? 0.6)) * tuning.circuitWeight;
+  const weights = { cornering: 1 + Math.max(0, bias), straights: 1 + Math.max(0, -bias) };
+  return FEELINGS.reduce((sum, key) => sum + scores[key] * (weights[key] ?? 1), 0) / (FEELINGS.length + Math.abs(bias));
+};
+
+export const setupLapTime = satisfaction => (tuning.par - satisfaction) * tuning.seconds;
+
+export const preparationOf = (setup, ideal, profile, program = "setup") => {
+  if (!ideal) return { program: "setup", score: tuning.neutralConfidence, confidence: tuning.neutralConfidence,
+    setup: 0, wear: 1, quali: 0, wing: 0, traction: 0 };
+  const score = satisfactionOf(setup, ideal, profile);
+  return {
+    program, score, confidence: score, setup: setupLapTime(score),
+    wear: program === "longrun" ? tuning.longRunWear : 1,
+    quali: program === "quali" ? tuning.qualifyingSeconds : 0,
+    wing: (setup.frontWing + setup.rearWing - ideal.frontWing - ideal.rearWing) / 200,
+    traction: Math.abs(feelingsOf(setup).traction - feelingsOf(ideal).traction),
+  };
 };
 
 /**
@@ -91,23 +117,28 @@ export const satisfactionOf = (setup, ideal) => {
  * wide and shrinks with every run; its centre carries an error that shrinks
  * too, so early reports can mislead a little - as real ones do.
  */
-export const practiceRun = ({ setup, ideal, knowledge = 0, technical = 50, engineering = 60, stream }) => {
+export const practiceRun = ({ setup, ideal, knowledge = 0, technical = 50, engineering = 60, stream, laps = tuning.standardLaps, program = "setup", profile, previous }) => {
   const now = feelingsOf(setup);
   const want = feelingsOf(ideal);
-  const gain = 0.16 + (technical - 50) / 400 + (engineering - 60) / 500;
-  const next = clamp(knowledge + gain, 0, 1);
-  const width = 0.34 * (1 - next) + 0.035;
+  const volume = Math.min(1, Math.sqrt(Math.max(0, laps) / tuning.standardLaps));
+  const gain = Math.max(0, tuning.knowledgeGain + (technical - 50) / 400 + (engineering - 60) / 500);
+  const next = clamp(knowledge + gain * volume * (program === "setup" ? 1 : tuning.otherProgrammeFactor), 0, 1);
+  const width = tuning.window * (1 - next) + tuning.precision;
   const report = Object.fromEntries(
     FEELINGS.map((feeling) => {
-      const centre = clamp(want[feeling] + stream.normal(0, width * 0.35), 0, 1);
-      return [feeling, { now: now[feeling], lo: clamp(centre - width / 2, 0, 1), hi: clamp(centre + width / 2, 0, 1) }];
+      // Intersect successive measurements. Even near a stop the true optimum stays inside.
+      const target = want[feeling];
+      const prior = previous?.[feeling];
+      const valid = prior && prior.lo <= target && target <= prior.hi;
+      const lo = valid ? prior.lo : 0;
+      const hi = valid ? prior.hi : 1;
+      const span = Math.min(width, hi - lo);
+      const start = clamp(target - span * stream.range(0.25, 0.75), lo, hi - span);
+      return [feeling, { now: now[feeling], lo: start, hi: start + span }];
     }),
   );
-  return { knowledge: next, report, satisfaction: satisfactionOf(setup, ideal) };
+  return { knowledge: next, report, satisfaction: satisfactionOf(setup, ideal, profile) };
 };
-
-/** Seconds a lap is worth from a setup's satisfaction (0.62 - an engineers' first guess - is par). */
-export const setupLapTime = (satisfaction) => -(satisfaction - 0.62) * 0.7;
 
 /**
  * trabajo-garaje (F1M24-GAMEPLAY §2.12.3; RF-WKD-03): how much a setup change moves, in slider

@@ -46,7 +46,7 @@ import { boxDistanceOf, distanceText, isInPhase, isOutPhase, lapSectorsOf, runPh
 import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, reasonText, runToNextSessionEvent, segmentName as cameraSegmentName, sessionTriggers, speedsOf, stepCar, viewName, viewsOf } from "./playback";
 import { sessionRadioText } from "./sessionRadioTexts";
 import useAutoSpeed from "./useAutoSpeed";
-import { IconExit, IconFlag, IconLock, IconNextEvent, IconPlay } from "./icons";
+import { IconCheck, IconExit, IconFlag, IconFuel, IconLock, IconNextEvent, IconPit, IconPlay, IconTimer, IconTyre, IconWrench } from "./icons";
 import { clockModeOf, createContinuity } from "./raceClock";
 import { sessionCarAt } from "./sessionClock";
 import { FoldToggle, ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
@@ -57,7 +57,7 @@ import { timeShareAtDistance } from "../engine/trackGeometry";
 import { LowerThird } from "./BroadcastHud";
 import { BROADCAST, broadcastViewOf, lapClockOf, showsIn } from "./broadcastModel";
 import { sessionConditionsOf } from "./hudConditions";
-import { localClockOf } from "../engine/sessionSim/session";
+import { garageWorkOf, localClockOf } from "../engine/sessionSim/session";
 import { sessionLookOf, sessionWeatherOf } from "../three/lighting/session";
 import { mandatoryDryTyre } from "../engine/sessionSim/sessionClimate";
 import { liveView } from "../engine/weather/live";
@@ -112,7 +112,8 @@ const SHORT_PHASE = {
 };
 
 /** A phase's words, long or short, for today's phases and the §1.7 ones (SES-2). */
-const phaseWord = (status, short = false) => (short ? SHORT_PHASE : PHASE)[status?.phase]?.() ?? runPhaseText(runPhaseOf(status));
+const phaseWord = (status, short = false) => status?.garageWork ? runStateText("working", short)
+  : (short ? SHORT_PHASE : PHASE)[status?.phase]?.() ?? runPhaseText(runPhaseOf(status));
 
 /** The plan a driver's card starts with, before the player touches it. */
 const startPlan = (engine, kind) => {
@@ -201,12 +202,13 @@ const Sectors = ({ status, car, best }) => {
   );
 };
 
-export default function SessionLive({ kind, options, entrants, circuit, year, baseLap, trackTemp = 32, rainChance = 0, onRun, onPhase, onDone, doneLabel, compact = false }) {
+export default function SessionLive({ kind, options, entrants, circuit, year, baseLap, trackTemp = 32, rainChance = 0, onRun, onPhase, setupFor, onTune, editing = false, onDone, doneLabel, compact = false }) {
   const has3D = useMemo(() => canRender3D(), []);
   const engineRef = useRef(null);
   if (!engineRef.current) engineRef.current = createSession(options);
   const engine = engineRef.current;
-  const [playing, setPlaying] = useState(true);
+  const [running, setPlaying] = useState(true);
+  const playing = running && !editing;
   // RF-CMD-04 / HUD-1: the 1-16 scale, the starting speed of this session and auto-speed.
   const auto = useAutoSpeed({ initial: defaultSpeedOf(kind) });
   const speed = auto.speed;
@@ -534,6 +536,9 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     } else onDone(sessionResult(engine), engine);
   };
   const skip = () => {
+    if (setupFor) {
+      for (const { id } of users) command(engine, "autopilot", id, setupFor(id));
+    }
     runSegmentToEnd(engine, { autopilot: true });
     tau.current = engine.clock;
     continuity.frame(tau.current, "seek");
@@ -855,7 +860,8 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
               danger={positionOf[user.id] > cut}
               flag={flag}
               over={over}
-              plan={plans[user.id]}
+              onTune={onTune}
+              plan={setupFor ? { ...plans[user.id], setup: setupFor(user.id) } : plans[user.id]}
               onPlan={(patch) => setPlan(user.id, patch)}
               order={order}
               bestSectors={bestSectors}
@@ -916,11 +922,58 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   );
 }
 
+const WORK_STEPS = {
+  base: [IconPit, () => t("Preparación", "Preparation")],
+  tyres: [IconTyre, () => t("Neumáticos", "Tyres")],
+  fuel: [IconFuel, () => t("Combustible", "Fuel")],
+  setup: [IconWrench, () => t("Reglajes", "Setup")],
+};
+
+/** Project the garage budget onto session time, including pauses and fast-forward. */
+export function GarageProgress({ work, driver, onHold }) {
+  const elapsed = Math.max(0, work.total - work.remaining);
+  const fraction = Math.min(1, elapsed / work.total);
+  const percent = Math.floor(fraction * 100);
+  let start = 0;
+  return (
+    <div className="lv-work">
+      <div className="lv-work__line">
+        <IconWrench size={17} />
+        <strong>{t("Trabajando en el coche", "Working on the car")}</strong>
+        <b>{percent}%</b>
+      </div>
+      <div className="lv-work__rail" role="progressbar" aria-label={t(`Preparación de ${driver}`, `Preparing ${driver}`)}
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}
+        aria-valuetext={t(`${percent} % · Faltan ${mmss(work.remaining)}`, `${percent}% · ${mmss(work.remaining)} left`)}>
+        <i style={{ width: `${fraction * 100}%`, backgroundPositionX: `${(elapsed * 10) % 16}px` }} />
+      </div>
+      <div className="lv-work__steps">
+        {work.items.map(({ kind, sec }) => {
+          const [Icon, label] = WORK_STEPS[kind];
+          const left = start + sec - elapsed;
+          start += sec;
+          const done = left <= 0;
+          const active = !done && left <= sec;
+          return <div key={kind} className={done ? "done" : active ? "active" : ""}>
+            {done ? <IconCheck size={16}/> : <Icon size={16}/>}
+            <span aria-current={active ? "step" : undefined}>{label()}</span>
+            <b>{done ? t("Listo", "Done") : mmss(Math.min(left, sec))}</b>
+          </div>;
+        })}
+      </div>
+      <div className="lv-work__line">
+        <IconTimer size={16}/><span>{t("Salida en", "Release in")}</span><b>{mmss(work.remaining)}</b>
+        <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={onHold}>{t("Cancelar salida", "Cancel release")}</button>
+      </div>
+    </div>
+  );
+}
+
 /**
  * One of your drivers: in the garage, the run plan and "Salir a pista"; on track, the lap
  * clock, the sectors and the calls; at the end, where they finished.
  */
-function RunCard({ kind, engine, user, status, position, danger, flag, over, plan, onPlan, order, bestSectors, pole, focused, onFocus, slotAt, now, zone, fold = null, quali = false, lights = null }) {
+function RunCard({ kind, engine, onTune, user, status, position, danger, flag, over, plan, onPlan, order, bestSectors, pole, focused, onFocus, slotAt, now, zone, fold = null, quali = false, lights = null }) {
   const car = status.car;
   const segment = engine.segments[engine.segment];
   const phase = status.phase;
@@ -939,7 +992,11 @@ function RunCard({ kind, engine, user, status, position, danger, flag, over, pla
   const delta = status.record?.sectors && status.sectors.length && car.bestSectors
     ? status.sectors.reduce((sum, value, index) => sum + value - car.bestSectors[index], 0)
     : null;
-  const send = () => order("sendOut", car.id, { ...plan, fuel });
+  const requested = { ...plan, fuel };
+  const send = () => order("sendOut", car.id, requested);
+  const work = status.garageWork;
+  const wait = canLeave && runPhase === "GARAGE" && !car.pending && car.lastRun
+    ? garageWorkOf(engine, car.id, requested).readyAt - now : 0;
   const stateWord = car.eliminated
     ? t(`Eliminado en ${engine.segments[car.out]?.name ?? ""}`, `Out in ${engine.segments[car.out]?.name ?? ""}`)
     : danger && qualifying && !over
@@ -956,7 +1013,7 @@ function RunCard({ kind, engine, user, status, position, danger, flag, over, pla
         <i className="lv-card__stripe" style={{ "--stripe": readableOn(user.color) }} aria-hidden="true" />
         <span className="lv-card__name">{user.name}</span>
         <span className={`lv-flagword${danger && qualifying && !car.eliminated ? " is-danger" : onTrack ? " is-on" : ""}`} data-state={quali ? state : undefined}>
-          {stateWord}
+          {work ? t(`Taller · ${mmss(work.remaining)}`, `Crew · ${mmss(work.remaining)}`) : stateWord}
         </span>
         <span className="lv-card__lap">{status.best !== null ? lapTime(status.best) : ""}</span>
       </button>
@@ -1020,17 +1077,17 @@ function RunCard({ kind, engine, user, status, position, danger, flag, over, pla
         </>
       )}
 
-      {runPhase === "GARAGE_EXIT" && (
+      {work && <GarageProgress work={work} driver={user.name} onHold={() => order("hold", car.id)} />}
+      {runPhase === "GARAGE_EXIT" && status.garageExit && (
         <div className="lv-box">
-          <span>{t("Saliendo del garaje", "Leaving the garage")}</span>
-          <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={() => order("hold", car.id)}>
-            {t("Esperar", "Hold")}
-          </button>
+          <span>{status.garageExit.queued ? t("En cola en la salida", "Exit queue") : t("En la calle de boxes", "In the pit lane")}</span>
+          <b>{t("Pista en", "On track in")} {mmss(status.garageExit.toTrack)}</b>
         </div>
       )}
 
-      {runPhase === "GARAGE" && !car.eliminated && !over && (
+      {runPhase === "GARAGE" && !work && !car.eliminated && !over && (
         <>
+          {onTune && <button type="button" className="oc-lab-link" onClick={() => onTune(car.id)}>{t("Ajustar reglajes", "Tune setup")} ›</button>}
           {!qualifying && (
             <div className="lv-ctl lv-ctl--stack">
               <span>{t("Programa", "Programme")}</span>
@@ -1038,7 +1095,7 @@ function RunCard({ kind, engine, user, status, position, danger, flag, over, pla
                 label={t("Programa", "Programme")}
                 value={plan.programme}
                 onChange={(value) => onPlan({ programme: value, laps: SESSION_BALANCE.programmes[value].laps, fuel: null })}
-                options={PROGRAMMES.map((value) => ({ value, label: value === "quali" ? t("Clasif.", "Quali") : value === "longrun" ? t("Tanda larga", "Long run") : t("Setup", "Setup") }))}
+                options={PROGRAMMES.map((value) => ({ value, label: value === "quali" ? t("Clasif.", "Quali") : value === "longrun" ? t("Tanda larga", "Long run") : engine.setupMode === "fixed" ? t("Rodaje", "Running") : t("Reglajes", "Setup") }))}
               />
             </div>
           )}
@@ -1087,7 +1144,7 @@ function RunCard({ kind, engine, user, status, position, danger, flag, over, pla
           {segment.raceFuel && !raceFuelLocked && <p className="lv-card__status">{t("El combustible de esta tanda será el de la salida del domingo.", "This run's fuel is the fuel you start the race with.")}</p>}
           {lastRun && !qualifying && (
             <p className="lv-card__status">
-              {t("Última tanda", "Last run")}: {PROGRAM[lastRun.programme]()} · {lastRun.laps} v{lastRun.average ? ` · ${t("media", "avg")} ${lapTime(lastRun.average)}` : ""}
+              {t("Última tanda", "Last run")}: {engine.setupMode === "fixed" && lastRun.programme === "setup" ? t("Rodaje", "Running") : PROGRAM[lastRun.programme]()} · {lastRun.laps} v{lastRun.average ? ` · ${t("media", "avg")} ${lapTime(lastRun.average)}` : ""}
             </p>
           )}
           <div className="lv-box">
@@ -1098,7 +1155,7 @@ function RunCard({ kind, engine, user, status, position, danger, flag, over, pla
             ) : (
               <button type="button" className="mn-btn mn-btn--sm lv-box__go" onClick={send} disabled={!canLeave}>
                 <IconPlay size={16} />
-                {t("Salir a pista", "Go out")}
+                {t("Salir a pista", "Go out")}{wait > 0 && <span> · {t("Taller", "Crew")} {mmss(wait)}</span>}
               </button>
             )}
             {lapsLeft !== null && <small className="lv-box__issue">{t(`${lapsLeft} v disponibles`, `${lapsLeft} laps left`)}</small>}

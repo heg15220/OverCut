@@ -45,7 +45,8 @@ import {
 } from "./development";
 import { bodyDamageOf, groupImmaturityOf, unitWearOf } from "./incidents";
 import { formAfterRace, formRiskOf, moraleDrift, ownIncidentsOf, pressureOf } from "./drivers/form";
-import { FEELINGS, SLIDERS, feelingsOf, idealSetup, neutralSetup, practiceRun, satisfactionOf, setupLapTime } from "./setup";
+import { FEELINGS, SLIDERS, cleanSetup, feelingScores, feelingsOf, idealSetup, neutralSetup, practiceRun, preparationOf, setupModeOf } from "./setup";
+import tuning from "../data/balance/setup.json";
 import anchorBalance from "../data/balance/historical-anchors.json";
 import { raceSkillsOf } from "./drivers/skills";
 import { advancePaddock, initPaddock } from "./paddock";
@@ -152,7 +153,7 @@ export const buildCustomTeam = ({ world, custom, year }) => {
  * 7.2) runs the season with no principal at all: the nominal team races, develops and is guided as
  * a rival, and no board, books, events or mail are processed.
  */
-export const createCareer = (context, { year, teamId = null, custom = null, personalized = null, managerName = "", seed = null, mode = DEFAULT_MODE, spectator = false }) => {
+export const createCareer = (context, { year, teamId = null, custom = null, personalized = null, managerName = "", seed = null, mode = DEFAULT_MODE, setupMode = "open", spectator = false }) => {
   const careerSeed = seed || `M${year}-${teamId || "custom"}-${Date.now().toString(36)}`;
   const world = seasonWorld(context, year, careerSeed);
   if (personalized) {
@@ -212,6 +213,7 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
     game: MANAGER_GAME,
     v: MANAGER_VERSION,
     seed: careerSeed,
+    setupMode: setupModeOf({ setupMode }),
     mode: personalized || mode === MODES.FREE ? MODES.FREE : MODES.STRICT,
     ...(personalized ? { customSeason: { name:personalized.name } } : {}),
     ...(spectator ? { spectator: true } : {}),
@@ -448,13 +450,22 @@ export const startWeekend = (career) => {
 
 const weekendSeed = (career) => `${career.seed}::${career.year}::${career.round}`;
 
-/** Runs each driver gets in practice; a setup programme buys one more. */
-export const PRACTICE_RUNS = 4;
+/** Blend the GP profile with the actual layout, including custom tracks and historic variants. */
+export const setupProfile = career => {
+  const race = currentRace(career);
+  const circuit = circuitFor(race, career.year);
+  const straight = clamp(circuit.straights.reduce((sum, s) => sum + s.metres, 0) / circuit.length, 0, 1);
+  const weight = tuning.layoutShare;
+  return {
+    aero: (race.profile.aero ?? 0.6) * (1 - weight) + (1 - straight) * weight,
+    power: (race.profile.power ?? 0.6) * (1 - weight) + straight * weight,
+  };
+};
 
-const practiceRunsFor = (program) => PRACTICE_RUNS + (program === "setup" ? 1 : 0);
+const idealFor = (career, driverId, profile) => idealSetup({ driverId, profile, seed: weekendSeed(career) });
 
-/** The setup a driver of the player's team wants at this weekend's circuit (hidden from the UI). */
-const idealFor = (career, driverId) => idealSetup({ driverId, profile: currentRace(career)?.profile, seed: weekendSeed(career) });
+const adjustable = (career, weekend, id) => weekend?.stage === "practice" && !weekend.practice &&
+  setupModeOf(career) === "open" && entrantsFor(career).some(e => e.id === id && e.isUser);
 
 /** The player's current sliders for a driver, and what practice has learnt so far. */
 export const setupStateOf = (career, driverId) => {
@@ -463,15 +474,14 @@ export const setupStateOf = (career, driverId) => {
   weekend.setups = weekend.setups || {};
   weekend.runs = weekend.runs || {};
   return {
-    setup: weekend.setups[driverId] || neutralSetup(),
+    setup: setupModeOf(career) === "fixed" ? neutralSetup() : weekend.setups[driverId] || neutralSetup(),
     runs: weekend.runs[driverId] || { count: 0, knowledge: 0, report: null, history: [] },
   };
 };
 
 export const setSetup = (career, driverId, setup) => {
   const weekend = startWeekend(career);
-  if (!weekend) return career;
-  weekend.setups = { ...(weekend.setups || {}), [driverId]: Object.fromEntries(SLIDERS.map((slider) => [slider, clamp(Math.round(setup[slider] ?? 50), 0, 100)])) };
+  if (adjustable(career, weekend, driverId)) weekend.setups[driverId] = cleanSetup(setup);
   return career;
 };
 
@@ -479,92 +489,84 @@ export const setSetup = (career, driverId, setup) => {
  * One run in practice for one of the player's drivers, on the current sliders:
  * the driver's report on the five feelings and a narrower idea of the ideal.
  */
-export const runSetupLap = (career, driverId, program = "setup") => {
+export const runSetupLap = (career, driverId, program = "setup", run = {}) => {
   const weekend = startWeekend(career);
-  if (!weekend || weekend.practice) return null;
+  if (!adjustable(career, weekend, driverId) || run.laps === 0) return null;
   const driver = career.world.drivers[driverId];
-  if (!driver) return null;
-  const { setup, runs } = setupStateOf(career, driverId);
-  if (runs.count >= practiceRunsFor(program)) return runs;
-  const stream = substream(weekendSeed(career), `run::${driverId}::${runs.count}`);
+  const state = setupStateOf(career, driverId);
+  const { runs } = state;
+  const setup = cleanSetup(run.setup || state.setup);
+  const profile = setupProfile(career);
+  const ideal = idealFor(career, driverId, profile);
   const result = practiceRun({
-    setup,
-    ideal: idealFor(career, driverId),
+    setup, ideal, profile, program, laps: run.laps, previous: runs.report,
     knowledge: runs.knowledge,
-    technical: driver.attributes?.technical ?? 50,
+    technical: driver?.attributes?.technical ?? 50,
     engineering: career.staff.engineering?.rating ?? 60,
-    stream,
+    stream: substream(weekendSeed(career), `run::${driverId}::${runs.count}`),
   });
+  const last = { setup, score: result.satisfaction, ratings: feelingScores(setup, ideal),
+    bestLap: run.best ?? null, number: runs.count + 1 };
   const next = {
-    count: runs.count + 1,
-    knowledge: result.knowledge,
-    report: result.report,
-    satisfaction: result.satisfaction,
+    count: last.number, laps: (runs.laps || 0) + (run.laps ?? tuning.standardLaps),
+    knowledge: result.knowledge, report: result.report, satisfaction: result.satisfaction,
+    last, best: !runs.best || last.score > runs.best.score ? last : runs.best,
     history: [...(runs.history || []), Math.round(result.satisfaction * 100)],
   };
-  weekend.runs = { ...(weekend.runs || {}), [driverId]: next };
+  weekend.runs[driverId] = next;
+  if (!weekend.setups[driverId]) weekend.setups[driverId] = setup;
   return next;
 };
 
-/** What the engineers would run without the player: the ideal plus an error their skill shrinks. */
-const engineersSetup = (career, driverId, stream) => {
-  const ideal = idealFor(career, driverId);
-  const error = 16 * (1.1 - (career.staff.engineering?.rating ?? 60) / 110);
-  return Object.fromEntries(SLIDERS.map((slider) => [slider, clamp(ideal[slider] + stream.normal(0, error), 0, 100)]));
+/** Per-entry streams keep rival preparation identical when the player edits or skips practice. */
+const weekendSettings = (career, entrants, live) => {
+  const fixed = setupModeOf(career) === "fixed";
+  const profile = setupProfile(career);
+  const setups = {};
+  const setupTargets = {};
+  for (const { id, isUser, teamId } of entrants) {
+    if (fixed) {
+      setups[id] = neutralSetup();
+      continue;
+    }
+    const ideal = idealFor(career, id, profile);
+    setupTargets[id] = ideal;
+    const selected = career.weekend.setups?.[id];
+    if (isUser && (live || selected || career.weekend.runs?.[id]?.count)) {
+      setups[id] = cleanSetup(selected);
+      continue;
+    }
+    const skill = isUser ? career.staff.engineering?.rating ?? 60
+      : tuning.rivalSkillBase + career.world.teams[teamId].prestige * tuning.prestigeSkill;
+    const error = tuning.engineerError * (1.1 - skill / 110);
+    const stream = substream(weekendSeed(career), "engineers::" + id);
+    setups[id] = cleanSetup(Object.fromEntries(SLIDERS.map(key => [key, ideal[key] + stream.normal(0, error)])));
+  }
+  return { setups, setupTargets, setupProfile: profile };
 };
 
-/**
- * Friday. Each of the player's drivers runs one programme - chasing the setup
- * (an extra run), long runs on race fuel (better tyre life on Sunday) or
- * qualifying runs - on the setup the player has worked out, or, if they never
- * touched it, the engineers' own. Rivals do their own, as well as their money
- * and engineers allow.
- */
 export const runPractice = (career, programs = {}) => {
   const weekend = startWeekend(career);
-  if (!weekend) return null;
-  const stream = substream(weekendSeed(career), "practice");
+  if (!weekend || weekend.practice) return weekend?.feedback ?? null;
+  const entrants = entrantsFor(career);
+  const settings = weekendSettings(career, entrants, false);
   const practice = {};
   const feedback = {};
-  entrantsFor(career).forEach((entrant) => {
-    const team = career.world.teams[entrant.teamId];
-    if (entrant.isUser) {
-      const program = PRACTICE_PROGRAMS.includes(programs[entrant.id]) ? programs[entrant.id] : "setup";
-      const state = setupStateOf(career, entrant.id);
-      const touched = state.runs.count > 0 || Boolean(weekend.setups?.[entrant.id]);
-      const setup = touched ? state.setup : engineersSetup(career, entrant.id, stream);
-      if (!touched) weekend.setups[entrant.id] = Object.fromEntries(SLIDERS.map((slider) => [slider, Math.round(setup[slider])]));
-      const ideal = idealFor(career, entrant.id);
-      const satisfaction = satisfactionOf(setup, ideal);
-      const now = feelingsOf(setup);
-      const want = feelingsOf(ideal);
-      const balance = now.oversteer - want.oversteer > 0.08 ? "oversteer" : want.oversteer - now.oversteer > 0.08 ? "understeer" : "good";
-      practice[entrant.id] = {
-        program,
-        score: satisfaction,
-        confidence: satisfaction,
-        setup: setupLapTime(satisfaction),
-        wear: program === "longrun" ? 0.88 : 1,
-        quali: program === "quali" ? -0.12 : 0,
-        // Wings against what the circuit asks: below it the car is quick on the
-        // straights and slides in the corners; above it, the reverse - and safer in the rain.
-        wing: (setup.frontWing + setup.rearWing - ideal.frontWing - ideal.rearWing) / 200,
-        traction: Math.abs(now.traction - want.traction),
-      };
-      feedback[entrant.id] = {
-        program,
-        score: Math.round(satisfaction * 100),
-        balance,
-        feelings: Object.fromEntries(FEELINGS.map((feeling) => [feeling, Math.round(Math.max(0, 1 - Math.abs(now[feeling] - want[feeling]) / 0.22) * 100)])),
-      };
-    } else {
-      const score = clamp(0.45 + team.prestige * 0.15 + stream.normal(0, 0.08), 0, 1);
-      practice[entrant.id] = {
-        program: "setup", score, confidence: 0.55 + score * 0.1, setup: -(score - 0.5) * 0.5, wear: 0.97, quali: 0,
-        wing: clamp(stream.normal(0, 0.06), -0.18, 0.18), traction: clamp(Math.abs(stream.normal(0, 0.12)) * (1.2 - score), 0, 0.4),
-      };
-    }
-  });
+  for (const { id, isUser } of entrants) {
+    const program = isUser && PRACTICE_PROGRAMS.includes(programs[id]) ? programs[id] : "setup";
+    const setup = settings.setups[id];
+    const ideal = settings.setupTargets[id];
+    practice[id] = preparationOf(setup, ideal, settings.setupProfile, program);
+    if (!isUser || !ideal) continue;
+    const diff = feelingsOf(setup).oversteer - feelingsOf(ideal).oversteer;
+    const scores = feelingScores(setup, ideal);
+    feedback[id] = {
+      program, score: Math.round(practice[id].score * 100),
+      balance: Math.abs(diff) <= tuning.balanceThreshold ? "good" : diff > 0 ? "oversteer" : "understeer",
+      feelings: Object.fromEntries(FEELINGS.map(key => [key, Math.round(scores[key] * 100)])),
+    };
+  }
+  weekend.setups = settings.setups;
   weekend.practice = practice;
   weekend.feedback = feedback;
   weekend.stage = "qualifying";
@@ -790,6 +792,8 @@ export const sessionOptions = (career, kind) => {
     seed: `${seed}::${kind}`,
     liveClimate: true,
     forecastAccuracy: forecastAccuracyOf(career),
+    setupMode: setupModeOf(career),
+    ...(kind === "practice" ? { ...weekendSettings(career, entrants, true), crews: crewsFor(career).crews } : {}),
     practice: kind === "practice" ? {} : weekend.practice || {},
     raceFuel,
     runOrder: ranked.slice().reverse(),
@@ -818,6 +822,18 @@ export const commitPracticeSession = (career, result, programmes = {}) => {
   weekend.tyres = result.tyres;
   if (Number.isFinite(result.wetness)) weekend.practiceWetness = result.wetness;
   weekend.practiceRuns = Object.fromEntries(entrantsFor(career).filter((entrant) => entrant.isUser).map((entrant) => [entrant.id, result.runs[entrant.id] || []]));
+  // A fast-forward or headless session may finish without delivering all live callbacks.
+  if (setupModeOf(career) === "open") {
+    for (const [id, runs] of Object.entries(weekend.practiceRuns)) {
+      const timed = runs.filter(r => r.laps > 0);
+      const selected = weekend.setups?.[id];
+      for (const run of timed.slice(weekend.runs?.[id]?.count || 0)) {
+        runSetupLap(career, id, run.programme, run);
+      }
+      const last = timed[timed.length - 1];
+      if (!selected && last?.setup) weekend.setups[id] = cleanSetup(last.setup);
+    }
+  }
   weekend.practiceTimes = practiceTimesOf(result.runs);
   return runPractice(career, programmes);
 };

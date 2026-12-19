@@ -91,6 +91,7 @@ export const validateCareer = (career) => {
   if (!career.world?.teams || !career.season || !career.teamId) throw new Error("invalid_save");
   career.flags = career.flags || { stops: [] };
   migrateCareer(career);
+  if (career.setupMode !== "fixed") career.setupMode = "open";
   return career;
 };
 

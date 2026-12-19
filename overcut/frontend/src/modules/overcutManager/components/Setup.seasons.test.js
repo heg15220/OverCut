@@ -49,6 +49,10 @@ test("RF-CAR-01/02 · §7.2 previewing a team does not choose it or change its p
   const next = screen.getByRole("button", { name: /Siguiente|Next/i });
   await waitFor(() => expect(next).toBeEnabled());
   fireEvent.click(next);
+  const fixed = screen.getByRole("radio", { name: /Fixed/ });
+  expect(screen.getByRole("radio", { name: /Open/ })).toBeChecked();
+  fireEvent.click(fixed);
+  expect(fixed).toBeChecked();
   fireEvent.click(next);
   expect(next).toBeDisabled();
   const original = screen.getByRole("button", { name: /^McLaren/i }).textContent;

@@ -8,11 +8,29 @@ import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Feed, PlaybackBar, TimingTower } from "./Broadcast";
 import LapChart from "./LapChart";
+import { GarageProgress } from "./SessionLive";
 
 jest.mock("../../../helpers/sourceTictactoeImages", () => {
   const resolve = () => "logo.png";
   resolve.keys = () => [];
   return { sourceTictactoeImages: resolve };
+});
+
+test("the garage bar follows session time, marks completed tasks and can cancel the release", () => {
+  const hold = jest.fn();
+  const renderWork = remaining => <GarageProgress driver="Carlos" onHold={hold} work={{
+    total: 60, remaining, items: [{kind: "base", sec: 30}, {kind: "tyres", sec: 15}, {kind: "fuel", sec: 15}],
+  }}/>;
+  const { rerender } = render(renderWork(60));
+  const bar = screen.getByRole("progressbar", { name: /Carlos/ });
+  expect(bar).toHaveAttribute("aria-valuenow", "0");
+  rerender(renderWork(24));
+  expect(bar).toHaveAttribute("aria-valuenow", "60");
+  expect(bar.getAttribute("aria-valuetext")).toContain("0:24");
+  expect(screen.getByText(/Neumáticos|Tyres/)).toHaveAttribute("aria-current", "step");
+  expect(screen.queryByText(/Reglajes|Setup/)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: /Cancelar salida|Cancel release/ }));
+  expect(hold).toHaveBeenCalledTimes(1);
 });
 
 const rows = [

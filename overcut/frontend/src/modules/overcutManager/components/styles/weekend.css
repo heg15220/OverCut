@@ -371,150 +371,6 @@
   color: var(--mn-text-3);
 }
 
-/* ============================================================ practice: setup bench */
-
-.wk-bench {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mn-s-4);
-  padding-bottom: var(--mn-s-5);
-  border-bottom: 1px solid var(--mn-hairline);
-}
-
-.wk-bench:last-of-type {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.wk-bench__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mn-s-2) var(--mn-s-4);
-}
-
-.wk-bench__head strong {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--mn-s-2);
-  font-size: var(--mn-fs-16);
-  font-weight: 600;
-}
-
-.wk-bench__meta {
-  margin-left: auto;
-  font-family: var(--mn-mono);
-  font-size: var(--mn-fs-12);
-  color: var(--mn-text-3);
-}
-
-.wk-bench__program {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mn-s-2) var(--mn-s-3);
-}
-
-.wk-bench__program small {
-  font-size: var(--mn-fs-12);
-  color: var(--mn-text-2);
-}
-
-.wk-bench__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--mn-s-6);
-}
-
-.wk-bench__col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mn-s-3);
-  min-width: 0;
-}
-
-.wk-bench__col > h4 {
-  margin: 0;
-  font-size: var(--mn-fs-12);
-  font-weight: 500;
-  color: var(--mn-text-3);
-}
-
-.wk-slider {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.wk-slider span {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--mn-s-2);
-  font-size: var(--mn-fs-13);
-  color: var(--mn-text-2);
-}
-
-.wk-slider b {
-  font-family: var(--mn-mono);
-  font-size: var(--mn-fs-12);
-  font-weight: 500;
-  color: var(--mn-text);
-}
-
-.wk-slider input {
-  width: 100%;
-  margin: 0;
-  accent-color: var(--mn-accent);
-}
-
-/* A feeling: the band is where the engineers think the driver wants it, the tick where it is. */
-.wk-feel {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--mn-s-3);
-  min-height: 24px;
-  font-size: var(--mn-fs-13);
-  color: var(--mn-text-2);
-}
-
-.wk-feel__track {
-  position: relative;
-  height: 8px;
-  border-radius: var(--mn-r-1);
-  background: var(--mn-surface-3);
-}
-
-.wk-feel__track em {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-radius: var(--mn-r-1);
-  background: rgba(226, 232, 242, 0.18);
-}
-
-.wk-feel__track i {
-  position: absolute;
-  top: -3px;
-  width: 2px;
-  height: 14px;
-  margin-left: -1px;
-  border-radius: 1px;
-  background: var(--mn-text);
-}
-
-.wk-feel.is-good .wk-feel__track em {
-  background: var(--mn-pos-soft);
-}
-
-.wk-feel.is-good .wk-feel__track i {
-  background: var(--mn-pos);
-}
-
-.wk-feel.is-off .wk-feel__track i {
-  background: var(--mn-warn);
-}
-
 /* ============================================================ qualifying: practice report */
 
 .wk-report {
@@ -1937,11 +1793,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .wk-bench__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--mn-s-4);
-  }
-
   .wk-report__feel {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2205,6 +2056,89 @@
   color: var(--mn-accent);
 }
 
+.lv-work {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  background: linear-gradient(110deg, #132943, #0a1627);
+  border: 1px solid #354968;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: #eef4ff;
+}
+
+.lv-work__line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lv-work__line svg,
+.lv-work__line b {
+  color: #ffc400;
+}
+
+.lv-work__line b {
+  font-size: 16px;
+}
+
+.lv-work__line strong,
+.lv-work__line b:not(:last-child) {
+  margin-right: auto;
+}
+
+.lv-work__rail {
+  overflow: hidden;
+  height: 9px;
+  border-radius: 2px;
+  background: #354966;
+}
+
+.lv-work__rail i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(115deg, #ffbe00 40%, #ffde65 40% 60%, #ffbe00 60%) 0 0 / 16px 100%;
+}
+
+.lv-work__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 4px;
+}
+
+.lv-work__steps > div {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 6px;
+  background: #071426a6;
+  color: #adc1dd;
+  font-size: 12px;
+}
+
+.lv-work__steps b {
+  margin-left: auto;
+}
+
+.lv-work__steps .done {
+  color: #62e2c5;
+}
+
+.lv-work__steps .active {
+  color: #ffda59;
+  box-shadow: inset 2px 0 #ffc400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-work__rail i {
+    background: #ffc400;
+  }
+}
+
 .lv-box__go {
   border-color: var(--mn-accent-line);
   color: var(--mn-accent);
@@ -2272,18 +2206,6 @@
 
 .lv-endcard .mn-btn {
   margin-top: var(--mn-s-2);
-}
-
-/* Setup only in the garage (RF-WKD-03). */
-.wk-slider.is-locked {
-  opacity: 0.55;
-}
-
-.wk-bench__meta {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mn-s-2);
 }
 
 .wk-quick {

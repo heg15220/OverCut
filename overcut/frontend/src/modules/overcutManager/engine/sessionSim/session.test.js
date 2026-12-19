@@ -381,7 +381,20 @@ describe("SES-1: local clock, track evolution and garage work (F1M24-GAMEPLAY §
     expect(busy.readyAt).toBeCloseTo(back + busy.total, 3);
     // Sent out at once, it leaves when the work is done.
     command(state, "sendOut", id, plan);
-    run(state, busy.total + 2);
+    const queued = carStatus(state, id);
+    expect(queued.garageWork.items).toEqual(busy.items);
+    expect(queued.garageWork.remaining).toBeCloseTo(busy.readyAt - state.clock);
+    expect(carStatus(state, id).garageWork).toEqual(queued.garageWork);
+    run(state, 10);
+    const remaining = carStatus(state, id).garageWork.remaining;
+    expect(remaining).toBeLessThan(queued.garageWork.remaining);
+    expect(command(state, "hold", id)).toBe(true);
+    expect(carStatus(state, id).garageWork).toBeUndefined();
+    command(state, "sendOut", id, plan);
+    expect(carStatus(state, id).garageWork.remaining).toBe(remaining);
+    run(state, remaining + 2);
+    expect(carStatus(state, id).garageWork).toBeUndefined();
+    expect(carStatus(state, id).runPhase).toBe("GARAGE_EXIT");
     const out = car.history.filter((entry) => entry.kind === "out")[1];
     expect(out.start).toBeGreaterThanOrEqual(back + busy.total - 1e-9);
     expect(out.start).toBeLessThan(back + busy.total + state.dt + 1e-9);

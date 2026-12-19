@@ -1,0 +1,192 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "par",
+    "seconds",
+    "tolerance",
+    "balanceThreshold",
+    "longRunWear",
+    "qualifyingSeconds",
+    "neutralConfidence",
+    "engineerError",
+    "rivalSkillBase",
+    "prestigeSkill",
+    "knowledgeGain",
+    "standardLaps",
+    "otherProgrammeFactor",
+    "window",
+    "precision",
+    "scales",
+    "mix",
+    "layoutShare",
+    "circuitWeight"
+  ],
+  "properties": {
+    "par": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "tolerance": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMinimum": 0
+    },
+    "balanceThreshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "longRunWear": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "qualifyingSeconds": { "type": "number" },
+    "neutralConfidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "engineerError": {
+      "type": "number",
+      "minimum": 0
+    },
+    "rivalSkillBase": {
+      "type": "number",
+      "minimum": 0
+    },
+    "prestigeSkill": {
+      "type": "number",
+      "minimum": 0
+    },
+    "knowledgeGain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "standardLaps": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMinimum": 0
+    },
+    "otherProgrammeFactor": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "window": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "precision": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "scales": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frontWing",
+        "rearWing",
+        "antiRoll",
+        "camber",
+        "toe",
+        "height"
+      ],
+      "properties": {
+        "frontWing": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        },
+        "rearWing": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        },
+        "antiRoll": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        },
+        "camber": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        },
+        "toe": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        },
+        "height": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "mix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oversteer",
+        "braking",
+        "cornering",
+        "traction",
+        "straights"
+      ],
+      "properties": {
+        "oversteer": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "type": "number" }
+        },
+        "braking": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "type": "number" }
+        },
+        "cornering": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "type": "number" }
+        },
+        "traction": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "type": "number" }
+        },
+        "straights": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "layoutShare": { "type": "number", "minimum": 0, "maximum": 1 },
+    "circuitWeight": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

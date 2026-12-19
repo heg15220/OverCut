@@ -11,6 +11,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import SetupModeChoice from "./SetupModeChoice";
 import { NATIONALITIES } from "../../overcutTrayectoria/components/atoms";
 import { eraFeaturesFor, pointsTableFor } from "../../overcutTrayectoria/engine/eras";
 import { driversOf, teamsByPace } from "../engine/world";
@@ -74,6 +75,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
   const [year, setYear] = useState(() => years[years.length - 1]);
   const [kind, setKind] = useState("real");
   const [gameMode, setGameMode] = useState(DEFAULT_MODE);
+  const [setupMode, setSetupMode] = useState("open");
   const [teamId, setTeamId] = useState(null);
   const [seed, setSeed] = useState(newSeed);
   const [name, setName] = useState("");
@@ -141,7 +143,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
   })();
 
   const begin = () => {
-    const common = { year, managerName: name.trim(), seed, mode: gameMode };
+    const common = { year, managerName: name.trim(), seed, mode: gameMode, setupMode };
     if (kind === "real") onStart({ ...common, teamId });
     else onStart({ ...common, custom: { ...custom, name: customName, short: custom.short || shortCode(customName), engineId } });
   };
@@ -293,7 +295,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
   }
 
   const chosenTeam = kind === "real" ? (teamId && world?.teams[teamId]?.name) : customName;
-  const trail = [year, GAME_MODE[gameMode].name(), chosenTeam].filter(Boolean).join(" · ");
+  const trail = [year, GAME_MODE[gameMode].name(), step > 0 && (setupMode === "fixed" ? "Fixed" : "Open"), chosenTeam].filter(Boolean).join(" · ");
 
   return (
     <div className="mn-su mn-su-wizard">
@@ -307,6 +309,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
       <div className="mn-su-wizard__body">
         {step === 0 && <SeasonStep years={years} year={year} onYear={selectYear} world={world} engine={engine} />}
         {step === 1 && <CareerStep kind={kind} setKind={setKind} gameMode={gameMode} setGameMode={setGameMode} ranked={ranked} year={year} />}
+        {step === 1 && <SetupModeChoice value={setupMode} onChange={setSetupMode} />}
         {step === 1 && <div className="oc-seed">
           <div><IconShuffle size={22} />{t("Vuelve a usar esta semilla para repetir las condiciones de partida.", "Reuse this seed to reproduce the starting conditions.")}</div>
           <label className="mn-su-field">
@@ -326,7 +329,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
         {step === 3 && kind === "custom" && world && <DriversStep world={world} custom={custom} setCustom={setCustom} year={year} />}
         {step === last && world && (
           <section className="mn-su-step mn-su-you">
-            <ContractCard world={world} kind={kind} teamId={teamId} custom={custom} customName={customName} year={year} name={name} setName={setName} engines={engines} engineId={engineId} gameMode={gameMode} />
+            <ContractCard world={world} kind={kind} teamId={teamId} custom={custom} customName={customName} year={year} name={name} setName={setName} engines={engines} engineId={engineId} gameMode={gameMode} setupMode={setupMode} />
           </section>
         )}
       </div>
@@ -871,13 +874,14 @@ function DriversStep({ world, custom, setCustom, year }) {
   );
 }
 
-function ContractCard({ world, kind, teamId, custom, customName, year, name, setName, engines, engineId, gameMode }) {
+function ContractCard({ world, kind, teamId, custom, customName, year, name, setName, engines, engineId, gameMode, setupMode }) {
   const team = kind === "real" ? world.teams[teamId] : { name: customName, short: custom.short || shortCode(customName), color: custom.color, color2: custom.color2, custom: true };
   if (!team) return null;
   const engine = engines.find((entry) => entry.id === engineId);
   const rows = [
     [t("Temporada", "Season"), year],
     [t("Modo", "Mode"), GAME_MODE[gameMode].name()],
+    [t("Reglajes", "Setups"), setupMode === "fixed" ? "Fixed" : "Open"],
     kind === "custom" && engine && [t("Motor", "Engine"), engine.name],
     kind === "custom" && [t("Financiación", "Funding"), BACKER[custom.backer].name()],
     [t("Pilotos", "Drivers"), (kind === "custom" ? custom.driverIds.map((id) => world.drivers[id]) : driversOf(world, team.id)).filter(Boolean).map((driver) => driver.name).join(" · ")],

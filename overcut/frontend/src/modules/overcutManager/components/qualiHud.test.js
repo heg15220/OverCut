@@ -87,6 +87,8 @@ describe("Q-HUD · each car's state", () => {
     expect(runStateOf(null)).toBe("garage");
     expect(runStateOf(status("garage", "GARAGE"))).toBe("garage");
     expect(runStateOf(status("queued", "GARAGE"))).toBe("exit");
+    expect(runStateOf({ ...status("queued", "GARAGE"), garageWork: { remaining: 45 } })).toBe("working");
+    expect(runStateText("working")).toMatch(/Prepar/);
     expect(runStateOf(status("out", "GARAGE_EXIT", { kind: "out" }))).toBe("exit");
     expect(runStateOf(status("out", "OUT_LAP", { kind: "out" }))).toBe("out");
     expect(runStateOf(status("out", "PUSH_PREP", { kind: "out" }))).toBe("prep");

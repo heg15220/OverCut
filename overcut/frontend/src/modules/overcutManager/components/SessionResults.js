@@ -333,7 +333,7 @@ export default function SessionResults({ table, teams = {}, meta, onContinue, co
           {table.rows.length ? (
             <SessionTable table={table} teams={teams} caption={title} />
           ) : (
-            <p className="wk-note wk-pad">{t("Sesión simulada: los ingenieros no traen cronometraje, solo lo que han aprendido del coche.", "Simulated session: the engineers bring no timing, only what they learnt about the car.")}</p>
+            <p className="wk-note wk-pad">{t("Sesión simulada sin registro de tiempos.", "Simulated session without recorded lap times.")}</p>
           )}
         </Panel>
       </div>

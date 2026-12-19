@@ -6,6 +6,7 @@ import { t } from "../texts";
 import { TeamBadge } from "../atoms";
 import { IconCalendar, IconHelmet, IconTrophy, IconFlag, IconArrowLeft, IconArrowRight } from "../icons";
 import { ContractButton } from "../Contract";
+import SetupModeChoice from "../SetupModeChoice";
 import { Schedule, Lineup, Scoring } from "./Editors";
 import "./custom.css";
 
@@ -26,6 +27,7 @@ export default function CustomSetup({engine, seed, onBack, onStart, summary}) {
   const [calendar, setCalendar] = useState([]);
   const [points, setPoints] = useState(null);
   const [step, setStep] = useState(0);
+  const [setupMode, setSetupMode] = useState("open");
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -64,7 +66,7 @@ export default function CustomSetup({engine, seed, onBack, onStart, summary}) {
     setError(false);
     try {
       const personalized = await prepareCustomSeason(engine,{world,seed,teamId,grid,calendar,points:scoring,name});
-      onStart({year,teamId,seed,managerName,personalized});
+      onStart({year,teamId,seed,managerName,personalized,setupMode});
     } catch {
       setError(true);
       setBusy(false);
@@ -82,6 +84,7 @@ export default function CustomSetup({engine, seed, onBack, onStart, summary}) {
     {!world && (error ? <button className="mn-btn" onClick={()=>setRetry(retry+1)}>{t("Reintentar carga","Retry loading")}</button>
       : <p role="status">{t("Cargando la temporada…","Loading season…")}</p>)}
     {world && <fieldset disabled={busy}>
+      {step===0 && <SetupModeChoice value={setupMode} onChange={setSetupMode} />}
       {step===0 && <div className="mc-split">
         <section>
           <h2>{t("Tu campeonato","Your championship")}</h2>

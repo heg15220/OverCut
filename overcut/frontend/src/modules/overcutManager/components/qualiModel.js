@@ -60,6 +60,7 @@ export const RUN_STATES = ["garage", "exit", "out", "prep", "flying", "cool", "a
 /** The state of a car on the board, from the engine's §1.7 phase (SES-2) and its lap record. */
 export const runStateOf = (status) => {
   if (!status) return "garage";
+  if (status.garageWork) return "working";
   if (status.phase === "pitlane") return "pit";
   const phase = runPhaseOf(status);
   const record = status.record;
@@ -79,6 +80,7 @@ export const runStateText = (state, short = false) =>
   (short
     ? {
         garage: () => t("Box", "Garage"),
+        working: () => t("Taller", "Crew"),
         exit: () => t("Sale", "Leaving"),
         out: () => t("Salida", "Out lap"),
         prep: () => t("Prepara", "Prepping"),
@@ -90,6 +92,7 @@ export const runStateText = (state, short = false) =>
       }
     : {
         garage: () => t("En el garaje", "In the garage"),
+        working: () => t("Preparando coche", "Preparing car"),
         exit: () => t("Saliendo del garaje", "Leaving the garage"),
         out: () => t("Vuelta de salida", "Out lap"),
         prep: () => t("Preparando la vuelta", "Preparing the lap"),
