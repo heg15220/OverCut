@@ -137,3 +137,26 @@ test.each([
   });
   dispose(group);
 });
+
+test("RF-3D-03 a measured course keeps the width of each station and only its own kerbs", () => {
+  const n = 240, radius = 180;
+  const points = Array.from({ length: n }, (_, i) => {
+    const t = 2 * Math.PI * i / n;
+    return [radius * Math.sin(t), 0, -radius * Math.cos(t), 0];
+  });
+  const halves = points.map((_, i) => 6 + Math.sin(2 * Math.PI * i / n));
+  const site = { id: 158, kind: "street", surface: "asphalt", closed: true, width: 10, points, halves,
+    terrain: { x: -400, z: -400, n: 101, step: 8, heights: new Array(101 * 101).fill(0) }, kerbs: [[100, 130, 1, 1.2, 0.05]] };
+  const road = buildRoad(site, ribbonFrames(site));
+  const deck = road.getObjectByName("atlas-asphalt").geometry.attributes.position;
+  const widths = [];
+  for (let i = 0; i < deck.count; i += 3) widths.push(Math.hypot(deck.getX(i) - deck.getX(i + 2), deck.getZ(i) - deck.getZ(i + 2)) / 2);
+  expect(Math.min(...widths)).toBeCloseTo(5, 1);
+  expect(Math.max(...widths)).toBeCloseTo(7, 1);
+  const kerb = road.getObjectByName("atlas-kerb").geometry.attributes.position;
+  for (let i = 0; i < kerb.count; i++) {
+    const a = (Math.atan2(kerb.getX(i), -kerb.getZ(i)) + 2 * Math.PI) % (2 * Math.PI);
+    expect(a * radius).toBeGreaterThan(92);
+    expect(a * radius).toBeLessThan(138);
+  }
+});

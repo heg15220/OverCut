@@ -33,17 +33,32 @@ beforeEach(() => jest.clearAllMocks());
 test("one versioned GLB per geographic route, within the circuit budget and centreline tolerance", () => {
   const real = catalog.filter(entry => entry.available);
   const items = Object.values(manifest.models);
-  expect(real).toHaveLength(155);
+  expect(real).toHaveLength(160);
   expect(items).toHaveLength(real.length);
-  expect(manifest.release).toBe("atlas-20261213-grand-prix");
-  expect(items.filter(item => item.survey.pit?.kind === "survey")).toHaveLength(127);
-  expect(items.filter(item => item.survey.pit?.kind === "apron")).toHaveLength(27);
+  expect(manifest.release).toBe("atlas-20261224-permanent");
+  expect(items.filter(item => item.survey.pit?.kind === "survey")).toHaveLength(133);
+  expect(items.filter(item => item.survey.pit?.kind === "apron")).toHaveLength(26);
+  for (const id of [4,5,6,7,47,82,151,153,154,155,158,159,160,161,163]) {
+    expect(manifest.models[id].survey.pit.kind).toBe("survey");
+  }
+  expect(manifest.models[162]).toBeUndefined();
   expect(manifest.models[31].survey).toMatchObject({ garageCount: 43, grandstandFrontM: 163.02 });
   expect(manifest.models[31].survey.frontageM).toBeGreaterThan(300);
-  expect(items.filter(item => item.survey.frontageM > 0)).toHaveLength(22);
+  expect(manifest.models[7].survey.frontageM).toBeCloseTo(265.42, 0);
+  expect(manifest.models[163].survey).toMatchObject({ garageCount: 24, frontageM: 193.94 });
+  expect(items.filter(item => item.survey.frontageM > 0)).toHaveLength(23);
   expect(new Set(items.map(item => item.path)).size).toBe(real.length);
   for (const entry of real) {
     const model = manifest.models[entry.id];
+    if (entry.kind === "road") {
+      const { kerbs, mappedBarrierShare, barrierM } = model.survey.trackside;
+      expect(kerbs.entryM).toBeGreaterThan(0);
+      expect(kerbs.exitM).toBeGreaterThan(0);
+      expect(kerbs.units).toBeGreaterThan(0);
+      expect(mappedBarrierShare).toBeGreaterThanOrEqual(0);
+      expect(mappedBarrierShare).toBeLessThanOrEqual(1);
+      expect((barrierM.armco || 0) + (barrierM.concrete || 0)).toBeGreaterThan(0);
+    }
     expect(model.bytes).toBeGreaterThan(0);
     expect(model.bytes).toBeLessThanOrEqual(60000000);
     expect(model.build).toBe("survey-5");
@@ -68,6 +83,30 @@ test("one versioned GLB per geographic route, within the circuit budget and cent
   }
   expect(atlasModelUrl({ id: 56 })).toBeNull();
   expect(atlasModelUrl({ id: 148 })).toBeNull();
+});
+
+test("RF-3D-04 protection finishes share their tile and release it once", async () => {
+  const scene = makeScene();
+  const materials = ["wall-units", "steel", "tyre-barrier"].map(kind => {
+    const material = new THREE.MeshStandardMaterial();
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(), material);
+    mesh.name = "atlas-" + kind;
+    scene.getObjectByName("atlas-road").add(mesh);
+    return material;
+  });
+  fetchCached.mockResolvedValueOnce(bytes());
+  gltfLoader.mockReturnValueOnce({ parseAsync: async () => ({scene}) });
+  const result = await readAtlasModel(spa, {}, () => false, true);
+  const maps = materials.map(mat => {
+    const shader = { ...THREE.ShaderLib.standard, uniforms: {} };
+    mat.onBeforeCompile(shader);
+    expect(shader.fragmentShader).toContain("#define OC_FINISH_");
+    return shader.uniforms.ocFinishMap.value;
+  });
+  expect(new Set(maps).size).toBe(1);
+  const disposed = jest.spyOn(maps[0], "dispose");
+  result.detail.dispose();
+  expect(disposed).toHaveBeenCalledTimes(1);
 });
 
 test("incomplete responses and stale selections never enter the parser", async () => {

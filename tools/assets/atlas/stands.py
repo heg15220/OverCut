@@ -92,7 +92,7 @@ def cuts(site,f,poly):
 def split_sectors(site,rows):
     sector=[]
     # Do not let a cantilever or a concavity join across the racing surface.
-    keepout = site.track.buffer(site.width/2+.22,quad_segs=3)
+    keepout = site.lane(.22)
     shp.prepare(keepout)
     for pair in [*rows,None]:
         if pair is not None:
@@ -199,7 +199,7 @@ def generate(site,metadata,sector,batches,stands):
     base,fg,riser=stand_support.fit(site,front,direct,w,PITCH,base,fg,riser)
     top=base+(w-1)*riser
     maxrows=int(w.max())
-    shade=PALETTES.get(site.id,("#777f83","#b6b9b8","#9a9c9b"))
+    shade=(metadata["seat"],)*3 if metadata.get("seat") else PALETTES.get(site.id,("#777f83","#b6b9b8","#9a9c9b"))
     def pos(k,d,h):
         p=front[k]+direct[k]*d
         return float(p[0]),float(p[1]),float(h)

@@ -44,7 +44,7 @@ def read_pages(directory=None):
         if directory is not None:
             data = (Path(directory)/f"trees40-{start}.json").read_bytes()
         else:
-            with urlopen(Request(url,headers={"User-Agent":"OverCut/1.0 Atlas"}),timeout=60) as response:
+            with urlopen(Request(url,headers={"User-Agent":"geographic-catalogue/2.0"}),timeout=60) as response:
                 data = response.read(2500000)
         page = json.loads(data)
         if (page.get("spatialReference",{}).get("wkid") != 7844 or

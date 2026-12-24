@@ -29,7 +29,7 @@ import { maybeEvent, settlePromises } from "./events";
 import { constructorStandings, driverStandings, emptySeason, recordRace, scoreRace } from "./standings";
 import { driversOf, fillEmptySeats, prepareReference, signForTeam, teamsByPace } from "./world";
 import { eraWithRegulations, roundLineup, worldForSeason } from "./packs/packWorld";
-import { classificationOf, createRace, evaluatePlan, plannedStopsFor, raceLaps, runQualifying, runToFinish, strategyContextOf, suggestPlan, weatherTimeline } from "./race";
+import { classificationOf, createRace, evaluatePlan, MODE_KEYS, plannedStopsFor, raceLaps, runQualifying, runToFinish, strategyContextOf, suggestPlan, weatherTimeline } from "./race";
 import { createStepRace, runStepToFinish } from "./sim";
 import { createSession, sessionFormat, sprintLaps } from "./sessionSim";
 import { circuitFor } from "./venue";
@@ -996,7 +996,10 @@ export const plannedStopsForCareer = (career, compounds, count) => {
 
 export const setPlan = (career, driverId, plan) => {
   if (!career.weekend) return career;
-  career.weekend.plans[driverId] = lockedPlan(career, driverId, { stops: [...(plan.stops || [])], compounds: [...(plan.compounds || [])] });
+  const next = lockedPlan(career, driverId, { stops: [...(plan.stops || [])], compounds: [...(plan.compounds || [])] });
+  if (MODE_KEYS.includes(plan.mode)) next.mode = plan.mode;
+  if (plan.weatherPlan) next.weatherPlan = true;
+  career.weekend.plans[driverId] = next;
   return career;
 };
 

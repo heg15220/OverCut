@@ -20,7 +20,7 @@ for (const row of read("atlasCatalog")) {
   const {heights,...bounds}=grid;
   writeFileSync(join(dir,"grid.bin"),heights);
   writeFileSync(join(dir,"detail.f32"),await detailGrid(site));
-  const section=f=>[f.x,f.z,f.y,f.nx,f.nz,f.slope,f.left,f.right,Number(!!f.bridge),f.distance];
+  const section=f=>[f.x,f.z,f.y,f.nx,f.nz,f.slope,f.left,f.right,Number(!!f.bridge),f.distance,f.half];
   const visible=ribbonFrames(site);
   writeFileSync(join(dir,"frames.json"),JSON.stringify({grid:bounds,frames:frames.map(section),ribbons:visible.map(section)}));
   const road=buildRoad(site,visible);

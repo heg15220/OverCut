@@ -74,7 +74,39 @@ const tracks = {
   155: "singapore",
   156: "buddh",
   157: "lusail",
+  158: "monaco",
+  159: "jeddah",
+  160: "las-vegas",
+  161: "albert-park",
 };
+
+const fairing = read(dir + "traces/fairing.json");
+function fair(path) {
+  const ring = path.slice(0, -1), marks = [0];
+  for (let i = 1; i < path.length; i++) marks.push(marks[i-1] + Math.hypot(path[i][0]-path[i-1][0], path[i][1]-path[i-1][1]));
+  const gaps = marks.slice(1).map((m, i) => m - marks[i]).filter(g => g > 0.5).sort((a, b) => a - b);
+  const chord = gaps[Math.floor(gaps.length * fairing.percentile)];
+  const band = Math.min(fairing.maxM, chord * chord / (8 * fairing.radiusM));
+  const n = Math.round(marks.at(-1) / fairing.stepM), at = i => ((i % n) + n) % n;
+  const base = Array.from({ length: n }, (_, i) => {
+    const t = i * marks.at(-1) / n;
+    let j = 0;
+    while (marks[j+1] <= t) j++;
+    const u = (t - marks[j]) / (marks[j+1] - marks[j]);
+    const a = ring[j], b = path[j+1];
+    return [a[0] + (b[0]-a[0])*u, a[1] + (b[1]-a[1])*u];
+  });
+  const q = base.map(v => [...v]);
+  for (let pass = 0; pass < fairing.passes; pass++) for (let i = 0; i < n; i++) {
+    for (const k of [0, 1]) {
+      const near = q[at(i-1)][k] + q[at(i+1)][k], far = q[at(i-2)][k] + q[at(i+2)][k];
+      q[i][k] += 0.7 * ((4*near - far) / 6 - q[i][k]);
+    }
+    const dx = q[i][0]-base[i][0], dz = q[i][1]-base[i][1], r = Math.hypot(dx, dz);
+    if (r > band) q[i] = [base[i][0] + dx*band/r, base[i][1] + dz*band/r];
+  }
+  return [...q, q[0]];
+}
 
 // Project onto a segment. A signed lap marker can be hundreds of metres
 // from the nearest OSM node on an uninterrupted straight.
@@ -99,8 +131,21 @@ function alignStart(site, route, marker) {
   return { ...route, path, startOffsetM: Math.round(nearest*10)/10 };
 }
 
+// Centreline and width of the measured street courses, already on the finish
+// line and in the direction of travel (fieldwork/line.py).
+function measured(site) {
+  const file = dir + "fieldwork/line/" + site.id + ".json";
+  if (!fs.existsSync(file)) return null;
+  const d = read(file);
+  const route = prepare(site, d.points);
+  if (route.path.length !== d.points.length + 1) throw Error("Measured line needs review " + site.id);
+  return { ...route, halves: d.halves, kerbs: d.kerbs, covered: d.covered, geometrySource: d.source, reference: d.reference };
+}
+
 function select(site) {
   const { id } = site;
+  const own = measured(site);
+  if (own) return own;
   if (site.kind === "fictional") return null;
   const special = specials.find((s) => s.id === id);
   if (special)
@@ -173,6 +218,7 @@ function select(site) {
   }
   const best = choices.sort((a, b) => a.error - b.error)[0];
   if (!best) return null;
+  if (fairing.sites.includes(id)) best.path = fair(best.path);
   const path = best.path.slice(0, -1);
   // +Z is south, hence positive signed area denotes clockwise travel.
   const clockwise =
@@ -181,7 +227,7 @@ function select(site) {
       return sum + x * b - z * a;
     }, 0) > 0;
   const ccw =
-    ["oval", "trioval"].includes(site.kind) || [7, 13, 20, 26, 29, 40, 72, 75, 81, 95, 105, 154, 155].includes(id);
+    ["oval", "trioval"].includes(site.kind) || [7, 13, 20, 26, 29, 40, 72, 75, 81, 95, 105, 154, 155, 159, 160].includes(id);
   if (clockwise === ccw) path.reverse();
   path.push(path[0]);
   return alignStart(site, { ...best, path }, starts[id] || start);
@@ -195,7 +241,8 @@ fs.mkdirSync(out + "atlas", { recursive: true });
 for (const site of sites) {
   const { id, name } = site;
   if (selection.length && !selection.includes(id)) continue;
-  if (names[id - 1].name !== name) throw Error("Catalogue mismatch " + id);
+  // Retired IDs (162, Sochi) remain reserved for existing saves.
+  if (names.find(row => row.id === id)?.name !== name) throw Error("Catalogue mismatch " + id);
   if (crosschecks[id]) site.width=crosschecks[id].width;
   const entry = { ...site, available: false };
   catalog.push(entry);
@@ -208,7 +255,10 @@ for (const site of sites) {
       missing.push(id + " " + name + (route ? " " + Math.round(route.measured) + "/" + site.length : ""));
     continue;
   }
+  site.halves = route.halves;
+  site.covered = route.covered;
   const layout = await makeLayout(site, route);
+  if (layout.halves) site.width = entry.width = layout.gridWidthM;
   layout.terrain.cover = cover(site, layout.terrain);
   layout.buildings = buildings(site, layout.points);
   if (route.error > 0.035) console.log(id, name, Math.round(route.measured), site.length);
@@ -218,7 +268,7 @@ for (const site of sites) {
   totals[source] = (totals[source] || 0) + 1;
   Object.assign(entry, {
     available: true,
-    revision: createHash("sha256").update(JSON.stringify([site.width,layout.points])).digest("hex").slice(0,16),
+    revision: createHash("sha256").update(JSON.stringify([site.width,layout.points,...(layout.halves ? [layout.halves] : [])])).digest("hex").slice(0,16),
     geometrySource: source,
     elevationSource: layout.elevationSource,
     gridSpacingM: layout.gridSpacingM,

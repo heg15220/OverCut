@@ -111,18 +111,20 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // 13/12/2026, PF-4 / HP-4 (RF-3D-03, RF-SIM-12): both climate modes re-recorded after
   // bounding line smoothing by the stored precision, fixing pit entry steering speed,
   // and updating separation, yielding and the crash handover (RF-SIM-07/09).
+  // 2026-12-24 · RF-SIM-07/09. Replayed both climate modes on the base engine before the strategy changes.
+  // RF-SIM-03/11. Only 2026 starts on intermediates and now uses effective thermal wear in both modes.
   const RECORDED = {
-    2024: "0d3ff05e92ee946a60ef599f03c95d997f5359e6eba4cf2137ca367f1e8c405e",
-    2012: "b90dfe7fe34648ee7d0c4d4340bb406334d0260c31515bcbbcdd29565e27cdb5",
-    2026: "0af88a853b91368a2ad26956eed472aed6e4f0096558073b2af090931ade5293",
+    2024: "73114a7ad6ad649147b182c1615a2429a4c6d15c9d16c4a995d3bba2a299d622",
+    2012: "b5d5e68c3680c5552a087e92882d7bfbb75f50bf4bd49c302985c97846ad02cd",
+    2026: "5bc7c1b9be7dd1ec4b7480832468cc2ab7c4c313a78624393e06385a8b8d8157",
   };
   // RF-SIM-11 (12/12/2026). The new _sim.field and per-car fieldGrip
   // are part of the engine state, even in a dry race. Keep the legacy hashes
   // above and test both modes with the exact same sequence of commands.
   const LIVE = {
-    2024: "e4e5e776bb656bca5e0e9b545d9189c74130277c599884d2589dbf67c32c52cf",
-    2012: "02c40d9901962421e3d13b8ab432fe1b24ec25b9db9eedebb96deb5da6b68e67",
-    2026: "57b94a3760b49670889655650078ca5dc4ec8ec2443b850e19da6ad313fded93",
+    2024: "bb5f51ea9389494a2d47342456123c1c90a043e16ef69d94ffbe567628142673",
+    2012: "3653e6585709990f0fdc4539f84e73100415522e049720b0fdf2dec59928882c",
+    2026: "d948d3fa48c7f3b4d01b894aea566b17a69e993357b584b3b5e96a2200ffc4f1",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {
@@ -264,10 +266,12 @@ describe("HUD-PIT HP-0 §7 test 4: the new fields where they apply, null elsewhe
 
   it("2024: a stop - laneS in the lane, stopT/stopTotal only standing, stopPlan once per stop with stopEvents", () => {
     const { args } = sunday(2024, "hp0-pit");
-    const userIndex = args.entrants.findIndex((entrant) => entrant.isUser);
-    const userId = args.entrants[userIndex].id;
+    const userId = args.entrants.find((entrant) => entrant.isUser).id;
     const session = createRaceSession();
-    session.handle({ type: "create", args });
+    const created = session.handle({ type: "create", args });
+    // Patches and trail arrays use grid order, not the season entry list.
+    const userIndex = created.state.cars.findIndex((car) => car.id === userId);
+    expect(userIndex).toBeGreaterThanOrEqual(0);
     const plans = [];
     let cleared = 0;
     const userStopTimes = [];

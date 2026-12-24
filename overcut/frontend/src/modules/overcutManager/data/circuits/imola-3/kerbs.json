@@ -4,19 +4,33 @@
  "splineId": "imola-3",
  "source": "imola-3.glb",
  "frame": "spline: metros desde la meta en el sentido de carrera; side left/right del sentido de carrera",
- "lengthM": 4857.7,
+ "lengthM": 4857.5,
  "stripeM": 0.38,
  "stripeStatus": "measured",
  "stripe": {
   "basis": "paint",
   "kerbsMeasured": 3,
-  "kerbs": 55,
+  "kerbs": 59,
   "p25": 0.32,
   "p75": 1.03,
   "meanPeak": 0.46,
   "finePx": 0.04
  },
  "kerbs": [
+  {
+   "fromM": 0.0,
+   "toM": 5.0,
+   "side": "left",
+   "edgeM": 3.5,
+   "stripeM": null
+  },
+  {
+   "fromM": 101.0,
+   "toM": 109.0,
+   "side": "left",
+   "edgeM": 4.62,
+   "stripeM": null
+  },
   {
    "fromM": 188.0,
    "toM": 193.0,
@@ -389,26 +403,40 @@
    "stripeM": null
   },
   {
-   "fromM": 4585.0,
-   "toM": 4590.0,
-   "side": "right",
-   "edgeM": 12.75,
+   "fromM": 4718.0,
+   "toM": 4723.0,
+   "side": "left",
+   "edgeM": 6.8,
    "stripeM": null
   },
   {
-   "fromM": 4853.0,
-   "toM": 4858.0,
+   "fromM": 4790.0,
+   "toM": 4797.0,
    "side": "left",
-   "edgeM": 3.8,
+   "edgeM": 4.4,
+   "stripeM": null
+  },
+  {
+   "fromM": 4822.0,
+   "toM": 4828.0,
+   "side": "left",
+   "edgeM": 3.9,
+   "stripeM": null
+  },
+  {
+   "fromM": 4848.0,
+   "toM": 4854.0,
+   "side": "left",
+   "edgeM": 3.7,
    "stripeM": null
   }
  ],
  "quality": {
   "rows": 4860,
   "kerbRows": {
-   "left": 330,
-   "right": 157
+   "left": 342,
+   "right": 152
   },
-  "kerbMetres": 422.0
+  "kerbMetres": 449.0
  }
 }

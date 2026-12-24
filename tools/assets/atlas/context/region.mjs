@@ -9,7 +9,7 @@ import { projection } from "../elevation.mjs";
 const cache = new URL("../../.cache/", import.meta.url);
 export const file = rel => new URL(rel, cache);
 const read = rel => JSON.parse(fs.readFileSync(file(rel)));
-const headers = {"User-Agent":"OverCut-Atlas/1.0 (+https://github.com/heg15220/OverCut)"};
+const headers = {"User-Agent":"geographic-catalogue/2.0"};
 export const sites = read("atlas-stage/data/atlasCatalog.json").filter(s=>s.available);
 
 export function collect(site, level, urls, requested = 0) {

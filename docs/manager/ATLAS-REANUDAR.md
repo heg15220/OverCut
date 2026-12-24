@@ -1,8 +1,62 @@
-# Atlas de OverCut · reanudación del 13 de diciembre de 2026
+# Atlas de OverCut · reanudación del 24 de diciembre de 2026
 
 ## Objetivo y alcance
 
 Reconstruir en Blender todos los trazados geográficos del catálogo a partir de datos contrastables. La lista de iRacing se usa para los nombres y el contexto. Las escenas, el trazado de simulación, el relieve y la ubicación del entorno se generan a partir de fuentes independientes. Aplican [CLAUDE.md](../../CLAUDE.md), [SRS §7.2](SRS.md), [ADR-001](ADR-001-pila-3d.md), RF-3D-01 a 05, RF-SIM-10/11/12, RF-CAR-02/03 y RNF-02 a 09.
+
+## Entrega integrada del 24/12/2026
+
+La [release privada](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261224-permanent) acompaña a la etiqueta `atlas-20261224-permanent` de OverCut. Reúne las revisiones parciales descritas más abajo. Frente al inventario del 19 de diciembre cambian 160 GLB del Atlas y ocho trazadas. Para actualizar el juego, extraer los ocho ZIP Web y `OverCut-Manager-Splines-20261224.zip` en `overcut/frontend/public/`. Conservar los demás recursos de la instalación anterior. Para reconstruir los modelos, consultar [INSTALL.md](../../tools/assets/atlas/INSTALL.md).
+
+El inventario web abarca 7.115 archivos, entre ellos 5.399 GLB. Los registros de exportación quedan fuera del inventario. La validación del motor de estrategia figura en [estrategia de carrera](validation/estrategia-carrera.md).
+
+## Permanentes de asfalto · 991f2fab9581ee33 · 24/12/2026
+
+Edición local `atlas-20261224-permanent` sin publicar. Se sustituyeron 66 de los 160 GLB, todos los circuitos disponibles de tipo `road`, incluidos Le Mans y Nordschleife. Se mantienen los otros 94 GLB, los históricos independientes, los ejes, los recorridos de boxes y las correspondencias de Gran Premio. Los materiales compartidos de Three.js también afectan a los modelos que los utilizan fuera de este lote.
+
+- Blender generó 89 464 piezas de piano, con 84 493 m de entrada y vértice y 53 083 m de salida sumando ambos lados. Los perfiles se adaptan al peralte y al espacio disponible. Los muros, la protección metálica, los neumáticos y las protecciones deformables se eligen según los datos disponibles y el perfil de la sede.
+- En 16 sedes se remuestreó el corredor con ortofotos de detalle. En el resto se usaron las fuentes de base. La confianza del color es visual o indirecta en 40 sedes y estimada en 26. La longitud, la altura, la distribución de los materiales, las protecciones y la vegetación conservan tramos inferidos. La ortofoto y el año de la carrera pueden diferir. Ver [fuentes y criterios](../../tools/assets/atlas/trackside/SOURCES.md).
+- Los 66 modelos web pasan de 2 609 113 588 a 2 423 583 268 bytes. Nordschleife ocupa 59 980 340 bytes. Revisar el margen antes de añadir más geometría. Se verificaron los SHA-256 y cabeceras de los 160 instalados. Las copias anteriores están en `tools/assets/.cache/atlas-stage/atlas-20261224-permanent/before/`.
+- Pruebas locales superadas en 30 suites de Jest (257 pruebas) y 4 pruebas de empaquetado. El control de boxes cubrió 1 389 800 contactos de rueda sin pérdidas ni errores superiores a 5 cm. La auditoría de cuatro vueltas por circuito registró 1 469 pasos, 1 461 completos y ocho abandonos, sin errores de servicio, retrocesos ni excesos de velocidad imprevistos.
+- Chrome verificó 136 vistas en 66 sedes y dos óvalos de control. Las capturas de curva y `permanentes.html` se guardan en `tools/assets/.cache/atlas-stage/qa/browser/`. Se probó la carga de parrilla de Jerez, Spa y Bahrein histórico. La prueba en mojado de Jerez con 22 coches, 1080p y calidad media dio 59,4 FPS en una RTX 5070 Ti. Es una medición local.
+
+En la revisión visual se corrigió el muro interior de Jerez entre los metros 3444 y 3525. Se comprobaron la continuidad del tramo y la nueva captura, y se repitieron los controles de boxes y la descarga local. Para continuar, contrastar las sedes con color estimado y revisar por curva las transiciones de grava, muros y vegetación. Las capturas automáticas cubren un vértice por circuito. Consultar las [instrucciones de reproducción](../../tools/assets/atlas/README.md).
+
+## Valencia Street Circuit · b51d61d3e5b3b760 · 24/12/2026
+
+Edición local `atlas-20261224-valencia` sin publicar. El catálogo contiene 160 modelos y 159 circuitos cerrados, con 133 calles de boxes registradas y 26 provisionales. El nuevo ID 163 no reutiliza el 162. En el GP de Europa 2008–2012 (`valencia-1`) y en el catálogo de asfalto (`atlas-163`) se carga la misma reconstrucción de 2012, revisión `e3fe4f5e9ce7932b`. Para probarla, iniciar un fin de semana nuevo.
+
+- El [programa de la FIA](https://www.fia.com/race-preview-6) fija 5.419 m y 57 vueltas. El calendario conserva esas cifras. El eje digitalizado mide 5.389,23 m, unos 30 m menos (0,55 %). No se ha escalado el puerto para ajustar la longitud.
+- Se usaron [ortofotos históricas del IGN](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&REQUEST=GetCapabilities) con base PNOA 2010, referencias de época y las [dimensiones del puente](https://circuitourbanovalencia.es/2008/05/31/el-puente-del-circuito-esta-listo/). La altura del tablero cerrado se interpola entre ambos accesos. La cartografía de edificios y el relieve actuales pueden diferir del GP. Las protecciones, alturas, gradas temporales y detalles portuarios incluyen estimaciones. Las fuentes y la confianza constan en `tools/assets/atlas/fieldwork/163/`.
+- El modelo incorpora los tinglados 2, 4 y 5, 24 puertas de garaje, el edificio del Reloj, Veles e Vents, la marina, el puente, grúas y embarcaciones. La calle de boxes mide 752,104 m con enlaces. La tabla solar usa Europe/Madrid. El [procedimiento de exportación](../../tools/assets/atlas/README.md) incluye la regeneración de la ficha.
+- GLB web de 56.907.416 bytes. Se comprobaron cabeceras, tamaños y SHA-256 de los 160 modelos y la respuesta HTTP local del 163. Las entradas previas de modelos, boxes y rutas de GP se conservaron. La copia de datos anterior se encuentra en `tools/assets/.cache/atlas-stage/atlas-20261224-streets/before-valencia/`.
+- Pruebas de parrilla en cuatro proporciones de pantalla y de salida en Chrome con 20 coches de prueba. Captura en `tools/assets/.cache/atlas-stage/qa/weekend/163-weekend.jpg`. Auditoría de boxes con 5.207 poses y 20.828 apoyos sin desviaciones superiores a 5 cm. En cuatro vueltas se completaron 24 pasos por boxes y hubo un abandono. Tras corregir la hora solar pasaron las 233 pruebas de Atlas, temporadas personalizadas e iluminación, incluido el calendario completo. También pasaron las pruebas históricas de los cinco años y las cuatro de exportación.
+
+## Circuitos urbanos y entorno de pista · 7d46c24a37a95fe9 · 24/12/2026
+
+Edición local `atlas-20261224-streets` en la rama `wp/urban-rebuild`. Sin publicar en la release privada. Hay 159 GLB y 158 trazados cerrados. Los 14 urbanos tienen calle de boxes registrada. En el conjunto de circuitos hay 132 registradas y 26 provisionales. Sochi (162) se retiró del Atlas por decisión del usuario. Sus GP de 2014 a 2021 siguen en el calendario con trazado generado.
+
+### Qué probar en el mánager
+
+- Coronado (4), St. Petersburg (5), Adelaida (6), Miami (7), Chicago (47), Detroit Belle Isle (82), Long Beach (151), Madrid (153), Bakú (154), Marina Bay (155), Mónaco (158), Yeda (159), Las Vegas (160) y Albert Park (161).
+- En Singapur, la entrada de GP 2023–2026 (`marina-bay-4`, 4,927 km de catálogo) y la de asfalto (`atlas-155`, 4,903 km medidos sobre el eje del juego) cargan la misma escena de la edición 2025 y los mismos boxes. Las tres variantes anteriores mantienen sus propios recorridos. Para probar los cambios, empezar un fin de semana nuevo.
+- En Las Vegas y Yeda, comprobar la iluminación nocturna también con parrillas anteriores a la creación del circuito. Los focos se seleccionan por el trazado moderno.
+
+### Reconstrucción y controles
+
+Las [fichas de campo](../../tools/assets/atlas/fieldwork/README.md) contienen 6.598 muestras de bordes, 942 tramos de muro, 213 de piano, 643 polígonos de superficies y 1.029 estructuras. La [guía de Blender](../../tools/assets/atlas/README.md) describe la regeneración. Cada sede tiene su propio módulo en `venues/city`. Se separaron las mallas de infraestructura compartida, se corrigieron obstáculos en boxes, se ajustó la orientación de los rótulos y se redujo el peso web sin modificar las escenas maestras para Blender.
+
+- Los 159 GLB instalados pasaron las comprobaciones de tamaño, cabecera y SHA-256. Los 14 urbanos se exportaron con el límite de 60 MB por archivo. El resto de los modelos mantiene sus huellas.
+- En los 14 urbanos, 75.210 muestras y 300.840 apoyos de rueda en boxes sin huecos, obstáculos ni desvíos de más de 5 cm. En 14 simulaciones de cuatro vueltas hubo 349 pasos por boxes, 347 completos y dos abandonos, sin servicios omitidos ni circulación marcha atrás.
+- Jest con `ATLAS_RACE_ALL=1` dio 255 pruebas correctas en 28 suites. En Chrome se comprobaron las salidas con 20 coches y la vista de los semáforos en cuatro proporciones de pantalla. Las capturas locales están en `tools/assets/.cache/atlas-stage/qa/weekend/`.
+- La copia previa a la instalación, con huella `2a65e5ab11b748f3`, está en `tools/assets/.cache/atlas-stage/atlas-20261222-urban/before-streets/`. Incluye los 14 GLB sustituidos, los datos y los créditos.
+
+### Límites y próximos pasos
+
+- Las medidas con confianza NV siguen siendo estimaciones. Hay 1.032 muestras de borde, 136 tramos de muro, 33 pianos, 111 superficies y 137 estructuras con esa marca. No se ha realizado un escaneo láser integral.
+- Contrastar los grupos de posiciones que quedan a más de 2,5 m de los bordes. Las distancias son el inicio de intervalos de 50 m sobre la regla de cada ficha. Miami (50 y 1.450 m), Madrid (1.850 y 1.900 m), Mónaco (1.600–1.800 m, zona del túnel), Las Vegas (400, 450 y 2.100 m) y Albert Park (350, 1.150, 1.200, 1.450, 1.500 y 4.700 m). Verificar la alineación de las fuentes antes de mover los bordes. El control de exportación solo compara la malla con el eje digital.
+- Se conserva el trabajo anterior sobre 64 permanentes. La mediana de barrera cartografiada es del 28 %, en 22 circuitos baja del 10 % y unos 236.000 m² de grava son estimados. Quedan fuera de esa mejora óvalos, tierra, Le Mans y Nordschleife. Valencia se incorporó en la edición posterior.
+- El ensayo reducido de §7.2 con 40 simulaciones por temporada pertenece a la edición anterior. Cumplió el criterio en 45 de 51 temporadas, con Spearman de 0,899 frente a 0,900 de la base. Sigue pendiente la validación completa de 1.000 simulaciones por temporada de esta edición.
 
 ## Grandes premios y boxes · 4de9977a0f43e1c1
 
@@ -83,11 +137,13 @@ La edición incluye 31 archivos y 19.078.543.802 bytes. El SHA-256 de `SHA256SUM
 
 ## Dónde retomar
 
+Para el trabajo local del 24 de diciembre, seguir los límites y próximos pasos de la primera sección. Lo que sigue describe el corte publicado el 13 de diciembre y sus cifras de entonces.
+
 1. Tras recuperar la etiqueta `atlas-20261213-grand-prix`, seguir la [guía de instalación](../../tools/assets/atlas/INSTALL.md). Para editar, usar la [guía del proceso](../../tools/assets/atlas/README.md) y los siete ZIP Geo. La caché local es `tools/assets/.cache/atlas-stage`. Mantener los datos de autoría separados de los paquetes históricos del juego.
 2. Priorizar el contraste de las ocho trazadas aproximadas, la mejora de las once imágenes basadas únicamente en Sentinel-2 y las 27 calles provisionales `apron`. Empezar por Coronado (4), LA Coliseum (43), Wild West (68), Chili Bowl (74) y Daytona Rallycross (147), donde coinciden una geometría aproximada y una calle provisional. En Madrid falta contrastar la imagen con una campaña posterior a las obras. El fichero `data/atlasPitLanes.json` del Manager permite enumerarlas por `kind`. Los controles del centro de Adelaida están en [ADELAIDE.md](../../tools/assets/atlas/context/ADELAIDE.md). Se descartó la sustitución automática por el modelo de 2016.
 3. Revisar la anticipación en las frenadas de cola en boxes con [la auditoría de tráfico](../../tools/assets/atlas/pit/traffic.md). Separar suavidad de movimiento, colisiones y tiempos de servicio. Los casos 34 y 84 con nueve equipos cubren el ángulo final del coche y el arrastre lateral al entrar. Evitar tocar las huellas de temporadas históricas para hacer pasar pruebas del Atlas.
 4. Si cambia un trazado, regenerar sus secciones y calle, comprobar las ruedas con `pit/check.py --strict --strict-wheels`, actualizar los modelos y las tres vistas de las sedes afectadas y repetir las pruebas. Emitir una nueva versión con nuevas sumas. Conservar este corte reproducible.
 
-## Límites de fidelidad
+## Límites de fidelidad del corte del 13 de diciembre
 
 Ocho trazados conservan la indicación de aproximación (4, 6, 43, 47, 68, 74, 145 y 147). La fotografía de 6, 8, 37, 40, 41, 54, 105, 154, 155, 156 y 157 conserva la resolución de Sentinel en zonas sin ortofoto reutilizable. Las campañas de imagen, alturas, huellas y el año de competición pueden diferir. El control de exportación mide la coincidencia entre malla y eje digital. El catálogo no acredita un levantamiento láser integral. Mantener `tools/assets/.cache/` en local y las licencias por sede en cada entrega.

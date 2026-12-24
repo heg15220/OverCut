@@ -30,7 +30,7 @@ async function fetchSite(s) {
   const bbox=[south,west,north,east].map(v=>v.toFixed(6)).join(',');
   const q = '[out:json][timeout:35][bbox:'+bbox+'];('+tags.join(';')+';);out geom;';
   const response = await fetch(endpoint+'?'+new URLSearchParams({data:q}),{
-    headers:{'User-Agent':'OverCut-Atlas/1.0 (+https://github.com/heg15220/OverCut)'},signal:AbortSignal.timeout(49000)});
+    headers:{'User-Agent':'geographic-catalogue/2.0'},signal:AbortSignal.timeout(49000)});
   if (!response.ok) throw Error(response.status+' '+(await response.text()).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(-300));
   const raw=await response.text();
   if(!raw.trim().startsWith('{'))throw Error(raw.slice(0,350));

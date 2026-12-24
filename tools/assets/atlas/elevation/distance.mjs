@@ -12,7 +12,7 @@ const out = new URL("atlas-distance/", cache);
 const stage = new URL("atlas-stage/", cache);
 const read = f => JSON.parse(fs.readFileSync(f));
 const digest = data => createHash("sha256").update(data).digest("hex");
-const headers = { "User-Agent": "OverCut-Atlas/2.0 (+https://github.com/heg15220/OverCut)" };
+const headers = { "User-Agent": "geographic-catalogue/2.0" };
 const coords = ([lon, lat]) => [lon * Math.PI * 6378137 / 180, Math.asinh(Math.tan(lat * Math.PI / 180)) * 6378137];
 
 async function obtain(url, width, format) {

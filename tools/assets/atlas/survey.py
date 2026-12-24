@@ -116,7 +116,11 @@ def ground_layer(site, image):
         base = (73,114,156) if site.id==74 else (82,82,84)
         fine = image.astype("f4") - cv.GaussianBlur(image,(9,9),0)
         image = np.clip(image*(1-alpha) + (np.array(base,dtype="f4") + fine*0.16)*alpha,0,255).astype("u1")
-    return _coronado_parking(site,image)
+    image = _coronado_parking(site,image)
+    if site.measured:
+        import groundwork
+        image = groundwork.picture(site,image)
+    return image
 
 
 def crowns(site, image):
@@ -145,6 +149,7 @@ def crowns(site, image):
     dist = cv.distanceTransform(lane,cv.DIST_L2,5)/scale
     available = cv.distanceTransform(255-blocks,cv.DIST_L2,5)/scale
     rng = np.random.default_rng(site.id)
+    palms = load(HERE/"trackside/palms.json")["venues"].get(str(site.id),{}).get("share",0)
     trees = []
     occupied = np.zeros_like(blocks)
     prediction = load_canopy(site,side)
@@ -174,6 +179,9 @@ def crowns(site, image):
         tree_type = "broad"
         desc = (tag or {}).get("sub") or ""
         if "palm" in desc or (latitude < 29 and site.site["landscape"]=="coast" and category=="row"):
+            tree_type = "palm"
+        # Hashed by position: the shared random sequence must not shift.
+        elif not wood[v,u] and category!="grove" and "needle" not in desc and math.sin(x*12.9898+z*78.233)*43758.5453%1 < palms:
             tree_type = "palm"
         elif "needle" in desc or (wood[v,u] and latitude > 43 and rng.uniform()<0.45):
             tree_type = "conifer"
@@ -301,6 +309,9 @@ def analyse(code):
     if venue.site["closed"] and trees:
         from pit.registry import clear_service
         trees=clear_service(venue,trees)
+    if venue.measured:
+        import groundwork
+        trees=groundwork.clear_trees(venue,trees)
     color = distance.prepare(venue,ground_layer(venue,raster))
     path = venue.path / "ortho.png"
     assert cv.imwrite(str(path), color, [cv.IMWRITE_PNG_COMPRESSION,1])

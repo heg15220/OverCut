@@ -24,7 +24,7 @@
  */
 
 import React, { useEffect, useRef, useState } from "react";
-import { mixEffect, nextPitPenalty, rulesOf, tyreSpec } from "../engine/race";
+import { mixEffect, nextPitPenalty, rulesOf, strategyOutlook, tyreSpec } from "../engine/race";
 import { lifePercent, tyresAt } from "./raceReadouts";
 import { DEFENCE_KEYS, RISK_KEYS } from "../engine/sim";
 import RACE_ERAS from "../data/balance/race-eras.json";
@@ -37,7 +37,7 @@ import { FoldToggle } from "./HudZones";
 import { EnergyGauge } from "./energyGauge";
 import { energyGaugeOf } from "./energyModel";
 import {
-  PANEL, aeroChipOf, boostLevelsOf, boostOptions, columnsOf, createGapTrend, energyOptions, fuelOf, gapsOf, mixOptions, nextPlannedStop, paceOptions, pushGap, stateTitleOf, stopWindowOf, watchCalls,
+  PANEL, aeroChipOf, boostLevelsOf, boostOptions, columnsOf, createGapTrend, effectOf, energyOptions, fuelOf, gapsOf, mixOptions, nextPlannedStop, paceOptions, pushGap, stateTitleOf, stopWindowOf, watchCalls,
 } from "./driverCardModel";
 import { OrderList, OrderPopover, PeekChart } from "./OrderPopover";
 import { vscDeltaText } from "./hudSafetyCar";
@@ -481,7 +481,17 @@ export default function DriverCard({
     if (!open || !running) return null;
     const close = () => setOpen(null);
     if (open === "tyrePace") {
-      const options = paceOptions(paceKeys, { lifeLaps, wearFactor: car.wearFactor ?? 1 }).map((option) => ({ ...option, label: MODE[option.value]() }));
+      const lap = steps ? (pose.laps ?? car.lastLapRaced ?? 0) + 1 : state.lap;
+      const trends = state.weather && car.status === "running" && lap < state.laps
+        ? strategyOutlook(state, car, { lap, trendsOnly: true }) : [];
+      const normal = trends.find((r) => r.mode === "normal");
+      const options = paceOptions(paceKeys, { lifeLaps, wearFactor: car.wearFactor ?? 1 }).map((option) => {
+        const row = trends.find((r) => r.mode === option.value);
+        const effects = row && normal ? [
+          effectOf("time", row.delta), effectOf("wear", 100 * (normal.curve[1] - row.curve[1])),
+        ].filter(Boolean) : option.effects;
+        return { ...option, effects, label: MODE[option.value]() };
+      });
       return (
         <OrderPopover title={cardWord("pace")} onClose={close}>
           <OrderList label={cardWord("pace")} options={withAuto("pace", options)} value={valueOf("pace", car.mode)} onPick={(mode) => (mode === "auto" ? order("pace", cardWord("auto.option"), "setAuto", "pace", true) : order("pace", MODE[mode](), "setMode", mode))} />

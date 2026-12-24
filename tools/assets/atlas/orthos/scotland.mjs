@@ -17,7 +17,7 @@ try {
     spatialop:'intersects',
   };
   const response=await fetch('https://api.remotesensing.data.gov.scot/search/product',{
-    method:'POST',headers:{'User-Agent':'OverCut-geographic-catalogue/2.0','Content-Type':'application/json'},
+    method:'POST',headers:{'User-Agent':'geographic-catalogue/2.0','Content-Type':'application/json'},
     body:JSON.stringify(request),signal:AbortSignal.timeout(60000),
   });
   if(!response.ok)throw Error('Scottish catalogue '+response.status);

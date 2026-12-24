@@ -28,7 +28,7 @@ def arrange(site, scene, camera):
             hit,pos,_,_,obj,_=scene.ray_cast(graph,origin,ray,distance=distance-.2)
             if not hit:
                 return True
-            if obj.name=="atlas-wire" or (site.id==74 and obj.name in
+            if obj.name in ("atlas-wire","atlas-fence-mesh") or (site.id==74 and obj.name in
                     ("atlas-expo-ceiling","atlas-expo-truss","atlas-expo-lamps") and eye[2]>start[2]+9.1):
                 origin=pos+ray*.15
                 continue

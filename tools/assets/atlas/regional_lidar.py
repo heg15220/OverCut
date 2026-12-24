@@ -34,7 +34,7 @@ def stream(item):
     temp=path.with_suffix(".laz.part")
     for attempt in range(4):
         try:
-            request=Request(item["url"],headers={"User-Agent":"OverCut Atlas survey / 2.0"})
+            request=Request(item["url"],headers={"User-Agent":"geographic-catalogue/2.0"})
             with urlopen(request,timeout=120) as response, temp.open("wb") as target:
                 shutil.copyfileobj(response,target,512*1024)
                 size=response.headers.get("Content-Length")

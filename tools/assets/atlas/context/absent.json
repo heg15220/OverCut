@@ -1,0 +1,21 @@
+{
+  "note": "RF-3D-02 SRS §7.2. Mapped footprints left out: a dated orthophoto shows them to be absent, or they are light structures standing on the pit lane that is clear on race days. Any building or canopy that contains the point is dropped.",
+  "158": [
+    {
+      "point": [
+        -344.4,
+        231.1
+      ],
+      "source": "IGN orthophoto",
+      "reason": "Open tarmac beside the pit garages. No building."
+    },
+    {
+      "point": [
+        -232.6,
+        445.5
+      ],
+      "source": "IGN orthophoto, OpenStreetMap way 850261588",
+      "reason": "Low structure (0.93 m) on the mapped pit entry. Assumed to be cleared for the race."
+    }
+  ]
+}

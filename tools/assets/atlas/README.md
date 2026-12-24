@@ -4,9 +4,75 @@ RF-3D-01/02/03/04/05, RNF-02/03/04/05/07/08/09 y SRS §7.2. Aplican [CLAUDE.md](
 
 ## Qué se entrega
 
-El [catálogo de referencia](https://www.iracing.com/tracks/) aporta nombres y contexto. La geometría se modela con fuentes geográficas independientes. Hay 155 entradas geográficas, incluidas variantes históricas, 154 circuitos cerrados y una subida abierta. Las dos entradas ficticias 56 y 148 carecen de coordenadas. Las sesiones históricas conservan las splines calibradas. El modo personalizado identifica los recorridos del Atlas por su revisión para conservar los fines de semana ya iniciados.
+El [catálogo de referencia](https://www.iracing.com/tracks/) aporta nombres y contexto. La geometría se modela con fuentes geográficas independientes. Esta edición local incluye 160 modelos geográficos, 159 circuitos cerrados y una subida abierta. Las dos entradas ficticias 56 y 148 carecen de coordenadas. Las variantes de Gran Premio con equivalencia explícita usan el mismo eje y los mismos boxes que su sede del Atlas. El modo personalizado identifica los recorridos por su revisión para conservar los fines de semana ya iniciados.
 
 El visor solicita un GLB bajo demanda y dispone de una representación local de respaldo. Cada modelo web conserva la misma proyección que la escena de Blender. El juego aporta las animaciones del público, banderas, iluminación y sombreado del firme. El atributo `maxDeviationM` compara las muestras del eje local con el punto medio entre los dos bordes de la calzada descomprimida. Esta medida controla la exportación. La calidad cartográfica depende del vuelo, la variante y la antigüedad de cada fuente.
+
+## Urbanos medidos · atlas-20261224-valencia
+
+Las 15 fichas de [fieldwork](fieldwork/README.md) alimentan el perfil de anchura, los pianos, los muros y los boxes. Cada ficha identifica la edición, las fuentes y la confianza por elemento. `measured.py` y `groundwork.py` construyen la pista y el suelo. En `venues/city`, cada módulo `cNNN.py` declara las estructuras que sustituye del constructor común. Los lotes de pasarelas compartidos usan el prefijo `atlas-infrastructure-` para que sus vértices, colores e índices no sobrescriban los lotes locales.
+
+Para repetir la fase de exportación con los ejes, las secciones y la cartografía ya preparados, ejecutar desde esta carpeta con Python de Blender 5.2 en PowerShell.
+
+```powershell
+$py = 'C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe'
+$env:ATLAS_STAGE = '1'
+$env:ATLAS_REQUIRE_TERRAIN = '1'
+$ids = 4,5,6,7,47,82,151,153,154,155,158,159,160,161,163
+& $py fieldwork/sheet.py @ids
+node compile.mjs --jobs=4 --batch=1 @ids
+& $py pit/pack.py
+& $py pit/check.py --stage --strict --strict-wheels --tag streets @ids
+node pit/weekend-audit.mjs --stage --strict --tag=streets @ids
+& $py release_data.py @ids
+```
+
+Revisar las salidas antes de instalar con `& $py release_data.py --install @ids`. La instalación copia los GLB seleccionados y sincroniza los datos de pista del catálogo completo. Comprobar antes que los demás ejes y calles de boxes coinciden con la edición instalada. Probar después `node check_web.mjs --grid @ids` y `node check_web.mjs --weekend @ids`.
+
+Si cambian los bordes, regenerar primero `fieldwork/line.py`, calcular el eje y los marcos con `ATLAS_SKIP_SECTIONS=1`, reconstruir las secciones de elevación, desactivar esa variable y volver a procesar eje, marcos, contexto e hidrografía antes de compilar. El GLB editable conserva las texturas PNG. La versión web comprime las capas aéreas grandes y, en Las Vegas y Valencia, redondea únicamente la decoración seleccionada a una cuadrícula de 1/256 m.
+
+### Valencia · GP de Europa
+
+El ID 163 es el puerto. El 162 sigue reservado. Con la cartografía y las teselas de elevación locales, para regenerar la ficha y su escena desde las mediciones de 2010 se usan las variables de PowerShell anteriores y los siguientes pasos.
+
+```powershell
+& $py fieldwork/163/port.py
+& $py fieldwork/sheet.py 163
+& $py fieldwork/line.py 163
+node build.mjs 163
+node frames.mjs 163
+node context/extract.mjs 163
+& $py water/hydrography.py 163
+& $py context/skyline.py 163
+& $py pit/registry.py 163
+node compile.mjs 163 --jobs=1
+& $py pit/pack.py
+& $py release_data.py 163
+```
+
+La ortofoto del puerto procede de PNOA 2010. Si falta, usar `node orthophoto.mjs 163` después de determinar el terreno. Tras instalar, mantener la ruta `valencia-1` de `atlasGrandPrixRoutes.json` sincronizada con `atlasRace(await loadSite(163))` como en `../custom_catalog.mjs`. Si cambian las coordenadas, regenerar la tabla solar con `sun_sites.py`. Verificar boxes y navegador como en el bloque anterior.
+
+## Entorno de pista · atlas-20261224-permanent
+
+El paquete `trackside/` viste el borde de la pista en los urbanos (`street.py`, `facades.py`, `tunnel.py`) y los 66 permanentes de tipo `road` (`circuit.py`, `edges.py`). Las fichas de `venues.json` y `permanent.json` se explican en [SOURCES.md](trackside/SOURCES.md). Para revisar una sede sin exportarla, usar `trackside/try.sh`. `trackside/kerb_audit.py` contrasta el color de los pianos con la ortofoto. `traces/fairing.json` lista los ejes que se suavizan y `context/absent.json` los edificios que se retiran.
+
+Con las fuentes, los marcos y el terreno ya preparados, usar las variables de PowerShell de la sección de urbanos. La primera llamada a `detail.mjs` necesita acceso a los WMS. Conservar las teselas de medición en la caché local. Separar los dos recorridos largos para limitar el pico de memoria.
+
+```powershell
+$roads = 1,3,8,9,10,12,13,14,16,17,18,20,21,23,24,26,28,29,30,31,32,33,36,37,38,40,41,45,48,52,53,60,64,66,67,70,72,73,75,78,81,87,92,93,94,95,98,99,100,105,106,107,109,110,116,118,122,124,138,139,140,141,143,152,156,157
+$batch = $roads | Where-Object { $_ -notin 3,70 }
+node trackside/detail.mjs 31 1 87 28 48 18 29 20 52 26 33 36 94 143 3 70
+node compile.mjs --jobs=4 --batch=1 @batch
+node compile.mjs --jobs=1 --batch=1 3 70
+& $py pit/pack.py
+& $py pit/check.py --stage --strict --strict-wheels --tag permanent @roads
+node pit/weekend-audit.mjs --stage --strict --tag=permanent @roads
+& $py release_data.py @roads
+```
+
+Revisar el informe, respaldar los modelos anteriores e instalar con `& $py release_data.py --install @roads`. Ejecutar `node check_web.mjs --apex @roads` y después `node trackside/gallery.mjs` para crear `../.cache/atlas-stage/qa/browser/permanentes.html`. Si se probó todo el catálogo con `--apex` sin selección, usar `node trackside/gallery.mjs --all`.
+
+Tras cambiar un eje hay que regenerar en este orden: `build.mjs`, `frames.mjs`, `context/extract.mjs`, `water/shoreline.mjs` y `water/hydrography.py` si la sede tiene costa, `pit/ways.json` y `compile.mjs`.
 
 ## Grandes premios · atlas-20261213-grand-prix
 

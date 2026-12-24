@@ -26,7 +26,7 @@ export async function fetchFrame(url,side) {
   for(const ms of [170,1000,4000]){
     await wait(ms);
     try {
-      const response=await fetch(url,{headers:{"User-Agent":"OverCut-geographic-catalogue/2.0"},signal:AbortSignal.timeout(60000)});
+      const response=await fetch(url,{headers:{"User-Agent":"geographic-catalogue/2.0"},signal:AbortSignal.timeout(60000)});
       if(!response.ok||!response.headers.get("content-type")?.startsWith("image/")){
         throw Error(response.status+" "+(await response.text()).replace(/\s+/g," ").slice(0,320));
       }
@@ -79,7 +79,7 @@ async function wms(def,base){
     query.search=new URLSearchParams({f:"json",geometryType:"esriGeometryEnvelope",geometry:outer.join(","),
       inSR:"3857",outSR:"3857",outFields:"*",returnGeometry:"true"});
     const response=await fetch(query,{signal:AbortSignal.timeout(30000),
-      headers:{"User-Agent":"OverCut-geographic-catalogue/2.0"}});
+      headers:{"User-Agent":"geographic-catalogue/2.0"}});
     if(!response.ok)throw Error("Unable to verify acquisition: "+response.status);
     const data=await response.json();
     acquisition={...checkBathurst(data.features,outer),coverage:query.toString()};

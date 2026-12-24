@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { hash01, seedFor } from "../rain/seeded";
 import { applyRoadDetail } from "../circuitDetail/road";
 import { applyNatureDetail } from "../circuitDetail/nature";
+import palette from "../../data/balance/atlas-kerbs.json";
 
 function tile(w, h, seed, sample) {
   const pixels = new Uint8ClampedArray(w * h * 4);
@@ -48,11 +49,14 @@ function pavement(seed, dirt) {
   });
 }
 
-const kerbs = seed => tile(128, 256, seed, (u, v, noise) => {
-  const joint = v % 0.5 < 0.01 ? -48 : 0;
+export const kerbStripes = id => (palette.venues[id] || palette.default).stripes;
+
+const kerbs = (seed, stripes) => tile(128, 256, seed, (u, v, noise) => {
+  const stripe = v * stripes.length;
+  const joint = stripe % 1 < 0.02 ? -48 : 0;
   const wear = joint + noise * 26 - groove((u - 0.27) * 5) * 32;
   if (noise < -0.475) return [134, 132, 124];
-  return v < 0.5 ? [228 + wear, 40 + wear, 34 + wear] : [246 + wear, 245 + wear, 238 + wear];
+  return stripes[Math.floor(stripe)].map(tone => tone + wear);
 });
 
 const mesh = seed => tile(128, 128, seed, (u, v) => {
@@ -74,7 +78,7 @@ export function roadMaterials(site) {
   const create = {
     asphalt: () => make({ map: pavement(seed, false) }, "asphalt"),
     dirt: () => make({ map: pavement(seed, true) }, "gravel"),
-    kerb: () => make({ map: kerbs(seed) }, "kerb"),
+    kerb: () => make({ map: kerbs(seed, kerbStripes(site.id)) }, "kerb"),
     shoulder: () => make({ vertexColors: true }, site.kind === "street" ? "runoff" : "gravel"),
     paint: () => make({ vertexColors: true, polygonOffset: true, polygonOffsetUnits: -2, polygonOffsetFactor: -1 }, "paint"),
     concrete: () => make({ vertexColors: true }, "runoff"),

@@ -58,19 +58,26 @@ class Venue:
         d = load(self.path / "frames.json")
         self.frames = np.array(d["frames"])
         self.ribbons = np.array(d["ribbons"]) if "ribbons" in d else self.frames
+        if self.frames.shape[1] < 11:
+            wide = self.site["width"]/2
+            self.frames = np.column_stack((self.frames, np.full(len(self.frames), wide)))
+            self.ribbons = np.column_stack((self.ribbons, np.full(len(self.ribbons), wide)))
+        self.measured = "halves" in self.site
         self.track = LineString(self.frames[:, :2])
         if number==116:
             # The post-2010 subdivision must never leak into an archived layout.
             from periods import oran
             self.context["features"]=oran.features(self)
             self.context["historicSources"]=oran.SOURCES
-        self.width = self.site["width"]
+        # Widest station, for tools that only keep clear of the lane.
+        self.width = 2*max(self.site["halves"]) if self.measured else self.site["width"]
         self.infield = shp.make_valid(Polygon(self.frames[:, :2])) if self.site["closed"] else Polygon()
         if number in (43,74):
             from periods import events
             self.context["features"]=events.features(self)
             self.context["eventSources"]=events.SOURCES[number]
-        self.reserved = self.track.buffer(self.width / 2 + 1.1, quad_segs=3)
+        self.reserved = self.lane(.4 if self.measured else 1.1)
+        self.surveyed = None
         shp.prepare(self.reserved)
         self.x, self.z, self.n, self.step = [d["grid"][k] for k in ("x", "z", "n", "step")]
         self.size = (self.n-1)*self.step
@@ -84,8 +91,30 @@ class Venue:
         k = 1 - e2 * math.sin(self.lat * r)**2
         self.east = 6378137 * r * math.cos(self.lat*r) / math.sqrt(k)
         self.north = 6378137 * r * (1-e2) / (k**1.5)
+        import measured
+        if self.measured and measured.available(number):
+            self.context["features"] = measured.features(self)
         from pointheight import Returns
         self.lidar = Returns(self) if with_returns else None
+
+    def lane(self, extra=0., quad_segs=3):
+        """The paved ribbon grown by extra metres, with the width of each station."""
+        if not self.measured:
+            return self.track.buffer(self.width/2+extra, quad_segs=quad_segs)
+        f = self.ribbons
+        w = (f[:, 10]+extra)[:, None]
+        a, b = f[:, :2]-f[:, 3:5]*w, f[:, :2]+f[:, 3:5]*w
+        cells = shp.polygons(np.stack((a[:-1], a[1:], b[1:], b[:-1]), 1))
+        return shp.union_all(shp.make_valid(cells)).buffer(.02)
+
+    def half_at(self, xz):
+        """Half width of the station nearest to each point."""
+        if not self.measured:
+            return np.full(np.shape(xz)[:-1], self.width/2)
+        if not hasattr(self, "_near"):
+            from scipy.spatial import cKDTree
+            self._near = cKDTree(self.ribbons[:, :2])
+        return self.ribbons[self._near.query(np.asarray(xz)[..., :2])[1], 10]
 
     def verify(self):
         if not np.allclose(self.context["origin"], [self.lon, self.lat], atol=1e-7, rtol=0):

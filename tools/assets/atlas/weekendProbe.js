@@ -28,9 +28,8 @@ THREE.Scene.prototype.add = function(...children) {
   return add.apply(this, children);
 };
 
-window.runWeekend = async id => {
+window.runWeekend = async (id, year=2014, seed="atlas-7.2") => {
   const context = await packContext();
-  const year = 2014, seed = "atlas-7.2";
   const world = seasonWorld(context, year, seed);
   const grid = baseGrid(world);
   const teamId = grid.find(team=>team.id === "ferrari")?.id || grid[0].id;

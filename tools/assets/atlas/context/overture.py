@@ -79,7 +79,7 @@ class Remote(io.RawIOBase):
         for attempt in range(3):
             try:
                 if not self.conn:self.conn=http.client.HTTPSConnection(self.url.hostname,timeout=35)
-                self.conn.request("GET",self.url.path,headers={"Range":f"bytes={begin}-{end-1}","User-Agent":"OverCut/1.0"})
+                self.conn.request("GET",self.url.path,headers={"Range":f"bytes={begin}-{end-1}","User-Agent":"geographic-catalogue/2.0"})
                 r=self.conn.getresponse()
                 if r.status!=206: raise ValueError(f"expected byte range, HTTP {r.status}")
                 buf=r.read()

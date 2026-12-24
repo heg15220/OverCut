@@ -50,7 +50,7 @@ async function acquire(request) {
     try {
       const result = await fetch(url, {
         signal: AbortSignal.timeout(request.size > 200_000_000 ? 420_000 : 120_000),
-        headers: { 'User-Agent': 'OverCut-geographic-catalogue/2.0' },
+        headers: { 'User-Agent': 'geographic-catalogue/2.0' },
       });
       if (!result.ok) {
         await result.body?.cancel();

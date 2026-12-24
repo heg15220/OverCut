@@ -79,7 +79,7 @@ def export_url(product, bbox, ids):
 
 
 def download(url, target):
-    request = Request(url, headers={"User-Agent":"OverCut-geographic-catalogue/2.0"})
+    request = Request(url, headers={"User-Agent":"geographic-catalogue/2.0"})
     for retry in range(3):
         try:
             with urlopen(request, timeout=100) as response, target.open("wb") as stream:

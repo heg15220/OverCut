@@ -73,6 +73,7 @@ import { boxQueue, circuitIdOf, pitLaneFor, previewPit, scTrainSpacingSec } from
 import { expectedStationary, planStop } from "./sim/pitStop";
 import { TACTICS_ENERGY, battleAssistModeOf, ersEndgameModeOf, fuelReserveKgOf, fuelSpecOf, fuelSpendMixOf } from "./energy";
 import strategyBalance from "../data/balance/race-strategy.json";
+import { simulateWindow, trafficAllowance, validSequence } from "./strategyWindow";
 import {
   RELIABILITY as REL, calibrationFor, contactOutcome, debrisLapsOf, failureDetailOf, debrisPunctureChanceOf, floorDamageChancesOf, floorLossOf, leavesDebris, pickGroup, raceHazards, turnOnePlan,
   wetRiskOf,
@@ -410,7 +411,7 @@ export const plannedStopsFor = ({ compounds, count, year, era, laps, baseLap, pr
 export const wearFactorFor = (profile) => clamp(0.75 + (profile.aero ?? 0.6) * 0.35 + ((profile.attrition ?? 1) - 1) * 0.4, 0.6, 1.35);
 
 /** The best plan for a dry race, plus its cost so alternatives can be compared. */
-export const suggestPlan = ({ year, era, laps, baseLap, profile, crew = 60, firstCompound = null, laneLoss = null, wearScale = 1, stopScale = 1, fuel = null, trackWear = 1 }) => {
+const rankPlans = ({ year, era, laps, baseLap, profile, crew = 60, firstCompound = null, laneLoss = null, wearScale = 1, stopScale = 1, fuel = null, trackWear = 1 }) => {
   // WX-2: `trackWear`, the asphalt's mean factor on the wear over the race (meanTrackWearOf), as the race charges it.
   const wearFactor = wearFactorFor(profile) * wearScale * trackWear;
   const rules = rulesFor(era ?? year);
@@ -426,15 +427,21 @@ export const suggestPlan = ({ year, era, laps, baseLap, profile, crew = 60, firs
       seen.add(key);
       return true;
     })
-    .map((plan) => ({ plan, cost: planCost({ plan, laps, year, era, baseLap, wearFactor, crew, laneLoss, stopScale, fuel }) }))
+    .map((plan) => ({ plan, cost: planCost({ plan, laps, year, era, baseLap, wearFactor, crew, laneLoss, stopScale, fuel }) + plan.stops.length * trafficAllowance(profile) }))
     .sort((a, b) => a.cost - b.cost);
-  if (!ranked[0] && firstCompound) return suggestPlan({ year, era, laps, baseLap, profile, crew, laneLoss, wearScale, stopScale, fuel, trackWear });
+  return ranked;
+};
+
+export const suggestPlan = (options) => {
+  const { era, year, firstCompound } = options;
+  const ranked = rankPlans(options);
+  if (!ranked[0] && firstCompound) return suggestPlan({ ...options, firstCompound: null });
   return ranked[0] ? { ...ranked[0].plan, cost: ranked[0].cost } : { stops: [], compounds: [compoundsFor(era ?? year)[0]], cost: 0 };
 };
 
 /** The cost of any plan the player builds, for the "+4.2 s against the best" read-out. */
 export const evaluatePlan = ({ plan, year, era, laps, baseLap, profile, crew, laneLoss = null, wearScale = 1, stopScale = 1, fuel = null, trackWear = 1 }) =>
-  planCost({ plan, laps, year, era, baseLap, wearFactor: wearFactorFor(profile) * wearScale * trackWear, crew, laneLoss, stopScale, fuel });
+  planCost({ plan, laps, year, era, baseLap, wearFactor: wearFactorFor(profile) * wearScale * trackWear, crew, laneLoss, stopScale, fuel }) + plan.stops.length * trafficAllowance(profile);
 
 /**
  * WP11 (SIM-FISICA §5; RF-SIM-13, SRS 6.1 guided anchor): the real stops of this Grand Prix
@@ -716,7 +723,7 @@ const PASS = simBalance.duel;
 
 /** Share of the tyre's life used, 0..1+ (past 1 the tyre is on the cliff). Takes a year or an era. */
 export const tyreLifeUsed = (car, eraOrYear) => {
-  if (isWetTyre(car.compound)) return clamp(car.tyreAge / BALANCE.tyres.wetLifeLaps, 0, 1.2);
+  if (isWetTyre(car.compound)) return clamp((car.tyreWear ?? car.tyreAge) / BALANCE.tyres.wetLifeLaps, 0, 1.2);
   const spec = tyreSpec(car.compound, eraOrYear);
   return car.tyreWear / spec.life;
 };
@@ -871,7 +878,7 @@ export const createRace = ({
         isUser: Boolean(entrant.isUser),
         // RF-CMD-01: the player's cars bring their engineer (driver-attributes.json effects.engineer): the parts on auto
         // are run by rivalCalls' rules until the pit wall gives an order in them.
-        auto: entrant.isUser ? { ...ENGINEER.default } : null,
+        auto: entrant.isUser ? { ...ENGINEER.default, ...(MODE_KEYS.includes(plans[id]?.mode) ? { pace: false } : {}) } : null,
         grid: index + 1,
         pace: paceFor(entrant),
         // A driver happy with the car drives it more cleanly: setup confidence feeds consistency.
@@ -897,7 +904,7 @@ export const createRace = ({
         battery: hasEnergy ? 100 : null,
         ersMode: hasEnergy ? "balanced" : null,
         overtakeActive: false,
-        mode: "normal",
+        mode: entrant.isUser && MODE_KEYS.includes(plans[id]?.mode) ? plans[id].mode : "normal",
         time: index * START_SPACING,
         lastLap: null,
         bestLap: null,
@@ -968,7 +975,7 @@ export const createRace = ({
       circuit: race.circuit || null, lengthKm: race.lengthKm || circuit.km || null,
       ...(race.atlasId || race.customPath || race.personalized ? Object.fromEntries([
         "date", "sessions", "circuitId", "packCircuitId", "grandPrixId", "layoutId", "layoutYear",
-        "customPath", "atlasId", "atlasRevision", "atlasWidth", "atlasPath", "atlasElevationCm", "atlasPit",
+        "customPath", "atlasId", "atlasRevision", "atlasWidth", "atlasHalves", "atlasPath", "atlasElevationCm", "atlasPit",
       ].filter(key => race[key] != null).map(key => [key, race[key]])) : {}),
     },
     pitLane,
@@ -1122,11 +1129,11 @@ const normalisePlan = (plan, laps, eraOrRules) => {
   const rules = eraOrRules && eraOrRules.tyres ? eraOrRules : rulesFor(eraOrRules);
   const compounds = rules.tyres.compounds;
   const stops = (plan?.stops || []).filter((lap) => lap > 0 && lap < laps).sort((a, b) => a - b);
-  const sequence = (plan?.compounds || []).filter((compound) => compounds.includes(compound));
+  const sequence = (plan?.compounds || []).filter((compound, i) => compounds.includes(compound) || (i > 0 && plan.weatherPlan && isWetTyre(compound)));
   while (sequence.length < stops.length + 1) sequence.push(sequence[sequence.length - 1] || compounds[0]);
   // No tyre changes in the race (2005): every stop is a fuel stop on the starting set.
-  if (!rules.tyres.changesInRace) sequence.fill(sequence[0] || compounds[0]);
-  return { stops, compounds: sequence.slice(0, stops.length + 1) };
+  if (!rules.tyres.changesInRace && !plan?.weatherPlan) sequence.fill(sequence[0] || compounds[0]);
+  return { stops, compounds: sequence.slice(0, stops.length + 1), ...(plan?.weatherPlan ? { weatherPlan: true } : {}) };
 };
 
 /**
@@ -1620,8 +1627,7 @@ export const beginLapWorld = (state, lap) => {
 
   // Rubber goes down through a dry race and the track quickens; water washes it off (race-weather.json rubber).
   const h = weather.water ? weather.water[Math.min(lap, state.laps)] ?? 0 : depthOfWetness(wetness);
-  state.evolution =
-    h > WB.grip.dryBelowMm ? Math.max(Math.min(0, state.evolution || 0), (state.evolution || 0) - WB.rubber.washPerMm * h) : rubberAfterDryLap(state.evolution, state.laps);
+  state.evolution = nextRubber(state.evolution, h, state.laps);
 
   if (weatherClass(previousWetness) !== climate && lap > 1) {
     pushEvent(state, { type: wetness > previousWetness ? "rain" : "drying", wetness }, lap);
@@ -1659,6 +1665,8 @@ export const abrasionLevelOf = (circuitId, year = null, a = TRACK_TYRES.abrasion
  * of the distance (at least ten laps) - from `evolution`.
  */
 export const rubberAfterDryLap = (evolution, laps) => Math.min(1, (evolution || 0) + 1 / Math.max(10, laps * 0.55));
+const nextRubber = (value, h, laps) => h > WB.grip.dryBelowMm
+  ? Math.max(Math.min(0, value || 0), (value || 0) - WB.rubber.washPerMm * h) : rubberAfterDryLap(value, laps);
 
 /** Pure: the afternoon's drift of the dry track temperature over the race on lap `lap` of `laps` (beginLapWorld). */
 export const trackDriftAt = (lap, laps) => Math.sin((lap / laps) * Math.PI) * 3 - (lap / laps) * 2;
@@ -1768,9 +1776,8 @@ export const lapBudget = (state, car, { lap = state.lap, wetness, sc = state.saf
   const wearRate =
     car.wearFactor * mode.wear * (1 + heat.cost.wear + dirty * THERMAL.dirtyWear + Math.max(0, -wing) * THERMAL.negativeWingWear) * (wetTyre ? 1 + (trackTemp - THERMAL.trackRefC) * THERMAL.trackWearPerC : asphalt.factor) * (1 + grain.wear);
   car.tyreWear += wearRate * (sc ? THERMAL.scWear : 1);
-  const tyre = isWetTyre(car.compound)
-    ? tyreTime({ compound: car.compound, age: car.tyreAge, wetness, era: rules, baseLap })
-    : tyreTime({ compound: car.compound, age: car.tyreWear, wetness, era: rules, wearFactor: 1, baseLap });
+  // Effective age, including heat and driving style, for both rain tyres and slicks.
+  const tyre = tyreTime({ compound: car.compound, age: car.tyreWear, wetness, era: rules, wearFactor: 1, baseLap });
 
   // Fuel weight: in the refuelling years the stint's load, otherwise the race's
   // load measured against the half-tank the reference lap was run on.
@@ -2108,6 +2115,7 @@ export const applyPitStop = (state, car, decision, stop, { lap = state.lap, queu
   else fitStopSetup(state, car, decision, stop, lap, rules);
   if (tyresChanged && !car.compoundsUsed.includes(decision.compound)) car.compoundsUsed.push(decision.compound);
   car.stops += 1;
+  if (car.waitingForRain) delete car.waitingForRain;
   if (decision.call) pushEvent(state, { type: "call", carId: car.id, call: decision.call }, lap);
   if (!booking) car.pitRequest = null;
   pushEvent(state, {
@@ -2815,11 +2823,11 @@ const SC_STOP = strategyBalance.scStop;
  * this one), compounds (one per stint to the flag) }`; the two-compound rule still owed is kept. Pure; null on a wet tyre,
  * in a refuelling era or where tyres are not changed.
  */
-export const replanFrom = (state, car, { lap = state.lap, rules = stateRules(state) } = {}) => {
+export const replanFrom = (state, car, { lap = state.lap, rules = stateRules(state), paceWear = 1 } = {}) => {
   const remaining = state.laps - lap;
   if (remaining < 2 || rules.refuelling || !rules.tyres.changesInRace || isWetTyre(car.compound)) return null;
-  const wf = stintWearOf(state, car);
-  const green = pitLaneLoss(state) + stationaryTime({ era: rules, crew: car.crew });
+  const wf = stintWearOf(state, car) * paceWear;
+  const green = pitLaneLoss(state) + stationaryTime({ era: rules, crew: car.crew }) + trafficAllowance(state.race.profile);
   const options = rules.tyres.compounds;
   const minLen = BALANCE.strategy.minStintLaps;
   const maxLeft = Math.max(0, Math.min(3, rules.strategy.maxStops - (car.stint ?? 0)));
@@ -2837,6 +2845,9 @@ export const replanFrom = (state, car, { lap = state.lap, rules = stateRules(sta
     if (over > 0) cost += over * BALANCE.strategy.overLifePenalty;
     return cost;
   };
+  // Many compound sequences share the same fresh stint.
+  const costs = Object.fromEntries(options.map((compound) => [compound,
+    Array.from({ length: remaining + 1 }, (_, n) => tyre(compound, n, 0))]));
   const best = (first, firstAge, firstMin) => {
     let out = null;
     for (let stops = 0; stops <= maxLeft; stops += 1) {
@@ -2857,7 +2868,7 @@ export const replanFrom = (state, car, { lap = state.lap, rules = stateRules(sta
         for (let k = 1; k < n; k += 1) {
           for (let L = firstMin + k * minLen; L <= remaining; L += 1) {
             for (let l = minLen; l <= L - firstMin - (k - 1) * minLen; l += 1) {
-              const c = bestAt[k - 1][L - l] + tyre(seq[k], l, 0);
+              const c = bestAt[k - 1][L - l] + costs[seq[k]][l];
               if (c < bestAt[k][L]) {
                 bestAt[k][L] = c;
                 from[k][L] = l;
@@ -2931,7 +2942,30 @@ export const scStopGain = (state, car, { lap = state.lap, rules = stateRules(sta
   const loss = preview ? (sc.virtual ? preview.lossVsc : preview.lossSc) : null;
   // previewPit's losses already hold the stationary time (its stopMedian); the fallback adds it.
   const paid = Number.isFinite(loss) ? loss : pitLaneLoss(state, sc) + stationaryTime({ era: rules, crew: car.crew });
-  return { gain: plans.stay.cost - (plans.now.cost + paid), plan: plans.now, stay: plans.stay, paid };
+  // The train bunches up under SC. A cheap lane can still cost several
+  // places that cannot be recovered on a circuit with few passing zones.
+  const places = Math.max(0, (preview?.exitPos ?? car.position) - car.position);
+  const traffic = trafficAllowance(state.race.profile) * (1 + places / strategyBalance.window.trafficLaps);
+  return { gain: plans.stay.cost - (plans.now.cost + paid + traffic), plan: plans.now, stay: plans.stay, paid, traffic };
+};
+
+/** RF-SIM-11/13. Compare both sets until the crossover reverses or the local
+ * forecast ends. Charge the trip back to slicks for a short shower. If both
+ * strategies must pit, only the cost of delaying the change matters. */
+export const weatherStopGain = (state, car, target, { wetness, lap, rules = stateRules(state) }) => {
+  const horizon = Math.min(state.laps - lap, strategyBalance.window.lookAhead);
+  const pit = pitLaneLoss(state, state.safetyCar) + stationaryTime({ era: rules, crew: car.crew });
+  const loss = (compound, age, water) => tyreTime({ compound, age, wetness: water, era: rules, baseLap: state.race.baseLap });
+  const rate = stintWearOf(state, car) * modeEffect(car.mode).wear;
+  let saved = 0;
+  for (let k = 1; k <= horizon; k++) {
+    const water = k === 1 ? wetness : state.weather?.outlook?.[lap + k] ?? wetness;
+    if (k > 1 && tyreForWetness(water) === (isWetTyre(car.compound) ? car.compound : null)) {
+      return saved - pit - (car.plan.stops.some((n) => n >= lap && n < lap + k) ? 0 : pit);
+    }
+    saved += loss(car.compound, car.tyreWear + rate * k, water) - loss(target, rate * k, water);
+  }
+  return saved - (lap + horizon === state.laps ? pit : PIT_CALLS.outLapLossSec);
 };
 
 export const pitDecision = (state, car, wetness, stream, { lap = state.lap, order } = {}) => {
@@ -2964,7 +2998,7 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
   }
 
   // Out of fuel is not a strategy question.
-  if (refuel && car.fuel <= 0) {
+  if (refuel && car.fuel <= 0 && !(car.plan.weatherPlan && car.plan.stops.includes(lap))) {
     return { compound: isWetTyre(car.compound) ? car.compound : nextPlannedCompound(car, rules), planned: true, fuel: fuelToNextStop(car, lap, state.laps) };
   }
 
@@ -2974,14 +3008,13 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
   const wanted = tyreForWetness(wetness + (car.isUser ? 0 : gamble * 0.06));
   if (!car.isUser) {
     const reactsNow = stream.chance(clamp(0.45 + car.strategist / 160 + gamble * 0.2, 0.3, 0.98));
-    if (wanted && wanted !== car.compound && reactsNow) {
-      // Do not change inter for full wets for a passing shower.
-      if (!(car.compound === "inter" && wanted === "wet" && wetness < 0.72)) {
-        return { compound: wanted, planned: false, fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
+    if (wanted !== (isWetTyre(car.compound) ? car.compound : null)) {
+      const target = wanted || dryCompoundFor(remaining, rules, stintWearOf(state, car));
+      if (reactsNow && weatherStopGain(state, car, target, { wetness, lap, rules }) > 0) {
+        return { compound: target, planned: car.plan.stops.includes(lap), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
       }
-    }
-    if (!wanted && isWetTyre(car.compound) && wetness < 0.16 + gamble * 0.08 && reactsNow) {
-      return { compound: dryCompoundFor(remaining, rules, stintWearOf(state, car)), planned: false, fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
+      // Do not spend a speculative stop on another slick during a shower.
+      if (wanted) return null;
     }
     if (isWetTyre(car.compound)) return null;
     // RF-SIM-09: a broken front wing costing more than contact.repairAbove s a lap is changed.
@@ -2992,13 +3025,16 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
     if (car.issue > 1.4 && remaining > 6 && stream.chance(0.35)) {
       return { ...unplannedStop(car, lap, nextPlannedCompound(car, rules)), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0, repair: true };
     }
+  } else if (car.plan.weatherPlan && car.plan.stops.includes(lap)) {
+    const compound = car.plan.compounds[car.stint + 1];
+    if (compound) return { compound, planned: true, fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
   } else if (isWetTyre(car.compound) || (wanted && !isWetTyre(car.compound))) {
     // A player on the wrong tyre stays out until they call it.
     if (!car.plan.stops.includes(lap)) return null;
   }
 
-  if (!car.isUser && !isWetTyre(car.compound)) {
-    const call = strategyCall(state, car, stream, { lap, order });
+  if (!car.isUser && !wanted && !isWetTyre(car.compound)) {
+    const call = strategyCall(state, car, stream, { lap, order, wetness });
     if (call) return call;
   }
   // Read after the strategist: an overcut call moves this lap's stop two laps on (WP11: it used to
@@ -3075,51 +3111,103 @@ export const overcutGainOf = (state, car, rival, { rules = stateRules(state), la
   return gain;
 };
 
-export const strategyCall = (state, car, stream, { lap = state.lap, order: given } = {}) => {
+/** Player and AI use the same deterministic projection from the end of the booked lap. */
+export const strategyOutlook = (state, car, opts = {}) => {
+  const rules = stateRules(state);
+  const lap = opts.grid ? 0 : opts.lap ?? state.lap;
+  const earliest = !opts.grid && pitClosedFor(state, car, rules, lap) ? Math.max(lap + 1, opts.earliest ?? 0) : opts.earliest;
+  return simulateWindow(state, car, { ...opts, lap, earliest }, {
+    rules, modes: MODE_KEYS, fitFreshSet, lapBudget, endLapWear, restoreKers, airOf, tyreForWetness, tyreLifeUsed,
+    pitLaneLoss, stationaryTime, replanFrom, overcutGainOf, dryCompoundFor, minStint: BALANCE.strategy.minStintLaps,
+    nextRubber: (value, water, laps) => nextRubber(value, depthOfWetness(water), laps),
+    modeEffect, riskCost: BALANCE.strategy.overLifePenalty,
+    ranked: (paceWear) => rankPlans({ year: state.year, era: rules, laps: state.laps, profile: state.race.profile,
+      baseLap: state.race.baseLap, firstCompound: opts.firstCompound, crew: car.crew, fuel: state.fuelSpec,
+      laneLoss: pitLaneLoss(state), wearScale: (car.wearFactor / wearFactorFor(state.race.profile)) * paceWear, stopScale: state.stopScale, trackWear: state.planWear }),
+  });
+};
+
+// Previous unscheduled stops may have consumed a stint without leaving a stop
+// in the plan. Index compounds by stint, and stops by absolute race lap.
+const replaceFuture = (car, lap, plan) => {
+  car.plan = {
+    stops: [...car.plan.stops.filter((n) => n < lap), ...plan.stops],
+    compounds: [...car.plan.compounds.slice(0, car.stint), ...plan.compounds],
+    ...(plan.compounds.some(isWetTyre) ? { weatherPlan: true } : {}),
+  };
+};
+
+export const setStrategy = (state, id, plan) => {
+  const i = state.cars.findIndex((c) => c.id === id);
+  const car = state.cars[i];
+  const sim = state._sim;
+  if (!car?.isUser || car.status !== "running" || state.finished || car.pitRequest || sim?.inPit[i] || sim?.pitCall[i]) return state;
+  const lap = sim ? sim.laps[i] + 1 : state.lap + 1;
+  const rules = stateRules(state);
+  const mandatory = state.sprint || state.weather.wetness.slice(0, lap + 1).some((n) => n >= 0.2) ? 0 : rules.tyres.mandatoryDryCompounds;
+  if (!validSequence(plan, rules, lap, state.laps, car.compound, car.compoundsUsed, mandatory)) return state;
+  const first = plan.stops[0] ?? state.laps;
+  if (rules.refuelling && first > lap + car.fuel - (sim ? 0 : 1)) return state;
+  if (first === lap && (pitClosedFor(state, car, rules, lap) || state.safetyCar?.wetStart && state.wetStart?.mandatory)) return state;
+  replaceFuture(car, lap, plan);
+  // A late order is still consumed at pit entry after the approach was sampled.
+  if (first === lap && sim?.pitCallOf[i]?.lap === lap) requestPit(state, id, plan.compounds[1]);
+  return state;
+};
+
+export const strategyCall = (state, car, stream, { lap = state.lap, wetness } = {}) => {
   const remaining = state.laps - lap;
   const rules = stateRules(state);
-  if (rules.refuelling || state.safetyCar || !rules.tyres.changesInRace) return null;
-  const life = tyreLifeUsed(car, rules);
+  if (car.isUser || state.safetyCar || !rules.tyres.changesInRace) return null;
   const sees = (chance) => stream.chance(clamp(chance * (0.5 + car.strategist / 100), 0, 0.95));
-  const order = given || runningOrder(state).filter((other) => other.status === "running");
-  const index = order.findIndex((other) => other.id === car.id);
-  const ahead = order[index - 1];
-  const behind = order[index + 1];
   const nextStop = car.plan.stops.find((stop) => stop >= lap);
   const lane = pitLaneLoss(state) + stationaryTime({ era: rules, crew: car.crew });
-
-  // Overcut: the car ahead has just stopped, we are in clean air on good tyres.
-  if (nextStop === lap && ahead && ahead.lastPitLap >= lap - 1 && remaining > 8 && !isWetTyre(ahead.compound) && overcutGainOf(state, car, ahead, { rules }) > PIT_CALLS.overcutMarginSec && sees(PIT_CALLS.overcutSeeChance)) {
-    car.plan = { ...car.plan, stops: car.plan.stops.map((stop) => (stop === lap ? lap + 2 : stop)) };
-    pushEvent(state, { type: "call", carId: car.id, call: "overcut" }, lap);
-    return null;
-  }
-  if (!nextStop || remaining <= 6) {
-    // Fastest lap: a point for it (2019-2024: inside the top ten), in an era where cars stop for tyres.
+  if (!rules.refuelling && (!nextStop || remaining <= 6)) {
     const point = rules.points.fastestLap;
     const window = BALANCE.strategy.fastestLapStopWindow;
     if (point.point > 0 && rules.strategy.maxStops > 0 && remaining <= window && remaining >= 1 && car.position <= 10 && !car.flapStop && car.gapBehind !== null && car.gapBehind > lane + 4 && sees(0.7)) {
       car.flapStop = true;
       return { compound: rules.tyres.compounds[0], planned: false, fuel: 0, call: "fastest" };
     }
+  }
+  const cfg = strategyBalance.window;
+  const due = (nextStop ?? Infinity) - lap;
+  const worn = tyreLifeUsed(car, rules) >= BALANCE.strategy.maxLifeShare;
+  if (lap - car.lastPitLap < BALANCE.strategy.minStintLaps || remaining < BALANCE.strategy.minStintLaps) return null;
+  const forecast = state.weather?.outlook;
+  if (nextStop && due <= cfg.lookAhead && !rules.refuelling && !worn && forecast) {
+    // Bridge a short gap to sustained rain when a second stop would cost more.
+    const rainLap = forecast.slice(lap + 2, lap + cfg.lookAhead + 2)
+      .findIndex((water, i) => tyreForWetness(water) && tyreForWetness(forecast[lap + i + 3] ?? 0));
+    if (rainLap >= 0) {
+      if (due === 0 && !car.waitingForRain && lap + rainLap + 2 < state.laps &&
+        (car.tyreWear + (rainLap + 2) * stintWearOf(state, car) * modeEffect(car.mode).wear) <= tyreSpec(car.compound, rules).life) {
+        const to = lap + rainLap + 2;
+        if (car.plan.stops.every((stop) => stop <= lap || stop > to)) {
+          car.plan = { ...car.plan, stops: car.plan.stops.map((n) => n === lap ? to : n) };
+          car.waitingForRain = true;
+          pushEvent(state, { type: "call", carId: car.id, call: "weather", stop: to }, lap);
+        }
+      }
+      return null;
+    }
+  }
+  if (due > cfg.lookAhead && (!worn || lap % cfg.recheckLaps)) return null;
+  if (car.replanAfter > lap && due > 0 && !worn) return null;
+  const view = strategyOutlook(state, car, { ai: true, lap, wetness });
+  const pick = view.best;
+  const threshold = cfg.marginSec + cfg.skillMarginSec * (1 - (car.strategist ?? 50) / 100);
+  if (!pick || pick.current || (view.valid && pick.atRisk >= view.reference.atRisk && pick.gain < threshold)) return null;
+  const stop = pick.plan.stops[0];
+  if (stop > nextStop && car.extendedStint === car.stint) return null;
+  if (stop > nextStop) car.extendedStint = car.stint;
+  car.replanAfter = lap + cfg.recheckLaps;
+  replaceFuture(car, lap, pick.plan);
+  if (stop !== lap) {
+    pushEvent(state, { type: "call", carId: car.id, call: pick.reason, stop, delta: pick.delta }, lap);
     return null;
   }
-  const due = nextStop - lap;
-  // Cover: the car behind has stopped and could jump us.
-  if (behind && behind.lastPitLap >= lap - 1 && car.lastPitLap < lap - 4 && car.gapBehind !== null && car.gapBehind < lane * 0.85 && due <= 5 && life > 0.4 && sees(0.45)) {
-    car.plan = { ...car.plan, stops: car.plan.stops.filter((stop) => stop !== nextStop) };
-    return { compound: nextPlannedCompound(car, rules), planned: true, fuel: 0, call: "cover" };
-  }
-  // Undercut: within reach of the car ahead and due anyway.
-  // RF-SIM-13 (08/12/2026): the fresh set against the car ahead's worn one for the laps it stays out (its plan, at most
-  // undercutLookLaps), less the out-lap, must beat the gap - not a fixed gap and tyre life.
-  const aheadNext = ahead && ahead.plan ? ahead.plan.stops.find((stop) => stop > lap) : undefined;
-  if (ahead && car.gapAhead !== null && due >= 1 && due <= 3 && ahead.lastPitLap < lap - 3 && aheadNext !== undefined && !isWetTyre(ahead.compound)
-    && undercutGainOf(state, car, ahead, { rules, laps: Math.max(1, Math.min(PIT_CALLS.undercutLookLaps, aheadNext - lap)) }) > car.gapAhead + PIT_CALLS.undercutMarginSec && sees(PIT_CALLS.undercutSeeChance)) {
-    car.plan = { ...car.plan, stops: car.plan.stops.filter((stop) => stop !== nextStop) };
-    return { compound: nextPlannedCompound(car, rules), planned: true, fuel: 0, call: "undercut" };
-  }
-  return null;
+  return { compound: pick.plan.compounds[1], planned: true, fuel: rules.refuelling ? fuelToNextStop(car, lap, state.laps) : 0, call: pick.reason };
 };
 
 /** The next set of the plan, or another compound while the two-compound rule is still owed. */

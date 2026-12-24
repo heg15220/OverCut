@@ -23,7 +23,8 @@ import SessionLive from "./SessionLive";
 import { circuitFor } from "../engine/venue";
 import { raceRainChance } from "../engine/weather";
 import LapChart from "./LapChart";
-import { rulesFor, runToFinish, stintLengths } from "../engine/race";
+import { isWetTyre, rulesFor, runToFinish, stintLengths } from "../engine/race";
+import StrategyBoard from "./StrategyBoard";
 import { constructorStandings, driverStandings } from "../engine/standings";
 import { driversOf } from "../engine/world";
 import { useManager } from "./context";
@@ -639,7 +640,7 @@ function Grid() {
   );
 }
 
-function PlanEditor({ driver, color }) {
+function PlanEditor({ driver, color, preview }) {
   const { career, act } = useManager();
   const race = currentRace(career);
   const plan = career.weekend.plans[driver.id] || defaultPlan(career);
@@ -648,8 +649,10 @@ function PlanEditor({ driver, color }) {
   const compounds = rules.tyres.compounds;
   const minStops = rules.strategy.minStops;
   const maxStops = Math.max(1, rules.strategy.maxStops);
-  const delta = useMemo(() => planDelta(career, plan), [career, plan]);
-  const update = (next) => act((c) => setPlan(c, driver.id, next));
+  const delta = useMemo(() => plan.weatherPlan ? null : planDelta(career, plan), [career, plan]);
+  const car = preview?.cars.find((entry) => entry.id === driver.id);
+  const update = (next) => act((c) => setPlan(c, driver.id, { mode: plan.mode, ...next,
+    weatherPlan: next.compounds.some(isWetTyre) || isWetTyre(car?.compound) }));
   // SRS 6.2: what Saturday fixed - the race fuel (first stop) and the top ten's start tyre.
   const locked = parcFermeOf(career, driver.id);
   const fuelLocked = Number.isFinite(locked.fuel) && rules.refuelling;
@@ -662,12 +665,13 @@ function PlanEditor({ driver, color }) {
   };
   const setCompound = (index, compound) => {
     const sequence = plan.compounds.map((value, position) => (position === index ? compound : value));
-    update({ stops: plannedStopsForCareer(career, sequence, plan.stops.length), compounds: sequence });
+    // Changing a compound must not silently shift the forecast rain crossover.
+    update({ stops: plan.weatherPlan ? plan.stops : plannedStopsForCareer(career, sequence, plan.stops.length), compounds: sequence });
   };
   const setStopLap = (index, lap) => {
     const stops = [...plan.stops];
-    stops[index] = lap;
-    update({ ...plan, stops: stops.sort((a, b) => a - b) });
+    stops[index] = Math.max((stops[index - 1] ?? 0) + 1, Math.min(lap, (stops[index + 1] ?? race.laps) - 1));
+    update({ ...plan, stops });
   };
   const stints = stintLengths(plan, race.laps);
   const TYRE_VAR = { soft: "var(--mn-tyre-soft)", medium: "var(--mn-tyre-medium)", hard: "var(--mn-tyre-hard)", inter: "var(--mn-tyre-inter)", wet: "var(--mn-tyre-wet)" };
@@ -680,7 +684,7 @@ function PlanEditor({ driver, color }) {
           {driver.name}
         </strong>
         <Badge tone={delta < 0.5 ? "pos" : delta < 8 ? "neutral" : "warn"} dot>
-          {delta < 0.5 ? t("Plan óptimo", "Optimal plan") : t(`+${delta.toFixed(1)} s frente al óptimo`, `+${delta.toFixed(1)} s vs the best`)}
+          {delta == null ? t("Plan meteorológico", "Weather plan") : delta < 0.5 ? t("Referencia en seco", "Dry baseline") : t(`+${delta.toFixed(1)} s en seco`, `+${delta.toFixed(1)} s in the dry`)}
         </Badge>
       </header>
       <Segmented label={t("Paradas", "Stops")} value={plan.stops.length} onChange={setStops} options={Array.from({ length: maxStops - minStops + 1 }, (_, index) => ({ value: minStops + index, label: `${minStops + index} ${minStops + index === 1 ? t("parada", "stop") : t("paradas", "stops")}` }))} />
@@ -688,7 +692,7 @@ function PlanEditor({ driver, color }) {
         {plan.compounds.map((compound, index) => (
           <div key={`${index}-${compound}`} className="wk-stint" style={{ flex: stints[index] || 1, "--tyre": TYRE_VAR[compound] }}>
             <div className="wk-stint__tyres">
-              {compounds.map((option) => (
+              {(isWetTyre(compound) ? [...compounds, compound] : compounds).map((option) => (
                 <button type="button" key={option} className={option === compound ? "is-active" : ""} onClick={() => setCompound(index, option)} disabled={index === 0 && Boolean(locked.tyre) && option !== locked.tyre} aria-label={COMPOUND[option]()} aria-pressed={option === compound} title={COMPOUND[option]()}>
                   <Tyre compound={option} size={20} />
                 </button>
@@ -713,6 +717,10 @@ function PlanEditor({ driver, color }) {
           ))}
         </div>
       )}
+      {car && <StrategyBoard grid state={preview} car={car} savedMode={plan.mode} fuelLocked={fuelLocked}
+        firstCompound={locked.tyre || (rules.tyres.topTenStartTyres !== "none" && car.grid <= 10 ? car.compound : null)}
+        onApply={(selected, mode) => update({ ...selected, mode, compounds: selected.compounds.map((c, i) =>
+          !i && isWetTyre(c) ? plan.compounds[0] : c) })} />}
       {(fuelLocked || locked.tyre) && (
         <p className="wk-note">
           <IconLock size={14} /> {t("Parque cerrado", "Parc fermé")}:{" "}
@@ -727,6 +735,7 @@ function PlanEditor({ driver, color }) {
 // RF-3D-01/02, RNF-02/04. Start decoding as soon as the grid is known.
 function Strategy({ rules, onStart }) {
   const { career } = useManager();
+  const preview = useMemo(() => createWeekendRace(career), [career]);
   const race = currentRace(career);
   const drivers = driversOf(career.world, career.teamId);
   const color = career.world.teams[career.teamId]?.color;
@@ -796,7 +805,7 @@ function Strategy({ rules, onStart }) {
             <p className="wk-note" key={driver.id}>{driver.name} · {t("Fuera de la parrilla", "Did not qualify")} (P{quali.order.indexOf(driver.id) + 1})</p>
           ))}
           {drivers.filter((driver) => !missed.includes(driver)).map((driver) => (
-            <PlanEditor key={driver.id} driver={driver} color={color} />
+            <PlanEditor key={driver.id} driver={driver} color={color} preview={preview} />
           ))}
           <div className="wk-actions">
             <button type="button" className="mn-btn mn-btn--primary mn-btn--xl" onClick={() => onStart(true)}>

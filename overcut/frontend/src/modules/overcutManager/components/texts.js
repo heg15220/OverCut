@@ -1057,6 +1057,10 @@ export const commentary = (event, names, track) => {
     case "flag":
       return t(`¡Bandera a cuadros! Gana ${a}`, `Chequered flag! ${a} wins`);
     case "call":
+      if (event.call === "weather") return t(`${a} alarga la tanda a la espera de lluvia`, `${a} extends the stint ahead of expected rain`);
+      if (event.call === "traffic") return t(`${a} cambia la ventana para evitar tráfico`, `${a} changes the pit window to avoid traffic`);
+      if (event.call === "clearAir") return t(`${a} busca aire limpio en boxes`, `${a} pits for clean air`);
+      if (event.call === "pace") return t(`${a} ajusta la estrategia por el ritmo de los neumáticos`, `${a} changes strategy on tyre pace`);
       return event.call === "undercut"
         ? t(`Estrategia: ${a} entra antes para intentar el undercut`, `Strategy: ${a} stops early to try the undercut`)
         : event.call === "cover"

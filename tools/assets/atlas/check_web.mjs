@@ -4,6 +4,7 @@
 // node tools/assets/atlas/check_web.mjs --weekend [3 87 105]
 // node tools/assets/atlas/check_web.mjs --weekend --historical yeongam-1 marina-bay-1
 // node tools/assets/atlas/check_web.mjs --grid [3 87 105]
+// node tools/assets/atlas/check_web.mjs --apex [1 31 87] (also save kerb review frames)
 import { chromium } from "playwright-core";
 import { createRequire } from "node:module";
 import { createReadStream, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
@@ -22,15 +23,18 @@ const require = createRequire(join(frontend, "package.json"));
 const webpack = require("webpack");
 const grid = process.argv.includes("--grid");
 const weekend = process.argv.includes("--weekend");
+const season = weekend && process.argv.includes("--2013") ? 2013 : 2014;
+const seed = weekend ? process.argv.find(s=>s.startsWith("--seed="))?.slice(7) : undefined;
+if (seed !== undefined) assert.match(seed,/^[a-zA-Z0-9_-]{1,48}$/);
 const wet = process.argv.includes("--wet");
 const race = weekend || process.argv.includes("--race");
 const output = join(root,"../.cache/atlas-stage/qa",grid?"grid":weekend?"weekend":race?"race":"browser");
 const manifest = JSON.parse(readFileSync(join(manager,"data/atlasModels.json")));
-const historical = weekend && process.argv.includes("--historical");
+const historical = (weekend || grid) && process.argv.includes("--historical");
 const catalogue=JSON.parse(readFileSync(join(manager,"data/manager-assets.json")));
 const legacy = new Map(catalogue.circuits.filter(c=>c.splineId && c.spline && c.file).map(c=>[c.splineId,c]));
 const selection = process.argv.slice(2).filter(s=>!s.startsWith("--")).map(historical ? String : Number);
-const ids = selection.length ? [...new Set(selection)] : race ? [3,87,105] : Object.keys(manifest.models).map(Number).filter(id=>!grid||id!==55);
+const ids = selection.length ? [...new Set(selection)] : historical && grid ? [...legacy.keys()] : race ? [3,87,105] : Object.keys(manifest.models).map(Number).filter(id=>!grid||id!==55);
 if(race || grid) assert.ok(!ids.includes(55),"Open hill climb is available in the viewer only");
 assert.ok(ids.length && ids.every(id=>historical ? legacy.has(id) : manifest.models[id]), "Invalid course selection");
 const compiler = webpack({
@@ -72,11 +76,11 @@ if(race) {
       if (/^[\w.-]+\.wav$/.test(name)) files.set("/manager-assets/sounds/engines/"+name,join(assets,"sounds/engines",name));
     }
   }
-  const year=catalogue.cars.filter(c=>c.season===2014 && c.status==="ok");
+  const year=catalogue.cars.filter(c=>c.season===season && c.status==="ok");
   assert.equal(year.length,11);
   for(const team of year) {
     for(const entry of [...team.lods,team.hero].filter(Boolean)) {
-      assert.match(entry.file,/^cars\/2014\/[\w.-]+\.glb$/);
+      assert.match(entry.file,/^cars\/201[34]\/[\w.-]+\.glb$/);
       assert.equal(statSync(join(assets,entry.file)).size,entry.bytes);
       files.set("/manager-assets/"+entry.file,join(assets,entry.file));
     }
@@ -143,7 +147,7 @@ try {
       results.push(row);
       if (results.length%10===0 || results.length===1) console.log(results.length,"/",ids.length,id);
       if (row.blockers.length || !row.edge.every(x=>x<1)) console.log("Review",row);
-      writeFileSync(join(output,selection.length?"sample.json":"checked.json"),JSON.stringify({hash:manifest.hash,results})+"\n");
+      writeFileSync(join(output,selection.length?"sample.json":historical?"historical.json":"checked.json"),JSON.stringify({hash:historical ? catalogue.hash : manifest.hash,results})+"\n");
     }
     await page.evaluate(()=>window.releaseScene());
     assert.ok(urls.every(path=>counts.get(path)===1),"Unexpected circuit requests");
@@ -153,7 +157,7 @@ try {
     const mode=weekend?"weekend":process.argv.includes("--tv")?"tv":"chase";
     for (const [k,id] of ids.entries()) {
       if(k) await page.reload();
-      const stats=await page.evaluate(([i,m,water])=>m==="weekend"?window.runWeekend(i):window.runRace(i,m,0,water),[id,mode,wet]);
+      const stats=await page.evaluate(([i,m,water,y,s])=>m==="weekend"?window.runWeekend(i,y,s):window.runRace(i,m,0,water),[id,mode,wet,season,seed]);
       assert.deepEqual(failures,[]);
       if (weekend) {
         assert.equal(stats.engine,"worker");
@@ -164,22 +168,33 @@ try {
       }
       assert.equal(stats.cars,weekend ? stats.teams * 2 : 22);
       assert.equal(counts.get(urls[k]),1);
-      const carTypes=new Set([...counts.keys()].map(s=>s.match(/cars\/2014\/(.+?)\./)?.[1]).filter(Boolean));
-      assert.equal(carTypes.size,weekend ? stats.teams : 11,"2014 field incomplete");
+      const carTypes=new Set([...counts.keys()].map(s=>s.match(/cars\/201[34]\/(.+?)\./)?.[1]).filter(Boolean));
+      assert.equal(carTypes.size,weekend ? stats.teams : 11,"Incomplete field for "+season);
       console.log(stats);
-      const file=join(output,id+"-"+mode+(wet?"-wet":""));
+      const file=join(output,id+"-"+mode+(season===2013?"-2013":"")+(wet?"-wet":"")+(seed?"-"+seed:""));
       writeFileSync(file+".json",JSON.stringify({hash:historical ? catalogue.hash : manifest.hash,stats},null,2)+"\n");
       await page.screenshot({path:file+".jpg",quality:90});
+      if (weekend && process.argv.includes("--launch")) {
+        for (const second of [3, 6, 10, 15]) {
+          await page.waitForTimeout((second === 15 ? 5 : second === 10 ? 4 : 3)*1000);
+          await page.screenshot({path:file+"-"+second+".jpg",quality:90});
+        }
+      }
       await page.evaluate(()=>window.releaseScene());
     }
   } else {
-    const inspect=id=>page.evaluate(id=>window.inspectCourse(id),id);
+    const apex = process.argv.includes("--apex");
+    const inspect=id=>page.evaluate(([id,review])=>window.inspectCourse(id,review),[id,apex]);
     const results=[];
     const device = await page.evaluate(()=>window.sceneState());
     console.log("Renderer",device.gpu);
     for(const id of ids) {
       try {
         const row=await inspect(id);
+        if(row.apex){
+          writeFileSync(join(output,id+"-apex.jpg"),Buffer.from(row.apex.split(",")[1],"base64"));
+          delete row.apex;
+        }
         assert.deepEqual(failures,[]);
         row.released = await page.evaluate(()=>window.sceneState());
         delete row.released.gpu;

@@ -1,0 +1,9 @@
+{
+  "note": "RF-3D-03 RNF-07 SRS §7.2. A sparse published axis is a chain of chords of the real road. At these sites it is replaced by the line of least change of curvature inside a band around it. The half width of the band is the sagitta of the 80th percentile vertex spacing on a bend of radiusM, up to maxM. It depends on the source alone, never on a lap time.",
+  "percentile": 0.8,
+  "radiusM": 80,
+  "maxM": 2.5,
+  "stepM": 4,
+  "passes": 6000,
+  "sites": [158, 159, 160, 161]
+}

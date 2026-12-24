@@ -50,15 +50,16 @@ const pits=read(join(here,"pit/ways.json"));
 const infield=read(join(here,"pit/infield.json"));
 const pitDimensions=read(join(manager,"data/balance/atlas-pits.json"));
 const code={
-  survey:files(at(["survey.py","atlasgeo.py","pointheight.py","distance.py","context/district.py","orthos/canopy.py","paddock.py"])),
-  base:files([...at(["glb.mjs","components.mjs","botany.mjs","sprayBake.mjs"]),
+  survey:files(at(["survey.py","atlasgeo.py","measured.py","groundwork.py","pointheight.py","distance.py","context/district.py","orthos/canopy.py","paddock.py","trackside/palms.json"])),
+  base:files([join(atlas,"../../data/balance/atlas-kerbs.json"),...at(["glb.mjs","components.mjs","botany.mjs","sprayBake.mjs"]),
     ...["road.js","roadMaterials.js","roadTerrain.js","surroundingsFlora.js","surroundingsLayout.js"].map(s=>join(atlas,s)),
     join(manager, "data/balance/atlas-grid.json"), join(manager, "data/balance/atlas-verges.json")]),
   blend:files([...at(["aprons.py","architecture.py","blender_mesh.py","earthwork.py","finishes.py",
     "pit/deck.py","pit/registry.py","pit/pack.py","water/surface.py","water/levels.py",
     "reconstruct.py","roadside.py","stands.py","cameras.py","roofsurvey.py","frontage.py","stand_support.py",
-    "pit/front.py"]),
-    ...readdirSync(join(here,"landmarks")).filter(s=>s.endsWith(".py")).sort().map(s=>join(here,"landmarks",s))]),
+    "pit/front.py","measured.py","groundwork.py"]),
+    ...readdirSync(join(here,"landmarks")).filter(s=>s.endsWith(".py")).sort().map(s=>join(here,"landmarks",s)),
+    ...["__init__.py","circuit.py","corridor.py","facades.py","ground.py","kit.py","street.py","tunnel.py","venues.json"].map(s=>join(here,"trackside",s))]),
   check:files(at(["check_master.py"])),
 };
 const landmarks=read(join(here,"landmarks/catalog.json"));
@@ -68,12 +69,21 @@ function fingerprints(site){
   const local=["frames.json","grid.bin","detail.f32","verge.f32","verge.u32"].map(p=>join(dir,p));
   const sources=["ortho/"+id+".jpg","ortho/"+id+".json","context/"+id+".json","stage/data/atlas/"+id+".json"]
     .map(p=>join(cache,"atlas-"+p));
+  if(site.kind==="road"){
+    sources.push(...at(["trackside/permanent.json","trackside/edges.py"]));
+    const edges=join(cache,"atlas-edges",String(id));
+    if(existsSync(join(edges,"index.json"))) {
+      sources.push(join(edges,"index.json"),...read(join(edges,"index.json")).entries.map(t=>join(edges,t.file)));
+    }
+  }
   for (const ext of ["json","jpg","f32"]) sources.push(join(cache,"atlas-distance",id+"."+ext));
   sources.push(join(cache,"atlas-hydro",id+".json"),join(cache,"atlas-skyline",id+".json"));
   for (const ext of ["json","u8"]) {
     const path = join(cache,"atlas-canopy",id+"."+ext);
     if(existsSync(path)) sources.push(path);
   }
+  // Measured street courses: the sheet, its line and the venue's facilities.
+  for (const f of ["fieldwork/line/"+id+".json","fieldwork/"+id+"/sheet.json","fieldwork/"+id+"/ref.json"]) if (existsSync(join(here,f))) sources.push(join(here,f));
   if(id===41) sources.push(...at(["elevation/altimetry/winton.mjs","elevation/altimetry/controls.json"]));
   if(id===3) sources.push(join(here,"venues/lemans.py"));
   if(id===47) sources.push(join(here,"venues/chicago.py"));
@@ -103,10 +113,13 @@ function fingerprints(site){
     id===37?["venues/rudskogen.py"]:[70,94].includes(id)?["venues/nuerburgring.py"]:
     id===98?["venues/montreal.py"]:[5,47,75].includes(id)?["venues/urban.py"]:[]));
   const gp = [];
-  if (goal>=2 && id>=153 && id<=157) {
+  if (goal>=2 && (id>=153 && id<=157 || id===160)) {
     gp.push(files(at(["venues/gp_stands.py","venues/east_pits.py"])));
     if (id===155) gp.push(files(at(["venues/flyer.py"])));
   }
+  const city=join(here,"venues/city"), own="c"+String(id).padStart(3,"0");
+  if ([5,47,82,151,163].includes(id)) gp.push(files([join(city,"waterfront.py")]));
+  if (existsSync(city)) for (const f of readdirSync(city).filter(f=>(f.startsWith(own) || f==="__init__.py")).sort()) gp.push(files([join(city,f)]));
   const blend=digest(foundation,code.blend,extras,detail,...gp,JSON.stringify(pits[id]||null),JSON.stringify(landmarks[id]||[]),
     JSON.stringify([pitDimensions.survey,pitDimensions.apron]));
   const web=digest(blend,code.base);

@@ -29,7 +29,7 @@ def retrieve(url,path):
     path.parent.mkdir(parents=True,exist_ok=True)
     for k in range(4):
         try:
-            request=Request(url,headers={"User-Agent":"OverCut Atlas survey / 2.0"})
+            request=Request(url,headers={"User-Agent":"geographic-catalogue/2.0"})
             with urlopen(request,timeout=60) as response:
                 data=response.read()
                 if not data:
@@ -109,7 +109,7 @@ def block(name,host="usgs-lidar-public.s3.us-west-2.amazonaws.com",prefix=INPUT)
         try:
             if not getattr(pool,"connection",None) or pool.connection.host!=host:
                 pool.connection=http.client.HTTPSConnection(host,timeout=65)
-            pool.connection.request("GET","/"+name,headers={"User-Agent":"OverCut Atlas survey / 2.0"})
+            pool.connection.request("GET","/"+name,headers={"User-Agent":"geographic-catalogue/2.0"})
             r=pool.connection.getresponse()
             data=r.read()
             if r.status!=200 or not data:

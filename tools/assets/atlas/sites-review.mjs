@@ -41,7 +41,7 @@ async function worker() {
       top = Math.floor(index / columns) * size;
     try {
       const r = await fetch(url, {
-        headers: { "User-Agent": "OverCut-geographic-catalogue/1.0" },
+        headers: { "User-Agent": "geographic-catalogue/2.0" },
         signal: AbortSignal.timeout(25000),
       });
       if (!r.ok || !r.headers.get("content-type")?.includes("image"))

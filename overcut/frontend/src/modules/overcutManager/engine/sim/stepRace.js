@@ -74,7 +74,7 @@ import {
 import { byYear, raceBalance } from "../rules";
 import { calibrationFor, damageOf, RELIABILITY } from "../incidents";
 import { circuitFor } from "../venue";
-import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, confirmContact, contactClaim, contactConfirmed, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
+import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, confirmContact, contactClaim, contactConfirmed, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, insideOverlapStep, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
 import { LANE, alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, smoothSetup, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
@@ -3532,6 +3532,7 @@ export const stepOnce = (state) => {
   }
   recordPlaces(sim);
   // SIM-C2 (GS-06): who gives way side by side at the turn-in of a slow corner, from where the cars are now.
+  if (sim.mode === SIM_MODE.RACE) insideOverlapStep(state, mayAttack);
   alongsideStep(sim, ROLE);
   // OVT-0 (OVERTAKE-AI §5.3): the ring of lateral offsets the defender reads with a delay, only with a tactics flag on
   // (none yet: nothing written, no cost, RNF-01).

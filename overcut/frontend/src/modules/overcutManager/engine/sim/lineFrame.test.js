@@ -65,9 +65,14 @@ describe("SIM-C1 GS-07 · positionAt is where the view draws the car (RF-3D-03)"
     const td = trackDataFor(track);
     const n = track.points.length;
     for (let k = 0; k < n; k += 1) {
-      const { offset } = lineAt(track, k / n, 0);
+      const { offset } = lineAt(track, track.distShare[k], 0);
       expect(offset).toBeLessThanOrEqual(td.wr[k] - td.marginM + 1e-6);
       expect(offset).toBeGreaterThanOrEqual(-(td.wl[k] - td.marginM) - 1e-6);
+      const mid = (track.distShare[k] + track.distShare[k + 1]) / 2;
+      const between = lineAt(track, mid, 0).offset;
+      const next = (k + 1) % n;
+      expect(between).toBeLessThanOrEqual((td.wr[k]+td.wr[next])/2 - td.marginM + 1e-6);
+      expect(between).toBeGreaterThanOrEqual(td.marginM - (td.wl[k]+td.wl[next])/2 - 1e-6);
     }
   });
 });

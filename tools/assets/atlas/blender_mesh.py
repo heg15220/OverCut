@@ -32,7 +32,7 @@ def create_material(site,name,roughness,metalness,image,repeat,color):
         tex.extension = "REPEAT" if repeat else "EXTEND"
         tex.location = (-770,410)
         socket = tex.outputs["Color"]
-        if image=="wire.png":
+        if image in ("wire.png","fence.png"):
             tree.links.new(tex.outputs["Alpha"],bs.inputs["Alpha"])
     if color:
         tint = tree.nodes.new("ShaderNodeVertexColor")

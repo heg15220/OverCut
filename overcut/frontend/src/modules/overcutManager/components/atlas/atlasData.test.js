@@ -3,10 +3,10 @@
 import { catalog, loadSite } from "./atlasData";
 import { coverAt } from "../../three/atlas/cover";
 
-test("the 155 real venues load individually and have a continuous 3D profile", async () => {
-  expect(new Set(catalog.map(s => s.id)).size).toBe(157);
+test("the 160 real venues load individually and have a continuous 3D profile", async () => {
+  expect(new Set(catalog.map(s => s.id)).size).toBe(162);
   const real = catalog.filter(s => s.kind !== "fictional");
-  expect(real).toHaveLength(155);
+  expect(real).toHaveLength(160);
   for (const entry of real) {
     const site = await loadSite(entry.id);
     const { points, terrain, closed, heightBase, width, lat, lon, measured } = site;

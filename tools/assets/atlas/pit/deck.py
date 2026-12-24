@@ -116,7 +116,7 @@ class Lane:
         # The top of the original shoulder carries the exact track camber.
         # Let both meet smoothly before introducing the service grade.
         mix = np.where(bridge,1.,ease((dist-edge)/8.))
-        margin = dist-self.site.width/2
+        margin = dist-self.site.half_at(p)
         if self.rated:
             mix += (1-mix)*self.ramp(s)*ease((margin-.8)/4.3)
         level = y + mix*(grade-y)
@@ -201,12 +201,11 @@ class Lane:
         n = self.n*self.side
         q = self.q
         half = self.half
-        limit = self.site.width/2+.11
         left = np.full(len(q),-half)
         for rep in range(3):
             xz = q+n*left[:,None]
             _,dist,_,bridge=self.ground.cross_section(xz)
-            left = np.minimum(half-.004,left+np.where(bridge,0,np.maximum(0,limit-dist)))
+            left = np.minimum(half-.004,left+np.where(bridge,0,np.maximum(0,self.site.half_at(xz)+.11-dist)))
         span = np.maximum(0.,np.minimum(self.s,self.s[-1]-self.s))
         left += (half-left)*(1-ease(span/9.))
         transverse = np.linspace(left,np.full_like(left,half),7,axis=1)

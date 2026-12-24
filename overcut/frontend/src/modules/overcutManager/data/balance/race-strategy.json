@@ -1,6 +1,20 @@
 {
   "$comment": "RNF-07: estrategia de los rivales bajo neutralización (SIM-C5 / GS-09, docs/manager/F1M24-CHINA.md §2.2; RF-SIM-13, RF-SIM-12). Lo lee engine/race.js pitDecision (los dos modos, SRS 4.2) y lo comprueba engine/sim/energyFuel.test.js con el esquema engine/packs/schema/race-strategy.schema.json. La pérdida en boxes en verde y bajo SC/VSC no está aquí: el estratega la lee de engine/sim/pitLane.js previewPit (una sola definición, F1M24-CHINA §1.5) y race-pit.json. V = verificado, S = fuente secundaria, M = medido, NV = inferido.",
   "version": 1,
+  "window": {
+    "$comment": "RF-SIM-03/13. Valores de diseño pendientes de calibración. Proyección local del pelotón y umbral de cambio de plan en verde.",
+    "status": "pending",
+    "lookAhead": 5,
+    "trafficLaps": 4,
+    "trainGapSec": 1.6,
+    "paceCapSec": 2.5,
+    "passCostSec": 0.65,
+    "marginSec": 0.55,
+    "skillMarginSec": 1.2,
+    "recheckLaps": 3,
+    "positionValueSec": 1.8,
+    "passingFloor": 0.20
+  },
   "pitCalls": {
     "$comment": "RF-SIM-13 (petición del usuario del 08/12/2026: inteligencia de undercut/overcut en contextos dinámicos). race.js strategyCall decide el undercut y el overcut con el modelo de ritmo del neumático del estratega (offset + desgaste × edad + precipicio, como planCost) en vez de umbrales fijos: undercut si lo que el juego nuevo gana por vuelta al gastado del de delante durante las vueltas que este sigue fuera (como mucho undercutLookLaps; su parada del plan) menos la vuelta de salida supera el hueco + undercutMarginSec; overcut (el de delante acaba de parar) si su vuelta de salida más lo que su juego nuevo pierde frente al nuestro en overcutLaps supera overcutMarginSec. seeChance: probabilidad base de verlo (× (0,5 + estratega/100), como antes). Antes: hueco < 1,6 s, vida > 0,55 y 0,16 para el undercut; vida < 0,68 y 0,6 para el overcut.",
     "outLapLossSec": 0.4,

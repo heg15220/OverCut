@@ -4,7 +4,7 @@
  "splineId": "nurburgring-3",
  "source": "nurburgring-3.glb",
  "frame": "spline: metros desde la meta en el sentido de carrera; side left/right del sentido de carrera",
- "lengthM": 4550.0,
+ "lengthM": 4546.5,
  "stripeM": 2.05,
  "stripeStatus": "measured",
  "stripe": {
@@ -376,18 +376,18 @@
   },
   {
    "fromM": 4220.0,
-   "toM": 4227.0,
+   "toM": 4229.0,
    "side": "left",
-   "edgeM": 7.24,
+   "edgeM": 7.11,
    "stripeM": null
   }
  ],
  "quality": {
   "rows": 4550,
   "kerbRows": {
-   "left": 257,
+   "left": 261,
    "right": 338
   },
-  "kerbMetres": 956.0
+  "kerbMetres": 958.0
  }
 }

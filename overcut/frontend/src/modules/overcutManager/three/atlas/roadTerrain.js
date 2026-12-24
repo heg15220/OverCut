@@ -7,6 +7,7 @@ import verges from "../../data/balance/atlas-verges.json";
 
 const cache = new WeakMap();
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const halves = site => !!site.halves;
 const smooth = x => x * x * (3 - 2 * x);
 const mix = (a, b, t) => a + (b - a) * t;
 
@@ -15,7 +16,8 @@ export const oval = site => site.kind === "oval" || site.kind === "trioval";
 export function framesFor(site) {
   const { points, closed } = site;
   const n = points.length;
-  const half = site.width / 2;
+  // Measured street courses carry their own half width at every station.
+  const halves = site.halves;
   const at = i => points[closed ? (i + n) % n : clamp(i, 0, n - 1)];
   let distance = 0;
   const frames = points.map(([x, y, z, bank = 0], i) => {
@@ -32,7 +34,7 @@ export function framesFor(site) {
     const turn = Math.atan2(ax * bz - az * bx, ax * bx + az * bz);
     const curvature = 2 * turn / (incoming + outgoing || 1);
     return {
-      x, y, z, distance, curvature, nx: -(az + bz) / divisor, nz: (ax + bx) / divisor,
+      x, y, z, distance, curvature, half: halves ? halves[i] : site.width / 2, nx: -(az + bz) / divisor, nz: (ax + bx) / divisor,
       slope: Math.tan(clamp(bank, -75, 75) * Math.PI / 180),
     };
   });
@@ -64,7 +66,7 @@ export function framesFor(site) {
       if (site.kind === "hill") apron = 2;
       if (site.surface === "dirt") apron = 3.6;
       const limit = side * f.curvature > 0 ? 0.88 / Math.abs(f.curvature) : Infinity;
-      return Math.max(half + 1, Math.min(half + apron, limit));
+      return Math.max(f.half + 1, Math.min(f.half + apron, limit));
     };
     f.left = clearance(-1);
     f.right = clearance(1);
@@ -115,9 +117,9 @@ function resolveClosePasses(site, frames) {
           if (Math.abs(f.y - other.y) > 3 && distance < 4.5) {
             crossings.add(f.y > other.y ? f : other);
           } else if (Math.min(Math.abs(a), Math.abs(b)) > 0.88 * distance) {
-            const limit = Math.max(site.width / 2 + 1, distance / 2 - 0.45);
-            f[sideA] = Math.min(f[sideA], limit);
-            other[sideB] = Math.min(other[sideB], limit);
+            const limit = distance / 2 - 0.45;
+            f[sideA] = Math.min(f[sideA], Math.max(f.half + (halves(site) ? 0.3 : 1), limit));
+            other[sideB] = Math.min(other[sideB], Math.max(other.half + (halves(site) ? 0.3 : 1), limit));
           }
         }
       }
@@ -133,7 +135,7 @@ function resolveClosePasses(site, frames) {
       if (delta > span + 18) continue;
       if (delta <= span) f.bridge = true;
       // A deck has narrow shoulders even when the approach has a gravel trap.
-      const limit = site.width / 2 + 1.2 + 14 * smooth(clamp((delta - span) / 18, 0, 1));
+      const limit = f.half + 1.2 + 14 * smooth(clamp((delta - span) / 18, 0, 1));
       f.left = Math.min(f.left, limit);
       f.right = Math.min(f.right, limit);
     }
@@ -141,7 +143,7 @@ function resolveClosePasses(site, frames) {
 }
 
 export const roadElevation = (site, frame, offset) =>
-  frame.y + clamp(offset, -site.width / 2 - 0.8, site.width / 2 + 0.8) * frame.slope;
+  frame.y + clamp(offset, -(frame.half ?? site.width / 2) - 0.8, (frame.half ?? site.width / 2) + 0.8) * frame.slope;
 
 function gridAt(grid, x, z) {
   const { n, heights, step } = grid;
@@ -199,7 +201,7 @@ function grade(site, frames) {
         if (margin >= blend) continue;
         const index = j * n + k;
         const bank = Math.abs(mix(a.slope, b.slope, t));
-        const floor = mix(a.y, b.y, t) - bank * (site.width / 2 + 0.8) - 0.33;
+        const floor = mix(a.y, b.y, t) - bank * (Math.max(a.half, b.half) + 0.8) - 0.33;
         const terrain = grid.heights[index];
         const target = mix(floor, terrain, smooth(Math.max(0, margin / blend)));
         clearance[index] = Math.min(clearance[index], target);

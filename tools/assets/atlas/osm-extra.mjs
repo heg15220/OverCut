@@ -11,7 +11,7 @@ import { join } from "node:path";
 const folder = fileURLToPath(new URL("../.cache/atlas/osm-extra/", import.meta.url));
 const sites = JSON.parse(await readFile(new URL("sites.json", import.meta.url)));
 const endpoint = "https://overpass-api.de/api/interpreter";
-const agent = "OverCut-Atlas/1.0 (offline circuit geometry; https://github.com/heg15220/OverCut)";
+const agent = "geographic-catalogue/2.0";
 
 const selections = [
   ["2018-06-01T00:00:00Z", [84, 114, 130, 136, 145]],

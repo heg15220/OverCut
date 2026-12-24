@@ -5,7 +5,19 @@ import struct
 import tempfile
 import unittest
 
-from release_data import check_compressed_images
+from release_data import check_compressed_images, check_sign_rows
+
+
+class SignRowsTest(unittest.TestCase):
+    def test_texture_origin_is_at_the_top_of_the_sheet(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"panel.uv"
+            for bottom, top in ((.49,.01), (.99,.51)):
+                path.write_bytes(struct.pack("<8f",1,bottom,1,top,0,top,0,bottom))
+                check_sign_rows(path,4)
+                path.write_bytes(struct.pack("<8f",1,1-bottom,1,1-top,0,1-top,0,1-bottom))
+                with self.assertRaisesRegex(ValueError,"inverted"):
+                    check_sign_rows(path,4)
 
 
 class CompressedImagesTest(unittest.TestCase):

@@ -233,6 +233,12 @@
     "url": "https://geoservices.ign.fr/bdortho",
     "terms": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
   },
+  "PNOA 2010 Valencia": {
+    "credit": "PNOA 2010 CC BY 4.0 scne.es, IGN / CNIG y Generalitat Valenciana. Recorte y reproyección del puerto.",
+    "license": "CC BY 4.0",
+    "url": "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&REQUEST=GetCapabilities",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
   "PNOA MA CC BY 4.0 ign.es": {
     "credit": "PNOA MA CC BY 4.0 scne.es, IGN / CNIG",
     "license": "CC BY 4.0",

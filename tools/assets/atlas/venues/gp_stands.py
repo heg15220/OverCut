@@ -10,6 +10,7 @@ PLANS = {
     155: (((-200,128),),-23,22,4,10,2,"#c03e51"),
     156: (((-290,106),),26,20,4,10,2,"#c85b31"),
     157: (((-191,213),),25,25,4,10,2,"#813351"),
+    160: (((-190,106),),-23,30,4,10,3,"#b3202c"),
 }
 # Area + (u,v) centroid identify the audited Overture features. The smaller
 # returns in Baku and Singapore overlap the racing pit corridor during events.
@@ -19,6 +20,7 @@ REPLACE = {
     155: ((7999.74,-30.2,-35.4),(260.64,153.4,-19.7)),
     156: ((14396.99,-91.5,53.5),),
     157: ((12165.10,9.,42.1),),
+    160: ((447.82,-140.84,-43.14),(325.84,-131.44,-33.14),(196.04,-78.7,-39.36),(11085.55,-49.02,-41.66)),
 }
 
 
@@ -96,7 +98,8 @@ def build(site,layer,stats,stands):
     stats["buildings"] += len(spans)
     stats["garages"] += len(spans)
     stats["gpPits"] = dict(
-        sources=load(HERE/f"context/stands/{site.id}.json")["metadata"]["references"],
+        sources=["https://en.wikipedia.org/wiki/Las_Vegas_Grand_Prix"] if site.id==160 else
+            load(HERE/f"context/stands/{site.id}.json")["metadata"]["references"],
         frontM=sum(b-a for a,b in spans),modules=first-1,
         registration=site.site["revision"],trackAxisM=round(track,3),pitAxisM=round(pit,3),
         triangles=sum(len(batch.tris)//3 for batch in materials.values()),

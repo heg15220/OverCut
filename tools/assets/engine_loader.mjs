@@ -30,7 +30,11 @@ registerHooks({
       return { format: "module", source: `export default ${readFileSync(new URL(url), "utf8")};`, shortCircuit: true };
     }
     // Los .js del motor son ESM aunque el package.json de CRA no lo diga (evita reparsear y el aviso).
-    if (url.startsWith("file:") && url.includes(ENGINE) && url.endsWith(".js")) return next(url, { ...context, format: "module" });
+    // Salvo los que comparte el entrenamiento con `module.exports` (marketFeatures.js): Node expone sus nombres como CommonJS.
+    if (url.startsWith("file:") && url.includes(ENGINE) && url.endsWith(".js")) {
+      const shared = /^module\.exports\s*=/m.test(readFileSync(new URL(url), "utf8"));
+      return next(url, { ...context, format: shared ? "commonjs" : "module" });
+    }
     return next(url, context);
   },
 });

@@ -89,7 +89,9 @@ float ocRoadLift = ocRoadProfile.y;
   // The two polished tyre paths wander inside a wider rubbered-in corridor.
   float ocRoadOffset = abs(ocRoadLat + 0.26 * ocRoadMottle);
   float ocRoadBand = abs(ocRoadOffset - ${DETAIL.rubber.halfTrackM});
-  float ocRoadTrail = 1.0 - smoothstep(0.0, ${DETAIL.rubber.bandWidthM} + fwidth(ocRoadOffset), ocRoadBand);
+  float ocRoadFootprint = fwidth(ocRoadOffset);
+  float ocRoadTrail = (1.0 - smoothstep(0.0, ${DETAIL.rubber.bandWidthM} + ocRoadFootprint, ocRoadBand))
+    * (${DETAIL.rubber.bandWidthM} / (${DETAIL.rubber.bandWidthM} + ocRoadFootprint));
   float ocRoadLine = 1.0 - smoothstep(0.0, ${DETAIL.rubber.spreadM}, ocRoadOffset);
   float ocRoadRubber = ocRoadCoverage * (0.65 * ocRoadLine + 0.35 * ocRoadTrail) * (0.75 + 0.5 * ocRoadWear);
   ocRoadTone -= ${DETAIL.rubber.deposit} * ocRoadRubber;
@@ -128,6 +130,28 @@ float ocRoadLift = ocRoadProfile.y;
     ocRoadTone -= 0.64 * ocRoadLoose * ocRoadMarbles;
   #endif
 #endif
+#ifdef OC_ROAD_ASPHALT
+  // Keep the baked lighting, white grid paint and coloured markings. Relieve
+  // chroma noise and oversized gravel in legacy diffuse maps on tarmac only.
+  float ocLuma = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  float ocChroma = length(diffuseColor.rgb - vec3(ocLuma));
+  float ocBinder = ocRoadWeight * (1.0 - smoothstep(0.22, 0.43, ocLuma))
+    * (1.0 - smoothstep(0.045, 0.13, ocChroma)) * smoothstep(0.008, 0.044, ocLuma);
+  vec3 ocNeutral = vec3(0.98, 0.995, 1.0) * (ocLuma * 0.72 + 0.032);
+  diffuseColor.rgb = mix(diffuseColor.rgb, ocNeutral, 0.66 * ocBinder);
+  #ifndef OC_ROAD_LIGHT
+    // An intermediate aggregate between individual pores and repaired
+    // patches. Reuse the mip chain at grazing angles and in chase views.
+    float ocPixelM = length(fwidth(ocRoadXZ));
+    float ocResolved = 1.0 - smoothstep(0.025, 0.19, ocPixelM);
+    vec4 ocChip = texture2D(ocRoadGrain, mat2(0.6, -0.8, 0.8, 0.6) * ocRoadXZ / 3.17);
+    float ocExposed = (ocChip.b - 0.5) * ocResolved;
+    float ocPatch = smoothstep(0.27, 0.72, ocRoadWear) - 0.5;
+    ocRoadTone += ocBinder * (0.25 * ocExposed + 0.095 * ocPatch);
+    ocRoadRough += ocBinder * (0.08 * ocPatch - 0.12 * ocExposed);
+    ocRoadStone.rg = mix(ocRoadStone.rg, ocChip.rg, 0.32 * ocBinder * ocResolved);
+  #endif
+#endif
 #ifdef OC_ROAD_PAINT
   // Scuff the high spots of the painted ridges, keeping their original stripe pattern.
   float ocRoadChips = smoothstep(0.45, 0.8, ocRoadWear) * smoothstep(0.08, 0.38, -ocRoadPore);
@@ -136,6 +160,30 @@ float ocRoadLift = ocRoadProfile.y;
 #endif
 #ifdef OC_ROAD_GRAVEL
   ocRoadTone += 0.24 * ocRoadMottle - 0.24 * smoothstep(0.18, 0.48, -ocRoadPore);
+#endif
+#if defined(OC_ROAD_FINE) && (defined(OC_ROAD_KERB) || defined(OC_ROAD_APRON) || defined(OC_ROAD_GRAVEL))
+  // Use the physical pixel footprint on the ground, also in oblique TV
+  // views. Fine features disappear before they alias. No additional tile.
+  float ocEdgeDetail = 1.0 - smoothstep(0.015, 0.135, length(fwidth(ocRoadXZ)));
+  vec4 ocEdge = texture2D(ocRoadGrain, (ocRoadXZ + 0.012 * ocRoadCoarse.rg) / 0.52);
+  float ocEdgeGrain = ocEdge.b - 0.5;
+  #ifdef OC_ROAD_KERB
+    // Exposed concrete shows through the coloured skin on scuffed blocks.
+    float ocSpall = smoothstep(0.49, 0.82, ocRoadWear) *
+                    smoothstep(0.15, 0.39, -ocEdgeGrain - 0.26 * ocRoadPore) * ocEdgeDetail;
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.315, 0.29, 0.265), ocSpall * ocRoadWeight);
+    ocRoadRough += 0.18 * ocSpall;
+    ocRoadTone += 0.12 * ocEdgeGrain * ocEdgeDetail;
+  #elif defined(OC_ROAD_APRON)
+    // Loose rubber takes the sheen off the painted escape road.
+    float ocPickup = smoothstep(0.60, 0.95, ocRoadCoarse.a) * smoothstep(0.79, 0.98, ocEdge.a);
+    ocRoadTone -= ocEdgeDetail * ocPickup * 0.68;
+    ocRoadRough += 0.08 * ocEdgeDetail * ocPickup;
+  #else
+    // Separate warm stone highlights from the fines in the gaps.
+    ocRoadTone += ocEdgeDetail * (0.25 * ocEdgeGrain - 0.16 * smoothstep(0.23, 0.42, -ocEdgeGrain));
+    ocRoadStone.rg = mix(ocRoadStone.rg, ocEdge.rg, 0.34 * ocEdgeDetail);
+  #endif
 #endif
 diffuseColor.rgb *= 1.0 + ocRoadWeight * ocRoadTone;
 `;
@@ -164,6 +212,7 @@ export function applyRoadDetail(material, kind, context = {}) {
   const grain = roadGrainFor(material);
   const props = new THREE.Vector4(profile.grainM, profile.relief, profile.contrast, profile.roughness);
   const features = [];
+  if (kind === "asphalt" || mixed) features.push("OC_ROAD_ASPHALT");
   if (masked) features.push("OC_ROAD_WET_MASK");
   if (masked && (kind === "asphalt" || mixed)) features.push("OC_ROAD_LINE");
   const grid = context.id === "sepang-1" && context.circuit && kind === "asphalt" && masked
@@ -171,6 +220,8 @@ export function applyRoadDetail(material, kind, context = {}) {
   if (grid?.source === "default" && grid.fromCentre) features.push("OC_START_RUBBER");
   if (mixed) features.push("OC_ROAD_MIXED");
   if (kind === "kerb" || kind === "paint") features.push("OC_ROAD_PAINT");
+  if (kind === "kerb") features.push("OC_ROAD_KERB");
+  if (kind === "runoff") features.push("OC_ROAD_APRON");
   if (kind === "gravel") features.push("OC_ROAD_GRAVEL");
   if (context.quality === "low") features.push("OC_ROAD_LIGHT");
   if (context.quality === "high") features.push("OC_ROAD_FINE");

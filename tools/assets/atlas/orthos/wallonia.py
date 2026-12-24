@@ -127,7 +127,7 @@ def acquire(kind):
         record=json.loads(info.read_bytes())
         if record["sha256"]==digest(path) and record["bounds"]==list(bounds):
             return record
-    request=Request(url(kind),headers={"User-Agent":"OverCut-geographic-catalogue/2.0"})
+    request=Request(url(kind),headers={"User-Agent":"geographic-catalogue/2.0"})
     started=time.monotonic()
     with urlopen(request,timeout=140) as stream:
         if stream.status!=200:

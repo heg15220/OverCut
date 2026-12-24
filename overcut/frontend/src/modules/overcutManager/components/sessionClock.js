@@ -287,8 +287,9 @@ const pitSideShareOf = (circuit, place, d) => {
     const lines = pitLinesFor(circuit);
     const toShare = lines ? lines.exit.toShare : circuit.pit.exit;
     const past = frac(d - toShare) * L;
-    // Just short of the line's end (the step that ends the profile): still on the edge.
-    if (past > L - VIEW.exitMergeM) return 1;
+    // Just short of the line's end (the step that ends the profile): still on the edge. Never back across the start
+    // line: where the exit line ends within the merge (Monaco, 137 m) the end of the same lap fell in this window.
+    if (past > L - Math.min(VIEW.exitMergeM, toShare * L)) return 1;
     return 1 - ease(past / Math.max(1, VIEW.exitMergeM));
   }
   if (place.inLap) {

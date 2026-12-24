@@ -134,15 +134,29 @@ export function registerRibbon(site, route, review) {
     geometrySource:route.geometrySource+" + "+(review.label||"NOAA / NAIP"),reference:review.url};
 }
 
-export async function makeLayout(site, { path, closed, measured }) {
+// Half widths of the source vertices at the resampled stations.
+function widths(path, halves, measured, n) {
+  const marks = [0];
+  for (let i = 1; i < path.length; i++) marks.push(marks[i - 1] + distance(path[i - 1], path[i]));
+  let j = 0;
+  return Array.from({ length: n }, (_, i) => {
+    const s = (i * measured) / n;
+    while (marks[j + 1] <= s) j++;
+    const t = (s - marks[j]) / (marks[j + 1] - marks[j]);
+    return round(halves[j] + t * (halves[(j + 1) % halves.length] - halves[j]));
+  });
+}
+
+export async function makeLayout(site, { path, closed, measured, halves, kerbs }) {
   const oval = ["oval", "trioval"].includes(site.kind);
-  const step = clamp(measured / 290, 1.3, 5);
+  // A measured course is already fair and needs its hairpins at full detail.
+  const step = halves ? 3 : clamp(measured / 290, 1.3, 5);
   const raw = resample(path, step);
   if (closed) raw.pop();
   const spacing = measured / (closed ? raw.length : raw.length - 1);
   // Smooth the surveyed polyline over a short arc to avoid heading jumps.
   const radius = Math.ceil((oval ? 6 : 3) / spacing);
-  const [xs, zs] = [0, 1].map((k) =>
+  const [xs, zs] = halves ? [0, 1].map((k) => raw.map((p) => p[k])) : [0, 1].map((k) =>
     filter(
       filter(
         raw.map((p) => p[k]),
@@ -250,7 +264,10 @@ export async function makeLayout(site, { path, closed, measured }) {
   });
   const bankSamples = specification?.controls ? 0 :
     bankProfile?.filter(Number.isFinite).length || refined.survey?.accepted || 0;
-  return { id: site.id, closed, points, terrain, heightBase, elevationSource:source,
+  const wide = halves && widths(path, halves, measured, points.length);
+  const own = wide && { halves: wide, kerbs,
+    gridWidthM: round(2 * Math.min(...wide.slice(-Math.ceil(170 / spacing)))) };
+  return { id: site.id, closed, points, ...own, terrain, heightBase, elevationSource:source,
     gridSpacingM: spacingM ? round(spacingM) : null, bankSamples, deckRepairs: corrected.intervals,
     sections:refined.survey || undefined, specification };
 }

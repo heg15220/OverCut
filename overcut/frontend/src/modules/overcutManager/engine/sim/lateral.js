@@ -37,7 +37,7 @@
  */
 
 import physicsData from "../../data/balance/race-physics.json";
-import { lineAt, positionAt, roadRoomAt, trackDataFor } from "../trackData";
+import { lineAt, lineStation, positionAt, roadRoomAt, trackDataFor } from "../trackData";
 import { kerbReachOf, kerbSidesFor } from "../trackKerbs";
 import { carFor, muAt } from "./physics";
 
@@ -71,7 +71,7 @@ const pitDriftOf = (track, m, approach) => {
   const from = Math.min(A, Math.max(lastApex, DRIFT.endM + DRIFT.minM));
   const to = DRIFT.endM;
   for (let k = 0; k < m; k += 1) {
-    const x = fr(entry - (k + 0.5) / m) * len;
+    const x = fr(entry - (track.distShare?.[k] ?? k / m)) * len;
     if (x <= to) w[k] = 1;
     else if (x >= from) w[k] = x > len / 2 ? 1 : 0;
     else {
@@ -283,7 +283,7 @@ const roughFrameOf = (track, spec, lo, hi) => {
   const m = lo.length;
   for (let k = 0; k < n; k += 1) {
     const j = (k + 1) % n;
-    const cell = Math.min(m - 1, Math.floor((k / n) * m));
+    const cell = Math.min(m - 1, Math.floor(lineStation(track, k/n, m)));
     let worst = 0;
     for (let q = 1; q <= 3; q += 1) {
       const t = q / 4;
@@ -306,7 +306,7 @@ const roughFrameOf = (track, spec, lo, hi) => {
 
 /** A lateral `l` outside the room at distance share `d` (by more than rounding) - the widest room, a fight's (§5.4.2). */
 const outsideRoom = (G, d, l) => {
-  const k = Math.min(G.m - 1, (frac(d) * G.m) | 0);
+  const k = cellOf(G, d);
   return l > G.hiK[k] + 1e-9 || l < G.loK[k] - 1e-9;
 };
 
@@ -390,7 +390,7 @@ const drawnDepthAt = (G, sim, i, li, k, lk) => {
   return drawnDepth(a.x, a.y, a.heading, b.x, b.y, b.heading, G.spec.carWidth, G.spec.carLength);
 };
 
-const cellOf = (G, d) => Math.min(G.m - 1, (frac(d) * G.m) | 0);
+const cellOf = (G, d) => Math.min(G.m - 1, lineStation(G.track, d, G.m) | 0);
 
 /** How far a car's centre may go to the right (`sign` > 0) or left of the line at distance share `d` (metres, signed). */
 export const roomAt = (G, d, sign) => {
@@ -404,7 +404,7 @@ export const roomAt = (G, d, sign) => {
  * step to the next where the racing line sweeps across the road (Silverstone's last corners), a zigzag on screen.
  */
 const pitTargetAt = (G, d) => {
-  const x = frac(d) * G.m - 0.5;
+  const x = lineStation(G.track, d, G.m);
   const k0 = ((Math.floor(x) % G.m) + G.m) % G.m;
   const k1 = (k0 + 1) % G.m;
   const t = x - Math.floor(x);
@@ -765,7 +765,13 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       sim.latState[i] = LANE.RACING;
     }
     // §5.4.3: the decision itself (unclamped) is what is committed to; the room clamps what comes out of it.
-    G.target[i] = G.smooth && sim.latState[i] !== LANE.PIT && sim.latState[i] !== LANE.PIT_EXIT ? smoothTarget(G, sim, i, target) : clampFor(G, sim, i, d, target);
+    const pit = sim.latState[i] === LANE.PIT || sim.latState[i] === LANE.PIT_EXIT;
+    if (G.smooth && pit) {
+      // The service lane has its own frame. Never carry a pre-stop manoeuvre into the merge.
+      G.smooth.carry[i] = G.smooth.release[i] = 0;
+      G.smooth.tOut[i] = G.smooth.tRaw[i] = G.smooth.tRoad[i] = NaN;
+    }
+    G.target[i] = G.smooth && !pit ? smoothTarget(G, sim, i, target) : clampFor(G, sim, i, d, target);
   }
 };
 
@@ -831,13 +837,15 @@ export const smoothSetup = (G, track, n, data = LATERAL) => {
     ...cfg,
     loA,
     hiA,
+    track,
     line: trackDataFor(track).line,
     aL: new Float64Array(n),
     vOld: new Float64Array(n),
     tRaw: new Float64Array(n).fill(NaN),
     tRoad: new Float64Array(n).fill(NaN),
     tOut: new Float64Array(n).fill(NaN),
-    lineOut: new Float64Array(n),
+    lineOut: new Float64Array(n).fill(NaN),
+    release: new Float64Array(n),
     carry: new Float64Array(n),
     tHoldAt: new Float64Array(n).fill(-Infinity),
     tLane: new Int8Array(n).fill(-1),
@@ -854,13 +862,23 @@ const smoothTarget = (G, sim, i, target) => {
   const lane = sim.latState[i];
   if (!inFight(sim, i)) {
     target = clampFor(G, sim, i, sim.P[i], target);
+    // Let the car merge back over the same horizon used to commit a
+    // lane change. Immediately releasing the frame gives it the whole
+    // sideways sweep of the racing line on the first free step.
+    const line = lineOffsetAt(S, sim.P[i]);
+    if (lane !== LANE.RACING) S.release[i] = 0;
+    const t = S.release[i];
+    S.carry[i] = t > 0 ? (S.lineOut[i] - line) * t*t*(3-2*t) : 0;
+    S.release[i] = Math.max(0, t - sim.dt / Math.max(sim.dt,S.holdSec));
+    S.lineOut[i] = line;
     S.tRaw[i] = NaN;
     S.tOut[i] = NaN;
-    S.carry[i] = 0;
+    S.tRoad[i] = NaN;
     S.tLane[i] = lane;
     return target;
   }
   const line = lineOffsetAt(S, sim.P[i]);
+  S.release[i] = 1;
   // A new decision (another lane, or the target moved by more than the dead band): the place across the road it asks
   // for is committed to - held in the road's frame, so a car fighting keeps its lane across the road while the racing
   // line sweeps from edge to edge under it (a constant offset from that line zigzagged with every corner).
@@ -890,7 +908,9 @@ const smoothTarget = (G, sim, i, target) => {
   // The racing line sweeping across the road under a car that holds its place there is the frame moving, not the car
   // steering: like the pit side (HUD-PIT HP-4), that part of the target's change is carried, outside the lateral speed
   // limit - before, the car chased a target running away at the line's speed and overshot it on the far side (zigzag).
-  S.carry[i] = !fresh && Number.isFinite(S.tOut[i]) ? S.lineOut[i] - line : 0;
+  // A new intention does not teleport the chassis to the new reference
+  // frame. Keep the last road position even on a feint, cover or cutback.
+  S.carry[i] = Number.isFinite(S.tOut[i]) ? S.lineOut[i] - line : 0;
   S.tOut[i] = road;
   S.lineOut[i] = line;
   t = road - line;
@@ -902,7 +922,7 @@ const smoothTarget = (G, sim, i, target) => {
 const lineOffsetAt = (S, d) => {
   const line = S.line;
   const m = line.length;
-  const x = frac(d) * m;
+  const x = lineStation(S.track, d, m);
   const k = Math.floor(x) % m;
   const k1 = (k + 1) % m;
   return line[k] + (line[k1] - line[k]) * (x - Math.floor(x));
@@ -1001,7 +1021,8 @@ const steer = (sim, i, dt) => {
   // (into the last corner it sweeps across the road): the room's edge moving with it is the line's movement, not the
   // car's - the car is carried by it and steers the rest at its own lateral speed.
   const boxing = sim.latState[i] === LANE.PIT;
-  const carried = boxing && Number.isFinite(G.pitTarget[i]) ? G.target[i] - G.pitTarget[i] : G.smooth && inFight(sim, i) ? G.smooth.carry[i] : 0;
+  const carried = boxing && Number.isFinite(G.pitTarget[i]) ? G.target[i] - G.pitTarget[i] :
+    G.smooth && (inFight(sim, i) || sim.latState[i] === LANE.RACING) ? G.smooth.carry[i] : 0;
   G.pitTarget[i] = boxing ? G.target[i] : NaN;
   const diff = G.target[i] - sim.lat[i] - carried;
   const dist = Math.abs(diff);
@@ -1012,7 +1033,15 @@ const steer = (sim, i, dt) => {
   // Otherwise the old, blocked target springs back the instant a rival moves out of range.
   if (S && inFight(sim, i)) S.tOut[i] = G.target[i] + S.lineOut[i];
   const brakeA = S ? maxAccel * S.brakeShare : maxAccel;
-  const want = dist < 1e-9 ? 0 : Math.sign(diff) * Math.min(maxRate, Math.sqrt(2 * brakeA * dist));
+  // Reserve the distance consumed while braking over this finite step.
+  // The continuous sqrt(2as) alone overshoots near the target and the
+  // final clamp then drops all steering speed in one tick.
+  const reserve = S ? brakeA * dt * 0.5 : 0;
+  const stopSpeed = Math.sqrt(2 * brakeA * dist + reserve * reserve) - reserve;
+  // Ease the last few centimetres into a lane. The decay time depends
+  // on the available grip, with a full tick of steering anticipation.
+  const settling = S ? dist / (dt + maxRate / (2 * maxAccel)) : Infinity;
+  const want = dist < 1e-9 ? 0 : Math.sign(diff) * Math.min(maxRate, stopSpeed, settling);
   const dv = want - G.nV[i];
   const step = maxAccel * dt;
   let dvStep = dv > step ? step : dv < -step ? -step : dv;
@@ -1133,7 +1162,7 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
       // A cover or feint alone must not steer a car onto the kerb.
       // Keep that space for actual fights and collision avoidance.
       if (!inFight(sim, i) || (!sim.duelRole[i] && (sim.latState[i] === LANE.COVER || sim.latState[i] === LANE.FEINT))) {
-        const f = frac(d) * G.m - c;
+        const f = lineStation(G.track, d, G.m) - c;
         const j = (c + 1) % G.m;
         lo = Math.max(lo, G.lo[c] + f * (G.lo[j] - G.lo[c]));
         hi = Math.min(hi, G.hi[c] + f * (G.hi[j] - G.hi[c]));

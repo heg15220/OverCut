@@ -52,7 +52,37 @@ async function draw(scene, camera) {
   return { calls: renderer.info.render.calls, colours: values.size };
 }
 
-window.inspectCourse = async id => {
+async function apexView(scene, camera, site, surroundings) {
+  const pts=site.points.map(([x,y,z])=>new THREE.Vector3(x,y,z));
+  const n=pts.length;
+  const point=i=>pts[(i+n)%n];
+  const reach=Math.max(2,Math.round(n*28/site.measured));
+  // Look for a strong turn after the start. Use the actual driving surface
+  // and a long enough baseline to ignore interpolation ripples.
+  let k=0, best=-1;
+  for(let i=reach;i<n-reach;i++){
+    const a=point(i).clone().sub(point(i-reach)).normalize();
+    const b=point(i+reach).clone().sub(point(i)).normalize();
+    const bend=1-a.dot(b);
+    if(bend>best){best=bend;k=i;}
+  }
+  camera.position.copy(point(k-reach));
+  camera.position.y+=8.6;
+  camera.lookAt(point(k+Math.round(reach*.36)));
+  camera.fov=52;
+  camera.updateProjectionMatrix();
+  const light=new THREE.DirectionalLight(0xfff1dc,1.9);
+  light.position.set(1,2,-1);
+  scene.add(light);
+  surroundings.userData.update(camera,.5);
+  renderer.setSize(1440,810);
+  try {
+    await draw(scene,camera);
+    return canvas.toDataURL("image/jpeg",.94);
+  } finally { renderer.setSize(512,288); }
+}
+
+window.inspectCourse = async (id,review=false) => {
   const site = await loadSite(id);
   const model = manifest.models[id];
   const result = await readAtlasModel(site, renderer, () => false);
@@ -77,7 +107,8 @@ window.inspectCourse = async id => {
       if (vegetation.fine + vegetation.coarse !== model.survey.trees) throw Error("Lost instances");
       stats.push({ phase, ...vegetation, ...await draw(scene, camera) });
     }
-    return { id, sha256:model.sha256, textures, stats, memory:{ ...renderer.info.memory } };
+    const apex = review ? await apexView(scene,camera,site,surroundings) : null;
+    return { id, sha256:model.sha256, textures, stats, memory:{ ...renderer.info.memory }, apex };
   } finally {
     surroundings.userData.dispose();
     scene.traverse(item => { if (item.isInstancedMesh) item.dispose(); });

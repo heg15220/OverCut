@@ -142,12 +142,18 @@ def pavement(site,layer,stats):
             break
         w=round(width,1)
         if w not in cover:
-            cover[w]=site.track.buffer(site.width/2+w/2+.24,quad_segs=3)
+            cover[w]=site.lane(w/2+.24)
             shp.prepare(cover[w])
         # Do not let a local road draw a second deck over a street race.
         base=route.intersection(site.window)
         if cover[w].intersects(base):
             base=base.difference(cover[w])
+        # Nor under the painted run-off of a walled venue.
+        dress=getattr(site,"dress",None)
+        if dress and kind!="pit" and base.intersects(dress.zone):
+            base=base.difference(dress.zone)
+        if base.is_empty:
+            continue
         for piece in lines(base):
             if piece.length<3:
                 continue
@@ -374,10 +380,14 @@ def barriers(site,layer,stats):
     kind=site.site["kind"]
     oval=kind in ("oval","trioval")
     street=kind=="street"
-    safe=site.track.buffer(site.width*.5+.32,quad_segs=3)
+    safe=site.lane(.32)
     pit=getattr(site,"pit",None)
     if pit:
         safe=safe.union(pit.drive)
+    dress=getattr(site,"dress",None)
+    if dress:
+        # The surveyed corridor owns its two walls. Keep what lies outside.
+        safe=safe.union(dress.zone)
     shp.prepare(safe)
     inferred=0
     if oval:
@@ -412,7 +422,7 @@ def barriers(site,layer,stats):
     # Only fill uncovered parts of a temporary street course perimeter.
     actual=cKDTree(points) if points else None
     f=site.frames
-    if street:
+    if street and not dress:
         for sign in (-1,1):
             margin=site.width/2+1.04
             q=f[:,:2]+f[:,3:5]*sign*margin

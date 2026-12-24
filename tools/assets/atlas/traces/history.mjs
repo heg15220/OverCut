@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 const root=new URL('../../.cache/atlas-traces/',import.meta.url);
 await fs.mkdir(root,{recursive:true});
-const ua="OverCut-Atlas/1.0 (historic circuits; https://github.com/heg15220/OverCut)";
+const ua="geographic-catalogue/2.0";
 for(const id of process.argv.slice(2)){
   if(!/^(way|relation|node)s?\/[\d,]+(\/(history|relations|full|ways))?$/.test(id))throw Error('wrong id');
   const target=new URL('osm-'+id.replaceAll('/','-')+'.json',root);

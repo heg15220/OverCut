@@ -226,6 +226,7 @@
       "occluderClearanceM": 0.6,
       "maxShiftM": 25,
       "assetMounts": {
+        "istanbul-1": { "dropM": 1.5 },
         "yeongam-1": { "aheadM": 26.6, "dropM": 2 }
       },
       "minHeightM": 4.5,

@@ -19,7 +19,7 @@ export function readSections(site, xy, heightBase) {
       ({84:2020,130:2019,136:2008,145:2008}[site.id] ?? Infinity))) return null;
   const fit = JSON.parse(readFileSync(file));
   const fine = new URL(site.id + ".fine", heightLayers);
-  if (fit.id !== site.id || fit.width !== site.width || fit.heightBase !== heightBase ||
+  if (fit.id !== site.id || (!site.halves && fit.width !== site.width) || fit.heightBase !== heightBase ||
       fit.n !== xy.length || fit.rows.length !== xy.length || fit.rows.some(([x,z],i) =>
         Math.hypot(x-xy[i][0],z-xy[i][1]) > .008) ||
       (fit.fineSha??null) !== (existsSync(fine)?hash(fine):null) ||

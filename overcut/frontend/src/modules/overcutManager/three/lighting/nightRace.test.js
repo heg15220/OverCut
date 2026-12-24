@@ -22,6 +22,9 @@ import { createWetPaint, wetPaintFor } from "./wetCar";
 test("RF-3D-04 §7.2 | Atlas night lighting follows the venue across car eras", () => {
   expect(raceLightingSite("atlas-157", 2014, 157)).toEqual({circuitId:"lusail", floodlit:true});
   expect(raceLightingSite("marina-bay", 1999, 155)).toEqual({circuitId:"marina-bay", floodlit:true});
+  expect(raceLightingSite("atlas-159", 2014, 159)).toEqual({circuitId:"jeddah", floodlit:true});
+  expect(raceLightingSite("las-vegas", 2014, 160)).toEqual({circuitId:"las-vegas", floodlit:true});
+  expect(raceLightingSite("las-vegas", 1982)).toEqual({circuitId:"las-vegas", floodlit:false});
   expect(raceLightingSite("lusail", 2014)).toEqual({circuitId:"lusail", floodlit:false});
   expect(raceLightingSite("bahrain", 2013)).toEqual({circuitId:"bahrain", floodlit:false});
 });

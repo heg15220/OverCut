@@ -3,7 +3,7 @@
   "$comment": "RNF-07: esquema de data/balance/race-strategy.json (estrategia bajo SC/VSC, SIM-C5 / GS-09; RF-SIM-13, RF-SIM-12). Lo comprueba engine/sim/energyFuel.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "pitCalls", "scStop"],
+  "required": ["version", "pitCalls", "scStop", "window"],
   "definitions": {
     "text": {"type": "string", "minLength": 1},
     "status": {"enum": ["V", "S", "M", "NV", "pending"]},
@@ -12,6 +12,24 @@
   "properties": {
     "$comment": {"type": "string"},
     "version": {"const": 1},
+    "window": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "lookAhead", "trafficLaps", "trainGapSec", "paceCapSec", "passCostSec", "marginSec", "skillMarginSec", "recheckLaps", "positionValueSec", "passingFloor"],
+      "properties": {
+        "$comment": {"type":"string"},
+        "status": {"$ref":"#/definitions/status"},
+        "lookAhead": {"type":"integer","minimum":1,"maximum":12},
+        "trafficLaps": {"type":"integer","minimum":1,"maximum":10},
+        "trainGapSec": {"type":"number","exclusiveMinimum":0,"maximum":5},
+        "paceCapSec": {"type":"number","minimum":0,"maximum":10},
+        "passCostSec": {"type":"number","minimum":0,"maximum":10},
+        "marginSec": {"type":"number","minimum":0,"maximum":10},
+        "skillMarginSec": {"type":"number","minimum":0,"maximum":10},
+        "recheckLaps": {"type":"integer","minimum":1,"maximum":10},
+        "passingFloor": {"type":"number","exclusiveMinimum":0,"maximum":1},
+        "positionValueSec": {"type":"number","minimum":0,"maximum":10}
+      }
+    },
     "pitCalls": {
       "type": "object",
       "additionalProperties": false,

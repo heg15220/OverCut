@@ -8,21 +8,31 @@ import { atlasRace } from "manager/engine/customSeason";
 import { circuitFor } from "manager/engine/venue";
 import { gridSlotOf, positionAt } from "manager/engine/trackData";
 import { loadAtlasRace } from "manager/three/atlas/race";
-import { buildHeightField } from "manager/three/assets/assetCircuit";
+import { buildHeightField, loadCircuitAsset } from "manager/three/assets/assetCircuit";
+import { circuitAssetFor } from "manager/three/assets/manifest";
+import { roadSurfaceSampler } from "manager/three/assets/roadHeight";
+import { roadProfileLoader } from "manager/data/circuits/roadProfiles";
+import { detailCircuit } from "manager/three/circuitDetail";
 import { gantryCorrection, gantryLightPoints, gantryShareOf, scriptShot, setGantryShift } from "manager/three/cameras";
 import { createRenderer } from "manager/three/studio";
 
 const renderer = createRenderer(document.querySelector("canvas"));
 
 window.inspectGrid = async id => {
-  const site = await loadSite(id);
-  const circuit = circuitFor(atlasRace(site), 2014);
-  const model = await loadAtlasRace(circuit, renderer, () => false, 22);
+  const asset = typeof id === "string" && circuitAssetFor({splineId:id});
+  const circuit = asset ? circuitFor({layoutId:id, circuit:asset.circuitRef},asset.validFrom)
+    : circuitFor(atlasRace(await loadSite(id)), 2014);
+  if (asset && circuit.splineId !== id) throw Error("Wrong layout for "+id);
+  const model = asset ? await loadCircuitAsset(asset, renderer, circuit)
+    : await loadAtlasRace(circuit, renderer, () => false, 22);
+  const profile = id === "yeongam-1" && await roadProfileLoader(id)?.();
+  if (profile) model.heightAt = roadSurfaceSampler(profile.default || profile, circuit);
   if (!model) throw Error("No GLB for " + id);
+  if (asset) model.detail = detailCircuit(model.scene,{id,renderer,quality:"high",circuit});
   const {scene, spline, heightAt, detail} = model;
   try {
     let roadVertices = 0;
-    for (const mesh of scene.getObjectByName("atlas-road").children) {
+    for (const mesh of asset ? [] : scene.getObjectByName("atlas-road").children) {
       if (!/^atlas-(asphalt|dirt|paint|kerb|extra-grid)$/.test(mesh.name)) continue;
       const {aOcLap:lap,position} = mesh.geometry.attributes;
       if (!lap || lap.count !== position.count || !lap.data.array.every(Number.isFinite))
@@ -83,7 +93,7 @@ window.inspectGrid = async id => {
     }
     return { id, ...normal.startEnd, blockers, edge, roadVertices };
   } finally {
-    detail.dispose();
+    detail?.dispose();
   }
 };
 window.releaseScene = () => renderer.dispose();

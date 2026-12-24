@@ -1,0 +1,50 @@
+{
+ "$comment": "GENERADO por tools/assets/blender/extract_kerbs.py desde la malla GLB (pintura saturada junto al borde pintado). No editar a mano: volver a generar.",
+ "generator": "extract_kerbs.py v2",
+ "splineId": "monza-6",
+ "source": "monza-6.glb",
+ "frame": "spline: metros desde la meta en el sentido de carrera; side left/right del sentido de carrera",
+ "lengthM": 5841.3,
+ "stripeM": null,
+ "stripeStatus": "pending",
+ "stripe": {
+  "basis": "paint",
+  "kerbsMeasured": 0,
+  "kerbs": 3,
+  "p25": null,
+  "p75": null,
+  "meanPeak": null,
+  "finePx": 0.04
+ },
+ "kerbs": [
+  {
+   "fromM": 2096.0,
+   "toM": 2102.0,
+   "side": "left",
+   "edgeM": 4.76,
+   "stripeM": null
+  },
+  {
+   "fromM": 2814.0,
+   "toM": 2821.0,
+   "side": "left",
+   "edgeM": 5.44,
+   "stripeM": null
+  },
+  {
+   "fromM": 3865.0,
+   "toM": 3874.0,
+   "side": "right",
+   "edgeM": 11.62,
+   "stripeM": null
+  }
+ ],
+ "quality": {
+  "rows": 5846,
+  "kerbRows": {
+   "left": 32,
+   "right": 16
+  },
+  "kerbMetres": 22.0
+ }
+}

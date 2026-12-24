@@ -1458,7 +1458,8 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
   const lights = gantryLightPoints(circuit, 0).reduce((acc, p, i, all) => ({ x: acc.x + p.x / all.length, y: acc.y + p.y / all.length, z: acc.z + p.z / all.length }), { x: 0, y: 0, z: 0 });
   const tMid = along(mid);
   const at = (d) => ({ x: mid.x + ax.x * (d - tMid) - ax.z * (cfg.sideM || 0), z: mid.z + ax.z * (d - tMid) + ax.x * (cfg.sideM || 0) });
-  const survey = circuit.atlasId && circuit.atlasWidth > 0 ? atlasGrid.camera : null;
+  const survey = (circuit.atlasId && circuit.atlasWidth > 0) || (field && world.startScene && circuit.splineId)
+    ? atlasGrid.camera : null;
   let D = Math.max(survey ? survey.preferredM : st.minM, Math.min(st.maxM, end - st.backoffM));
   let spot = at(D);
   let ground = 0;
@@ -1480,13 +1481,18 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
     });
     const options = { skipStart: survey.skipM, skipEnd: survey.skipM, slack: 0 };
     let best;
-    for (let d = D; ; d = Math.max(survey.minM, d - st.stepM)) {
+    // On a surveyed forward mount (Yeongam) the lamp rack hangs beyond
+    // the timing line. Keep the lens on the audience side of the rack.
+    const mount = GANTRY.assetMounts?.[circuit.splineId];
+    const nearest = mount?.aheadM ? mount.aheadM + survey.preferredM : survey.minM;
+    for (let d = Math.max(nearest, D); ; d = Math.max(nearest, d - st.stepM)) {
       const p = at(d);
       const s = wrap(lineShare + d / L);
       const local = poseAt(circuit, s);
       const lateral = -(p.x - local.x) * Math.sin(local.heading) + (p.z - local.y) * Math.cos(local.heading);
-      const inside = Math.abs(lateral) <= circuit.atlasWidth * 0.5 * survey.maxRoadOffset;
-      if (inside || d === survey.minM) {
+      const width = circuit.atlasWidth || circuit.widthM || 10;
+      const inside = Math.abs(lateral) <= width * 0.5 * survey.maxRoadOffset;
+      if (inside || d === nearest) {
         const g = floor(s, lateral);
         const eye = { x: p.x, y: g + cfg.height, z: p.z };
         const seen = test => !field || field.sight(eye, test, options);
@@ -1499,7 +1505,7 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
         if (!best || score > best.score) best = { d, p, g, score, complete };
         if (complete && !covered) break;
       }
-      if (d === survey.minM) break;
+      if (d === nearest) break;
     }
     D = best.d;
     spot = best.p;
@@ -1584,7 +1590,7 @@ const startEndShot = (cam, focus, circuit, { gridCount, world, aspect }) => {
   const ground = real ? place.ground : 0;
   const pos = new THREE.Vector3(place.x, ground + cam.height, place.z);
   const roadAt = (share) => (real && world.heightAt ? world.heightAt(share) : level);
-  const surveyed = real && circuit.atlasId && world.heightAt;
+  const surveyed = real && (circuit.atlasId || world.startScene) && world.heightAt;
   const lineGround = surveyed ? roadAt(gantryShareOf(circuit))
     : real ? world.field.floorNear(place.lights.x, place.lights.z, roadAt(gantryShareOf(circuit))) ?? roadAt(gantryShareOf(circuit)) : 0;
   const rowGround = (p) => surveyed ? world.heightAt(p.share, p.axis)

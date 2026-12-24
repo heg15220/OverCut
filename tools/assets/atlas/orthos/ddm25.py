@@ -28,7 +28,7 @@ OUTPUT = ROOT/"atlas-elevation/local"
 def read_tile(acquire=False):
     if not ARCHIVE.exists() and acquire:
         CACHE.mkdir(parents=True, exist_ok=True)
-        request = Request(URL, headers={"User-Agent":"OverCut-geographic-catalogue/2.0"})
+        request = Request(URL, headers={"User-Agent":"geographic-catalogue/2.0"})
         temp = ARCHIVE.with_suffix(".part")
         with urlopen(request, timeout=120) as stream, temp.open("wb") as target:
             while chunk := stream.read(1024 * 1024):

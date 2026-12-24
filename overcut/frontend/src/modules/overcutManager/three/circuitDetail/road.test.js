@@ -44,6 +44,9 @@ test("RF-3D-03 · tyre paths reuse the rain mask, then film covers the stone nor
   expect(uniforms.ocwMask.value).toBe(wet.texture);
   expect(fragmentShader.match(/uniform sampler2D ocRoadGrain/g)).toHaveLength(1);
   expect(fragmentShader).toContain("#define OC_ROAD_MIXED");
+  expect(fragmentShader).toContain("#define OC_ROAD_ASPHALT");
+  expect(fragmentShader.indexOf("ocRoadWeight *= ocRoadCoverage")).toBeLessThan(fragmentShader.indexOf("float ocBinder"));
+  expect(fragmentShader).toContain("float ocExposed");
   expect(fragmentShader).toContain("#define OC_ROAD_LINE");
   expect(fragmentShader).toContain("#define OC_ROAD_FINE");
   expect(fragmentShader).toContain("float ocRoadDry");

@@ -26,6 +26,7 @@ import { Sheet, Tyre } from "./atoms";
 import { isWetTyre } from "../engine/race";
 import { previewPit } from "../engine/sim/pitLane";
 import { COMPOUND, t } from "./texts";
+import StrategyBoard from "./StrategyBoard";
 
 const seconds = (value) => (Number.isFinite(value) ? `${value.toFixed(1)} s` : "—");
 
@@ -62,16 +63,18 @@ export const compoundRuleOf = (rules, car, compound) => {
   return { mandatory, before, after: used.size };
 };
 
-export default function PitDialog({ open, onClose, car, state, rules, commands, circuit, share = null, position = null, tyreLife = null, pitThisLap = false, defaultFuel = 1, maxFuel = 1, onConfirm, onCancelCall, neutralised = null }) {
+export default function PitDialog({ open, onClose, car, state, rules, commands, circuit, share = null, position = null, tyreLife = null, pitThisLap = false, defaultFuel = 1, maxFuel = 1, onConfirm, onStrategy, strategyLap, progress, onCancelCall, neutralised = null }) {
   const compounds = commands.pit.tyres ? commands.pit.compounds : [];
   const planned = car ? car.plan?.compounds?.[Math.min((car.plan?.compounds?.length ?? 1) - 1, (car.stint ?? 0) + 1)] : null;
   const initial = car?.pitRequest?.compound || (compounds.includes(planned) ? planned : compounds[0]) || car?.compound;
   const [compound, setCompound] = useState(initial);
   const [fuel, setFuel] = useState(defaultFuel);
+  const [strategy, setStrategy] = useState(false);
   const refuel = Boolean(commands.pit.fuel);
   useEffect(() => {
     if (open) {
       setCompound(initial);
+      setStrategy(false);
       setFuel(car?.pitRequest?.fuel ?? defaultFuel);
     }
     // Only when it opens: the race goes on underneath only while it is closed.
@@ -100,6 +103,16 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
           {" · "}
           {t("Sesión en pausa", "Session paused")}
         </p>
+
+        {onStrategy && (
+          <button type="button" className="oc-st__toggle" aria-expanded={strategy} onClick={() => setStrategy(!strategy)}>
+            {strategy ? t("Cerrar simulador", "Close simulator") : t("Simular estrategias y desgaste", "Simulate strategies and wear")}
+          </button>
+        )}
+        {strategy && onStrategy && (
+          <StrategyBoard state={state} car={car} lap={Math.min(strategyLap, state.laps)}
+            earliest={strategyLap + (progress && pitThisLap ? 0 : 1)} progress={progress} tyreLife={tyreLife} onApply={onStrategy} />
+        )}
 
         {compounds.length > 0 && (
           <section aria-label={t("Neumático", "Tyre")}>

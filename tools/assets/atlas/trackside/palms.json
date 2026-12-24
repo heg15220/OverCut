@@ -1,0 +1,10 @@
+{
+  "note": "RF-3D-02 RNF-07. Share of street and park trees (never woodland) that are palms. confidence as in venues.json: S seen in a reference photograph, NV estimated.",
+  "venues": {
+    "5": { "share": 0.5, "confidence": "S" },
+    "7": { "share": 0.4, "confidence": "NV" },
+    "151": { "share": 0.5, "confidence": "NV" },
+    "158": { "share": 0.3, "confidence": "NV" },
+    "160": { "share": 0.6, "confidence": "NV" }
+  }
+}

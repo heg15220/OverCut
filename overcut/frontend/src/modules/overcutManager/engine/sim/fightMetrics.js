@@ -15,7 +15,7 @@
  * Steps under a safety car or a red flag, and before the leader's lap `fromLap`, are left out. Reads only; no draw.
  */
 
-import { trackDataFor } from "../trackData";
+import { lineStation, trackDataFor } from "../trackData";
 import { inFight } from "./lateral";
 
 const frac = (x) => x - Math.floor(x);
@@ -29,6 +29,7 @@ export const fightMetricsSetup = (sim, options = {}) => {
   return {
     o,
     line,
+    track: sim.side.track,
     fightSec: 0,
     jerks: [],
     zig: 0,
@@ -56,7 +57,7 @@ const lineAt = (M, d) => {
   const line = M.line;
   if (!line) return 0;
   const m = line.length;
-  const x = frac(d) * m;
+  const x = lineStation(M.track, d, m);
   const k = Math.floor(x) % m;
   return line[k] + (line[(k + 1) % m] - line[k]) * (x - Math.floor(x));
 };

@@ -63,3 +63,8 @@ export function decodePath(code) {
   if (shift || points.length < 6 || points.length % 2) throw Error("invalid-layout");
   return points;
 }
+
+// Half widths of a measured course in decimetres, two hexadecimal digits per
+// point of the path. They travel with the save next to the centreline.
+export const encodeHalves = halves => halves.map(v => Math.round(v * 10).toString(16).padStart(2, "0")).join("");
+export const decodeHalves = code => Array.from({ length: code.length / 2 }, (_, i) => parseInt(code.substr(i * 2, 2), 16) / 10);

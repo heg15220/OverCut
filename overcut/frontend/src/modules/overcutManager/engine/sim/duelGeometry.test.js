@@ -165,11 +165,14 @@ describe("SIM-8 the claim and the passes per lap (RF-SIM-07, SRS 4.2, f1db)", ()
       expect(claim.corner).toBe(duel.corner);
       expect(duel.t).toBeGreaterThanOrEqual(claim.t);
     });
-    const squeezes = duels.filter((duel) => duel.outcome === "squeeze");
+    // The same pair can meet at the same corner on different laps and seeds.
+    // Associate the outcome with the most recent claim in this race only.
+    const squeezes = steps.flatMap(({ duels: race }) => race
+      .map((duel, k) => ({ duel, k, race })).filter(({ duel }) => duel.outcome === "squeeze"));
     expect(squeezes.length).toBeGreaterThan(0);
-    squeezes.forEach((duel) => {
+    squeezes.forEach(({ duel, k, race }) => {
       expect(["back-out", "push-wide"]).toContain(duel.kind);
-      const claimed = duels.find((row) => row.squeeze && row.attacker === duel.attacker && row.defender === duel.defender && row.corner === duel.corner && row.t <= duel.t);
+      const claimed = race.slice(0, k).reverse().find((row) => row.squeeze && row.attacker === duel.attacker && row.defender === duel.defender && row.corner === duel.corner && row.t <= duel.t);
       expect(claimed).toBeDefined();
       // The winner of the corner is on the inside; the one squeezed is the loser, on the outside.
       const passed = claimed.outcome === "pass";

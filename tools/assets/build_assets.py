@@ -1262,11 +1262,18 @@ def build_circuit(item, force):
             old.unlink()
         blender("prepare_circuit.py", source, prepared, *mirror_flag, logfile=OUT / "circuits" / f"{sid}.blender.log")
         stamp.write_text("")
-    blender("preview_spline.py", prepared, aligned, preview, "--size", "1200", logfile=work / f"{sid}.preview.log")
     dst = PUBLIC / "circuits" / f"{sid}.glb"
     if force or not newer(dst, prepared):
         log("comprime", sid)
         compress(prepared, dst, 2048, keep_nodes=False)
+    if sid == "istanbul-1":
+        # RF-3D-03. Rejoin the main deck before measuring widths and pits.
+        run(["node", str(HERE / "istanbul_main.mjs"), str(aligned), str(dst)],
+            logfile=work / f"{sid}.main.log")
+    elif review.get("surveyGrid"):
+        run(["node", str(HERE / "survey_grid.mjs"), sid, str(aligned), str(dst)],
+            logfile=work / f"{sid}.main.log")
+    blender("preview_spline.py", prepared, aligned, preview, "--size", "1200", logfile=work / f"{sid}.preview.log")
     # Calle de boxes real, sacada de la malla (garajes y carril paralelo a la recta de meta).
     pitlane = work / f"{sid}.pitlane.json"
     if force or not newer(pitlane, prepared, aligned):
@@ -1284,11 +1291,39 @@ def build_circuit(item, force):
                 *(["--group", item["group"]] if item.get("group") else []),
                 *(["--painted", ",".join(painted)] if painted else []),
                 "--preview-bg", background, logfile=work / f"{sid}.widths.log")
+    if review.get("surveyGrid") or sid == "istanbul-1":
+        survey_widths(aligned, widths)
     log("trazada", sid)
     run(["node", str(HERE / "racing_line.mjs"), sid, "--spline", str(aligned), "--widths", str(widths),
          "--pit", str(pitlane), "--out", str(work / f"{sid}.track.json"), "--preview", str(CACHE / "preview")],
         logfile=work / f"{sid}.track.log")
     return sid
+
+
+def survey_widths(aligned, widths):
+    """Recompute deviation after re-routing a deck. Exclude merged asphalt and unmeasured edges."""
+    from statistics import median
+    data = json.loads(aligned.read_text(encoding="utf-8"))
+    edges = json.loads(widths.read_text(encoding="utf-8"))
+    pairs = list(zip(edges["left"], edges["right"]))
+    assert len(pairs) == len(data["points"])
+    width = [a + b if a and b else None for a, b in pairs]
+    n = len(width)
+    def window(values, i, r):
+        return [v for k in range(i-r, i+r+1) if (v := values[k % n]) is not None]
+    limit = median(v for v in width if v) * 1.6
+    delta = [None] * n
+    for i, (a, b) in enumerate(pairs):
+        if width[i] and width[i] <= limit:
+            local = median(window(width, i, 50))
+            if .8 * local <= width[i] <= 1.2 * local:
+                delta[i] = abs(a-b)/2
+    valid = sorted(median(w) for i, v in enumerate(delta) if v is not None and len(w := window(delta, i, 2)) >= 3)
+    data["deviation"].update(maxM=round(valid[-1], 3), p95M=round(valid[int(.95*len(valid))], 3),
+                             meanM=round(sum(valid)/len(valid), 3), measuredShare=round(len(valid)/n, 3),
+                             rawMaxM=round(max(v for v in delta if v is not None), 3),
+                             method="Mediana de cinco muestras de la diferencia absoluta de semianchos Blender. Se excluyen ensanchamientos y huecos.")
+    aligned.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def painted_names(sid, item):
@@ -1490,6 +1525,8 @@ def engine_spline(item, data):
     # Datos de pista de racing_line.mjs (docs/manager/SIM-FISICA.md §3.1 y §3.8): campos nuevos; los de antes no
     # cambian (engine/trackGeometry.js, venue.circuitFor y three/racingLine.js no leen los nuevos).
     track_path = CACHE / "splines" / f"{sid}.track.json"
+    if sid == "istanbul-1" and reviewed_marks:
+        track_path = reviewed_marks
     if track_path.exists():
         track = json.loads(track_path.read_text(encoding="utf-8"))
         if track["count"] * 2 != len(entry["points"]):

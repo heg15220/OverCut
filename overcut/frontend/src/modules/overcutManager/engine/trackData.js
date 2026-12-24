@@ -28,6 +28,7 @@
 
 import calibrated from "../data/splines.json";
 import raceSim from "../data/balance/race-sim.json";
+import { decodeHalves } from "./atlasPath";
 import atlasGrid from "../data/balance/atlas-grid.json";
 import physicsData from "../data/balance/race-physics.json";
 import { lineCurvature, minCurvatureLine } from "./racingLineSolver";
@@ -112,10 +113,12 @@ export const trackDataFor = (circuit, splines = calibrated.splines || {}, defaul
     const half = circuit.atlasWidth ? circuit.atlasWidth / 2 : defaults.halfWidthM;
     const margin = defaults.marginM;
     if (!(half > 0) || !(margin >= 0)) throw new Error("splines.json defaults: halfWidthM / marginM missing");
-    const wl = new Float64Array(n).fill(half);
-    const wr = new Float64Array(n).fill(half);
-    const lo = new Float64Array(n).fill(-(half - margin));
-    const hi = new Float64Array(n).fill(half - margin);
+    // RF-3D-03. A measured street course has its own width at every point.
+    const surveyed = circuit.atlasHalves ? decodeHalves(circuit.atlasHalves) : null;
+    const wl = surveyed?.length === n ? Float64Array.from(surveyed) : new Float64Array(n).fill(half);
+    const wr = wl.slice();
+    const lo = wl.map((w) => -(w - margin));
+    const hi = wl.map((w) => w - margin);
     const line = minCurvatureLine(circuit.points, lo, hi, defaults.solver || {});
     data = { source: "procedural", wl, wr, line, kappa: lineCurvature(circuit.points, line, defaults.curvatureSpan ?? 2), marginM: margin };
   }
@@ -181,6 +184,27 @@ export const pitMarksFor = (circuit, splines = calibrated.splines || {}, default
 const lineCache = new WeakMap();
 const fracOf = (value) => value - Math.floor(value);
 
+// RF-3D-03 / RF-SIM-07. P measures *distance*, not the sample ordinal.
+// The mesh, its edge widths and the solver must enter a corner together.
+// Start at the uniform estimate, then bisect only if the station differs.
+export const lineStation = (circuit, P, n) => {
+  const f = fracOf(P);
+  const d = circuit?.distShare;
+  if (d?.length !== n + 1) return f * n;
+  let k = Math.min(n - 1, Math.floor(f * n));
+  if (f < d[k] || f >= d[k + 1]) {
+    let lo = f < d[k] ? 0 : k + 1;
+    let hi = f < d[k] ? k : n;
+    while (hi > lo + 1) {
+      const mid = (lo + hi) >> 1;
+      if (f < d[mid]) hi = mid;
+      else lo = mid;
+    }
+    k = Math.min(n - 1, lo);
+  }
+  return k + (f - d[k]) / (d[k + 1] - d[k] || 1);
+};
+
 /**
  * GS-07 (F1M24-CHINA §1.5 «Trazada y lateral»; RF-3D-03, criterio 7.2): the racing line as the
  * live view draws it - the offset of every centreline sample (single precision, as the view keeps
@@ -195,8 +219,9 @@ export const lineGeometryFor = (circuit) => {
   const offsets = Float32Array.from(data.line);
   const angles = new Float32Array(n);
   for (let i = 0; i < n; i += 1) {
-    const step = Math.max(1, (circuit.dist[i + 1] ?? circuit.length) - circuit.dist[i]);
-    angles[i] = Math.atan((offsets[(i + 1) % n] - offsets[(i - 1 + n) % n]) / (2 * step));
+    const before = i ? circuit.dist[i - 1] : circuit.dist[n - 1] - circuit.length;
+    const span = Math.max(1, (circuit.dist[i + 1] ?? circuit.length) - before);
+    angles[i] = Math.atan((offsets[(i + 1) % n] - offsets[(i - 1 + n) % n]) / span);
   }
   // OVERTAKE-AI §5.4.2: where a kerb runs, a car in a fight may be drawn beyond the painted edge with one wheel on
   // the track (lateral.js keeps it to its era's reach; the widest reach is the view's bound here). Kept whatever the
@@ -220,19 +245,23 @@ export const lineAt = (circuit, P, lat = 0) => {
   const geometry = lineGeometryFor(circuit);
   const { offsets, angles } = geometry;
   const n = offsets.length;
-  const f = fracOf(P) * n;
+  const f = lineStation(circuit, P, n);
   const i = Math.floor(f) % n;
   const j = (i + 1) % n;
   const k = f - Math.floor(f);
   const h = (q0, q1, q2, q3) => 0.5 * (2 * q1 + (q2 - q0) * k + (2 * q0 - 5 * q1 + 4 * q2 - q3) * k * k + (3 * q1 - q0 - 3 * q2 + q3) * k * k * k);
   const before = (i - 1 + n) % n;
   const after = (j + 1) % n;
-  const line = h(offsets[before], offsets[i], offsets[j], offsets[after]);
+  // Catmull-Rom can overshoot at a width change. Keep the reference on
+  // asphalt even beside kerbs. Only the car's lateral manoeuvre may use them.
+  const raw = h(offsets[before], offsets[i], offsets[j], offsets[after]);
+  const base = roomBetween(geometry, i, j, k, false);
+  const line = base && base.left <= base.right ? Math.max(base.left, Math.min(base.right, raw)) : raw;
   let offset = line;
   const angle = h(angles[before], angles[i], angles[j], angles[after]);
   // RF-3D-03. Use the same signed bounds for the simulation, race, replay
   // and safety pass. A kerb on the opposite side grants no extra room.
-  const room = roomBetween(geometry, i, j, k);
+  const room = lat && geometry.kerbs ? roomBetween(geometry, i, j, k) : base;
   if (room) {
     const total = Math.max(Math.min(room.left, room.right), Math.min(Math.max(room.left, room.right), offset + lat));
     offset = total - lat;
@@ -241,9 +270,9 @@ export const lineAt = (circuit, P, lat = 0) => {
 };
 
 /** The drawable room between samples i and j (k of the way): as lineAt clamps, null without measured widths. */
-const roomBetween = ({ wl, wr, marginM, kerbs, kerbReach }, i, j, k) => {
+const roomBetween = ({ wl, wr, marginM, kerbs, kerbReach }, i, j, k, allowKerbs = true) => {
   if (!wl || !wr) return null;
-  const kerbed = kerbs && kerbsInFightOn();
+  const kerbed = allowKerbs && kerbs && kerbsInFightOn();
   const wli = wl[i] + (wl[j] - wl[i]) * k;
   const wri = wr[i] + (wr[j] - wr[i]) * k;
   // Ramp the extra width at kerb ends, instead of moving a car a whole
@@ -263,7 +292,7 @@ const roomBetween = ({ wl, wr, marginM, kerbs, kerbReach }, i, j, k) => {
  */
 export const roadRoomAt = (circuit, P) => {
   const n = circuit.points.length;
-  const f = fracOf(P) * n;
+  const f = lineStation(circuit, P, n);
   const i = Math.floor(f) % n;
   const room = roomBetween(lineGeometryFor(circuit), i, (i + 1) % n, f - Math.floor(f));
   return room ? { lo: Math.min(room.left, room.right), hi: Math.max(room.left, room.right) } : null;

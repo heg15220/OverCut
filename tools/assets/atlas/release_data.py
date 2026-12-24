@@ -8,6 +8,7 @@ import hashlib
 import json
 import re
 import shutil
+import struct
 import sys
 
 HERE=Path(__file__).resolve().parent
@@ -17,7 +18,7 @@ STAGE=CACHE/"atlas-stage"
 PUBLIC=REPO/"overcut/frontend/public"
 MANAGER=REPO/"overcut/frontend/src/modules/overcutManager"
 NOTICES=PUBLIC/"atlas-credits.txt"
-TAG="atlas-20261213-grand-prix"
+TAG="atlas-20261224-permanent"
 OUT=STAGE/TAG
 OUT.mkdir(exist_ok=True)
 READ=lambda path:json.loads(path.read_bytes())
@@ -26,7 +27,7 @@ SITES={row["id"]:row for row in CATALOG if row["available"]}
 IDS=sorted(SITES)
 PHOTO_CREDITS=READ(HERE/"orthos/credits.json")
 FOLDERS=("web","masters","blend")
-if set(IDS)!=set(range(1,158))-{56,148} or {s["id"] for s in CATALOG if not s["available"]}!={56,148}:
+if set(IDS)!=set(range(1,164))-{56,148,162} or {s["id"] for s in CATALOG if not s["available"]}!={56,148}:
     raise ValueError("Unexpected atlas coverage")
 
 
@@ -71,6 +72,16 @@ def check_compressed_images(web, expected):
                 raise ValueError(f"{web.name} {image.get('name')} invalid block dimensions {w}x{h}")
 
 
+def check_sign_rows(path, vertices):
+    """City labels use four corners per glyph panel, starting at its lower edge."""
+    data=path.read_bytes()
+    if not vertices or vertices%4 or len(data)!=vertices*8:
+        raise ValueError(f"{path.name} incomplete lettering")
+    for _,bottom,_,top,_,other_top,_,other_bottom in struct.iter_unpack("<8f",data):
+        if not (0<=top<bottom<=1 and top==other_top and bottom==other_bottom):
+            raise ValueError(f"{path.name} inverted or distorted lettering")
+
+
 def checked(i):
     d=scene(i)
     proof=READ(d/"proof.json")
@@ -112,6 +123,30 @@ def checked(i):
         raise ValueError(f"{i} budget, packing or centreline failure")
     check_compressed_images(web,model["textures"])
     stats=native["stats"]
+    mesh_names=[item["name"] for item in native["meshes"]]
+    if len(set(mesh_names))!=len(mesh_names):
+        raise ValueError(f"{i} duplicate Blender export name")
+    if SITES[i]["kind"]=="road":
+        edge=stats.get("trackside",{})
+        kerbs=edge.get("kerbs",{})
+        painted=next((m for m in native["meshes"] if m["name"]=="atlas-kerb"),None)
+        # 4 longitudinal stations × 5 transverse samples = 3 × 4 quads.
+        if not (painted and painted["color"] and painted["triangles"]==24*kerbs["units"]
+                and min(kerbs["entryM"],kerbs["exitM"])>0 and edge["barrierM"]):
+            raise ValueError(f"{i} missing circuit kerbs or barriers")
+        shades=READ(MANAGER/"data/balance/atlas-kerbs.json")["venues"][str(i)]["stripes"]
+        if kerbs["colours"]!=["#%02x%02x%02x"%tuple(rgb) for rgb in shades]:
+            raise ValueError(f"{i} stale kerb colours")
+    sheet=HERE/f"fieldwork/{i}/sheet.json"
+    if sheet.exists():
+        if stats.get("trackside",{}).get("measured")!=READ(sheet)["edition"]:
+            raise ValueError(f"{i} missing measured street furniture")
+        prefix="atlas-jeddah-" if i==159 else "atlas-city-"
+        if not any(name.startswith(prefix) for name in mesh_names):
+            raise ValueError(f"{i} missing event facilities")
+        for mesh in native["meshes"]:
+            if mesh["name"].startswith(("atlas-city-signs","atlas-jeddah-signs")):
+                check_sign_rows(d/(mesh["name"]+".uv"),mesh["vertices"])
     if SITES[i]["kind"]!="hill":
         from pit.pack import compact
         from pit.registry import register, Venue
@@ -155,6 +190,13 @@ def site_credit(i):
             lines.append("    "+url)
     lines.append("    "+SITES[i]["elevationSource"]+" | "+SITES[i]["geometrySource"])
     stats=READ(scene(i)/"blender.json")["stats"]
+    sheet=HERE/f"fieldwork/{i}/sheet.json"
+    if sheet.exists():
+        data=READ(sheet)
+        lines.append(f"    Street survey {data['edition']} | fieldwork/{i}/sheet.json")
+        for key,source in data["sources"].items():
+            lines.append("    "+" | ".join(str(x) for x in
+                         (key,source.get("title"),source.get("date"),source.get("licence")) if x))
     for key in ("mexico","rudskogen","eventBridges","spectatorLawns","nuerburgring","pit",
                 "southAustralia","montreal","buckingham","adelaideHeights",
                 "pitFront","jerez","jerezStands","eastPits","openPits"):
@@ -195,8 +237,24 @@ def publication(ids):
             landscapeM=stats["landscape"]["extentM"],estimatedCanopyHeights=stats["estimatedCanopyHeights"],
             municipalTreeHeights=stats["vegetation"].get("inspection",0),laserTreeHeights=stats["laserTreeHeights"],
             photogrammetricTreeHeights=stats["photogrammetricTreeHeights"])
+        if SITES[i]["kind"]=="road":
+            edge=stats["trackside"]
+            item["survey"]["trackside"]={key:edge[key] for key in
+                ("kerbs","mappedBarrierShare","barrierM","surfaceM2","assumedGravelM2","photoGravelM2","detailSamples","paintedM2")}
         if "pitFront" in stats:
             item["survey"]["frontageM"]=round(sum(r["spanM"] for r in stats["pitFront"]["runs"]),2)
+        elif i==7 and stats.get("venueCity",{}).get("parts",{}).get("pits"):
+            # Miami's dedicated pits replace pit/front.py. Match the long
+            # side of the measured rectangle used by c007.of in scene metres.
+            from atlasgeo import Venue
+            from measured import survey
+            sheet=survey(Venue(i,False))
+            block=next(v for v in sheet.data["structures"] if v["kind"]=="pit_building")
+            ring=sheet.polygon(block).minimum_rotated_rectangle.exterior.coords
+            from math import dist
+            item["survey"]["frontageM"]=round(max(dist(a,b) for a,b in zip(ring,ring[1:])),2)
+        if i==163:
+            item["survey"].update(frontageM=stats["valencia"]["Tinglado 4"],garageCount=24)
         if i==31:
             block,stand=stats["jerez"],stats["jerezStands"]
             item["survey"].update(frontageM=block["lengthM"],garageCount=block["garages"],
@@ -230,15 +288,24 @@ def materialize(src,destination):
     temp.replace(destination)
 
 
-def install():
+def install(ids=IDS):
     from pit.pack import package
-    manifest,results=publication(IDS)
+    manifest,results=publication(ids)
+    if ids!=IDS:
+        # Verified subset over the shipped manifest. The other venues keep
+        # the files, hashes and credits of the release they came from.
+        shipped=READ(MANAGER/"data/atlasModels.json")["models"]
+        merged={str(i):manifest["models"].get(str(i)) or shipped[str(i)] for i in IDS}
+        manifest["models"]=merged
+        manifest["hash"]=hashlib.sha256(encode(merged)).hexdigest()[:16]
     roads={str(i):READ(scene(i)/"pit.json") for i in IDS if SITES[i]["kind"]!="hill"}
     materialize(package(roads),STAGE/"data/atlasPitLanes.json")
     materialize(encode(manifest),STAGE/"data/atlasModels.json")
     materialize(encode(results),OUT/"Atlas-audit.json")
     # Write binaries first. Do not remove any files from earlier releases.
-    for model in manifest["models"].values():
+    for key,model in manifest["models"].items():
+        if int(key) not in ids:
+            continue
         path=Path(model["path"])
         materialize(STAGE/"web"/path.name,PUBLIC/"manager-assets"/path)
     for i in IDS:
@@ -247,12 +314,12 @@ def install():
     for name in ("atlasCatalog.json","atlasPitLanes.json","atlasModels.json"):
         materialize(STAGE/"data"/name,MANAGER/"data"/name)
     materialize(credits(IDS),NOTICES)
-    print("INSTALLED",len(IDS),manifest["hash"],sum(s["bytes"] for s in manifest["models"].values()))
+    print("INSTALLED",len(ids),"of",len(IDS),manifest["hash"],sum(s["bytes"] for s in manifest["models"].values()))
 
 
 if __name__=="__main__":
-    if sys.argv[1:]==["--install"]:
-        install()
+    if sys.argv[1:2]==["--install"]:
+        install(sorted(int(n) for n in sys.argv[2:]) or IDS)
     else:
         ids=[int(n) for n in sys.argv[1:]] or IDS
         manifest,results=publication(ids)

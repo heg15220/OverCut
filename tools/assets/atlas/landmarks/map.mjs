@@ -21,7 +21,7 @@ for(const key of process.argv.slice(2)){
   const box=[...geo([cx-d,cz+d]),...geo([cx+d,cz-d])];
   const url='https://api.openstreetmap.org/api/0.6/map.json?bbox='+box.map(x=>x.toFixed(7)).join(',');
   try {
-    const res=await fetch(url,{headers:{'User-Agent':'OverCut-Atlas/1.0 (motorsport venue landmarks; https://github.com/heg15220/OverCut)'},signal:AbortSignal.timeout(22000)});
+    const res=await fetch(url,{headers:{'User-Agent':'geographic-catalogue/2.0'},signal:AbortSignal.timeout(22000)});
     if(!res.ok)throw Error('HTTP '+res.status);
     const raw=await res.json();
     const points=new Map(raw.elements.filter(p=>p.type==='node').map(p=>[p.id,[p.lon,p.lat]]));

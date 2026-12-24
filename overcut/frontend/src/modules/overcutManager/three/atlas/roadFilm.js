@@ -59,6 +59,56 @@ function pitCoordinates(site, circuit, road, batches, field) {
   }
 }
 
+// RF-3D-03. Blender kerbs are separate cast blocks, with no row correspondence
+// to the procedural strip. Project each vertex onto a nearby 3D segment, so
+// that an overpass does not take the rain field of the road underneath it.
+function blockCoordinates(frames, circuit, mesh, field) {
+  const p = mesh.geometry.attributes.position;
+  const stride = names.length;
+  const values = new Float32Array(p.count * stride);
+  const bins = new Map();
+  const cell = 20;
+  const key = (x,z) => x*65536 + z;
+  for (let i=0; i<frames.length-1; i++) {
+    const a=frames[i], b=frames[i+1];
+    const pad = Math.max(a.half,b.half)+4;
+    for (let x=Math.floor((Math.min(a.x,b.x)-pad)/cell); x<=Math.floor((Math.max(a.x,b.x)+pad)/cell); x++) {
+      for (let z=Math.floor((Math.min(a.z,b.z)-pad)/cell); z<=Math.floor((Math.max(a.z,b.z)+pad)/cell); z++) {
+        const k=key(x,z);
+        if (!bins.has(k)) bins.set(k,[]);
+        bins.get(k).push(i);
+      }
+    }
+  }
+  const v = new THREE.Vector3();
+  mesh.updateMatrix();
+  for (let j=0; j<p.count; j++) {
+    const {x,y,z}=v.fromBufferAttribute(p,j).applyMatrix4(mesh.matrix);
+    const candidates = bins.get(key(Math.floor(x/cell),Math.floor(z/cell)));
+    if (!candidates) return null;
+    let best=Infinity, i=0, t=0, lat=0;
+    for (const k of candidates) {
+      const a=frames[k], b=frames[k+1], dx=b.x-a.x, dz=b.z-a.z;
+      const f=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz || 1)));
+      const u=x-a.x-f*dx, w=z-a.z-f*dz;
+      const cross=u*(a.nx+f*(b.nx-a.nx))+w*(a.nz+f*(b.nz-a.nz));
+      const h=y-a.y-f*(b.y-a.y)-cross*(a.slope+f*(b.slope-a.slope));
+      const d=u*u+w*w+h*h;
+      if (d<best) { best=d; i=k; t=f; lat=cross; }
+    }
+    const mix = arr => arr[i] + t*(arr[(i+1)%arr.length]-arr[i]);
+    const share=mix(circuit.distShare), off=j*stride;
+    values[off]=lat;
+    values[off+1]=lineAt(circuit,share).line;
+    values[off+2]=sectorCoordOf(share,circuit.sectors);
+    values[off+3]=mix(field.left);
+    values[off+4]=mix(field.right);
+    values[off+5]=share;
+    values[off+6]=frames[i].bend+t*(frames[i+1].bend-frames[i].bend);
+  }
+  return {mesh,values,index:values.length};
+}
+
 // A 3D metre of inclined ribbon is not a metre on the saved XZ path.
 // Convert by station, proportionally inside each individual segment.
 export function roadCoordinates(site, circuit, road, slots) {
@@ -109,6 +159,11 @@ export function roadCoordinates(site, circuit, road, slots) {
     });
   };
   visitRoadSections(site, visible, road, strip);
+  const kerb = batches.get("kerb");
+  if (site.kind === "road" && kerb && kerb.index !== kerb.values.length) {
+    const cast = blockCoordinates(frames, circuit, kerb.mesh, field);
+    if (cast) batches.set("kerb", cast);
+  }
   pitCoordinates(site, circuit, road, batches, field);
   const materials = new Map();
   // A stale export must never sample another lane or another surface's

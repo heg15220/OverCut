@@ -1304,8 +1304,11 @@ describe("CAM-C2 · GS-07 / VIEW-08: the view draws the engine's racing line (RF
       const { line } = trackDataFor(c);
       const n = c.points.length;
       c.corners.forEach((corner) => {
-        const i = Math.round(corner.apex * n) % n;
-        const drawn = positionAt(c, i / n, 0);
+        // Compare the same physical station. The chord lengths around
+        // hairpins and the closing segment differ from a uniform lap.
+        const i = c.distShare.slice(0,n).reduce((nearest, s, k) =>
+          Math.abs(s - corner.apex) < Math.abs(c.distShare[nearest] - corner.apex) ? k : nearest, 0);
+        const drawn = positionAt(c, c.distShare[i], 0);
         expect(Math.abs(drawn.axisOffset - line[i])).toBeLessThanOrEqual(1.5);
       });
     });

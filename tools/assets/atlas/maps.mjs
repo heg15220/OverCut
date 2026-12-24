@@ -43,10 +43,11 @@ export function buildingTiles(site, points) {
 
 async function download() {
   fs.mkdirSync(dir, { recursive: true });
-  const headers = { "User-Agent": "OverCut-Atlas/1.0 (+https://github.com/heg15220/OverCut)" };
+  const headers = { "User-Agent": "geographic-catalogue/2.0" };
   const source = await fetch("https://tiles.openfreemap.org/planet", { headers });
   const [url] = (await source.json()).tiles;
-  const sites = JSON.parse(fs.readFileSync(new URL("sites.json", import.meta.url)));
+  const ids = process.argv.slice(2).filter(s=>/^\d+$/.test(s)).map(Number);
+  const sites = JSON.parse(fs.readFileSync(new URL("sites.json", import.meta.url))).filter(s=>!ids.length||ids.includes(s.id));
   const queue = new Map();
   for (const s of sites)
     if (s.lat != null) for (const t of tiles(s)) if (!fs.existsSync(t.file)) queue.set(t.file, t);
@@ -54,10 +55,13 @@ async function download() {
     for (const s of sites)
       if (s.lat != null) {
         const file = new URL(
-          "../../../overcut/frontend/src/modules/overcutManager/data/atlas/" + s.id + ".json",
+          (process.env.ATLAS_STAGE ? "../.cache/atlas-stage/data/atlas/" : "../../../overcut/frontend/src/modules/overcutManager/data/atlas/") + s.id + ".json",
           import.meta.url,
         );
-        const { points } = JSON.parse(fs.readFileSync(file));
+        const survey = new URL("./fieldwork/"+s.id+"/ref.json",import.meta.url);
+        const { points } = !fs.existsSync(file) && fs.existsSync(survey)
+          ? {points:JSON.parse(fs.readFileSync(survey)).xy.map(([x,y])=>[x,0,-y])}
+          : JSON.parse(fs.readFileSync(file));
         for (const t of buildingTiles(s, points)) if (!fs.existsSync(t.file)) queue.set(t.file, t);
       }
   }

@@ -24,7 +24,7 @@ const years={61:2009,68:2017,82:2021,84:2018,101:2010,108:2021,114:2021,115:2020
 const periodYears={61:2008,149:2008,150:2009};
 let sas;
 async function get(url) {
-  const r=await fetch(url,{headers:{"User-Agent":"OverCut geographic catalogue/2"},signal:AbortSignal.timeout(60000)});
+  const r=await fetch(url,{headers:{"User-Agent":"geographic-catalogue/2.0"},signal:AbortSignal.timeout(60000)});
   if(!r.ok)throw Error(r.status+" "+r.statusText);
   return r.json();
 }
@@ -52,7 +52,7 @@ async function historical(id,meta,year,key=id) {
   let bytes;
   if(fs.existsSync(archived))bytes=fs.readFileSync(archived);
   else {
-    const response=await fetch(request,{signal:AbortSignal.timeout(120000),headers:{"User-Agent":"OverCut geographic catalogue/2"}});
+    const response=await fetch(request,{signal:AbortSignal.timeout(120000),headers:{"User-Agent":"geographic-catalogue/2.0"}});
     if(!response.ok||!response.headers.get("content-type")?.includes("image"))throw Error("NAIP HTTP "+response.status);
     bytes=Buffer.from(await response.arrayBuffer());
   }

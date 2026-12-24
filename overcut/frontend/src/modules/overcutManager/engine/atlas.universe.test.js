@@ -7,6 +7,7 @@ import { createCareer, closeWeekend, completeRace, weekendRaceArgs, seasonWorld 
 import { createRaceSession } from "./worker/raceSession";
 import { mirrorOf } from "./worker/raceClient";
 import { baseGrid, basePoints, prepareCustomSeason, tracks } from "./customSeason";
+import { decodeHalves, encodeHalves } from "./atlasPath";
 import { circuitFor } from "./venue";
 import { trackDataFor } from "./trackData";
 import { saveLocal, loadLocal } from "./save";
@@ -29,7 +30,7 @@ test("RF-3D-03 RNF-06 | a full Atlas calendar keeps the surveyed position after 
   const career = createCareer(context, { year, seed, teamId, personalized });
   expect(saveLocal(career)).toBe(true);
   const saved = loadLocal();
-  expect(saved.world.races).toHaveLength(154);
+  expect(saved.world.races).toHaveLength(159);
   for (const [k,race] of saved.world.races.entries()) {
     const site = await loadSite(rounds[k].atlasId);
     const circuit = circuitFor(race, year);
@@ -84,3 +85,8 @@ test("RF-3D-03 RNF-06 | a full Atlas calendar keeps the surveyed position after 
   }
   expect(Boolean(saved.review?.champion)).toBe(live);
 }, live ? 900000 : 60000);
+
+test("RF-3D-03 RNF-06 half widths survive the save within half a decimetre and bound the racing line", () => {
+  const halves = [4.2, 5.55, 9, 12.75];
+  decodeHalves(encodeHalves(halves)).forEach((v, i) => expect(Math.abs(v - halves[i])).toBeLessThanOrEqual(0.0501));
+});

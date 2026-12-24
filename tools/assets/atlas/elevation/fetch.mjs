@@ -38,7 +38,7 @@ async function collect(s) {
     search.set("size",count+","+count);
     const url = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?"+search;
     try {
-      const response = await fetch(url,{headers:{"User-Agent":"OverCut-Atlas/1.0 (+https://github.com/heg15220/OverCut)"}, signal:AbortSignal.timeout(90000)});
+      const response = await fetch(url,{headers:{"User-Agent":"geographic-catalogue/2.0"}, signal:AbortSignal.timeout(90000)});
       if (!response.ok) throw Error("HTTP "+response.status);
       const b = Buffer.from(await response.arrayBuffer());
       const grid = readTiff(b);

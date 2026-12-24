@@ -128,7 +128,21 @@ export function dirtGrades(site, xy, prior, fit, survey) {
 // RF-3D-03 §7.2. The surface model includes roofs, trees and pre-event
 // works. Use a robust local estimate in metres along the lap, including
 // the seam. Never mix the opposing carriageways of the Baku boulevard.
-const profileRadiusM = {153: 28, 154: 44, 155: 65, 156: 29, 157: 26};
+const profileRadiusM = {153: 28, 154: 44, 155: 65, 156: 29, 157: 26,
+  158: 12, 159: 45, 160: 30, 161: 45, 163: 24};
+// Boulevard Louis II and the Tunnel Louis II. The surface model returns the
+// hotel deck overhead. Hold the road between the levels at both mouths.
+const covered = {158: [1545, 1930]};
+function underDeck([from,to],xy,y) {
+  const s=[0];
+  for(let i=1;i<xy.length;i++) s.push(s[i-1]+distance(xy[i],xy[i-1]));
+  const a=s.findIndex(d=>d>=from), b=s.findIndex(d=>d>=to);
+  return y.map((h,i)=>{
+    if(i<=a || i>=b) return h;
+    const t=(s[i]-s[a])/(s[b]-s[a]);
+    return y[a]+(y[b]-y[a])*t*t*(3-2*t);
+  });
+}
 function raceProfile(xy, y, sigma) {
   const n = xy.length;
   const step = xy.map((p,i) => distance(p,xy[(i+1)%n]));
@@ -160,8 +174,15 @@ function raceProfile(xy, y, sigma) {
 }
 
 export function reviewGrades(site, xy, y, source, survey) {
+  // Decks measured over a street course: the model returns their top.
+  for (const span of site.covered || []) if (!survey) y = underDeck(span, xy, y);
   if (source==="Mapterhorn" && !survey && profileRadiusM[site.id]) {
-    return raceProfile(xy,y,profileRadiusM[site.id]);
+    // At Valencia the DEM records water between the two open leaves.
+    // Interpolate between dry approaches before smoothing the closed deck.
+    if (site.id===163) y = underDeck([1685,1905],xy,y);
+    // Clear the deck first: its flanks would bleed into both approaches.
+    const floor=covered[site.id] && !site.halves ? underDeck(covered[site.id],xy,y) : y;
+    return raceProfile(xy,floor,profileRadiusM[site.id]);
   }
   const band = straight[site.id];
   if (source !== "Mapterhorn" || survey || (!band && site.id !== 93)) return y;

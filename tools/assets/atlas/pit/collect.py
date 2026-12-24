@@ -49,7 +49,7 @@ EXCLUDE = {101, 103, 135, 147}
 # Registered against the corresponding aerial image or the 2025 Norwegian
 # surface model. 5 uses the taxiway to the right of the St Petersburg grid.
 # These OSM-derived service lines are not tagged highway=raceway.
-SERVICE = {5: [516], 30: [43], 37: [47, 100], 75: [26], 102: [7]}
+SERVICE = {5: [516], 30: [43], 37: [47, 100], 75: [26], 102: [7], 161: [89]}
 
 # OpenStreetMap via OpenTrackData. At Buddh the parallel branch does
 # not carry the usual pit_lane tag. Lusail also has a MotoGP entrance.
@@ -58,6 +58,7 @@ TRACK_WAYS = {
     155: ("singapore", [100484287]),
     156: ("buddh", [188019426]),
     157: ("lusail", [1037707300, 196193732]),
+    158: ("monaco", [850261588]),
 }
 
 # Hash of the unadjusted local way, frontage relative to the timing

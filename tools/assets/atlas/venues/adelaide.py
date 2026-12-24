@@ -145,7 +145,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 2:
         data = Path(sys.argv[1]).read_bytes()
     else:
-        with urlopen(Request(URL, headers={"User-Agent":"OverCut/1.0 Atlas"}), timeout=60) as response:
+        with urlopen(Request(URL, headers={"User-Agent":"geographic-catalogue/2.0"}), timeout=60) as response:
             data = response.read(5000000)
     site = Venue(6, with_returns=False)
     info = prepare(site, data)

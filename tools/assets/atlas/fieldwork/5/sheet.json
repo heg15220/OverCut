@@ -1,0 +1,13819 @@
+{
+ "id": 5,
+ "edition": "2026",
+ "lengthM": 2897,
+ "direction": "cw",
+ "sources": {
+  "pin26": {
+   "title": "Pinellas County orthoimagery Aerials2026",
+   "url": "https://egis.pinellas.gov/gis/rest/services/Aerials2026/ImageServer",
+   "date": "2026-01",
+   "licence": "Pinellas County eGIS, public service",
+   "use": "runway lines, pit lane, permanent kerbs, wall footprints"
+  },
+  "pin25": {
+   "title": "Pinellas County orthoimagery Aerials2025",
+   "url": "https://egis.pinellas.gov/gis/rest/services/Aerials2025/ImageServer",
+   "date": "2025-01",
+   "licence": "Pinellas County eGIS, public service",
+   "use": "cross-check"
+  },
+  "pin24": {
+   "title": "Pinellas County orthoimagery Aerials2024",
+   "url": "https://egis.pinellas.gov/gis/rest/services/Aerials2024/ImageServer",
+   "date": "2024-01",
+   "licence": "Pinellas County eGIS, public service",
+   "use": "street curbs and lane lines, runway wall footprints"
+  },
+  "pin23": {
+   "title": "Pinellas County orthoimagery Aerials2023",
+   "url": "https://egis.pinellas.gov/gis/rest/services/Aerials/Aerials2023/ImageServer",
+   "date": "2023-01",
+   "licence": "Pinellas County eGIS, public service",
+   "use": "race asphalt in the car park"
+  },
+  "pin21": {
+   "title": "Pinellas County orthoimagery Aerials2021",
+   "url": "https://egis.pinellas.gov/gis/rest/services/Aerials/Aerials2021/ImageServer",
+   "date": "2021",
+   "licence": "Pinellas County eGIS, public service",
+   "use": "limits of the race asphalt at T1-T2 and T4-T7"
+  },
+  "photos24": {
+   "title": "2024 Firestone Grand Prix of St. Petersburg, photographs",
+   "url": "https://commons.wikimedia.org/wiki/Category:2024_Firestone_Grand_Prix_of_St._Petersburg",
+   "date": "2024-03",
+   "licence": "Creative Commons, see each file",
+   "use": "T4 kerb"
+  },
+  "onboard25": {
+   "title": "Turn by turn at St. Petersburg, onboard footage of 2025",
+   "url": "https://www.nascar.com/?p=502152",
+   "date": "2025-03",
+   "licence": "consulted only",
+   "use": "walls against lane lines, kerbs at every turn"
+  },
+  "photos26": {
+   "title": "2026 St. Petersburg galleries (Friday, Saturday, Sunday)",
+   "url": "https://www.autosport.com/indycar/galleries/st-pete-sunday-in-photos/12030/",
+   "date": "2026-03-01",
+   "licence": "consulted only",
+   "use": "walls on Bayshore, kerb colours, pit lane"
+  },
+  "map26": {
+   "title": "INDYCAR track map 2026",
+   "url": "https://www.indycar.com/-/media/IndyCar/Schedules/TrackMaps/StPete_TrackMap.jpg",
+   "date": "2026",
+   "licence": "consulted only",
+   "use": "turn numbers, pit side"
+  },
+  "pits26": {
+   "title": "INDYCAR pit assignments, St. Petersburg 2026",
+   "url": "https://www.indycar.com/-/media/Files/2026/NICS/01-STP/indycar-pitassignments-STP26.pdf",
+   "date": "2026-02",
+   "licence": "consulted only",
+   "use": "number and length of pit boxes"
+  },
+  "photos25": {
+   "title": "2025 St. Petersburg galleries",
+   "url": "https://www.motorsport.com/indycar/photos/",
+   "date": "2025-03-02",
+   "licence": "consulted only",
+   "use": "runway fence, pit wall, stands, Dan Wheldon Way"
+  },
+  "fest26": {
+   "title": "Festival map 2026",
+   "url": "https://gpstpete.com/plan-your-visit/festival-map",
+   "date": "2026",
+   "licence": "consulted only",
+   "use": "stands, suites, footbridges and video boards; its pit side is to scale along s within about 10 m"
+  },
+  "build": {
+   "title": "St. Pete track build, INDYCAR 2025-02-06 and earlier years",
+   "url": "https://www.indycar.com/news/2025/02/02-06-StPete-Track-Build",
+   "date": "2025-02",
+   "licence": "consulted only",
+   "use": "18000 ft of concrete barrier and of panel fence, tyre walls"
+  },
+  "dali": {
+   "title": "The Dali Museum, building facts and photographs",
+   "url": "https://thedali.org/about-the-museum/the-building/",
+   "date": "2011-2026",
+   "licence": "consulted only; Wikimedia Commons photographs under CC",
+   "use": "museum heights, walls, glass"
+  },
+  "maha": {
+   "title": "Mahaffey Theater photographs",
+   "url": "https://commons.wikimedia.org/wiki/Category:Mahaffey_Theater",
+   "date": "2011-2021",
+   "licence": "Creative Commons, see each file",
+   "use": "colonnade, glass drum"
+  },
+  "lang": {
+   "title": "Al Lang Stadium photographs",
+   "url": "https://commons.wikimedia.org/wiki/Category:Al_Lang_Stadium",
+   "date": "2006-2015",
+   "licence": "Creative Commons, see each file",
+   "use": "concrete canopy, seats, masts"
+  },
+  "tower": {
+   "title": "FAA/AAAE contract tower construction data",
+   "url": "https://member.aaae.org/common/Uploaded files/USCTA_Constr-Data_6.4.23_UPDATED.pdf",
+   "date": "2023-06",
+   "licence": "consulted only",
+   "use": "control tower: cab floor at 58 ft, four levels below the cab, 2011"
+  },
+  "bayt": {
+   "title": "Bayfront Tower, Skyscraper Center",
+   "url": "https://www.skyscrapercenter.com/building/bayfront-tower/20967",
+   "date": "2026",
+   "licence": "consulted only",
+   "use": "101.5 m, 29 floors"
+  },
+  "nascar26": {
+   "title": "St. Petersburg circuit turn by turn, 2026 truck race of the same weekend",
+   "url": "https://www.nascar.com/news-media/2026/02/27/craftsman-truck-series-2026-st-petersburg-circuit-turn-by-turn-analysis/amp/",
+   "date": "2026-02-27",
+   "licence": "consulted only",
+   "use": "tyres after the T2 kerb; read through a search summary, the page refuses direct reading"
+  },
+  "t4news": {
+   "title": "Changes to St. Petersburg track after the 2023 crash",
+   "url": "https://speedcafe.com/changes-to-st-petersburg-indycar-track-after-mclaughlin-grosjean-crash/",
+   "date": "2024-03",
+   "licence": "consulted only",
+   "use": "T4 tyre barrier shortened by 3.7 m for 2024"
+  }
+ },
+ "start": {
+  "s": 2782,
+  "src": [
+   "pin26",
+   "pin25"
+  ],
+  "conf": "S"
+ },
+ "edges": [
+  {
+   "s": 0.0,
+   "l": -6.1,
+   "r": 10.8,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 20.0,
+   "l": -6.1,
+   "r": 10.8,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 40.0,
+   "l": -6.1,
+   "r": 10.8,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 60.0,
+   "l": -6.1,
+   "r": 10.8,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 80.0,
+   "l": -6.1,
+   "r": 10.83,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 100.0,
+   "l": -6.1,
+   "r": 10.9,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 120.0,
+   "l": -6.1,
+   "r": 10.97,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 140.0,
+   "l": -6.1,
+   "r": 11.0,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 160.0,
+   "l": -5.93,
+   "r": 11.0,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 165.0,
+   "l": -5.89,
+   "r": 11.0,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 170.0,
+   "l": -5.85,
+   "r": 11.0,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 175.0,
+   "l": -5.8,
+   "r": 10.99,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 180.0,
+   "l": -5.77,
+   "r": 10.95,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 185.0,
+   "l": -5.89,
+   "r": 10.9,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 190.0,
+   "l": -6.82,
+   "r": 10.67,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 195.0,
+   "l": -9.4,
+   "r": 10.3,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 200.0,
+   "l": -10.0,
+   "r": 9.9,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 205.0,
+   "l": -10.66,
+   "r": 8.04,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 210.0,
+   "l": -11.3,
+   "r": 7.3,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 215.0,
+   "l": -11.86,
+   "r": 7.54,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 220.0,
+   "l": -12.3,
+   "r": 8.0,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 225.0,
+   "l": -12.63,
+   "r": 8.3,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 230.0,
+   "l": -12.8,
+   "r": 8.43,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 235.0,
+   "l": -12.73,
+   "r": 8.49,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 240.0,
+   "l": -12.6,
+   "r": 8.47,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 245.0,
+   "l": -12.45,
+   "r": 8.2,
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 250.0,
+   "l": -12.2,
+   "r": 7.42,
+   "src": [
+    "pin21",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 255.0,
+   "l": -11.24,
+   "r": 6.93,
+   "src": [
+    "pin21",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 260.0,
+   "l": -10.0,
+   "r": 6.8,
+   "src": [
+    "pin21",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 265.0,
+   "l": -9.15,
+   "r": 6.85,
+   "src": [
+    "pin21",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 270.0,
+   "l": -8.5,
+   "r": 6.95,
+   "src": [
+    "pin21",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 275.0,
+   "l": -8.1,
+   "r": 7.18,
+   "src": [
+    "pin21",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 280.0,
+   "l": -7.8,
+   "r": 7.4,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 285.0,
+   "l": -7.53,
+   "r": 7.56,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 290.0,
+   "l": -7.3,
+   "r": 7.69,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 295.0,
+   "l": -7.09,
+   "r": 7.8,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 300.0,
+   "l": -6.9,
+   "r": 7.87,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 305.0,
+   "l": -6.7,
+   "r": 7.93,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 310.0,
+   "l": -6.47,
+   "r": 8.0,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 315.0,
+   "l": -6.24,
+   "r": 8.11,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 320.0,
+   "l": -6.06,
+   "r": 8.26,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 325.0,
+   "l": -5.9,
+   "r": 8.46,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 330.0,
+   "l": -5.68,
+   "r": 8.7,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 335.0,
+   "l": -5.48,
+   "r": 9.11,
+   "src": [
+    "pin21"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 340.0,
+   "l": -5.3,
+   "r": 9.6,
+   "src": [
+    "pin21",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 345.0,
+   "l": -5.14,
+   "r": 10.07,
+   "src": [
+    "pin21",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 350.0,
+   "l": -5.13,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 355.0,
+   "l": -5.35,
+   "r": 10.54,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 360.0,
+   "l": -5.65,
+   "r": 10.6,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 365.0,
+   "l": -6.0,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 370.0,
+   "l": -6.34,
+   "r": 10.0,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 375.0,
+   "l": -6.6,
+   "r": 9.36,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 380.0,
+   "l": -6.74,
+   "r": 8.6,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 385.0,
+   "l": -6.8,
+   "r": 7.9,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 390.0,
+   "l": -6.8,
+   "r": 7.3,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 395.0,
+   "l": -6.8,
+   "r": 6.84,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 400.0,
+   "l": -6.8,
+   "r": 6.6,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 405.0,
+   "l": -6.8,
+   "r": 6.62,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 410.0,
+   "l": -6.8,
+   "r": 6.66,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 415.0,
+   "l": -6.8,
+   "r": 6.72,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 420.0,
+   "l": -6.8,
+   "r": 6.8,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 425.0,
+   "l": -6.8,
+   "r": 6.96,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 430.0,
+   "l": -6.8,
+   "r": 7.2,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 435.0,
+   "l": -6.8,
+   "r": 7.56,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 440.0,
+   "l": -6.8,
+   "r": 7.8,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 445.0,
+   "l": -6.8,
+   "r": 7.8,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 450.0,
+   "l": -6.8,
+   "r": 7.8,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 455.0,
+   "l": -7.01,
+   "r": 7.59,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 460.0,
+   "l": -7.4,
+   "r": 7.2,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 465.0,
+   "l": -7.81,
+   "r": 6.7,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 470.0,
+   "l": -8.3,
+   "r": 6.2,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 475.0,
+   "l": -8.94,
+   "r": 5.83,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 480.0,
+   "l": -9.6,
+   "r": 5.6,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 485.0,
+   "l": -10.18,
+   "r": 5.55,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 490.0,
+   "l": -10.6,
+   "r": 5.5,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 495.0,
+   "l": -10.81,
+   "r": 5.35,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 500.0,
+   "l": -10.9,
+   "r": 5.2,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 505.0,
+   "l": -10.51,
+   "r": 5.13,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 510.0,
+   "l": -9.8,
+   "r": 5.08,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 515.0,
+   "l": -9.03,
+   "r": 5.04,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 520.0,
+   "l": -8.3,
+   "r": 5.0,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 525.0,
+   "l": -7.77,
+   "r": 4.97,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 530.0,
+   "l": -7.4,
+   "r": 4.93,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 535.0,
+   "l": -7.21,
+   "r": 4.91,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 540.0,
+   "l": -7.1,
+   "r": 4.9,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 560.0,
+   "l": -7.0,
+   "r": 4.9,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 580.0,
+   "l": -7.0,
+   "r": 4.9,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 600.0,
+   "l": -7.0,
+   "r": 4.9,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 620.0,
+   "l": -7.0,
+   "r": 4.9,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 640.0,
+   "l": -7.0,
+   "r": 4.9,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 660.0,
+   "l": -7.0,
+   "r": 4.91,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 680.0,
+   "l": -7.0,
+   "r": 4.92,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 700.0,
+   "l": -7.0,
+   "r": 4.93,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 720.0,
+   "l": -7.0,
+   "r": 4.94,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 740.0,
+   "l": -7.0,
+   "r": 4.96,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 760.0,
+   "l": -7.0,
+   "r": 4.98,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 780.0,
+   "l": -7.0,
+   "r": 5.0,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 800.0,
+   "l": -7.0,
+   "r": 5.19,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 820.0,
+   "l": -7.0,
+   "r": 5.6,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 840.0,
+   "l": -7.0,
+   "r": 6.4,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 845.0,
+   "l": -7.0,
+   "r": 6.69,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 850.0,
+   "l": -7.0,
+   "r": 7.02,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 855.0,
+   "l": -7.01,
+   "r": 7.35,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 860.0,
+   "l": -7.05,
+   "r": 7.6,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 865.0,
+   "l": -7.11,
+   "r": 7.8,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 870.0,
+   "l": -7.2,
+   "r": 7.9,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 875.0,
+   "l": -7.49,
+   "r": 7.88,
+   "src": [
+    "pin24",
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 880.0,
+   "l": -8.0,
+   "r": 7.8,
+   "src": [
+    "pin24",
+    "onboard25",
+    "photos24"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 885.0,
+   "l": -8.82,
+   "r": 6.51,
+   "src": [
+    "pin24",
+    "onboard25",
+    "photos24"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 890.0,
+   "l": -9.5,
+   "r": 4.5,
+   "src": [
+    "pin24",
+    "onboard25",
+    "photos24"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 895.0,
+   "l": -9.71,
+   "r": 3.6,
+   "src": [
+    "pin24",
+    "onboard25",
+    "photos24"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 900.0,
+   "l": -9.8,
+   "r": 4.29,
+   "src": [
+    "pin24",
+    "onboard25",
+    "photos24"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 905.0,
+   "l": -9.66,
+   "r": 5.15,
+   "src": [
+    "pin24",
+    "onboard25",
+    "photos24"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 910.0,
+   "l": -9.4,
+   "r": 5.8,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 915.0,
+   "l": -9.05,
+   "r": 6.28,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 920.0,
+   "l": -8.7,
+   "r": 6.6,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 925.0,
+   "l": -8.5,
+   "r": 6.78,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 930.0,
+   "l": -8.3,
+   "r": 6.89,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 935.0,
+   "l": -7.95,
+   "r": 6.89,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 940.0,
+   "l": -7.5,
+   "r": 6.85,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 945.0,
+   "l": -7.0,
+   "r": 6.8,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 950.0,
+   "l": -6.16,
+   "r": 6.77,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 955.0,
+   "l": -5.18,
+   "r": 6.74,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 960.0,
+   "l": -5.0,
+   "r": 6.7,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 965.0,
+   "l": -5.05,
+   "r": 6.54,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 970.0,
+   "l": -5.35,
+   "r": 6.24,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 975.0,
+   "l": -5.59,
+   "r": 5.9,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 980.0,
+   "l": -5.6,
+   "r": 5.44,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 985.0,
+   "l": -5.6,
+   "r": 5.1,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 990.0,
+   "l": -5.67,
+   "r": 5.05,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 995.0,
+   "l": -6.21,
+   "r": 5.01,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 1000.0,
+   "l": -6.8,
+   "r": 5.0,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 1005.0,
+   "l": -7.2,
+   "r": 5.01,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 1010.0,
+   "l": -7.5,
+   "r": 5.02,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 1015.0,
+   "l": -7.7,
+   "r": 5.06,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 1020.0,
+   "l": -7.8,
+   "r": 5.1,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 1025.0,
+   "l": -7.8,
+   "r": 5.36,
+   "src": [
+    "pin21",
+    "pin23"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 1030.0,
+   "l": -7.8,
+   "r": 5.6,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1035.0,
+   "l": -7.72,
+   "r": 5.54,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1040.0,
+   "l": -7.6,
+   "r": 5.4,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1045.0,
+   "l": -7.51,
+   "r": 5.06,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1050.0,
+   "l": -7.4,
+   "r": 4.7,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1055.0,
+   "l": -7.23,
+   "r": 4.5,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1060.0,
+   "l": -7.0,
+   "r": 4.4,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1065.0,
+   "l": -6.66,
+   "r": 4.62,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1070.0,
+   "l": -6.3,
+   "r": 5.0,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1075.0,
+   "l": -5.99,
+   "r": 5.41,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1080.0,
+   "l": -5.8,
+   "r": 5.7,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1085.0,
+   "l": -5.76,
+   "r": 5.78,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1090.0,
+   "l": -5.73,
+   "r": 5.85,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1095.0,
+   "l": -5.71,
+   "r": 5.89,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1100.0,
+   "l": -5.7,
+   "r": 5.9,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1105.0,
+   "l": -5.7,
+   "r": 5.9,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1110.0,
+   "l": -5.71,
+   "r": 5.89,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1115.0,
+   "l": -5.72,
+   "r": 5.88,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1120.0,
+   "l": -5.74,
+   "r": 5.86,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1125.0,
+   "l": -5.77,
+   "r": 5.83,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1130.0,
+   "l": -5.8,
+   "r": 5.8,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1135.0,
+   "l": -6.06,
+   "r": 5.62,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1140.0,
+   "l": -6.6,
+   "r": 5.3,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1145.0,
+   "l": -7.57,
+   "r": 4.87,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1150.0,
+   "l": -8.65,
+   "r": 4.8,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1155.0,
+   "l": -9.36,
+   "r": 4.82,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1160.0,
+   "l": -9.58,
+   "r": 5.27,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1165.0,
+   "l": -9.5,
+   "r": 5.9,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1170.0,
+   "l": -9.2,
+   "r": 6.6,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1175.0,
+   "l": -8.96,
+   "r": 7.08,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1180.0,
+   "l": -8.8,
+   "r": 7.4,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1185.0,
+   "l": -8.76,
+   "r": 7.59,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1190.0,
+   "l": -8.73,
+   "r": 7.75,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1195.0,
+   "l": -8.71,
+   "r": 7.86,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1200.0,
+   "l": -8.7,
+   "r": 7.9,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1205.0,
+   "l": -8.7,
+   "r": 7.89,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1210.0,
+   "l": -8.71,
+   "r": 7.87,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1215.0,
+   "l": -8.72,
+   "r": 7.83,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1220.0,
+   "l": -8.74,
+   "r": 7.78,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1225.0,
+   "l": -8.77,
+   "r": 7.7,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1230.0,
+   "l": -8.8,
+   "r": 7.27,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1235.0,
+   "l": -9.1,
+   "r": 6.4,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1240.0,
+   "l": -9.65,
+   "r": 4.75,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1245.0,
+   "l": -10.4,
+   "r": 3.1,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1250.0,
+   "l": -10.97,
+   "r": 2.11,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1255.0,
+   "l": -10.9,
+   "r": 1.92,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1260.0,
+   "l": -10.34,
+   "r": 2.3,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1265.0,
+   "l": -9.19,
+   "r": 3.35,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1270.0,
+   "l": -8.12,
+   "r": 4.41,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1275.0,
+   "l": -7.44,
+   "r": 5.2,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1280.0,
+   "l": -7.0,
+   "r": 5.59,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1285.0,
+   "l": -6.69,
+   "r": 5.8,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1290.0,
+   "l": -6.42,
+   "r": 5.9,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1295.0,
+   "l": -6.22,
+   "r": 5.97,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1300.0,
+   "l": -6.1,
+   "r": 6.0,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1305.0,
+   "l": -6.04,
+   "r": 6.0,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1310.0,
+   "l": -5.98,
+   "r": 5.98,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1315.0,
+   "l": -5.94,
+   "r": 5.96,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1320.0,
+   "l": -5.9,
+   "r": 5.93,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1325.0,
+   "l": -5.87,
+   "r": 5.9,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1330.0,
+   "l": -5.85,
+   "r": 5.87,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1335.0,
+   "l": -5.82,
+   "r": 5.84,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1355.0,
+   "l": -5.73,
+   "r": 5.62,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1375.0,
+   "l": -5.65,
+   "r": 5.6,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1395.0,
+   "l": -5.6,
+   "r": 5.6,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1415.0,
+   "l": -5.6,
+   "r": 5.6,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1435.0,
+   "l": -5.61,
+   "r": 5.61,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1455.0,
+   "l": -5.62,
+   "r": 5.62,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1475.0,
+   "l": -5.64,
+   "r": 5.63,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1495.0,
+   "l": -5.67,
+   "r": 5.64,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1515.0,
+   "l": -5.71,
+   "r": 5.66,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1535.0,
+   "l": -5.77,
+   "r": 5.69,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1555.0,
+   "l": -6.1,
+   "r": 6.07,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1575.0,
+   "l": -6.2,
+   "r": 6.2,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1595.0,
+   "l": -6.2,
+   "r": 6.2,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1615.0,
+   "l": -6.2,
+   "r": 6.2,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1635.0,
+   "l": -6.2,
+   "r": 6.2,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1655.0,
+   "l": -6.2,
+   "r": 6.2,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1675.0,
+   "l": -6.2,
+   "r": 6.2,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1695.0,
+   "l": -6.2,
+   "r": 6.2,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1715.0,
+   "l": -6.2,
+   "r": 6.19,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1735.0,
+   "l": -6.21,
+   "r": 6.17,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1755.0,
+   "l": -6.23,
+   "r": 6.14,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1775.0,
+   "l": -6.25,
+   "r": 6.12,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1795.0,
+   "l": -6.29,
+   "r": 6.1,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1815.0,
+   "l": -6.52,
+   "r": 6.16,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1820.0,
+   "l": -6.6,
+   "r": 6.2,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1825.0,
+   "l": -6.67,
+   "r": 6.48,
+   "src": [
+    "pin24",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1830.0,
+   "l": -6.62,
+   "r": 7.0,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1835.0,
+   "l": -5.33,
+   "r": 7.72,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1840.0,
+   "l": -4.01,
+   "r": 8.52,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1845.0,
+   "l": -3.1,
+   "r": 9.29,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1850.0,
+   "l": -2.9,
+   "r": 9.8,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1855.0,
+   "l": -3.5,
+   "r": 10.0,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1860.0,
+   "l": -4.3,
+   "r": 9.94,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1865.0,
+   "l": -4.59,
+   "r": 9.74,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1870.0,
+   "l": -4.8,
+   "r": 9.3,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1875.0,
+   "l": -5.09,
+   "r": 8.83,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1880.0,
+   "l": -5.3,
+   "r": 8.49,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1885.0,
+   "l": -5.38,
+   "r": 8.24,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1890.0,
+   "l": -5.44,
+   "r": 8.1,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1895.0,
+   "l": -5.49,
+   "r": 8.03,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1900.0,
+   "l": -5.5,
+   "r": 8.0,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1905.0,
+   "l": -5.5,
+   "r": 7.99,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1910.0,
+   "l": -5.5,
+   "r": 7.99,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1930.0,
+   "l": -5.5,
+   "r": 7.97,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1950.0,
+   "l": -5.5,
+   "r": 7.96,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1970.0,
+   "l": -5.5,
+   "r": 7.95,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1990.0,
+   "l": -5.5,
+   "r": 7.95,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2010.0,
+   "l": -5.5,
+   "r": 7.94,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2030.0,
+   "l": -5.5,
+   "r": 7.93,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2050.0,
+   "l": -5.5,
+   "r": 7.9,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2055.0,
+   "l": -5.55,
+   "r": 7.8,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2060.0,
+   "l": -5.67,
+   "r": 7.56,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2065.0,
+   "l": -5.83,
+   "r": 7.27,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2070.0,
+   "l": -6.02,
+   "r": 7.0,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2075.0,
+   "l": -6.2,
+   "r": 6.74,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2080.0,
+   "l": -6.42,
+   "r": 6.48,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2085.0,
+   "l": -6.66,
+   "r": 6.3,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2090.0,
+   "l": -6.8,
+   "r": 6.2,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2095.0,
+   "l": -6.85,
+   "r": 6.13,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2100.0,
+   "l": -6.89,
+   "r": 6.1,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2105.0,
+   "l": -6.9,
+   "r": 6.1,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2110.0,
+   "l": -6.87,
+   "r": 6.1,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2115.0,
+   "l": -6.79,
+   "r": 6.1,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2120.0,
+   "l": -6.7,
+   "r": 6.13,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2125.0,
+   "l": -6.58,
+   "r": 6.21,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2130.0,
+   "l": -6.42,
+   "r": 6.3,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2135.0,
+   "l": -6.28,
+   "r": 6.4,
+   "src": [
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2140.0,
+   "l": -6.19,
+   "r": 6.52,
+   "src": [
+    "pin26",
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2145.0,
+   "l": -6.13,
+   "r": 6.66,
+   "src": [
+    "pin26",
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2150.0,
+   "l": -6.1,
+   "r": 6.8,
+   "src": [
+    "pin26",
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2155.0,
+   "l": -6.11,
+   "r": 6.98,
+   "src": [
+    "pin26",
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2160.0,
+   "l": -6.15,
+   "r": 7.1,
+   "src": [
+    "pin26",
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2165.0,
+   "l": -6.2,
+   "r": 6.85,
+   "src": [
+    "pin26",
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2170.0,
+   "l": -6.33,
+   "r": 6.5,
+   "src": [
+    "pin26",
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2175.0,
+   "l": -6.51,
+   "r": 6.31,
+   "src": [
+    "pin26",
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2180.0,
+   "l": -6.6,
+   "r": 6.2,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2185.0,
+   "l": -6.6,
+   "r": 6.15,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2190.0,
+   "l": -6.59,
+   "r": 6.12,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2195.0,
+   "l": -6.58,
+   "r": 6.09,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2200.0,
+   "l": -6.57,
+   "r": 6.06,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2220.0,
+   "l": -6.5,
+   "r": 6.0,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2240.0,
+   "l": -6.4,
+   "r": 5.96,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2260.0,
+   "l": -6.36,
+   "r": 5.92,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2280.0,
+   "l": -6.75,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2285.0,
+   "l": -6.87,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2290.0,
+   "l": -6.98,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2295.0,
+   "l": -7.1,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2300.0,
+   "l": -7.2,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2305.0,
+   "l": -7.29,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2310.0,
+   "l": -7.38,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2315.0,
+   "l": -7.47,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2320.0,
+   "l": -7.56,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2325.0,
+   "l": -7.65,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2330.0,
+   "l": -7.75,
+   "r": 5.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2335.0,
+   "l": -7.87,
+   "r": 5.82,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2340.0,
+   "l": -8.0,
+   "r": 5.66,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2345.0,
+   "l": -8.14,
+   "r": 5.31,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2350.0,
+   "l": -8.29,
+   "r": 4.9,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2355.0,
+   "l": -8.47,
+   "r": 4.53,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2360.0,
+   "l": -8.69,
+   "r": 4.23,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2365.0,
+   "l": -8.99,
+   "r": 4.0,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2370.0,
+   "l": -9.42,
+   "r": 3.76,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2375.0,
+   "l": -10.35,
+   "r": 3.7,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2380.0,
+   "l": -11.58,
+   "r": 3.7,
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2385.0,
+   "l": -12.47,
+   "r": 3.0,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2390.0,
+   "l": -11.69,
+   "r": 4.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2395.0,
+   "l": -10.6,
+   "r": 5.62,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2400.0,
+   "l": -9.58,
+   "r": 6.7,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2405.0,
+   "l": -8.52,
+   "r": 7.67,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2410.0,
+   "l": -7.7,
+   "r": 8.5,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2415.0,
+   "l": -7.14,
+   "r": 9.19,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2420.0,
+   "l": -6.8,
+   "r": 9.7,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2425.0,
+   "l": -6.68,
+   "r": 10.02,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2430.0,
+   "l": -6.59,
+   "r": 10.2,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2435.0,
+   "l": -6.54,
+   "r": 10.28,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2440.0,
+   "l": -6.5,
+   "r": 10.35,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2445.0,
+   "l": -6.47,
+   "r": 10.39,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2450.0,
+   "l": -6.45,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2455.0,
+   "l": -6.43,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2460.0,
+   "l": -6.41,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2465.0,
+   "l": -6.4,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2470.0,
+   "l": -6.4,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2490.0,
+   "l": -6.4,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2510.0,
+   "l": -6.4,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2530.0,
+   "l": -6.4,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2550.0,
+   "l": -6.4,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2570.0,
+   "l": -6.4,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2590.0,
+   "l": -6.38,
+   "r": 10.4,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2610.0,
+   "l": -6.35,
+   "r": 10.41,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2630.0,
+   "l": -6.32,
+   "r": 10.5,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2650.0,
+   "l": -6.3,
+   "r": 10.6,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2670.0,
+   "l": -6.28,
+   "r": 10.68,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2690.0,
+   "l": -6.27,
+   "r": 10.77,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2710.0,
+   "l": -6.25,
+   "r": 10.85,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2730.0,
+   "l": -6.24,
+   "r": 10.89,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2750.0,
+   "l": -6.22,
+   "r": 10.9,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2770.0,
+   "l": -6.21,
+   "r": 10.9,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2790.0,
+   "l": -6.19,
+   "r": 10.9,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2810.0,
+   "l": -6.17,
+   "r": 10.9,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2830.0,
+   "l": -6.14,
+   "r": 10.87,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2850.0,
+   "l": -6.12,
+   "r": 10.84,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "s": 2870.0,
+   "l": -6.11,
+   "r": 10.81,
+   "src": [
+    "pin24",
+    "pin26"
+   ],
+   "conf": "S"
+  }
+ ],
+ "turns": [
+  {
+   "n": 1,
+   "name": "",
+   "s": 228
+  },
+  {
+   "n": 2,
+   "name": "",
+   "s": 336
+  },
+  {
+   "n": 3,
+   "name": "",
+   "s": 486
+  },
+  {
+   "n": 4,
+   "name": "",
+   "s": 892
+  },
+  {
+   "n": 5,
+   "name": "",
+   "s": 958
+  },
+  {
+   "n": 6,
+   "name": "",
+   "s": 985
+  },
+  {
+   "n": 7,
+   "name": "",
+   "s": 1062
+  },
+  {
+   "n": 8,
+   "name": "",
+   "s": 1155
+  },
+  {
+   "n": 9,
+   "name": "",
+   "s": 1254
+  },
+  {
+   "n": 10,
+   "name": "Dan Wheldon Way",
+   "s": 1848
+  },
+  {
+   "n": 11,
+   "name": "",
+   "s": 2100
+  },
+  {
+   "n": 12,
+   "name": "",
+   "s": 2152
+  },
+  {
+   "n": 13,
+   "name": "",
+   "s": 2312
+  },
+  {
+   "n": 14,
+   "name": "",
+   "s": 2368
+  }
+ ],
+ "walls": [
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     2440.0,
+     -6.65
+    ],
+    [
+     2460.0,
+     -6.64
+    ],
+    [
+     2480.0,
+     -6.62
+    ],
+    [
+     2500.0,
+     -6.61
+    ],
+    [
+     2520.0,
+     -6.6
+    ],
+    [
+     2540.75,
+     -6.59
+    ],
+    [
+     2561.5,
+     -6.57
+    ],
+    [
+     2582.25,
+     -6.56
+    ],
+    [
+     2603.0,
+     -6.55
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "pin26",
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "S",
+   "note": "Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables. Plain painted concrete."
+  },
+  {
+   "kind": "none",
+   "side": "L",
+   "sd": [
+    [
+     2603,
+     -6.55
+    ],
+    [
+     2607,
+     -10.3
+    ]
+   ],
+   "height": 0,
+   "fence": false,
+   "colours": [],
+   "src": [
+    "pin26",
+    "pin24"
+   ],
+   "conf": "V",
+   "note": "Overlapped gate at the crossing taxiway: the next block line starts further back at d -10.5 and closes in by s 2636."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     2606.0,
+     -10.45
+    ],
+    [
+     2620.0,
+     -8.9
+    ],
+    [
+     2636.0,
+     -6.7
+    ],
+    [
+     2657.33,
+     -6.65
+    ],
+    [
+     2678.67,
+     -6.6
+    ],
+    [
+     2700.0,
+     -6.55
+    ],
+    [
+     2720.5,
+     -6.53
+    ],
+    [
+     2741.0,
+     -6.5
+    ],
+    [
+     2761.5,
+     -6.47
+    ],
+    [
+     2782.0,
+     -6.45
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "pin26",
+    "pin24",
+    "onboard25"
+   ],
+   "conf": "S",
+   "note": "White blocks. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables. White shield banners hang on the fence and flagpoles with series, chequered, red and white flags stand behind it every 6 to 8 m."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     2782.0,
+     -6.45
+    ],
+    [
+     2805.67,
+     -6.44
+    ],
+    [
+     2829.34,
+     -6.44
+    ],
+    [
+     2853.01,
+     -6.43
+    ],
+    [
+     2876.69,
+     -6.42
+    ],
+    [
+     12.66,
+     -6.41
+    ],
+    [
+     36.33,
+     -6.41
+    ],
+    [
+     60.0,
+     -6.4
+    ],
+    [
+     85.0,
+     -6.43
+    ],
+    [
+     110.0,
+     -6.47
+    ],
+    [
+     135.0,
+     -6.5
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2",
+    "#c8322a"
+   ],
+   "src": [
+    "pin26",
+    "pin24",
+    "photos26",
+    "onboard25"
+   ],
+   "conf": "S",
+   "note": "Printed wraps on the last 120 m before T1, alternating white and red panels about 4 m long. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "xy": [
+    [
+     -237.14,
+     -254.91
+    ],
+    [
+     -262,
+     -267.4
+    ],
+    [
+     -290,
+     -282.2
+    ],
+    [
+     -304,
+     -289.7
+    ],
+    [
+     -316,
+     -293.2
+    ],
+    [
+     -328,
+     -291.6
+    ],
+    [
+     -338.5,
+     -285
+    ],
+    [
+     -346.5,
+     -274.5
+    ],
+    [
+     -351.5,
+     -261.5
+    ],
+    [
+     -353,
+     -248
+    ],
+    [
+     -352,
+     -235
+    ],
+    [
+     -350.6,
+     -226
+    ],
+    [
+     -346.64,
+     -215.34
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2",
+    "#c8322a"
+   ],
+   "src": [
+    "pin26",
+    "onboard25",
+    "photos25"
+   ],
+   "conf": "V",
+   "note": "T1 outside. The block footprint runs straight on past the threshold bar to about (-304,-290); the bend from there to the apron is estimated from the onboard. Run-off is the runway itself, with its painted chevrons. Alternating red and white panels. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     277.0,
+     -8.97
+    ],
+    [
+     280.86,
+     -8.62
+    ],
+    [
+     284.71,
+     -8.29
+    ],
+    [
+     288.57,
+     -8.01
+    ],
+    [
+     292.43,
+     -7.77
+    ],
+    [
+     296.29,
+     -7.54
+    ],
+    [
+     300.14,
+     -7.39
+    ],
+    [
+     304.0,
+     -7.24
+    ],
+    [
+     307.86,
+     -7.07
+    ],
+    [
+     311.71,
+     -6.89
+    ],
+    [
+     315.57,
+     -7.85
+    ],
+    [
+     319.43,
+     -8.55
+    ],
+    [
+     323.29,
+     -8.6
+    ],
+    [
+     327.14,
+     -8.63
+    ],
+    [
+     331.0,
+     -8.64
+    ],
+    [
+     336.0,
+     -8.65
+    ],
+    [
+     341.0,
+     -8.66
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2",
+    "#c8322a"
+   ],
+   "src": [
+    "onboard25",
+    "pin21"
+   ],
+   "conf": "V",
+   "note": "Approach to T2, low printed panels. Bare white blocks behind the T2 kerb, continuous with the next stretch: the 2025 onboard shows no opening. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     341.0,
+     -8.66
+    ],
+    [
+     344.95,
+     -8.1
+    ],
+    [
+     348.9,
+     -7.65
+    ],
+    [
+     352.85,
+     -6.94
+    ],
+    [
+     356.8,
+     -6.2
+    ],
+    [
+     360.75,
+     -6.26
+    ],
+    [
+     364.7,
+     -6.39
+    ],
+    [
+     368.65,
+     -6.65
+    ],
+    [
+     372.6,
+     -6.89
+    ],
+    [
+     376.55,
+     -7.05
+    ],
+    [
+     380.5,
+     -7.15
+    ],
+    [
+     384.45,
+     -7.2
+    ],
+    [
+     388.4,
+     -7.2
+    ],
+    [
+     392.35,
+     -7.2
+    ],
+    [
+     396.3,
+     -7.2
+    ],
+    [
+     400.25,
+     -7.2
+    ],
+    [
+     404.2,
+     -7.2
+    ],
+    [
+     408.15,
+     -7.2
+    ],
+    [
+     412.1,
+     -7.2
+    ],
+    [
+     416.05,
+     -7.2
+    ],
+    [
+     420.0,
+     -7.2
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#1f93ae",
+    "#d9cf3a",
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos26"
+   ],
+   "conf": "V",
+   "note": "T2 exit and first bridge. Teal, yellow and white panels in 2026 (orange in 2025). A second band of boards 2.2 m high hangs on the fence from s 390 to 412. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     420.0,
+     -7.2
+    ],
+    [
+     423.83,
+     -7.2
+    ],
+    [
+     427.67,
+     -7.2
+    ],
+    [
+     431.5,
+     -7.2
+    ],
+    [
+     435.33,
+     -7.2
+    ],
+    [
+     439.17,
+     -7.2
+    ],
+    [
+     443.0,
+     -7.2
+    ],
+    [
+     446.83,
+     -7.2
+    ],
+    [
+     450.67,
+     -7.21
+    ],
+    [
+     454.5,
+     -7.38
+    ],
+    [
+     458.33,
+     -7.66
+    ],
+    [
+     462.17,
+     -7.97
+    ],
+    [
+     466.0,
+     -8.3
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Plain white. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     466.0,
+     -8.35
+    ],
+    [
+     470.0,
+     -8.75
+    ],
+    [
+     474.0,
+     -9.26
+    ],
+    [
+     478.0,
+     -9.79
+    ],
+    [
+     482.0,
+     -10.3
+    ],
+    [
+     486.0,
+     -10.73
+    ],
+    [
+     490.0,
+     -11.05
+    ],
+    [
+     494.0,
+     -11.23
+    ],
+    [
+     498.0,
+     -11.33
+    ],
+    [
+     502.0,
+     -11.26
+    ],
+    [
+     506.0,
+     -10.85
+    ],
+    [
+     510.0,
+     -10.25
+    ],
+    [
+     514.0,
+     -9.63
+    ],
+    [
+     518.0,
+     -9.02
+    ],
+    [
+     522.0,
+     -8.52
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#1d57a8",
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "T3 outside, blue panels, blue boards 2 m high above the wall from s 478 to 512. The junction with 1st Street south and 5th Avenue is closed by the blocks. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     522.0,
+     -8.47
+    ],
+    [
+     525.98,
+     -8.09
+    ],
+    [
+     529.95,
+     -7.8
+    ],
+    [
+     533.93,
+     -7.64
+    ],
+    [
+     537.9,
+     -7.53
+    ],
+    [
+     541.88,
+     -7.48
+    ],
+    [
+     545.86,
+     -7.45
+    ],
+    [
+     549.83,
+     -7.43
+    ],
+    [
+     553.81,
+     -7.41
+    ],
+    [
+     557.78,
+     -7.4
+    ],
+    [
+     561.76,
+     -7.4
+    ],
+    [
+     565.73,
+     -7.4
+    ],
+    [
+     569.71,
+     -7.4
+    ],
+    [
+     573.69,
+     -7.4
+    ],
+    [
+     577.66,
+     -7.4
+    ],
+    [
+     581.64,
+     -7.4
+    ],
+    [
+     585.61,
+     -7.4
+    ],
+    [
+     589.59,
+     -7.4
+    ],
+    [
+     593.57,
+     -7.4
+    ],
+    [
+     597.54,
+     -7.4
+    ],
+    [
+     601.52,
+     -7.4
+    ],
+    [
+     605.49,
+     -7.4
+    ],
+    [
+     609.47,
+     -7.4
+    ],
+    [
+     613.45,
+     -7.4
+    ],
+    [
+     617.42,
+     -7.4
+    ],
+    [
+     621.4,
+     -7.4
+    ],
+    [
+     625.37,
+     -7.4
+    ],
+    [
+     629.35,
+     -7.4
+    ],
+    [
+     633.33,
+     -7.4
+    ],
+    [
+     637.3,
+     -7.4
+    ],
+    [
+     641.28,
+     -7.4
+    ],
+    [
+     645.25,
+     -7.4
+    ],
+    [
+     649.23,
+     -7.4
+    ],
+    [
+     653.2,
+     -7.4
+    ],
+    [
+     657.18,
+     -7.4
+    ],
+    [
+     661.16,
+     -7.4
+    ],
+    [
+     665.13,
+     -7.4
+    ],
+    [
+     669.11,
+     -7.4
+    ],
+    [
+     673.08,
+     -7.4
+    ],
+    [
+     677.06,
+     -7.4
+    ],
+    [
+     681.04,
+     -7.4
+    ],
+    [
+     685.01,
+     -7.4
+    ],
+    [
+     688.99,
+     -7.4
+    ],
+    [
+     692.96,
+     -7.4
+    ],
+    [
+     696.94,
+     -7.4
+    ],
+    [
+     700.92,
+     -7.4
+    ],
+    [
+     704.89,
+     -7.4
+    ],
+    [
+     708.87,
+     -7.4
+    ],
+    [
+     712.84,
+     -7.4
+    ],
+    [
+     716.82,
+     -7.4
+    ],
+    [
+     720.8,
+     -7.4
+    ],
+    [
+     724.77,
+     -7.4
+    ],
+    [
+     728.75,
+     -7.4
+    ],
+    [
+     732.72,
+     -7.4
+    ],
+    [
+     736.7,
+     -7.4
+    ],
+    [
+     740.67,
+     -7.4
+    ],
+    [
+     744.65,
+     -7.4
+    ],
+    [
+     748.63,
+     -7.4
+    ],
+    [
+     752.6,
+     -7.4
+    ],
+    [
+     756.58,
+     -7.4
+    ],
+    [
+     760.55,
+     -7.4
+    ],
+    [
+     764.53,
+     -7.4
+    ],
+    [
+     768.51,
+     -7.4
+    ],
+    [
+     772.48,
+     -7.4
+    ],
+    [
+     776.46,
+     -7.4
+    ],
+    [
+     780.43,
+     -7.4
+    ],
+    [
+     784.41,
+     -7.4
+    ],
+    [
+     788.39,
+     -7.4
+    ],
+    [
+     792.36,
+     -7.4
+    ],
+    [
+     796.34,
+     -7.4
+    ],
+    [
+     800.31,
+     -7.4
+    ],
+    [
+     804.29,
+     -7.4
+    ],
+    [
+     808.27,
+     -7.4
+    ],
+    [
+     812.24,
+     -7.4
+    ],
+    [
+     816.22,
+     -7.4
+    ],
+    [
+     820.19,
+     -7.4
+    ],
+    [
+     824.17,
+     -7.4
+    ],
+    [
+     828.14,
+     -7.4
+    ],
+    [
+     832.12,
+     -7.4
+    ],
+    [
+     836.1,
+     -7.4
+    ],
+    [
+     840.07,
+     -7.4
+    ],
+    [
+     844.05,
+     -7.4
+    ],
+    [
+     848.02,
+     -7.4
+    ],
+    [
+     852.0,
+     -7.4
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "1st Street, grey-white blocks along the west curb. Brown and dark red wind screen 2.5 m high on the fence along most of the block. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     852.0,
+     -7.4
+    ],
+    [
+     856.0,
+     -7.41
+    ],
+    [
+     860.0,
+     -7.45
+    ],
+    [
+     864.0,
+     -7.5
+    ],
+    [
+     868.0,
+     -7.56
+    ],
+    [
+     872.0,
+     -7.69
+    ],
+    [
+     876.0,
+     -7.97
+    ],
+    [
+     880.0,
+     -8.4
+    ],
+    [
+     884.0,
+     -9.06
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e8602a",
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos24"
+   ],
+   "conf": "V",
+   "note": "T4 approach, orange-red panels. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "none",
+   "side": "L",
+   "sd": [
+    [
+     884,
+     -9.06
+    ],
+    [
+     890,
+     -12.7
+    ]
+   ],
+   "height": 0,
+   "fence": false,
+   "colours": [],
+   "src": [
+    "onboard25",
+    "photos24"
+   ],
+   "conf": "V",
+   "note": "Overlapped opening on the north leg of 1st Street, the escape road of T4, closed by a cable gate."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     888.0,
+     -13.49
+    ],
+    [
+     891.8,
+     -13.42
+    ],
+    [
+     895.6,
+     -13.17
+    ],
+    [
+     899.4,
+     -12.86
+    ],
+    [
+     903.2,
+     -12.64
+    ],
+    [
+     907.0,
+     -12.38
+    ],
+    [
+     910.8,
+     -12.06
+    ],
+    [
+     914.6,
+     -11.69
+    ],
+    [
+     918.4,
+     -11.17
+    ],
+    [
+     922.2,
+     -10.72
+    ],
+    [
+     926.0,
+     -10.33
+    ],
+    [
+     929.8,
+     -9.92
+    ],
+    [
+     933.6,
+     -9.3
+    ],
+    [
+     937.4,
+     -8.6
+    ],
+    [
+     941.2,
+     -7.94
+    ],
+    [
+     945.0,
+     -7.4
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e8602a",
+    "#c8322a",
+    "#e9e8e2"
+   ],
+   "src": [
+    "photos24",
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "T4 outside. Concrete stands behind the tyre wall. Orange-red boards 2.2 m high above it. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "tyres",
+   "side": "L",
+   "sd": [
+    [
+     896.0,
+     -11.34
+    ],
+    [
+     899.8,
+     -10.55
+    ],
+    [
+     903.6,
+     -10.21
+    ],
+    [
+     907.4,
+     -9.95
+    ],
+    [
+     911.2,
+     -9.72
+    ],
+    [
+     915.0,
+     -9.45
+    ],
+    [
+     918.8,
+     -9.17
+    ],
+    [
+     922.6,
+     -8.99
+    ],
+    [
+     926.4,
+     -8.85
+    ],
+    [
+     930.2,
+     -8.7
+    ],
+    [
+     934.0,
+     -8.73
+    ]
+   ],
+   "height": 1.0,
+   "fence": false,
+   "colours": [
+    "#16181a",
+    "#c43a2c"
+   ],
+   "src": [
+    "photos24",
+    "t4news"
+   ],
+   "conf": "V",
+   "rows": 4,
+   "note": "Four or five rows of stacked road tyres faced with black conveyor belt. The top edge of the belt is painted orange-red. The first bundle has a rounded nose by the crosswalk. Already the short version: it lost 3.7 m for 2024."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     945.0,
+     -7.4
+    ],
+    [
+     948.93,
+     -7.02
+    ],
+    [
+     952.86,
+     -6.91
+    ],
+    [
+     956.79,
+     -7.66
+    ],
+    [
+     960.71,
+     -8.45
+    ],
+    [
+     964.64,
+     -9.36
+    ],
+    [
+     968.57,
+     -9.8
+    ],
+    [
+     972.5,
+     -10.2
+    ],
+    [
+     976.43,
+     -10.22
+    ],
+    [
+     980.36,
+     -9.76
+    ],
+    [
+     984.29,
+     -9.29
+    ],
+    [
+     988.21,
+     -8.35
+    ],
+    [
+     992.14,
+     -7.48
+    ],
+    [
+     996.07,
+     -7.34
+    ],
+    [
+     1000.0,
+     -7.3
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#c8322a",
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos26",
+    "pin23"
+   ],
+   "conf": "V",
+   "note": "Inside of T5 and T6: the wall stands 2.5 to 5 m behind the kerb on car park asphalt. Red and white panels below and boards 2.2 m high above, in blocks of about 8 m (yellow before the kerb in 2025). Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1000.0,
+     -7.2
+    ],
+    [
+     1003.95,
+     -7.53
+    ],
+    [
+     1007.89,
+     -7.79
+    ],
+    [
+     1011.84,
+     -7.99
+    ],
+    [
+     1015.79,
+     -8.12
+    ],
+    [
+     1019.74,
+     -8.2
+    ],
+    [
+     1023.68,
+     -8.2
+    ],
+    [
+     1027.63,
+     -8.2
+    ],
+    [
+     1031.58,
+     -8.19
+    ],
+    [
+     1035.53,
+     -8.11
+    ],
+    [
+     1039.47,
+     -8.01
+    ],
+    [
+     1043.42,
+     -7.94
+    ],
+    [
+     1047.37,
+     -7.86
+    ],
+    [
+     1051.32,
+     -7.76
+    ],
+    [
+     1055.26,
+     -7.62
+    ],
+    [
+     1059.21,
+     -7.44
+    ],
+    [
+     1063.16,
+     -7.19
+    ],
+    [
+     1067.11,
+     -6.91
+    ],
+    [
+     1071.05,
+     -6.63
+    ],
+    [
+     1075.0,
+     -6.39
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2",
+    "#c8322a"
+   ],
+   "src": [
+    "onboard25",
+    "photos26"
+   ],
+   "conf": "V",
+   "note": "Under the T6-T7 bridge and over the pavement of 1st Avenue South. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1075.0,
+     -6.39
+    ],
+    [
+     1078.79,
+     -6.23
+    ],
+    [
+     1082.57,
+     -6.18
+    ],
+    [
+     1086.36,
+     -6.15
+    ],
+    [
+     1090.14,
+     -6.13
+    ],
+    [
+     1093.93,
+     -6.11
+    ],
+    [
+     1097.71,
+     -6.1
+    ],
+    [
+     1101.5,
+     -6.1
+    ],
+    [
+     1105.29,
+     -6.1
+    ],
+    [
+     1109.07,
+     -6.11
+    ],
+    [
+     1112.86,
+     -6.12
+    ],
+    [
+     1116.64,
+     -6.13
+    ],
+    [
+     1120.43,
+     -6.14
+    ],
+    [
+     1124.21,
+     -6.17
+    ],
+    [
+     1128.0,
+     -6.18
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Beach Drive, west curb in front of the tower podium. White blocks, dark red screen on the fence. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1128.0,
+     -6.23
+    ],
+    [
+     1131.67,
+     -6.3
+    ],
+    [
+     1135.33,
+     -6.54
+    ],
+    [
+     1139.0,
+     -6.92
+    ],
+    [
+     1142.67,
+     -7.53
+    ],
+    [
+     1146.33,
+     -8.31
+    ],
+    [
+     1150.0,
+     -9.1
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#1d57a8"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Blue panels before T8. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1150.0,
+     -9.15
+    ],
+    [
+     1153.83,
+     -9.75
+    ],
+    [
+     1157.67,
+     -10.02
+    ],
+    [
+     1161.5,
+     -10.07
+    ],
+    [
+     1165.33,
+     -9.99
+    ],
+    [
+     1169.17,
+     -9.75
+    ],
+    [
+     1173.0,
+     -9.55
+    ],
+    [
+     1176.83,
+     -9.39
+    ],
+    [
+     1180.67,
+     -9.29
+    ],
+    [
+     1184.5,
+     -9.26
+    ],
+    [
+     1188.33,
+     -9.24
+    ],
+    [
+     1192.17,
+     -9.22
+    ],
+    [
+     1196.0,
+     -9.21
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#1f9be0"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "T8 outside. Light blue panels and light blue boards 2.2 m high, the whole junction with Central Avenue closed. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1196.0,
+     -9.11
+    ],
+    [
+     1200.0,
+     -9.1
+    ],
+    [
+     1204.0,
+     -9.1
+    ],
+    [
+     1208.0,
+     -9.11
+    ],
+    [
+     1212.0,
+     -9.11
+    ],
+    [
+     1216.0,
+     -9.12
+    ],
+    [
+     1220.0,
+     -9.14
+    ],
+    [
+     1224.0,
+     -9.16
+    ],
+    [
+     1228.0,
+     -9.18
+    ],
+    [
+     1232.0,
+     -9.28
+    ],
+    [
+     1236.0,
+     -9.59
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Central Avenue north curb, white. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1236.0,
+     -9.59
+    ],
+    [
+     1239.86,
+     -10.19
+    ],
+    [
+     1243.71,
+     -10.92
+    ],
+    [
+     1247.57,
+     -11.58
+    ],
+    [
+     1251.43,
+     -11.8
+    ],
+    [
+     1255.29,
+     -11.74
+    ],
+    [
+     1259.14,
+     -11.35
+    ],
+    [
+     1263.0,
+     -10.56
+    ],
+    [
+     1266.86,
+     -9.55
+    ],
+    [
+     1270.71,
+     -8.7
+    ],
+    [
+     1274.57,
+     -8.1
+    ],
+    [
+     1278.43,
+     -7.68
+    ],
+    [
+     1282.29,
+     -7.35
+    ],
+    [
+     1286.14,
+     -7.08
+    ],
+    [
+     1290.0,
+     -6.82
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#2f86c9",
+    "#e9e8e2",
+    "#e8602a"
+   ],
+   "src": [
+    "onboard25",
+    "photos26"
+   ],
+   "conf": "V",
+   "note": "T9 outside. In 2026 a light blue and orange board 2 m high closes Bayshore Drive NE; the 2025 panels were black and yellow. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1290.0,
+     -6.82
+    ],
+    [
+     1294.0,
+     -6.65
+    ],
+    [
+     1298.0,
+     -6.54
+    ],
+    [
+     1302.0,
+     -6.47
+    ],
+    [
+     1306.0,
+     -6.43
+    ],
+    [
+     1310.0,
+     -6.38
+    ],
+    [
+     1314.0,
+     -6.35
+    ],
+    [
+     1318.0,
+     -6.32
+    ],
+    [
+     1322.0,
+     -6.29
+    ],
+    [
+     1326.0,
+     -6.27
+    ],
+    [
+     1330.0,
+     -6.25
+    ],
+    [
+     1334.0,
+     -6.23
+    ],
+    [
+     1338.0,
+     -6.2
+    ],
+    [
+     1342.0,
+     -6.19
+    ],
+    [
+     1346.0,
+     -6.17
+    ],
+    [
+     1350.0,
+     -6.15
+    ],
+    [
+     1354.0,
+     -6.13
+    ],
+    [
+     1358.0,
+     -6.12
+    ],
+    [
+     1362.0,
+     -6.1
+    ],
+    [
+     1366.0,
+     -6.08
+    ],
+    [
+     1370.0,
+     -6.07
+    ],
+    [
+     1374.0,
+     -6.05
+    ],
+    [
+     1378.0,
+     -6.04
+    ],
+    [
+     1382.0,
+     -6.03
+    ],
+    [
+     1386.0,
+     -6.01
+    ],
+    [
+     1390.0,
+     -6.0
+    ],
+    [
+     1394.0,
+     -6.0
+    ],
+    [
+     1398.0,
+     -6.0
+    ],
+    [
+     1402.0,
+     -6.0
+    ],
+    [
+     1406.0,
+     -6.0
+    ],
+    [
+     1410.0,
+     -6.0
+    ],
+    [
+     1414.0,
+     -6.0
+    ],
+    [
+     1418.0,
+     -6.0
+    ],
+    [
+     1422.0,
+     -6.0
+    ],
+    [
+     1426.0,
+     -6.0
+    ],
+    [
+     1430.0,
+     -6.01
+    ],
+    [
+     1434.0,
+     -6.01
+    ],
+    [
+     1438.0,
+     -6.01
+    ],
+    [
+     1442.0,
+     -6.01
+    ],
+    [
+     1446.0,
+     -6.02
+    ],
+    [
+     1450.0,
+     -6.02
+    ],
+    [
+     1454.0,
+     -6.02
+    ],
+    [
+     1458.0,
+     -6.02
+    ],
+    [
+     1462.0,
+     -6.03
+    ],
+    [
+     1466.0,
+     -6.03
+    ],
+    [
+     1470.0,
+     -6.03
+    ],
+    [
+     1474.0,
+     -6.04
+    ],
+    [
+     1478.0,
+     -6.04
+    ],
+    [
+     1482.0,
+     -6.05
+    ],
+    [
+     1486.0,
+     -6.06
+    ],
+    [
+     1490.0,
+     -6.06
+    ],
+    [
+     1494.0,
+     -6.07
+    ],
+    [
+     1498.0,
+     -6.08
+    ],
+    [
+     1502.0,
+     -6.08
+    ],
+    [
+     1506.0,
+     -6.09
+    ],
+    [
+     1510.0,
+     -6.1
+    ],
+    [
+     1514.0,
+     -6.11
+    ],
+    [
+     1518.0,
+     -6.12
+    ],
+    [
+     1522.0,
+     -6.13
+    ],
+    [
+     1526.0,
+     -6.14
+    ],
+    [
+     1530.0,
+     -6.15
+    ],
+    [
+     1534.0,
+     -6.17
+    ],
+    [
+     1538.0,
+     -6.2
+    ],
+    [
+     1542.0,
+     -6.27
+    ],
+    [
+     1546.0,
+     -6.35
+    ],
+    [
+     1550.0,
+     -6.43
+    ],
+    [
+     1554.0,
+     -6.49
+    ],
+    [
+     1558.0,
+     -6.52
+    ],
+    [
+     1562.0,
+     -6.55
+    ],
+    [
+     1566.0,
+     -6.57
+    ],
+    [
+     1570.0,
+     -6.59
+    ],
+    [
+     1574.0,
+     -6.6
+    ],
+    [
+     1578.0,
+     -6.6
+    ],
+    [
+     1582.0,
+     -6.6
+    ],
+    [
+     1586.0,
+     -6.6
+    ],
+    [
+     1590.0,
+     -6.6
+    ],
+    [
+     1594.0,
+     -6.6
+    ],
+    [
+     1598.0,
+     -6.6
+    ],
+    [
+     1602.0,
+     -6.6
+    ],
+    [
+     1606.0,
+     -6.6
+    ],
+    [
+     1610.0,
+     -6.6
+    ],
+    [
+     1614.0,
+     -6.6
+    ],
+    [
+     1618.0,
+     -6.6
+    ],
+    [
+     1622.0,
+     -6.6
+    ],
+    [
+     1626.0,
+     -6.6
+    ],
+    [
+     1630.0,
+     -6.6
+    ],
+    [
+     1634.0,
+     -6.6
+    ],
+    [
+     1638.0,
+     -6.6
+    ],
+    [
+     1642.0,
+     -6.6
+    ],
+    [
+     1646.0,
+     -6.6
+    ],
+    [
+     1650.0,
+     -6.6
+    ],
+    [
+     1654.0,
+     -6.6
+    ],
+    [
+     1658.0,
+     -6.6
+    ],
+    [
+     1662.0,
+     -6.6
+    ],
+    [
+     1666.0,
+     -6.6
+    ],
+    [
+     1670.0,
+     -6.6
+    ],
+    [
+     1674.0,
+     -6.6
+    ],
+    [
+     1678.0,
+     -6.6
+    ],
+    [
+     1682.0,
+     -6.6
+    ],
+    [
+     1686.0,
+     -6.6
+    ],
+    [
+     1690.0,
+     -6.6
+    ],
+    [
+     1694.0,
+     -6.6
+    ],
+    [
+     1698.0,
+     -6.6
+    ],
+    [
+     1702.0,
+     -6.6
+    ],
+    [
+     1706.0,
+     -6.6
+    ],
+    [
+     1710.0,
+     -6.6
+    ],
+    [
+     1714.0,
+     -6.6
+    ],
+    [
+     1718.0,
+     -6.6
+    ],
+    [
+     1722.0,
+     -6.6
+    ],
+    [
+     1726.0,
+     -6.6
+    ],
+    [
+     1730.0,
+     -6.61
+    ],
+    [
+     1734.0,
+     -6.61
+    ],
+    [
+     1738.0,
+     -6.61
+    ],
+    [
+     1742.0,
+     -6.62
+    ],
+    [
+     1746.0,
+     -6.62
+    ],
+    [
+     1750.0,
+     -6.62
+    ],
+    [
+     1754.0,
+     -6.63
+    ],
+    [
+     1758.0,
+     -6.63
+    ],
+    [
+     1762.0,
+     -6.64
+    ],
+    [
+     1766.0,
+     -6.64
+    ],
+    [
+     1770.0,
+     -6.64
+    ],
+    [
+     1774.0,
+     -6.65
+    ],
+    [
+     1778.0,
+     -6.65
+    ],
+    [
+     1782.0,
+     -6.66
+    ],
+    [
+     1786.0,
+     -6.67
+    ],
+    [
+     1790.0,
+     -6.68
+    ],
+    [
+     1794.0,
+     -6.69
+    ],
+    [
+     1798.0,
+     -6.71
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos26"
+   ],
+   "conf": "V",
+   "note": "Bayshore Drive, seawall side. White blocks 0.8 m inside the curb, palm trunks and the promenade railing behind. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1798.0,
+     -6.71
+    ],
+    [
+     1802.0,
+     -6.74
+    ],
+    [
+     1806.0,
+     -6.79
+    ],
+    [
+     1810.0,
+     -6.85
+    ],
+    [
+     1814.0,
+     -6.91
+    ],
+    [
+     1818.0,
+     -6.97
+    ],
+    [
+     1822.0,
+     -7.94
+    ],
+    [
+     1826.0,
+     -8.87
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#16181a",
+    "#5fb83c",
+    "#e9e8e2"
+   ],
+   "src": [
+    "photos26"
+   ],
+   "conf": "V",
+   "note": "T10 approach, black panels with green and white print in 2026 (blue and white in 2025). Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1826.0,
+     -8.87
+    ],
+    [
+     1830.0,
+     -9.09
+    ],
+    [
+     1834.0,
+     -8.26
+    ],
+    [
+     1838.0,
+     -7.2
+    ],
+    [
+     1842.0,
+     -6.32
+    ],
+    [
+     1846.0,
+     -5.83
+    ],
+    [
+     1850.0,
+     -5.67
+    ],
+    [
+     1854.0,
+     -6.1
+    ],
+    [
+     1858.0,
+     -6.75
+    ],
+    [
+     1862.0,
+     -7.14
+    ],
+    [
+     1866.0,
+     -7.09
+    ],
+    [
+     1870.0,
+     -7.0
+    ],
+    [
+     1874.0,
+     -6.39
+    ],
+    [
+     1878.0,
+     -5.73
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#16181a",
+    "#5fb83c",
+    "#e9e8e2"
+   ],
+   "src": [
+    "photos26",
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "T10 inside, about 0.8 m behind the kerb. Two bands: printed block and a board 1.1 m high on the lower fence. Fence top at about 3.9 m, street sign on it. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1878.0,
+     -5.68
+    ],
+    [
+     1881.96,
+     -5.79
+    ],
+    [
+     1885.91,
+     -5.84
+    ],
+    [
+     1889.87,
+     -5.89
+    ],
+    [
+     1893.83,
+     -5.93
+    ],
+    [
+     1897.78,
+     -5.95
+    ],
+    [
+     1901.74,
+     -5.95
+    ],
+    [
+     1905.7,
+     -5.95
+    ],
+    [
+     1909.65,
+     -5.95
+    ],
+    [
+     1913.61,
+     -5.95
+    ],
+    [
+     1917.57,
+     -5.95
+    ],
+    [
+     1921.52,
+     -5.95
+    ],
+    [
+     1925.48,
+     -5.95
+    ],
+    [
+     1929.43,
+     -5.95
+    ],
+    [
+     1933.39,
+     -5.95
+    ],
+    [
+     1937.35,
+     -5.95
+    ],
+    [
+     1941.3,
+     -5.95
+    ],
+    [
+     1945.26,
+     -5.95
+    ],
+    [
+     1949.22,
+     -5.95
+    ],
+    [
+     1953.17,
+     -5.95
+    ],
+    [
+     1957.13,
+     -5.95
+    ],
+    [
+     1961.09,
+     -5.95
+    ],
+    [
+     1965.04,
+     -5.95
+    ],
+    [
+     1969.0,
+     -5.95
+    ],
+    [
+     1972.96,
+     -5.95
+    ],
+    [
+     1976.91,
+     -5.95
+    ],
+    [
+     1980.87,
+     -5.95
+    ],
+    [
+     1984.83,
+     -5.95
+    ],
+    [
+     1988.78,
+     -5.95
+    ],
+    [
+     1992.74,
+     -5.95
+    ],
+    [
+     1996.7,
+     -5.95
+    ],
+    [
+     2000.65,
+     -5.95
+    ],
+    [
+     2004.61,
+     -5.95
+    ],
+    [
+     2008.57,
+     -5.95
+    ],
+    [
+     2012.52,
+     -5.95
+    ],
+    [
+     2016.48,
+     -5.95
+    ],
+    [
+     2020.43,
+     -5.95
+    ],
+    [
+     2024.39,
+     -5.95
+    ],
+    [
+     2028.35,
+     -5.95
+    ],
+    [
+     2032.3,
+     -5.95
+    ],
+    [
+     2036.26,
+     -5.95
+    ],
+    [
+     2040.22,
+     -5.95
+    ],
+    [
+     2044.17,
+     -5.95
+    ],
+    [
+     2048.13,
+     -5.95
+    ],
+    [
+     2052.09,
+     -5.96
+    ],
+    [
+     2056.04,
+     -6.02
+    ],
+    [
+     2060.0,
+     -6.12
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos25"
+   ],
+   "conf": "V",
+   "note": "Dan Wheldon Way, bay side. White blocks in front of the seawall lawn. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     2060.0,
+     -6.12
+    ],
+    [
+     2064.0,
+     -6.25
+    ],
+    [
+     2068.0,
+     -6.39
+    ],
+    [
+     2072.0,
+     -6.54
+    ],
+    [
+     2076.0,
+     -6.69
+    ],
+    [
+     2080.0,
+     -6.87
+    ],
+    [
+     2084.0,
+     -7.07
+    ],
+    [
+     2088.0,
+     -7.21
+    ],
+    [
+     2092.0,
+     -7.27
+    ],
+    [
+     2096.0,
+     -7.31
+    ],
+    [
+     2100.0,
+     -7.34
+    ],
+    [
+     2104.0,
+     -7.35
+    ],
+    [
+     2108.0,
+     -7.34
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2",
+    "#1f4a94"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Navy boards 2 m high after the bridge up to about s 2098, then white boards of the same height with light blue print (2025). Bridge landing and playground. Blue panels and boards after the bridge. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     2108.0,
+     -7.34
+    ],
+    [
+     2112.0,
+     -7.3
+    ],
+    [
+     2116.0,
+     -7.25
+    ],
+    [
+     2120.0,
+     -7.18
+    ],
+    [
+     2124.0,
+     -7.1
+    ],
+    [
+     2128.0,
+     -7.36
+    ],
+    [
+     2132.0,
+     -7.98
+    ],
+    [
+     2136.0,
+     -8.61
+    ],
+    [
+     2140.0,
+     -9.24
+    ],
+    [
+     2144.0,
+     -9.56
+    ],
+    [
+     2148.0,
+     -9.56
+    ],
+    [
+     2152.0,
+     -9.59
+    ],
+    [
+     2156.0,
+     -9.64
+    ],
+    [
+     2160.0,
+     -9.71
+    ],
+    [
+     2164.0,
+     -9.79
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2",
+    "#8fb9dc"
+   ],
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "The white boards 2 m high go on to about s 2122, then bare blocks. White, with a strip of grass between the T12 kerb and the wall. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "none",
+   "side": "L",
+   "sd": [
+    [
+     2164,
+     -9.79
+    ],
+    [
+     2171,
+     -7.36
+    ]
+   ],
+   "height": 0,
+   "fence": false,
+   "colours": [],
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "Overlapped gate to the storage yard by the seawall."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     2168.0,
+     -7.47
+    ],
+    [
+     2172.0,
+     -7.4
+    ],
+    [
+     2176.0,
+     -7.33
+    ],
+    [
+     2180.0,
+     -7.2
+    ],
+    [
+     2184.0,
+     -7.2
+    ],
+    [
+     2188.0,
+     -7.19
+    ],
+    [
+     2192.0,
+     -7.19
+    ],
+    [
+     2196.0,
+     -7.18
+    ],
+    [
+     2200.0,
+     -7.17
+    ],
+    [
+     2204.0,
+     -7.16
+    ],
+    [
+     2208.0,
+     -7.15
+    ],
+    [
+     2212.0,
+     -7.13
+    ],
+    [
+     2216.0,
+     -7.12
+    ],
+    [
+     2220.0,
+     -7.1
+    ],
+    [
+     2224.0,
+     -7.08
+    ],
+    [
+     2228.0,
+     -7.06
+    ],
+    [
+     2232.0,
+     -7.04
+    ],
+    [
+     2236.0,
+     -7.02
+    ],
+    [
+     2240.0,
+     -7.0
+    ],
+    [
+     2244.0,
+     -6.99
+    ],
+    [
+     2248.0,
+     -6.98
+    ],
+    [
+     2252.0,
+     -6.97
+    ],
+    [
+     2256.0,
+     -6.96
+    ],
+    [
+     2260.0,
+     -6.96
+    ],
+    [
+     2264.0,
+     -6.99
+    ],
+    [
+     2268.0,
+     -7.06
+    ],
+    [
+     2272.0,
+     -7.15
+    ],
+    [
+     2276.0,
+     -7.25
+    ],
+    [
+     2280.0,
+     -7.35
+    ],
+    [
+     2284.0,
+     -7.48
+    ],
+    [
+     2288.0,
+     -7.6
+    ],
+    [
+     2292.0,
+     -7.73
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2",
+    "#e0a02c",
+    "#1c2c52"
+   ],
+   "src": [
+    "onboard25",
+    "photos26",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "Back straight on the airfield road. White blocks; in 2026 a long amber board band 1.8 m high above navy panels faces the infield from about s 2215. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "xy": [
+    [
+     269.4,
+     116.1
+    ],
+    [
+     275.48,
+     118.85
+    ],
+    [
+     282.28,
+     121.09
+    ],
+    [
+     289.79,
+     122.33
+    ],
+    [
+     297.64,
+     122.1
+    ],
+    [
+     305.43,
+     120.58
+    ],
+    [
+     313,
+     119.5
+    ],
+    [
+     322,
+     114
+    ],
+    [
+     331,
+     104
+    ],
+    [
+     338,
+     91
+    ],
+    [
+     342.5,
+     77
+    ],
+    [
+     345,
+     64
+    ],
+    [
+     344.5,
+     56
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e0a02c",
+    "#1c2c52",
+    "#c8322a",
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos26"
+   ],
+   "conf": "NV",
+   "note": "T13 and T14 outside. Grass between asphalt and wall, 5 to 9 m in the onboard. Boards 2 m high over low printed panels: amber over navy, then dark red (2026). Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "xy": [
+    [
+     344.5,
+     56
+    ],
+    [
+     342,
+     53.8
+    ],
+    [
+     323,
+     41.8
+    ],
+    [
+     304,
+     29.8
+    ],
+    [
+     277.68,
+     18.03
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Straight block line across the runway beyond the T14 exit, read from the scuff left on the surface. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     2564.0,
+     13.4
+    ],
+    [
+     2580.0,
+     12.4
+    ],
+    [
+     2605.0,
+     12.1
+    ],
+    [
+     2628.75,
+     12.15
+    ],
+    [
+     2652.5,
+     12.2
+    ],
+    [
+     2676.25,
+     12.25
+    ],
+    [
+     2700.0,
+     12.3
+    ],
+    [
+     2725.0,
+     12.43
+    ],
+    [
+     2750.0,
+     12.55
+    ],
+    [
+     2775.0,
+     12.68
+    ],
+    [
+     2800.0,
+     12.8
+    ],
+    [
+     2824.0,
+     12.95
+    ],
+    [
+     2848.0,
+     13.1
+    ]
+   ],
+   "height": 0.9,
+   "fence": false,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "pin26",
+    "pin24",
+    "pin25",
+    "photos25"
+   ],
+   "conf": "S",
+   "note": "Low white blocks between the runway shoulder and the grass, no fence. The first block is flared away from the track."
+  },
+  {
+   "kind": "none",
+   "side": "R",
+   "sd": [
+    [
+     2848,
+     13.1
+    ],
+    [
+     2855,
+     14.5
+    ]
+   ],
+   "height": 0,
+   "fence": false,
+   "colours": [],
+   "src": [
+    "pin26",
+    "pin24",
+    "pin25"
+   ],
+   "conf": "S",
+   "note": "Overlapped gate for marshals: the next line starts 1.5 m further back."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     2855.0,
+     14.5
+    ],
+    [
+     2870.0,
+     13.0
+    ],
+    [
+     2883.85,
+     12.8
+    ],
+    [
+     10.0,
+     12.6
+    ],
+    [
+     33.75,
+     12.62
+    ],
+    [
+     57.5,
+     12.65
+    ],
+    [
+     81.25,
+     12.67
+    ],
+    [
+     105.0,
+     12.7
+    ],
+    [
+     127.5,
+     12.85
+    ],
+    [
+     150.0,
+     13.0
+    ],
+    [
+     169.0,
+     13.2
+    ],
+    [
+     188.0,
+     13.4
+    ]
+   ],
+   "height": 0.9,
+   "fence": false,
+   "colours": [
+    "#e9e8e2",
+    "#c8322a"
+   ],
+   "src": [
+    "pin26",
+    "pin24",
+    "pin25",
+    "photos25"
+   ],
+   "conf": "S",
+   "note": "Low white blocks, no fence. Red and white printed panels on the last 60 m. Ends short of the T1 kerb with a return across the grass."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "xy": [
+    [
+     -291.6,
+     -260.88
+    ],
+    [
+     -289.26,
+     -250.46
+    ],
+    [
+     -286.93,
+     -240.03
+    ]
+   ],
+   "height": 0.9,
+   "fence": false,
+   "colours": [
+    "#e9e8e2",
+    "#c8322a"
+   ],
+   "src": [
+    "photos25"
+   ],
+   "conf": "NV",
+   "note": "Return of the pit straight wall across the grass, facing T1, alternating white and red panels. The first 8 m are seen in a 2025 photograph, the rest is estimated."
+  },
+  {
+   "kind": "none",
+   "side": "R",
+   "sd": [
+    [
+     188,
+     13.4
+    ],
+    [
+     205,
+     14
+    ],
+    [
+     240,
+     14
+    ],
+    [
+     268,
+     14
+    ],
+    [
+     285,
+     20
+    ],
+    [
+     300,
+     24
+    ],
+    [
+     316,
+     24
+    ]
+   ],
+   "height": 0,
+   "fence": false,
+   "colours": [],
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Inside of T1: grass, then open apron up to the pit exit road. No wall."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "xy": [
+    [
+     -222.6,
+     -186.2
+    ],
+    [
+     -240,
+     -191.6
+    ],
+    [
+     -255,
+     -191.4
+    ],
+    [
+     -266,
+     -186.5
+    ],
+    [
+     -300,
+     -166.6
+    ],
+    [
+     -326,
+     -151
+    ],
+    [
+     -335,
+     -143.8
+    ],
+    [
+     -341.5,
+     -137.4
+    ],
+    [
+     -349,
+     -131.8
+    ],
+    [
+     -357.5,
+     -128.0
+    ],
+    [
+     -362.63,
+     -128.88
+    ],
+    [
+     -367.49,
+     -126.68
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "pin26",
+    "map26"
+   ],
+   "conf": "V",
+   "note": "Outer wall of the pit exit road, 2.5 m outside its painted line, up to the merge after T2. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     374.0,
+     9.95
+    ],
+    [
+     377.85,
+     9.38
+    ],
+    [
+     381.69,
+     8.8
+    ],
+    [
+     385.54,
+     8.28
+    ],
+    [
+     389.38,
+     7.82
+    ],
+    [
+     393.23,
+     7.43
+    ],
+    [
+     397.08,
+     7.16
+    ],
+    [
+     400.92,
+     7.05
+    ],
+    [
+     404.77,
+     7.07
+    ],
+    [
+     408.62,
+     7.1
+    ],
+    [
+     412.46,
+     7.14
+    ],
+    [
+     416.31,
+     7.19
+    ],
+    [
+     420.15,
+     7.25
+    ],
+    [
+     424.0,
+     7.37
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#1f93ae",
+    "#d9cf3a",
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos26"
+   ],
+   "conf": "V",
+   "note": "T2 exit. Teal, yellow and white panels, the same print on boards 2.2 m high up to s 412. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     424.0,
+     7.32
+    ],
+    [
+     428.0,
+     7.49
+    ],
+    [
+     432.0,
+     7.74
+    ],
+    [
+     436.0,
+     8.02
+    ],
+    [
+     440.0,
+     8.2
+    ],
+    [
+     444.0,
+     8.2
+    ],
+    [
+     448.0,
+     8.2
+    ],
+    [
+     452.0,
+     8.15
+    ],
+    [
+     456.0,
+     7.93
+    ],
+    [
+     460.0,
+     7.6
+    ],
+    [
+     464.0,
+     7.2
+    ],
+    [
+     468.0,
+     6.79
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Plain white. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     468.0,
+     6.74
+    ],
+    [
+     472.0,
+     6.39
+    ],
+    [
+     476.0,
+     6.12
+    ],
+    [
+     480.0,
+     5.95
+    ],
+    [
+     484.0,
+     5.91
+    ],
+    [
+     488.0,
+     5.87
+    ],
+    [
+     492.0,
+     5.8
+    ],
+    [
+     496.0,
+     5.67
+    ],
+    [
+     500.0,
+     5.55
+    ],
+    [
+     504.0,
+     5.49
+    ],
+    [
+     508.0,
+     5.45
+    ],
+    [
+     512.0,
+     5.41
+    ],
+    [
+     516.0,
+     5.38
+    ],
+    [
+     520.0,
+     5.35
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#1d57a8",
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "T3 inside: the wall is the apex, no kerb. Blue panels and blue boards 2.4 m high to s 500. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     520.0,
+     5.35
+    ],
+    [
+     523.98,
+     5.33
+    ],
+    [
+     527.95,
+     5.3
+    ],
+    [
+     531.93,
+     5.27
+    ],
+    [
+     535.9,
+     5.26
+    ],
+    [
+     539.88,
+     5.25
+    ],
+    [
+     543.85,
+     5.25
+    ],
+    [
+     547.83,
+     5.25
+    ],
+    [
+     551.8,
+     5.25
+    ],
+    [
+     555.78,
+     5.25
+    ],
+    [
+     559.76,
+     5.25
+    ],
+    [
+     563.73,
+     5.25
+    ],
+    [
+     567.71,
+     5.25
+    ],
+    [
+     571.68,
+     5.25
+    ],
+    [
+     575.66,
+     5.25
+    ],
+    [
+     579.63,
+     5.25
+    ],
+    [
+     583.61,
+     5.25
+    ],
+    [
+     587.59,
+     5.25
+    ],
+    [
+     591.56,
+     5.25
+    ],
+    [
+     595.54,
+     5.25
+    ],
+    [
+     599.51,
+     5.25
+    ],
+    [
+     603.49,
+     5.25
+    ],
+    [
+     607.46,
+     5.25
+    ],
+    [
+     611.44,
+     5.25
+    ],
+    [
+     615.41,
+     5.25
+    ],
+    [
+     619.39,
+     5.25
+    ],
+    [
+     623.37,
+     5.25
+    ],
+    [
+     627.34,
+     5.25
+    ],
+    [
+     631.32,
+     5.25
+    ],
+    [
+     635.29,
+     5.25
+    ],
+    [
+     639.27,
+     5.25
+    ],
+    [
+     643.24,
+     5.25
+    ],
+    [
+     647.22,
+     5.25
+    ],
+    [
+     651.2,
+     5.25
+    ],
+    [
+     655.17,
+     5.26
+    ],
+    [
+     659.15,
+     5.26
+    ],
+    [
+     663.12,
+     5.26
+    ],
+    [
+     667.1,
+     5.26
+    ],
+    [
+     671.07,
+     5.27
+    ],
+    [
+     675.05,
+     5.27
+    ],
+    [
+     679.02,
+     5.27
+    ],
+    [
+     683.0,
+     5.27
+    ],
+    [
+     686.98,
+     5.27
+    ],
+    [
+     690.95,
+     5.28
+    ],
+    [
+     694.93,
+     5.28
+    ],
+    [
+     698.9,
+     5.28
+    ],
+    [
+     702.88,
+     5.28
+    ],
+    [
+     706.85,
+     5.28
+    ],
+    [
+     710.83,
+     5.28
+    ],
+    [
+     714.8,
+     5.29
+    ],
+    [
+     718.78,
+     5.29
+    ],
+    [
+     722.76,
+     5.29
+    ],
+    [
+     726.73,
+     5.3
+    ],
+    [
+     730.71,
+     5.3
+    ],
+    [
+     734.68,
+     5.3
+    ],
+    [
+     738.66,
+     5.31
+    ],
+    [
+     742.63,
+     5.31
+    ],
+    [
+     746.61,
+     5.32
+    ],
+    [
+     750.59,
+     5.32
+    ],
+    [
+     754.56,
+     5.32
+    ],
+    [
+     758.54,
+     5.33
+    ],
+    [
+     762.51,
+     5.33
+    ],
+    [
+     766.49,
+     5.34
+    ],
+    [
+     770.46,
+     5.34
+    ],
+    [
+     774.44,
+     5.34
+    ],
+    [
+     778.41,
+     5.35
+    ],
+    [
+     782.39,
+     5.36
+    ],
+    [
+     786.37,
+     5.38
+    ],
+    [
+     790.34,
+     5.42
+    ],
+    [
+     794.32,
+     5.47
+    ],
+    [
+     798.29,
+     5.52
+    ],
+    [
+     802.27,
+     5.57
+    ],
+    [
+     806.24,
+     5.64
+    ],
+    [
+     810.22,
+     5.71
+    ],
+    [
+     814.2,
+     5.8
+    ],
+    [
+     818.17,
+     5.9
+    ],
+    [
+     822.15,
+     6.01
+    ],
+    [
+     826.12,
+     6.15
+    ],
+    [
+     830.1,
+     6.3
+    ],
+    [
+     834.07,
+     6.47
+    ],
+    [
+     838.05,
+     6.66
+    ],
+    [
+     842.02,
+     6.86
+    ],
+    [
+     846.0,
+     7.1
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos26"
+   ],
+   "conf": "V",
+   "note": "1st Street, east side, blocks on the buffer of the cycle track. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     846.0,
+     7.1
+    ],
+    [
+     849.9,
+     7.36
+    ],
+    [
+     853.8,
+     7.63
+    ],
+    [
+     857.7,
+     7.84
+    ],
+    [
+     861.6,
+     8.02
+    ],
+    [
+     865.5,
+     8.16
+    ],
+    [
+     869.4,
+     8.25
+    ],
+    [
+     873.3,
+     8.24
+    ],
+    [
+     877.2,
+     8.21
+    ],
+    [
+     881.1,
+     8.17
+    ],
+    [
+     885.0,
+     7.51
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e8602a",
+    "#c8322a"
+   ],
+   "src": [
+    "photos24",
+    "onboard25"
+   ],
+   "conf": "S",
+   "note": "T4 inside, orange panels with red boards 2.2 m high, up to the corner of the blocks. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     885.0,
+     7.51
+    ],
+    [
+     888.75,
+     7.27
+    ],
+    [
+     892.5,
+     6.46
+    ],
+    [
+     896.25,
+     6.36
+    ],
+    [
+     900.0,
+     6.92
+    ],
+    [
+     903.75,
+     7.37
+    ],
+    [
+     907.5,
+     7.55
+    ],
+    [
+     911.25,
+     7.45
+    ],
+    [
+     915.0,
+     7.23
+    ],
+    [
+     918.75,
+     7.26
+    ],
+    [
+     922.5,
+     7.32
+    ],
+    [
+     926.25,
+     7.32
+    ],
+    [
+     930.0,
+     7.29
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e8602a",
+    "#c8322a",
+    "#e9e8e2"
+   ],
+   "src": [
+    "photos24"
+   ],
+   "conf": "S",
+   "note": "Second side of the T4 corner: the blocks meet at an angle of about 100 degrees, 1 to 2 m of pavement stay between kerb and wall. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     930.0,
+     7.29
+    ],
+    [
+     933.94,
+     7.29
+    ],
+    [
+     937.88,
+     7.27
+    ],
+    [
+     941.81,
+     7.23
+    ],
+    [
+     945.75,
+     7.19
+    ],
+    [
+     949.69,
+     7.17
+    ],
+    [
+     953.62,
+     7.15
+    ],
+    [
+     957.56,
+     7.12
+    ],
+    [
+     961.5,
+     7.07
+    ],
+    [
+     965.44,
+     6.92
+    ],
+    [
+     969.38,
+     6.68
+    ],
+    [
+     973.31,
+     6.42
+    ],
+    [
+     977.25,
+     6.09
+    ],
+    [
+     981.19,
+     5.74
+    ],
+    [
+     985.12,
+     5.5
+    ],
+    [
+     989.06,
+     5.46
+    ],
+    [
+     993.0,
+     5.42
+    ],
+    [
+     996.94,
+     5.4
+    ],
+    [
+     1000.88,
+     5.4
+    ],
+    [
+     1004.81,
+     5.41
+    ],
+    [
+     1008.75,
+     5.42
+    ],
+    [
+     1012.69,
+     5.44
+    ],
+    [
+     1016.62,
+     5.47
+    ],
+    [
+     1020.56,
+     5.52
+    ],
+    [
+     1024.5,
+     5.73
+    ],
+    [
+     1028.44,
+     5.96
+    ],
+    [
+     1032.38,
+     5.98
+    ],
+    [
+     1036.31,
+     5.91
+    ],
+    [
+     1040.25,
+     5.79
+    ],
+    [
+     1044.19,
+     5.52
+    ],
+    [
+     1048.12,
+     5.22
+    ],
+    [
+     1052.06,
+     5.0
+    ],
+    [
+     1056.0,
+     4.87
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#c8322a",
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos26"
+   ],
+   "conf": "V",
+   "note": "Outside of T5 and T6 and way out of the car park. Red and white panels of about 3.6 m; bare white block in between. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     1056.0,
+     4.82
+    ],
+    [
+     1060.0,
+     4.75
+    ],
+    [
+     1064.0,
+     4.91
+    ],
+    [
+     1068.0,
+     5.19
+    ],
+    [
+     1072.0,
+     5.52
+    ],
+    [
+     1076.0,
+     5.83
+    ],
+    [
+     1080.0,
+     6.05
+    ],
+    [
+     1084.0,
+     6.12
+    ],
+    [
+     1088.0,
+     6.18
+    ],
+    [
+     1092.0,
+     6.22
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2",
+    "#c8322a"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "T7 inside, white boards 2.2 m high. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     1092.0,
+     6.22
+    ],
+    [
+     1095.89,
+     6.24
+    ],
+    [
+     1099.79,
+     6.25
+    ],
+    [
+     1103.68,
+     6.25
+    ],
+    [
+     1107.58,
+     6.25
+    ],
+    [
+     1111.47,
+     6.24
+    ],
+    [
+     1115.37,
+     6.23
+    ],
+    [
+     1119.26,
+     6.21
+    ],
+    [
+     1123.16,
+     6.19
+    ],
+    [
+     1127.05,
+     6.17
+    ],
+    [
+     1130.95,
+     6.13
+    ],
+    [
+     1134.84,
+     5.98
+    ],
+    [
+     1138.74,
+     5.74
+    ],
+    [
+     1142.63,
+     5.39
+    ],
+    [
+     1146.53,
+     5.19
+    ],
+    [
+     1150.42,
+     5.15
+    ],
+    [
+     1154.32,
+     5.17
+    ],
+    [
+     1158.21,
+     5.41
+    ],
+    [
+     1162.11,
+     5.87
+    ],
+    [
+     1166.0,
+     6.39
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#1d57a8",
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Pioneer Park side of Beach Drive and T8 inside: the wall is the apex, dark blue panels. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     1166.0,
+     6.44
+    ],
+    [
+     1170.0,
+     7.0
+    ],
+    [
+     1174.0,
+     7.4
+    ],
+    [
+     1178.0,
+     7.69
+    ],
+    [
+     1182.0,
+     7.88
+    ],
+    [
+     1186.0,
+     8.02
+    ],
+    [
+     1190.0,
+     8.15
+    ],
+    [
+     1194.0,
+     8.25
+    ],
+    [
+     1198.0,
+     8.29
+    ],
+    [
+     1202.0,
+     8.3
+    ],
+    [
+     1206.0,
+     8.29
+    ],
+    [
+     1210.0,
+     8.27
+    ],
+    [
+     1214.0,
+     8.24
+    ],
+    [
+     1218.0,
+     8.2
+    ],
+    [
+     1222.0,
+     8.16
+    ],
+    [
+     1226.0,
+     8.06
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Central Avenue, park side. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     1226.0,
+     8.01
+    ],
+    [
+     1230.0,
+     7.62
+    ],
+    [
+     1234.0,
+     6.97
+    ],
+    [
+     1238.0,
+     5.81
+    ],
+    [
+     1242.0,
+     4.4
+    ],
+    [
+     1246.0,
+     3.2
+    ],
+    [
+     1250.0,
+     2.46
+    ],
+    [
+     1254.0,
+     2.28
+    ],
+    [
+     1258.0,
+     2.44
+    ],
+    [
+     1262.0,
+     3.0
+    ],
+    [
+     1266.0,
+     3.92
+    ],
+    [
+     1270.0,
+     4.76
+    ],
+    [
+     1274.0,
+     5.43
+    ],
+    [
+     1278.0,
+     5.81
+    ],
+    [
+     1282.0,
+     6.04
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#16181a",
+    "#d2a92a"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "T9 inside: the wall is the apex. Black and yellow panels in 2025; the 2026 print is not seen. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     1282.0,
+     6.09
+    ],
+    [
+     1286.0,
+     6.23
+    ],
+    [
+     1290.0,
+     6.3
+    ],
+    [
+     1294.0,
+     6.36
+    ],
+    [
+     1298.0,
+     6.39
+    ],
+    [
+     1302.0,
+     6.4
+    ],
+    [
+     1306.0,
+     6.4
+    ],
+    [
+     1310.0,
+     6.38
+    ],
+    [
+     1314.0,
+     6.36
+    ],
+    [
+     1318.0,
+     6.34
+    ],
+    [
+     1322.0,
+     6.32
+    ],
+    [
+     1326.0,
+     6.29
+    ],
+    [
+     1330.0,
+     6.27
+    ],
+    [
+     1334.0,
+     6.25
+    ],
+    [
+     1338.0,
+     6.21
+    ],
+    [
+     1342.0,
+     6.16
+    ],
+    [
+     1346.0,
+     6.1
+    ],
+    [
+     1350.0,
+     6.05
+    ],
+    [
+     1354.0,
+     6.02
+    ],
+    [
+     1358.0,
+     6.01
+    ],
+    [
+     1362.0,
+     6.01
+    ],
+    [
+     1366.0,
+     6.0
+    ],
+    [
+     1370.0,
+     6.0
+    ],
+    [
+     1374.0,
+     6.0
+    ],
+    [
+     1378.0,
+     6.0
+    ],
+    [
+     1382.0,
+     6.0
+    ],
+    [
+     1386.0,
+     6.0
+    ],
+    [
+     1390.0,
+     6.0
+    ],
+    [
+     1394.0,
+     6.0
+    ],
+    [
+     1398.0,
+     6.0
+    ],
+    [
+     1402.0,
+     6.0
+    ],
+    [
+     1406.0,
+     6.0
+    ],
+    [
+     1410.0,
+     6.0
+    ],
+    [
+     1414.0,
+     6.0
+    ],
+    [
+     1418.0,
+     6.0
+    ],
+    [
+     1422.0,
+     6.0
+    ],
+    [
+     1426.0,
+     6.0
+    ],
+    [
+     1430.0,
+     6.01
+    ],
+    [
+     1434.0,
+     6.01
+    ],
+    [
+     1438.0,
+     6.01
+    ],
+    [
+     1442.0,
+     6.01
+    ],
+    [
+     1446.0,
+     6.02
+    ],
+    [
+     1450.0,
+     6.02
+    ],
+    [
+     1454.0,
+     6.02
+    ],
+    [
+     1458.0,
+     6.02
+    ],
+    [
+     1462.0,
+     6.02
+    ],
+    [
+     1466.0,
+     6.03
+    ],
+    [
+     1470.0,
+     6.03
+    ],
+    [
+     1474.0,
+     6.03
+    ],
+    [
+     1478.0,
+     6.03
+    ],
+    [
+     1482.0,
+     6.03
+    ],
+    [
+     1486.0,
+     6.04
+    ],
+    [
+     1490.0,
+     6.04
+    ],
+    [
+     1494.0,
+     6.04
+    ],
+    [
+     1498.0,
+     6.04
+    ],
+    [
+     1502.0,
+     6.05
+    ],
+    [
+     1506.0,
+     6.05
+    ],
+    [
+     1510.0,
+     6.05
+    ],
+    [
+     1514.0,
+     6.06
+    ],
+    [
+     1518.0,
+     6.06
+    ],
+    [
+     1522.0,
+     6.07
+    ],
+    [
+     1526.0,
+     6.07
+    ],
+    [
+     1530.0,
+     6.08
+    ],
+    [
+     1534.0,
+     6.09
+    ],
+    [
+     1538.0,
+     6.12
+    ],
+    [
+     1542.0,
+     6.19
+    ],
+    [
+     1546.0,
+     6.29
+    ],
+    [
+     1550.0,
+     6.39
+    ],
+    [
+     1554.0,
+     6.46
+    ],
+    [
+     1558.0,
+     6.5
+    ],
+    [
+     1562.0,
+     6.54
+    ],
+    [
+     1566.0,
+     6.57
+    ],
+    [
+     1570.0,
+     6.59
+    ],
+    [
+     1574.0,
+     6.6
+    ],
+    [
+     1578.0,
+     6.6
+    ],
+    [
+     1582.0,
+     6.6
+    ],
+    [
+     1586.0,
+     6.6
+    ],
+    [
+     1590.0,
+     6.6
+    ],
+    [
+     1594.0,
+     6.6
+    ],
+    [
+     1598.0,
+     6.6
+    ],
+    [
+     1602.0,
+     6.6
+    ],
+    [
+     1606.0,
+     6.6
+    ],
+    [
+     1610.0,
+     6.6
+    ],
+    [
+     1614.0,
+     6.6
+    ],
+    [
+     1618.0,
+     6.6
+    ],
+    [
+     1622.0,
+     6.6
+    ],
+    [
+     1626.0,
+     6.6
+    ],
+    [
+     1630.0,
+     6.6
+    ],
+    [
+     1634.0,
+     6.6
+    ],
+    [
+     1638.0,
+     6.6
+    ],
+    [
+     1642.0,
+     6.6
+    ],
+    [
+     1646.0,
+     6.6
+    ],
+    [
+     1650.0,
+     6.6
+    ],
+    [
+     1654.0,
+     6.6
+    ],
+    [
+     1658.0,
+     6.6
+    ],
+    [
+     1662.0,
+     6.6
+    ],
+    [
+     1666.0,
+     6.6
+    ],
+    [
+     1670.0,
+     6.6
+    ],
+    [
+     1674.0,
+     6.6
+    ],
+    [
+     1678.0,
+     6.6
+    ],
+    [
+     1682.0,
+     6.6
+    ],
+    [
+     1686.0,
+     6.6
+    ],
+    [
+     1690.0,
+     6.6
+    ],
+    [
+     1694.0,
+     6.6
+    ],
+    [
+     1698.0,
+     6.6
+    ],
+    [
+     1702.0,
+     6.6
+    ],
+    [
+     1706.0,
+     6.6
+    ],
+    [
+     1710.0,
+     6.59
+    ],
+    [
+     1714.0,
+     6.59
+    ],
+    [
+     1718.0,
+     6.59
+    ],
+    [
+     1722.0,
+     6.58
+    ],
+    [
+     1726.0,
+     6.58
+    ],
+    [
+     1730.0,
+     6.58
+    ],
+    [
+     1734.0,
+     6.57
+    ],
+    [
+     1738.0,
+     6.57
+    ],
+    [
+     1742.0,
+     6.56
+    ],
+    [
+     1746.0,
+     6.55
+    ],
+    [
+     1750.0,
+     6.55
+    ],
+    [
+     1754.0,
+     6.54
+    ],
+    [
+     1758.0,
+     6.54
+    ],
+    [
+     1762.0,
+     6.53
+    ],
+    [
+     1766.0,
+     6.53
+    ],
+    [
+     1770.0,
+     6.52
+    ],
+    [
+     1774.0,
+     6.52
+    ],
+    [
+     1778.0,
+     6.52
+    ],
+    [
+     1782.0,
+     6.51
+    ],
+    [
+     1786.0,
+     6.51
+    ],
+    [
+     1790.0,
+     6.5
+    ],
+    [
+     1794.0,
+     6.5
+    ],
+    [
+     1798.0,
+     6.5
+    ],
+    [
+     1802.0,
+     6.51
+    ],
+    [
+     1806.0,
+     6.52
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos25",
+    "photos26"
+   ],
+   "conf": "V",
+   "note": "Dark screen on the fence by the stadium and an orange-brown one about 2 m high between s 1590 and 1650 in 2025. Bayshore Drive, city side: Pioneer Park, Al Lang Stadium, theatre and plaza. White blocks, black tar patches at the joints. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     1806.0,
+     6.52
+    ],
+    [
+     1810.0,
+     6.58
+    ],
+    [
+     1814.0,
+     6.64
+    ],
+    [
+     1818.0,
+     6.7
+    ],
+    [
+     1822.0,
+     6.83
+    ],
+    [
+     1826.0,
+     7.16
+    ],
+    [
+     1830.0,
+     7.63
+    ],
+    [
+     1834.0,
+     8.23
+    ],
+    [
+     1838.0,
+     8.9
+    ],
+    [
+     1842.0,
+     9.58
+    ],
+    [
+     1846.0,
+     10.18
+    ],
+    [
+     1850.0,
+     10.6
+    ],
+    [
+     1854.0,
+     10.77
+    ],
+    [
+     1858.0,
+     10.74
+    ],
+    [
+     1862.0,
+     10.63
+    ],
+    [
+     1866.0,
+     10.4
+    ],
+    [
+     1870.0,
+     10.01
+    ],
+    [
+     1874.0,
+     9.59
+    ],
+    [
+     1878.0,
+     9.23
+    ],
+    [
+     1882.0,
+     8.94
+    ],
+    [
+     1886.0,
+     8.71
+    ],
+    [
+     1890.0,
+     8.55
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#16181a",
+    "#5fb83c",
+    "#e9e8e2"
+   ],
+   "src": [
+    "photos26",
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "T10 outside. Continuous black panels with green and white print in 2026. Dan Wheldon Way south is closed by the blocks. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     1890.0,
+     8.5
+    ],
+    [
+     1894.0,
+     8.44
+    ],
+    [
+     1898.0,
+     8.41
+    ],
+    [
+     1902.0,
+     8.39
+    ],
+    [
+     1906.0,
+     8.39
+    ],
+    [
+     1910.0,
+     8.39
+    ],
+    [
+     1914.0,
+     8.39
+    ],
+    [
+     1918.0,
+     8.38
+    ],
+    [
+     1922.0,
+     8.38
+    ],
+    [
+     1926.0,
+     8.37
+    ],
+    [
+     1930.0,
+     8.37
+    ],
+    [
+     1934.0,
+     8.37
+    ],
+    [
+     1938.0,
+     8.37
+    ],
+    [
+     1942.0,
+     8.36
+    ],
+    [
+     1946.0,
+     8.36
+    ],
+    [
+     1950.0,
+     8.36
+    ],
+    [
+     1954.0,
+     8.36
+    ],
+    [
+     1958.0,
+     8.36
+    ],
+    [
+     1962.0,
+     8.35
+    ],
+    [
+     1966.0,
+     8.35
+    ],
+    [
+     1970.0,
+     8.35
+    ],
+    [
+     1974.0,
+     8.35
+    ],
+    [
+     1978.0,
+     8.35
+    ],
+    [
+     1982.0,
+     8.35
+    ],
+    [
+     1986.0,
+     8.35
+    ],
+    [
+     1990.0,
+     8.35
+    ],
+    [
+     1994.0,
+     8.35
+    ],
+    [
+     1998.0,
+     8.35
+    ],
+    [
+     2002.0,
+     8.34
+    ],
+    [
+     2006.0,
+     8.34
+    ],
+    [
+     2010.0,
+     8.34
+    ],
+    [
+     2014.0,
+     8.34
+    ],
+    [
+     2018.0,
+     8.34
+    ],
+    [
+     2022.0,
+     8.33
+    ],
+    [
+     2026.0,
+     8.33
+    ],
+    [
+     2030.0,
+     8.33
+    ],
+    [
+     2034.0,
+     8.33
+    ],
+    [
+     2038.0,
+     8.32
+    ],
+    [
+     2042.0,
+     8.32
+    ],
+    [
+     2046.0,
+     8.31
+    ],
+    [
+     2050.0,
+     8.3
+    ],
+    [
+     2054.0,
+     8.23
+    ],
+    [
+     2058.0,
+     8.07
+    ],
+    [
+     2062.0,
+     7.85
+    ],
+    [
+     2066.0,
+     7.61
+    ],
+    [
+     2070.0,
+     7.4
+    ],
+    [
+     2074.0,
+     7.19
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25",
+    "photos25"
+   ],
+   "conf": "V",
+   "note": "Dan Wheldon Way, park side. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     2074.0,
+     7.19
+    ],
+    [
+     2078.0,
+     6.98
+    ],
+    [
+     2082.0,
+     6.8
+    ],
+    [
+     2086.0,
+     6.68
+    ],
+    [
+     2090.0,
+     6.6
+    ],
+    [
+     2094.0,
+     6.54
+    ],
+    [
+     2098.0,
+     6.51
+    ],
+    [
+     2102.0,
+     6.5
+    ],
+    [
+     2106.0,
+     6.5
+    ],
+    [
+     2110.0,
+     6.5
+    ],
+    [
+     2114.0,
+     6.5
+    ],
+    [
+     2118.0,
+     6.51
+    ],
+    [
+     2122.0,
+     6.56
+    ],
+    [
+     2126.0,
+     6.63
+    ],
+    [
+     2130.0,
+     6.7
+    ],
+    [
+     2134.0,
+     6.78
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#17336b",
+    "#e0b23a"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Navy panels with yellow print past the bridge and the palm roundabout. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     2134.0,
+     6.78
+    ],
+    [
+     2138.0,
+     6.89
+    ],
+    [
+     2142.0,
+     7.01
+    ],
+    [
+     2146.0,
+     7.13
+    ],
+    [
+     2150.0,
+     7.26
+    ],
+    [
+     2154.0,
+     7.42
+    ],
+    [
+     2158.0,
+     7.56
+    ],
+    [
+     2162.0,
+     7.61
+    ],
+    [
+     2166.0,
+     7.48
+    ],
+    [
+     2170.0,
+     7.33
+    ],
+    [
+     2174.0,
+     7.31
+    ],
+    [
+     2178.0,
+     7.48
+    ],
+    [
+     2182.0,
+     7.74
+    ],
+    [
+     2186.0,
+     8.02
+    ],
+    [
+     2190.0,
+     8.32
+    ],
+    [
+     2194.0,
+     8.67
+    ],
+    [
+     2198.0,
+     9.02
+    ],
+    [
+     2202.0,
+     9.37
+    ],
+    [
+     2206.0,
+     9.71
+    ],
+    [
+     2210.0,
+     10.01
+    ],
+    [
+     2214.0,
+     10.31
+    ],
+    [
+     2218.0,
+     10.6
+    ]
+   ],
+   "height": 1.07,
+   "fence": true,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Outside of T12. The wall leaves the asphalt slowly and grass opens in front of it. It ends in the open infield. Precast flat-faced concrete blocks. Debris fence about 2.9 m above the block: grey steel posts about 1.2 m apart in panels, every second or third one bent towards the track at the top, square mesh and horizontal cables."
+  },
+  {
+   "kind": "none",
+   "side": "R",
+   "sd": [
+    [
+     2218,
+     10.6
+    ],
+    [
+     2230,
+     18
+    ],
+    [
+     2280,
+     22
+    ],
+    [
+     2330,
+     14
+    ],
+    [
+     2370,
+     14
+    ],
+    [
+     2420,
+     14.5
+    ],
+    [
+     2445,
+     14.5
+    ],
+    [
+     2500,
+     14
+    ],
+    [
+     2564,
+     13.4
+    ]
+   ],
+   "height": 0,
+   "fence": false,
+   "colours": [],
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "No wall: airfield grass on the inside of T13 and T14, then the open mouth of the pit entry road."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     2598.0,
+     31.5
+    ],
+    [
+     2618.4,
+     31.52
+    ],
+    [
+     2638.8,
+     31.54
+    ],
+    [
+     2659.2,
+     31.56
+    ],
+    [
+     2679.6,
+     31.58
+    ],
+    [
+     2700.0,
+     31.6
+    ],
+    [
+     2723.46,
+     31.59
+    ],
+    [
+     2746.93,
+     31.58
+    ],
+    [
+     2770.39,
+     31.56
+    ],
+    [
+     2793.85,
+     31.55
+    ],
+    [
+     2817.31,
+     31.54
+    ],
+    [
+     2840.77,
+     31.52
+    ],
+    [
+     2864.24,
+     31.51
+    ],
+    [
+     0.0,
+     31.5
+    ],
+    [
+     20.8,
+     31.52
+    ],
+    [
+     41.6,
+     31.54
+    ],
+    [
+     62.4,
+     31.56
+    ],
+    [
+     83.2,
+     31.58
+    ],
+    [
+     104.0,
+     31.6
+    ]
+   ],
+   "height": 0.85,
+   "fence": false,
+   "colours": [
+    "#e9e8e2",
+    "#c8322a",
+    "#1f93ae",
+    "#b0342b"
+   ],
+   "src": [
+    "photos25",
+    "photos26",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "Wall between grass and pit lane, half a metre outside the white line of the lane. Sloped blocks 0.85 m high without fence, white with printed panels every second or third block, on both faces."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     2604.0,
+     45.6
+    ],
+    [
+     2628.0,
+     45.6
+    ],
+    [
+     2652.0,
+     45.6
+    ],
+    [
+     2676.0,
+     45.6
+    ],
+    [
+     2700.0,
+     45.6
+    ],
+    [
+     2723.46,
+     45.6
+    ],
+    [
+     2746.93,
+     45.6
+    ],
+    [
+     2770.39,
+     45.6
+    ],
+    [
+     2793.85,
+     45.6
+    ],
+    [
+     2817.31,
+     45.6
+    ],
+    [
+     2840.77,
+     45.6
+    ],
+    [
+     2864.24,
+     45.6
+    ],
+    [
+     0.0,
+     45.6
+    ],
+    [
+     24.0,
+     45.6
+    ],
+    [
+     48.0,
+     45.6
+    ],
+    [
+     72.0,
+     45.6
+    ],
+    [
+     96.0,
+     45.6
+    ]
+   ],
+   "height": 0.8,
+   "fence": false,
+   "colours": [
+    "#e9e8e2"
+   ],
+   "src": [
+    "photos26",
+    "photos25",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "Pit wall behind the boxes. White painted blocks, 0.8 m high and 0.45 m wide, crews climb over it. Red box marks on top. Carts, timing stands and black canopies stand behind it."
+  }
+ ],
+ "kerbs": [
+  {
+   "side": "R",
+   "from": 200,
+   "to": 213,
+   "width": 1.7,
+   "kind": "raised",
+   "colours": [
+    "#c8352b",
+    "#f1f0ea"
+   ],
+   "stripe": 2.0,
+   "turn": 1,
+   "src": [
+    "pin26",
+    "pin21",
+    "onboard25"
+   ],
+   "conf": "S"
+  },
+  {
+   "side": "R",
+   "from": 213,
+   "to": 238,
+   "width": 1.5,
+   "kind": "flat",
+   "colours": [
+    "#b9b6ab"
+   ],
+   "stripe": 0,
+   "turn": 1,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "S",
+   "note": "bare concrete strip between the two painted parts"
+  },
+  {
+   "side": "R",
+   "from": 238,
+   "to": 249,
+   "width": 1.7,
+   "kind": "raised",
+   "colours": [
+    "#c8352b",
+    "#f1f0ea"
+   ],
+   "stripe": 3.2,
+   "turn": 1,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "S"
+  },
+  {
+   "side": "R",
+   "from": 249,
+   "to": 268,
+   "width": 1.7,
+   "kind": "raised",
+   "colours": [
+    "#c8352b",
+    "#f1f0ea"
+   ],
+   "stripe": 2.2,
+   "turn": 1,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "S",
+   "note": "race-only kerb, its outline stays on the apron"
+  },
+  {
+   "side": "L",
+   "from": 316,
+   "to": 349,
+   "width": 1.8,
+   "kind": "raised",
+   "colours": [
+    "#c8352b",
+    "#f1f0ea"
+   ],
+   "stripe": 2.5,
+   "turn": 2,
+   "src": [
+    "pin26",
+    "pin21",
+    "onboard25"
+   ],
+   "conf": "S"
+  },
+  {
+   "side": "R",
+   "from": 885.5,
+   "to": 904.5,
+   "width": 1.7,
+   "kind": "raised",
+   "colours": [
+    "#c8352b",
+    "#f1f0ea"
+   ],
+   "stripe": 2.0,
+   "turn": 4,
+   "src": [
+    "pin24",
+    "photos24",
+    "onboard25"
+   ],
+   "conf": "S"
+  },
+  {
+   "side": "L",
+   "from": 955.5,
+   "to": 988,
+   "width": 1.7,
+   "kind": "raised",
+   "colours": [
+    "#c8352b",
+    "#f1f0ea"
+   ],
+   "stripe": 2.0,
+   "turn": 6,
+   "src": [
+    "pin26",
+    "photos26",
+    "onboard25"
+   ],
+   "conf": "S",
+   "note": "race-only kerb round T5 and T6"
+  },
+  {
+   "side": "L",
+   "from": 1829,
+   "to": 1871,
+   "width": 1.8,
+   "kind": "raised",
+   "colours": [
+    "#c8352b",
+    "#f1f0ea"
+   ],
+   "stripe": 2.0,
+   "turn": 10,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "S"
+  },
+  {
+   "side": "L",
+   "from": 2139,
+   "to": 2165,
+   "width": 1.1,
+   "kind": "raised",
+   "colours": [
+    "#c8352b",
+    "#f1f0ea"
+   ],
+   "stripe": 2.0,
+   "turn": 12,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "S"
+  },
+  {
+   "side": "R",
+   "from": 2293,
+   "to": 2329,
+   "width": 1.7,
+   "kind": "raised",
+   "colours": [
+    "#c8352b",
+    "#f1f0ea"
+   ],
+   "stripe": 2.0,
+   "turn": 13,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "S"
+  },
+  {
+   "side": "R",
+   "from": 2339,
+   "to": 2382.5,
+   "width": 1.7,
+   "kind": "raised",
+   "colours": [
+    "#c8352b",
+    "#f1f0ea"
+   ],
+   "stripe": 2.0,
+   "turn": 14,
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "S"
+  }
+ ],
+ "surfaces": [
+  {
+   "kind": "grass",
+   "colour": "#75794a",
+   "sd": [
+    [
+     2512,
+     14.3
+    ],
+    [
+     2550,
+     14.2
+    ],
+    [
+     2588,
+     14.3
+    ],
+    [
+     2594,
+     20
+    ],
+    [
+     2596,
+     31
+    ],
+    [
+     2575,
+     31.4
+    ],
+    [
+     2555,
+     29.4
+    ],
+    [
+     2540,
+     25.8
+    ],
+    [
+     2525,
+     21
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26",
+    "pin24"
+   ],
+   "conf": "S",
+   "note": "Island between runway and pit entry road."
+  },
+  {
+   "kind": "grass",
+   "colour": "#75794a",
+   "xy": [
+    [
+     116.77,
+     -37.1
+    ],
+    [
+     114.98,
+     -44.39
+    ],
+    [
+     38.18,
+     -85.35
+    ],
+    [
+     -50.24,
+     -132.07
+    ],
+    [
+     -127.23,
+     -172.4
+    ],
+    [
+     -180.94,
+     -200.86
+    ],
+    [
+     -242.62,
+     -233.94
+    ],
+    [
+     -279.52,
+     -253.99
+    ],
+    [
+     -299.0,
+     -262.4
+    ],
+    [
+     -307.64,
+     -261.44
+    ],
+    [
+     -307.5,
+     -261.3
+    ],
+    [
+     -309.7,
+     -259.6
+    ],
+    [
+     -317.0,
+     -251.6
+    ],
+    [
+     -321.4,
+     -245.3
+    ],
+    [
+     -323.49,
+     -243.93
+    ],
+    [
+     -313.0,
+     -237.5
+    ],
+    [
+     -285.0,
+     -223.0
+    ],
+    [
+     -262.0,
+     -210.5
+    ],
+    [
+     -246.0,
+     -206.4
+    ],
+    [
+     -236.0,
+     -205.6
+    ],
+    [
+     -227.87,
+     -206.19
+    ],
+    [
+     -179.7,
+     -181.75
+    ],
+    [
+     -135.43,
+     -158.29
+    ],
+    [
+     -13.83,
+     -94.07
+    ],
+    [
+     113.51,
+     -26.5
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26",
+    "pin24",
+    "pin25"
+   ],
+   "conf": "S",
+   "note": "Airfield grass between runway and pit lane, up to the T1 kerb. Pale sandy patches along the runway shoulder."
+  },
+  {
+   "kind": "grass",
+   "colour": "#5d5c38",
+   "xy": [
+    [
+     -308,
+     -239
+    ],
+    [
+     -300,
+     -229
+    ],
+    [
+     -284,
+     -216
+    ],
+    [
+     -268,
+     -213
+    ],
+    [
+     -254,
+     -216
+    ],
+    [
+     -249,
+     -222
+    ],
+    [
+     -250,
+     -231
+    ],
+    [
+     -266,
+     -238
+    ],
+    [
+     -290,
+     -239
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Dry retention basin, about 1 m deep, tall brown reeds."
+  },
+  {
+   "kind": "concrete",
+   "colour": "#b9b6ab",
+   "xy": [
+    [
+     -324.3,
+     -243.4
+    ],
+    [
+     -321.4,
+     -245.3
+    ],
+    [
+     -317,
+     -251.6
+    ],
+    [
+     -309.7,
+     -259.6
+    ],
+    [
+     -307.5,
+     -261.3
+    ],
+    [
+     -309,
+     -262.8
+    ],
+    [
+     -319.5,
+     -251.3
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Bare concrete strip behind the T1 apex."
+  },
+  {
+   "kind": "grass",
+   "colour": "#75794a",
+   "xy": [
+    [
+     211.75,
+     70.16
+    ],
+    [
+     247.1,
+     88.86
+    ],
+    [
+     271.82,
+     101.8
+    ],
+    [
+     297.0,
+     103.6
+    ],
+    [
+     270.0,
+     89.0
+    ],
+    [
+     230.0,
+     67.5
+    ],
+    [
+     190.0,
+     45.6
+    ],
+    [
+     172.0,
+     36.0
+    ],
+    [
+     171.0,
+     43.0
+    ],
+    [
+     179.73,
+     51.83
+    ],
+    [
+     180.37,
+     52.11
+    ],
+    [
+     183.93,
+     53.66
+    ],
+    [
+     187.45,
+     55.18
+    ],
+    [
+     191.03,
+     56.67
+    ],
+    [
+     194.58,
+     58.16
+    ],
+    [
+     198.16,
+     59.66
+    ],
+    [
+     201.7,
+     61.15
+    ],
+    [
+     205.26,
+     62.65
+    ],
+    [
+     208.82,
+     64.15
+    ],
+    [
+     212.38,
+     65.64
+    ],
+    [
+     215.94,
+     67.14
+    ],
+    [
+     219.49,
+     68.64
+    ],
+    [
+     223.06,
+     70.14
+    ],
+    [
+     220.61,
+     74.78
+    ],
+    [
+     217.2,
+     72.98
+    ],
+    [
+     213.8,
+     71.2
+    ],
+    [
+     210.41,
+     69.4
+    ],
+    [
+     207.01,
+     67.6
+    ],
+    [
+     203.6,
+     65.8
+    ],
+    [
+     200.2,
+     64.0
+    ],
+    [
+     196.82,
+     62.2
+    ],
+    [
+     193.41,
+     60.39
+    ],
+    [
+     190.02,
+     58.57
+    ],
+    [
+     186.62,
+     56.77
+    ],
+    [
+     183.24,
+     54.96
+    ],
+    [
+     182.36,
+     54.49
+    ],
+    [
+     182.58,
+     54.71
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Inside of T13, north of the crossing taxiway."
+  },
+  {
+   "kind": "grass",
+   "colour": "#75794a",
+   "xy": [
+    [
+     134,
+     0
+    ],
+    [
+     180,
+     25.5
+    ],
+    [
+     230,
+     52.7
+    ],
+    [
+     280,
+     80
+    ],
+    [
+     307.5,
+     95.2
+    ],
+    [
+     313.5,
+     87
+    ],
+    [
+     316,
+     76
+    ],
+    [
+     315,
+     68
+    ],
+    [
+     311.5,
+     61
+    ],
+    [
+     306,
+     56.8
+    ],
+    [
+     296,
+     51
+    ],
+    [
+     276,
+     40.6
+    ],
+    [
+     250,
+     31
+    ],
+    [
+     232,
+     24
+    ],
+    [
+     215,
+     17
+    ],
+    [
+     200,
+     11.6
+    ],
+    [
+     185,
+     9.6
+    ],
+    [
+     168,
+     7.4
+    ],
+    [
+     150,
+     2
+    ],
+    [
+     136,
+     -3.6
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Large infield inside T14, between taxiway and pit entry road."
+  },
+  {
+   "kind": "grass",
+   "colour": "#75794a",
+   "sd": [
+    [
+     2298.0,
+     -7.26
+    ],
+    [
+     2302.0,
+     -7.34
+    ],
+    [
+     2306.0,
+     -7.41
+    ],
+    [
+     2310.0,
+     -7.48
+    ],
+    [
+     2314.0,
+     -7.55
+    ],
+    [
+     2318.0,
+     -7.62
+    ],
+    [
+     2322.0,
+     -7.7
+    ],
+    [
+     2322.0,
+     -9.8
+    ],
+    [
+     2318.0,
+     -9.26
+    ],
+    [
+     2314.0,
+     -8.82
+    ],
+    [
+     2310.0,
+     -8.48
+    ],
+    [
+     2306.0,
+     -8.21
+    ],
+    [
+     2302.0,
+     -7.97
+    ],
+    [
+     2298.0,
+     -7.76
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Outside of T13 up to the wall."
+  },
+  {
+   "kind": "grass",
+   "colour": "#75794a",
+   "xy": [
+    [
+     325,
+     103
+    ],
+    [
+     332,
+     102
+    ],
+    [
+     338,
+     90
+    ],
+    [
+     342.3,
+     77
+    ],
+    [
+     344.4,
+     66
+    ],
+    [
+     332,
+     69.6
+    ],
+    [
+     331.6,
+     78
+    ],
+    [
+     330.2,
+     87
+    ],
+    [
+     328,
+     95
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "V",
+   "note": "Outside of T14, between taxiway and runway shoulder."
+  },
+  {
+   "kind": "grass",
+   "colour": "#7b8052",
+   "sd": [
+    [
+     2128.0,
+     -7.68
+    ],
+    [
+     2131.89,
+     -7.56
+    ],
+    [
+     2135.78,
+     -7.46
+    ],
+    [
+     2139.67,
+     -7.4
+    ],
+    [
+     2143.56,
+     -7.34
+    ],
+    [
+     2147.44,
+     -7.31
+    ],
+    [
+     2151.33,
+     -7.3
+    ],
+    [
+     2155.22,
+     -7.31
+    ],
+    [
+     2159.11,
+     -7.34
+    ],
+    [
+     2163.0,
+     -7.38
+    ],
+    [
+     2163.0,
+     -9.58
+    ],
+    [
+     2159.11,
+     -9.5
+    ],
+    [
+     2155.22,
+     -9.44
+    ],
+    [
+     2151.33,
+     -9.39
+    ],
+    [
+     2147.44,
+     -9.36
+    ],
+    [
+     2143.56,
+     -9.36
+    ],
+    [
+     2139.67,
+     -8.99
+    ],
+    [
+     2135.78,
+     -8.37
+    ],
+    [
+     2131.89,
+     -7.99
+    ],
+    [
+     2128.0,
+     -7.78
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "Strip between the T12 kerb and the wall, trodden and sandy."
+  },
+  {
+   "kind": "grass",
+   "colour": "#75794a",
+   "sd": [
+    [
+     2180.0,
+     6.55
+    ],
+    [
+     2183.85,
+     6.51
+    ],
+    [
+     2187.69,
+     6.48
+    ],
+    [
+     2191.54,
+     6.46
+    ],
+    [
+     2195.38,
+     6.44
+    ],
+    [
+     2199.23,
+     6.41
+    ],
+    [
+     2203.08,
+     6.4
+    ],
+    [
+     2206.92,
+     6.38
+    ],
+    [
+     2210.77,
+     6.37
+    ],
+    [
+     2214.62,
+     6.36
+    ],
+    [
+     2218.46,
+     6.35
+    ],
+    [
+     2222.31,
+     6.34
+    ],
+    [
+     2226.15,
+     6.34
+    ],
+    [
+     2230.0,
+     6.33
+    ],
+    [
+     2230.0,
+     11.58
+    ],
+    [
+     2226.15,
+     11.25
+    ],
+    [
+     2222.31,
+     10.92
+    ],
+    [
+     2218.46,
+     10.59
+    ],
+    [
+     2214.62,
+     10.26
+    ],
+    [
+     2210.77,
+     9.93
+    ],
+    [
+     2206.92,
+     9.6
+    ],
+    [
+     2203.08,
+     9.27
+    ],
+    [
+     2199.23,
+     8.93
+    ],
+    [
+     2195.38,
+     8.59
+    ],
+    [
+     2191.54,
+     8.25
+    ],
+    [
+     2187.69,
+     7.95
+    ],
+    [
+     2183.85,
+     7.67
+    ],
+    [
+     2180.0,
+     7.4
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "onboard25",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "Grass opening on the outside of T12 exit."
+  },
+  {
+   "kind": "paving",
+   "colour": "#a9a395",
+   "sd": [
+    [
+     887.0,
+     7.42
+    ],
+    [
+     890.57,
+     6.08
+    ],
+    [
+     894.14,
+     5.37
+    ],
+    [
+     897.71,
+     5.61
+    ],
+    [
+     901.29,
+     6.22
+    ],
+    [
+     904.86,
+     6.85
+    ],
+    [
+     908.43,
+     7.34
+    ],
+    [
+     912.0,
+     7.73
+    ],
+    [
+     912.0,
+     7.76
+    ],
+    [
+     908.43,
+     7.54
+    ],
+    [
+     904.86,
+     7.37
+    ],
+    [
+     901.29,
+     7.01
+    ],
+    [
+     897.71,
+     6.45
+    ],
+    [
+     894.14,
+     6.18
+    ],
+    [
+     890.57,
+     6.62
+    ],
+    [
+     887.0,
+     7.7
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "photos24",
+    "pin24"
+   ],
+   "conf": "S",
+   "note": "Pavement left between the T4 kerb and the blocks."
+  },
+  {
+   "kind": "paving",
+   "colour": "#b7b1a3",
+   "sd": [
+    [
+     1828.0,
+     -8.45
+    ],
+    [
+     1831.83,
+     -8.12
+    ],
+    [
+     1835.67,
+     -6.95
+    ],
+    [
+     1839.5,
+     -5.93
+    ],
+    [
+     1843.33,
+     -5.11
+    ],
+    [
+     1847.17,
+     -4.78
+    ],
+    [
+     1851.0,
+     -4.74
+    ],
+    [
+     1854.83,
+     -5.27
+    ],
+    [
+     1858.67,
+     -5.93
+    ],
+    [
+     1862.5,
+     -6.27
+    ],
+    [
+     1866.33,
+     -6.45
+    ],
+    [
+     1870.17,
+     -6.61
+    ],
+    [
+     1874.0,
+     -6.84
+    ],
+    [
+     1874.0,
+     -6.89
+    ],
+    [
+     1870.17,
+     -6.9
+    ],
+    [
+     1866.33,
+     -6.98
+    ],
+    [
+     1862.5,
+     -7.04
+    ],
+    [
+     1858.67,
+     -6.75
+    ],
+    [
+     1854.83,
+     -6.12
+    ],
+    [
+     1851.0,
+     -5.61
+    ],
+    [
+     1847.17,
+     -5.66
+    ],
+    [
+     1843.33,
+     -5.96
+    ],
+    [
+     1839.5,
+     -6.66
+    ],
+    [
+     1835.67,
+     -7.58
+    ],
+    [
+     1831.83,
+     -8.63
+    ],
+    [
+     1828.0,
+     -8.85
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "onboard25",
+    "photos26",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "Pale concrete pavement behind the T10 kerb."
+  },
+  {
+   "kind": "paint",
+   "colour": "#e6e5de",
+   "xy": [
+    [
+     -300.15,
+     -287.27
+    ],
+    [
+     -287.65,
+     -282.97
+    ],
+    [
+     -287.35,
+     -283.83
+    ],
+    [
+     -299.85,
+     -288.13
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Runway chevron before the displaced threshold, on the T1 run-off."
+  },
+  {
+   "kind": "paint",
+   "colour": "#e6e5de",
+   "xy": [
+    [
+     -298.47,
+     -290.84
+    ],
+    [
+     -287.77,
+     -283.04
+    ],
+    [
+     -287.23,
+     -283.76
+    ],
+    [
+     -297.93,
+     -291.56
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Runway chevron before the displaced threshold, on the T1 run-off."
+  },
+  {
+   "kind": "paint",
+   "colour": "#e6e5de",
+   "xy": [
+    [
+     -324.07,
+     -291.73
+    ],
+    [
+     -311.17,
+     -286.93
+    ],
+    [
+     -310.83,
+     -287.87
+    ],
+    [
+     -323.73,
+     -292.67
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Runway chevron before the displaced threshold, on the T1 run-off."
+  },
+  {
+   "kind": "paint",
+   "colour": "#e6e5de",
+   "xy": [
+    [
+     -322.39,
+     -294.99
+    ],
+    [
+     -311.29,
+     -286.99
+    ],
+    [
+     -310.71,
+     -287.81
+    ],
+    [
+     -321.81,
+     -295.81
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Runway chevron before the displaced threshold, on the T1 run-off."
+  },
+  {
+   "kind": "paint",
+   "colour": "#e6e5de",
+   "xy": [
+    [
+     -318.28,
+     -279.92
+    ],
+    [
+     -343.78,
+     -293.02
+    ],
+    [
+     -344.22,
+     -292.18
+    ],
+    [
+     -318.72,
+     -279.08
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Runway edge line crossing the T1 run-off."
+  },
+  {
+   "kind": "paint",
+   "colour": "#e6e5de",
+   "xy": [
+    [
+     331.29,
+     66.02
+    ],
+    [
+     338.79,
+     69.82
+    ],
+    [
+     339.21,
+     68.98
+    ],
+    [
+     331.71,
+     65.18
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Runway edge line outside T14."
+  },
+  {
+   "kind": "paint",
+   "colour": "#e6e5de",
+   "xy": [
+    [
+     326.27,
+     50.12
+    ],
+    [
+     339.77,
+     57.42
+    ],
+    [
+     340.23,
+     56.58
+    ],
+    [
+     326.73,
+     49.28
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [],
+   "src": [
+    "pin26"
+   ],
+   "conf": "S",
+   "note": "Runway centre line dash outside T14."
+  }
+ ],
+ "structures": [
+  {
+   "kind": "grandstand",
+   "name": "PL3",
+   "xy": [
+    [
+     20.62,
+     -48.14
+    ],
+    [
+     -27.9,
+     -74.03
+    ],
+    [
+     -33.31,
+     -63.88
+    ],
+    [
+     15.22,
+     -37.99
+    ]
+   ],
+   "height": 7.6,
+   "face": [
+    0.47,
+    -0.88
+   ],
+   "rows": 17,
+   "roof": false,
+   "colours": {
+    "seat": "#9fb4ba",
+    "wall": "#8f9497"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Temporary aluminium grandstand on steel scaffold. First row about 1.6 m above ground, 17 rows of flat bench planks in bare aluminium with teal-blue seat strips on the upper rows, aisle about every 9 m, front rail of vertical bars, crowd fence in front. No roof over the seats. Faces the pit boxes and the runway behind them.",
+   "src": [
+    "fest26",
+    "photos25",
+    "photos26",
+    "pin24"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "PL4",
+   "xy": [
+    [
+     -31.42,
+     -75.91
+    ],
+    [
+     -73.01,
+     -98.09
+    ],
+    [
+     -78.44,
+     -87.96
+    ],
+    [
+     -36.83,
+     -65.76
+    ]
+   ],
+   "height": 7.6,
+   "face": [
+    0.47,
+    -0.88
+   ],
+   "rows": 17,
+   "roof": false,
+   "colours": {
+    "seat": "#9fb4ba",
+    "wall": "#8f9497"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Temporary aluminium grandstand on steel scaffold. First row about 1.6 m above ground, 17 rows of flat bench planks in bare aluminium with teal-blue seat strips on the upper rows, aisle about every 9 m, front rail of vertical bars, crowd fence in front. No roof over the seats. Faces the pit boxes and the runway behind them.",
+   "src": [
+    "fest26",
+    "photos25",
+    "photos26",
+    "pin24"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "PL5",
+   "xy": [
+    [
+     -76.43,
+     -99.91
+    ],
+    [
+     -118.4,
+     -121.96
+    ],
+    [
+     -123.7,
+     -111.75
+    ],
+    [
+     -81.83,
+     -89.76
+    ]
+   ],
+   "height": 7.6,
+   "face": [
+    0.47,
+    -0.88
+   ],
+   "rows": 17,
+   "roof": false,
+   "colours": {
+    "seat": "#9fb4ba",
+    "wall": "#8f9497"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Temporary aluminium grandstand on steel scaffold. First row about 1.6 m above ground, 17 rows of flat bench planks in bare aluminium with teal-blue seat strips on the upper rows, aisle about every 9 m, front rail of vertical bars, crowd fence in front. No roof over the seats. Faces the pit boxes and the runway behind them.",
+   "src": [
+    "fest26",
+    "photos25",
+    "photos26",
+    "pin24"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "PL6",
+   "xy": [
+    [
+     -122.12,
+     -123.9
+    ],
+    [
+     -165.83,
+     -146.9
+    ],
+    [
+     -171.23,
+     -136.75
+    ],
+    [
+     -127.45,
+     -113.71
+    ]
+   ],
+   "height": 7.6,
+   "face": [
+    0.47,
+    -0.88
+   ],
+   "rows": 17,
+   "roof": false,
+   "colours": {
+    "seat": "#9fb4ba",
+    "wall": "#8f9497"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Temporary aluminium grandstand on steel scaffold. First row about 1.6 m above ground, 17 rows of flat bench planks in bare aluminium with teal-blue seat strips on the upper rows, aisle about every 9 m, front rail of vertical bars, crowd fence in front. No roof over the seats. Faces the pit boxes and the runway behind them.",
+   "src": [
+    "fest26",
+    "photos25",
+    "photos26",
+    "pin24"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "PL7",
+   "xy": [
+    [
+     -173.75,
+     -151.1
+    ],
+    [
+     -221.41,
+     -176.38
+    ],
+    [
+     -226.8,
+     -166.22
+    ],
+    [
+     -179.14,
+     -140.95
+    ]
+   ],
+   "height": 7.6,
+   "face": [
+    0.47,
+    -0.88
+   ],
+   "rows": 17,
+   "roof": false,
+   "colours": {
+    "seat": "#9fb4ba",
+    "wall": "#8f9497"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Temporary aluminium grandstand on steel scaffold. First row about 1.6 m above ground, 17 rows of flat bench planks in bare aluminium with teal-blue seat strips on the upper rows, aisle about every 9 m, front rail of vertical bars, crowd fence in front. No roof over the seats. Faces the pit boxes and the runway behind them.",
+   "src": [
+    "fest26",
+    "photos25",
+    "photos26",
+    "pin24"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Trackside suites 1-45",
+   "xy": [
+    [
+     56.4,
+     -15.32
+    ],
+    [
+     -140.02,
+     -119.61
+    ],
+    [
+     -143.63,
+     -112.69
+    ],
+    [
+     52.73,
+     -8.44
+    ]
+   ],
+   "height": 10.2,
+   "face": [
+    0.47,
+    -0.88
+   ],
+   "rows": 0,
+   "roof": true,
+   "colours": {
+    "wall": "#d8dad8",
+    "roof": "#f4f4f0"
+   },
+   "floors": 1,
+   "base": 5.6,
+   "detail": "Continuous elevated deck behind the top row of the stands, 223 m long and 7.8 m deep, 45 bays of about 5 m. Open grey steel scaffold below, floor at 5.6 m, white rail of vertical bars, slim white posts between bays, open front and back. White fabric gable roof with a continuous ridge parallel to the runway, eaves at 8.4 m, ridge at 10.2 m, scalloped white valance. The scaffold of this row is under construction in the January 2024 image, which fixes depth and offset.",
+   "src": [
+    "pin24",
+    "fest26",
+    "photos25"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Pit entry terrace",
+   "xy": [
+    [
+     60.18,
+     -27.02
+    ],
+    [
+     24.03,
+     -46.31
+    ],
+    [
+     19.07,
+     -37.06
+    ],
+    [
+     55.21,
+     -17.77
+    ]
+   ],
+   "height": 6.0,
+   "face": [
+    0.47,
+    -0.88
+   ],
+   "rows": 0,
+   "roof": true,
+   "colours": {
+    "wall": "#c9ccc9",
+    "roof": "#f4f4f0"
+   },
+   "floors": 1,
+   "base": 2.4,
+   "detail": "Raised standing terrace of the party pit area at the entry end of the stands. Scaffold deck at 2.4 m with a white tensile roof.",
+   "src": [
+    "fest26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "Turn 1",
+   "xy": [
+    [
+     -357.0,
+     -250.0
+    ],
+    [
+     -355.0,
+     -193.0
+    ],
+    [
+     -369.0,
+     -192.5
+    ],
+    [
+     -371.0,
+     -249.5
+    ]
+   ],
+   "height": 8.2,
+   "face": [
+    1.0,
+    -0.1
+   ],
+   "rows": 18,
+   "roof": false,
+   "colours": {
+    "seat": "#a7afb1",
+    "wall": "#8f9497"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Temporary aluminium stand on the apron outside T1-T2, about 57 m long, 18 rows, top row at about 7.6 m, open back with scaffold bracing, flags on poles along the back rail about every 5 m. Position from the festival map and the onboard, within about 8 m.",
+   "src": [
+    "fest26",
+    "onboard25",
+    "photos25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "Turn 10",
+   "xy": [
+    [
+     -118.0,
+     -17.5
+    ],
+    [
+     -70.0,
+     1.5
+    ],
+    [
+     -75.4,
+     -15.0
+    ],
+    [
+     -123.4,
+     -33.5
+    ]
+   ],
+   "height": 7.8,
+   "face": [
+    -0.36,
+    0.93
+   ],
+   "rows": 17,
+   "roof": false,
+   "colours": {
+    "seat": "#a7afb1",
+    "wall": "#8f9497"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Temporary aluminium stand on the park lawn outside T10, about 52 m long and 17 rows, set at an angle to Dan Wheldon Way so that it looks up Bayshore Drive. Bare aluminium planks and white aisle rails, crowd fence with banners at the foot, flags on the back rail, a line of white event tents behind.",
+   "src": [
+    "fest26",
+    "photos26",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "T2-T3 bridge",
+   "xy": [
+    [
+     -378.9,
+     -144.42
+    ],
+    [
+     -365.98,
+     -123.19
+    ],
+    [
+     -368.69,
+     -121.56
+    ],
+    [
+     -381.36,
+     -142.93
+    ]
+   ],
+   "height": 7.4,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#d9cf3a"
+   },
+   "floors": 0,
+   "base": 5.0,
+   "detail": "Straight steel truss footbridge. At each end a covered ramp or stair continues in the line of the deck down to the ground, about 10 m long, its side panel cut as a slope so the whole reads as a flat arch. Yellow and teal panels with white blocks in 2025 and 2026. Clear height over the track about 5.0 m, deck about 1.2 m deep, solid printed side panels about 2 m high. Legs behind the walls.",
+   "src": [
+    "onboard25",
+    "photos25",
+    "fest26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "T3 bridge",
+   "xy": [
+    [
+     -452.04,
+     -86.98
+    ],
+    [
+     -436.46,
+     -69.42
+    ],
+    [
+     -438.92,
+     -67.3
+    ],
+    [
+     -454.1,
+     -85.21
+    ]
+   ],
+   "height": 7.4,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#e9e8e2"
+   },
+   "floors": 0,
+   "base": 5.0,
+   "detail": "Straight steel truss footbridge. At each end a covered ramp or stair continues in the line of the deck down to the ground, about 10 m long, its side panel cut as a slope so the whole reads as a flat arch. White panels with red lettering and a red shield at the corners. Clear height over the track about 5.0 m, deck about 1.2 m deep, solid printed side panels about 2 m high. Legs behind the walls.",
+   "src": [
+    "onboard25",
+    "fest26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "T6-T7 bridge",
+   "xy": [
+    [
+     -400.62,
+     409.71
+    ],
+    [
+     -380.65,
+     419.81
+    ],
+    [
+     -382.27,
+     422.88
+    ],
+    [
+     -401.73,
+     411.86
+    ]
+   ],
+   "height": 7.4,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#e9e8e2"
+   },
+   "floors": 0,
+   "base": 5.0,
+   "detail": "Straight steel truss footbridge. At each end a covered ramp or stair continues in the line of the deck down to the ground, about 10 m long, its side panel cut as a slope so the whole reads as a flat arch. White panels with red lettering and a red shield at the corners. Lands on the car park side and in front of Pioneer Park. Clear height over the track about 5.0 m, deck about 1.2 m deep, solid printed side panels about 2 m high. Legs behind the walls.",
+   "src": [
+    "onboard25",
+    "photos26",
+    "fest26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "T11-T12 bridge",
+   "xy": [
+    [
+     70.49,
+     70.97
+    ],
+    [
+     75.94,
+     49.75
+    ],
+    [
+     78.65,
+     50.41
+    ],
+    [
+     73.61,
+     71.73
+    ]
+   ],
+   "height": 7.4,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#e9e8e2"
+   },
+   "floors": 0,
+   "base": 5.0,
+   "detail": "Straight steel truss footbridge. At each end a covered ramp or stair continues in the line of the deck down to the ground, about 10 m long, its side panel cut as a slope so the whole reads as a flat arch. White panels with a red script in 2025; dark print of a distillery in 2026. Open white stairs with visible stringers at both ends. Clear height over the track about 5.0 m, deck about 1.2 m deep, solid printed side panels about 2 m high. Legs behind the walls.",
+   "src": [
+    "onboard25",
+    "fest26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "1st Street banner bridge",
+   "xy": [
+    [
+     -483.17,
+     66.51
+    ],
+    [
+     -467.27,
+     66.63
+    ],
+    [
+     -467.29,
+     69.04
+    ],
+    [
+     -483.19,
+     68.88
+    ]
+   ],
+   "height": 7.4,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#1f86c8"
+   },
+   "floors": 0,
+   "base": 5.0,
+   "detail": "Straight truss deck across 1st Street with a white and blue printed panel, carried by a stair tower of dark scaffold on the east side. Seen on the 2025 onboard, missing on the 2026 festival map. Clear height over the track about 5.0 m, deck about 1.2 m deep, solid printed side panels about 2 m high. Legs behind the walls.",
+   "src": [
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "screen",
+   "name": "Runway screen 1",
+   "xy": [
+    [
+     37.21,
+     -122.59
+    ],
+    [
+     33.67,
+     -115.98
+    ],
+    [
+     32.62,
+     -116.54
+    ],
+    [
+     36.16,
+     -123.15
+    ]
+   ],
+   "height": 9.5,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#101214"
+   },
+   "floors": 0,
+   "base": 5.0,
+   "detail": "LED video board on a single mast or lift trailer, picture about 7 x 4 m, black frame, lower edge about 5 m above ground. Faces the pit stands.",
+   "src": [
+    "fest26",
+    "photos25",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "screen",
+   "name": "Runway screen 2",
+   "xy": [
+    [
+     -125.26,
+     -208.4
+    ],
+    [
+     -128.78,
+     -201.78
+    ],
+    [
+     -129.86,
+     -202.35
+    ],
+    [
+     -126.34,
+     -208.98
+    ]
+   ],
+   "height": 9.5,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#101214"
+   },
+   "floors": 0,
+   "base": 5.0,
+   "detail": "LED video board on a single mast or lift trailer, picture about 7 x 4 m, black frame, lower edge about 5 m above ground. Faces the pit stands.",
+   "src": [
+    "fest26",
+    "photos25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "screen",
+   "name": "T1 screen",
+   "xy": [
+    [
+     -246.34,
+     -272.57
+    ],
+    [
+     -249.86,
+     -265.94
+    ],
+    [
+     -250.92,
+     -266.5
+    ],
+    [
+     -247.42,
+     -273.13
+    ]
+   ],
+   "height": 9.5,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#101214"
+   },
+   "floors": 0,
+   "base": 5.0,
+   "detail": "LED video board on a single mast or lift trailer, picture about 7 x 4 m, black frame, lower edge about 5 m above ground. ",
+   "src": [
+    "fest26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "screen",
+   "name": "T5 screen",
+   "xy": [
+    [
+     -419.0,
+     372.0
+    ],
+    [
+     -411.0,
+     374.0
+    ],
+    [
+     -411.4,
+     375.2
+    ],
+    [
+     -419.4,
+     373.2
+    ]
+   ],
+   "height": 9.5,
+   "face": [
+    0.6,
+    -0.8
+   ],
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#101214"
+   },
+   "floors": 0,
+   "base": 4.5,
+   "detail": "LED video board about 8 x 4.5 m hung in an open truss tower with four legs and yellow diagonal braces, behind the inside wall of T5-T6. Faces south-east.",
+   "src": [
+    "fest26",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "screen",
+   "name": "T10 approach screen",
+   "xy": [
+    [
+     -154.58,
+     7.63
+    ],
+    [
+     -150.26,
+     10.54
+    ],
+    [
+     -150.82,
+     11.37
+    ],
+    [
+     -155.14,
+     8.46
+    ]
+   ],
+   "height": 9.5,
+   "face": [
+    -0.56,
+    0.83
+   ],
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#101214"
+   },
+   "floors": 0,
+   "base": 4.5,
+   "detail": "LED video board about 5 x 3 m high on a truss in front of the palms, on the corner of the seawall before T10. Faces back along Bayshore Drive. Position from the festival map and the onboard, within about 6 m.",
+   "src": [
+    "fest26",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "screen",
+   "name": "T10 exit screen",
+   "xy": [
+    [
+     -123.34,
+     12.63
+    ],
+    [
+     -119.17,
+     14.02
+    ],
+    [
+     -118.78,
+     12.89
+    ],
+    [
+     -122.96,
+     11.49
+    ]
+   ],
+   "height": 8.5,
+   "face": [
+    0.32,
+    -0.95
+   ],
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#101214"
+   },
+   "floors": 0,
+   "base": 4.5,
+   "detail": "LED video board of about 4 x 3 m on a single dark mast between wall and seawall after T10. Position from the onboard, within about 6 m.",
+   "src": [
+    "fest26",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "screen",
+   "name": "Dan Wheldon Way screen",
+   "xy": [
+    [
+     -54.63,
+     34.49
+    ],
+    [
+     -47.9,
+     36.44
+    ],
+    [
+     -47.35,
+     34.51
+    ],
+    [
+     -54.07,
+     32.57
+    ]
+   ],
+   "height": 9.5,
+   "face": [
+    0.28,
+    -0.96
+   ],
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#101214"
+   },
+   "floors": 0,
+   "base": 4.5,
+   "detail": "LED video board in an open truss tower with yellow diagonal braces and raised beams on top, on the seawall lawn. Seen from the side in the onboard. Faces the park. Position within about 10 m.",
+   "src": [
+    "fest26",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "screen",
+   "name": "Speed zone screen",
+   "xy": [
+    [
+     -331.75,
+     319.45
+    ],
+    [
+     -324.75,
+     319.45
+    ],
+    [
+     -324.75,
+     320.65
+    ],
+    [
+     -331.75,
+     320.65
+    ]
+   ],
+   "height": 9.5,
+   "face": [
+    0,
+    1
+   ],
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#101214"
+   },
+   "floors": 0,
+   "base": 4.5,
+   "detail": "LED video board at the viewing area north of the stadium. Only known from the festival map symbol; size, exact spot and facing estimated.",
+   "src": [
+    "fest26"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "crane",
+   "name": "Start camera lift",
+   "xy": [
+    [
+     -70.33,
+     -172.44
+    ],
+    [
+     -67.93,
+     -172.44
+    ],
+    [
+     -67.93,
+     -170.04
+    ],
+    [
+     -70.33,
+     -170.04
+    ]
+   ],
+   "height": 11,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#1c74b4"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Blue scissor lift with a railed platform 4 x 2 m fully raised, television camera and two operators, behind the left fence before the finish line.",
+   "src": [
+    "photos26",
+    "photos25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "crane",
+   "name": "T9 camera boom",
+   "xy": [
+    [
+     -298.2,
+     545.8
+    ],
+    [
+     -295.8,
+     545.8
+    ],
+    [
+     -295.8,
+     548.2
+    ],
+    [
+     -298.2,
+     548.2
+    ]
+   ],
+   "height": 17,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#1c74b4"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Orange telescopic boom lift with a basket and camera, outside T9.",
+   "src": [
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "crane",
+   "name": "T1 camera boom",
+   "xy": [
+    [
+     -353.2,
+     -293.2
+    ],
+    [
+     -350.8,
+     -293.2
+    ],
+    [
+     -350.8,
+     -290.8
+    ],
+    [
+     -353.2,
+     -290.8
+    ]
+   ],
+   "height": 16,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#1c74b4"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Boom lift with camera basket, beyond the T1 run-off.",
+   "src": [
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "crane",
+   "name": "T14 camera boom",
+   "xy": [
+    [
+     347.8,
+     61.8
+    ],
+    [
+     350.2,
+     61.8
+    ],
+    [
+     350.2,
+     64.2
+    ],
+    [
+     347.8,
+     64.2
+    ]
+   ],
+   "height": 14,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#1c74b4"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Boom lift with camera basket behind the T14 wall.",
+   "src": [
+    "onboard25"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "landmark",
+   "name": "The Dali Museum",
+   "xy": [
+    [
+     -255.2,
+     -25.8
+    ],
+    [
+     -215.0,
+     -13.0
+    ],
+    [
+     -200.5,
+     -59.5
+    ],
+    [
+     -236.8,
+     -83.0
+    ]
+   ],
+   "height": 17.7,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#8f908b",
+    "glass": "#4f7f92",
+    "roof": "#eceeed"
+   },
+   "floors": 3,
+   "base": 0,
+   "detail": "Raw grey cast concrete box, windowless, walls 46 cm thick with a visible grid of formwork joints and tie holes, flat white roof at about 17.5 m behind a flush parapet. Plan about 42 m on the north-west side and 49 m on the bay side; the south side is oblique and drops to a service yard with two roof fans at (-233,-75). A free-form glass skin of 1062 triangular panes, blue-green, with silver tubes, bursts out of two faces. The larger body, 22.9 m high, is a bulb on the bay face centred on (-207,-31), about 12 m wide; its rounded top passes over the parapet and lies back on the roof as a lens 27 x 13 m that ends at (-235,-41), and its foot sweeps north along the wall like a wave that becomes thinner. The smaller body, 13.7 m high, is a half dome leaning on the north-west face, plan 27 x 9 m between (-241,-20) and (-213,-11). A third pane blister 6 x 10 m sits on the bay face at (-204,-44). Rock garden, two green square umbrellas at (-203,-10) and (-197,-15), royal palms in front.",
+   "src": [
+    "pin26",
+    "dali",
+    "photos25"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "landmark",
+   "name": "Dali garden dome",
+   "xy": [
+    [
+     -170.7,
+     -43.5
+    ],
+    [
+     -171.37,
+     -40.13
+    ],
+    [
+     -173.28,
+     -37.28
+    ],
+    [
+     -176.13,
+     -35.37
+    ],
+    [
+     -179.5,
+     -34.7
+    ],
+    [
+     -182.87,
+     -35.37
+    ],
+    [
+     -185.72,
+     -37.28
+    ],
+    [
+     -187.63,
+     -40.13
+    ],
+    [
+     -188.3,
+     -43.5
+    ],
+    [
+     -187.63,
+     -46.87
+    ],
+    [
+     -185.72,
+     -49.72
+    ],
+    [
+     -182.87,
+     -51.63
+    ],
+    [
+     -179.5,
+     -52.3
+    ],
+    [
+     -176.13,
+     -51.63
+    ],
+    [
+     -173.28,
+     -49.72
+    ],
+    [
+     -171.37,
+     -46.87
+    ]
+   ],
+   "height": 9.0,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#cfd6d8",
+    "roof": "#dfe6ea"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Projection dome in the museum garden, 17.6 m across. Hemisphere with a pale blue-white top and a ring of yellow and green painted segments, grey-blue entrance lobbies at north and south.",
+   "src": [
+    "pin26",
+    "photos25"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "landmark",
+   "name": "Mahaffey Theater, glass drum",
+   "xy": [
+    [
+     -257,
+     87
+    ],
+    [
+     -249,
+     92.7
+    ],
+    [
+     -243,
+     90
+    ],
+    [
+     -238,
+     84.5
+    ],
+    [
+     -234.2,
+     77
+    ],
+    [
+     -234.5,
+     70
+    ],
+    [
+     -238,
+     63
+    ],
+    [
+     -243,
+     60.2
+    ],
+    [
+     -246,
+     64.8
+    ],
+    [
+     -253.4,
+     60.2
+    ],
+    [
+     -262.8,
+     73.2
+    ],
+    [
+     -251.8,
+     80.8
+    ]
+   ],
+   "height": 13.5,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#2f7f92",
+    "glass": "#2c8296",
+    "roof": "#b39a68"
+   },
+   "floors": 3,
+   "base": 0,
+   "detail": "Three-storey half cylinder of blue-green glass towards the bay, radius about 17 m, curtain wall with slim dark mullions in panes of about 1.5 x 2.5 m, dark horizontal bands at the floors and a thin white cornice. Tan gravel roof. A flat cream box 16 x 15 m rises 2 m above its west half. Stands on a white terrace 2 m above the pavement where spectators watch the race.",
+   "src": [
+    "pin26",
+    "maha",
+    "photos25"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "landmark",
+   "name": "Mahaffey Theater, colonnade",
+   "xy": [
+    [
+     -316,
+     17.7
+    ],
+    [
+     -304,
+     25.8
+    ],
+    [
+     -307.3,
+     32.8
+    ],
+    [
+     -258.5,
+     65
+    ],
+    [
+     -254,
+     59.6
+    ],
+    [
+     -246,
+     64.5
+    ],
+    [
+     -241.3,
+     57.3
+    ],
+    [
+     -311,
+     10.2
+    ]
+   ],
+   "height": 9.6,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#e4dfd2",
+    "glass": "#28343b",
+    "roof": "#c9c2ae"
+   },
+   "floors": 2,
+   "base": 0,
+   "detail": "Long front porch towards the plaza, about 90 m. Flat white roof slab 1.6 m deep with a clean fascia and free-standing sans-serif letters on top. Two rows of square cream columns with vertical metal channels in each face, 8 m high, 7 m apart. Recessed dark curtain wall between them. A white stair and planter wall 1.2 m high runs along the plaza.",
+   "src": [
+    "pin26",
+    "maha"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "building",
+   "name": "Mahaffey Theater, house and stage",
+   "xy": [
+    [
+     -348.4,
+     98
+    ],
+    [
+     -326,
+     113.5
+    ],
+    [
+     -299.4,
+     131.6
+    ],
+    [
+     -284,
+     113
+    ],
+    [
+     -269.7,
+     115.3
+    ],
+    [
+     -255.2,
+     93.8
+    ],
+    [
+     -268.7,
+     84.5
+    ],
+    [
+     -264.2,
+     76.2
+    ],
+    [
+     -263.4,
+     73
+    ],
+    [
+     -258.7,
+     65.2
+    ],
+    [
+     -307.4,
+     33
+    ],
+    [
+     -321.5,
+     59.8
+    ]
+   ],
+   "height": 17,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#d9d2c1",
+    "roof": "#a29f92"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Cream stucco and precast blocks at several heights. Seat house about 41 x 45 m at (-289,82) with a grey flat roof at 17 m; metal-roofed stage block 38 x 17 m at (-312,103) at about 20 m; low service wings at 8 m. Few openings.",
+   "src": [
+    "pin26",
+    "maha"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "landmark",
+   "name": "Al Lang Stadium grandstand",
+   "xy": [
+    [
+     -454.0,
+     250.0
+    ],
+    [
+     -443.0,
+     261.0
+    ],
+    [
+     -434.0,
+     271.0
+    ],
+    [
+     -420.0,
+     286.0
+    ],
+    [
+     -411.0,
+     291.0
+    ],
+    [
+     -403.0,
+     295.0
+    ],
+    [
+     -394.0,
+     297.0
+    ],
+    [
+     -383.0,
+     296.0
+    ],
+    [
+     -374.0,
+     294.0
+    ],
+    [
+     -363.0,
+     287.0
+    ],
+    [
+     -352.0,
+     278.0
+    ],
+    [
+     -344.0,
+     271.0
+    ],
+    [
+     -328.0,
+     259.0
+    ],
+    [
+     -348.0,
+     236.5
+    ],
+    [
+     -359.0,
+     247.0
+    ],
+    [
+     -370.0,
+     257.0
+    ],
+    [
+     -380.0,
+     264.0
+    ],
+    [
+     -394.0,
+     267.0
+    ],
+    [
+     -404.0,
+     265.0
+    ],
+    [
+     -415.0,
+     257.0
+    ],
+    [
+     -427.0,
+     243.0
+    ],
+    [
+     -433.0,
+     231.0
+    ]
+   ],
+   "height": 15.5,
+   "face": [
+    0.62,
+    -0.78
+   ],
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#8b8778",
+    "seat": "#d9b23c",
+    "glass": "#2b3238",
+    "roof": "#a19d8e"
+   },
+   "floors": 3,
+   "base": 0,
+   "detail": "Raw concrete bowl of 1977 around a corner, open to the south-east. Outside: tall flat concrete piers every 9 m with a sloping top edge, deep dark gaps between them, a continuous concrete band with strip windows at 8 to 10 m and a round ramp tower with a conical roof at (-450,273). Twelve cantilever canopy shells of board-marked concrete, each 9 m wide, rise from the band towards the field with a curved soffit, joints with raised ribs, over the central part between (-436,270) and (-357,282); both wing ends are open. Two seat tiers: white and green benches above, yellow seats below, a press box with a window strip under the canopy. Seen over the trees from T4 to T6.",
+   "src": [
+    "pin26",
+    "lang",
+    "photos26"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "grandstand",
+   "name": "Al Lang south stand",
+   "xy": [
+    [
+     -434.5,
+     182.5
+    ],
+    [
+     -428.0,
+     188.5
+    ],
+    [
+     -379.5,
+     144.0
+    ],
+    [
+     -386.5,
+     136.0
+    ]
+   ],
+   "height": 7,
+   "face": [
+    0.68,
+    0.73
+   ],
+   "rows": 12,
+   "roof": false,
+   "colours": {
+    "seat": "#7f9a7c",
+    "wall": "#26302a"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Two blocks of green bench seats on scaffold with white stairs, gap of 6 m between them.",
+   "src": [
+    "pin26",
+    "lang"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "tower",
+   "name": "Al Lang light mast 1",
+   "xy": [
+    [
+     -454.0,
+     233.5
+    ],
+    [
+     -453.0,
+     233.5
+    ],
+    [
+     -453.0,
+     234.5
+    ],
+    [
+     -454.0,
+     234.5
+    ]
+   ],
+   "height": 30,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#9a9d9f"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Stadium light: twin grey steel poles 3 m apart with a rack of four rows of floodlights at the top.",
+   "src": [
+    "pin26",
+    "lang",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "tower",
+   "name": "Al Lang light mast 2",
+   "xy": [
+    [
+     -447.0,
+     278.5
+    ],
+    [
+     -446.0,
+     278.5
+    ],
+    [
+     -446.0,
+     279.5
+    ],
+    [
+     -447.0,
+     279.5
+    ]
+   ],
+   "height": 30,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#9a9d9f"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Stadium light: twin grey steel poles 3 m apart with a rack of four rows of floodlights at the top.",
+   "src": [
+    "pin26",
+    "lang",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "tower",
+   "name": "Al Lang light mast 3",
+   "xy": [
+    [
+     -354.5,
+     278.0
+    ],
+    [
+     -353.5,
+     278.0
+    ],
+    [
+     -353.5,
+     279.0
+    ],
+    [
+     -354.5,
+     279.0
+    ]
+   ],
+   "height": 30,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#9a9d9f"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Stadium light: twin grey steel poles 3 m apart with a rack of four rows of floodlights at the top.",
+   "src": [
+    "pin26",
+    "lang",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "tower",
+   "name": "Al Lang light mast 4",
+   "xy": [
+    [
+     -450.5,
+     146.5
+    ],
+    [
+     -449.5,
+     146.5
+    ],
+    [
+     -449.5,
+     147.5
+    ],
+    [
+     -450.5,
+     147.5
+    ]
+   ],
+   "height": 30,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#9a9d9f"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Stadium light: twin grey steel poles 3 m apart with a rack of four rows of floodlights at the top.",
+   "src": [
+    "pin26",
+    "lang",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "tower",
+   "name": "Al Lang light mast 5",
+   "xy": [
+    [
+     -364.5,
+     130.0
+    ],
+    [
+     -363.5,
+     130.0
+    ],
+    [
+     -363.5,
+     131.0
+    ],
+    [
+     -364.5,
+     131.0
+    ]
+   ],
+   "height": 30,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#9a9d9f"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Stadium light: twin grey steel poles 3 m apart with a rack of four rows of floodlights at the top.",
+   "src": [
+    "pin26",
+    "lang",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "tower",
+   "name": "Al Lang light mast 6",
+   "xy": [
+    [
+     -327.5,
+     153.0
+    ],
+    [
+     -326.5,
+     153.0
+    ],
+    [
+     -326.5,
+     154.0
+    ],
+    [
+     -327.5,
+     154.0
+    ]
+   ],
+   "height": 30,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#9a9d9f"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Stadium light: twin grey steel poles 3 m apart with a rack of four rows of floodlights at the top.",
+   "src": [
+    "pin26",
+    "lang",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "landmark",
+   "name": "Albert Whitted control tower",
+   "xy": [
+    [
+     278.54,
+     132.93
+    ],
+    [
+     275.23,
+     136.24
+    ],
+    [
+     270.57,
+     136.24
+    ],
+    [
+     267.26,
+     132.93
+    ],
+    [
+     267.26,
+     128.27
+    ],
+    [
+     270.57,
+     124.96
+    ],
+    [
+     275.23,
+     124.96
+    ],
+    [
+     278.54,
+     128.27
+    ]
+   ],
+   "height": 23.5,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#a98a6b",
+    "glass": "#1d2a30",
+    "roof": "#eceeee"
+   },
+   "floors": 6,
+   "base": 0,
+   "detail": "Tower of 2011. Square shaft about 8 x 8 m of split-face blocks in tan and brown bands with cream corner panels and small slit windows, four levels; cab floor at 17.7 m. Above it a wider cream collar and catwalk with rail, then an octagonal cab with dark glass leaning outwards, white overhanging octagonal roof about 12 m across with aerials. A one-storey tan base building 9 x 9 m to the west with a white roof. Chain-link fence around. Total height estimated from the cab floor.",
+   "src": [
+    "pin26",
+    "tower",
+    "onboard25",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Control tower base building",
+   "xy": [
+    [
+     270.5,
+     121.5
+    ],
+    [
+     263.0,
+     124.0
+    ],
+    [
+     265.0,
+     133.0
+    ],
+    [
+     267.3,
+     133.0
+    ],
+    [
+     267.3,
+     132.9
+    ],
+    [
+     267.3,
+     128.3
+    ],
+    [
+     270.6,
+     125.0
+    ],
+    [
+     274.5,
+     125.0
+    ]
+   ],
+   "height": 4.5,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#b49a7c",
+    "roof": "#e6e6e2"
+   },
+   "floors": 1,
+   "base": 0,
+   "detail": "One-storey tan block building with flat white roof.",
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Airfield equipment hut",
+   "xy": [
+    [
+     256.6,
+     113.4
+    ],
+    [
+     260.6,
+     116.0
+    ],
+    [
+     262.4,
+     113.0
+    ],
+    [
+     258.4,
+     110.4
+    ]
+   ],
+   "height": 3.6,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#c0a988",
+    "roof": "#d8d2c6"
+   },
+   "floors": 1,
+   "base": 0,
+   "detail": "Tan block hut with flat roof, 1.5 m behind the wall.",
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "building",
+   "name": "Seawall yard hut",
+   "xy": [
+    [
+     221.4,
+     103.6
+    ],
+    [
+     229.5,
+     105.4
+    ],
+    [
+     230.9,
+     99.2
+    ],
+    [
+     223.6,
+     97.2
+    ]
+   ],
+   "height": 4,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#c9d2d6",
+    "roof": "#cdd6da"
+   },
+   "floors": 1,
+   "base": 0,
+   "detail": "Pale blue-grey metal shed.",
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "landmark",
+   "name": "Bayfront Tower",
+   "xy": [
+    [
+     -460.5,
+     517.5
+    ],
+    [
+     -426.0,
+     517.5
+    ],
+    [
+     -426.0,
+     493.0
+    ],
+    [
+     -430.0,
+     487.0
+    ],
+    [
+     -431.5,
+     470.0
+    ],
+    [
+     -450.0,
+     470.0
+    ],
+    [
+     -453.0,
+     486.0
+    ],
+    [
+     -460.5,
+     492.0
+    ]
+   ],
+   "height": 101.5,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#e6e2d8",
+    "glass": "#262b30",
+    "roof": "#dcdad2"
+   },
+   "floors": 29,
+   "base": 0,
+   "detail": "Residential tower of 1975, 29 floors, off-white. The faces step in shallow vertical bays: strips of dark bronze glass alternate with narrow white ribs that run unbroken from podium to roof. Recessed corner balconies with dark rails in stacks. The two top floors are a white crown with a square opening at every bay, and a flat roof slab. The long face looks to the bay and to T7.",
+   "src": [
+    "pin26",
+    "bayt",
+    "photos26"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "building",
+   "name": "Bayfront Tower podium",
+   "xy": [
+    [
+     -463.0,
+     522.0
+    ],
+    [
+     -423.5,
+     522.0
+    ],
+    [
+     -423.5,
+     500.0
+    ],
+    [
+     -425.0,
+     480.0
+    ],
+    [
+     -429.5,
+     453.0
+    ],
+    [
+     -463.0,
+     453.0
+    ]
+   ],
+   "height": 22,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#e9e5da",
+    "roof": "#eceae4"
+   },
+   "floors": 7,
+   "base": 0,
+   "detail": "Off-white parking podium of about seven levels, plain walls with small square openings in vertical pairs, green-grey sloped cornice at the top, pool deck behind the parapet. Royal palms at the foot. Stands 6 m from the T7 and Beach Drive wall.",
+   "src": [
+    "pin26",
+    "photos26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Yacht club",
+   "xy": [
+    [
+     -356.8,
+     611
+    ],
+    [
+     -310.2,
+     611.8
+    ],
+    [
+     -310,
+     592.4
+    ],
+    [
+     -308.6,
+     592.4
+    ],
+    [
+     -308.6,
+     576.7
+    ],
+    [
+     -310,
+     576.7
+    ],
+    [
+     -309.7,
+     558.5
+    ],
+    [
+     -358.3,
+     558.5
+    ]
+   ],
+   "height": 13,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#d9a878",
+    "glass": "#39424a",
+    "roof": "#a3764f"
+   },
+   "floors": 3,
+   "base": 0,
+   "detail": "Mediterranean style club house behind T9: salmon and tan stucco, three storeys, brown tile hips along the edges, arched windows with blue awnings on the ground floor, pale blue barrel canopy over the street entrance at (-334,553).",
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Yacht club garage",
+   "xy": [
+    [
+     -383,
+     617.2
+    ],
+    [
+     -357.5,
+     612.7
+    ],
+    [
+     -364.3,
+     551.6
+    ],
+    [
+     -392.9,
+     550.6
+    ]
+   ],
+   "height": 12.5,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#d99a5e",
+    "roof": "#cfc6b4"
+   },
+   "floors": 4,
+   "base": 0,
+   "detail": "Open car park of four levels, sand-orange parapet bands with dark gaps, a corner stair tower with brown tile roof and white-framed arched windows at the south-west corner facing T8.",
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Hotel on 1st Avenue North side",
+   "xy": [
+    [
+     -463.0,
+     613.0
+    ],
+    [
+     -424.0,
+     613.0
+    ],
+    [
+     -424.0,
+     567.0
+    ],
+    [
+     -463.0,
+     567.0
+    ]
+   ],
+   "height": 24,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#e6d2b0",
+    "roof": "#b8603e"
+   },
+   "floors": 7,
+   "base": 0,
+   "detail": "Cream block with red-orange tile hips around a roof pool.",
+   "src": [
+    "pin26"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Garden court flats",
+   "xy": [
+    [
+     -517.5,
+     69
+    ],
+    [
+     -487.5,
+     69
+    ],
+    [
+     -487.5,
+     8.5
+    ],
+    [
+     -517.5,
+     8.5
+    ]
+   ],
+   "height": 17,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#e8d5a3",
+    "roof": "#bf8d62"
+   },
+   "floors": 5,
+   "base": 0,
+   "detail": "Cream flats of five storeys with a brown-orange hipped tile roof, regular square windows, dark red banner band behind the wall. West side of 1st Street after T3.",
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Mahaffey garage with rooftop chalet",
+   "xy": [
+    [
+     -426.5,
+     -48.8
+    ],
+    [
+     -359.3,
+     -2.5
+    ],
+    [
+     -349.5,
+     -19.1
+    ],
+    [
+     -312.5,
+     5.5
+    ],
+    [
+     -304,
+     6
+    ],
+    [
+     -273,
+     -37.5
+    ],
+    [
+     -277,
+     -39.5
+    ],
+    [
+     -380.3,
+     -107.3
+    ],
+    [
+     -397,
+     -91
+    ]
+   ],
+   "height": 9,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#b9b3a2",
+    "roof": "#a9a594"
+   },
+   "floors": 3,
+   "base": 0,
+   "detail": "Open concrete car park of two and a half levels, long pale horizontal parapets and dark voids, stair towers with yellow hatching. During the race the lowest level is the IndyCar paddock and the roof edge facing T2 carries hospitality: a continuous white gable marquee about 80 x 10 m, 4 m high, with banners in several colours along the parapet.",
+   "src": [
+    "pin26",
+    "photos25",
+    "fest26"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Rooftop hospitality chalet",
+   "xy": [
+    [
+     -383.9,
+     -94.2
+    ],
+    [
+     -319.9,
+     -53.7
+    ],
+    [
+     -314.5,
+     -62.1
+    ],
+    [
+     -378.5,
+     -102.6
+    ]
+   ],
+   "height": 13.2,
+   "rows": 0,
+   "roof": true,
+   "colours": {
+    "wall": "#f1f1ed",
+    "roof": "#f6f6f3"
+   },
+   "floors": 1,
+   "base": 9,
+   "detail": "White marquee on the garage roof, clear front, continuous ridge.",
+   "src": [
+    "fest26",
+    "photos25"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "landmark",
+   "name": "Albert Whitted terminal",
+   "xy": [
+    [
+     -432.5,
+     -179.5
+    ],
+    [
+     -422.0,
+     -169.5
+    ],
+    [
+     -391.0,
+     -201.0
+    ],
+    [
+     -401.5,
+     -211.0
+    ]
+   ],
+   "height": 10,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#d8cdb6",
+    "glass": "#46535a",
+    "roof": "#bd7a5e"
+   },
+   "floors": 2,
+   "base": 0,
+   "detail": "Terminal of 2007. Long low-pitched terracotta metal roof, 15 x 44 m, set diagonally and raised over the building like a wing on steel struts, deep overhang to the apron. Cream walls with large grey glass; a flat grey deck at both sides carries an open viewing terrace on the upper floor. A white mast arm and a round drive with palms at the north-west.",
+   "src": [
+    "pin26",
+    "onboard25"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "building",
+   "name": "Red roof hangar",
+   "xy": [
+    [
+     -436.4,
+     -213.6
+    ],
+    [
+     -414.0,
+     -213.6
+    ],
+    [
+     -414.0,
+     -248.0
+    ],
+    [
+     -436.4,
+     -248.0
+    ]
+   ],
+   "height": 9,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#c9c2b4",
+    "roof": "#8e4a45"
+   },
+   "floors": 1,
+   "base": 0,
+   "detail": "Hangar with a shallow double pitch dark red metal roof, big sliding doors to the apron.",
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "fountain",
+   "name": "South Straub basin fountain",
+   "xy": [
+    [
+     -192.8,
+     109.8
+    ],
+    [
+     -193.55,
+     113.55
+    ],
+    [
+     -195.67,
+     116.73
+    ],
+    [
+     -198.85,
+     118.85
+    ],
+    [
+     -202.6,
+     119.6
+    ],
+    [
+     -206.35,
+     118.85
+    ],
+    [
+     -209.53,
+     116.73
+    ],
+    [
+     -211.65,
+     113.55
+    ],
+    [
+     -212.4,
+     109.8
+    ],
+    [
+     -211.65,
+     106.05
+    ],
+    [
+     -209.53,
+     102.87
+    ],
+    [
+     -206.35,
+     100.75
+    ],
+    [
+     -202.6,
+     100.0
+    ],
+    [
+     -198.85,
+     100.75
+    ],
+    [
+     -195.67,
+     102.87
+    ],
+    [
+     -193.55,
+     106.05
+    ]
+   ],
+   "height": 1.2,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#d7dde0"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Round fountain on the bay-side terrace by s 1700: pale blue water ring 19.6 m across around a planted green island 10 m across, on a red and grey paved circle, palms and low hedges, walled by the seawall walk.",
+   "src": [
+    "pin26",
+    "photos26"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "canopy",
+   "name": "Pier shade at the bridge",
+   "xy": [
+    [
+     67.5,
+     69.5
+    ],
+    [
+     67.27,
+     70.65
+    ],
+    [
+     66.62,
+     71.62
+    ],
+    [
+     65.65,
+     72.27
+    ],
+    [
+     64.5,
+     72.5
+    ],
+    [
+     63.35,
+     72.27
+    ],
+    [
+     62.38,
+     71.62
+    ],
+    [
+     61.73,
+     70.65
+    ],
+    [
+     61.5,
+     69.5
+    ],
+    [
+     61.73,
+     68.35
+    ],
+    [
+     62.38,
+     67.38
+    ],
+    [
+     63.35,
+     66.73
+    ],
+    [
+     64.5,
+     66.5
+    ],
+    [
+     65.65,
+     66.73
+    ],
+    [
+     66.62,
+     67.38
+    ],
+    [
+     67.27,
+     68.35
+    ]
+   ],
+   "height": 4.2,
+   "rows": 0,
+   "roof": true,
+   "colours": {
+    "wall": "#e4e2da",
+    "roof": "#e4e2da"
+   },
+   "floors": 0,
+   "base": 0,
+   "detail": "Round shade with radial white slats, 6 m across, on the red paved landing by the seawall. Two more stand in the park at (-78,-51) and (-8,-14).",
+   "src": [
+    "pin26"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "building",
+   "name": "Park pavilion",
+   "xy": [
+    [
+     55.5,
+     26.4
+    ],
+    [
+     65.5,
+     31.6
+    ],
+    [
+     68.5,
+     25.4
+    ],
+    [
+     59.0,
+     20.0
+    ]
+   ],
+   "height": 5,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#d9d5c8",
+    "roof": "#eeeeea"
+   },
+   "floors": 1,
+   "base": 0,
+   "detail": "White metal roof pavilion with solar panels among palms.",
+   "src": [
+    "pin26",
+    "pin24"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Victory circle",
+   "xy": [
+    [
+     -281,
+     -144.5
+    ],
+    [
+     -263,
+     -144.5
+    ],
+    [
+     -263,
+     -153.5
+    ],
+    [
+     -281,
+     -153.5
+    ]
+   ],
+   "height": 6.5,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#f0f0ec",
+    "roof": "#f0f0ec"
+   },
+   "floors": 1,
+   "base": 0,
+   "detail": "Podium stage with a white back wall under a blue band between silver trusses about 6 m high, a separate red banner on its own truss, black deck 1 m high, a white peaked tent next to it. The 2026 festival map puts it on the car park between Bayshore Drive South East and the pit exit road, west of stand PL7; oaks stand behind it in the photographs. Exact spot and facing estimated.",
+   "src": [
+    "fest26",
+    "photos26"
+   ],
+   "conf": "NV",
+   "face": [
+    0,
+    -1
+   ]
+  },
+  {
+   "kind": "hospitality",
+   "name": "Television compound",
+   "xy": [
+    [
+     71.67,
+     -126.88
+    ],
+    [
+     -52.23,
+     -192.87
+    ],
+    [
+     -59.62,
+     -178.69
+    ],
+    [
+     64.13,
+     -112.76
+    ]
+   ],
+   "height": 4.2,
+   "rows": 0,
+   "roof": false,
+   "colours": {
+    "wall": "#d7dadb",
+    "roof": "#e4e6e6"
+   },
+   "floors": 1,
+   "base": 0,
+   "detail": "Rows of white production trailers and grey site offices on the grass south of the runway, satellite dishes and red umbrellas, masts of 20 m. Seen through the fence behind the start.",
+   "src": [
+    "fest26",
+    "photos25"
+   ],
+   "conf": "V"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "street",
+   "height": 9,
+   "from": 1895,
+   "to": 2055,
+   "side": "R",
+   "pitch": 29,
+   "off": 1.6,
+   "colour": "#d9dcdc",
+   "src": [
+    "photos25",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "White straight pole with a short arm and one white bell-shaped lamp towards the road, behind the wall on the park side of Dan Wheldon Way."
+  },
+  {
+   "kind": "street",
+   "height": 4.6,
+   "from": 1560,
+   "to": 1810,
+   "side": "L",
+   "pitch": 24,
+   "off": 2.2,
+   "colour": "#1d1f20",
+   "src": [
+    "photos26",
+    "pin26"
+   ],
+   "conf": "V",
+   "note": "Black cast post with a white acorn globe, vertical race banner on a bracket, between the palms of the seawall."
+  },
+  {
+   "kind": "street",
+   "height": 4.6,
+   "from": 1880,
+   "to": 2060,
+   "side": "L",
+   "pitch": 30,
+   "off": 3,
+   "colour": "#1d1f20",
+   "src": [
+    "photos26"
+   ],
+   "conf": "NV",
+   "note": "Black acorn posts on the bay side."
+  },
+  {
+   "kind": "street",
+   "height": 4.6,
+   "from": 1290,
+   "to": 1540,
+   "side": "R",
+   "pitch": 30,
+   "off": 2.5,
+   "colour": "#1d1f20",
+   "src": [
+    "photos25"
+   ],
+   "conf": "NV",
+   "note": "Black acorn posts with race banners by Pioneer Park."
+  },
+  {
+   "kind": "street",
+   "height": 9.5,
+   "from": 540,
+   "to": 850,
+   "side": "R",
+   "pitch": 45,
+   "off": 3.5,
+   "colour": "#9a9d9e",
+   "src": [
+    "onboard25"
+   ],
+   "conf": "NV",
+   "note": "Grey cobra-head poles on 1st Street."
+  }
+ ],
+ "pit": {
+  "side": "R",
+  "lane": [
+   [
+    2425,
+    8.4
+   ],
+   [
+    2445,
+    10
+   ],
+   [
+    2465,
+    12.2
+   ],
+   [
+    2480,
+    14.6
+   ],
+   [
+    2495,
+    17.8
+   ],
+   [
+    2510,
+    21.1
+   ],
+   [
+    2525,
+    25.4
+   ],
+   [
+    2540,
+    30
+   ],
+   [
+    2555,
+    33.7
+   ],
+   [
+    2570,
+    35.9
+   ],
+   [
+    2590,
+    36.8
+   ],
+   [
+    2620,
+    36.9
+   ],
+   [
+    2700,
+    36.9
+   ],
+   [
+    2782,
+    36.9
+   ],
+   [
+    2850,
+    36.9
+   ],
+   [
+    0,
+    36.9
+   ],
+   [
+    50,
+    36.9
+   ],
+   [
+    90,
+    37
+   ],
+   [
+    105.2,
+    39.8
+   ],
+   [
+    111.6,
+    40.7
+   ],
+   [
+    116.9,
+    44.3
+   ],
+   [
+    121.4,
+    50.1
+   ],
+   [
+    127.2,
+    57.1
+   ],
+   [
+    132.4,
+    65.7
+   ],
+   [
+    312.3,
+    50.9
+   ],
+   [
+    319.2,
+    35.8
+   ],
+   [
+    325.8,
+    21.7
+   ],
+   [
+    330.8,
+    15.2
+   ],
+   [
+    336.1,
+    12.0
+   ],
+   [
+    362.0,
+    6.2
+   ],
+   [
+    372.0,
+    4.0
+   ]
+  ],
+  "width": 7.3,
+  "entry": 2425,
+  "exit": 360,
+  "limit": [
+   2517,
+   105
+  ],
+  "garages": {
+   "from": 2606,
+   "to": 90,
+   "count": 30,
+   "d": 46
+  },
+  "src": [
+   "pin26",
+   "pits26",
+   "map26"
+  ],
+  "conf": "S",
+  "xy": [
+   [
+    283.63,
+    38.35
+   ],
+   [
+    265.45,
+    30.4
+   ],
+   [
+    246.76,
+    22.95
+   ],
+   [
+    232.41,
+    18.04
+   ],
+   [
+    217.63,
+    13.8
+   ],
+   [
+    202.84,
+    9.67
+   ],
+   [
+    187.63,
+    6.46
+   ],
+   [
+    172.17,
+    3.48
+   ],
+   [
+    157.15,
+    -0.27
+   ],
+   [
+    142.96,
+    -5.28
+   ],
+   [
+    124.88,
+    -13.82
+   ],
+   [
+    98.18,
+    -27.84
+   ],
+   [
+    27.61,
+    -65.49
+   ],
+   [
+    -44.74,
+    -104.09
+   ],
+   [
+    -104.59,
+    -135.73
+   ],
+   [
+    -138.08,
+    -153.24
+   ],
+   [
+    -182.37,
+    -176.72
+   ],
+   [
+    -217.71,
+    -195.36
+   ],
+   [
+    -232.5,
+    -200.0
+   ],
+   [
+    -238.5,
+    -202.2
+   ],
+   [
+    -245.0,
+    -201.6
+   ],
+   [
+    -251.7,
+    -198.6
+   ],
+   [
+    -260.0,
+    -195.0
+   ],
+   [
+    -268.8,
+    -190.0
+   ],
+   [
+    -285.5,
+    -180.0
+   ],
+   [
+    -301.0,
+    -170.8
+   ],
+   [
+    -317.0,
+    -161.3
+   ],
+   [
+    -326.0,
+    -155.8
+   ],
+   [
+    -333.0,
+    -150.6
+   ],
+   [
+    -359.15,
+    -136.65
+   ],
+   [
+    -368.84,
+    -132.84
+   ]
+  ]
+ },
+ "gaps": [
+  "Every aerial year was flown without the race installed: the barriers are read from their footprints on the runway and from 2025 onboard and 2026 photographs elsewhere.",
+  "Outer limit of T1 (s 150-245), of T9 (s 1238-1272) and of T10 (s 1830-1880): the wall leaves no footprint. The edge is estimated from the onboard; the wall itself can stand several metres further out at T1.",
+  "Street sections: edge taken 0.3 m inside the wall, and the wall 0.8 m inside the curb as measured on one 2026 photograph on Bayshore Drive. Expect 0.5 m either way.",
+  "1st Street: the right wall stands on the planter buffer of the cycle track; its offset (+5.2 m) comes from lane lines on the onboard, about 0.7 m either way.",
+  "Kerb heights are not measured; the kind comes from photographs. The bare concrete between the two painted parts of the T1 kerb is entered as a flat grey kerb.",
+  "Pit lane: lines, boxes and the timing lines at both ends are painted and measured. The race pit wall behind the boxes is not visible on any date (d 46 estimated). There are no garages: 30 painted boxes of 12.19 m.",
+  "No position telemetry of IndyCar is available to test the edges.",
+  "[2] Walls in the streets are placed 0.35 to 0.5 m outside the measured edge, so they carry its error of about 0.5 m. Bends T1, T13 and T14 outside: only the straight part of the wall on the runway leaves a scuff; the curve that closes it is estimated, up to 3 m of error.",
+  "[2] Block height 1.07 m and fence top at about 3.9 m come from car height in photographs, not from a drawing. Low walls: 0.8 to 0.9 m.",
+  "[2] Tyre walls: only the one outside T4 is seen (2024). The build articles speak of thousands of tyres, so others may exist at T1, T8 and T9, where the 2025 onboard shows printed panels only.",
+  "[2] Panel colours are those of 2026 at T1, T2, T4 (2024, and one 2026 photograph with the same orange), T5-T6, T10 and T13. At T3, T7, T8, T9 inside and T11 they are those of 2025.",
+  "[2] Stands and suites come from the 2026 festival map, which is to scale along the pits, and from the suites scaffold in the January 2024 image. Length within about 8 m; rows counted on photographs. T1 and T10 stands within about 8 m.",
+  "[2] Left edge from s 140 to 190 of stage 1 (NV, up to 3 m too wide) was pulled in to the block footprint seen on the runway, 0.35 m inside it.",
+  "[2] Race control and the flag stand were not found on any source.",
+  "[2] Heights estimated from photographs: Mahaffey Theater, Al Lang Stadium, terminal, garage, yacht club, control tower top. Known: Dali Museum 22.9 m and 13.7 m of glass, tower cab floor 17.7 m, Bayfront Tower 101.5 m.",
+  "[2] The pale pavement of 1st Avenue South crosses the track at T7 (s 1036-1049), the crosswalks and the yellow centre lines stay on the racing surface. They are not surfaces of the sheet, which only holds ground outside the edges.",
+  "[2] Trees that matter: a single line of tall fan palms on the seawall of Bayshore Drive about every 12 m, six cabbage palms inside T10, date palms by the Dali Museum and at the T11 roundabout, big live oaks over T4, Pioneer Park and both sides of T7 to T9.",
+  "[3] Right side without wall: s 188-316 (T1 inside) and s 2218-2564 (T13-T14 inside and mouth of the pit entry) are open infield in the 2025 onboard and the 2026 aerial. Any temporary fence there was not seen.",
+  "[3] Tyres after the T2 kerb are only known from a text on the 2026 truck race of the same weekend. Not modelled: at the measured place the wall leaves under 0.7 m to the edge and the 2025 onboard shows none.",
+  "[3] Of the video boards on the festival map, the one inside the theatre plaza is not modelled. The one by the stadium and the camera booms at T1, T9 and T14 are NV: their direction is seen, their distance is not.",
+  "[3] Victory circle and the beer garden on the grass inside the pit exit are only drawn on a map that says it is not to scale.",
+  "[3] The wall on the infield side of the pit entry road and of the first metres of the pit exit (s 104-120) was not seen.",
+  "[3] The outer edge of T1 and T9 and all wall positions in the streets rest on one onboard lap and on curb lines. No photograph or telemetry measures them."
+ ]
+}

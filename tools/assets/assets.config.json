@@ -412,6 +412,7 @@
       "release": "circuitos-circuit-de-spa-francorchamps-2009-layout",
       "file": "circuit_de_spa_francorchamps_2009_layout.glb",
       "review": {
+        "surveyGrid": true,
         "pitPending": "HUD-PIT HP-4 capa 1 (07/12/2026): sin revisar, carril procedural. La calle automática está a 518-1054 m de la meta (no es la de boxes) y la spline se sale de la recta tras la Bus Stop: primero revisar la spline.",
         "grid": {"status": "none", "note": "Revisado el 29/11: casillas en t -8..-13 m entre -255 y +50 m, pero la spline parece salirse de la recta tras la Bus Stop: revisar la spline antes. Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
@@ -611,7 +612,8 @@
       "method": "cycle",
       "group": "material",
       "review": {
-        "pit": {"side": "right", "startAtEdge": true, "endAtEdge": true, "snapM": 3.0, "keepEndsM": 14.0, "boxFromM": -265, "boxToM": 50, "lane": [[-360, null], [-299.3, -9.5], [-289.8, -10.1], [-279.4, -9.6], [-270.4, -7.0], [-259.4, -9.0], [-251.1, -10.1], [-240.1, -10.0], [-230.2, -9.8], [-220.2, -9.7], [-210.3, -9.7], [-200.3, -9.8], [-190.2, -9.8], [-180.3, -9.8], [-170.2, -9.8], [-160.1, -9.7], [-150.4, -9.7], [-140.4, -9.8], [-130.2, -9.8], [-120.4, -9.7], [-110.4, -9.8], [-100.5, -9.8], [-90.5, -9.9], [-80.4, -10.0], [-70.4, -10.0], [-60.5, -10.0], [-50.5, -10.1], [-40.4, -10.0], [-30.4, -10.0], [-20.5, -9.9], [-10.6, -10.1], [-0.4, -10.1], [9.4, -10.2], [19.9, -10.4], [30.8, -9.9], [39.7, -7.1], [50.0, -7.7], [60.8, -14.2], [68.5, -16.1], [80.9, -17.4], [90.4, -17.0], [100.1, -15.1], [110.3, -12.8], [119.2, -12.7], [129.6, -13.6], [141.1, -14.0], [149.2, -14.0], [159.1, -14.0], [169.3, -13.8], [179.2, -13.4], [189.1, -13.0], [201.0, -12.5], [210.6, -12.3], [219.7, -12.2], [231.4, -11.3], [281, null]], "note": "HUD-PIT HP-4 capa 1 (07/12/2026), revisada a mano: puntos de control (s, d) sacados de la calle automática suavizada en el plano (sigma 12 m, cada 10 m) y ajustados al centro de la cinta (snapM); extremos en el borde de la pista del lado del pit (startAtEdge/endAtEdge) 50 m antes/después de donde la cinta se separa; revisada en .cache/pitlane/real/suzuka-2.review.png (vista cenital con carril, entrada, salida, boxes y rejilla (s, d)). Entrada tras la chicane; boxes delante del edificio de garajes (-265..50 m; después la calle sigue por la salida)."},
+        "surveyGrid": true,
+        "pit": {"side": "right", "startAtEdge": true, "endAtEdge": true, "snapM": 3.0, "keepEndsM": 14.0, "boxFromM": -265, "boxToM": 50, "lane": [[-360, null], [-328, -12], [-308, -18], [-260, -18.7], [-200, -18.1], [-80, -18.4], [0, -18.6], [30, -19.8], [54, -21.6], [76, -26.2], [101, -25.5], [123, -17], [145, -15.3], [169, -14], [194, -13], [218, -12], [244, -10.7], [281, null]], "note": "HUD-PIT HP-4 capa 1 (07/12/2026), revisada a mano: puntos de control (s, d) sacados de la calle automática suavizada en el plano (sigma 12 m, cada 10 m) y ajustados al centro de la cinta (snapM); extremos en el borde de la pista del lado del pit (startAtEdge/endAtEdge) 50 m antes/después de donde la cinta se separa; revisada en .cache/pitlane/real/suzuka-2.review.png (vista cenital con carril, entrada, salida, boxes y rejilla (s, d)). Entrada tras la chicane; boxes delante del edificio de garajes (-265..50 m; después la calle sigue por la salida)."},
         "grid": {"status": "none", "note": "Revisado el 29/11: casillas escalonadas en un carril separado de la spline por una franja, junto a los edificios (t -8..-14 m): no se confirma que sea la pista (el pit lane está a la derecha según extract_pitlane). Parrilla por defecto (race-sim.json grid)."},
         "startNear": [
           702.6,
@@ -864,11 +866,13 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
-        "pit": {"side": "left", "startAtEdge": true, "endAtEdge": true, "snapM": 3.0, "keepEndsM": 14.0, "boxFromM": -330, "boxToM": 30, "lane": [[-373, null], [-313.1, 15.2], [-302.5, 15.4], [-292.5, 15.5], [-282.5, 15.5], [-272.6, 15.5], [-262.7, 15.6], [-252.6, 15.6], [-242.4, 15.7], [-232.6, 15.7], [-222.5, 15.7], [-212.6, 15.7], [-202.5, 15.7], [-192.6, 15.7], [-182.5, 15.8], [-172.5, 15.8], [-162.6, 16.0], [-153.2, 16.3], [-151.7, 16.3], [-130.5, 12.1], [-123.3, 8.9], [-113.7, 10.0], [-103.9, 11.2], [-94.0, 11.7], [-84.0, 11.9], [-74.0, 12.0], [-64.0, 11.9], [-54.0, 11.7], [-44.0, 11.7], [-34.0, 11.8], [-24.0, 11.9], [-14.0, 12.0], [-4.0, 12.0], [6.0, 12.0], [15.9, 12.3], [25.9, 12.8], [35.9, 13.6], [45.9, 14.1], [56.1, 14.5], [66.3, 14.8], [76.6, 15.1], [85.7, 15.6], [95.8, 16.2], [106.1, 16.9], [116.7, 18.0], [128.1, 18.8], [137.8, 18.9], [146.2, 22.8], [147.3, 26.0], [174.7, 26.0], [176.9, 26.0], [187.5, 25.7], [196.9, 25.6], [207.0, 26.0], [216.9, 26.9], [227.0, 27.8], [236.8, 28.5], [246.7, 29.1], [256.8, 29.7], [266.4, 30.5], [275.9, 31.1], [287.0, 31.2], [296.8, 31.1], [306.9, 31.0], [316.5, 31.0], [326.1, 31.2], [336.9, 31.5], [347.0, 31.7], [356.9, 31.7], [367.1, 31.5], [376.5, 31.4], [386.0, 31.3], [397.4, 31.1], [406.9, 30.9], [416.3, 30.9], [427.5, 30.9], [436.8, 31.1], [446.4, 31.3], [456.0, 31.5], [467.2, 31.7], [476.6, 31.9], [486.2, 32.1], [497.1, 32.2], [506.7, 32.1], [516.5, 31.9], [527.3, 31.5], [536.7, 31.3], [546.1, 31.2], [556.0, 31.0], [567.0, 30.8], [576.7, 30.7], [586.2, 30.6], [597.3, 30.2], [606.8, 30.0], [616.0, 29.7], [625.9, 29.3], [637.4, 28.9], [646.6, 28.5], [655.8, 28.2], [665.7, 27.8], [677.1, 27.1], [686.4, 26.5], [696.0, 26.1], [707.4, 25.5], [716.9, 25.1], [726.5, 24.9], [736.2, 24.7], [747.4, 24.8], [757.6, 25.2], [766.6, 25.5], [778.0, 25.5], [786.8, 25.3], [796.0, 24.6], [806.9, 23.1], [816.5, 21.1], [828.9, 17.5], [879, null]], "note": "HUD-PIT HP-4 capa 1 (07/12/2026), revisada a mano: puntos de control (s, d) sacados de la calle automática suavizada en el plano (sigma 12 m, cada 10 m) y ajustados al centro de la cinta (snapM); extremos en el borde de la pista del lado del pit (startAtEdge/endAtEdge) 50 m antes/después de donde la cinta se separa; revisada en .cache/pitlane/real/istanbul-1.review.png (vista cenital con carril, entrada, salida, boxes y rejilla (s, d)). Boxes delante del edificio blanco de garajes (-330..30 m; la automática los ponía en la carretera de salida); salida larga por dentro de la T1-T2."},
+        "pit": {"side":"left","startAtEdge":true,"endAtEdge":true,"snapM":1.1,"keepEndsM":12,"boxFromM":-320,"boxToM":30,
+          "lane":[[-362,null],[-344,10.8],[-325,15.2],[-308,15.7],[-200,15.7],[-120,16.1],[-60,16.1],[0,16.2],[40,16.2],[68,15.7],[82,16],[92,17.4],[102,19.9],[112,23.9],[160,24.5],[170,17.3],[180,12],[190,10.3],[202,9.3],[216,null]],
+          "note":"Carril de seis metros a la izquierda de la recta. Sigue el interior de T1 y se incorpora en la bajada a T2."},
         "grid": {"poleM": -140.5, "slotPitchM": 8.01, "poleColumnM": -3.25, "otherColumnM": 5.05, "startLineM": -129.2, "note": "Revisado el 29/11: extract_grid.py (peine) revisado a ojo en el desenrollado."},
         "approved": true,
         "startReviewed": true,
-        "note": "Revisado el 28/11 en istanbul-1.track.png: SidewalkNZ (F1 2010), forma correcta (T1 en bajada, T8 de cuatro vértices, chicane final), antihorario. Cumple el criterio 7.2 (máx 0,30 m en el 94 %); 5.302 m (-0,7 %). Sin reflejar (ICP 9 m frente a 203 m). Meta en la recta de boxes junto a los garajes (detectada por la calle de boxes), revisada. La calle de boxes sale larga (1.218 m, salida tras la T2-T3)."
+        "note": "La extracción automática se desviaba por boxes. istanbul_main.mjs sigue la costura del asfalto de la recta y T1. Alturas medidas en Object_169. La referencia de anchura se vuelve a extraer con Blender."
       }
     },
     {
@@ -999,6 +1003,7 @@
       "file": "monza_circuit_1998_layout.glb",
       "method": "guide",
       "review": {
+        "surveyGrid": true,
         "grid": {"status": "none", "note": "start-procedure.md §2 (2026-12-08): extract_grid.py sin cadena de casillas (confianza none) en el render del 29/11: la malla no las tiene. Parrilla por defecto."},
         "startReviewed": true,
         "startShiftM": 2034,
@@ -1069,8 +1074,9 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
+        "surveyGrid": true,
         "pitPending": "HUD-PIT HP-4 capa 1 (07/12/2026): sin revisar, carril procedural. La spline va fuera del asfalto junto a la meta (70 % sobre asfalto): primero revisar la spline.",
-        "grid": {"poleM": -131.2, "slotPitchM": 7.93, "poleColumnM": 4.0, "otherColumnM": 9.2, "startLineM": -130.6, "fit": true, "note": "08/12 (grid-height.md): se usa con fit (engine/trackData.js fitColumns): pole, paso y línea de salida de la malla y las dos columnas desplazadas a lo ancho dentro de wl/wr; hasta medir el ancho real de la recta, los coches quedan a un lado de sus casillas pintadas. Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya continua, leída a ojo. No se usa: la spline va por el borde izquierdo de la recta (asfalto de 0 a +13 m): hasta 6,8 m fuera en 12 casillas; antes hay que medir el ancho real de la recta."},
+        "grid": {"poleM": -131.2, "slotPitchM": 7.93, "poleColumnM": -2.6, "otherColumnM": 2.6, "startLineM": -130.6, "fit": true, "note": "La recta revisada pasa por el centro de las dos columnas pintadas."},
         "approved": true,
         "startReviewed": true,
         "note": "Revisado el 28/11 en imola-3.track.png: trazado 2020-2025 correcto (Tamburello, Villeneuve, Tosa, Piratella, Acque Minerali, Variante Alta, Rivazza), antihorario. Desviación máx 3,7 m (p95 0,25 m) medida en el 71 % (líneas pintadas; las escapatorias de asfalto de Tamburello y Rivazza desplazan el borde): aprobada a ojo. 4.858 m (-1,0 %). Sin reflejar (ICP 15 m frente a 108 m). Meta en la recta de boxes junto a los garajes (complejo de boxes), revisada. extract_pitlane no encuentra la calle: calle procedural en el motor."
@@ -1111,6 +1117,7 @@
       "file": "circuit_de_nevers_magny_cours_2019_layout.glb",
       "method": "guide",
       "review": {
+        "surveyGrid": true,
         "startReviewed": true,
         "track": {"widthFilter": {"maxHalfM": 7.0}, "note": "07/12: la medida junta pista, escapatorias y el circuito de club (25-40 m): media anchura topada a 7 m (NV)."},
         "pitProcedural": true,
@@ -1178,6 +1185,7 @@
       "method": "guide",
       "group": "material",
       "review": {
+        "surveyGrid": true,
         "grid": {"status": "none", "note": "start-procedure.md §2 (2026-12-08): extract_grid.py sin cadena de casillas (confianza none): la malla no las tiene. Parrilla por defecto."},
         "track": {"widthFilter": {"maxHalfM": 7.5}, "note": "07/12: las cintas del óvalo y del infield miden 22-30 m (arcenes de asfalto): media anchura topada a 7,5 m (NV); sin el tope la vuelta física salía un 10-14 % por debajo de la pole."},
         "pitProcedural": true,
@@ -1203,7 +1211,8 @@
       "method": "cycle",
       "group": "material",
       "review": {
-        "pit": {"side": "right", "startAtEdge": true, "endAtEdge": true, "snapM": 3.0, "keepEndsM": 14.0, "boxFromM": -240, "boxToM": 10, "lane": [[-343, null], [-282.5, -11.7], [-272.5, -11.7], [-263.0, -14.2], [-251.0, -15.2], [-242.1, -15.1], [-232.2, -14.7], [-222.1, -14.6], [-212.1, -14.3], [-202.1, -14.0], [-192.1, -13.8], [-182.1, -13.8], [-172.1, -13.8], [-162.1, -13.7], [-152.1, -13.7], [-142.0, -13.7], [-132.0, -13.7], [-121.9, -13.7], [-112.1, -13.6], [-102.1, -13.6], [-92.2, -13.7], [-81.9, -13.7], [-71.9, -13.7], [-62.0, -13.8], [-52.0, -13.8], [-41.9, -13.9], [-31.9, -13.8], [-21.9, -13.7], [-12.0, -13.6], [-2.0, -13.3], [8.1, -13.2], [18.0, -13.2], [27.8, -13.3], [38.0, -13.6], [46.3, -13.6], [57.9, -13.8], [66.7, -15.0], [70.2, -16.0], [87.2, -18.6], [97.5, -18.6], [108.7, -18.2], [127.3, -10.6], [177, null]], "note": "HUD-PIT HP-4 capa 1 (07/12/2026), revisada a mano: puntos de control (s, d) sacados de la calle automática suavizada en el plano (sigma 12 m, cada 10 m) y ajustados al centro de la cinta (snapM); extremos en el borde de la pista del lado del pit (startAtEdge/endAtEdge) 50 m antes/después de donde la cinta se separa; revisada en .cache/pitlane/real/nurburgring-3.review.png (vista cenital con carril, entrada, salida, boxes y rejilla (s, d)). Boxes delante de la fila de garajes (-240..10 m)."},
+        "surveyGrid": true,
+        "pit": {"side": "right", "startAtEdge": true, "endAtEdge": true, "snapM": 3.0, "keepEndsM": 14.0, "boxFromM": -240, "boxToM": 10, "lane": [[-343, null], [-290, -10], [-265, -13], [-241, -14], [-217, -15], [-180, -14.5], [-80, -14.6], [0, -14.6], [42, -14.7], [70, -15.4], [96, -15.2], [118, -20], [142, -22.3], [165, -17.5], [193, null]], "note": "HUD-PIT HP-4 capa 1 (07/12/2026), revisada a mano: puntos de control (s, d) sacados de la calle automática suavizada en el plano (sigma 12 m, cada 10 m) y ajustados al centro de la cinta (snapM); extremos en el borde de la pista del lado del pit (startAtEdge/endAtEdge) 50 m antes/después de donde la cinta se separa; revisada en .cache/pitlane/real/nurburgring-3.review.png (vista cenital con carril, entrada, salida, boxes y rejilla (s, d)). Boxes delante de la fila de garajes (-240..10 m)."},
         "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la recta; unas pocas en -456..-408 m tras una curva, sin explicar (¿sentido?). Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
         "startNear": [106.0, -124.9],

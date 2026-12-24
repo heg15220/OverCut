@@ -91,6 +91,13 @@ def build(site,layer,stats):
     stats["fittedGables"]=0
     photo = site.ortho["size"]/site.ortho["width"] < 2.2
     for f,foot in site.parts(("building","canopy")):
+        # Street-event service roads can replace small permanent map
+        # footprints. Keep surveyed structures and overhead spans.
+        if (site.surveyed is not None and site.pit and f.get("source") != "fieldwork"
+                and foot.area < 900 and (f.get("min_height") or 0) < 3
+                and site.pit.drive.intersects(foot)):
+            stats["rejectedFootprints"] += 1
+            continue
         if (site.id==116 and f.get("period_model")) or f.get("sa_model"):
             continue
         if paddock.loudon_duplicate(site,f,foot):
@@ -181,10 +188,15 @@ def build(site,layer,stats):
                 def panel(key,lo,hi,count,rows=1,tint=facade):
                     batches[key].face(a,b,lo,hi,tint,[(0,rows),(0,0),(count,0),(count,rows)])
                 s = max(base,bottom)
-                if bottom<s:
+                relief = (getattr(site,"dress",None) and not pit and not canopy and not offset and
+                          ring.is_ccw and site.dress.relief.wants(a,b,top-s))
+                if bottom<s and not relief:
                     masonry.face(a,b,bottom,s,"#797a78")
                 if (pit and ring.is_ccw and not offset and
                         front.build(site,batches,stats,a,b,s,top,floors,facade,seed,p)):
+                    continue
+                if relief:
+                    site.dress.relief.build(a,b,s,top,floors,seed,sub,f.get("colour") and facade,bottom)
                     continue
                 if pit and length>4.5:
                     shoulder = min(top,s+4.05)

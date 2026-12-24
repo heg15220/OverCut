@@ -75,7 +75,6 @@ function landscape(grid, style, material, terrain) {
 }
 
 function protection(site, frames, group, strip, material) {
-  const half = site.width / 2;
   const concrete = oval(site) || site.kind === "street";
   const dirt = site.surface === "dirt";
   const fenced = !dirt && site.kind !== "hill";
@@ -87,11 +86,12 @@ function protection(site, frames, group, strip, material) {
     const edge = f => side * verge(f);
     const aggregate = concrete ? 0x7f8080 : dirt ? 0x9b7853 : 0xcbb998;
     strip("shoulder", f => {
+      const half = f.half;
       const border = side * (half + 0.8);
       const rim = edge(f) + side * (f.bridge ? 0.14 : 1.5);
       const y = groundHeight(site, f.x + f.nx * rim, f.z + f.nz * rim);
       const skirt = f.bridge ? -0.84 : y - roadElevation(site, f, rim) - 0.36;
-      const color = !concrete && !dirt && verge(f) - half < 5
+      const color = !concrete && !dirt && verge(f) - f.half < 5
         ? palette[site.landscape]?.[0] || 0x748649 : aggregate;
       return [
         [side * half, 0, 0, dirt ? aggregate : 0x777777],
@@ -146,7 +146,7 @@ function protection(site, frames, group, strip, material) {
     for (const side of [-1, 1]) {
       const f = side < 0 ? frames[0] : frames[frames.length - 1];
       const end = { ...f, x: f.x + 3 * side * f.nz, z: f.z - 3 * side * f.nx };
-      strip("shoulder", (row, i) => [-f.left, -half - 0.8, -half, 0, half, half + 0.8, f.right].map(d => {
+      strip("shoulder", (row, i) => [-f.left, -f.half - 0.8, -f.half, 0, f.half, f.half + 0.8, f.right].map(d => {
         const y = groundHeight(site, row.x + d * row.nx, row.z + d * row.nz);
         return [d, i ? y - roadElevation(site, row, d) - 0.18 : 0, 0, 0x9a8d7a];
       }), 1, [f, end]);
@@ -162,7 +162,7 @@ function paintRectangle(frames, strip) {
     const b = frames[i];
     const t = (s - a.distance) / (b.distance - a.distance || 1);
     const blend = key => a[key] + (b[key] - a[key]) * t;
-    return { x: blend("x"), y: blend("y"), z: blend("z"), nx: blend("nx"), nz: blend("nz"), slope: blend("slope"), distance: s };
+    return { x: blend("x"), y: blend("y"), z: blend("z"), nx: blend("nx"), nz: blend("nz"), slope: blend("slope"), half: blend("half"), distance: s };
   };
   return (start, end, left, right, tint) => {
     const rows = [sample(start), sample(end)];
@@ -234,7 +234,7 @@ export function ribbonFrames(site, frames = roadProfile(site).frames) {
       const ez = t * u * (u * (-a.nx * chord - dz) - t * (-b.nx * chord - dz));
       const weight = 0.18 / Math.max(0.18, Math.hypot(ex, ez));
       rows.push({ x: at("x") + ex * weight, z: at("z") + ez * weight, y: at("y"),
-        nx: nx / len, nz: nz / len, left: at("left"), right: at("right"), slope: at("slope"),
+        nx: nx / len, nz: nz / len, left: at("left"), right: at("right"), slope: at("slope"), half: at("half"),
         distance: at("distance"), bend: at("bend"), bridge: t < 0.5 ? a.bridge : b.bridge });
     }
   }
@@ -359,9 +359,26 @@ function ribbons(site, frames, group, material) {
   return { strip, finish };
 }
 
+// Kerbs of a measured course: lap metres from, to, side (-1 left), width and
+// crown height. Ends ramp over two metres, as cast units do.
+function surveyedKerbs(kerbs, side, frames, strip) {
+  const length = frames[frames.length - 1].distance;
+  for (const [from, to, hand, wide, high] of kerbs) {
+    if (hand !== side) continue;
+    const span = (to - from + length) % length;
+    const along = f => (f.distance - from + length) % length;
+    const rows = frames.slice(0, -1).filter(f => along(f) <= span).sort((a, b) => along(a) - along(b));
+    if (rows.length < 2) continue;
+    strip("kerb", f => {
+      const s = along(f), ramp = Math.min(1, s / 2, (span - s) / 2);
+      const p = (t, h) => [side * (f.half + wide * t), Math.max(0.01, ramp * h * high), t, 0xffffff, s / 3.2];
+      return [p(0, 0), p(0.3, 0.8), p(0.84, 1), p(1, 0)];
+    }, 3.2, rows);
+  }
+}
+
 function pavement(site, frames, strip) {
-  const half = site.width / 2;
-  const deck = () => [[-half, 0, 0], [0, 0, 0.5], [half, 0, 1]];
+  const deck = f => [[-f.half, 0, 0], [0, 0, 0.5], [f.half, 0, 1]];
   const length = frames[frames.length - 1].distance;
   const mixed = site.surface === "mixed";
   // A mixed venue without per-point surface data has a representative
@@ -378,18 +395,22 @@ function pavement(site, frames, strip) {
   if (site.surface === "dirt") return;
   for (const side of [-1, 1]) {
     const tint = oval(site) && side < 0 ? 0xf6c02f : 0xf7f6ec;
-    const line = () => [[side * half - side * 0.24, 0.014, 0, tint], [side * half - side * 0.06, 0.014, 1, tint]];
+    const line = f => [[side * f.half - side * 0.24, 0.014, 0, tint], [side * f.half - side * 0.06, 0.014, 1, tint]];
     if (mixed && to > from) {
       strip("paint", line, 16, frames.slice(0, from + 1));
       strip("paint", line, 16, frames.slice(to));
     } else strip("paint", line);
     if (oval(site) || site.kind === "hill" || mixed) continue;
+    if (site.kerbs) {
+      surveyedKerbs(site.kerbs, side, frames, strip);
+      continue;
+    }
     const width = f => Math.min(1, Math.max(0, side * f.bend * 96 - 0.28));
     if (!frames.some(f => width(f))) continue;
     strip("kerb", f => {
       const w = width(f);
       const edge = site.kind === "street" ? 0.72 : 0.92;
-      const p = (t, h) => [side * (half + w * edge * t), w * h, t];
+      const p = (t, h) => [side * (f.half + w * edge * t), w * h, t];
       return [p(0, 0.01), p(0.35, 0.09), p(0.84, 0.11), p(1, 0.01)];
     }, 3.2);
   }

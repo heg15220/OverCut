@@ -4,8 +4,8 @@
  "splineId": "magny-cours-3",
  "source": "magny-cours-3.glb",
  "frame": "spline: metros desde la meta en el sentido de carrera; side left/right del sentido de carrera",
- "lengthM": 4477.7,
- "stripeM": 1.68,
+ "lengthM": 4445.8,
+ "stripeM": 1.75,
  "stripeStatus": "measured",
  "stripe": {
   "basis": "paint",
@@ -13,7 +13,7 @@
   "kerbs": 12,
   "p25": 1.55,
   "p75": 1.78,
-  "meanPeak": 0.544,
+  "meanPeak": 0.59,
   "finePx": 0.04
  },
  "kerbs": [
@@ -50,14 +50,14 @@
    "toM": 2183.0,
    "side": "left",
    "edgeM": 15.16,
-   "stripeM": 2.25
+   "stripeM": 2.23
   },
   {
    "fromM": 2194.0,
    "toM": 2231.0,
    "side": "left",
    "edgeM": 17.34,
-   "stripeM": 1.53
+   "stripeM": 1.5
   },
   {
    "fromM": 2578.0,
@@ -95,19 +95,19 @@
    "stripeM": 1.78
   },
   {
-   "fromM": 4209.0,
-   "toM": 4245.0,
+   "fromM": 4221.0,
+   "toM": 4281.0,
    "side": "right",
-   "edgeM": 10.26,
-   "stripeM": 1.68
+   "edgeM": 8.84,
+   "stripeM": 1.75
   }
  ],
  "quality": {
   "rows": 4478,
   "kerbRows": {
-   "left": 97,
-   "right": 30
+   "left": 98,
+   "right": 43
   },
-  "kerbMetres": 195.0
+  "kerbMetres": 219.0
  }
 }

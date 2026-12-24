@@ -5,7 +5,7 @@ await fs.mkdir(cache,{recursive:true});
 async function fetchJSON(url,file){
   const path=new URL(file,cache);
   try{return JSON.parse(await fs.readFile(path,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
-  const response=await fetch(url,{headers:{'User-Agent':'OverCut-Atlas/1.0 (+https://github.com/heg15220/OverCut)'},signal:AbortSignal.timeout(30000)});
+  const response=await fetch(url,{headers:{'User-Agent':'geographic-catalogue/2.0'},signal:AbortSignal.timeout(30000)});
   if(!response.ok)throw Error(response.status);
   const object=await response.json();
   await fs.writeFile(path,JSON.stringify(object));

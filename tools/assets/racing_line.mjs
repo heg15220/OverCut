@@ -418,6 +418,16 @@ export const buildTrackData = (id, spline, widths, pitlane) => {
   const left = cleanSide(widths.left, filter, step);
   const right = cleanSide(widths.right, filter, step);
   const track2 = spline.points.map(([x, , z]) => ({ x, y: z }));
+  // RF-3D-03. Broad aprons and the pit road can share an asphalt mesh.
+  // Interpolate into the surveyed width over the first/last 20 metres.
+  const deck = spline.alignment?.mainRoad;
+  if (deck?.half) {
+    for (let m = deck.fromM; m < deck.toM; m += step) {
+      const i = (n2 + m / step) % n2;
+      const weight = Math.min(1, (m - deck.fromM) / 20, (deck.toM - m) / 20);
+      for (const edge of [left, right]) edge.values[i] += (deck.half - edge.values[i]) * weight;
+    }
+  }
   const pitCapped = capByPitLane(pitlane, track2, left.values, right.values, filter);
   // Puntos del motor (los de splines.json, en dm) y su circuito.
   const compact = [];

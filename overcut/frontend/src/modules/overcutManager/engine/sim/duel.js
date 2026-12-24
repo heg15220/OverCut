@@ -439,12 +439,20 @@ export const straightPassSetup = (n, tables, balance) => {
       const attack = tables.attacks[z];
       if (!(attack.drs >= 0) || !tables.drsZones[attack.drs]) continue;
       const brake = fracOf(dAt(tables, attack.tau) + balance.duel.approachMetres / len);
-      let start = fracOf(tables.drsZones[attack.drs].from + cfg.decideAfterM / len);
-      // SIM-C3 (GS-05, SRS 4.2): a straight that crosses the line is decided decideAfterM past the line, on the lap of
-      // the attack point - each car's pace there is the plan it makes at the line (the pit wall's answer to the car
-      // behind included), as the attempt at the attack point reads it; decided before the line, the attacker read the
-      // pace of the lap ending against a defender not yet pushing, and passed more often (Bahrain T1: +0.17 s/lap).
-      if (fracOf(-start) * len < fracOf(brake - start) * len) start = fracOf(cfg.decideAfterM / len);
+      // Start the pull-out as the flap opens. Waiting for the next checkpoint
+      // can consume the whole approach when this zone spans two laps.
+      let start = tables.drsZones[attack.drs].from;
+      // SIM-C3: avoid deciding against the defender's stale lap plan. If
+      // either side of the timing line has a full run, use the new plan
+      // and leave a short final section to the regular braking duel.
+      // Only bridge the line if neither section can host a move alone.
+      const afterLine = cfg.decideAfterM / len;
+      const required = cfg.minRunM + cfg.completeBeforeBrakeM;
+      const before = fracOf(-start);
+      if (before < fracOf(brake - start) && Math.max(before, brake - afterLine) * len >= required) {
+        if (brake <= afterLine) continue;
+        start = afterLine;
+      }
       const run = fracOf(brake - start) * len;
       if (run - cfg.completeBeforeBrakeM < cfg.minRunM) continue;
       spTau[z] = tables.tauAt(start);
@@ -481,16 +489,18 @@ export const straightPassOf = (sim, i) => (sim.spPhase ? SP_NAMES[sim.spPhase[i]
 
 /**
  * SIM-C2: is car `i`, at the decision point of attack `z` with its DRS open for that zone, within the trigger of the
- * car ahead once the flap has taken its share by the attack point? The gap it would have there (RF-SIM-08).
+ * car ahead once the flap has taken its share by the confirmation line (RF-SIM-08)?
  */
 export const straightGapOf = (sim, i, z, ahead = sim.ahead[i]) => {
   const attack = sim.tables.attacks[z];
   // A car ahead with its own flap open in the same zone (a DRS train) gives nothing back: the gap stays as it is.
   if (ahead >= 0 && sim.drsOpen[ahead] > 0 && sim.drsOpen[ahead] - 1 === attack.drs) return sim.gapS[i];
-  const toAttack = fracOf(attack.tau - fracOf(sim.tau[i])) * sim.budget[i];
+  // Only credit the flap up to the confirmation line. Counting the
+  // braking reserve as extra DRS time creates attempts from too far back.
+  const toEnd = fracOf(sim.tables.tauAt(sim.spEndD[z]) - fracOf(sim.tau[i])) * sim.budget[i];
   // RF-SIM-08 (aero.js): the zone's mean speed gain over its open bins, the drag cut of the flap.
   const gain = sim.aero && sim.aero.drs ? sim.aero.drs.zoneGain[attack.drs] || 0 : 0;
-  return sim.gapS[i] - toAttack * gain;
+  return sim.gapS[i] - toEnd * gain;
 };
 
 /** SIM-C2: start driving the pass won on the straight (startPass with `straight`). */
@@ -520,6 +530,9 @@ const beginStraight = (state, a, b, z, event) => {
   let sideA = reachOf(-drawn) > reachOf(drawn) ? -drawn : drawn;
   if (fits(drawn) && fits(-drawn)) sideA = moveOf(-drawn) < moveOf(drawn) ? -drawn : drawn;
   else if (fits(-drawn) !== fits(drawn)) sideA = fits(drawn) ? drawn : -drawn;
+  // Pull out into a free lane if possible. Picking the shorter shift
+  // beside the white line otherwise forces the defender to make room.
+  if (reachOf(sideA) < G.spec.separation && reachOf(-sideA) >= G.spec.separation) sideA = -sideA;
   const reachA = reachOf(sideA);
   sim.latTarget[a] = sideA * reachA;
   // The defender holds where it is unless that leaves less than a car's width and the clearance between the two.
@@ -564,17 +577,22 @@ export const straightMult = (sim, i, tau0, rate, mult) => {
   const tLeft = rest / Math.max(1, vb);
   const confirm = cfg.confirmLengths * L;
   // Aim to be done one alongside phase before the end of the straight pass, not on its last metre.
-  const aim = cfg.alongsideTargetSec;
+  // Keep the full approach reserve, but clear the defender between the
+  // minimum safe time alongside and the nominal target. Same speed caps.
+  const aim = (cfg.minAlongsideSec + cfg.alongsideTargetSec) / 2;
   let v;
   if (d <= -L) {
-    const tClose = tLeft - 2 * aim;
+    const tClose = tLeft - 2 * cfg.alongsideTargetSec;
     const most = cfg.maxClosingKmh / 3.6;
     const rel = tClose > dt ? Math.min(most, (-d - L) / tClose) : most;
     v = Math.min(vb + most, Math.max(vNat, vb + rel));
   } else {
     const lo = (2 * L) / cfg.maxAlongsideSec;
     const hi = (2 * L) / cfg.minAlongsideSec;
-    const want = Math.max((confirm + L) / aim, (confirm - d) / Math.max(dt, tLeft - aim));
+    // Keep half the remaining runway for clearing the defender. Reserve
+    // one simulation step above the minimum when the straight runs out.
+    const duration = Math.max(cfg.minAlongsideSec + dt, Math.min(cfg.alongsideTargetSec, tLeft / 2));
+    const want = Math.max((confirm + L) / duration, (confirm - d) / Math.max(dt, tLeft - aim));
     v = vb + (want < lo ? lo : want > hi ? hi : want);
   }
   // At most the duel's edge on a straight above its own speed with the flap and the tow (race-sim.json
@@ -1336,7 +1354,10 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const alongside = overlap >= geo.lateBrake.claimOverlap;
   // OVT-1 (OVERTAKE-AI §4.1, §5.5): the same draw; with the two stages it is the attacker's execution quantile `u`.
   const u = stream.next();
-  let success = u < lineChance;
+  // Use the same era, track class and relative pace on both approaches.
+  // A move made before braking has no corner overlap or lock-up roll.
+  const pullOut = straight && sim.ovt?.twoStage ? executionChance(state, i, ahead, lineChance) : null;
+  let success = u < (pullOut?.p ?? lineChance);
   // OVT-1 (§5.5): the two stages at a corner (a DRS straight keeps SIM-C2's own phases, a geometry of its own).
   const two = sim.ovt && sim.ovt.twoStage && !straight ? twoStageOf(state, i, ahead, zone, lineChance, u, overlap, side, late ? ovNow : NaN) : null;
   if (two) success = two.success;
@@ -1348,7 +1369,7 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
     ...(repass ? { repass: true } : {}),
     // SIM-C3: where the attempt was decided (on a DRS straight, or at the attack point); not `at`, which the race
     // worker stamps on every streamed row (engine/worker).
-    ...(straight ? { decided: "straight" } : {}),
+    ...(straight ? { decided: "straight", ...(pullOut ? { p: pullOut.p, dPace: r3(pullOut.dPace) } : {}) } : {}),
     // A2 on the road: opened in the braking by a dive (tactics.js diveStep), with the overlap the nose had then.
     ...(late ? { dive: "late", ovDive: r3(ovNow) } : {}),
     // OVT-1: the execution (p', the overlap achieved, the late braking it takes, a lock), raw for scripts/measureOverlap.js.
@@ -1542,7 +1563,7 @@ const cellFactorOf = (sim, block, T = tacticsSpec()) => {
  * overlap predicted at the attack point. Gives p', the overlap achieved (tactics.js executionOverlap), the late braking
  * it takes and whether that is beyond what the attacker can do without locking (lockMetresOf). No draw.
  */
-const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone.sign, floor = NaN) => {
+const executionChance = (state, i, ahead, lineChance) => {
   const sim = state._sim;
   const T = tacticsSpec();
   const year = sim.rules.year ?? state.year;
@@ -1557,6 +1578,13 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone
   const dPace = (state.cars[ahead].expected ?? 0) - (state.cars[i].expected ?? 0);
   const paceF = Math.exp(P.beta * clamp(dPace, -P.clampSec, P.clampSec)) / (P.norm[block.key] || 1);
   const p = clamp(lineChance * (era ? era.stepScaleFactor : 1) * (T.classes.stepScaleFactor[cls] ?? 1) * cell * paceF, 0, sim.balance.duel.max);
+  return { p, block, cls, dPace };
+};
+
+const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone.sign, floor = NaN) => {
+  const sim = state._sim;
+  const T = tacticsSpec();
+  const { p, block, cls, dPace } = executionChance(state, i, ahead, lineChance);
   const claimOverlap = claimOverlapOf();
   // The outside line (§5.5, A4): round the outside the attacker covers turnRad × the lateral gap more metres than the
   // car on the inside, less what the wider radius gives back in speed (claim.outsideShare) - over a car length at a
@@ -1756,7 +1784,7 @@ const loseClaim = (state, a, b) => {
  * OVT-1 (§5.6): `a` and `b` go on side by side from the corner `corner` they have just reached the apex of, each on
  * its side; that corner is the fight's first (its costs paid now, settled at its exit or a later one).
  */
-const enterSbs = (state, a, b, apex) => {
+const enterSbs = (state, a, b, apex, approaching = false) => {
   const sim = state._sim;
   const tac = sim.tac;
   const T = tacticsSpec();
@@ -1790,13 +1818,16 @@ const enterSbs = (state, a, b, apex) => {
   sim.latState[a] = LANE.SIDE_BY_SIDE;
   sim.latState[b] = LANE.SIDE_BY_SIDE;
   tac.sbsOther[a] = b;
-  tac.sbsCorners[a] = 1;
+  tac.sbsCorners[a] = approaching ? 0 : 1;
   // The claimed corner names the fight in the log and the pass; the last apex settles it (sbsLast).
   tac.sbsCorner[a] = tac.ckStage[a] ? tac.ckCorner[a] : apex.corner;
   tac.sbsLast[a] = apex.corner;
   tac.sbsExitTau[a] = apex.exitTau;
   tac.sbsStraight[a] = apex.straightAfterM;
   tac.sbsSince[a] = sim.clock;
+  // For a pair joining on turn-in, sideBySideStep charges the first
+  // corner once the front car actually reaches it.
+  if (approaching) return;
   // This corner's costs (§5.7): the inside one's exit, the outside one's distance and the inside one's apex.
   const C = T.costs.sideBySide;
   const inner = s === apex.sign ? a : b;
@@ -1845,6 +1876,59 @@ const resolveSbs = (state, a, b, front) => {
 };
 
 const SBS_OPS = { ROLE_SBS: ROLE.SIDE_BY_SIDE, endSbs, resolveSbs };
+
+// RF-SIM-07/15. A pair can draw level after the last decision point, or
+// in a corner without an attack marker. Without a reciprocal duel the
+// traffic limiter holds the follower at LEVEL_EPS even on a clear inside.
+// Recognise established overlap before the slow-corner lift is applied.
+// The exit and the existing box solver decide the order, never this test.
+export const insideOverlapStep = (state, mayAttack) => {
+  const sim = state._sim;
+  if (!sim.ovt?.sideBySide || !sim.bandCfg || state.safetyCar || sim.red || state.pendingRed) return;
+  const { tables, side, tac } = sim;
+  const { carLength, carWidth } = side.spec;
+  const minOverlap = Math.max(claimOverlapOf(), tacticsSpec().claim.consolidate.apexOverlap);
+  const reach = sim.bandCfg.slow.turnInMetres;
+  for (let a = 0; a < sim.n; a += 1) {
+    const b = sim.ahead[a];
+    if (b < 0 || !sim.active[a] || !sim.active[b] || sim.lapDiff[a] !== 0 ||
+        sim.duelRole[a] !== ROLE.NONE || sim.duelRole[b] !== ROLE.NONE) continue;
+    const gap = (sim.P[b] - sim.P[a]) * tables.length;
+    if (!(gap >= 0 && gap <= (1 - minOverlap) * carLength)) continue;
+    const lateral = sim.lat[a] - sim.lat[b];
+    // At more than two lane spacings a third car fits between the pair.
+    // Cars on opposite edges must not be pulled into a shared line.
+    if (Math.abs(lateral) < carWidth || Math.abs(lateral) > 2 * side.spec.separation ||
+        sim.inPit[a] || sim.inPit[b] || sim.pitCall[b] ||
+        sim.cooldownUntil[a] > sim.clock || !pairOpen(sim, a, b) ||
+        tac.ckStage[a] || tac.ckStage[b] || tac.sbsOther[a] >= 0 || tac.sbsOther[b] >= 0 ||
+        sim.claimTau[a] >= 0 || sim.claimTau[b] >= 0 || sim.spPlan[a] || sim.spPlan[b] ||
+        sim.passPending[a] || sim.passPending[b] || !mayAttack(state, a) ||
+        sim.crash?.pullSide?.[a] || sim.crash?.pullSide?.[b] || sim.crash?.bypassSide?.[a] ||
+        sim.crash?.bypassSide?.[b] || sim.incident[b] || sim.offM[b] > 0) continue;
+    if (rePassHeld(state, a, b) && !(sim.ovt.repass && tac.repassUntil[a * sim.n + b] > sim.clock)) continue;
+    const team = state.cars[a].teamId;
+    if (team === state.cars[b].teamId && state.teamOrders[team] === "hold") continue;
+    const sign = Math.sign(lateral);
+    if (tac.coverSide[a] && tac.coverSide[a] !== sign) continue;
+    for (const apex of tables.apexes) {
+      if (apex.sign !== sign || sim.yellows.some(flag => flag.corner === apex.corner)) continue;
+      const at = dAt(tables, apex.tau);
+      const left = fracOf(at - sim.P[b]) * tables.length;
+      if (left > reach || !fitsAbreast(side, at, 2)) continue;
+      // Do not turn a fading overlap into an attack. Project only the
+      // loss to the apex, never credit hypothetical gains.
+      const loss = Math.max(0, sim.v[b] - sim.v[a]) * left / Math.max(1, sim.v[b]);
+      if (gap + loss > (1 - minOverlap) * carLength) continue;
+      if (sim.duelLive) countAttempt(sim, a, b, apex.corner, 1);
+      enterSbs(state, a, b, apex, true);
+      logDuel(state, { t: round(sim.clock), lap: sim.laps[a] + 1, corner: apex.corner,
+        attacker: state.cars[a].id, defender: state.cars[b].id, line: "inside",
+        overlap: r3(1 - gap / carLength), owner: 0, decided: "turn-in", outcome: "side-by-side" });
+      break;
+    }
+  }
+};
 
 /**
  * OVERTAKE-AI §5.6 (petición del usuario del 08/12/2026; flag sbsBraking; RF-SIM-07, RF-SIM-15, RNF-07): the braking of a

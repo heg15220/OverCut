@@ -1,0 +1,13726 @@
+{
+ "id": 6,
+ "edition": "1994",
+ "lengthM": 3780,
+ "direction": "cw",
+ "sources": {
+  "gp1994": {
+   "title": "Vista rápida pública de aerofotografía histórica de Australia Meridional, negativos 04869_00002 y 04869_00003",
+   "url": "https://apps.waterconnect.sa.gov.au/Photography/04869_00003_qv.jpg",
+   "date": "1994-11-13",
+   "licence": "CC BY 4.0 (catálogo de centros de foto); la vista rápida lleva marca de agua",
+   "use": "trazado con el circuito montado el día de carrera; unos 2 m por píxel"
+  },
+  "gp1995": {
+   "title": "Ídem, negativos 05042_00009, 05042_00010, 05042_00011 y 05039_00003",
+   "url": "https://apps.waterconnect.sa.gov.au/Photography/05042_00010_qv.jpg",
+   "date": "1995-11-12",
+   "licence": "como gp1994",
+   "use": "calzada usada, muros, pasarelas, grava"
+  },
+  "gp1993": {
+   "title": "Ídem, negativos 04725_00002 y 04725_00003",
+   "url": "https://apps.waterconnect.sa.gov.au/Photography/04725_00003_qv.jpg",
+   "date": "1993-11-07",
+   "licence": "como gp1994",
+   "use": "contraste de la calzada usada"
+  },
+  "gp1992": {
+   "title": "Ídem, negativos 04718_00002 y 04718_00003",
+   "url": "https://apps.waterconnect.sa.gov.au/Photography/04718_00003_qv.jpg",
+   "date": "1992-11-05",
+   "licence": "como gp1994",
+   "use": "contraste de la calzada usada"
+  },
+  "coakerb": {
+   "title": "City of Adelaide, Kerb and Water Table",
+   "url": "https://data.sa.gov.au/data/dataset/kerb-and-water-table",
+   "date": "2016-06",
+   "licence": "CC BY 4.0",
+   "use": "bordillos de las calles, anteriores a la reforma del cruce de East Terrace"
+  },
+  "osm": {
+   "title": "OpenStreetMap, vías raceway 965172249, 405395973, 965172247, 965172244, 80332886 y 80333211",
+   "url": "https://www.openstreetmap.org/way/405395973",
+   "date": "2026-12",
+   "licence": "ODbL 1.0",
+   "use": "eje en Victoria Park y calle de boxes, contrastado con los fotogramas de 1992 a 1995; plantas de edificios"
+  },
+  "plan1984": {
+   "title": "Plano de proyecto del circuito, D. K. Gredon and Associates, reproducido por Australian Muscle Car",
+   "url": "https://i.nextmedia.com.au/Features/AGP_Proposal_85-0743.jpg",
+   "date": "1984",
+   "licence": "referencia visual, no redistribuida",
+   "use": "calzada usada en Hutt Street, East Terrace y Rundle Road; la curva 10 se construyó distinta"
+  },
+  "start1994": {
+   "title": "Salida del Gran Premio de Australia de 1994, Motor Sport Magazine",
+   "url": "https://motorsportmagazine.b-cdn.net/wp-content/uploads/2014/07/Start-44.jpg",
+   "date": "1994-11-13",
+   "licence": "referencia visual, no redistribuida",
+   "use": "anchura de la recta de boxes y salida de boxes"
+  },
+  "msm1990": {
+   "title": "Recta Brabham en 1990, Motor Sport Magazine",
+   "url": "https://motorsportmagazine.b-cdn.net/wp-content/uploads/2025/02/1990-Australian-GP-Adelaide-1600x900.jpg",
+   "date": "1990-11-04",
+   "licence": "referencia visual, no redistribuida",
+   "use": "anchura entre líneas blancas"
+  },
+  "msm1994": {
+   "title": "Hill y Schumacher en la horquilla, 1994, Motor Sport Magazine",
+   "url": "https://motorsportmagazine.b-cdn.net/wp-content/uploads/2025/02/1994-Australian-GP-Hill-and-Michael-Schumacher-1600x900.jpg",
+   "date": "1994-11",
+   "licence": "referencia visual, no redistribuida",
+   "use": "piano de la curva 11"
+  },
+  "msm1995": {
+   "title": "Hakkinen en Brewery Bend (curva 10) con Rundle Road detrás, 1995, Motor Sport Magazine",
+   "url": "https://motorsportmagazine.b-cdn.net/wp-content/uploads/2025/02/1995-Australian-GP-Mika-Hakkinen-McLaren-1600x1600.jpg",
+   "date": "1995-11",
+   "licence": "referencia visual, no redistribuida",
+   "use": "piano interior de la curva 10, puente de Rundle Road, muro izquierdo, grada, panel pintado y tablero de tiempos; las etapas anteriores la atribuían por error a la horquilla y a la curva 4. Atribución deducida del lugar del accidente y del fondo, no de un pie de foto que nombre la curva"
+  },
+  "msm1985": {
+   "title": "Prost ante el Adelaide Fruit and Produce Exchange, 1985, Motor Sport Magazine",
+   "url": "https://motorsportmagazine.b-cdn.net/wp-content/uploads/2025/02/1985-Australian-GP-Alain-Prost-1600x900.jpg",
+   "date": "1985-11-03",
+   "licence": "referencia visual, no redistribuida",
+   "use": "piano de la curva 9"
+  },
+  "f1i": {
+   "title": "Contacto Hill-Schumacher en la curva 6, F1i.com",
+   "url": "https://f1i.com/wp-content/uploads/2019/11/schumacher-hill-1994.jpg",
+   "date": "1994-11-13",
+   "licence": "referencia visual, no redistribuida",
+   "use": "piano de la curva 6"
+  },
+  "racefans": {
+   "title": "Contacto Hill-Schumacher en la curva 6, RaceFans",
+   "url": "https://www.racefans.net/wp-content/uploads/2014/11/racefansdotnet-schu-hill-adel-1994.jpg",
+   "date": "1994-11-13",
+   "licence": "referencia visual, no redistribuida",
+   "use": "piano de la curva 6"
+  },
+  "senna": {
+   "title": "Adelaide Grand Prix Track Senna Chicane, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Adelaide_Grand_Prix_Track_Senna_Chicane.jpg",
+   "date": "principios de los noventa",
+   "licence": "Creative Commons (ver ficha en Commons)",
+   "use": "pianos de la chicane"
+  },
+  "pit1995": {
+   "title": "Recta de boxes montada, 1995 Australian Grand Prix 1, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:1995_Australian_Grand_Prix_1.jpg",
+   "date": "1995-11",
+   "licence": "Creative Commons (ver ficha en Commons)",
+   "use": "tribuna principal, boxes, torre de dirección, muro de boxes y neumáticos"
+  },
+  "hairpin95": {
+   "title": "Horquilla de boxes desde la tribuna, PlanetF1",
+   "url": "https://d3cm515ijfiu6w.cloudfront.net/wp-content/uploads/2025/11/11120346/adelaide-Australian-gp-1320x742.jpg",
+   "date": "1995-11",
+   "licence": "referencia visual, no redistribuida",
+   "use": "grava, muro, isleta pintada, piano, torre de invitados y puente; año deducido de la publicidad"
+  },
+  "tv1995": {
+   "title": "Meta de 1995 con Hill, F1i.com",
+   "url": "https://f1i.com/wp-content/uploads/2025/11/damon-hill-adelaide-1995.jpg",
+   "date": "1995-11-12",
+   "licence": "referencia visual, no redistribuida",
+   "use": "césped, muro y tribuna de la recta"
+  },
+  "racefans94pod": {
+   "title": "Celebración ante los garajes en 1994, RaceFans",
+   "url": "https://www.racefans.net/?p=311063",
+   "date": "1994-11-13",
+   "licence": "referencia visual, no redistribuida",
+   "use": "pilastras, portones y dintel de los garajes"
+  },
+  "abc1990": {
+   "title": "Meta de 1990 con Piquet, ABC News vía inkl",
+   "url": "https://images.inkl.com/s3/article/lead_image/15025411/c829e2842580d0f503658b22cd543546.jpeg",
+   "date": "1990-11-04",
+   "licence": "referencia visual, no redistribuida",
+   "use": "muro, toldos verdes y amarillos, semáforo"
+  },
+  "gpd1985": {
+   "title": "Boxes y recta Brabham en 1985, GP Destinations",
+   "url": "https://gpdestinations.com/i-was-there-for-the-first-australian-grand-prix-in-adelaide/",
+   "date": "1985-11",
+   "licence": "referencia visual, no redistribuida",
+   "use": "módulo de los garajes"
+  },
+  "brabham85": {
+   "title": "Recta Brabham en 1985, GP Destinations",
+   "url": "https://gpdestinations.com/wp-content/uploads/2016/11/1985-australian-grand-prix-adelaide-09.png",
+   "date": "1985-11",
+   "licence": "referencia visual, no redistribuida",
+   "use": "gradas y muro de la recta"
+  },
+  "amc": {
+   "title": "Chicane en 1985, carrera de apoyo, Australian Muscle Car",
+   "url": "https://www.musclecarmag.com.au/feature/abandoned-racetracks-adelaide-gp-circuit-603384",
+   "date": "1985-11",
+   "licence": "referencia visual, no redistribuida",
+   "use": "muro y losa interior de la chicane; fecha deducida del nombre del archivo"
+  },
+  "stag87": {
+   "title": "Senna ante el Stag Hotel en 1987, Speedcafe",
+   "url": "https://speedcafe.com/memory-lane-1987-australian-grand-prix/",
+   "date": "1987-11-15",
+   "licence": "referencia visual, no redistribuida",
+   "use": "muro exterior de la curva 9 y hotel"
+  },
+  "stag88": {
+   "title": "Patrese entra en Rundle Road en 1988, Speedcafe",
+   "url": "https://speedcafe.com/city-project-remove-iconic-adelaide-gp-layout/",
+   "date": "1988-11-13",
+   "licence": "referencia visual, no redistribuida",
+   "use": "fachada del Stag y muro"
+  },
+  "stagnow": {
+   "title": "The Stag Hotel, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Stag_Hotel,_Adelaide.JPG",
+   "date": "posterior a 2000",
+   "licence": "Creative Commons (ver ficha en Commons)",
+   "use": "proporciones y detalle de la fachada"
+  },
+  "exchange": {
+   "title": "Adelaide Fruit and Produce Exchange Building, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Adelaide_Fruit_and_Produce_Exchange_Building_Adelaide.jpg",
+   "date": "posterior a 2000",
+   "licence": "Creative Commons (ver ficha en Commons)",
+   "use": "composición completa de la fachada"
+  },
+  "none": {
+   "title": "Sin fuente",
+   "url": null,
+   "date": null,
+   "licence": null,
+   "use": "estimación"
+  },
+  "heritage1996": {
+   "title": "City of Adelaide, Old Grandstand, Victoria Park Racecourse, ficha de patrimonio con fotografías",
+   "url": "https://coa-public.s3.amazonaws.com/heritage-places/heritage-place-information-sheet-victoria-park-grandstand.pdf",
+   "date": "1996",
+   "licence": "referencia visual, no redistribuida",
+   "use": "base de piedra azul, columnas y barandillas de fundición, gablete central, asientos y escaleras"
+  },
+  "heritagenow": {
+   "title": "Experience Adelaide, Grandstand, Victoria Park Racecourse",
+   "url": "https://www.experienceadelaide.com.au/heritage-places/grandstand-victoria-park-racecourse-fullarton-road-adelaide/",
+   "date": "posterior a 2010",
+   "licence": "referencia visual, no redistribuida",
+   "use": "número de vanos, testeros y cubierta"
+  }
+ },
+ "start": {
+  "s": 0.4,
+  "src": [
+   "gp1995",
+   "pit1995"
+  ],
+  "conf": "V",
+  "note": "La foto de 1995 desde la parrilla lo apoya: con cajones de 8 m y el puente de s 150 como referencia, el primer cajón cae cerca de s 1, con unos 5 m de error. La línea no se distingue en los fotogramas."
+ },
+ "edges": [
+  {
+   "s": 0.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 22.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 44.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 66.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 88.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 110.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 132.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 154.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 176.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 198.0,
+   "l": -5.97,
+   "r": 5.97,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 220.0,
+   "l": -5.82,
+   "r": 5.83,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 233.0,
+   "l": -5.74,
+   "r": 5.74,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 239.0,
+   "l": -5.68,
+   "r": 5.72,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 245.0,
+   "l": -5.61,
+   "r": 5.71,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 251.0,
+   "l": -5.44,
+   "r": 5.8,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 257.0,
+   "l": -5.35,
+   "r": 5.8,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 263.0,
+   "l": -5.38,
+   "r": 5.7,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 269.0,
+   "l": -5.4,
+   "r": 5.62,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 275.0,
+   "l": -5.51,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 281.0,
+   "l": -5.63,
+   "r": 5.38,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 287.0,
+   "l": -5.67,
+   "r": 5.33,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 293.0,
+   "l": -5.66,
+   "r": 5.34,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 299.0,
+   "l": -5.54,
+   "r": 5.46,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 321.0,
+   "l": -5.51,
+   "r": 5.49,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 343.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 345.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 351.0,
+   "l": -5.49,
+   "r": 5.51,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 357.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 363.0,
+   "l": -5.51,
+   "r": 5.49,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 369.0,
+   "l": -5.48,
+   "r": 5.52,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 375.0,
+   "l": -5.43,
+   "r": 5.57,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 381.0,
+   "l": -5.41,
+   "r": 5.59,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 387.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 393.0,
+   "l": -5.57,
+   "r": 5.43,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 399.0,
+   "l": -5.43,
+   "r": 5.57,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 405.0,
+   "l": -5.38,
+   "r": 5.62,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 411.0,
+   "l": -5.46,
+   "r": 5.54,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 417.0,
+   "l": -5.54,
+   "r": 5.46,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 423.0,
+   "l": -5.48,
+   "r": 5.52,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 429.0,
+   "l": -5.43,
+   "r": 5.57,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 435.0,
+   "l": -5.45,
+   "r": 5.55,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 441.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 447.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 453.0,
+   "l": -5.46,
+   "r": 5.54,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 459.0,
+   "l": -5.46,
+   "r": 5.54,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 465.0,
+   "l": -5.49,
+   "r": 5.51,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 471.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 477.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 489.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 511.0,
+   "l": -5.51,
+   "r": 5.51,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 533.0,
+   "l": -5.52,
+   "r": 5.52,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 555.0,
+   "l": -5.53,
+   "r": 5.54,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 577.0,
+   "l": -5.55,
+   "r": 5.54,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 599.0,
+   "l": -5.56,
+   "r": 5.56,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 621.0,
+   "l": -5.57,
+   "r": 5.57,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 643.0,
+   "l": -5.58,
+   "r": 5.59,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 665.0,
+   "l": -5.61,
+   "r": 5.59,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 685.0,
+   "l": -5.84,
+   "r": 5.6,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 691.0,
+   "l": -5.95,
+   "r": 5.59,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 697.0,
+   "l": -6.2,
+   "r": 5.49,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 703.0,
+   "l": -6.51,
+   "r": 5.36,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 709.0,
+   "l": -6.72,
+   "r": 5.34,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 715.0,
+   "l": -6.85,
+   "r": 5.34,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 721.0,
+   "l": -6.69,
+   "r": 5.4,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 727.0,
+   "l": -6.18,
+   "r": 5.56,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 749.0,
+   "l": -5.67,
+   "r": 5.6,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 771.0,
+   "l": -5.63,
+   "r": 5.6,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 793.0,
+   "l": -5.6,
+   "r": 5.63,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 815.0,
+   "l": -5.6,
+   "r": 5.95,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 837.0,
+   "l": -5.6,
+   "r": 6.32,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 843.0,
+   "l": -5.6,
+   "r": 6.42,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 849.0,
+   "l": -5.57,
+   "r": 6.55,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 855.0,
+   "l": -5.4,
+   "r": 6.83,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 861.0,
+   "l": -5.29,
+   "r": 7.01,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 867.0,
+   "l": -5.29,
+   "r": 7.03,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 873.0,
+   "l": -5.38,
+   "r": 6.88,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 879.0,
+   "l": -5.56,
+   "r": 6.6,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 901.0,
+   "l": -5.6,
+   "r": 6.16,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 923.0,
+   "l": -5.61,
+   "r": 5.77,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 945.0,
+   "l": -5.8,
+   "r": 5.6,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 967.0,
+   "l": -6.16,
+   "r": 5.6,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 989.0,
+   "l": -6.52,
+   "r": 5.6,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 995.0,
+   "l": -6.64,
+   "r": 5.58,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1001.0,
+   "l": -6.87,
+   "r": 5.47,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1007.0,
+   "l": -7.1,
+   "r": 5.32,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1013.0,
+   "l": -7.18,
+   "r": 5.31,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1019.0,
+   "l": -7.09,
+   "r": 5.33,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1025.0,
+   "l": -6.7,
+   "r": 5.49,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1047.0,
+   "l": -5.83,
+   "r": 5.64,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1069.0,
+   "l": -5.7,
+   "r": 5.7,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1091.0,
+   "l": -5.7,
+   "r": 5.7,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1113.0,
+   "l": -5.7,
+   "r": 5.7,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1125.0,
+   "l": -5.69,
+   "r": 5.71,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1147.0,
+   "l": -5.59,
+   "r": 5.59,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1169.0,
+   "l": -5.43,
+   "r": 5.43,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1186.0,
+   "l": -5.3,
+   "r": 5.31,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1203.0,
+   "l": -5.18,
+   "r": 5.17,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1220.0,
+   "l": -5.06,
+   "r": 5.05,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1240.0,
+   "l": -5.03,
+   "r": 5.05,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1250.0,
+   "l": -5.06,
+   "r": 5.07,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1256.0,
+   "l": -5.06,
+   "r": 5.12,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1262.0,
+   "l": -5.04,
+   "r": 5.17,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1268.0,
+   "l": -5.11,
+   "r": 5.15,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1274.0,
+   "l": -5.15,
+   "r": 5.14,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1280.0,
+   "l": -5.1,
+   "r": 5.24,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1286.0,
+   "l": -5.07,
+   "r": 5.3,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1292.0,
+   "l": -5.15,
+   "r": 5.27,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1298.0,
+   "l": -5.2,
+   "r": 5.27,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1304.0,
+   "l": -5.2,
+   "r": 5.33,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1310.0,
+   "l": -5.25,
+   "r": 5.35,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1316.0,
+   "l": -5.3,
+   "r": 5.36,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1322.0,
+   "l": -5.36,
+   "r": 5.37,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1328.0,
+   "l": -5.42,
+   "r": 5.37,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1334.0,
+   "l": -5.47,
+   "r": 5.38,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1340.0,
+   "l": -5.49,
+   "r": 5.4,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1346.0,
+   "l": -5.41,
+   "r": 5.5,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1352.0,
+   "l": -5.51,
+   "r": 5.39,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1358.0,
+   "l": -5.62,
+   "r": 5.21,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1364.0,
+   "l": -5.42,
+   "r": 5.34,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1370.0,
+   "l": -5.25,
+   "r": 5.41,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1376.0,
+   "l": -5.4,
+   "r": 5.16,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1382.0,
+   "l": -5.36,
+   "r": 5.1,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1388.0,
+   "l": -5.19,
+   "r": 5.18,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1394.0,
+   "l": -5.15,
+   "r": 5.14,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1400.0,
+   "l": -5.15,
+   "r": 5.06,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1406.0,
+   "l": -5.09,
+   "r": 5.05,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1412.0,
+   "l": -5.04,
+   "r": 5.02,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1418.0,
+   "l": -5.03,
+   "r": 5.0,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1440.0,
+   "l": -5.12,
+   "r": 5.0,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1458.0,
+   "l": -5.28,
+   "r": 5.01,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1464.0,
+   "l": -5.6,
+   "r": 5.03,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1470.0,
+   "l": -6.14,
+   "r": 4.97,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1476.0,
+   "l": -6.61,
+   "r": 4.94,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1482.0,
+   "l": -6.71,
+   "r": 4.96,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1488.0,
+   "l": -6.43,
+   "r": 4.97,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1494.0,
+   "l": -6.0,
+   "r": 4.99,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1500.0,
+   "l": -5.55,
+   "r": 5.1,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1522.0,
+   "l": -5.31,
+   "r": 5.3,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1544.0,
+   "l": -5.42,
+   "r": 5.41,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1566.0,
+   "l": -5.53,
+   "r": 5.53,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1588.0,
+   "l": -5.65,
+   "r": 5.64,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1610.0,
+   "l": -5.76,
+   "r": 5.75,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1632.0,
+   "l": -5.87,
+   "r": 5.87,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1654.0,
+   "l": -5.97,
+   "r": 5.98,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1676.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1698.0,
+   "l": -6.01,
+   "r": 5.99,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1720.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1742.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1764.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1771.0,
+   "l": -5.98,
+   "r": 6.02,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1793.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1811.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1817.0,
+   "l": -6.01,
+   "r": 5.99,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "NV"
+  },
+  {
+   "s": 1823.0,
+   "l": -6.08,
+   "r": 5.92,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1829.0,
+   "l": -6.04,
+   "r": 5.96,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1835.0,
+   "l": -6.07,
+   "r": 5.94,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1841.0,
+   "l": -6.08,
+   "r": 5.92,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1847.0,
+   "l": -6.05,
+   "r": 5.95,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1853.0,
+   "l": -6.04,
+   "r": 5.96,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1859.0,
+   "l": -6.07,
+   "r": 5.93,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1865.0,
+   "l": -6.05,
+   "r": 5.94,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1871.0,
+   "l": -6.04,
+   "r": 5.89,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1877.0,
+   "l": -5.92,
+   "r": 5.87,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1883.0,
+   "l": -5.85,
+   "r": 5.76,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1889.0,
+   "l": -5.81,
+   "r": 5.62,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1911.0,
+   "l": -5.53,
+   "r": 5.34,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1933.0,
+   "l": -5.57,
+   "r": 5.43,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1947.0,
+   "l": -5.61,
+   "r": 5.52,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1969.0,
+   "l": -5.68,
+   "r": 5.64,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 1991.0,
+   "l": -5.75,
+   "r": 5.74,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2013.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2035.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2057.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2079.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2101.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2123.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2145.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2167.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2189.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2211.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2233.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2255.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2277.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2299.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2321.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2343.0,
+   "l": -5.74,
+   "r": 5.76,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2365.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2387.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2409.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2431.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2453.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2475.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2497.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2519.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2541.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2563.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2585.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2607.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2629.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2651.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2673.0,
+   "l": -5.74,
+   "r": 5.76,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2695.0,
+   "l": -5.75,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2717.0,
+   "l": -5.94,
+   "r": 5.75,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2730.0,
+   "l": -6.48,
+   "r": 5.74,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2736.0,
+   "l": -6.9,
+   "r": 5.73,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2742.0,
+   "l": -7.59,
+   "r": 5.62,
+   "src": [
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2748.0,
+   "l": -8.28,
+   "r": 5.46,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2754.0,
+   "l": -8.6,
+   "r": 5.41,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2760.0,
+   "l": -8.49,
+   "r": 5.32,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2766.0,
+   "l": -8.18,
+   "r": 5.21,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2772.0,
+   "l": -7.82,
+   "r": 5.12,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2778.0,
+   "l": -7.35,
+   "r": 5.14,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2784.0,
+   "l": -6.78,
+   "r": 5.24,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2806.0,
+   "l": -5.31,
+   "r": 5.06,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2828.0,
+   "l": -5.1,
+   "r": 5.1,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2850.0,
+   "l": -5.22,
+   "r": 5.23,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2867.0,
+   "l": -5.32,
+   "r": 5.32,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2868.0,
+   "l": -5.32,
+   "r": 5.33,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2874.0,
+   "l": -5.33,
+   "r": 5.39,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2880.0,
+   "l": -5.4,
+   "r": 5.37,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2886.0,
+   "l": -5.28,
+   "r": 5.53,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2892.0,
+   "l": -5.31,
+   "r": 5.53,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2898.0,
+   "l": -5.56,
+   "r": 5.29,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2904.0,
+   "l": -5.36,
+   "r": 5.52,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2910.0,
+   "l": -5.32,
+   "r": 5.57,
+   "src": [
+    "coakerb",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "plan1984"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2916.0,
+   "l": -5.43,
+   "r": 5.47,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2922.0,
+   "l": -5.47,
+   "r": 5.45,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2928.0,
+   "l": -5.45,
+   "r": 5.49,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2934.0,
+   "l": -5.44,
+   "r": 5.51,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2940.0,
+   "l": -5.49,
+   "r": 5.48,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2946.0,
+   "l": -5.52,
+   "r": 5.47,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2952.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2977.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2983.0,
+   "l": -5.48,
+   "r": 5.52,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2989.0,
+   "l": -5.45,
+   "r": 5.56,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 2995.0,
+   "l": -5.29,
+   "r": 5.71,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3001.0,
+   "l": -5.21,
+   "r": 5.79,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3007.0,
+   "l": -5.24,
+   "r": 5.76,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3013.0,
+   "l": -5.35,
+   "r": 5.66,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3019.0,
+   "l": -5.48,
+   "r": 5.52,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3025.0,
+   "l": -5.49,
+   "r": 5.51,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3031.0,
+   "l": -5.47,
+   "r": 5.53,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3037.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3043.0,
+   "l": -5.52,
+   "r": 5.48,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3049.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3055.0,
+   "l": -5.49,
+   "r": 5.51,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3061.0,
+   "l": -5.49,
+   "r": 5.51,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3067.0,
+   "l": -5.49,
+   "r": 5.51,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3073.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3079.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3085.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3103.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3109.0,
+   "l": -5.48,
+   "r": 5.52,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3115.0,
+   "l": -5.48,
+   "r": 5.52,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3121.0,
+   "l": -5.47,
+   "r": 5.53,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3127.0,
+   "l": -5.43,
+   "r": 5.57,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3133.0,
+   "l": -5.47,
+   "r": 5.53,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3139.0,
+   "l": -5.43,
+   "r": 5.57,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3145.0,
+   "l": -5.47,
+   "r": 5.53,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3151.0,
+   "l": -5.45,
+   "r": 5.55,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3157.0,
+   "l": -5.48,
+   "r": 5.52,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3179.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3201.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3223.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3245.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3257.0,
+   "l": -5.49,
+   "r": 5.51,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3279.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3285.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3291.0,
+   "l": -5.51,
+   "r": 5.49,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3297.0,
+   "l": -5.54,
+   "r": 5.46,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3303.0,
+   "l": -5.5,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3309.0,
+   "l": -5.53,
+   "r": 5.47,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3315.0,
+   "l": -5.52,
+   "r": 5.48,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3321.0,
+   "l": -5.55,
+   "r": 5.46,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3327.0,
+   "l": -5.57,
+   "r": 5.43,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3333.0,
+   "l": -5.56,
+   "r": 5.44,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3339.0,
+   "l": -5.54,
+   "r": 5.46,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3345.0,
+   "l": -5.48,
+   "r": 5.52,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3351.0,
+   "l": -5.56,
+   "r": 5.44,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3357.0,
+   "l": -5.57,
+   "r": 5.43,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3363.0,
+   "l": -5.5,
+   "r": 5.51,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3369.0,
+   "l": -5.51,
+   "r": 5.49,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3375.0,
+   "l": -5.54,
+   "r": 5.47,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3381.0,
+   "l": -5.51,
+   "r": 5.49,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3387.0,
+   "l": -5.52,
+   "r": 5.49,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3393.0,
+   "l": -5.52,
+   "r": 5.49,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3399.0,
+   "l": -5.51,
+   "r": 5.5,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3405.0,
+   "l": -5.51,
+   "r": 5.52,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3427.0,
+   "l": -5.61,
+   "r": 5.62,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3439.0,
+   "l": -5.66,
+   "r": 5.67,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3461.0,
+   "l": -5.77,
+   "r": 5.77,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3467.0,
+   "l": -5.8,
+   "r": 5.79,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3473.0,
+   "l": -5.86,
+   "r": 5.78,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3479.0,
+   "l": -5.96,
+   "r": 5.74,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3485.0,
+   "l": -6.16,
+   "r": 5.59,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3491.0,
+   "l": -6.12,
+   "r": 5.69,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3497.0,
+   "l": -6.12,
+   "r": 5.74,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3503.0,
+   "l": -6.17,
+   "r": 5.75,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3509.0,
+   "l": -6.23,
+   "r": 5.74,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3515.0,
+   "l": -6.28,
+   "r": 5.71,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3521.0,
+   "l": -6.21,
+   "r": 5.8,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3527.0,
+   "l": -6.07,
+   "r": 5.93,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3549.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3571.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3593.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3615.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3637.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3659.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3681.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3703.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3725.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "s": 3747.0,
+   "l": -6.0,
+   "r": 6.0,
+   "src": [
+    "osm",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  }
+ ],
+ "turns": [
+  {
+   "n": 1,
+   "name": "Senna Chicane",
+   "s": 254.0
+  },
+  {
+   "n": 2,
+   "name": "Senna Chicane",
+   "s": 286.0
+  },
+  {
+   "n": 3,
+   "name": "Wakefield Road entry",
+   "s": 394.0
+  },
+  {
+   "n": 4,
+   "name": "Wakefield Corner",
+   "s": 710.0
+  },
+  {
+   "n": 5,
+   "name": "East Terrace / Flinders Street",
+   "s": 865.0
+  },
+  {
+   "n": 6,
+   "name": "Flinders Street / Hutt Street",
+   "s": 1012.0
+  },
+  {
+   "n": 7,
+   "name": "Banana Bend (entry)",
+   "s": 1292.0
+  },
+  {
+   "n": 8,
+   "name": "Banana Bend (exit)",
+   "s": 1360.0
+  },
+  {
+   "n": 9,
+   "name": "East Terrace / Rundle Road",
+   "s": 1485.0
+  },
+  {
+   "n": 10,
+   "name": "Brewery Bend",
+   "s": 1858.0
+  },
+  {
+   "n": 11,
+   "name": "Dequetteville Hairpin",
+   "s": 2751.0
+  },
+  {
+   "n": 12,
+   "name": "Wakefield Road / Victoria Park",
+   "s": 2895.0
+  },
+  {
+   "n": 13,
+   "name": "Racecourse",
+   "s": 3008.0
+  },
+  {
+   "n": 14,
+   "name": "Racecourse sweep",
+   "s": 3139.0
+  },
+  {
+   "n": 15,
+   "name": "Forster's sweep",
+   "s": 3315.0
+  },
+  {
+   "n": 16,
+   "name": "Pit hairpin",
+   "s": 3507.0
+  }
+ ],
+ "walls": [
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     3605.0,
+     -9.5
+    ],
+    [
+     3607.9,
+     -9.5
+    ],
+    [
+     3615.7,
+     -9.5
+    ],
+    [
+     3623.6,
+     -9.5
+    ],
+    [
+     3631.4,
+     -9.5
+    ],
+    [
+     3639.3,
+     -9.5
+    ],
+    [
+     3647.2,
+     -9.5
+    ],
+    [
+     3655.0,
+     -9.5
+    ],
+    [
+     3662.9,
+     -9.5
+    ],
+    [
+     3670.8,
+     -9.5
+    ],
+    [
+     3678.6,
+     -9.5
+    ],
+    [
+     3686.5,
+     -9.5
+    ],
+    [
+     3694.3,
+     -9.5
+    ],
+    [
+     3702.2,
+     -9.5
+    ],
+    [
+     3710.1,
+     -9.5
+    ],
+    [
+     3717.9,
+     -9.5
+    ],
+    [
+     3725.8,
+     -9.5
+    ],
+    [
+     3733.7,
+     -9.5
+    ],
+    [
+     3741.5,
+     -9.5
+    ],
+    [
+     3749.4,
+     -9.5
+    ],
+    [
+     3757.2,
+     -9.5
+    ],
+    [
+     3765.1,
+     -9.5
+    ],
+    [
+     7.8,
+     -9.5
+    ],
+    [
+     15.6,
+     -9.5
+    ],
+    [
+     23.5,
+     -9.5
+    ],
+    [
+     31.3,
+     -9.5
+    ],
+    [
+     39.2,
+     -9.5
+    ],
+    [
+     47.1,
+     -9.5
+    ],
+    [
+     54.9,
+     -9.5
+    ],
+    [
+     62.8,
+     -9.5
+    ],
+    [
+     70.7,
+     -9.5
+    ],
+    [
+     78.5,
+     -9.5
+    ],
+    [
+     86.4,
+     -9.5
+    ],
+    [
+     94.2,
+     -9.5
+    ],
+    [
+     102.1,
+     -9.5
+    ],
+    [
+     110.0,
+     -9.5
+    ],
+    [
+     117.8,
+     -9.5
+    ],
+    [
+     125.7,
+     -9.5
+    ],
+    [
+     133.6,
+     -9.5
+    ],
+    [
+     141.4,
+     -9.5
+    ],
+    [
+     149.3,
+     -9.5
+    ],
+    [
+     157.1,
+     -9.5
+    ],
+    [
+     165.0,
+     -9.5
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#24469b",
+    "#b9b7ae"
+   ],
+   "src": [
+    "gp1994",
+    "pit1995",
+    "start1994"
+   ],
+   "conf": "S",
+   "note": "Bloques con lona azul continua por la cara de pista y valla de malla de 2,4 m con remate inclinado hacia la pista. Detrás arranca la tribuna principal. La distancia al borde se mide en el fotograma de 1994, con 1,5 m de error. Distancia -9,5 medida en la foto de 1994 (d -9,2 y -9,8 en s 130 y 108) y en la de 1995 (d -9,3 en s 3641)."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     165.0,
+     -9.5
+    ],
+    [
+     173.0,
+     -9.54
+    ],
+    [
+     181.0,
+     -9.58
+    ],
+    [
+     189.0,
+     -9.61
+    ],
+    [
+     197.0,
+     -9.98
+    ],
+    [
+     205.0,
+     -10.39
+    ],
+    [
+     212.7,
+     -11.24
+    ],
+    [
+     220.3,
+     -11.75
+    ],
+    [
+     228.0,
+     -12.27
+    ],
+    [
+     234.0,
+     -13.06
+    ],
+    [
+     240.0,
+     -13.84
+    ],
+    [
+     246.0,
+     -14.59
+    ],
+    [
+     254.0,
+     -14.88
+    ],
+    [
+     262.0,
+     -15.38
+    ],
+    [
+     269.3,
+     -14.4
+    ],
+    [
+     276.7,
+     -13.55
+    ],
+    [
+     284.0,
+     -12.66
+    ],
+    [
+     292.0,
+     -11.16
+    ],
+    [
+     300.0,
+     -9.54
+    ],
+    [
+     307.5,
+     -9.27
+    ],
+    [
+     315.0,
+     -9.01
+    ],
+    [
+     322.5,
+     -8.76
+    ],
+    [
+     330.0,
+     -8.5
+    ],
+    [
+     337.5,
+     -8.38
+    ],
+    [
+     345.0,
+     -8.25
+    ],
+    [
+     352.5,
+     -8.12
+    ],
+    [
+     360.0,
+     -7.98
+    ],
+    [
+     368.0,
+     -7.88
+    ],
+    [
+     376.0,
+     -7.8
+    ],
+    [
+     384.0,
+     -7.68
+    ],
+    [
+     392.0,
+     -7.48
+    ],
+    [
+     400.0,
+     -7.47
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "amc",
+    "gp1994",
+    "pit1995",
+    "start1994"
+   ],
+   "conf": "V",
+   "note": "Interior de la primera curva y exterior de la segunda. Hormigón visto con valla y público detrás. Posición estimada delante de las carpas de la chicane. Distancia -9,5 medida en la foto de 1994 (d -9,2 y -9,8 en s 130 y 108) y en la de 1995 (d -9,3 en s 3641)."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     400.0,
+     -7.47
+    ],
+    [
+     407.5,
+     -7.87
+    ],
+    [
+     415.0,
+     -8.17
+    ],
+    [
+     422.5,
+     -8.59
+    ],
+    [
+     430.0,
+     -9.0
+    ],
+    [
+     437.5,
+     -9.36
+    ],
+    [
+     445.0,
+     -9.7
+    ],
+    [
+     452.5,
+     -10.09
+    ],
+    [
+     460.0,
+     -10.49
+    ],
+    [
+     467.5,
+     -10.51
+    ],
+    [
+     475.1,
+     -10.53
+    ],
+    [
+     482.6,
+     -10.54
+    ],
+    [
+     490.1,
+     -10.55
+    ],
+    [
+     497.7,
+     -10.57
+    ],
+    [
+     505.2,
+     -10.59
+    ],
+    [
+     512.7,
+     -10.6
+    ],
+    [
+     520.3,
+     -10.62
+    ],
+    [
+     527.8,
+     -10.64
+    ],
+    [
+     535.3,
+     -10.65
+    ],
+    [
+     542.9,
+     -10.67
+    ],
+    [
+     550.4,
+     -10.69
+    ],
+    [
+     557.9,
+     -10.71
+    ],
+    [
+     565.5,
+     -10.73
+    ],
+    [
+     573.0,
+     -10.75
+    ],
+    [
+     578.0,
+     -12.15
+    ],
+    [
+     583.0,
+     -13.55
+    ],
+    [
+     590.9,
+     -13.61
+    ],
+    [
+     598.7,
+     -13.67
+    ],
+    [
+     606.6,
+     -13.73
+    ],
+    [
+     614.4,
+     -13.8
+    ],
+    [
+     622.3,
+     -13.86
+    ],
+    [
+     630.1,
+     -13.92
+    ],
+    [
+     638.0,
+     -13.98
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "gp1995",
+    "gp1994",
+    "coakerb"
+   ],
+   "conf": "V",
+   "note": "Wakefield Road. Entre s 583 y 638 los fotogramas de 1995 muestran asfalto claro hasta d -14; el muro se sitúa a ese borde."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     638.0,
+     -13.98
+    ],
+    [
+     640.0,
+     -7.38
+    ]
+   ],
+   "height": 1.0,
+   "fence": false,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V",
+   "note": "Escalón deducido de los fotogramas: la franja clara del muro empieza de golpe en s 640."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     640.0,
+     -7.38
+    ],
+    [
+     647.1,
+     -7.38
+    ],
+    [
+     654.2,
+     -7.39
+    ],
+    [
+     661.4,
+     -7.4
+    ],
+    [
+     668.5,
+     -7.43
+    ],
+    [
+     675.6,
+     -7.5
+    ],
+    [
+     682.8,
+     -7.61
+    ],
+    [
+     689.9,
+     -7.72
+    ],
+    [
+     697.0,
+     -8.0
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#dcdad2"
+   ],
+   "src": [
+    "gp1994",
+    "gp1995",
+    "gp1992"
+   ],
+   "conf": "V",
+   "note": "Franja clara continua entre s 641 y 694 en los fotogramas de 1992, 1994 y 1995. Valla por analogía."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "xy": [
+    [
+     -602.2,
+     286.0
+    ],
+    [
+     -640.2,
+     283.9
+    ],
+    [
+     -641.4,
+     306.2
+    ],
+    [
+     -628.1,
+     307.0
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "coakerb",
+    "gp1995"
+   ],
+   "conf": "NV",
+   "note": "Escapatoria recta por Wakefield Street. La calle existe y la línea de bloques se interrumpe ahí; el fondo y su longitud son estimados."
+  },
+  {
+   "kind": "tyres",
+   "side": "L",
+   "xy": [
+    [
+     -639.0,
+     284.5
+    ],
+    [
+     -640.2,
+     305.7
+    ]
+   ],
+   "height": 1.1,
+   "fence": false,
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "rows": 2,
+   "src": [
+    "none"
+   ],
+   "conf": "NV",
+   "note": "Neumáticos al fondo de la escapatoria, estimados."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     722.0,
+     -8.43
+    ],
+    [
+     729.2,
+     -7.88
+    ],
+    [
+     736.3,
+     -7.63
+    ],
+    [
+     743.5,
+     -7.47
+    ],
+    [
+     750.7,
+     -7.4
+    ],
+    [
+     757.8,
+     -7.37
+    ],
+    [
+     765.0,
+     -7.34
+    ],
+    [
+     773.0,
+     -7.32
+    ],
+    [
+     780.9,
+     -7.29
+    ],
+    [
+     788.9,
+     -7.27
+    ],
+    [
+     796.9,
+     -7.26
+    ],
+    [
+     804.8,
+     -7.24
+    ],
+    [
+     812.8,
+     -7.23
+    ],
+    [
+     820.7,
+     -7.22
+    ],
+    [
+     828.7,
+     -7.21
+    ],
+    [
+     836.7,
+     -7.2
+    ],
+    [
+     844.6,
+     -7.19
+    ],
+    [
+     852.6,
+     -7.05
+    ],
+    [
+     860.6,
+     -6.86
+    ],
+    [
+     868.5,
+     -6.85
+    ],
+    [
+     876.5,
+     -7.04
+    ],
+    [
+     884.4,
+     -7.11
+    ],
+    [
+     892.4,
+     -7.11
+    ],
+    [
+     900.4,
+     -7.11
+    ],
+    [
+     908.3,
+     -7.1
+    ],
+    [
+     916.3,
+     -7.09
+    ],
+    [
+     924.3,
+     -7.09
+    ],
+    [
+     932.2,
+     -7.13
+    ],
+    [
+     940.2,
+     -7.2
+    ],
+    [
+     948.1,
+     -7.28
+    ],
+    [
+     956.1,
+     -7.4
+    ],
+    [
+     964.1,
+     -7.53
+    ],
+    [
+     972.0,
+     -7.65
+    ],
+    [
+     980.0,
+     -7.77
+    ],
+    [
+     988.0,
+     -7.93
+    ],
+    [
+     996.0,
+     -8.12
+    ],
+    [
+     1004.0,
+     -8.47
+    ],
+    [
+     1012.0,
+     -8.68
+    ],
+    [
+     1018.0,
+     -8.65
+    ],
+    [
+     1024.0,
+     -8.33
+    ],
+    [
+     1030.0,
+     -8.04
+    ],
+    [
+     1037.6,
+     -7.68
+    ],
+    [
+     1045.3,
+     -7.45
+    ],
+    [
+     1052.9,
+     -7.37
+    ],
+    [
+     1060.6,
+     -7.32
+    ],
+    [
+     1068.2,
+     -7.3
+    ],
+    [
+     1075.9,
+     -7.3
+    ],
+    [
+     1083.5,
+     -7.3
+    ],
+    [
+     1091.2,
+     -7.3
+    ],
+    [
+     1098.8,
+     -7.3
+    ],
+    [
+     1106.5,
+     -7.3
+    ],
+    [
+     1114.1,
+     -7.3
+    ],
+    [
+     1121.8,
+     -7.29
+    ],
+    [
+     1129.4,
+     -7.28
+    ],
+    [
+     1137.1,
+     -7.25
+    ],
+    [
+     1144.7,
+     -7.2
+    ],
+    [
+     1152.4,
+     -7.16
+    ],
+    [
+     1160.0,
+     -7.1
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "f1i",
+    "coakerb",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "East Terrace, Flinders Street y Hutt Street. En la curva 6 se ve muro de hormigón exterior continuo, con un quiebro y paso de comisarios donde solapan dos alineaciones (foto de 1994)."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1160.0,
+     -7.1
+    ],
+    [
+     1167.8,
+     -7.04
+    ],
+    [
+     1175.6,
+     -6.98
+    ],
+    [
+     1183.3,
+     -6.92
+    ],
+    [
+     1191.1,
+     -6.86
+    ],
+    [
+     1198.9,
+     -6.81
+    ],
+    [
+     1206.7,
+     -6.75
+    ],
+    [
+     1214.4,
+     -6.69
+    ],
+    [
+     1222.2,
+     -6.65
+    ],
+    [
+     1230.0,
+     -6.64
+    ],
+    [
+     1237.8,
+     -6.63
+    ],
+    [
+     1245.6,
+     -6.64
+    ],
+    [
+     1253.3,
+     -6.68
+    ],
+    [
+     1261.1,
+     -6.68
+    ],
+    [
+     1268.9,
+     -6.65
+    ],
+    [
+     1276.7,
+     -6.62
+    ],
+    [
+     1284.4,
+     -6.73
+    ],
+    [
+     1292.2,
+     -6.73
+    ],
+    [
+     1300.0,
+     -6.78
+    ],
+    [
+     1307.5,
+     -6.93
+    ],
+    [
+     1315.0,
+     -7.08
+    ],
+    [
+     1322.5,
+     -7.23
+    ],
+    [
+     1330.0,
+     -7.41
+    ],
+    [
+     1337.5,
+     -7.58
+    ],
+    [
+     1345.0,
+     -7.79
+    ],
+    [
+     1351.2,
+     -7.61
+    ],
+    [
+     1357.5,
+     -7.33
+    ],
+    [
+     1363.8,
+     -7.24
+    ],
+    [
+     1370.0,
+     -7.08
+    ],
+    [
+     1377.7,
+     -6.85
+    ],
+    [
+     1385.5,
+     -6.82
+    ],
+    [
+     1393.2,
+     -6.77
+    ],
+    [
+     1400.9,
+     -6.66
+    ],
+    [
+     1408.6,
+     -6.61
+    ],
+    [
+     1416.4,
+     -6.58
+    ],
+    [
+     1424.1,
+     -6.58
+    ],
+    [
+     1431.8,
+     -6.6
+    ],
+    [
+     1439.5,
+     -6.64
+    ],
+    [
+     1447.3,
+     -6.67
+    ],
+    [
+     1455.0,
+     -6.73
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#d9d6cc"
+   ],
+   "src": [
+    "msm1985",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Banana Bend y tramo ante el Produce Exchange. En 1985 el muro blanco queda a unos 2 m de la línea y los postes de la valla van por detrás."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1455,
+     -6.73
+    ],
+    [
+     1462.5,
+     -7.75
+    ],
+    [
+     1470,
+     -9.14
+    ],
+    [
+     1476,
+     -11.11
+    ],
+    [
+     1482,
+     -12.9
+    ],
+    [
+     1488,
+     -13.9
+    ],
+    [
+     1494,
+     -14.4
+    ],
+    [
+     1505,
+     -14.5
+    ],
+    [
+     1530,
+     -14.5
+    ],
+    [
+     1560,
+     -14.5
+    ],
+    [
+     1575,
+     -14.5
+    ],
+    [
+     1588,
+     -14.3
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#e3e1da",
+    "#24469b"
+   ],
+   "src": [
+    "stag88",
+    "stag87",
+    "msm1995"
+   ],
+   "conf": "V",
+   "note": "Exterior de la curva 9 ante el Stag Hotel y ensanche de hormigón a la salida. Lonas azules en todo el frente en 1995. El muro no vuelve a la pista hasta el puente de Rundle Road; fondo con 2 m de error."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1588,
+     -14.3
+    ],
+    [
+     1590,
+     -9.3
+    ],
+    [
+     1600,
+     -9.3
+    ],
+    [
+     1620,
+     -9.3
+    ],
+    [
+     1640,
+     -9.3
+    ],
+    [
+     1660,
+     -9.3
+    ],
+    [
+     1680,
+     -9.3
+    ],
+    [
+     1700,
+     -9.3
+    ],
+    [
+     1720,
+     -9.3
+    ],
+    [
+     1740,
+     -9.3
+    ],
+    [
+     1760,
+     -9.0
+    ],
+    [
+     1780,
+     -8.6
+    ],
+    [
+     1800,
+     -8.2
+    ],
+    [
+     1815,
+     -8.0
+    ],
+    [
+     1822.7,
+     -8.01
+    ],
+    [
+     1830.3,
+     -8.31
+    ],
+    [
+     1838.0,
+     -8.68
+    ],
+    [
+     1844.0,
+     -10.27
+    ],
+    [
+     1850.0,
+     -11.84
+    ],
+    [
+     1856.0,
+     -13.46
+    ],
+    [
+     1862.3,
+     -12.59
+    ],
+    [
+     1868.7,
+     -11.71
+    ],
+    [
+     1875.0,
+     -10.76
+    ],
+    [
+     1881.7,
+     -9.86
+    ],
+    [
+     1888.3,
+     -9.02
+    ],
+    [
+     1895.0,
+     -8.13
+    ],
+    [
+     1902.0,
+     -7.85
+    ],
+    [
+     1909.0,
+     -7.62
+    ],
+    [
+     1916.0,
+     -7.45
+    ],
+    [
+     1923.0,
+     -7.31
+    ],
+    [
+     1930.0,
+     -7.16
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "msm1995",
+    "gp1995",
+    "gp1994",
+    "coakerb"
+   ],
+   "conf": "V",
+   "note": "Rundle Road y Brewery Bend. Hormigón visto con valla de malla, foto de 1995. Empieza en un escalón con puesto de comisarios junto al puente y deja unos 3,5 m de asfalto tras la línea blanca. Distancia con 1 m de error. En la salida de la curva 10 se abre sobre la isleta de Dequetteville Terrace."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     1930.0,
+     -7.16
+    ],
+    [
+     1937.9,
+     -7.18
+    ],
+    [
+     1945.9,
+     -7.21
+    ],
+    [
+     1953.8,
+     -7.23
+    ],
+    [
+     1961.8,
+     -7.26
+    ],
+    [
+     1969.7,
+     -7.28
+    ],
+    [
+     1977.6,
+     -7.31
+    ],
+    [
+     1985.6,
+     -7.34
+    ],
+    [
+     1993.5,
+     -7.35
+    ],
+    [
+     2001.4,
+     -7.35
+    ],
+    [
+     2009.4,
+     -7.35
+    ],
+    [
+     2017.3,
+     -7.35
+    ],
+    [
+     2025.3,
+     -7.35
+    ],
+    [
+     2033.2,
+     -7.35
+    ],
+    [
+     2041.1,
+     -7.35
+    ],
+    [
+     2049.1,
+     -7.35
+    ],
+    [
+     2057.0,
+     -7.35
+    ],
+    [
+     2064.9,
+     -7.35
+    ],
+    [
+     2072.9,
+     -7.35
+    ],
+    [
+     2080.8,
+     -7.35
+    ],
+    [
+     2088.8,
+     -7.35
+    ],
+    [
+     2096.7,
+     -7.35
+    ],
+    [
+     2104.6,
+     -7.35
+    ],
+    [
+     2112.6,
+     -7.35
+    ],
+    [
+     2120.5,
+     -7.35
+    ],
+    [
+     2128.5,
+     -7.35
+    ],
+    [
+     2136.4,
+     -7.35
+    ],
+    [
+     2144.3,
+     -7.35
+    ],
+    [
+     2152.3,
+     -7.35
+    ],
+    [
+     2160.2,
+     -7.35
+    ],
+    [
+     2168.1,
+     -7.35
+    ],
+    [
+     2176.1,
+     -7.35
+    ],
+    [
+     2184.0,
+     -7.35
+    ],
+    [
+     2192.0,
+     -7.35
+    ],
+    [
+     2199.9,
+     -7.35
+    ],
+    [
+     2207.8,
+     -7.35
+    ],
+    [
+     2215.8,
+     -7.35
+    ],
+    [
+     2223.7,
+     -7.35
+    ],
+    [
+     2231.6,
+     -7.35
+    ],
+    [
+     2239.6,
+     -7.35
+    ],
+    [
+     2247.5,
+     -7.35
+    ],
+    [
+     2255.5,
+     -7.35
+    ],
+    [
+     2263.4,
+     -7.35
+    ],
+    [
+     2271.3,
+     -7.35
+    ],
+    [
+     2279.3,
+     -7.35
+    ],
+    [
+     2287.2,
+     -7.35
+    ],
+    [
+     2295.2,
+     -7.35
+    ],
+    [
+     2303.1,
+     -7.35
+    ],
+    [
+     2311.0,
+     -7.35
+    ],
+    [
+     2319.0,
+     -7.35
+    ],
+    [
+     2326.9,
+     -7.35
+    ],
+    [
+     2334.8,
+     -7.34
+    ],
+    [
+     2342.8,
+     -7.34
+    ],
+    [
+     2350.7,
+     -7.34
+    ],
+    [
+     2358.7,
+     -7.35
+    ],
+    [
+     2366.6,
+     -7.35
+    ],
+    [
+     2374.5,
+     -7.35
+    ],
+    [
+     2382.5,
+     -7.35
+    ],
+    [
+     2390.4,
+     -7.35
+    ],
+    [
+     2398.4,
+     -7.35
+    ],
+    [
+     2406.3,
+     -7.35
+    ],
+    [
+     2414.2,
+     -7.35
+    ],
+    [
+     2422.2,
+     -7.35
+    ],
+    [
+     2430.1,
+     -7.35
+    ],
+    [
+     2438.0,
+     -7.35
+    ],
+    [
+     2446.0,
+     -7.35
+    ],
+    [
+     2453.9,
+     -7.35
+    ],
+    [
+     2461.9,
+     -7.35
+    ],
+    [
+     2469.8,
+     -7.35
+    ],
+    [
+     2477.7,
+     -7.35
+    ],
+    [
+     2485.7,
+     -7.35
+    ],
+    [
+     2493.6,
+     -7.35
+    ],
+    [
+     2501.5,
+     -7.35
+    ],
+    [
+     2509.5,
+     -7.35
+    ],
+    [
+     2517.4,
+     -7.35
+    ],
+    [
+     2525.4,
+     -7.35
+    ],
+    [
+     2533.3,
+     -7.35
+    ],
+    [
+     2541.2,
+     -7.35
+    ],
+    [
+     2549.2,
+     -7.35
+    ],
+    [
+     2557.1,
+     -7.35
+    ],
+    [
+     2565.1,
+     -7.35
+    ],
+    [
+     2573.0,
+     -7.35
+    ],
+    [
+     2580.9,
+     -7.35
+    ],
+    [
+     2588.9,
+     -7.35
+    ],
+    [
+     2596.8,
+     -7.35
+    ],
+    [
+     2604.7,
+     -7.35
+    ],
+    [
+     2612.7,
+     -7.35
+    ],
+    [
+     2620.6,
+     -7.35
+    ],
+    [
+     2628.6,
+     -7.35
+    ],
+    [
+     2636.5,
+     -7.35
+    ],
+    [
+     2644.4,
+     -7.35
+    ],
+    [
+     2652.4,
+     -7.35
+    ],
+    [
+     2660.3,
+     -7.35
+    ],
+    [
+     2668.2,
+     -7.34
+    ],
+    [
+     2676.2,
+     -7.34
+    ],
+    [
+     2684.1,
+     -7.34
+    ],
+    [
+     2692.1,
+     -7.35
+    ],
+    [
+     2700.0,
+     -7.36
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "msm1990",
+    "brabham85",
+    "gp1994"
+   ],
+   "conf": "S",
+   "note": "Recta Brabham. Hormigón gris continuo y valla con remate inclinado, pegado a la línea blanca, con tribunas inmediatamente detrás."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     2700.0,
+     -7.36
+    ],
+    [
+     2707.0,
+     -7.57
+    ],
+    [
+     2714.0,
+     -7.82
+    ],
+    [
+     2721.0,
+     -8.13
+    ],
+    [
+     2728.0,
+     -8.61
+    ],
+    [
+     2735.0,
+     -9.22
+    ],
+    [
+     2741.7,
+     -10.02
+    ],
+    [
+     2748.3,
+     -10.84
+    ],
+    [
+     2755.0,
+     -11.2
+    ],
+    [
+     2761.7,
+     -10.96
+    ],
+    [
+     2768.3,
+     -10.51
+    ],
+    [
+     2775.0,
+     -10.0
+    ],
+    [
+     2781.2,
+     -9.34
+    ],
+    [
+     2787.5,
+     -8.69
+    ],
+    [
+     2793.8,
+     -8.06
+    ],
+    [
+     2800.0,
+     -7.53
+    ],
+    [
+     2807.5,
+     -7.29
+    ],
+    [
+     2815.0,
+     -7.18
+    ],
+    [
+     2822.5,
+     -7.12
+    ],
+    [
+     2830.0,
+     -7.1
+    ],
+    [
+     2837.5,
+     -7.13
+    ],
+    [
+     2845.0,
+     -7.19
+    ],
+    [
+     2852.5,
+     -7.23
+    ],
+    [
+     2860.0,
+     -7.28
+    ],
+    [
+     2867.5,
+     -7.32
+    ],
+    [
+     2875.0,
+     -7.32
+    ],
+    [
+     2882.5,
+     -7.31
+    ],
+    [
+     2890.0,
+     -7.41
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "msm1994",
+    "gp1994"
+   ],
+   "conf": "S",
+   "note": "Exterior de la horquilla de Dequetteville."
+  },
+  {
+   "kind": "tyres",
+   "side": "L",
+   "sd": [
+    [
+     2712.0,
+     -6.67
+    ],
+    [
+     2719.7,
+     -6.97
+    ],
+    [
+     2727.3,
+     -7.47
+    ],
+    [
+     2735.0,
+     -8.12
+    ],
+    [
+     2741.7,
+     -8.88
+    ],
+    [
+     2748.3,
+     -9.67
+    ],
+    [
+     2755.0,
+     -10.0
+    ],
+    [
+     2761.7,
+     -9.79
+    ],
+    [
+     2768.3,
+     -9.38
+    ],
+    [
+     2775.0,
+     -8.9
+    ],
+    [
+     2781.2,
+     -8.29
+    ],
+    [
+     2787.5,
+     -7.69
+    ],
+    [
+     2793.8,
+     -7.11
+    ],
+    [
+     2800.0,
+     -6.63
+    ],
+    [
+     2807.5,
+     -6.39
+    ],
+    [
+     2815.0,
+     -6.28
+    ]
+   ],
+   "height": 1.1,
+   "fence": false,
+   "colours": [
+    "#d8322b",
+    "#f2c21d",
+    "#2f56a8"
+   ],
+   "rows": 2,
+   "src": [
+    "msm1994"
+   ],
+   "conf": "S",
+   "note": "Pilas de neumáticos pintadas por grupos en rojo, amarillo y azul delante del hormigón. Extremos estimados."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "sd": [
+    [
+     2890.0,
+     -7.41
+    ],
+    [
+     2896.2,
+     -7.46
+    ],
+    [
+     2902.5,
+     -7.88
+    ],
+    [
+     2908.8,
+     -8.19
+    ],
+    [
+     2915.0,
+     -8.42
+    ],
+    [
+     2922.5,
+     -8.59
+    ],
+    [
+     2930.0,
+     -8.83
+    ],
+    [
+     2937.5,
+     -9.01
+    ],
+    [
+     2945.0,
+     -9.17
+    ],
+    [
+     2952.5,
+     -9.33
+    ],
+    [
+     2960.0,
+     -9.5
+    ],
+    [
+     2967.7,
+     -9.54
+    ],
+    [
+     2975.4,
+     -9.58
+    ],
+    [
+     2983.1,
+     -9.6
+    ],
+    [
+     2990.8,
+     -9.57
+    ],
+    [
+     2998.5,
+     -9.42
+    ],
+    [
+     3006.2,
+     -9.46
+    ],
+    [
+     3013.8,
+     -9.64
+    ],
+    [
+     3021.5,
+     -9.79
+    ],
+    [
+     3029.2,
+     -9.84
+    ],
+    [
+     3036.9,
+     -9.87
+    ],
+    [
+     3044.6,
+     -9.91
+    ],
+    [
+     3052.3,
+     -9.96
+    ],
+    [
+     3060.0,
+     -10.01
+    ],
+    [
+     3068.0,
+     -10.11
+    ],
+    [
+     3076.0,
+     -10.2
+    ],
+    [
+     3084.0,
+     -10.3
+    ],
+    [
+     3092.0,
+     -10.4
+    ],
+    [
+     3100.0,
+     -10.5
+    ],
+    [
+     3107.8,
+     -10.59
+    ],
+    [
+     3115.6,
+     -10.7
+    ],
+    [
+     3123.3,
+     -10.79
+    ],
+    [
+     3131.1,
+     -10.9
+    ],
+    [
+     3138.9,
+     -10.99
+    ],
+    [
+     3146.7,
+     -11.13
+    ],
+    [
+     3154.4,
+     -11.24
+    ],
+    [
+     3162.2,
+     -11.38
+    ],
+    [
+     3170.0,
+     -11.5
+    ],
+    [
+     3177.8,
+     -11.61
+    ],
+    [
+     3185.6,
+     -11.72
+    ],
+    [
+     3193.3,
+     -11.83
+    ],
+    [
+     3201.1,
+     -11.94
+    ],
+    [
+     3208.9,
+     -12.06
+    ],
+    [
+     3216.7,
+     -12.17
+    ],
+    [
+     3224.4,
+     -12.28
+    ],
+    [
+     3232.2,
+     -12.39
+    ],
+    [
+     3240.0,
+     -12.5
+    ],
+    [
+     3247.1,
+     -12.57
+    ],
+    [
+     3254.3,
+     -12.63
+    ],
+    [
+     3261.4,
+     -12.71
+    ],
+    [
+     3268.6,
+     -12.78
+    ],
+    [
+     3275.7,
+     -12.86
+    ],
+    [
+     3282.9,
+     -12.93
+    ],
+    [
+     3290.0,
+     -13.0
+    ],
+    [
+     3297.9,
+     -13.08
+    ],
+    [
+     3305.7,
+     -13.21
+    ],
+    [
+     3313.6,
+     -13.29
+    ],
+    [
+     3321.4,
+     -13.32
+    ],
+    [
+     3329.3,
+     -13.4
+    ],
+    [
+     3337.1,
+     -13.47
+    ],
+    [
+     3345.0,
+     -13.58
+    ],
+    [
+     3352.7,
+     -15.83
+    ],
+    [
+     3360.3,
+     -18.2
+    ],
+    [
+     3368.0,
+     -20.54
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "NV",
+   "note": "Victoria Park. El muro no se distingue en los fotogramas; se coloca por delante de carpas y arbolado."
+  },
+  {
+   "kind": "concrete",
+   "side": "L",
+   "xy": [
+    [
+     170.3,
+     -23.3
+    ],
+    [
+     173.6,
+     -57.0
+    ],
+    [
+     175.9,
+     -96.2
+    ],
+    [
+     177.0,
+     -150.0
+    ],
+    [
+     173.0,
+     -180.0
+    ],
+    [
+     170.0,
+     -203.0
+    ],
+    [
+     161.0,
+     -208.5
+    ],
+    [
+     131.0,
+     -208.5
+    ],
+    [
+     113.0,
+     -192.0
+    ],
+    [
+     99.0,
+     -177.0
+    ],
+    [
+     92.0,
+     -160.0
+    ],
+    [
+     91.6,
+     -134.0
+    ],
+    [
+     78.1,
+     -114.2
+    ],
+    [
+     70.4,
+     -102.4
+    ],
+    [
+     67.3,
+     -94.7
+    ],
+    [
+     66.9,
+     -91.3
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#dcd8c8",
+    "#e8c33a"
+   ],
+   "src": [
+    "hairpin95",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Detrás de la grava. Bloques de hormigón pintados de claro con valla y franja de neumáticos amarillos por detrás, al pie de la tribuna."
+  },
+  {
+   "kind": "tyres",
+   "side": "L",
+   "sd": [
+    [
+     3580,
+     -13.0
+    ],
+    [
+     3589,
+     -12.9
+    ],
+    [
+     3594,
+     -12.0
+    ],
+    [
+     3600,
+     -10.3
+    ],
+    [
+     3603.5,
+     -7.4
+    ],
+    [
+     3605.5,
+     -6.7
+    ]
+   ],
+   "height": 1.2,
+   "fence": false,
+   "colours": [
+    "#2b4fa0",
+    "#cf2f28",
+    "#f2c21d"
+   ],
+   "rows": 2,
+   "src": [
+    "pit1995"
+   ],
+   "conf": "V",
+   "note": "Pilas azules, rojas y amarillas que cruzan en diagonal delante del arranque del muro y acaban en un morro con lona blanca y roja, casi en la línea blanca. Medido por perspectiva sobre los cajones de la parrilla, con 5 m de error en s y 0,7 m en d."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     3549.0,
+     8.2
+    ],
+    [
+     3557.0,
+     8.0
+    ],
+    [
+     3565.0,
+     7.8
+    ],
+    [
+     3572.7,
+     7.8
+    ],
+    [
+     3580.4,
+     7.8
+    ],
+    [
+     3588.1,
+     7.8
+    ],
+    [
+     3595.8,
+     7.8
+    ],
+    [
+     3603.5,
+     7.8
+    ],
+    [
+     3611.2,
+     7.8
+    ],
+    [
+     3618.9,
+     7.8
+    ],
+    [
+     3626.6,
+     7.8
+    ],
+    [
+     3634.3,
+     7.8
+    ],
+    [
+     3642.0,
+     7.8
+    ],
+    [
+     3649.7,
+     7.8
+    ],
+    [
+     3657.4,
+     7.8
+    ],
+    [
+     3665.1,
+     7.8
+    ],
+    [
+     3672.8,
+     7.8
+    ],
+    [
+     3680.5,
+     7.8
+    ],
+    [
+     3688.2,
+     7.8
+    ],
+    [
+     3695.9,
+     7.8
+    ],
+    [
+     3703.6,
+     7.8
+    ],
+    [
+     3711.3,
+     7.8
+    ],
+    [
+     3719.0,
+     7.8
+    ],
+    [
+     3726.7,
+     7.8
+    ],
+    [
+     3734.4,
+     7.8
+    ],
+    [
+     3742.1,
+     7.8
+    ],
+    [
+     3749.8,
+     7.8
+    ],
+    [
+     3757.5,
+     7.8
+    ],
+    [
+     0.0,
+     7.8
+    ],
+    [
+     8.0,
+     7.8
+    ],
+    [
+     16.0,
+     7.8
+    ],
+    [
+     24.0,
+     7.8
+    ],
+    [
+     32.0,
+     7.8
+    ],
+    [
+     40.0,
+     7.8
+    ],
+    [
+     48.0,
+     7.8
+    ],
+    [
+     56.0,
+     7.8
+    ],
+    [
+     64.0,
+     7.8
+    ],
+    [
+     72.0,
+     7.8
+    ],
+    [
+     80.0,
+     7.8
+    ],
+    [
+     88.0,
+     7.67
+    ],
+    [
+     96.0,
+     7.53
+    ],
+    [
+     104.0,
+     7.4
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#24469b",
+    "#e9e8e4"
+   ],
+   "src": [
+    "pit1995",
+    "abc1990",
+    "start1994"
+   ],
+   "conf": "S",
+   "note": "Muro de boxes, bloques de 1 m con lona azul en las dos caras y postes de valla inclinados; plataformas de señalización por detrás."
+  },
+  {
+   "kind": "tyres",
+   "side": "R",
+   "sd": [
+    [
+     3546.0,
+     8.2
+    ],
+    [
+     3549.0,
+     8.2
+    ]
+   ],
+   "height": 1.2,
+   "fence": false,
+   "colours": [
+    "#2b4fa0"
+   ],
+   "rows": 2,
+   "src": [
+    "hairpin95"
+   ],
+   "conf": "V",
+   "note": "Pila azul en el morro del muro de boxes."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#1f2f7d",
+    "#b9b7ae"
+   ],
+   "src": [
+    "start1994",
+    "gp1995"
+   ],
+   "conf": "S",
+   "note": "Cierre exterior de la salida de boxes: bloques de hormigón con valla, que se acercan a la pista en diagonal, y lona azul desde s 150. Medido por perspectiva en la foto de la salida de 1994.",
+   "sd": [
+    [
+     112,
+     18.2
+    ],
+    [
+     120,
+     16
+    ],
+    [
+     128,
+     13.7
+    ],
+    [
+     134,
+     12.2
+    ],
+    [
+     140,
+     10.7
+    ],
+    [
+     147,
+     9.1
+    ],
+    [
+     154,
+     8.1
+    ],
+    [
+     165,
+     7.9
+    ],
+    [
+     180,
+     8.0
+    ],
+    [
+     200,
+     8.2
+    ]
+   ]
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "xy": [
+    [
+     -136.3,
+     206.7
+    ],
+    [
+     -140.2,
+     212.5
+    ],
+    [
+     -144.1,
+     218.3
+    ],
+    [
+     -146.0,
+     236.0
+    ],
+    [
+     -158.0,
+     256.0
+    ],
+    [
+     -168.0,
+     272.0
+    ],
+    [
+     -181.0,
+     281.0
+    ],
+    [
+     -215.0,
+     281.5
+    ],
+    [
+     -238.0,
+     284.0
+    ],
+    [
+     -251.0,
+     289.0
+    ],
+    [
+     -263.7,
+     290.1
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Fondo de la escapatoria de la chicane, por detrás de la grava y delante de los árboles protegidos. Posición con 3 m de error."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     357.0,
+     7.31
+    ],
+    [
+     364.9,
+     7.32
+    ],
+    [
+     372.8,
+     7.31
+    ],
+    [
+     380.6,
+     7.3
+    ],
+    [
+     388.5,
+     7.41
+    ],
+    [
+     396.4,
+     7.37
+    ],
+    [
+     404.2,
+     7.3
+    ],
+    [
+     412.1,
+     7.33
+    ],
+    [
+     420.0,
+     7.35
+    ],
+    [
+     427.8,
+     7.3
+    ],
+    [
+     435.7,
+     7.29
+    ],
+    [
+     443.5,
+     7.32
+    ],
+    [
+     451.3,
+     7.31
+    ],
+    [
+     459.1,
+     7.27
+    ],
+    [
+     467.0,
+     7.25
+    ],
+    [
+     474.8,
+     7.24
+    ],
+    [
+     482.6,
+     7.23
+    ],
+    [
+     490.4,
+     7.22
+    ],
+    [
+     498.3,
+     7.22
+    ],
+    [
+     506.1,
+     7.21
+    ],
+    [
+     513.9,
+     7.21
+    ],
+    [
+     521.7,
+     7.2
+    ],
+    [
+     529.6,
+     7.2
+    ],
+    [
+     537.4,
+     7.19
+    ],
+    [
+     545.2,
+     7.19
+    ],
+    [
+     553.0,
+     7.19
+    ],
+    [
+     560.9,
+     7.18
+    ],
+    [
+     568.7,
+     7.17
+    ],
+    [
+     576.5,
+     7.17
+    ],
+    [
+     584.3,
+     7.16
+    ],
+    [
+     592.2,
+     7.16
+    ],
+    [
+     600.0,
+     7.16
+    ],
+    [
+     607.5,
+     7.16
+    ],
+    [
+     614.9,
+     7.17
+    ],
+    [
+     622.4,
+     7.17
+    ],
+    [
+     629.8,
+     7.18
+    ],
+    [
+     637.3,
+     7.19
+    ],
+    [
+     644.8,
+     7.19
+    ],
+    [
+     652.2,
+     7.19
+    ],
+    [
+     659.7,
+     7.19
+    ],
+    [
+     667.2,
+     7.19
+    ],
+    [
+     674.6,
+     7.19
+    ],
+    [
+     682.1,
+     7.2
+    ],
+    [
+     689.5,
+     7.19
+    ],
+    [
+     697.0,
+     7.09
+    ],
+    [
+     703.5,
+     7.36
+    ],
+    [
+     710.0,
+     7.74
+    ],
+    [
+     717.0,
+     7.45
+    ],
+    [
+     724.0,
+     7.29
+    ],
+    [
+     731.9,
+     7.36
+    ],
+    [
+     739.8,
+     7.37
+    ],
+    [
+     747.6,
+     7.36
+    ],
+    [
+     755.5,
+     7.35
+    ],
+    [
+     763.4,
+     7.34
+    ],
+    [
+     771.2,
+     7.33
+    ],
+    [
+     779.1,
+     7.32
+    ],
+    [
+     787.0,
+     7.32
+    ],
+    [
+     794.9,
+     7.33
+    ],
+    [
+     802.8,
+     7.41
+    ],
+    [
+     810.6,
+     7.54
+    ],
+    [
+     818.5,
+     7.66
+    ],
+    [
+     826.4,
+     7.78
+    ],
+    [
+     834.2,
+     7.9
+    ],
+    [
+     842.1,
+     8.02
+    ],
+    [
+     850.0,
+     8.19
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "coakerb",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Wakefield Road, interior de la curva 4 y East Terrace. Bloques delante del bordillo."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "xy": [
+    [
+     -619.2,
+     437.2
+    ],
+    [
+     -621.3,
+     477.2
+    ],
+    [
+     -635.3,
+     476.4
+    ],
+    [
+     -646.5,
+     461.3
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "coakerb",
+    "gp1995"
+   ],
+   "conf": "NV",
+   "note": "Escapatoria recta por East Terrace en la curva 5. La calle existe; la longitud y el cierre son estimados."
+  },
+  {
+   "kind": "tyres",
+   "side": "R",
+   "xy": [
+    [
+     -621.9,
+     475.9
+    ],
+    [
+     -634.6,
+     475.2
+    ]
+   ],
+   "height": 1.1,
+   "fence": false,
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "rows": 2,
+   "src": [
+    "none"
+   ],
+   "conf": "NV",
+   "note": "Neumáticos al fondo de la escapatoria, estimados."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     879.0,
+     8.2
+    ],
+    [
+     886.8,
+     8.01
+    ],
+    [
+     894.5,
+     7.87
+    ],
+    [
+     902.3,
+     7.74
+    ],
+    [
+     910.1,
+     7.58
+    ],
+    [
+     917.8,
+     7.44
+    ],
+    [
+     925.6,
+     7.34
+    ],
+    [
+     933.4,
+     7.26
+    ],
+    [
+     941.2,
+     7.21
+    ],
+    [
+     948.9,
+     7.2
+    ],
+    [
+     956.7,
+     7.2
+    ],
+    [
+     964.5,
+     7.2
+    ],
+    [
+     972.2,
+     7.2
+    ],
+    [
+     980.0,
+     7.2
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "coakerb"
+   ],
+   "conf": "V",
+   "note": "Flinders Street."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     980.0,
+     7.2
+    ],
+    [
+     987.0,
+     7.4
+    ],
+    [
+     994.0,
+     7.59
+    ],
+    [
+     999.0,
+     8.01
+    ],
+    [
+     1004.0,
+     8.38
+    ],
+    [
+     1008.5,
+     8.52
+    ],
+    [
+     1013.0,
+     8.71
+    ],
+    [
+     1017.5,
+     8.52
+    ],
+    [
+     1022.0,
+     8.41
+    ],
+    [
+     1027.0,
+     8.01
+    ],
+    [
+     1032.0,
+     7.56
+    ],
+    [
+     1038.0,
+     7.47
+    ],
+    [
+     1044.0,
+     7.36
+    ],
+    [
+     1050.0,
+     7.25
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#eeece6"
+   ],
+   "src": [
+    "f1i",
+    "racefans"
+   ],
+   "conf": "S",
+   "note": "Muro blanco del interior de la curva 6, con valla de malla y árbol grande detrás. Queda a unos 2,5 m del borde interior del piano."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     1050.0,
+     7.25
+    ],
+    [
+     1058.0,
+     7.28
+    ],
+    [
+     1065.9,
+     7.3
+    ],
+    [
+     1073.9,
+     7.3
+    ],
+    [
+     1081.9,
+     7.3
+    ],
+    [
+     1089.9,
+     7.3
+    ],
+    [
+     1097.8,
+     7.3
+    ],
+    [
+     1105.8,
+     7.3
+    ],
+    [
+     1113.8,
+     7.3
+    ],
+    [
+     1121.8,
+     7.31
+    ],
+    [
+     1129.7,
+     7.3
+    ],
+    [
+     1137.7,
+     7.26
+    ],
+    [
+     1145.7,
+     7.2
+    ],
+    [
+     1153.6,
+     7.14
+    ],
+    [
+     1161.6,
+     7.09
+    ],
+    [
+     1169.6,
+     7.03
+    ],
+    [
+     1177.6,
+     6.97
+    ],
+    [
+     1185.5,
+     6.91
+    ],
+    [
+     1193.5,
+     6.85
+    ],
+    [
+     1201.5,
+     6.78
+    ],
+    [
+     1209.5,
+     6.71
+    ],
+    [
+     1217.4,
+     6.66
+    ],
+    [
+     1225.4,
+     6.65
+    ],
+    [
+     1233.4,
+     6.65
+    ],
+    [
+     1241.4,
+     6.65
+    ],
+    [
+     1249.3,
+     6.67
+    ],
+    [
+     1257.3,
+     6.7
+    ],
+    [
+     1265.3,
+     6.77
+    ],
+    [
+     1273.2,
+     6.86
+    ],
+    [
+     1281.2,
+     6.83
+    ],
+    [
+     1289.2,
+     6.85
+    ],
+    [
+     1297.2,
+     6.91
+    ],
+    [
+     1305.1,
+     6.94
+    ],
+    [
+     1313.1,
+     6.97
+    ],
+    [
+     1321.1,
+     7.0
+    ],
+    [
+     1329.1,
+     7.01
+    ],
+    [
+     1337.0,
+     7.0
+    ],
+    [
+     1345.0,
+     6.96
+    ],
+    [
+     1352.7,
+     6.99
+    ],
+    [
+     1360.3,
+     6.97
+    ],
+    [
+     1368.0,
+     6.77
+    ],
+    [
+     1375.7,
+     6.81
+    ],
+    [
+     1383.3,
+     6.77
+    ],
+    [
+     1391.0,
+     6.65
+    ],
+    [
+     1398.7,
+     6.66
+    ],
+    [
+     1406.3,
+     6.61
+    ],
+    [
+     1414.0,
+     6.55
+    ],
+    [
+     1421.7,
+     6.53
+    ],
+    [
+     1429.3,
+     6.53
+    ],
+    [
+     1437.0,
+     6.52
+    ],
+    [
+     1444.7,
+     6.51
+    ],
+    [
+     1452.3,
+     6.51
+    ],
+    [
+     1460.0,
+     6.52
+    ],
+    [
+     1468.0,
+     6.74
+    ],
+    [
+     1476.0,
+     6.94
+    ],
+    [
+     1481.0,
+     7.26
+    ],
+    [
+     1486.0,
+     7.57
+    ],
+    [
+     1491.5,
+     7.28
+    ],
+    [
+     1497.0,
+     7.04
+    ],
+    [
+     1503.5,
+     6.94
+    ],
+    [
+     1510.0,
+     6.81
+    ],
+    [
+     1517.9,
+     6.87
+    ],
+    [
+     1525.8,
+     6.92
+    ],
+    [
+     1533.8,
+     6.96
+    ],
+    [
+     1541.7,
+     7.0
+    ],
+    [
+     1549.6,
+     7.04
+    ],
+    [
+     1557.5,
+     7.08
+    ],
+    [
+     1565.4,
+     7.13
+    ],
+    [
+     1573.3,
+     7.17
+    ],
+    [
+     1581.2,
+     7.21
+    ],
+    [
+     1589.2,
+     7.25
+    ],
+    [
+     1597.1,
+     7.28
+    ],
+    [
+     1605.0,
+     7.32
+    ],
+    [
+     1612.9,
+     7.37
+    ],
+    [
+     1620.8,
+     7.41
+    ],
+    [
+     1628.8,
+     7.45
+    ],
+    [
+     1636.7,
+     7.5
+    ],
+    [
+     1644.6,
+     7.54
+    ],
+    [
+     1652.5,
+     7.58
+    ],
+    [
+     1660.4,
+     7.59
+    ],
+    [
+     1668.3,
+     7.6
+    ],
+    [
+     1676.2,
+     7.6
+    ],
+    [
+     1684.2,
+     7.6
+    ],
+    [
+     1692.1,
+     7.59
+    ],
+    [
+     1700.0,
+     7.59
+    ],
+    [
+     1707.9,
+     7.6
+    ],
+    [
+     1715.8,
+     7.62
+    ],
+    [
+     1723.7,
+     7.63
+    ],
+    [
+     1731.6,
+     7.64
+    ],
+    [
+     1739.5,
+     7.65
+    ],
+    [
+     1747.4,
+     7.66
+    ],
+    [
+     1755.3,
+     7.67
+    ],
+    [
+     1763.2,
+     7.68
+    ],
+    [
+     1771.1,
+     7.71
+    ],
+    [
+     1778.9,
+     7.72
+    ],
+    [
+     1786.8,
+     7.72
+    ],
+    [
+     1794.7,
+     7.73
+    ],
+    [
+     1802.6,
+     7.74
+    ],
+    [
+     1810.5,
+     7.75
+    ],
+    [
+     1818.4,
+     7.73
+    ],
+    [
+     1826.3,
+     7.71
+    ],
+    [
+     1834.2,
+     7.72
+    ],
+    [
+     1842.1,
+     7.71
+    ],
+    [
+     1850.0,
+     7.76
+    ],
+    [
+     1857.9,
+     7.73
+    ],
+    [
+     1865.9,
+     7.73
+    ],
+    [
+     1873.8,
+     7.68
+    ],
+    [
+     1881.8,
+     7.58
+    ],
+    [
+     1889.7,
+     7.4
+    ],
+    [
+     1897.7,
+     7.26
+    ],
+    [
+     1905.6,
+     7.15
+    ],
+    [
+     1913.6,
+     7.13
+    ],
+    [
+     1921.5,
+     7.15
+    ],
+    [
+     1929.4,
+     7.19
+    ],
+    [
+     1937.4,
+     7.24
+    ],
+    [
+     1945.3,
+     7.29
+    ],
+    [
+     1953.3,
+     7.33
+    ],
+    [
+     1961.2,
+     7.37
+    ],
+    [
+     1969.2,
+     7.41
+    ],
+    [
+     1977.1,
+     7.46
+    ],
+    [
+     1985.0,
+     7.49
+    ],
+    [
+     1993.0,
+     7.51
+    ],
+    [
+     2000.9,
+     7.51
+    ],
+    [
+     2008.9,
+     7.51
+    ],
+    [
+     2016.8,
+     7.51
+    ],
+    [
+     2024.8,
+     7.51
+    ],
+    [
+     2032.7,
+     7.51
+    ],
+    [
+     2040.7,
+     7.51
+    ],
+    [
+     2048.6,
+     7.5
+    ],
+    [
+     2056.5,
+     7.5
+    ],
+    [
+     2064.5,
+     7.5
+    ],
+    [
+     2072.4,
+     7.5
+    ],
+    [
+     2080.4,
+     7.5
+    ],
+    [
+     2088.3,
+     7.49
+    ],
+    [
+     2096.3,
+     7.49
+    ],
+    [
+     2104.2,
+     7.49
+    ],
+    [
+     2112.1,
+     7.49
+    ],
+    [
+     2120.1,
+     7.49
+    ],
+    [
+     2128.0,
+     7.48
+    ],
+    [
+     2136.0,
+     7.48
+    ],
+    [
+     2143.9,
+     7.48
+    ],
+    [
+     2151.9,
+     7.48
+    ],
+    [
+     2159.8,
+     7.48
+    ],
+    [
+     2167.8,
+     7.48
+    ],
+    [
+     2175.7,
+     7.47
+    ],
+    [
+     2183.6,
+     7.47
+    ],
+    [
+     2191.6,
+     7.47
+    ],
+    [
+     2199.5,
+     7.47
+    ],
+    [
+     2207.5,
+     7.47
+    ],
+    [
+     2215.4,
+     7.46
+    ],
+    [
+     2223.4,
+     7.46
+    ],
+    [
+     2231.3,
+     7.46
+    ],
+    [
+     2239.3,
+     7.46
+    ],
+    [
+     2247.2,
+     7.46
+    ],
+    [
+     2255.1,
+     7.45
+    ],
+    [
+     2263.1,
+     7.45
+    ],
+    [
+     2271.0,
+     7.45
+    ],
+    [
+     2279.0,
+     7.45
+    ],
+    [
+     2286.9,
+     7.45
+    ],
+    [
+     2294.9,
+     7.45
+    ],
+    [
+     2302.8,
+     7.44
+    ],
+    [
+     2310.7,
+     7.44
+    ],
+    [
+     2318.7,
+     7.44
+    ],
+    [
+     2326.6,
+     7.44
+    ],
+    [
+     2334.6,
+     7.44
+    ],
+    [
+     2342.5,
+     7.44
+    ],
+    [
+     2350.5,
+     7.44
+    ],
+    [
+     2358.4,
+     7.43
+    ],
+    [
+     2366.4,
+     7.43
+    ],
+    [
+     2374.3,
+     7.43
+    ],
+    [
+     2382.2,
+     7.42
+    ],
+    [
+     2390.2,
+     7.42
+    ],
+    [
+     2398.1,
+     7.42
+    ],
+    [
+     2406.1,
+     7.42
+    ],
+    [
+     2414.0,
+     7.42
+    ],
+    [
+     2422.0,
+     7.42
+    ],
+    [
+     2429.9,
+     7.41
+    ],
+    [
+     2437.9,
+     7.41
+    ],
+    [
+     2445.8,
+     7.41
+    ],
+    [
+     2453.7,
+     7.41
+    ],
+    [
+     2461.7,
+     7.41
+    ],
+    [
+     2469.6,
+     7.4
+    ],
+    [
+     2477.6,
+     7.4
+    ],
+    [
+     2485.5,
+     7.4
+    ],
+    [
+     2493.5,
+     7.4
+    ],
+    [
+     2501.4,
+     7.4
+    ],
+    [
+     2509.3,
+     7.39
+    ],
+    [
+     2517.3,
+     7.39
+    ],
+    [
+     2525.2,
+     7.39
+    ],
+    [
+     2533.2,
+     7.39
+    ],
+    [
+     2541.1,
+     7.39
+    ],
+    [
+     2549.1,
+     7.39
+    ],
+    [
+     2557.0,
+     7.38
+    ],
+    [
+     2565.0,
+     7.38
+    ],
+    [
+     2572.9,
+     7.38
+    ],
+    [
+     2580.8,
+     7.38
+    ],
+    [
+     2588.8,
+     7.38
+    ],
+    [
+     2596.7,
+     7.37
+    ],
+    [
+     2604.7,
+     7.37
+    ],
+    [
+     2612.6,
+     7.37
+    ],
+    [
+     2620.6,
+     7.37
+    ],
+    [
+     2628.5,
+     7.37
+    ],
+    [
+     2636.4,
+     7.36
+    ],
+    [
+     2644.4,
+     7.36
+    ],
+    [
+     2652.3,
+     7.36
+    ],
+    [
+     2660.3,
+     7.36
+    ],
+    [
+     2668.2,
+     7.37
+    ],
+    [
+     2676.2,
+     7.37
+    ],
+    [
+     2684.1,
+     7.36
+    ],
+    [
+     2692.1,
+     7.35
+    ],
+    [
+     2700.0,
+     7.35
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae"
+   ],
+   "src": [
+    "msm1990",
+    "coakerb"
+   ],
+   "conf": "V",
+   "note": "Hutt Street, East Terrace norte, Rundle Road y recta Brabham por el lado de los parques. Hormigón visto y valla."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "xy": [
+    [
+     135.6,
+     365.4
+    ],
+    [
+     140.9,
+     360.3
+    ],
+    [
+     146.2,
+     355.1
+    ],
+    [
+     151.4,
+     350.0
+    ],
+    [
+     154.0,
+     341.5
+    ],
+    [
+     157.0,
+     337.0
+    ],
+    [
+     158.5,
+     332.5
+    ],
+    [
+     155.0,
+     329.5
+    ],
+    [
+     151.2,
+     326.7
+    ],
+    [
+     143.6,
+     327.0
+    ],
+    [
+     136.1,
+     327.3
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#1f2f7d"
+   ],
+   "src": [
+    "msm1994",
+    "gp1994"
+   ],
+   "conf": "S",
+   "note": "Interior de la horquilla. Lona azul oscuro sobre bloques detrás de una franja de césped de 5 a 8 m, con árboles grandes detrás."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "sd": [
+    [
+     2805.0,
+     6.76
+    ],
+    [
+     2812.5,
+     6.76
+    ],
+    [
+     2820.1,
+     6.78
+    ],
+    [
+     2827.6,
+     6.8
+    ],
+    [
+     2835.2,
+     6.83
+    ],
+    [
+     2842.7,
+     6.88
+    ],
+    [
+     2850.3,
+     6.93
+    ],
+    [
+     2857.8,
+     6.97
+    ],
+    [
+     2865.4,
+     7.01
+    ],
+    [
+     2872.9,
+     7.07
+    ],
+    [
+     2880.5,
+     7.19
+    ],
+    [
+     2888.0,
+     7.14
+    ],
+    [
+     2893.0,
+     7.63
+    ],
+    [
+     2898.0,
+     8.23
+    ],
+    [
+     2903.7,
+     7.87
+    ],
+    [
+     2909.3,
+     7.65
+    ],
+    [
+     2915.0,
+     7.48
+    ],
+    [
+     2922.5,
+     7.53
+    ],
+    [
+     2930.0,
+     7.53
+    ],
+    [
+     2937.5,
+     7.58
+    ],
+    [
+     2945.0,
+     7.64
+    ],
+    [
+     2952.5,
+     7.7
+    ],
+    [
+     2960.0,
+     7.74
+    ],
+    [
+     2967.5,
+     7.78
+    ],
+    [
+     2975.0,
+     7.82
+    ],
+    [
+     2982.5,
+     7.88
+    ],
+    [
+     2990.0,
+     7.98
+    ],
+    [
+     2997.8,
+     8.23
+    ],
+    [
+     3005.6,
+     8.3
+    ],
+    [
+     3013.3,
+     8.25
+    ],
+    [
+     3021.1,
+     8.18
+    ],
+    [
+     3028.9,
+     8.24
+    ],
+    [
+     3036.7,
+     8.32
+    ],
+    [
+     3044.4,
+     8.38
+    ],
+    [
+     3052.2,
+     8.43
+    ],
+    [
+     3060.0,
+     8.49
+    ],
+    [
+     3067.8,
+     8.55
+    ],
+    [
+     3075.6,
+     8.61
+    ],
+    [
+     3083.3,
+     8.67
+    ],
+    [
+     3091.1,
+     8.72
+    ],
+    [
+     3098.9,
+     8.78
+    ],
+    [
+     3106.7,
+     8.85
+    ],
+    [
+     3114.4,
+     8.91
+    ],
+    [
+     3122.2,
+     8.98
+    ],
+    [
+     3130.0,
+     9.05
+    ],
+    [
+     3137.8,
+     9.12
+    ],
+    [
+     3145.6,
+     9.14
+    ],
+    [
+     3153.3,
+     9.21
+    ],
+    [
+     3161.1,
+     9.24
+    ],
+    [
+     3168.9,
+     9.28
+    ],
+    [
+     3176.7,
+     9.33
+    ],
+    [
+     3184.4,
+     9.39
+    ],
+    [
+     3192.2,
+     9.44
+    ],
+    [
+     3200.0,
+     9.5
+    ],
+    [
+     3207.6,
+     9.56
+    ],
+    [
+     3215.3,
+     9.62
+    ],
+    [
+     3222.9,
+     9.68
+    ],
+    [
+     3230.6,
+     9.74
+    ],
+    [
+     3238.2,
+     9.79
+    ],
+    [
+     3245.9,
+     9.85
+    ],
+    [
+     3253.5,
+     9.92
+    ],
+    [
+     3261.2,
+     9.98
+    ],
+    [
+     3268.8,
+     10.03
+    ],
+    [
+     3276.5,
+     10.09
+    ],
+    [
+     3284.1,
+     10.15
+    ],
+    [
+     3291.8,
+     10.21
+    ],
+    [
+     3299.4,
+     10.24
+    ],
+    [
+     3307.1,
+     10.26
+    ],
+    [
+     3314.7,
+     10.3
+    ],
+    [
+     3322.4,
+     10.41
+    ],
+    [
+     3330.0,
+     10.46
+    ],
+    [
+     3337.1,
+     10.53
+    ],
+    [
+     3344.3,
+     10.57
+    ],
+    [
+     3351.4,
+     10.7
+    ],
+    [
+     3358.6,
+     10.78
+    ],
+    [
+     3365.7,
+     10.8
+    ],
+    [
+     3372.9,
+     10.91
+    ],
+    [
+     3380.0,
+     10.98
+    ],
+    [
+     3386.7,
+     11.48
+    ],
+    [
+     3393.3,
+     11.99
+    ],
+    [
+     3400.0,
+     12.51
+    ],
+    [
+     3406.2,
+     12.82
+    ],
+    [
+     3412.5,
+     13.15
+    ],
+    [
+     3418.8,
+     13.48
+    ],
+    [
+     3425.0,
+     13.81
+    ],
+    [
+     3431.5,
+     13.94
+    ],
+    [
+     3438.0,
+     14.07
+    ]
+   ],
+   "height": 1.0,
+   "fence": true,
+   "colours": [
+    "#b9b7ae",
+    "#24469b"
+   ],
+   "src": [
+    "hairpin95",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Regreso por Wakefield Road y Victoria Park hasta la entrada de boxes. En 1995 las curvas 15 y 16 llevan lona azul y blanca por la derecha, tras una franja de césped; antes de s 3240 la distancia es estimada."
+  },
+  {
+   "kind": "concrete",
+   "side": "R",
+   "xy": [
+    [
+     139.9,
+     -96.8
+    ],
+    [
+     137.0,
+     -104.0
+    ],
+    [
+     131.0,
+     -104.0
+    ]
+   ],
+   "height": 1.0,
+   "fence": false,
+   "colours": [
+    "#24469b"
+   ],
+   "src": [
+    "hairpin95"
+   ],
+   "conf": "V",
+   "note": "Final del cierre del paddock, girado hacia la torre de invitados. Deja libre la entrada de boxes."
+  },
+  {
+   "kind": "building",
+   "side": "R",
+   "xy": [
+    [
+     122.0,
+     -114.8
+    ],
+    [
+     63.3,
+     -37.5
+    ],
+    [
+     12.6,
+     29.4
+    ],
+    [
+     10.7,
+     30.5
+    ],
+    [
+     2.3,
+     41.7
+    ],
+    [
+     -5.5,
+     54.9
+    ],
+    [
+     -23.6,
+     83.8
+    ],
+    [
+     -22.0,
+     87.5
+    ],
+    [
+     -58.2,
+     127.9
+    ],
+    [
+     -91.2,
+     163.1
+    ]
+   ],
+   "height": 4.4,
+   "fence": false,
+   "colours": [
+    "#f1f0ea"
+   ],
+   "src": [
+    "hairpin95",
+    "gp1995",
+    "abc1990"
+   ],
+   "conf": "V",
+   "note": "Fachada de garajes y torre de dirección: cierra la calle de boxes por la derecha. Sigue por el frente del segundo edificio blanco hasta la salida."
+  },
+  {
+   "kind": "tyres",
+   "side": "L",
+   "sd": [
+    [
+     1838.0,
+     -7.68
+    ],
+    [
+     1844.0,
+     -9.27
+    ],
+    [
+     1850.0,
+     -10.84
+    ],
+    [
+     1856.0,
+     -12.46
+    ],
+    [
+     1862.3,
+     -11.59
+    ],
+    [
+     1868.7,
+     -10.71
+    ],
+    [
+     1875.0,
+     -9.76
+    ],
+    [
+     1881.7,
+     -8.86
+    ],
+    [
+     1888.3,
+     -8.02
+    ],
+    [
+     1895.0,
+     -7.13
+    ],
+    [
+     1902.0,
+     -6.85
+    ],
+    [
+     1909.0,
+     -6.62
+    ]
+   ],
+   "height": 1.2,
+   "fence": false,
+   "colours": [
+    "#f2c21d",
+    "#cf2f28",
+    "#2b4fa0"
+   ],
+   "rows": 2,
+   "src": [
+    "msm1990",
+    "msm1995"
+   ],
+   "conf": "NV",
+   "note": "Barrera de neumáticos por fuera de Brewery Bend. En 1990 se fotografía una pila azul y blanca a la salida, y las crónicas de 1995 sitúan ahí la que golpeó Hakkinen. Extremos y colores de 1994 estimados."
+  }
+ ],
+ "kerbs": [
+  {
+   "side": "R",
+   "from": 206.4,
+   "to": 236.4,
+   "width": 1.2,
+   "kind": "flat",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 1,
+   "src": [
+    "senna"
+   ],
+   "conf": "V",
+   "note": "Antes de la primera curva, por fuera. La foto de Commons lo muestra en azul y blanco; en 1994 y 1995 todos los pianos fotografiados son rojos, amarillos y azules."
+  },
+  {
+   "side": "L",
+   "from": 243.4,
+   "to": 264.5,
+   "width": 1.1,
+   "kind": "flat",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 1,
+   "src": [
+    "senna"
+   ],
+   "conf": "V",
+   "note": "Vértice de la primera curva de la chicane; mismo cambio de colores."
+  },
+  {
+   "side": "R",
+   "from": 266.5,
+   "to": 303.6,
+   "width": 1.2,
+   "kind": "flat",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 2,
+   "src": [
+    "senna",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Interior de la segunda curva, delante de la trampa de grava; dientes cortos en la foto."
+  },
+  {
+   "side": "L",
+   "from": 379.6,
+   "to": 403.6,
+   "width": 1.0,
+   "kind": "flat",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 3,
+   "src": [
+    "none"
+   ],
+   "conf": "NV",
+   "note": "Piano interior supuesto por analogía con las curvas fotografiadas; extensión estimada."
+  },
+  {
+   "side": "R",
+   "from": 698.0,
+   "to": 722.0,
+   "width": 1.0,
+   "kind": "raised",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 4,
+   "src": [
+    "none"
+   ],
+   "conf": "NV",
+   "note": "Piano interior supuesto por analogía. La foto de 1995 que lo sostenía es de la curva 10."
+  },
+  {
+   "side": "L",
+   "from": 855.0,
+   "to": 875.0,
+   "width": 1.0,
+   "kind": "raised",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 5,
+   "src": [
+    "none"
+   ],
+   "conf": "NV",
+   "note": "Piano interior supuesto por analogía con las curvas fotografiadas; extensión estimada."
+  },
+  {
+   "side": "R",
+   "from": 1000.0,
+   "to": 1026.0,
+   "width": 0.9,
+   "kind": "raised",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 6,
+   "src": [
+    "f1i",
+    "racefans"
+   ],
+   "conf": "S",
+   "note": "Curva del contacto Hill-Schumacher, 13-11-1994. Bloques rojo, amarillo y azul, muro blanco a 2-3 m por detrás del vértice. Extremos con un error de unos 3 m."
+  },
+  {
+   "side": "R",
+   "from": 1475.0,
+   "to": 1497.0,
+   "width": 1.0,
+   "kind": "raised",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 9,
+   "src": [
+    "msm1985",
+    "stag87",
+    "stag88"
+   ],
+   "conf": "V",
+   "note": "En 1985 es verde y blanco; en 1987 y 1988, azul y blanco (stag87, stag88). Colores de 1994 por analogía."
+  },
+  {
+   "side": "R",
+   "from": 2737.0,
+   "to": 2769.0,
+   "width": 1.1,
+   "kind": "raised",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 11,
+   "src": [
+    "msm1994"
+   ],
+   "conf": "S",
+   "note": "Borde interior rojo, amarillo y azul con césped detrás; en la entrada continúa en amarillo hacia Dequetteville Terrace. Extremos con un error de unos 4 m."
+  },
+  {
+   "side": "L",
+   "from": 2994.8,
+   "to": 3021.1,
+   "width": 1.0,
+   "kind": "flat",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 13,
+   "src": [
+    "none"
+   ],
+   "conf": "NV",
+   "note": "Piano interior supuesto por analogía con las curvas fotografiadas; extensión estimada."
+  },
+  {
+   "side": "L",
+   "from": 3125.1,
+   "to": 3151.1,
+   "width": 1.0,
+   "kind": "flat",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 14,
+   "src": [
+    "none"
+   ],
+   "conf": "NV",
+   "note": "Piano interior supuesto por analogía con las curvas fotografiadas; extensión estimada."
+  },
+  {
+   "side": "R",
+   "from": 3335.0,
+   "to": 3388.0,
+   "width": 1.0,
+   "kind": "flat",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 15,
+   "src": [
+    "hairpin95"
+   ],
+   "conf": "V",
+   "note": "Piano interior de la curva 15, con césped detrás. El final se ve en la foto de 1995 hacia s 3388; el arranque es estimado."
+  },
+  {
+   "side": "R",
+   "from": 3446.0,
+   "to": 3531.0,
+   "width": 1.0,
+   "kind": "flat",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 16,
+   "src": [
+    "hairpin95"
+   ],
+   "conf": "V",
+   "note": "Bloques rojos, amarillos y azules en todo el interior de la horquilla, prolongados por la entrada junto a la isleta azul. Extremos con un error de unos 6 m."
+  },
+  {
+   "side": "R",
+   "from": 1828.0,
+   "to": 1862.0,
+   "width": 1.5,
+   "kind": "raised",
+   "colours": [
+    "#f2b632",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.8,
+   "turn": 10,
+   "src": [
+    "msm1995"
+   ],
+   "conf": "V",
+   "note": "Piano interior ancho de Brewery Bend, bandas amarilla, roja y azul, foto de 1995. Estación y longitud estimadas."
+  },
+  {
+   "side": "L",
+   "from": 3388.0,
+   "to": 3476.0,
+   "width": 0.6,
+   "kind": "flat",
+   "colours": [
+    "#e9e4da",
+    "#c8252c",
+    "#2b4fa0"
+   ],
+   "stripe": 1.0,
+   "turn": 16,
+   "src": [
+    "hairpin95"
+   ],
+   "conf": "V",
+   "note": "Piano exterior bajo y estrecho, de bloques cortos claros, rojos y azules, en la frenada de la horquilla de boxes, entre el asfalto y la grava. Foto de 1995; extremos con unos 10 m de error."
+  }
+ ],
+ "surfaces": [
+  {
+   "kind": "grass",
+   "colour": "#7f8f48",
+   "src": [
+    "start1994",
+    "pit1995",
+    "tv1995"
+   ],
+   "conf": "S",
+   "note": "Verja verde de la recta, entre un arcén de asfalto de 1,2 m y el muro.",
+   "sd": [
+    [
+     3608.0,
+     -6.6
+    ],
+    [
+     3620.0,
+     -6.6
+    ],
+    [
+     3632.0,
+     -6.6
+    ],
+    [
+     3644.0,
+     -6.6
+    ],
+    [
+     3656.0,
+     -6.6
+    ],
+    [
+     3668.0,
+     -6.6
+    ],
+    [
+     3680.0,
+     -6.6
+    ],
+    [
+     3692.0,
+     -6.6
+    ],
+    [
+     3704.0,
+     -6.6
+    ],
+    [
+     3716.0,
+     -6.6
+    ],
+    [
+     3728.0,
+     -6.6
+    ],
+    [
+     3740.0,
+     -6.6
+    ],
+    [
+     3752.0,
+     -6.6
+    ],
+    [
+     3764.0,
+     -6.6
+    ],
+    [
+     2.8,
+     -6.6
+    ],
+    [
+     14.8,
+     -6.6
+    ],
+    [
+     26.8,
+     -6.6
+    ],
+    [
+     38.8,
+     -6.6
+    ],
+    [
+     50.8,
+     -6.6
+    ],
+    [
+     62.8,
+     -6.6
+    ],
+    [
+     74.8,
+     -6.6
+    ],
+    [
+     86.8,
+     -6.6
+    ],
+    [
+     98.8,
+     -6.6
+    ],
+    [
+     110.8,
+     -6.6
+    ],
+    [
+     122.8,
+     -6.6
+    ],
+    [
+     134.8,
+     -6.6
+    ],
+    [
+     146.8,
+     -6.6
+    ],
+    [
+     158.8,
+     -6.6
+    ],
+    [
+     170.8,
+     -6.6
+    ],
+    [
+     182.8,
+     -6.6
+    ],
+    [
+     194.8,
+     -6.6
+    ],
+    [
+     194.8,
+     -9.4
+    ],
+    [
+     182.8,
+     -9.4
+    ],
+    [
+     170.8,
+     -9.4
+    ],
+    [
+     158.8,
+     -9.4
+    ],
+    [
+     146.8,
+     -9.4
+    ],
+    [
+     134.8,
+     -9.4
+    ],
+    [
+     122.8,
+     -9.4
+    ],
+    [
+     110.8,
+     -9.4
+    ],
+    [
+     98.8,
+     -9.4
+    ],
+    [
+     86.8,
+     -9.4
+    ],
+    [
+     74.8,
+     -9.4
+    ],
+    [
+     62.8,
+     -9.4
+    ],
+    [
+     50.8,
+     -9.4
+    ],
+    [
+     38.8,
+     -9.4
+    ],
+    [
+     26.8,
+     -9.4
+    ],
+    [
+     14.8,
+     -9.4
+    ],
+    [
+     2.8,
+     -9.4
+    ],
+    [
+     3764.0,
+     -9.4
+    ],
+    [
+     3752.0,
+     -9.4
+    ],
+    [
+     3740.0,
+     -9.4
+    ],
+    [
+     3728.0,
+     -9.4
+    ],
+    [
+     3716.0,
+     -9.4
+    ],
+    [
+     3704.0,
+     -9.4
+    ],
+    [
+     3692.0,
+     -9.4
+    ],
+    [
+     3680.0,
+     -9.4
+    ],
+    [
+     3668.0,
+     -9.4
+    ],
+    [
+     3656.0,
+     -9.4
+    ],
+    [
+     3644.0,
+     -9.4
+    ],
+    [
+     3632.0,
+     -9.4
+    ],
+    [
+     3620.0,
+     -9.4
+    ],
+    [
+     3608.0,
+     -9.4
+    ]
+   ]
+  },
+  {
+   "kind": "grass",
+   "colour": "#7f8f48",
+   "src": [
+    "pit1995"
+   ],
+   "conf": "V",
+   "note": "Césped delante de las pilas de colores.",
+   "sd": [
+    [
+     3552,
+     -7.6
+    ],
+    [
+     3565,
+     -7.6
+    ],
+    [
+     3580,
+     -7.6
+    ],
+    [
+     3594,
+     -7.6
+    ],
+    [
+     3602,
+     -7.5
+    ],
+    [
+     3598,
+     -9.8
+    ],
+    [
+     3593,
+     -11.6
+    ],
+    [
+     3588,
+     -12.6
+    ],
+    [
+     3575,
+     -12.8
+    ],
+    [
+     3562,
+     -13.2
+    ],
+    [
+     3552,
+     -14.0
+    ]
+   ]
+  },
+  {
+   "kind": "gravel",
+   "colour": "#d9c79a",
+   "xy": [
+    [
+     132.9,
+     33.6
+    ],
+    [
+     138.1,
+     27.0
+    ],
+    [
+     142.5,
+     19.9
+    ],
+    [
+     146.3,
+     12.8
+    ],
+    [
+     149.7,
+     5.3
+    ],
+    [
+     152.7,
+     -2.6
+    ],
+    [
+     154.6,
+     -10.5
+    ],
+    [
+     156.4,
+     -18.2
+    ],
+    [
+     157.6,
+     -26.3
+    ],
+    [
+     158.4,
+     -34.2
+    ],
+    [
+     159.0,
+     -42.2
+    ],
+    [
+     159.3,
+     -49.8
+    ],
+    [
+     159.6,
+     -57.5
+    ],
+    [
+     160.0,
+     -65.3
+    ],
+    [
+     160.4,
+     -73.1
+    ],
+    [
+     160.8,
+     -80.8
+    ],
+    [
+     161.3,
+     -88.5
+    ],
+    [
+     161.8,
+     -96.1
+    ],
+    [
+     162.5,
+     -103.9
+    ],
+    [
+     163.1,
+     -111.6
+    ],
+    [
+     163.8,
+     -119.3
+    ],
+    [
+     164.5,
+     -127.2
+    ],
+    [
+     165.3,
+     -134.4
+    ],
+    [
+     165.2,
+     -143.1
+    ],
+    [
+     161.3,
+     -153.0
+    ],
+    [
+     158.0,
+     -166.0
+    ],
+    [
+     140.0,
+     -170.0
+    ],
+    [
+     122.0,
+     -175.0
+    ],
+    [
+     114.0,
+     -189.0
+    ],
+    [
+     131.0,
+     -206.0
+    ],
+    [
+     161.0,
+     -206.0
+    ],
+    [
+     168.0,
+     -201.0
+    ],
+    [
+     171.0,
+     -180.0
+    ],
+    [
+     175.0,
+     -150.0
+    ],
+    [
+     174.7,
+     -96.3
+    ],
+    [
+     172.4,
+     -57.0
+    ],
+    [
+     169.4,
+     -25.7
+    ],
+    [
+     156.7,
+     0.3
+    ],
+    [
+     136.2,
+     36.5
+    ]
+   ],
+   "src": [
+    "hairpin95",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "S",
+   "note": "Trampa clara de las curvas 15 y 16, de 13 a 40 m de ancho. Contorno leído en 1995 y visible también en 1994."
+  },
+  {
+   "kind": "grass",
+   "colour": "#a59a5c",
+   "xy": [
+    [
+     163.9,
+     -135.9
+    ],
+    [
+     162.2,
+     -146.1
+    ],
+    [
+     156.0,
+     -155.2
+    ],
+    [
+     147.5,
+     -161.0
+    ],
+    [
+     137.0,
+     -163.5
+    ],
+    [
+     125.8,
+     -161.1
+    ],
+    [
+     117.6,
+     -154.6
+    ],
+    [
+     112.3,
+     -148.0
+    ],
+    [
+     107.6,
+     -141.7
+    ],
+    [
+     102.9,
+     -135.5
+    ],
+    [
+     98.5,
+     -138.8
+    ],
+    [
+     103.1,
+     -145.0
+    ],
+    [
+     107.7,
+     -151.1
+    ],
+    [
+     113.3,
+     -158.1
+    ],
+    [
+     119.6,
+     -164.2
+    ],
+    [
+     128.7,
+     -168.7
+    ],
+    [
+     139.1,
+     -169.9
+    ],
+    [
+     148.6,
+     -166.1
+    ],
+    [
+     155.8,
+     -160.2
+    ],
+    [
+     161.1,
+     -152.8
+    ],
+    [
+     164.6,
+     -144.1
+    ],
+    [
+     164.8,
+     -136.0
+    ]
+   ],
+   "src": [
+    "hairpin95"
+   ],
+   "conf": "V",
+   "note": "Lengua de césped entre el asfalto y la grava a la salida del vértice."
+  },
+  {
+   "kind": "gravel",
+   "colour": "#d9c79a",
+   "xy": [
+    [
+     -259.6,
+     287.0
+    ],
+    [
+     -241.1,
+     275.2
+    ],
+    [
+     -225.3,
+     266.3
+    ],
+    [
+     -222.0,
+     263.5
+    ],
+    [
+     -205.0,
+     262.0
+    ],
+    [
+     -188.0,
+     262.0
+    ],
+    [
+     -182.0,
+     266.0
+    ],
+    [
+     -181.0,
+     274.0
+    ],
+    [
+     -190.0,
+     278.0
+    ],
+    [
+     -215.0,
+     279.0
+    ],
+    [
+     -240.0,
+     281.0
+    ]
+   ],
+   "src": [
+    "gp1994",
+    "gp1995",
+    "gp1992"
+   ],
+   "conf": "V",
+   "note": "Trampa de la chicane, hacia el norte, unos 70 por 17 m."
+  },
+  {
+   "kind": "asphalt",
+   "colour": "#75706a",
+   "xy": [
+    [
+     -159.6,
+     236.7
+    ],
+    [
+     -164.9,
+     243.4
+    ],
+    [
+     -172.3,
+     250.1
+    ],
+    [
+     -182.3,
+     254.1
+    ],
+    [
+     -190.9,
+     254.6
+    ],
+    [
+     -198.4,
+     253.8
+    ],
+    [
+     -204.3,
+     253.4
+    ],
+    [
+     -209.4,
+     254.3
+    ],
+    [
+     -213.4,
+     256.5
+    ],
+    [
+     -217.8,
+     259.8
+    ],
+    [
+     -222.5,
+     263.4
+    ],
+    [
+     -205.0,
+     261.0
+    ],
+    [
+     -187.0,
+     261.0
+    ],
+    [
+     -176.0,
+     268.0
+    ],
+    [
+     -163.0,
+     251.0
+    ]
+   ],
+   "src": [
+    "gp1994",
+    "amc"
+   ],
+   "conf": "V",
+   "note": "Escapatoria asfaltada recta de la primera curva, entre el piano y la grava."
+  },
+  {
+   "kind": "concrete",
+   "colour": "#c9c8bd",
+   "xy": [
+    [
+     -176.2,
+     234.7
+    ],
+    [
+     -180.6,
+     238.7
+    ],
+    [
+     -185.7,
+     240.5
+    ],
+    [
+     -186.3,
+     236.3
+    ],
+    [
+     -182.7,
+     235.1
+    ],
+    [
+     -179.3,
+     231.9
+    ]
+   ],
+   "src": [
+    "amc",
+    "senna"
+   ],
+   "conf": "V",
+   "note": "Losa clara detrás del piano interior de la primera curva."
+  },
+  {
+   "kind": "paint",
+   "colour": "#f2c21d",
+   "sd": [
+    [
+     104,
+     6.2
+    ],
+    [
+     104,
+     9.9
+    ],
+    [
+     117,
+     10.2
+    ],
+    [
+     138,
+     6.2
+    ]
+   ],
+   "pattern": "chevron",
+   "colours": [
+    "#f2c21d",
+    "#c8252c",
+    "#2f56a8"
+   ],
+   "src": [
+    "start1994"
+   ],
+   "conf": "S",
+   "note": "Cuña de salida de boxes: borde y punta amarillos, galones estrechos amarillos, rojos y azules en los dos brazos y triángulo de asfalto sin pintar en el centro, abierto hacia el muro. Punta en s 138; la raya amarilla discontinua sigue hasta s 155, donde se une a la línea blanca. Medido en la foto de 1994."
+  },
+  {
+   "kind": "paint",
+   "colour": "#2453b0",
+   "xy": [
+    [
+     149.2,
+     -128.0
+    ],
+    [
+     148.6,
+     -138.0
+    ],
+    [
+     145.0,
+     -144.3
+    ],
+    [
+     139.5,
+     -147.6
+    ],
+    [
+     134.0,
+     -147.6
+    ],
+    [
+     129.0,
+     -144.8
+    ],
+    [
+     125.5,
+     -140.8
+    ],
+    [
+     129.5,
+     -137.5
+    ],
+    [
+     131.9,
+     -136.5
+    ],
+    [
+     135.4,
+     -136.3
+    ],
+    [
+     138.5,
+     -135.3
+    ],
+    [
+     141.2,
+     -133.8
+    ],
+    [
+     143.4,
+     -131.8
+    ],
+    [
+     146.2,
+     -128.2
+    ],
+    [
+     147.2,
+     -125.8
+    ],
+    [
+     147.9,
+     -120.9
+    ],
+    [
+     148.1,
+     -117.1
+    ],
+    [
+     148.6,
+     -116.0
+    ]
+   ],
+   "pattern": "solid",
+   "colours": [
+    "#2453b0",
+    "#f4f4f0"
+   ],
+   "src": [
+    "hairpin95"
+   ],
+   "conf": "V",
+   "note": "Isleta interior pintada de azul con rótulo blanco del patrocinador del título en 1995. No se guarda el rótulo. El color de 1994 no está confirmado."
+  },
+  {
+   "kind": "concrete",
+   "colour": "#d3cbb8",
+   "sd": [
+    [
+     1500,
+     -6.1
+    ],
+    [
+     1508,
+     -6.1
+    ],
+    [
+     1516,
+     -6.1
+    ],
+    [
+     1524,
+     -6.1
+    ],
+    [
+     1532,
+     -6.1
+    ],
+    [
+     1540,
+     -6.1
+    ],
+    [
+     1548,
+     -6.1
+    ],
+    [
+     1556,
+     -6.1
+    ],
+    [
+     1556,
+     -14.3
+    ],
+    [
+     1548,
+     -14.3
+    ],
+    [
+     1540,
+     -14.3
+    ],
+    [
+     1532,
+     -14.3
+    ],
+    [
+     1524,
+     -14.3
+    ],
+    [
+     1516,
+     -14.3
+    ],
+    [
+     1508,
+     -14.3
+    ],
+    [
+     1500,
+     -14.3
+    ]
+   ],
+   "src": [
+    "gp1994",
+    "gp1995",
+    "gp1993",
+    "gp1992",
+    "msm1995"
+   ],
+   "conf": "S",
+   "note": "Firme claro entre la línea blanca y el muro a la salida de la curva 9, visible en los fotogramas de los cuatro años y en la foto de 1995."
+  },
+  {
+   "kind": "paint",
+   "colour": "#2f56a8",
+   "pattern": "solid",
+   "colours": [
+    "#2f56a8",
+    "#f2c21d",
+    "#e9e7de"
+   ],
+   "src": [
+    "msm1995"
+   ],
+   "conf": "V",
+   "note": "Panel pintado en el suelo a la izquierda de Rundle Road, más allá del puente: azul con franjas crema y bandas amarillas y rojas en el lado de la pista. Estación con 15 m de error. Fotografiado en 1995. No se guarda el rótulo.",
+   "sd": [
+    [
+     1508,
+     -6.4
+    ],
+    [
+     1520,
+     -6.4
+    ],
+    [
+     1532,
+     -6.4
+    ],
+    [
+     1545,
+     -6.4
+    ],
+    [
+     1545,
+     -10.4
+    ],
+    [
+     1532,
+     -10.4
+    ],
+    [
+     1520,
+     -10.4
+    ],
+    [
+     1508,
+     -10.4
+    ]
+   ]
+  },
+  {
+   "kind": "grass",
+   "colour": "#7f8f48",
+   "xy": [
+    [
+     164.4,
+     341.0
+    ],
+    [
+     168.6,
+     336.8
+    ],
+    [
+     170.3,
+     332.9
+    ],
+    [
+     169.8,
+     329.0
+    ],
+    [
+     167.4,
+     325.7
+    ],
+    [
+     166.0,
+     327.5
+    ],
+    [
+     167.7,
+     329.9
+    ],
+    [
+     168.0,
+     332.6
+    ],
+    [
+     166.7,
+     335.5
+    ],
+    [
+     162.9,
+     339.3
+    ]
+   ],
+   "src": [
+    "msm1994"
+   ],
+   "conf": "S",
+   "note": "Césped entre el piano y la lona del interior de la horquilla."
+  },
+  {
+   "kind": "grass",
+   "colour": "#a59a5c",
+   "xy": [
+    [
+     23.2,
+     309.3
+    ],
+    [
+     16.7,
+     304.7
+    ],
+    [
+     9.7,
+     300.3
+    ],
+    [
+     2.8,
+     296.2
+    ],
+    [
+     -4.0,
+     292.1
+    ],
+    [
+     -10.8,
+     288.1
+    ],
+    [
+     -17.6,
+     284.0
+    ],
+    [
+     -24.4,
+     279.9
+    ],
+    [
+     -30.8,
+     275.9
+    ],
+    [
+     -36.0,
+     272.1
+    ],
+    [
+     -38.1,
+     268.0
+    ],
+    [
+     -37.9,
+     262.6
+    ],
+    [
+     -35.7,
+     256.1
+    ],
+    [
+     -32.9,
+     248.6
+    ],
+    [
+     -30.2,
+     241.1
+    ],
+    [
+     -27.4,
+     234.0
+    ],
+    [
+     -24.4,
+     226.7
+    ],
+    [
+     -21.3,
+     219.3
+    ],
+    [
+     -18.3,
+     220.6
+    ],
+    [
+     -21.4,
+     227.7
+    ],
+    [
+     -24.4,
+     234.7
+    ],
+    [
+     -27.1,
+     241.6
+    ],
+    [
+     -29.7,
+     248.7
+    ],
+    [
+     -32.5,
+     256.0
+    ],
+    [
+     -34.8,
+     262.3
+    ],
+    [
+     -35.5,
+     266.5
+    ],
+    [
+     -34.4,
+     269.5
+    ],
+    [
+     -30.9,
+     272.5
+    ],
+    [
+     -25.1,
+     276.3
+    ],
+    [
+     -18.6,
+     280.3
+    ],
+    [
+     -12.0,
+     284.3
+    ],
+    [
+     -5.4,
+     288.3
+    ],
+    [
+     0.5,
+     292.0
+    ],
+    [
+     6.4,
+     295.7
+    ],
+    [
+     12.4,
+     299.5
+    ],
+    [
+     18.5,
+     303.6
+    ],
+    [
+     24.3,
+     307.8
+    ]
+   ],
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Victoria Park, césped junto al asfalto."
+  },
+  {
+   "kind": "grass",
+   "colour": "#a59a5c",
+   "xy": [
+    [
+     -2.5,
+     170.9
+    ],
+    [
+     0.6,
+     164.0
+    ],
+    [
+     3.8,
+     157.6
+    ],
+    [
+     7.7,
+     151.4
+    ],
+    [
+     11.9,
+     145.7
+    ],
+    [
+     16.8,
+     140.2
+    ],
+    [
+     22.1,
+     135.0
+    ],
+    [
+     27.7,
+     129.8
+    ],
+    [
+     33.4,
+     124.5
+    ],
+    [
+     39.0,
+     119.2
+    ],
+    [
+     44.7,
+     113.9
+    ],
+    [
+     50.4,
+     108.6
+    ],
+    [
+     56.1,
+     103.3
+    ],
+    [
+     61.8,
+     98.0
+    ],
+    [
+     67.4,
+     92.8
+    ],
+    [
+     73.1,
+     87.4
+    ],
+    [
+     78.8,
+     82.1
+    ],
+    [
+     84.4,
+     76.9
+    ],
+    [
+     90.1,
+     71.6
+    ],
+    [
+     95.8,
+     66.4
+    ],
+    [
+     101.6,
+     61.2
+    ],
+    [
+     107.4,
+     56.0
+    ],
+    [
+     113.1,
+     50.9
+    ],
+    [
+     118.9,
+     45.7
+    ],
+    [
+     124.7,
+     40.5
+    ],
+    [
+     130.7,
+     34.6
+    ],
+    [
+     135.3,
+     38.8
+    ],
+    [
+     129.3,
+     44.6
+    ],
+    [
+     123.5,
+     49.6
+    ],
+    [
+     118.1,
+     54.5
+    ],
+    [
+     112.6,
+     59.3
+    ],
+    [
+     107.0,
+     64.2
+    ],
+    [
+     101.6,
+     69.0
+    ],
+    [
+     96.2,
+     73.8
+    ],
+    [
+     90.8,
+     78.7
+    ],
+    [
+     85.4,
+     83.6
+    ],
+    [
+     79.5,
+     89.0
+    ],
+    [
+     73.6,
+     94.4
+    ],
+    [
+     67.6,
+     99.7
+    ],
+    [
+     61.7,
+     105.1
+    ],
+    [
+     55.8,
+     110.5
+    ],
+    [
+     49.9,
+     115.9
+    ],
+    [
+     43.9,
+     121.2
+    ],
+    [
+     38.0,
+     126.6
+    ],
+    [
+     32.1,
+     132.0
+    ],
+    [
+     26.2,
+     137.3
+    ],
+    [
+     20.7,
+     142.4
+    ],
+    [
+     15.8,
+     147.8
+    ],
+    [
+     11.5,
+     153.2
+    ],
+    [
+     7.5,
+     159.2
+    ],
+    [
+     4.2,
+     165.5
+    ],
+    [
+     1.0,
+     172.4
+    ]
+   ],
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Césped del interior del hipódromo."
+  },
+  {
+   "kind": "sand",
+   "colour": "#c9b48a",
+   "xy": [
+    [
+     -12.2,
+     194.8
+    ],
+    [
+     -9.3,
+     187.3
+    ],
+    [
+     -6.5,
+     179.9
+    ],
+    [
+     -3.6,
+     172.6
+    ],
+    [
+     0.1,
+     174.1
+    ],
+    [
+     -2.7,
+     181.4
+    ],
+    [
+     -5.6,
+     188.8
+    ],
+    [
+     -8.5,
+     196.2
+    ]
+   ],
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Cruce de las pistas de galope del hipódromo; continúa a los dos lados del muro."
+  },
+  {
+   "kind": "grass",
+   "colour": "#a59a5c",
+   "xy": [
+    [
+     15.9,
+     319.9
+    ],
+    [
+     9.5,
+     315.5
+    ],
+    [
+     3.0,
+     311.5
+    ],
+    [
+     -3.6,
+     307.5
+    ],
+    [
+     -10.4,
+     303.4
+    ],
+    [
+     -17.2,
+     299.4
+    ],
+    [
+     -23.9,
+     295.4
+    ],
+    [
+     -30.7,
+     291.3
+    ],
+    [
+     -37.7,
+     287.0
+    ],
+    [
+     -45.1,
+     281.3
+    ],
+    [
+     -50.6,
+     271.6
+    ],
+    [
+     -50.9,
+     261.0
+    ],
+    [
+     -48.1,
+     252.3
+    ],
+    [
+     -45.4,
+     244.9
+    ],
+    [
+     -42.7,
+     237.6
+    ],
+    [
+     -39.9,
+     230.0
+    ],
+    [
+     -36.8,
+     222.6
+    ],
+    [
+     -33.7,
+     215.4
+    ],
+    [
+     -30.8,
+     208.2
+    ],
+    [
+     -28.0,
+     201.0
+    ],
+    [
+     -25.2,
+     193.6
+    ],
+    [
+     -22.4,
+     186.2
+    ],
+    [
+     -19.6,
+     178.9
+    ],
+    [
+     -16.7,
+     171.5
+    ],
+    [
+     -13.6,
+     164.0
+    ],
+    [
+     -10.3,
+     156.5
+    ],
+    [
+     -6.2,
+     149.0
+    ],
+    [
+     -1.7,
+     142.1
+    ],
+    [
+     3.6,
+     135.5
+    ],
+    [
+     9.3,
+     129.3
+    ],
+    [
+     15.1,
+     123.8
+    ],
+    [
+     20.9,
+     118.4
+    ],
+    [
+     26.7,
+     113.0
+    ],
+    [
+     32.4,
+     107.6
+    ],
+    [
+     38.2,
+     102.2
+    ],
+    [
+     43.9,
+     96.9
+    ],
+    [
+     49.7,
+     91.5
+    ],
+    [
+     55.5,
+     86.1
+    ],
+    [
+     61.2,
+     80.8
+    ],
+    [
+     67.0,
+     75.4
+    ],
+    [
+     72.7,
+     70.0
+    ],
+    [
+     70.8,
+     67.9
+    ],
+    [
+     65.1,
+     73.3
+    ],
+    [
+     59.3,
+     78.7
+    ],
+    [
+     53.7,
+     84.0
+    ],
+    [
+     48.0,
+     89.4
+    ],
+    [
+     42.3,
+     94.7
+    ],
+    [
+     36.6,
+     100.2
+    ],
+    [
+     30.9,
+     105.5
+    ],
+    [
+     25.3,
+     110.9
+    ],
+    [
+     19.6,
+     116.3
+    ],
+    [
+     13.8,
+     121.7
+    ],
+    [
+     8.0,
+     127.3
+    ],
+    [
+     2.3,
+     133.5
+    ],
+    [
+     -3.0,
+     140.2
+    ],
+    [
+     -7.7,
+     147.4
+    ],
+    [
+     -11.8,
+     154.9
+    ],
+    [
+     -15.2,
+     162.4
+    ],
+    [
+     -18.2,
+     169.9
+    ],
+    [
+     -21.1,
+     177.4
+    ],
+    [
+     -23.9,
+     184.7
+    ],
+    [
+     -26.6,
+     192.0
+    ],
+    [
+     -29.3,
+     199.3
+    ],
+    [
+     -32.1,
+     206.6
+    ],
+    [
+     -34.9,
+     213.7
+    ],
+    [
+     -37.9,
+     221.0
+    ],
+    [
+     -40.9,
+     228.5
+    ],
+    [
+     -43.8,
+     236.1
+    ],
+    [
+     -46.5,
+     243.7
+    ],
+    [
+     -49.2,
+     251.1
+    ],
+    [
+     -52.0,
+     259.7
+    ],
+    [
+     -52.1,
+     271.0
+    ],
+    [
+     -46.6,
+     281.6
+    ],
+    [
+     -38.8,
+     287.7
+    ],
+    [
+     -31.8,
+     292.1
+    ],
+    [
+     -24.8,
+     296.1
+    ],
+    [
+     -18.0,
+     300.1
+    ],
+    [
+     -11.2,
+     304.2
+    ],
+    [
+     -4.3,
+     308.2
+    ],
+    [
+     2.5,
+     312.2
+    ],
+    [
+     9.0,
+     316.2
+    ],
+    [
+     15.5,
+     320.6
+    ]
+   ],
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Franja de césped entre el asfalto y el muro del paddock."
+  },
+  {
+   "kind": "grass",
+   "colour": "#7f8f48",
+   "xy": [
+    [
+     78.2,
+     64.6
+    ],
+    [
+     118.2,
+     28.5
+    ],
+    [
+     122.9,
+     23.3
+    ],
+    [
+     127.2,
+     17.8
+    ],
+    [
+     130.8,
+     11.6
+    ],
+    [
+     134.2,
+     5.2
+    ],
+    [
+     137.2,
+     -1.5
+    ],
+    [
+     139.4,
+     -8.0
+    ],
+    [
+     142.7,
+     -22.5
+    ],
+    [
+     143.7,
+     -29.6
+    ],
+    [
+     144.4,
+     -37.2
+    ],
+    [
+     145.5,
+     -58.9
+    ],
+    [
+     143.2,
+     -83.3
+    ],
+    [
+     140.1,
+     -83.4
+    ],
+    [
+     140.5,
+     -38.7
+    ],
+    [
+     139.3,
+     -25.2
+    ],
+    [
+     138.1,
+     -18.9
+    ],
+    [
+     135.1,
+     -6.1
+    ],
+    [
+     132.8,
+     -0.2
+    ],
+    [
+     130.1,
+     5.7
+    ],
+    [
+     126.8,
+     11.8
+    ],
+    [
+     123.4,
+     17.4
+    ],
+    [
+     119.3,
+     22.5
+    ],
+    [
+     114.8,
+     27.2
+    ],
+    [
+     81.7,
+     57.5
+    ],
+    [
+     70.8,
+     67.9
+    ],
+    [
+     72.6,
+     69.9
+    ]
+   ],
+   "src": [
+    "hairpin95"
+   ],
+   "conf": "V",
+   "note": "Césped delante de la lona azul en las curvas 15 y 16."
+  },
+  {
+   "kind": "grass",
+   "colour": "#a59a5c",
+   "xy": [
+    [
+     -514.6,
+     928.0
+    ],
+    [
+     -506.8,
+     925.9
+    ],
+    [
+     -499.1,
+     923.1
+    ],
+    [
+     -491.7,
+     919.7
+    ],
+    [
+     -484.5,
+     915.5
+    ],
+    [
+     -482.8,
+     918.1
+    ],
+    [
+     -490.3,
+     923.7
+    ],
+    [
+     -498.3,
+     928.4
+    ],
+    [
+     -506.4,
+     929.0
+    ],
+    [
+     -514.4,
+     929.0
+    ]
+   ],
+   "src": [
+    "gp1994"
+   ],
+   "conf": "V",
+   "note": "Isleta de tierra y césped por fuera de la salida de la curva 10."
+  },
+  {
+   "kind": "asphalt",
+   "colour": "#8b857b",
+   "xy": [
+    [
+     -83.0,
+     170.0
+    ],
+    [
+     -60.0,
+     163.0
+    ],
+    [
+     -32.0,
+     148.0
+    ],
+    [
+     -8.0,
+     112.0
+    ],
+    [
+     22.0,
+     88.0
+    ],
+    [
+     60.0,
+     64.0
+    ],
+    [
+     92.0,
+     38.0
+    ],
+    [
+     108.0,
+     14.0
+    ],
+    [
+     118.0,
+     -12.0
+    ],
+    [
+     128.0,
+     -60.0
+    ],
+    [
+     131.0,
+     -92.0
+    ],
+    [
+     127.5,
+     -104.3
+    ],
+    [
+     101.3,
+     -69.6
+    ],
+    [
+     75.0,
+     -34.9
+    ],
+    [
+     48.8,
+     -0.2
+    ],
+    [
+     22.5,
+     34.4
+    ],
+    [
+     -14.5,
+     93.3
+    ],
+    [
+     -49.4,
+     132.0
+    ]
+   ],
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V",
+   "note": "Suelo del paddock, gris pardo y muy ocupado en los fotogramas. Límite aproximado."
+  },
+  {
+   "kind": "asphalt",
+   "colour": "#7f7d79",
+   "xy": [
+    [
+     118.2,
+     -118.9
+    ],
+    [
+     110.9,
+     -109.4
+    ],
+    [
+     103.7,
+     -99.8
+    ],
+    [
+     96.4,
+     -90.2
+    ],
+    [
+     89.2,
+     -80.6
+    ],
+    [
+     82.0,
+     -71.1
+    ],
+    [
+     74.7,
+     -61.5
+    ],
+    [
+     67.5,
+     -52.0
+    ],
+    [
+     60.2,
+     -42.4
+    ],
+    [
+     53.0,
+     -32.8
+    ],
+    [
+     45.8,
+     -23.2
+    ],
+    [
+     38.5,
+     -13.7
+    ],
+    [
+     31.3,
+     -4.1
+    ],
+    [
+     24.0,
+     5.5
+    ],
+    [
+     16.8,
+     15.0
+    ],
+    [
+     9.5,
+     24.6
+    ],
+    [
+     2.3,
+     34.2
+    ],
+    [
+     -5.0,
+     43.7
+    ],
+    [
+     -12.2,
+     53.3
+    ],
+    [
+     -12.9,
+     54.3
+    ],
+    [
+     -20.2,
+     63.9
+    ],
+    [
+     -27.4,
+     73.4
+    ],
+    [
+     -34.6,
+     83.0
+    ],
+    [
+     -41.9,
+     92.5
+    ],
+    [
+     -49.1,
+     102.1
+    ],
+    [
+     -56.4,
+     111.7
+    ],
+    [
+     -63.6,
+     121.3
+    ],
+    [
+     -70.8,
+     130.8
+    ],
+    [
+     -77.0,
+     148.5
+    ],
+    [
+     -56.6,
+     126.6
+    ],
+    [
+     -21.7,
+     87.9
+    ],
+    [
+     2.7,
+     40.7
+    ],
+    [
+     11.2,
+     29.6
+    ],
+    [
+     13.8,
+     27.8
+    ],
+    [
+     118.8,
+     -110.9
+    ]
+   ],
+   "src": [
+    "pit1995",
+    "start1994",
+    "gp1994"
+   ],
+   "conf": "V",
+   "note": "Andén pavimentado entre el carril de boxes y los garajes. Material deducido de las fotos de 1994 y 1995."
+  }
+ ],
+ "structures": [
+  {
+   "kind": "pit_building",
+   "name": "Edificio de boxes",
+   "xy": [
+    [
+     118.8,
+     -110.9
+    ],
+    [
+     92.5,
+     -76.3
+    ],
+    [
+     66.3,
+     -41.6
+    ],
+    [
+     40.0,
+     -6.9
+    ],
+    [
+     13.8,
+     27.8
+    ],
+    [
+     22.5,
+     34.4
+    ],
+    [
+     48.8,
+     -0.2
+    ],
+    [
+     75.0,
+     -34.9
+    ],
+    [
+     101.3,
+     -69.6
+    ],
+    [
+     127.5,
+     -104.3
+    ]
+   ],
+   "height": 4.6,
+   "floors": 2,
+   "colours": {
+    "wall": "#f1f0ea",
+    "roof": "#3f7f56",
+    "glass": "#2a2d30",
+    "trim": "#24469b",
+    "canopy": "#e9c63c"
+   },
+   "face": [
+    50.3,
+    -53.6
+   ],
+   "base": 0,
+   "detail": "Nave alargada de cubierta plana transitable, unos 174 m por 11 m. Planta baja de 3,4 m con 16 módulos de unos 10,5 m, cada uno con dos portones enrollables de lamas de unos 4 m separados por pilastras de chapa acanalada horizontal blanca de 1 m; dintel liso con rótulo rectangular negro. Entre módulos hay puertas de paso y rejillas de lamas horizontales. Encima corre un antepecho azul de 0,9 m a todo lo largo, con barandilla blanca de tubo. Sobre la terraza, una fila continua de pabellones cuadrados de unos 5 m, abiertos, con postes finos y cubierta de tienda a cuatro aguas verde en el centro con faldón amarillo, cumbrera a 4 m sobre la terraza. Público de pie bajo los toldos. Trasera del paddock cerrada con chapa clara.",
+   "src": [
+    "pit1995",
+    "abc1990",
+    "racefans94pod",
+    "gpd1985",
+    "gp1995"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "landmark",
+   "name": "Torre de dirección de carrera",
+   "xy": [
+    [
+     11.2,
+     29.6
+    ],
+    [
+     2.7,
+     40.7
+    ],
+    [
+     9.9,
+     46.2
+    ],
+    [
+     18.3,
+     35.0
+    ]
+   ],
+   "height": 12,
+   "floors": 3,
+   "colours": {
+    "wall": "#e6e8ea",
+    "roof": "#c9ccce",
+    "glass": "#3a454e"
+   },
+   "face": [
+    -8.2,
+    23.7
+   ],
+   "base": 0,
+   "detail": "Torre exenta de tres plantas junto al extremo norte de los boxes, planta de unos 13 por 9 m. Primer cuerpo ciego blanco como los garajes. Segundo cuerpo saliente en voladizo hacia la recta, con cara frontal inclinada hacia fuera unos 15 grados y banda de vidrio oscuro. Tercer cuerpo retranqueado, más pequeño, tipo cabina de control, vidrio en las cuatro caras con el frente inclinado, remate de cubierta plana con vuelo de 0,8 m. Detrás sale un cuerpo bajo de dos plantas de unos 25 m con azotea y barandilla. Paramentos blanco grisáceo, barandillas de tubo, mástil de antena de celosía de unos 25 m detrás.",
+   "src": [
+    "pit1995",
+    "hairpin95",
+    "gp1994"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Segundo edificio de boxes",
+   "xy": [
+    [
+     -21.7,
+     87.9
+    ],
+    [
+     -56.6,
+     126.6
+    ],
+    [
+     -90.8,
+     163.4
+    ],
+    [
+     -83.2,
+     169.1
+    ],
+    [
+     -49.4,
+     132.0
+    ],
+    [
+     -14.5,
+     93.3
+    ]
+   ],
+   "height": 4.2,
+   "floors": 1,
+   "colours": {
+    "wall": "#f2f1ec",
+    "roof": "#f7f6f0",
+    "glass": "#3b4045"
+   },
+   "face": [
+    -75.3,
+    112.4
+   ],
+   "base": 0,
+   "detail": "Cuerpo largo de una planta y unos 105 m, oblicuo respecto a la recta: su frente se acerca de d +28 en el sur a d +18 en el norte. Cubierta blanca a un agua sobre módulos repetidos, frente blanco con portones y toldos en voladizo. Andén asfaltado delante. Continúa la línea de garajes para las categorías de apoyo.",
+   "src": [
+    "pit1995",
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "landmark",
+   "name": "Torre de invitados de la horquilla",
+   "xy": [
+    [
+     127.0,
+     -118.5
+    ],
+    [
+     121.0,
+     -110.5
+    ],
+    [
+     128.1,
+     -105.1
+    ],
+    [
+     134.2,
+     -113.1
+    ]
+   ],
+   "height": 12.5,
+   "floors": 4,
+   "colours": {
+    "wall": "#1f6b52",
+    "roof": "#23272b",
+    "glass": "#0f1214",
+    "frame": "#c7ccd0"
+   },
+   "face": [
+    138.9,
+    -155.6
+   ],
+   "base": 0,
+   "detail": "Andamio modular de unos 11 m por 8 m adosado al extremo sur de los boxes y orientado a la horquilla. Cuatro niveles: planta baja cerrada con paneles blancos y azul verdoso, y tres terrazas abiertas de unos 2,7 m con barandilla forrada de lona verde oscuro, tubos vistos en fachada cada 2 m y público de pie. Sobre la azotea, una pantalla gigante negra de unos 8 por 5 m sobre bastidor, con las esquinas achaflanadas hacia arriba. A su derecha, panel azul vertical de unos 9 por 7 m. Se ve en la fotografía de 1995; en 1994 hay un bloque claro en el mismo punto.",
+   "src": [
+    "hairpin95",
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "screen",
+   "name": "Pantalla de la torre de invitados",
+   "xy": [
+    [
+     127.4,
+     -115.7
+    ],
+    [
+     132.6,
+     -111.8
+    ]
+   ],
+   "height": 5,
+   "base": 12.5,
+   "colours": {
+    "wall": "#0f1214"
+   },
+   "face": [
+    138.9,
+    -155.6
+   ],
+   "detail": "Pantalla de vídeo negra de 8 por 5 m sobre bastidor de acero, mirando a la curva 16.",
+   "src": [
+    "hairpin95"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "Tribuna principal de la recta de boxes",
+   "xy": [
+    [
+     62.8,
+     -128.2
+    ],
+    [
+     -110.5,
+     100.9
+    ],
+    [
+     -92.7,
+     114.3
+    ],
+    [
+     67.1,
+     -96.8
+    ],
+    [
+     69.5,
+     -102.9
+    ],
+    [
+     78.4,
+     -116.4
+    ]
+   ],
+   "height": 12,
+   "rows": 24,
+   "roof": false,
+   "floors": 1,
+   "colours": {
+    "wall": "#8d8a80",
+    "roof": "#d8d4c6",
+    "glass": "#4a4a44",
+    "seat": "#e0ac2c",
+    "accent": "#3f6b45"
+   },
+   "face": [
+    5.1,
+    6.2
+   ],
+   "base": 0,
+   "detail": "Tribuna continua de unos 310 m en andamio tubular visto. Un graderío único de unas 24 filas que arranca a 1,6 m del suelo, justo detrás de la valla, y sube con pendiente de unos 27 grados. Asiento de carcasa amarilla, con cuatro o cinco bloques en diagonal de asientos verdes. Encima de la última fila, una hilera continua de palcos abiertos de unos 3 m de alto con antepecho blanco discontinuo, pilares cada 5 m, fondo ocre y cubierta plana corrida, fina, con borde claro. Sobre esa cubierta, plataformas de cámara con barandilla. Hacia la mitad asoma detrás una torre blanca de prensa con frente acristalado inclinado. Un eucalipto grande crece pegado a la trasera en s 3650.",
+   "src": [
+    "pit1995",
+    "tv1995",
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "tower",
+   "name": "Cabinas de televisión sobre la tribuna principal",
+   "xy": [
+    [
+     -61.8,
+     37.3
+    ],
+    [
+     -76.3,
+     56.5
+    ],
+    [
+     -80.3,
+     53.5
+    ],
+    [
+     -65.8,
+     34.3
+    ]
+   ],
+   "height": 16,
+   "floors": 1,
+   "colours": {
+    "wall": "#e9eaec",
+    "roof": "#dfe1e3",
+    "glass": "#38424b"
+   },
+   "face": [
+    -41.5,
+    67.7
+   ],
+   "base": 0,
+   "detail": "Cuerpo blanco alargado de unos 24 m por 5 m, encima y detrás de los palcos. Cabina de una planta con frente acristalado corrido, inclinado hacia fuera, y extremo sur ciego más alto. Se apoya en andamio. Estación deducida de la perspectiva, con 25 m de error.",
+   "src": [
+    "pit1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Suites blancas de la recta",
+   "xy": [
+    [
+     -103.3,
+     108.7
+    ],
+    [
+     -115.4,
+     124.7
+    ],
+    [
+     -124.1,
+     118.0
+    ],
+    [
+     -112.1,
+     102.1
+    ]
+   ],
+   "height": 8,
+   "floors": 2,
+   "colours": {
+    "wall": "#f3f2ec",
+    "roof": "#fbfaf5"
+   },
+   "face": [
+    -89.8,
+    131.5
+   ],
+   "base": 0,
+   "detail": "Bloque de carpa de dos pisos, unos 20 por 11 m, cubierta blanca, sobre andamio, al norte de la tribuna principal. En 1995 ya no estaba en ese punto.",
+   "src": [
+    "gp1994",
+    "gp1992"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "Puente de la recta de boxes",
+   "xy": [
+    [
+     -125.7,
+     150.8
+    ],
+    [
+     -129.3,
+     155.6
+    ],
+    [
+     -104.2,
+     174.6
+    ],
+    [
+     -100.6,
+     169.8
+    ]
+   ],
+   "height": 12.4,
+   "base": 5.4,
+   "colours": {
+    "wall": "#24368f",
+    "roof": "#cfd2d3"
+   },
+   "detail": "Pasarela de andamio con luz de unos 31 m y tablero de unos 5 m de ancho a unos 5,4 m sobre la pista. Las dos caras llevan un cajón de lona azul de unos 26 m de largo por 7 m de alto, medido en dos fotos de 1995; las escaleras laterales quedan dentro de un cierre azul en talud que baja a los dos lados.",
+   "src": [
+    "pit1995",
+    "hairpin95",
+    "tv1995",
+    "gp1994"
+   ],
+   "conf": "S"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpas de la chicane",
+   "xy": [
+    [
+     -225.2,
+     240.5
+    ],
+    [
+     -255.9,
+     260.4
+    ],
+    [
+     -264.8,
+     261.5
+    ],
+    [
+     -259.8,
+     247.4
+    ],
+    [
+     -243.5,
+     230.4
+    ],
+    [
+     -232.2,
+     236.0
+    ]
+   ],
+   "height": 6,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "face": [
+    -235.3,
+    262.2
+   ],
+   "base": 0,
+   "detail": "Carpa blanca corrida de unos 43 m, de fondo creciente hacia el sur, con frente abierto a la pista sobre tarima.",
+   "src": [
+    "gp1994",
+    "gp1995",
+    "gp1992"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa de la entrada a Wakefield Road",
+   "xy": [
+    [
+     -285.4,
+     281.4
+    ],
+    [
+     -305.7,
+     291.7
+    ],
+    [
+     -308.2,
+     282.0
+    ],
+    [
+     -290.4,
+     272.7
+    ]
+   ],
+   "height": 5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "face": [
+    -290.9,
+    297.8
+   ],
+   "base": 0,
+   "detail": "Carpa blanca de unos 27 por 10 m.",
+   "src": [
+    "gp1994",
+    "gp1995",
+    "gp1992"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa interior de la chicane",
+   "xy": [
+    [
+     -200.0,
+     206.0
+    ],
+    [
+     -196.0,
+     212.0
+    ],
+    [
+     -170.0,
+     204.0
+    ],
+    [
+     -172.0,
+     190.0
+    ],
+    [
+     -199.0,
+     199.0
+    ]
+   ],
+   "height": 5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Dos carpas blancas paralelas de unos 28 por 14 m, al sur de la primera curva.",
+   "src": [
+    "gp1994",
+    "gp1995",
+    "gp1992"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa exterior de la chicane",
+   "xy": [
+    [
+     -162.0,
+     280.0
+    ],
+    [
+     -155.0,
+     284.0
+    ],
+    [
+     -126.0,
+     247.0
+    ],
+    [
+     -133.0,
+     241.0
+    ]
+   ],
+   "height": 6,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Nave blanca de unos 38 por 9 m al este de la escapatoria.",
+   "src": [
+    "gp1994",
+    "gp1995",
+    "gp1992"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "Puente de Wakefield Road",
+   "xy": [
+    [
+     -475.3,
+     285.4
+    ],
+    [
+     -478.7,
+     285.2
+    ],
+    [
+     -480.6,
+     317.2
+    ],
+    [
+     -477.0,
+     317.4
+    ]
+   ],
+   "height": 8.6,
+   "base": 5.4,
+   "colours": {
+    "wall": "#1f53a5",
+    "roof": "#cfd2d3"
+   },
+   "detail": "Pasarela de unos 32 m de luz y 3,5 m de ancho, visible en los fotogramas de 1992, 1994 y 1995. Forma tomada del puente fotografiado en Rundle Road: cajón recto forrado de lona azul de 2,8 m de alto sobre torres de andamio.",
+   "src": [
+    "gp1994",
+    "gp1995",
+    "gp1992"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "Tribuna de Rundle Road",
+   "xy": [
+    [
+     -758.2,
+     917.2
+    ],
+    [
+     -738.3,
+     918.5
+    ],
+    [
+     -718.3,
+     919.9
+    ],
+    [
+     -718.9,
+     928.6
+    ],
+    [
+     -738.9,
+     927.2
+    ],
+    [
+     -758.8,
+     925.9
+    ]
+   ],
+   "height": 6,
+   "rows": 10,
+   "roof": false,
+   "colours": {
+    "wall": "#9a9a94",
+    "seat": "#cfcdc4"
+   },
+   "face": [
+    -737.5,
+    906.8
+   ],
+   "base": 0,
+   "detail": "Grada de andamio sin cubierta de unos 40 por 9 m a la izquierda, detrás de la valla y pegada al puente. Unas 10 filas, barandillas blancas inclinadas en las escaleras. Los fotogramas de 1992, 1993 y 1994 muestran una mancha rugosa rojiza en ese punto.",
+   "src": [
+    "msm1995",
+    "gp1994",
+    "gp1993",
+    "gp1992"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "tower",
+   "name": "Torre de tiempos de Rundle Road",
+   "xy": [
+    [
+     -836.3,
+     886.0
+    ],
+    [
+     -836.1,
+     883.0
+    ],
+    [
+     -835.1,
+     883.1
+    ],
+    [
+     -835.3,
+     886.1
+    ]
+   ],
+   "height": 15,
+   "colours": {
+    "wall": "#17191a",
+    "glass": "#d9b43a"
+   },
+   "face": [
+    -508.5,
+    918.6
+   ],
+   "base": 0,
+   "detail": "Tablero electrónico vertical negro con líneas de dígitos ámbar, igual al de la recta Brabham, a la derecha de la pista y más allá del puente, entre los árboles. Estación sin medir.",
+   "src": [
+    "msm1995"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa de la curva 4",
+   "xy": [
+    [
+     -601.4,
+     312.6
+    ],
+    [
+     -602.3,
+     313.5
+    ],
+    [
+     -607.2,
+     324.4
+    ],
+    [
+     -601.3,
+     327.7
+    ],
+    [
+     -600.4,
+     327.3
+    ],
+    [
+     -596.4,
+     322.6
+    ],
+    [
+     -594.3,
+     319.7
+    ],
+    [
+     -592.7,
+     316.1
+    ],
+    [
+     -594.0,
+     313.7
+    ]
+   ],
+   "height": 6,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "face": [
+    -614.0,
+    298.5
+   ],
+   "base": 0,
+   "detail": "Carpa blanca de unos 13 por 10 m en la esquina interior de la curva, lado del parque.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpas de East Terrace sur",
+   "xy": [
+    [
+     -611.1,
+     351.2
+    ],
+    [
+     -612.5,
+     377.2
+    ],
+    [
+     -605.5,
+     377.5
+    ],
+    [
+     -604.1,
+     351.6
+    ]
+   ],
+   "height": 4.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Fila de carpas blancas de 8 m en el parque.",
+   "src": [
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "Pasarela de Hutt Street",
+   "xy": [
+    [
+     -821.4,
+     612.4
+    ],
+    [
+     -821.7,
+     615.9
+    ],
+    [
+     -779.8,
+     619.3
+    ],
+    [
+     -779.5,
+     615.8
+    ]
+   ],
+   "height": 7.5,
+   "base": 5.2,
+   "colours": {
+    "wall": "#24368f",
+    "roof": "#cfd2d3"
+   },
+   "detail": "Pasarela de andamio de unos 42 m que salva las dos calzadas y la mediana junto a Bartels Road, 3 m de ancho.",
+   "src": [
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "landmark",
+   "name": "Adelaide Fruit and Produce Exchange",
+   "xy": [
+    [
+     -894.9,
+     795.4
+    ],
+    [
+     -897.0,
+     830.1
+    ],
+    [
+     -898.7,
+     863.0
+    ],
+    [
+     -910.2,
+     862.4
+    ],
+    [
+     -908.5,
+     829.5
+    ],
+    [
+     -906.3,
+     794.0
+    ]
+   ],
+   "height": 11.5,
+   "floors": 2,
+   "colours": {
+    "wall": "#8e3b2c",
+    "roof": "#b5653f",
+    "glass": "#3b3230",
+    "trim": "#d9c7a0",
+    "canopy": "#6d2b2a"
+   },
+   "face": [
+    -873.5,
+    831.3
+   ],
+   "base": 0,
+   "detail": "Fachada de mercado de 1904, unos 66 m y dos plantas, dentro de la calle este. Ladrillo rojo con todas las molduras, pilastras, impostas y arcos de cemento crema. Tejado inclinado de teja plana de terracota con cumbrera a 11,5 m y gabletes pequeños de madera calada blanca. Composición: en el centro, portal con arco de medio punto de 6 m de luz y dos alturas, enmarcado por pilastras almohadilladas, frontón triangular con relieve vegetal y dos pedestales con copas; a cada lado, cuerpo de ladrillo con ventanas de guillotina pareadas de arco escarzano y banda crema de rótulo en relieve; siguen dos portales menores, cada uno bajo un gran gablete volado de madera con tornapuntas y entramado crema; en el extremo norte, un cuerpo más alto con otro arco de medio punto de 5 m entre pares de ventanas. Pilares crema de remate emergen del tejado. Marquesina continua de chapa granate a 3,4 m sobre la acera, con postes azul grisáceo cada 4 m.",
+   "src": [
+    "msm1985",
+    "exchange",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "canopy",
+   "name": "Terrazas ante el Exchange",
+   "xy": [
+    [
+     -888.7,
+     788.9
+    ],
+    [
+     -891.6,
+     822.4
+    ],
+    [
+     -893.2,
+     853.3
+    ],
+    [
+     -897.7,
+     853.1
+    ],
+    [
+     -896.1,
+     822.1
+    ],
+    [
+     -893.2,
+     788.0
+    ]
+   ],
+   "height": 4,
+   "colours": {
+    "roof": "#fbfaf6"
+   },
+   "face": [
+    -873.1,
+    823.3
+   ],
+   "base": 0,
+   "detail": "Toldos blancos de invitados sobre la acera, dos tramos de unos 32 y 25 m, pegados a la marquesina.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "landmark",
+   "name": "Stag Hotel",
+   "xy": [
+    [
+     -919.8,
+     893.1
+    ],
+    [
+     -919.1,
+     876.6
+    ],
+    [
+     -912.5,
+     876.9
+    ],
+    [
+     -912.3,
+     872.2
+    ],
+    [
+     -899.9,
+     872.7
+    ],
+    [
+     -900.6,
+     891.0
+    ],
+    [
+     -903.5,
+     893.8
+    ]
+   ],
+   "height": 16,
+   "floors": 3,
+   "colours": {
+    "wall": "#cda873",
+    "roof": "#b3602f",
+    "glass": "#3a2c26",
+    "trim": "#7c2f22"
+   },
+   "face": [
+    -869.7,
+    892.6
+   ],
+   "base": 0,
+   "detail": "Hotel de esquina de 1903, planta en L con chaflán hacia el cruce de Rundle Street y East Terrace. Dos plantas de unos 4,2 m, ático y torreón. Muros estucados en ocre claro con cornisas de color teja. Balcón corrido de 3 m de vuelo en las dos fachadas y en el chaflán: postes finos granate con ménsulas caladas, barandilla de fundición de 1 m y tejadillo de chapa curva granate; faldón de rótulo granate a la altura del forjado. Planta baja en sombra con puertas y ventanas de arco escarzano. Encima, antepecho y mansarda de teja plana de terracota con cinco buhardillas de frente ocre y pináculos por fachada, chimeneas moldeadas de 3 m en los extremos. En el chaflán, buhardilla mayor con gablete y torreón ochavado de teja, troncopiramidal, rematado por crestería circular de hierro y mástil; cumbrera a 9,5 m y torreón a 16 m. En carrera el balcón va lleno de público.",
+   "src": [
+    "stag88",
+    "stag87",
+    "stagnow",
+    "osm"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "Tribuna de Rundle Road y Dequetteville Terrace",
+   "xy": [
+    [
+     -545.1,
+     930.9
+    ],
+    [
+     -520.8,
+     932.7
+    ],
+    [
+     -506.7,
+     935.8
+    ],
+    [
+     -493.9,
+     943.1
+    ],
+    [
+     -504.8,
+     951.9
+    ],
+    [
+     -527.0,
+     946.2
+    ],
+    [
+     -546.2,
+     940.4
+    ]
+   ],
+   "height": 6,
+   "rows": 10,
+   "roof": false,
+   "colours": {
+    "wall": "#8f8f8a",
+    "seat": "#c9c5b4"
+   },
+   "face": [
+    -508.5,
+    918.6
+   ],
+   "base": 0,
+   "detail": "Grada de andamio en curva por fuera de Brewery Bend, unas 10 filas, detrás de la valla. Un espectador de 1985 sitúa su asiento en esa esquina; en 1994 y 1995 se ve la textura de grada y su borde claro.",
+   "src": [
+    "gp1995",
+    "gp1994",
+    "gpd1985"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "Pasarela de Rundle Road",
+   "xy": [
+    [
+     -768.0,
+     927.7
+    ],
+    [
+     -763.0,
+     928.1
+    ],
+    [
+     -760.5,
+     891.2
+    ],
+    [
+     -765.5,
+     890.8
+    ]
+   ],
+   "height": 8.2,
+   "base": 5.4,
+   "colours": {
+    "wall": "#1f53a5",
+    "roof": "#cfd2d3"
+   },
+   "detail": "Pasarela de unos 38 m fotografiada en 1995. Cajón recto forrado de lona azul de 2,8 m de alto por las dos caras, bastidor de tubo claro en los extremos y cierre azul en talud sobre la escalera del lado norte. Gálibo de unos 5,2 m. Anclada por los fotogramas en s 1588-1596.",
+   "src": [
+    "msm1995",
+    "gp1995",
+    "gp1994",
+    "gp1993",
+    "gp1992"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa de Brewery Bend",
+   "xy": [
+    [
+     -467.7,
+     877.3
+    ],
+    [
+     -457.9,
+     868.7
+    ],
+    [
+     -463.9,
+     861.9
+    ],
+    [
+     -473.7,
+     870.6
+    ]
+   ],
+   "height": 5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Carpa blanca de unos 13 por 9 m junto al parque.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "Tribuna Brabham norte",
+   "xy": [
+    [
+     -419.4,
+     862.7
+    ],
+    [
+     -390.1,
+     837.6
+    ],
+    [
+     -360.9,
+     812.6
+    ],
+    [
+     -353.4,
+     821.3
+    ],
+    [
+     -382.7,
+     846.4
+    ],
+    [
+     -411.8,
+     871.4
+    ]
+   ],
+   "height": 8,
+   "rows": 16,
+   "roof": false,
+   "colours": {
+    "wall": "#8f8f8a",
+    "seat": "#c9c5b4"
+   },
+   "face": [
+    -395.2,
+    829.4
+   ],
+   "base": 0,
+   "detail": "Grada de andamio tubular visto sin cubierta, unas 16 filas desde 1,5 m, pegada a la valla. Tablones y asientos claros; pasillos cada 12 m. Ocupa la calzada de sentido contrario.",
+   "src": [
+    "brabham85",
+    "msm1990",
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "Tribuna Brabham central",
+   "xy": [
+    [
+     -345.7,
+     799.6
+    ],
+    [
+     -318.3,
+     776.2
+    ],
+    [
+     -291.0,
+     752.8
+    ],
+    [
+     -263.7,
+     729.4
+    ],
+    [
+     -236.3,
+     706.0
+    ],
+    [
+     -228.2,
+     715.5
+    ],
+    [
+     -255.5,
+     738.9
+    ],
+    [
+     -282.9,
+     762.3
+    ],
+    [
+     -310.2,
+     785.7
+    ],
+    [
+     -337.6,
+     809.1
+    ]
+   ],
+   "height": 8,
+   "rows": 16,
+   "roof": false,
+   "colours": {
+    "wall": "#8f8f8a",
+    "seat": "#c9c5b4"
+   },
+   "face": [
+    -296.4,
+    744.9
+   ],
+   "base": 0,
+   "detail": "Grada de andamio tubular visto sin cubierta, unas 16 filas desde 1,5 m, pegada a la valla. Tablones y asientos claros; pasillos cada 12 m. Dos bloques separados por una escalera.",
+   "src": [
+    "brabham85",
+    "msm1990",
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "Puente Brabham norte",
+   "xy": [
+    [
+     -344.1,
+     819.9
+    ],
+    [
+     -340.6,
+     817.0
+    ],
+    [
+     -363.4,
+     790.4
+    ],
+    [
+     -366.8,
+     793.3
+    ]
+   ],
+   "height": 9,
+   "base": 6,
+   "colours": {
+    "wall": "#26337f",
+    "roof": "#cfd2d3"
+   },
+   "detail": "Pasarela de unos 35 m sobre las dos calzadas. Cajón recto forrado por las dos caras con lona azul oscuro de 2,8 m de alto, apoyado en torres de andamio con escalera a cada lado. Gálibo de unos 6 m.",
+   "src": [
+    "msm1990",
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "Puente Brabham sur",
+   "xy": [
+    [
+     7.9,
+     516.0
+    ],
+    [
+     11.3,
+     513.1
+    ],
+    [
+     -12.1,
+     485.8
+    ],
+    [
+     -15.5,
+     488.7
+    ]
+   ],
+   "height": 9,
+   "base": 6,
+   "colours": {
+    "wall": "#26337f",
+    "roof": "#cfd2d3"
+   },
+   "detail": "Pasarela de unos 35 m sobre las dos calzadas. Cajón recto forrado por las dos caras con lona azul oscuro de 2,8 m de alto, apoyado en torres de andamio con escalera a cada lado. Gálibo de unos 6 m.",
+   "src": [
+    "msm1990",
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "tower",
+   "name": "Torre de tiempos de la recta Brabham",
+   "xy": [
+    [
+     -347.5,
+     772.9
+    ],
+    [
+     -346.8,
+     772.2
+    ],
+    [
+     -348.7,
+     769.9
+    ],
+    [
+     -349.5,
+     770.6
+    ]
+   ],
+   "height": 17,
+   "colours": {
+    "wall": "#17191a",
+    "glass": "#d9b43a"
+   },
+   "face": [
+    -466.7,
+    891.9
+   ],
+   "base": 0,
+   "detail": "Tablero electrónico vertical negro mate de unos 3 m de ancho por 9 m de alto y 0,8 m de fondo, con siete líneas de dígitos ámbar, sobre mástil de acero a 8 m del suelo. Se levanta por encima de los árboles, a la derecha de la pista. Estación deducida de la perspectiva.",
+   "src": [
+    "msm1990"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "building",
+   "name": "Malthouse de la Kent Town Brewery",
+   "xy": [
+    [
+     -418.5,
+     896.5
+    ],
+    [
+     -403.1,
+     883.0
+    ],
+    [
+     -391.0,
+     897.0
+    ],
+    [
+     -406.3,
+     910.4
+    ]
+   ],
+   "height": 18,
+   "floors": 5,
+   "colours": {
+    "wall": "#a0674a",
+    "roof": "#8a8580",
+    "glass": "#454a4c"
+   },
+   "base": 0,
+   "detail": "Antigua maltería y cervecería junto a Brewery Bend, hoy viviendas. Volumen prismático alto. Fachada de 1994 sin fotografía comprobada; usar ladrillo sin detalle hasta encontrarla.",
+   "src": [
+    "osm"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa de la horquilla",
+   "xy": [
+    [
+     127.8,
+     302.9
+    ],
+    [
+     80.3,
+     309.2
+    ],
+    [
+     79.2,
+     300.3
+    ],
+    [
+     126.5,
+     294.0
+    ]
+   ],
+   "height": 5.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "face": [
+    106.5,
+    324.4
+   ],
+   "base": 0,
+   "detail": "Carpa blanca de unos 50 por 9 m a la izquierda tras la horquilla. En 1994 solo estaba el tramo de s 2810 a 2832.",
+   "src": [
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "Pasarela de la entrada a Victoria Park",
+   "xy": [
+    [
+     48.6,
+     315.0
+    ],
+    [
+     46.9,
+     314.4
+    ],
+    [
+     34.5,
+     340.7
+    ],
+    [
+     39.9,
+     342.7
+    ]
+   ],
+   "height": 7.5,
+   "base": 5.2,
+   "colours": {
+    "wall": "#24368f",
+    "roof": "#cfd2d3"
+   },
+   "detail": "Pasarela de andamio, luz de unos 28 m, con plataforma más ancha en el arranque izquierdo.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa de la curva 13",
+   "xy": [
+    [
+     -25.1,
+     259.2
+    ],
+    [
+     -27.1,
+     265.6
+    ],
+    [
+     -17.1,
+     270.9
+    ],
+    [
+     -12.8,
+     261.8
+    ],
+    [
+     -16.1,
+     259.3
+    ],
+    [
+     -20.7,
+     259.2
+    ]
+   ],
+   "height": 6,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "face": [
+    -42.7,
+    273.4
+   ],
+   "base": 0,
+   "detail": "Carpa blanca de unos 12 por 10 m en la esquina interior de la curva 13.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "footbridge",
+   "name": "Pasarela del hipódromo",
+   "xy": [
+    [
+     -5.0,
+     186.9
+    ],
+    [
+     -3.9,
+     184.1
+    ],
+    [
+     -28.2,
+     174.7
+    ],
+    [
+     -29.2,
+     177.5
+    ]
+   ],
+   "height": 7.5,
+   "base": 5.2,
+   "colours": {
+    "wall": "#9aa0a4",
+    "roof": "#cfd2d3"
+   },
+   "detail": "Línea oscura transversal en los fotogramas de 1995, con sombra hacia el paddock. Puede ser una pasarela peatonal.",
+   "src": [
+    "gp1995"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Pabellón blanco del paddock A",
+   "xy": [
+    [
+     -28.8,
+     172.3
+    ],
+    [
+     -21.0,
+     153.7
+    ],
+    [
+     -26.9,
+     151.0
+    ],
+    [
+     -34.9,
+     169.9
+    ]
+   ],
+   "height": 4.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f2f1ec",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Pabellón de cubierta blanca del paddock, módulo ligero con costados blancos.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Pabellón blanco del paddock B",
+   "xy": [
+    [
+     64.5,
+     61.2
+    ],
+    [
+     90.7,
+     37.4
+    ],
+    [
+     86.0,
+     32.2
+    ],
+    [
+     59.8,
+     56.1
+    ]
+   ],
+   "height": 4.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f2f1ec",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Pabellón de cubierta blanca del paddock, módulo ligero con costados blancos.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Pabellón blanco del paddock C",
+   "xy": [
+    [
+     63.6,
+     42.3
+    ],
+    [
+     95.1,
+     14.0
+    ],
+    [
+     88.4,
+     6.5
+    ],
+    [
+     56.8,
+     35.0
+    ]
+   ],
+   "height": 4.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f2f1ec",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Pabellón de cubierta blanca del paddock, módulo ligero con costados blancos.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Pabellón blanco del paddock D",
+   "xy": [
+    [
+     104.4,
+     16.3
+    ],
+    [
+     97.5,
+     9.0
+    ],
+    [
+     93.9,
+     12.2
+    ],
+    [
+     95.3,
+     13.8
+    ],
+    [
+     95.3,
+     14.2
+    ],
+    [
+     87.9,
+     20.8
+    ],
+    [
+     93.0,
+     26.5
+    ]
+   ],
+   "height": 4.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f2f1ec",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Pabellón de cubierta blanca del paddock, módulo ligero con costados blancos.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Pabellón blanco del paddock E",
+   "xy": [
+    [
+     106.3,
+     11.5
+    ],
+    [
+     117.7,
+     -7.6
+    ],
+    [
+     111.3,
+     -10.3
+    ],
+    [
+     101.1,
+     6.9
+    ]
+   ],
+   "height": 4.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f2f1ec",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Pabellón de cubierta blanca del paddock, módulo ligero con costados blancos.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Pabellón del hipódromo junto a la curva 15",
+   "xy": [
+    [
+     129.6,
+     -15.4
+    ],
+    [
+     132.9,
+     -35.6
+    ],
+    [
+     115.0,
+     -37.2
+    ],
+    [
+     112.0,
+     -19.5
+    ]
+   ],
+   "height": 4,
+   "floors": 1,
+   "colours": {
+    "wall": "#cbb892",
+    "roof": "#c9b184",
+    "glass": "#4b463e"
+   },
+   "base": 0,
+   "detail": "Edificio bajo y alargado de una planta, cubierta plana ocre muy tendida con alero, muros claros en sombra. Queda dentro del paddock.",
+   "src": [
+    "hairpin95",
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa grande tras los boxes",
+   "xy": [
+    [
+     124.3,
+     -94.2
+    ],
+    [
+     115.2,
+     -82.2
+    ],
+    [
+     124.4,
+     -75.3
+    ],
+    [
+     133.5,
+     -87.3
+    ]
+   ],
+   "height": 6,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Carpa blanca de techo a dos aguas detrás de los garajes, unos 28 por 12 m en 1995 y unos 14 por 11 m en 1994.",
+   "src": [
+    "gp1995",
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "grandstand",
+   "name": "Tribuna de la horquilla",
+   "xy": [
+    [
+     126.0,
+     -221.0
+    ],
+    [
+     168.0,
+     -221.0
+    ],
+    [
+     172.0,
+     -242.0
+    ],
+    [
+     122.0,
+     -244.0
+    ]
+   ],
+   "height": 9,
+   "rows": 20,
+   "roof": false,
+   "colours": {
+    "wall": "#8f8f8a",
+    "seat": "#dba72b"
+   },
+   "face": [
+    137,
+    -155
+   ],
+   "base": 0,
+   "detail": "Grada de andamio sin cubierta de unos 46 por 21 m detrás de la grava. Unas 20 filas de asiento amarillo, pasillo delantero de tierra tras el muro, barandilla de tubo y toldos de comisarios al pie. Desde aquí se ve la recta entera.",
+   "src": [
+    "hairpin95",
+    "gp1992",
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa al suroeste de la horquilla",
+   "xy": [
+    [
+     89.0,
+     -205.0
+    ],
+    [
+     107.0,
+     -195.0
+    ],
+    [
+     112.0,
+     -203.0
+    ],
+    [
+     96.0,
+     -216.0
+    ]
+   ],
+   "height": 6,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Carpa blanca de unos 20 por 13 m. En 1995 la sustituyó una tribuna girada de unos 45 por 27 m con centro en (92, -207), y se añadió otra en (187, -243).",
+   "src": [
+    "gp1994",
+    "gp1992"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "gantry",
+   "name": "Semáforo de salida",
+   "xy": [
+    [
+     -19.0,
+     52.2
+    ],
+    [
+     -21.5,
+     50.3
+    ]
+   ],
+   "height": 7,
+   "colours": {
+    "wall": "#8b9195",
+    "glass": "#141414"
+   },
+   "base": 0,
+   "detail": "Báculo gris de tubo curvado hacia la pista junto al muro de boxes, con caja negra de semáforo colgada a unos 5 m. Fotografiado en 1990 en la línea de meta.",
+   "src": [
+    "abc1990"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "landmark",
+   "name": "Tribuna histórica de Victoria Park",
+   "xy": [
+    [
+     192.0,
+     174.8
+    ],
+    [
+     237.7,
+     119.7
+    ],
+    [
+     250.6,
+     130.4
+    ],
+    [
+     202.9,
+     183.8
+    ]
+   ],
+   "height": 10.4,
+   "floors": 2,
+   "colours": {
+    "wall": "#77736f",
+    "roof": "#7d8586",
+    "glass": "#3a4145"
+   },
+   "face": [
+    150,
+    100
+   ],
+   "base": 0,
+   "detail": "Tribuna de carreras de 1882, unos 71 m de frente por 13 m de fondo. Base de piedra azul con recercados, columnas y ménsulas de fundición cada 3,3 m, asiento corrido de madera, cubierta de chapa a cuatro aguas con crestería y gablete sobre arco entablado hacia el extremo sur. Alturas deducidas de las fotografías.",
+   "src": [
+    "heritage1996",
+    "heritagenow",
+    "gp1994",
+    "osm"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Nave del hipódromo",
+   "xy": [
+    [
+     183.0,
+     212.0
+    ],
+    [
+     203.0,
+     238.0
+    ],
+    [
+     238.0,
+     207.0
+    ],
+    [
+     216.0,
+     180.0
+    ]
+   ],
+   "height": 7,
+   "floors": 1,
+   "colours": {
+    "wall": "#cfcbb8",
+    "roof": "#dcdac3"
+   },
+   "base": 0,
+   "detail": "Nave de cubierta clara de unos 45 por 34 m al norte de la tribuna histórica, visible en 1994 y 1995. Uso, altura y fachada sin confirmar.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Edificio social del hipódromo sur",
+   "xy": [
+    [
+     209.0,
+     92.0
+    ],
+    [
+     214.0,
+     102.0
+    ],
+    [
+     256.0,
+     101.0
+    ],
+    [
+     256.0,
+     80.0
+    ],
+    [
+     222.0,
+     80.0
+    ]
+   ],
+   "height": 8,
+   "floors": 2,
+   "colours": {
+    "wall": "#d8d3c4",
+    "roof": "#dedbcc"
+   },
+   "face": [
+    170,
+    90
+   ],
+   "base": 0,
+   "detail": "Cuerpo de cubierta clara junto a Fullarton Road. Altura y fachada sin fotografía.",
+   "src": [
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "building",
+   "name": "Edificio social del hipódromo este",
+   "xy": [
+    [
+     236.0,
+     79.0
+    ],
+    [
+     256.0,
+     79.0
+    ],
+    [
+     256.0,
+     41.0
+    ],
+    [
+     243.0,
+     41.0
+    ]
+   ],
+   "height": 8,
+   "floors": 2,
+   "colours": {
+    "wall": "#d8d3c4",
+    "roof": "#dedbcc"
+   },
+   "face": [
+    170,
+    60
+   ],
+   "base": 0,
+   "detail": "Prolongación hacia el sur del cuerpo anterior. Altura y fachada sin fotografía.",
+   "src": [
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa grande de invitados",
+   "xy": [
+    [
+     -60.0,
+     -74.0
+    ],
+    [
+     -32.0,
+     -53.0
+    ],
+    [
+     8.0,
+     -111.0
+    ],
+    [
+     -21.0,
+     -131.0
+    ]
+   ],
+   "height": 7,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Conjunto de naves de carpa blanca de unos 70 por 35 m en el parque, detrás de la tribuna principal. Borde escalonado simplificado.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa de invitados, brazo oeste",
+   "xy": [
+    [
+     -97.0,
+     -105.0
+    ],
+    [
+     -88.0,
+     -99.0
+    ],
+    [
+     -52.0,
+     -147.0
+    ],
+    [
+     -61.0,
+     -154.0
+    ]
+   ],
+   "height": 5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Nave blanca de unos 60 por 11 m.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa de invitados, brazo sur",
+   "xy": [
+    [
+     -55.0,
+     -163.0
+    ],
+    [
+     -43.0,
+     -147.0
+    ],
+    [
+     -17.0,
+     -133.0
+    ],
+    [
+     -33.0,
+     -117.0
+    ]
+   ],
+   "height": 5.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Nave blanca que cierra el patio de la carpa grande.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa tras la tribuna A",
+   "xy": [
+    [
+     -27.0,
+     -59.0
+    ],
+    [
+     -11.0,
+     -44.0
+    ],
+    [
+     -2.0,
+     -54.0
+    ],
+    [
+     -17.0,
+     -69.0
+    ]
+   ],
+   "height": 5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Carpa blanca de unos 22 por 14 m.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa tras la tribuna B",
+   "xy": [
+    [
+     -96.0,
+     -46.0
+    ],
+    [
+     -79.0,
+     -34.0
+    ],
+    [
+     -73.0,
+     -42.0
+    ],
+    [
+     -90.0,
+     -54.0
+    ]
+   ],
+   "height": 4.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Carpa blanca de unos 21 por 10 m.",
+   "src": [
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa tras la tribuna C",
+   "xy": [
+    [
+     -116.0,
+     -18.0
+    ],
+    [
+     -100.0,
+     -5.0
+    ],
+    [
+     -94.0,
+     -12.0
+    ],
+    [
+     -110.0,
+     -25.0
+    ]
+   ],
+   "height": 4.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Carpa blanca de unos 20 por 9 m.",
+   "src": [
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Carpa tras la tribuna D",
+   "xy": [
+    [
+     -128.0,
+     63.0
+    ],
+    [
+     -110.0,
+     75.0
+    ],
+    [
+     -93.0,
+     53.0
+    ],
+    [
+     -111.0,
+     40.0
+    ]
+   ],
+   "height": 5.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#f4f3ee",
+    "roof": "#fbfaf6"
+   },
+   "base": 0,
+   "detail": "Carpa blanca de unos 28 por 22 m.",
+   "src": [
+    "gp1994"
+   ],
+   "conf": "V"
+  },
+  {
+   "kind": "hospitality",
+   "name": "Pabellón del paddock F",
+   "xy": [
+    [
+     -52.0,
+     158.0
+    ],
+    [
+     -43.0,
+     162.0
+    ],
+    [
+     -30.0,
+     142.0
+    ],
+    [
+     -39.0,
+     137.0
+    ]
+   ],
+   "height": 4.5,
+   "floors": 1,
+   "colours": {
+    "wall": "#efe9d8",
+    "roof": "#f2ecdc"
+   },
+   "base": 0,
+   "detail": "Pabellón claro del paddock, unos 24 por 10 m.",
+   "src": [
+    "gp1994",
+    "gp1995"
+   ],
+   "conf": "V"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "street",
+   "height": 9,
+   "from": 420,
+   "to": 690,
+   "side": "L",
+   "pitch": 45,
+   "off": 4,
+   "colour": "#fff0cf",
+   "src": [
+    "none"
+   ],
+   "conf": "NV",
+   "note": "Alumbrado urbano de Wakefield Road. No hay alumbrado de carrera: la prueba es diurna."
+  },
+  {
+   "kind": "street",
+   "height": 9,
+   "from": 730,
+   "to": 1000,
+   "side": "L",
+   "pitch": 45,
+   "off": 3,
+   "colour": "#fff0cf",
+   "src": [
+    "none"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "street",
+   "height": 9,
+   "from": 1040,
+   "to": 1340,
+   "side": "R",
+   "pitch": 45,
+   "off": 3.5,
+   "colour": "#fff0cf",
+   "src": [
+    "none"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "street",
+   "height": 10,
+   "from": 1380,
+   "to": 1455,
+   "side": "L",
+   "pitch": 40,
+   "off": 14,
+   "colour": "#fff0cf",
+   "src": [
+    "msm1985",
+    "stag88"
+   ],
+   "conf": "V",
+   "note": "Postes de madera con cable aéreo y luminaria de brazo ante el Exchange y el Stag."
+  },
+  {
+   "kind": "street",
+   "height": 9,
+   "from": 1520,
+   "to": 1830,
+   "side": "R",
+   "pitch": 45,
+   "off": 3,
+   "colour": "#fff0cf",
+   "src": [
+    "none"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "street",
+   "height": 10,
+   "from": 1960,
+   "to": 2700,
+   "side": "R",
+   "pitch": 45,
+   "off": 3,
+   "colour": "#fff0cf",
+   "src": [
+    "msm1990"
+   ],
+   "conf": "V",
+   "note": "Báculos grises con brazo hacia la calzada, visibles por la derecha en 1990. Paso estimado."
+  },
+  {
+   "kind": "street",
+   "height": 10,
+   "from": 1960,
+   "to": 2700,
+   "side": "L",
+   "pitch": 45,
+   "off": 24,
+   "colour": "#fff0cf",
+   "src": [
+    "msm1990"
+   ],
+   "conf": "NV"
+  },
+  {
+   "kind": "street",
+   "height": 10,
+   "from": 2790,
+   "to": 2890,
+   "side": "R",
+   "pitch": 45,
+   "off": 3.5,
+   "colour": "#fff0cf",
+   "src": [
+    "msm1994"
+   ],
+   "conf": "V",
+   "note": "Báculo de brazo curvo junto a la horquilla."
+  }
+ ],
+ "pit": {
+  "side": "R",
+  "lane": [
+   [
+    3380.8,
+    -0.11
+   ],
+   [
+    3401.6,
+    3.7
+   ],
+   [
+    3425.3,
+    6.9
+   ],
+   [
+    3462.1,
+    10.78
+   ],
+   [
+    3464.4,
+    11.19
+   ],
+   [
+    3466.4,
+    11.71
+   ],
+   [
+    3467.9,
+    12.41
+   ],
+   [
+    3469.2,
+    13.37
+   ],
+   [
+    3471.1,
+    15.06
+   ],
+   [
+    3472.8,
+    16.97
+   ],
+   [
+    3474.1,
+    19.13
+   ],
+   [
+    3530.2,
+    19.24
+   ],
+   [
+    3531.5,
+    17.42
+   ],
+   [
+    3533.1,
+    15.85
+   ],
+   [
+    3534.9,
+    14.28
+   ],
+   [
+    3536.4,
+    13.37
+   ],
+   [
+    3538.1,
+    12.72
+   ],
+   [
+    3539.9,
+    12.34
+   ],
+   [
+    3542.3,
+    12.21
+   ],
+   [
+    3560,
+    12.2
+   ],
+   [
+    3600,
+    12.2
+   ],
+   [
+    3700,
+    12.2
+   ],
+   [
+    3760,
+    12.2
+   ],
+   [
+    60,
+    12.2
+   ],
+   [
+    105,
+    12.6
+   ],
+   [
+    117,
+    13.2
+   ],
+   [
+    128,
+    10.5
+   ],
+   [
+    138,
+    8.0
+   ],
+   [
+    147,
+    5.9
+   ],
+   [
+    158,
+    3.2
+   ],
+   [
+    172,
+    0.0
+   ]
+  ],
+  "width": 6,
+  "entry": 3380.8,
+  "exit": 172.0,
+  "limit": [
+   3550.6,
+   105.4
+  ],
+  "garages": {
+   "from": 3557.6,
+   "to": 3731.6,
+   "count": 16,
+   "d": 20.0
+  },
+  "src": [
+   "osm",
+   "gp1995",
+   "start1994"
+  ],
+  "conf": "V",
+  "note": "Carril medido entre el muro y las dos rayas blancas discontinuas de la foto de 1994 (d 13,2 y 14,9). Pasa por la derecha de la cuña y la raya amarilla de salida toca la línea blanca en s 155. El morro del muro queda en s 104. Una raya blanca cruza la pista cerca de s 95 en 1994; función sin identificar. Dieciséis módulos contados en el techo de abril de 1999 (05658_00015); número de garajes de 1994 sin confirmar. En la entrada el carril se separa del piano interior hacia s 3437."
+ },
+ "gaps": [
+  "No hay ortofoto abierta de alta resolución con el circuito montado. Los fotogramas de 1992 a 1995 son vistas públicas de unos 2 m por píxel, con un error de posición de 1 a 2 m; el escaneado fino es de pago.",
+  "La sede usa su propia regla, 6/ref.json, sacada de este mismo eje. La regla general ref/6.json seguía la calle posterior a la reforma de East Terrace y el cruce semaforizado de Rundle Road, con hasta 54 m de error, y sus normales se cruzaban sobre el trazado real.",
+  "Rundle Road (s 1504-1818) y East Terrace norte (s 1391-1466): el lado de la calle se deduce del plano de proyecto y de la franja clara, ocupada, del otro lado. Marcado NV.",
+  "Anchura entre líneas blancas solo comprobada en la recta de boxes (12,0 m, foto de 1994) y la recta Brabham (11,5 m, foto de 1990). En el resto se toma entre bordillos o muros.",
+  "Hutt Street y Banana Bend (s 1010-1360): se toma la calzada este, la exterior, por el plano de proyecto y la línea de muro que se ve sobre la mediana en 1995; en 1992-1994 no se distingue con seguridad.",
+  "Junto a las curvas 4, 5, 6, 9 y 11 la línea exterior se abre de 1 a 3 m; el valor es estimado sobre fotos en perspectiva.",
+  "Línea de meta apoyada en una sola foto con perspectiva; unos 5 m de error.",
+  "Número real de garajes, límites exactos de velocidad y entrada de boxes de 1994 sin documento oficial.",
+  "Pianos fotografiados: curvas 6 y 11 en 1994; 10, 15 y 16, y el exterior de la frenada de la 16, en 1995. Los de 1, 2 y 9 se ven en otra fecha y los de 3, 4, 5, 13 y 14 son estimados. El piano ancho con césped donde se detuvo Schumacher en 1994 sigue sin situar.",
+  "Los muros no se distinguen como línea en la mayoría de los fotogramas de 2 m por píxel. Solo se leen en la recta de boxes, s 640-697, s 722-760, Brewery Bend y Dequetteville. En el resto se colocan delante del bordillo municipal con la separación vista en las fotos, con 1 a 2 m de error.",
+  "Muros de Victoria Park entre s 2890 y 3368 por la izquierda y entre s 2900 y 3240 por la derecha: sin fotografía ni línea visible.",
+  "Escapatorias de las curvas 4 y 5: las calles siguen rectas, pero no hay foto del cierre. En la curva 6 la foto de 1994 muestra muro continuo.",
+  "No se ha encontrado plano de tribunas ni guía de público de 1993-1995. Nombres de tribunas descriptivos. Filas y alturas contadas o estimadas sobre fotografías.",
+  "La torre de invitados, la isleta azul y el panel de Rundle Road están fotografiados en 1995, no en 1994. Las tribunas añadidas en 1995 alrededor de la horquilla no se incluyen; constan en la nota de la carpa.",
+  "Las torres de tiempos de la recta Brabham y de Rundle Road no tienen estación medida.",
+  "En s 1390-1455, a la izquierda, los fotogramas muestran una franja muy clara entre el muro y la acera; puede ser firme de hormigón o grada baja. No se modela.",
+  "Arco de bienvenida al paddock de 1995 (dos torres forradas y dintel azul curvo) fotografiado, sin posición; no se incluye.",
+  "Alumbrado urbano sin inventario: familias vistas en fotos, paso estimado. No hubo iluminación de carrera.",
+  "Rundle Road: la foto de 1995 deja asfalto a los dos lados de las líneas blancas, así que la pista pintada puede ser 1 a 2 m más estrecha que los 12 m de la ficha entre s 1650 y 1810.",
+  "Recta Brabham: la foto de 1990 da el muro izquierdo a 2,6-3,1 m de la línea blanca (d -8,4 a -8,9 cerca de s 1930-2040). No se ha comprobado en 1994 y la ficha conserva d -7,35.",
+  "Wakefield Road: retirada la grada izquierda y el tablero de tiempos que se apoyaban en una foto de Rundle Road. En 1995 se intuye una grada a la derecha, s 620-642, sin confirmar."
+ ]
+}

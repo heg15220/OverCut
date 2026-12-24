@@ -78,6 +78,36 @@ class Road:
         return (s+self.total/2)%self.total-self.total/2
 
 
+def surveyed_lane(road, record):
+    """Measured service road, with both ends led onto the racing surface."""
+    side = record["side"]
+    way = sample(np.asarray(record["points"], dtype=float))
+    for r in (1, -1):
+        pts = way[::r].copy()
+        s, lat = road.project(pts)
+        depth = lat*side-road.site.half_at(pts)+1.3     # beyond 1.3 m inside the paint
+        first = int(np.argmax(depth > .05))
+        pts, s, gap = pts[first:], s[first:], max(.05, float(depth[first]))
+        run = max(9., min(130., gap*6))
+        at = road.signed(s[0])-r*run
+        t = np.linspace(0, 1, 2+math.ceil(run))[:-1]
+        base = road.position(at+r*run*t, 0.)
+        n = road.position(at+r*run*t, 1.)-base
+        off = road.site.half_at(base)-1.3+gap*ease(t)
+        way = np.vstack((base+n*(side*off)[:, None], pts))[::r].copy()
+    q = sample(way)
+    h = gaussian_filter1d(q, 2.4, axis=0, mode="nearest")
+    d = length(q)
+    return q+(h-q)*ease(np.minimum(d, d[-1]-d)/8)[:, None], side
+
+
+def surveyed_frontage(q, line, record):
+    """First and last garage as metres along the lane from the timing line."""
+    g = np.asarray(record["garages"])
+    a, b = sorted(float(length(q)[cKDTree(q).query(p)[1]]) for p in g)
+    return a-line, b-line
+
+
 def join_end(road, lane, side, incoming):
     """Connect a mapped route ending in the apron to the racing edge.
 
@@ -296,6 +326,9 @@ def stalls(road, q, side, mapped):
 
 
 def active_source(site):
+    if site.surveyed is not None:
+        import measured
+        return measured.pit_record(site)
     if site.id == 67:
         # The short 6A connection has no documented hot pit. Run the
         # provisional lane over the 2025 hardstand on the inside. The
@@ -331,7 +364,8 @@ def register(site):
     if record and site.site["revision"]!=record["revision"]:
         raise ValueError(f"{site.id} registration is from an older lap")
     mapped = record is not None
-    q, side = centreline(road,record) if mapped else apron(road)
+    q, side = (surveyed_lane(road,record) if mapped and record.get("measured") else
+               centreline(road,record) if mapped else apron(road))
     q = np.round(sample(q,2.),2)
     d = length(q)
     if not LineString(q).is_simple or np.diff(d).min()<.15:
@@ -359,6 +393,8 @@ def register(site):
         140: (-385, -165), 143: (29, 218),
     }
     limits = (record or {}).get("frontageM",frontages.get(site.id))
+    if (record or {}).get("garages"):
+        limits = surveyed_frontage(q,line,record)
     if limits:
         start, end = line+limits[0], line+limits[1]
     if start<12 or end>d[-1]-12 or end-start<78:

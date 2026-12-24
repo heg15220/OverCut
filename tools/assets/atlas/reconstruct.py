@@ -202,6 +202,9 @@ def construct(number):
     scene["attribution"]="See Sources — OverCut in Text Editor"
     from pit.deck import Lane
     site.pit=Lane(site) if site.site["closed"] else None
+    import trackside
+    # The graded platform reaches the wall, so survey the corridor first.
+    site.dress = trackside.prepare(site,survey["trees"])
     site.ground=Ground(site)
     if number in (106,116):
         import bridges
@@ -226,7 +229,19 @@ def construct(number):
     meshes = surface(site,collection("01 · Survey surface"),stats)
     from context import district
     meshes.extend(district.build(site,collection("02 · District and skyline"),stats))
-    if number in (6,8):
+    # A measured street course brings its own module of facilities.
+    site.city = None
+    if site.surveyed is not None:
+        import importlib
+        if (HERE/f"venues/city/c{number:03}.py").exists():
+            site.city = importlib.import_module(f"venues.city.c{number:03}")
+            if hasattr(site.city,"prepare"):
+                site.city.prepare(site)
+            own = getattr(site.city,"OWN",())
+            site.context["features"] = [f for f in site.context["features"] if f.get("source")!="fieldwork"
+                or f["name"] not in own and f["surveyed"] not in own]
+    old = site.surveyed is None
+    if number in (6,8) and old:
         from venues import sa
         sa.prepare(site)
     elif number==3:
@@ -247,7 +262,7 @@ def construct(number):
     elif number==98:
         from venues import montreal
         montreal.prepare(site)
-    if number==155:
+    if number==155 and old:
         from venues import flyer
         flyer.prepare(site)
     pit_detail = None
@@ -255,10 +270,12 @@ def construct(number):
         from venues import open_pits as pit_detail
     elif number in (20,26,36,73,124):
         from venues import east_pits as pit_detail
-    elif number in (153,154,155,156,157):
+    elif number in (153,154,155,156,157,160) and old:
         from venues import gp_stands as pit_detail
     if pit_detail:
         pit_detail.prepare(site)
+    if site.dress:
+        site.dress.fronts()
     meshes.extend(architecture.build(site,collection("20 · Buildings and pit lane"),stats))
     if number==116:
         from periods import oran
@@ -267,13 +284,18 @@ def construct(number):
     if number in (43,74):
         meshes.extend(pavilions.build(site,collection("22 · Event pavilion"),stats))
     meshes.extend(landmarks.build(site,collection("21 · Landmarks and race control"),stats))
-    if number==155:
+    if number==155 and old:
         meshes.extend(flyer.build(site,collection("22 · Singapore Flyer"),stats))
     if number==31:
         jerez_stands.prepare(site)
     grandstands,stands = seating.build(site,collection("30 · Grandstands"),stats)
     meshes.extend(grandstands)
-    if number in (6,8):
+    if site.surveyed is not None:
+        from venues import city
+        meshes.extend(city.generic(site,collection("23 · Bridges and cranes"),stats))
+    if site.city:
+        meshes.extend(site.city.build(site,collection("24 · Event facilities"),stats,stands))
+    if number in (6,8) and old:
         meshes.extend(sa.build(site,collection("24 · South Australia"),stats,stands))
     elif number==3:
         meshes.extend(lemans.build(site,collection("25 · Le Mans"),stats,stands))
@@ -295,7 +317,7 @@ def construct(number):
     elif number==37:
         from venues import rudskogen
         meshes.extend(rudskogen.build(site,collection("28 · Rudskogen"),stats))
-    elif number in (5,47,75):
+    elif number in (5,47,75) and old:
         from venues import urban
         meshes.extend(urban.build(site,collection("28 · Event bridges"),stats,stands))
     if pit_detail:
@@ -303,12 +325,14 @@ def construct(number):
     # Both built grandstands and open spectator areas feed the in-game crowd.
     stats.update(sectors=len(stands),modelledSeats=sum(s["seats"] for s in stands),
                  removedPitCandidates=survey["removedPitCandidates"])
-    if number==47:
+    if number==47 and old:
         from venues import chicago
         meshes.extend(chicago.build(site,collection("29 · Buckingham Fountain"),stats))
     if number==98:
         meshes.extend(montreal.build(site,collection("29 · Île Notre-Dame"),stats))
     meshes.extend(roadside.build(site,collection("40 · Access, barriers and fencing"),stats))
+    if site.dress:
+        meshes.extend(site.dress.build(collection("44 · Trackside and street fronts"),stats))
     if site.pit:
         meshes.extend(site.pit.build(collection("42 · Pit road"),stats))
         if str(number) in load(HERE/"pit/infield.json"):

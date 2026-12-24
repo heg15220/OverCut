@@ -41,7 +41,7 @@ def request(url, headers=None):
         raise ValueError(f"Unknown distribution host: {url}")
     for attempt in range(6):
         try:
-            req = Request(url, headers={"User-Agent": "OverCut Atlas survey / 2.0", **(headers or {})})
+            req = Request(url, headers={"User-Agent": "geographic-catalogue/2.0", **(headers or {})})
             return urlopen(req, timeout=100)
         except (OSError, HTTPException) as exc:
             if attempt == 5:

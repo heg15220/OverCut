@@ -5,7 +5,7 @@ import { setTimeout as wait } from "node:timers/promises";
 const root = fileURLToPath(new URL("../.cache/atlas/", import.meta.url));
 const sites = JSON.parse(fs.readFileSync(new URL("sites.json", import.meta.url)));
 fs.mkdirSync(root + "dem", { recursive: true });
-const agent = { "User-Agent": "OverCut-Atlas/1.0 (+https://github.com/heg15220/OverCut)" };
+const agent = { "User-Agent": "geographic-catalogue/2.0" };
 async function save(url, path) {
   if (fs.existsSync(root + path)) return;
   for (let i = 0; i < 3; i++) {
@@ -40,7 +40,9 @@ async function circuits() {
 }
 async function terrain() {
   const urls = new Map();
+  const selection = process.argv.slice(2).map(Number);
   for (const s of sites) {
+    if (selection.length && !selection.includes(s.id)) continue;
     if (s.lat == null) continue;
     const z = s.length > 8000 ? 12 : s.length > 3500 ? 13 : 14;
     const lat = (s.lat * Math.PI) / 180,
@@ -67,4 +69,5 @@ async function terrain() {
     }),
   );
 }
-await Promise.all([circuits(), terrain()]);
+if (process.argv.length > 2) await terrain();
+else await Promise.all([circuits(), terrain()]);

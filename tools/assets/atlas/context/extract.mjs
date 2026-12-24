@@ -11,6 +11,7 @@ import { projection } from '../elevation.mjs';
 import { consolidate, readOverture } from './features.mjs';
 import { review } from './review.mjs';
 
+const absent=JSON.parse(fs.readFileSync(new URL('./absent.json',import.meta.url)));
 const output = new URL('../../.cache/atlas-context/',import.meta.url);
 const read = file=>JSON.parse(fs.readFileSync(file));
 const data = fs.existsSync(new URL('../atlas-stage/data/atlasCatalog.json',output))
@@ -219,6 +220,15 @@ function extract(site,{points}) {
       else existing.push(building);
     }
   }
+  const holds=(f,[x,z])=>f.points.reduce((inside,[a,b],i,ring)=>{
+    const [c,d]=ring[(i+1)%ring.length];
+    return (b>z)!==(d>z) && x<(c-a)*(z-b)/(d-b)+a ? !inside : inside;
+  },false);
+  for(const {point} of absent[site.id]||[]) {
+    const kept=features.filter(f=>!['building','canopy'].includes(f.kind) || !holds(f,point));
+    if(kept.length===features.length) throw Error('No mapped footprint to drop: '+site.id);
+    features.splice(0,features.length,...kept);
+  }
   const result=consolidate(features,area,overlap,distance);
   const credits=['OpenFreeMap © OpenMapTiles © OpenStreetMap contributors (ODbL) https://www.openstreetmap.org/copyright'];
   if(result.some(f=>f.source==='Overture')) credits.push('© OpenStreetMap contributors, Overture Maps Foundation '+release+' (ODbL 1.0) https://docs.overturemaps.org/attribution/');
@@ -250,7 +260,8 @@ for(const site of sites) {
   const raw=extract(site,layout);
   fs.writeFileSync(new URL(site.id+'.json',base),JSON.stringify(raw));
   const result=review(site,layout,raw);
-  if(result.qa?.some(x=>x.clearance<0))throw Error('Stand overlaps course '+site.id);
+  // A measured course brings its own stands; mapped ones are not drawn.
+  if(!layout.halves && result.qa?.some(x=>x.clearance<0))throw Error('Stand overlaps course '+site.id);
   for(const f of result.features) totals[f.kind]=(totals[f.kind]||0)+1;
   const pending=new URL(site.id+'.json.pending',destination);
   fs.writeFileSync(pending,JSON.stringify(result));

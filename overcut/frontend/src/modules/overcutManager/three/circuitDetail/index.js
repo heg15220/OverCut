@@ -24,20 +24,27 @@ function cloneSurface(source, lit) {
   return material;
 }
 
-// The Austin grass primitive also contains 31 closed boxes used as grid
-// and marshal markers. They form one contiguous block of 12 faces each.
+// Hidden authoring markers in the imported GLBs are rendered as solid
+// cubes on the grid. Ranges are half-open in triangles, 12 per cube.
 // Only drop those indices on the measured topology, never on a re-export.
-function cleanGrid(node) {
+const markers = {
+  "austin-1": { name:"cota_pits_33", count:41871, hash:2913809134, ranges:[[4937,4937+31*12]] },
+  "monza-6": { name:"logoansa_92", count:2412, hash:145385968, ranges:[[12,24],[28*12,31*12],[32*12,58*12]] },
+};
+function cleanGrid(node, marker) {
   const geometry = node.geometry;
   const indices = geometry.index?.array;
-  if (node.material.name !== "cota_pits_33" || indices?.length !== 41871) return null;
+  if (node.material.name !== marker.name || indices?.length !== marker.count) return null;
   const hash = indices.reduce((h, i) => Math.imul(h ^ i, 16777619), 2166136261) >>> 0;
-  if (hash !== 2913809134) return null;
+  if (hash !== marker.hash) return null;
   const clean = geometry.clone();
-  const first = 4937 * 3;
-  const after = first + 31 * 12 * 3;
-  clean.index.array.copyWithin(first, after);
-  clean.setIndex(new THREE.BufferAttribute(clean.index.array.slice(0, indices.length - after + first), 1));
+  let length = indices.length;
+  for (let k=marker.ranges.length-1; k>=0; k--) {
+    const [first,after] = marker.ranges[k];
+    clean.index.array.copyWithin(first*3,after*3,length);
+    length -= (after-first)*3;
+  }
+  clean.setIndex(new THREE.BufferAttribute(clean.index.array.slice(0,length), 1));
   node.geometry = clean;
   return clean;
 }
@@ -76,8 +83,8 @@ export function detailCircuit(scene, { id, renderer, quality, circuit = null }) 
   }
   scene.traverse(node => {
     if (!node.isMesh) return;
-    if (id === "austin-1") {
-      const geometry = cleanGrid(node);
+    if (markers[id]) {
+      const geometry = cleanGrid(node, markers[id]);
       if (geometry) repaired.push(geometry);
     }
     node.material = Array.isArray(node.material) ? node.material.map(copy) : copy(node.material);

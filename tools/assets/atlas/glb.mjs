@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, unlinkSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { join } from "node:path";
+import { join, basename } from "node:path";
 import sharp from "sharp";
 import { Document, NodeIO } from "@gltf-transform/core";
 import { EXTMeshGPUInstancing, EXTMeshoptCompression, KHRTextureBasisu } from "@gltf-transform/extensions";
@@ -21,6 +21,7 @@ const { Matrix4, Vector3, Quaternion, DoubleSide, RepeatWrapping } = await impor
 const cache = fileURLToPath(new URL("../.cache/atlas-models/", import.meta.url));
 const stage = fileURLToPath(new URL("../.cache/atlas-stage/",import.meta.url));
 const data = join(stage,"data");
+const permanent = JSON.parse(readFileSync(new URL("./trackside/permanent.json", import.meta.url)));
 const destination = join(stage,"web");
 const foundation=process.argv.includes("--foundation");
 const ktx = process.env.TOKTX || fileURLToPath(new URL("../.cache/ktx/bin/toktx.exe", import.meta.url));
@@ -42,11 +43,15 @@ function publishTile(part, file) {
     unlinkSync(part);
   }
 }
-async function image(map) {
+async function image(map, rdo = 0) {
   const source=map.userData?.blenderFile;
   const {width,height,data:pixels}=source?{data:readFileSync(source)}:map.image;
   const linear = map.colorSpace !== "srgb";
   const key = join(cache, "tiles", digest(pixels) + (linear ? "-linear" : "-srgb"));
+  // Rate-distortion pass for the aerial photograph of venues that would
+  // otherwise exceed RNF-03. Resolution is untouched.
+  const suffix = rdo === 0.6 ? "-rdo" : rdo ? "-rdo-" + rdo : "";
+  const packed = key + suffix + ".ktx2";
   if(!existsSync(key+".png")){
     const raw = { width, height, channels: 4 };
     const png = source ? pixels : await sharp(pixels, { raw }).png().toBuffer();
@@ -54,7 +59,7 @@ async function image(map) {
     writeFileSync(part,png);
     publishTile(part,key+".png");
   }
-  if(!foundation && !existsSync(key+".ktx2")){
+  if(!foundation && !existsSync(packed)){
     const part=key+"."+process.pid+".ktx2";
     execFileSync(
       ktx,
@@ -64,6 +69,7 @@ async function image(map) {
         "uastc",
         "--uastc_quality",
         source ? "1" : "2",
+        ...(rdo ? ["--uastc_rdo_l", String(rdo)] : []),
         "--threads",
         source ? "3" : "1",
         "--zcmp",
@@ -76,12 +82,12 @@ async function image(map) {
       ],
       { windowsHide: true },
     );
-    publishTile(part,key+".ktx2");
+    publishTile(part,packed);
   }
-  return key;
+  return { key, packed };
 }
 
-async function make(site) {
+async function make(site, aerialRdo) {
   const dir=join(stage,"scene",String(site.id));
   const read=name=>JSON.parse(readFileSync(join(dir,name+".json")));
   const survey=read("survey");
@@ -115,7 +121,8 @@ async function make(site) {
   // The georeferenced apron and relief, barriers, buildings, water and
   // bleachers are authored in Blender. Keep the shared driving strip.
   for(const old of [...road.children]){
-    if(/^atlas-(asphalt|dirt|kerb|paint)$/.test(old.name))continue;
+    // Kerbs of a surveyed course are authored in Blender, unit by unit.
+    if(/^atlas-(asphalt|dirt|kerb|paint)$/.test(old.name)&&!((site.kerbs||permanent[site.id])&&old.name==="atlas-kerb"))continue;
     old.removeFromParent();
     old.dispose?.();
     old.material.map?.dispose();
@@ -176,11 +183,14 @@ async function make(site) {
       .setRoughnessFactor(mat.roughness ?? 0.91);
     if (mat.alphaTest) material.setAlphaMode("MASK").setAlphaCutoff(mat.alphaTest);
     if (mat.map) {
-      const file = await image(mat.map);
+      const layer = basename(mat.map.userData?.blenderFile || "");
+      const secondary = ["apron.png", "wall.png", "distance.png", "glazed.png"].includes(layer);
+      const rate = layer === "ortho.png" ? aerialRdo : secondary && aerialRdo === 6 ? 3 : 0;
+      const { key: file, packed } = await image(mat.map, rate);
       let tex = byFile.get(file);
       if(!tex){
         tex = doc.createTexture(name).setMimeType("image/png").setImage(readFileSync(file + ".png"));
-        images.push({ tex,file });
+        images.push({ tex,packed });
         byFile.set(file,tex);
       }
       material.setBaseColorTexture(tex);
@@ -265,8 +275,23 @@ async function make(site) {
       ".glb";
     const master = await io.writeBinary(doc);
     writeFileSync(join(stage, "masters", filename), master);
-    for (const { tex, file } of images) {
-      const payload = readFileSync(file + ".ktx2");
+    // Las Vegas and Valencia have dense skylines. Limit only the web
+    // scenery's mantissa to a 1/256 m grid (under 2 mm per axis). Shared
+    // corners snap to identical values. Never touch the road or pit deck.
+    if (site.id === 160 || site.id === 163 || permanent[site.id]) {
+      for (const mesh of doc.getRoot().listMeshes()) {
+        if (!/^atlas-(city-|relief-|street-|fence-|wall-|infrastructure-|masonry|towers|glazed|district|roofline|windows|frames|grandstands|stand-|sidewalk|access|hills)/.test(mesh.getName())) continue;
+        const prim = mesh.listPrimitives()[0];
+        const xyz = prim.getAttribute("POSITION").getArray();
+        for (let i = 0; i < xyz.length; i++) xyz[i] = Math.round(xyz[i] * 256) / 256;
+        // Quantize the decorative normals to 12 fractional bits. The
+        // maximum change in unit length is sqrt(3)/8192.
+        const normals = prim.getAttribute("NORMAL")?.getArray();
+        if (normals) for (let i = 0; i < normals.length; i++) normals[i] = Math.round(normals[i] * 4096) / 4096;
+      }
+    }
+    for (const { tex, packed } of images) {
+      const payload = readFileSync(packed);
       // A KTX2 decoder alone accepts partial blocks, but D3D11 rejects
       // BCn uploads whose base dimensions are not both multiples of 4.
       const width = payload.readUInt32LE(20), height = payload.readUInt32LE(24);
@@ -281,7 +306,7 @@ async function make(site) {
       .setRequired(true)
       .setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
     const bytes = await io.writeBinary(doc);
-    if (bytes.length > 60000000) throw Error("RNF-03 " + filename);
+    if (bytes.length > 60000000) throw Error("RNF-03 " + filename + " " + bytes.length);
     const deviation = await verify(site, bytes);
     writeFileSync(join(destination, filename), bytes);
     return {
@@ -337,12 +362,23 @@ async function verify(site, bytes) {
 
 for (const folder of [destination, join(stage, "masters"), join(cache, "tiles")])
   mkdirSync(folder, { recursive: true });
+// Compress aerial imagery first, then secondary textures for the largest
+// scenes. Preserve dimensions, geometry, signs and the Blender/PNG originals.
+const initialRdo = new Map([[4, .6], [47, .6], [158, 6], [160, 2.5], [163, 6]]);
 const ids = process.argv.slice(2).filter(s=>/^\d+$/.test(s)).map(Number);
 const models = {};
 for (const entry of catalog) {
   if (ids.length && !ids.includes(entry.id)) continue;
   const site = { ...entry, ...JSON.parse(readFileSync(join(data, "atlas", entry.id + ".json"))) };
-  const item = await make(site);
+  let item;
+  for (const rate of [0, .6, 2.5, 6]) {
+    if (rate < (initialRdo.get(site.id) || 0)) continue;
+    try { item = await make(site, rate); break; }
+    catch (error) {
+      if (foundation || rate === 6 || !/^RNF-03 /.test(error.message)) throw error;
+      console.warn(error.message, "retrying with stronger aerial RDO");
+    }
+  }
   models[entry.id] = item;
   if(!foundation)writeFileSync(join(stage,"scene",String(site.id),"web.json"),JSON.stringify(item));
   console.log(entry.id,entry.name,item.bytes,item.maxDeviationM);

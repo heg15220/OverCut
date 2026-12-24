@@ -19,7 +19,7 @@ const sites = catalogue.filter(s=>(seed || s.available) && (ids.length ? ids.inc
 if(seed && (sites.length!==new Set(ids).size || sites.some(s=>![s.lat,s.lon,s.length].every(Number.isFinite))))
   throw Error("Unknown or ungeolocated site requested");
 const missing = new Set(), seen = new Set();
-const headers={"User-Agent":"OverCut-Atlas/1.0 (+https://github.com/heg15220/OverCut)"};
+const headers={"User-Agent":"geographic-catalogue/2.0"};
 const att=new URL("attribution.json",dir);
 if(!fs.existsSync(att)) {
   const r=await fetch("https://download.mapterhorn.com/attribution.json",{headers});

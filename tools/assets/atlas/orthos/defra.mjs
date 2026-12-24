@@ -13,7 +13,7 @@ const read=p=>JSON.parse(readFileSync(p));
 const args=process.argv.slice(2), ids=args.map(Number).filter(Number.isInteger);
 const product=args.find(x=>x.startsWith("--product="))?.slice(10);
 const tile=args.find(x=>x.startsWith("--tile="))?.slice(7);
-const headers={"User-Agent":"OverCut-geographic-catalogue/2.0"};
+const headers={"User-Agent":"geographic-catalogue/2.0"};
 for(const id of [16,17,66,78,99,100,118,122]){
   if(ids.length&&!ids.includes(id))continue;
   const {bbox}=read(join(root,"atlas-ortho",id+".json"));

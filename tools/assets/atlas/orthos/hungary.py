@@ -23,7 +23,7 @@ PITCH=2.5
 
 def retrieve(path,url,acquire):
     if not path.is_file() and acquire:
-        request=Request(url,headers={"User-Agent":"OverCut-geographic-catalogue/2.0"})
+        request=Request(url,headers={"User-Agent":"geographic-catalogue/2.0"})
         with urlopen(request,timeout=60) as response:
             data=response.read(5_000_001)
         if not data or len(data)>5_000_000:

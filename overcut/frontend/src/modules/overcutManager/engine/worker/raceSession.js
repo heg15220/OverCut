@@ -37,14 +37,14 @@ import {
 } from "../sim";
 import { pitClockOf, setAuto, stopPlanOf } from "../sim/stepRace";
 import { packDamage } from "../sim/crash";
-import { commandsFor, rulesOf, setPenaltyHold } from "../race";
+import { commandsFor, rulesOf, setPenaltyHold, setStrategy } from "../race";
 import { deployNeutralisation } from "../sim/safetyCar";
 
 /**
  * RF-CMD-01/02: the orders the view may send, by name (the sim setters). HUD-PIT HP-0 (§7): `setBoost` (RF-CMD-01,
  * engine/turboBoost.js), checked by `ORDER_GUARDS` before it reaches the sim.
  */
-export const COMMANDS = { setMode, setMix, setErs, setBoost, setAuto, requestPit, cancelPit, delayStop, skipStop, setPenaltyHold, setTeamOrder, setDefence, setOvertakeRisk, setTactics };
+export const COMMANDS = { setStrategy, setMode, setMix, setErs, setBoost, setAuto, requestPit, cancelPit, delayStop, skipStop, setPenaltyHold, setTeamOrder, setDefence, setOvertakeRisk, setTactics };
 
 /**
  * PF-3 (docs/manager/PISTA-FLUIDA.md), development builds only: bring out a safety car (or the VSC) now, as race.js does
@@ -214,6 +214,7 @@ export const createRaceSession = () => {
       sent.history[index] = car.history.length;
       // RF-SIM-04 / RF-SIM-05: the fuel on board and the energy store right now, for the pit wall.
       const out = { ...patch, fuelLive: now[index].fuel || null, energyLive: now[index].energy || null, newHistory: history };
+      if (car.isUser) out.pitCommitted = Boolean(state._sim.pitCall[index] || state._sim.inPit[index]);
       // HUD-PIT HP-0 (§7; RF-SIM-12): the stop's plan once per stop (stopPlanOf: stages, wheels, mistake, events), and
       // null once when the car is out of the lane again; the mirror keeps the last one sent (raceClient applyTick).
       const plan = state._sim.lane && state._sim.inPit[index] !== 0 ? state._sim.lane.cars.plan[index] : null;

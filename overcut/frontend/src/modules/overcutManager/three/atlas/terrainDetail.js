@@ -89,6 +89,14 @@ const detail = /* glsl */ `
   float atStone = (0.55 + 0.30 * atSand) * atPebble.b + (0.26 + 0.23 * atSand) * atClod.b +
     0.16 * atTuft.g - 0.21 * smoothstep(0.18, 0.48, -atPebble.b);
   float atContrast = atUp * (mix(atStone, atFibre, atTurf) + (0.15 + 0.20 * atTurf) * atPatch.g);
+  // Terrain only. Distinguish exposed rock on cut slopes from flat verges.
+  // Filter the contours in screen space and retain actual orthophoto hue.
+  float atSlope = 1.0 - smoothstep(0.63, 0.94, abs((normal * mat3(viewMatrix)).y));
+  float atRock = atSlope * (1.0 - atTurf);
+  float atStratum = vAtPoint.y * 1.85 + atPatch.g * 0.55 + atMid * 0.25;
+  float atFilter = 1.0 - smoothstep(0.12, 0.48, fwidth(atStratum));
+  atContrast += atRock * (0.48 * atClod.b + 0.095 * atFilter * sin(6.2831853 * atStratum));
+  atContrast -= atRain * (0.045 + 0.14 * atSand + 0.08 * atTurf) * (0.8 + atPatch.g);
   diffuseColor.rgb *= max(0.43, 1.0 + atContrast);
   // Keep the subtle yellow tips on the sunlit part of a tuft.
   diffuseColor.rgb *= vec3(1.0 + 0.18 * atBlade.r, 1.0, 1.0 - 0.14 * atBlade.r) * atTurf + (1.0 - atTurf);

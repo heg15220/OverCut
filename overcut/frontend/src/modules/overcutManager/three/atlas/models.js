@@ -7,6 +7,7 @@ import { gltfLoader, fetchCached } from "../assets/loader";
 import { disposeTree } from "../studio";
 import { applyNatureDetail } from "../circuitDetail/nature";
 import { applyRoadDetail } from "../circuitDetail/road";
+import { applyStructureDetail } from "../circuitDetail/structures";
 import { seededStream } from "../crowd/crowdModel";
 import { atlasCrowd } from "./surroundings";
 import { distantCrown } from "./surroundingsFlora";
@@ -17,6 +18,13 @@ import { applySurveyGround } from "./terrainDetail";
 
 const family = { prefix: "overcut-atlas-glb-", hash: manifest.hash };
 const model = site => manifest.models[site.id];
+// Only known physical batches. Keep translucent wire, timing signs, painted
+// sponsor panels and the separate glass/roof materials on their own shaders.
+const protection = new Map([
+  ["wall-units", "wall"], ["concrete", "wall"], ["fence-steel", "metal"],
+  ["steel", "metal"], ["stand-steel", "metal"], ["tyre-barrier", "tyres"],
+  ["stand-base", "wall"], ["foam-barrier", "mixed"],
+]);
 export const atlasModelUrl = site => model(site) ? assetUrl(model(site).path, manifest) : null;
 
 function release(scene) {
@@ -35,13 +43,14 @@ function restore(site, scene, race) {
   }
   const context = { id: site.id, quality: "high", time: { value: 0 }, wetness: { value: 0 } };
   const finishes = {
-    asphalt: "asphalt", dirt: "gravel", kerb: "kerb", paint: "paint", concrete: "runoff",
+    asphalt: "asphalt", dirt: "gravel", kerb: "kerb", paint: "paint", concrete: "runoff", runoff: "runoff", sidewalk: "runoff", gravel: "gravel",
     access: "asphalt", "lane-markers": "paint",
     "pit-lane": site.surface === "dirt" && ![79, 91].includes(site.id) ? "gravel" : "asphalt", "pit-paint": "paint",
   };
   const film = race?.prepareRoad?.(road);
   const lods = [];
   const projected = [], ground = [], crowns = [];
+  const structures = new Set();
   const random = seededStream("atlas-lod:" + site.id);
   scene.traverse(mesh => {
     if (!mesh.isMesh) return;
@@ -50,13 +59,18 @@ function restore(site, scene, race) {
     const mat = mesh.material;
     if (mat.map) mat.map.anisotropy = 8;
     const kind = mesh.name.slice(6);
+    if (site.kind !== "street" && protection.has(kind) && mat.isMeshStandardMaterial && !structures.has(mat)) {
+      applyStructureDetail(mat, protection.get(kind), context);
+      structures.add(mat);
+    }
     // The live start rig replaces only the passive timing panel.
     if (site.id === 37 && race && (kind === "rudskogen-finish" || kind === "rudskogen-name"))
       mesh.visible = false;
     if (kind === "water" || kind === "chicago-water") applyNatureDetail(mat, "water", context);
     if (kind === "hills") mesh.userData.cameraCutaway = true;
     if (["broad", "palm", "conifer", "hedge"].includes(kind)) applyNatureDetail(mat, "foliage", context);
-    if (kind === "wire") mat.alphaToCoverage = !race || !!race.multisampled;
+    if (kind === "turf") applyNatureDetail(mat, "grass", context);
+    if (kind === "wire" || kind === "fence-mesh") mat.alphaToCoverage = !race || !!race.multisampled;
     applyFacadeDetail(mesh, context);
     // At Oran Park, thin hangers above the upper lane would fill the only
     // opening in the camera grid. Keep both decks and arches as occluders.
@@ -64,6 +78,16 @@ function restore(site, scene, race) {
     if (kind === "expo-lamps" || kind === "venue-lights") {
       mat.emissive.set(0xffefd1);
       mat.emissiveIntensity = 1.15;
+    }
+    // Street venues: luminaires, and a lining that no daylight reaches.
+    if (kind === "street-lamps") {
+      mat.emissive.set(0xfff0cf);
+      mat.emissiveIntensity = 0.9;
+    }
+    if (kind === "tunnel") {
+      mat.emissive.set(0xffdfb0);
+      mat.emissiveIntensity = 0.16;
+      mesh.userData.cameraCutaway = true;
     }
     if (site.id === 74 && ["expo-ceiling", "expo-truss", "expo-lamps"].includes(kind)) {
       // The race is indoors. Cut away only the overhead members when
@@ -78,7 +102,7 @@ function restore(site, scene, race) {
     if (kind === "paint" || kind === "pit-paint") {
       Object.assign(mat, { polygonOffset: true, polygonOffsetUnits: -2, polygonOffsetFactor: -1 });
     }
-    if (finishes[kind]) applyRoadDetail(mat, finishes[kind], context);
+    if (finishes[kind] && !structures.has(mat)) applyRoadDetail(mat, finishes[kind], context);
     if (mesh.isInstancedMesh && ["trunks", "palm", "conifer", "broad"].includes(kind)) {
       mesh.userData.cameraVolume = true;
     }
@@ -88,6 +112,15 @@ function restore(site, scene, race) {
       else lods.push(foliageLOD(mesh, distantCrown(kind, random)));
     }
   });
+  if (context.finishMap) {
+    // The preview and the race dispose their scene trees independently.
+    // Bind the shared map to the actual materials, including cancellation.
+    const releaseFinish = ({ target }) => {
+      target.removeEventListener("dispose", releaseFinish);
+      if (structures.delete(target) && !structures.size) context.finishMap.dispose();
+    };
+    for (const mat of structures) mat.addEventListener("dispose", releaseFinish);
+  }
   applySurveyGround(ground, crowns, context);
   // Attach projected crowns only once the imported tree has been traversed.
   for (const mesh of projected) {

@@ -221,6 +221,7 @@ const OPTIONAL_QUICK = ["setTactics", "setDefence", "setOvertakeRisk"];
 /** The quick-mode orders by name (race.js setters), for a replayed quick race. */
 const QUICK_COMMANDS = {
   setMode,
+  setStrategy: RACE.setStrategy,
   setMix,
   setErs,
   // HUD-PIT HP-2 (§3.1, §3.4): the turbo boost of 1977-1988 (race.js setBoost: a turbo car and a level of the year only);
@@ -1691,6 +1692,13 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
           open={Boolean(pitCar && pitCar.status === "running")}
           onClose={closePitDialog}
           car={pitCar}
+          strategyLap={source.steps ? (pitRow?.pose?.laps ?? pitCar.lastLapRaced ?? 0) + 1 : current.lap}
+          progress={source.steps ? Object.fromEntries(rows.map((item) => [item.car.id, item.pose?.progress])) : undefined}
+          onStrategy={(plan, mode) => {
+            command("setStrategy", pitCar.id, plan);
+            if (mode) command("setMode", pitCar.id, mode);
+            closePitDialog();
+          }}
           state={current}
           rules={towerRules}
           commands={commands}

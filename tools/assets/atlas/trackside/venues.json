@@ -1,0 +1,425 @@
+{
+  "note": "RF-3D-02/04 RNF-07 SRS §7.2. What is visible at the edge of each circuit. Colours are sRGB estimates read by eye from dated photographs and satellite images listed in SOURCES.md; no picture, logo or advertisement is reproduced. Lengths in metres. confidence: S photo of the race, V several indirect references, NV art direction pending review.",
+  "default": {
+    "wallM": 1.05,
+    "minM": 0.72,
+    "clearM": 0.5,
+    "runoffM": 9,
+    "foamFromM": 3.2,
+    "heightM": 1.05,
+    "fenceM": 2.55,
+    "barrier": "concrete",
+    "rails": 3,
+    "cushion": "foam",
+    "foam": [
+      "#d9dcda",
+      "#d9dcda",
+      "#b9322c"
+    ],
+    "concrete": "#c4c2ba",
+    "band": "#e9e8e2",
+    "bandAll": false,
+    "wraps": [
+      "#12213f",
+      "#d9a63a",
+      "#f2eee2"
+    ],
+    "wrapShare": 0.45,
+    "wrapRun": 9,
+    "steel": "#9ca5a8",
+    "accent": "#e08a1e",
+    "asphalt": "#6d6e6e",
+    "bands": [],
+    "pavement": "#b5b0a6",
+    "pavementM": 7,
+    "marshalM": 340,
+    "lights": {
+      "kind": "street",
+      "pitchM": 38,
+      "heightM": 9.5
+    },
+    "fronts": "modern",
+    "kerb": [
+      "#cf2f28",
+      "#efece4"
+    ],
+    "kerbRun": 1,
+    "gantryCount": 2
+  },
+  "fronts": {
+    "modern": [
+      {
+        "walls": [
+          "#d8d3c8",
+          "#c9c7c0",
+          "#e2ddd2",
+          "#bdb9b0"
+        ],
+        "trim": "#e6e2d8",
+        "finish": "plaster",
+        "bay": 3.4,
+        "window": [
+          1.7,
+          1.7
+        ],
+        "ground": "shops",
+        "reveal": 0.2,
+        "lintel": false,
+        "cornice": 0.15,
+        "balcony": 0.15
+      },
+      {
+        "tower": true,
+        "walls": [
+          "#8f9aa0",
+          "#b7bcbd",
+          "#6f7d86"
+        ],
+        "frame": "#c3c9ca",
+        "bay": 3.0,
+        "spandrel": 0.25,
+        "cornice": 0.1
+      }
+    ],
+    "baku": [
+      {
+        "share": 5,
+        "walls": [
+          "#d9c49c",
+          "#cfb88f",
+          "#e0cfab",
+          "#c9b48f"
+        ],
+        "trim": "#e6d8b9",
+        "bay": 3.5,
+        "window": [
+          1.3,
+          2.1
+        ],
+        "ground": "arcade",
+        "reveal": 0.36,
+        "cornice": 0.62,
+        "course": 2,
+        "balcony": 0.34,
+        "balconyM": 0.9
+      },
+      {
+        "share": 2,
+        "walls": [
+          "#d2c3a6",
+          "#c6b592"
+        ],
+        "trim": "#ded0b2",
+        "bay": 3.1,
+        "window": [
+          1.4,
+          1.7
+        ],
+        "ground": "shops",
+        "reveal": 0.26,
+        "cornice": 0.35,
+        "balcony": 0.6,
+        "run": true,
+        "awning": 0.3,
+        "awnings": [
+          "#7a2a25",
+          "#2f4a3c"
+        ]
+      },
+      {
+        "tower": true,
+        "walls": [
+          "#7f8f99",
+          "#a7b0b4",
+          "#5d7486"
+        ],
+        "frame": "#aeb7bb",
+        "bay": 3.0,
+        "spandrel": 0.22,
+        "cornice": 0.1
+      }
+    ],
+    "riviera": [
+      {
+        "share": 4,
+        "walls": [
+          "#e6d3a8",
+          "#e9dcc0",
+          "#d9b98c",
+          "#e3c4a4"
+        ],
+        "trim": "#f0e8d4",
+        "bay": 3.3,
+        "window": [
+          1.2,
+          2.0
+        ],
+        "ground": "shops",
+        "reveal": 0.24,
+        "cornice": 0.4,
+        "course": 2,
+        "balcony": 0.7,
+        "run": true,
+        "balconyM": 1.1,
+        "awning": 0.35,
+        "awnings": [
+          "#b5452f",
+          "#e0c14a",
+          "#efe6d2"
+        ]
+      },
+      {
+        "share": 2,
+        "walls": [
+          "#dcd6ca",
+          "#cfc8ba"
+        ],
+        "trim": "#ece7da",
+        "finish": "plaster",
+        "bay": 3.4,
+        "window": [
+          2.0,
+          1.8
+        ],
+        "ground": "shops",
+        "reveal": 0.3,
+        "lintel": false,
+        "cornice": 0.2,
+        "balcony": 0.9,
+        "run": true,
+        "balconyM": 1.3
+      }
+    ]
+  },
+  "venues": {
+    "163": {
+      "word": "VALENCIA",
+      "wraps": ["#154f91", "#fffdf2", "#155987"],
+      "foam": ["#315fa6", "#f0ece2"],
+      "kerb": ["#e17031", "#f1c248"],
+      "steel": "#90999d",
+      "pavement": "#baaea0",
+      "fenceM": 2.85,
+      "confidence": "V",
+      "source": "PNOA 2010 and Autocar India, 2012 European GP. See fieldwork/163."
+    },
+    "154": {
+      "word": "BAKU",
+      "runoffM": 13,
+      "foam": [
+        "#e3b21c"
+      ],
+      "bands": [
+        {
+          "colour": "#3f8f5a",
+          "share": 1
+        },
+        {
+          "colour": "#b8483c",
+          "share": 1
+        }
+      ],
+      "wraps": [
+        "#12213f",
+        "#d9a63a",
+        "#f2eee2"
+      ],
+      "concrete": "#c9c8c4",
+      "pavement": "#c2b8a4",
+      "fronts": "baku",
+      "steel": "#8c9598",
+      "confidence": "S",
+      "source": "Azerbaijan Grand Prix 2019, Wikimedia Commons",
+      "kerb": [
+        "#cf2f28",
+        "#efece4"
+      ]
+    },
+    "158": {
+      "word": "MONACO",
+      "barrier": "armco",
+      "rails": 3,
+      "runoffM": 7,
+      "foamFromM": 2.6,
+      "foam": [
+        "#d9dcda",
+        "#d9dcda",
+        "#b9322c"
+      ],
+      "steel": "#c3c9ca",
+      "pavement": "#b79a86",
+      "fronts": "riviera",
+      "confidence": "S",
+      "source": "Circuit de Monaco, Wikimedia Commons (barreras, fachadas y aceras)",
+      "tunnels": [
+        {
+          "from": 1560,
+          "to": 1890
+        }
+      ],
+      "bareEarthM": 34,
+      "kerb": [
+        "#d23a2a",
+        "#f3f2eb"
+      ]
+    },
+    "159": {
+      "word": "JEDDAH",
+      "runoffM": 12,
+      "bands": [
+        {
+          "colour": "#2f6ea5",
+          "share": 1
+        },
+        {
+          "colour": "#c4552f",
+          "share": 1
+        }
+      ],
+      "concrete": "#cfccc4",
+      "lights": {
+        "kind": "race",
+        "pitchM": 46,
+        "heightM": 16
+      },
+      "confidence": "V",
+      "source": "Imagen de satelite del circuito, Wikimedia Commons (pintura de escapatorias)"
+    },
+    "160": {
+      "word": "LAS VEGAS",
+      "runoffM": 10,
+      "bands": [],
+      "lights": {
+        "kind": "race",
+        "pitchM": 44,
+        "heightM": 14
+      },
+      "confidence": "NV",
+      "source": null
+    },
+    "161": {
+      "word": "MELBOURNE",
+      "runoffM": 14,
+      "confidence": "NV",
+      "source": null
+    },
+    "155": {
+      "word": "SINGAPORE",
+      "runoffM": 11,
+      "bands": [
+        {
+          "colour": "#3f8f5a",
+          "share": 1
+        }
+      ],
+      "pavement": "#b9b3a6",
+      "lights": {
+        "kind": "race",
+        "pitchM": 32,
+        "heightM": 12
+      },
+      "confidence": "S",
+      "source": "Marina Bay Street Circuit, Wikimedia Commons (pintura verde, pianos rojiblancos, torres de luz)",
+      "kerb": [
+        "#9e2226",
+        "#f0efe8"
+      ]
+    },
+    "151": {
+      "word": "LONG BEACH",
+      "runoffM": 8,
+      "cushion": "tyres",
+      "concrete": "#dad8d1",
+      "wrapShare": 0.6,
+      "confidence": "S",
+      "source": "Grand Prix of Long Beach, Wikimedia Commons (muro claro, pianos rojiblancos, neumaticos)",
+      "kerb": [
+        "#d02e2a",
+        "#f3f2eb"
+      ]
+    },
+    "7": {
+      "word": "MIAMI",
+      "runoffM": 13,
+      "bands": [
+        {
+          "colour": "#2aa3b8",
+          "share": 1
+        }
+      ],
+      "confidence": "V",
+      "source": "Miami Grand Prix 2022, Wikimedia Commons (franja turquesa junto al muro, pianos azules y blancos)",
+      "kerb": [
+        "#2480b8",
+        "#f3f2eb"
+      ]
+    },
+    "153": {
+      "word": "MADRID",
+      "runoffM": 13,
+      "confidence": "NV",
+      "source": null
+    },
+    "4": {
+      "word": "CORONADO",
+      "cushion": "tyres",
+      "runoffM": 9,
+      "confidence": "NV",
+      "source": null
+    },
+    "5": {
+      "word": "ST PETE",
+      "cushion": "tyres",
+      "runoffM": 8,
+      "confidence": "S",
+      "source": "Grand Prix of St. Petersburg 2012 y 2016, Wikimedia Commons (muro rojo, pianos rojiblancos, filas de neumaticos, palmeras)",
+      "wraps": [
+        "#a8272b",
+        "#8f1f24",
+        "#f2eee2"
+      ],
+      "wrapShare": 0.75
+    },
+    "6": {
+      "word": "ADELAIDE",
+      "cushion": "tyres",
+      "runoffM": 9,
+      "confidence": "NV",
+      "source": null
+    },
+    "47": {
+      "word": "CHICAGO",
+      "cushion": "tyres",
+      "runoffM": 8,
+      "confidence": "NV",
+      "source": null
+    },
+    "82": {
+      "word": "DETROIT",
+      "cushion": "tyres",
+      "runoffM": 8,
+      "confidence": "NV",
+      "source": null
+    }
+  },
+  "circuit": {
+    "wallM": 12,
+    "runoffM": 26,
+    "clearM": 0.8,
+    "minM": 0.6,
+    "barrier": "armco",
+    "rails": 3,
+    "cushion": "tyres",
+    "foam": [
+      "#d9dcda",
+      "#d9dcda",
+      "#b9322c"
+    ],
+    "heightM": 1.0,
+    "fenceM": 2.4,
+    "asphalt": "#77787a",
+    "marshalM": 420,
+    "steel": "#a9b0b2",
+    "confidence": "NV"
+  }
+}

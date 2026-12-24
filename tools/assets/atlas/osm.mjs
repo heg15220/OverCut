@@ -15,7 +15,7 @@ const selected = new Set(process.argv.slice(2).map(Number));
 const endpoint = "https://overpass-api.de/api/interpreter";
 const attribution = "© OpenStreetMap contributors";
 const licence = "https://www.openstreetmap.org/copyright";
-const agent = "OverCut-Atlas/1.0 (offline circuit geometry; https://github.com/heg15220/OverCut)";
+const agent = "geographic-catalogue/2.0";
 
 function bounds(site) {
   // A closed course fits in a disc of radius half its length around any

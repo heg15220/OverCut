@@ -36,9 +36,11 @@ test("the Algarve alias finds Portimão with or without accents and preserves hi
 });
 
 test.each([
-  ["street", "madring", /MADRING.*GLB Atlas.*5.431 km/, "atlas-153"],
+  ["street", "madring", /MADRING.*GLB Atlas.*5\.398 km/, "atlas-153"],
   ["street", "Bakú", /Baku City Circuit.*GLB Atlas/, "atlas-154"],
   ["street", "Singapur", /Marina Bay Street Circuit.*GLB Atlas/, "atlas-155"],
+  ["street", "Valencia", /Valencia.*GLB Atlas.*2008–2012.*5\.419 km/, "valencia-1"],
+  ["street", "València", /Valencia Street Circuit.*GLB Atlas.*5\.389 km/, "atlas-163"],
   ["road", "Circuito Internacional de Buddh", /Buddh International Circuit.*GLB Atlas/, "atlas-156"],
   ["road", "Korea International Circuit", /Yeongam.*2010–2013/, "yeongam-1"],
   ["road", "Losail", /Lusail International Circuit.*GLB Atlas/, "atlas-157"],

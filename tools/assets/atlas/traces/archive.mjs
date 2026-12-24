@@ -6,7 +6,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {createHash} from 'node:crypto';
 const dir=new URL('../../.cache/atlas-traces/',import.meta.url);
 await fs.mkdir(dir,{recursive:true});
-const ua="OverCut-Atlas/1.0 (historic circuits; https://github.com/heg15220/OverCut)";
+const ua="geographic-catalogue/2.0";
 async function fetchFile(url,file,convert) {
   const dst=new URL(file+'.json',dir);
   try {return JSON.parse(await fs.readFile(dst))}catch{}

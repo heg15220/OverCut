@@ -171,8 +171,25 @@ SOFTWARE.
     https://esa-worldcover.org/en/data-access
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
-    USGS 3DEP | approximate
-    Service road: provisional apron
+    USGS 3DEP | OverCut fieldwork June 2026 NASCAR (18-21 June 2026)
+    Street survey June 2026 NASCAR (18-21 June 2026) | fieldwork/4/sheet.json
+    plan25 | NASCAR San Diego official course map, October 2025 (walls and run-offs drawn on an orthophoto) | 2025-10
+    fac26 | Official June 2026 facility map (oblique drawing) | 2026-06
+    nav48 | US Navy photo 9762748, aerial of T9-T12 during the race weekend | 2026-06 | public domain
+    nav54 | US Navy photo 9762754, aerial of T7-T12 | 2026-06 | public domain
+    nav63 | US Navy photos 9762763 and 9762767, aerials of T2-T4 and the pier | 2026-06 | public domain
+    navpit | US Navy photos 9762775, 9763010, 9763011, 9763016 and 9763021, frontstretch and pit road | 2026-06 | public domain
+    nas26 | NASCAR event gallery, build and race photographs | 2026-06
+    naip24 | USGS NAIPPlus orthophoto, 0.3 m | most recent NAIP of the service (2024 by catalogue, not stated by the server) | public domain
+    cosd12 | County of San Diego orthophoto, 0.15 m | 2012 | public service, no licence text
+    osm26 | OpenStreetMap raceway ways 1530494781 to 1530494784 | 2026-06-18 | ODbL
+    stalls26 | Official pit stall sheets, 41 stalls | 2026-06
+    es26 | Press playbook of the event: pit road, commit line, restart zone | 2026-06
+    wiki | Wikipedia, Coronado Street Course
+    fan26 | FanBuzz preview of the San Diego race, driver comments on turns and tyre packs | 2026-06
+    hangar03 | Concrete Repair Bulletin July-August 2003, Hangar Building 340 | 2003
+    Service road: registered
+    fieldwork/4
 
 005  St Petersburg Grand Prix
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -183,13 +200,30 @@ SOFTWARE.
     https://esa-worldcover.org/en/data-access
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
-    USGS 3DEP | OpenStreetMap
-    https://gpstpete.com/media/attachments/2026/02/09/gpspmap2026-2.pdf
-    https://www.gpstpete.com/media/attachments/2025/02/18/gpspmap2025_v6.pdf
-    https://gpstpete.com/seating-guide
-    USDA NAIP 19 October 2025, fl_m_2708212_sw_17_030_20251019
+    USGS 3DEP | OverCut fieldwork 2026
+    Street survey 2026 | fieldwork/5/sheet.json
+    pin26 | Pinellas County orthoimagery Aerials2026 | 2026-01 | Pinellas County eGIS, public service
+    pin25 | Pinellas County orthoimagery Aerials2025 | 2025-01 | Pinellas County eGIS, public service
+    pin24 | Pinellas County orthoimagery Aerials2024 | 2024-01 | Pinellas County eGIS, public service
+    pin23 | Pinellas County orthoimagery Aerials2023 | 2023-01 | Pinellas County eGIS, public service
+    pin21 | Pinellas County orthoimagery Aerials2021 | 2021 | Pinellas County eGIS, public service
+    photos24 | 2024 Firestone Grand Prix of St. Petersburg, photographs | 2024-03 | Creative Commons, see each file
+    onboard25 | Turn by turn at St. Petersburg, onboard footage of 2025 | 2025-03 | consulted only
+    photos26 | 2026 St. Petersburg galleries (Friday, Saturday, Sunday) | 2026-03-01 | consulted only
+    map26 | INDYCAR track map 2026 | 2026 | consulted only
+    pits26 | INDYCAR pit assignments, St. Petersburg 2026 | 2026-02 | consulted only
+    photos25 | 2025 St. Petersburg galleries | 2025-03-02 | consulted only
+    fest26 | Festival map 2026 | 2026 | consulted only
+    build | St. Pete track build, INDYCAR 2025-02-06 and earlier years | 2025-02 | consulted only
+    dali | The Dali Museum, building facts and photographs | 2011-2026 | consulted only; Wikimedia Commons photographs under CC
+    maha | Mahaffey Theater photographs | 2011-2021 | Creative Commons, see each file
+    lang | Al Lang Stadium photographs | 2006-2015 | Creative Commons, see each file
+    tower | FAA/AAAE contract tower construction data | 2023-06 | consulted only
+    bayt | Bayfront Tower, Skyscraper Center | 2026 | consulted only
+    nascar26 | St. Petersburg circuit turn by turn, 2026 truck race of the same weekend | 2026-02-27 | consulted only
+    t4news | Changes to St. Petersburg track after the 2023 crash | 2024-03 | consulted only
     Service road: registered
-    OpenMapTiles/516
+    fieldwork/5
 
 006  Adelaide Street Circuit
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -204,17 +238,40 @@ SOFTWARE.
     https://esa-worldcover.org/en/data-access
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
-    Mapterhorn | approximate
+    Mapterhorn | OverCut fieldwork 1994
+    Street survey 1994 | fieldwork/6/sheet.json
+    gp1994 | Vista rápida pública de aerofotografía histórica de Australia Meridional, negativos 04869_00002 y 04869_00003 | 1994-11-13 | CC BY 4.0 (catálogo de centros de foto); la vista rápida lleva marca de agua
+    gp1995 | Ídem, negativos 05042_00009, 05042_00010, 05042_00011 y 05039_00003 | 1995-11-12 | como gp1994
+    gp1993 | Ídem, negativos 04725_00002 y 04725_00003 | 1993-11-07 | como gp1994
+    gp1992 | Ídem, negativos 04718_00002 y 04718_00003 | 1992-11-05 | como gp1994
+    coakerb | City of Adelaide, Kerb and Water Table | 2016-06 | CC BY 4.0
+    osm | OpenStreetMap, vías raceway 965172249, 405395973, 965172247, 965172244, 80332886 y 80333211 | 2026-12 | ODbL 1.0
+    plan1984 | Plano de proyecto del circuito, D. K. Gredon and Associates, reproducido por Australian Muscle Car | 1984 | referencia visual, no redistribuida
+    start1994 | Salida del Gran Premio de Australia de 1994, Motor Sport Magazine | 1994-11-13 | referencia visual, no redistribuida
+    msm1990 | Recta Brabham en 1990, Motor Sport Magazine | 1990-11-04 | referencia visual, no redistribuida
+    msm1994 | Hill y Schumacher en la horquilla, 1994, Motor Sport Magazine | 1994-11 | referencia visual, no redistribuida
+    msm1995 | Hakkinen en Brewery Bend (curva 10) con Rundle Road detrás, 1995, Motor Sport Magazine | 1995-11 | referencia visual, no redistribuida
+    msm1985 | Prost ante el Adelaide Fruit and Produce Exchange, 1985, Motor Sport Magazine | 1985-11-03 | referencia visual, no redistribuida
+    f1i | Contacto Hill-Schumacher en la curva 6, F1i.com | 1994-11-13 | referencia visual, no redistribuida
+    racefans | Contacto Hill-Schumacher en la curva 6, RaceFans | 1994-11-13 | referencia visual, no redistribuida
+    senna | Adelaide Grand Prix Track Senna Chicane, Wikimedia Commons | principios de los noventa | Creative Commons (ver ficha en Commons)
+    pit1995 | Recta de boxes montada, 1995 Australian Grand Prix 1, Wikimedia Commons | 1995-11 | Creative Commons (ver ficha en Commons)
+    hairpin95 | Horquilla de boxes desde la tribuna, PlanetF1 | 1995-11 | referencia visual, no redistribuida
+    tv1995 | Meta de 1995 con Hill, F1i.com | 1995-11-12 | referencia visual, no redistribuida
+    racefans94pod | Celebración ante los garajes en 1994, RaceFans | 1994-11-13 | referencia visual, no redistribuida
+    abc1990 | Meta de 1990 con Piquet, ABC News vía inkl | 1990-11-04 | referencia visual, no redistribuida
+    gpd1985 | Boxes y recta Brabham en 1985, GP Destinations | 1985-11 | referencia visual, no redistribuida
+    brabham85 | Recta Brabham en 1985, GP Destinations | 1985-11 | referencia visual, no redistribuida
+    amc | Chicane en 1985, carrera de apoyo, Australian Muscle Car | 1985-11 | referencia visual, no redistribuida
+    stag87 | Senna ante el Stag Hotel en 1987, Speedcafe | 1987-11-15 | referencia visual, no redistribuida
+    stag88 | Patrese entra en Rundle Road en 1988, Speedcafe | 1988-11-13 | referencia visual, no redistribuida
+    stagnow | The Stag Hotel, Wikimedia Commons | posterior a 2000 | Creative Commons (ver ficha en Commons)
+    exchange | Adelaide Fruit and Produce Exchange Building, Wikimedia Commons | posterior a 2000 | Creative Commons (ver ficha en Commons)
+    none | Sin fuente
+    heritage1996 | City of Adelaide, Old Grandstand, Victoria Park Racecourse, ficha de patrimonio con fotografías | 1996 | referencia visual, no redistribuida
+    heritagenow | Experience Adelaide, Grandstand, Victoria Park Racecourse | posterior a 2010 | referencia visual, no redistribuida
     Service road: registered
-    way/80333211
-    Adelaide 500 hospitality aerial and HTS description |
-    https://gis.cityofadelaide.com.au/image/rest/services/Aerial_Imagery/AERIAL_2025_05_WGS84_PUBLIC/ImageServer
-    https://meetings.cityofadelaide.com.au/documents/s7150/Representation%20-%20Adelaide%20500.pdf#page=10
-    https://intentsmag.com/2009/08/01/unique-structure-built-for-australian-sporting-event/
-    https://www.iedm.com.au/projects/500-adelaide-v8-supercar-event
-    https://speedcafe.com/adelaide-500-pit-building-put-up-for-sale/
-    https://assets.adelaide500.com.au/app/uploads/2024/09/23143940/VAILO-Adelaide-500-2024-Shared-Hospitality-Brochure-Version-23.09.pdf#page=2
-    https://assets.adelaide500.com.au/app/uploads/2024/11/18110932/3076_WDMStudio_ADL500_2025_ExclusiveCorporatePackages_A4_v3.0.pdf#page=4
+    fieldwork/6
 
 007  Miami International Autodrome
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -225,9 +282,24 @@ SOFTWARE.
     https://esa-worldcover.org/en/data-access
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
-    USGS 3DEP | OpenTrackData
+    USGS 3DEP | OverCut fieldwork 2025
+    Street survey 2025 | fieldwork/7/sheet.json
+    mdc26 | Miami-Dade County aerial photography, 3 inch, layer Image of MDCImagery | titled 2026 aerial; exact flight day not published. The short layouts announced in September 2024 are built, so it is later than that. Probably winter 2025-26 | public county service, no licence text in the service; used only to measure
+    start25 | The first three rows of the grid ahead of the race start, Miami GP 2025 | 2025-05-04 | CC BY-SA 4.0
+    t1_25 | Race start at Turn 1, header photograph of the F1 circuit guide | 2025 race by the liveries; the page gives no date | copyright Formula 1, visual reference only
+    air24 | F1 aerial photograph of the Miami circuit, file 240505 | 2024-05-05 by the file name | copyright Formula 1, visual reference only
+    f1map | Official circuit map, Miami | 2025 | copyright Formula 1, visual reference only
+    openf1 | OpenF1 car positions, sessions 9498 and 10029 | 2024 and 2025 | facts, not redistributed
+    sar23 | Umbra open data, spotlight radar image of the 2023 race weekend, 0.5 m | 2023-05-06 | CC BY 4.0
+    kit25 | Campus map in the event media kit | 2025 | copyright, facts only
+    map23 | Campus map with grandstand names | 2023 | copyright, facts only
+    walk22 | Track walk photographs, article 10281667 | 2022-05 | copyright, visual reference only
+    grid24 | Start-Finish Straight at the 2024 Miami Grand Prix.jpg | 2024-05-05 | CC BY-SA 4.0
+    geobrugg | Miami International Autodrome project page | 2022 | copyright, facts only
+    notes25 | Summaries of the 2025 race director notes: circuit changes and DRS | 2025-05-02 | facts only
+    dolphins16 | Hard Rock Stadium modernization fact sheet | 2016-09 | facts only
     Service road: registered
-    way/1017340352
+    fieldwork/7
 
 008  Shell V-Power Motorsports Park at The Bend
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -879,13 +951,30 @@ SOFTWARE.
     https://esa-worldcover.org/en/data-access
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
-    USGS 3DEP | approximate
-    https://www.nascarchicago.com/wp-content/uploads/sites/1039/2025/06/05/CHI-25-1288109-2025-CSR-Course-Map-Clubs-1.pdf
-    https://chicago.suntimes.com/live/chicago-nascar-street-race-2023-live-updates-news
-    USDA NAIP 3 August 2025, il_m_4108712_nw_16_060_20250803
+    USGS 3DEP | OverCut fieldwork 2025
+    Street survey 2025 | fieldwork/47/sheet.json
+    naip23 | USDA NAIP 2023, tiles m_4108712_nw_16 and m_4108704_sw_16, 0.30 m | 2023-07-10 | US Government, public domain
+    cook18 | Cook County orthophoto 2018, 6 in, Illinois Geospatial Data Clearinghouse (ISGS) | 2018 (spring, leaf-off) | public ISGS clearinghouse service; measured only, image not kept in the repo
+    map25 | Chicago Street Race 2025 official course map (turns, pit road, finish), via NBC Chicago | 2025-07 | consulted, facts only
+    fest23 | 2023 festival map (which carriageways of Michigan Ave and Lake Shore Dr are used) | 2023-06 | consulted, facts only
+    drone23 | NASCAR drone lap of the finished circuit, 2023 | 2023-07 | consulted, facts only
+    onb24 | 2024 Xfinity onboard | 2024-07-06 | consulted, facts only
+    xf25 | 2025 Xfinity race, official extended highlights | 2025-07-05 | consulted, facts only
+    cup25 | 2025 Cup race highlights | 2025-07-06 | consulted, facts only
+    onb25 | 2025 Cup winner onboard | 2025-07-06 | consulted, facts only
+    nbcpit | NBC Sports, pit road facts (stall 28 ft by 16 ft 9 in) | 2023-06 | consulted, facts only
+    wiki | Chicago Street Course, Wikipedia (2.140 mi) | 2026-12 | CC BY-SA 4.0
+    fd23 | Drone flight over the finished 2023 build (stands, footbridges, diagonal wall at T1-T6) | 2023-07 | consulted, facts only
+    drone25 | Aerial still of the 2025 build at Congress Plaza (exact page not recorded by stage 1) | 2025-06/07 | consulted, facts only
+    osm | OpenStreetMap building footprints and tags | 2026-12 | ODbL 1.0, (c) OpenStreetMap contributors
+    build23 | ABC7 Chicago: engineers set up barricades and grandstands (about 2,000 concrete blocks of 10,000 lb, fence 12 ft with the block) | 2023-06 | consulted, facts only
+    fount | Buckingham Fountain, Wikipedia and Chicago Park District | 2026-12 | CC BY-SA 4.0
+    bowsp | The Bowman and The Spearman, Wikipedia | 2026-12 | CC BY-SA 4.0
+    auditorium | Auditorium Building, Skyscraper Center (72.6 m, 17 floors) | 2026-12 | consulted, facts only
+    cup24 | 2024 Cup race, official extended highlights | 2024-07-07 | consulted, facts only
+    blocks23 | AP report on the construction of the street course | 2023 | consulted, facts only
     Service road: registered
-    NASCAR Chicago 2025
-    USDA NAIP 2025
+    fieldwork/47
     https://www.chicagoparkdistrict.com/parks-facilities/clarence-f-buckingham-memorial-fountain
     https://webapps1.chicago.gov/landmarksweb/web/landmarkdetails.htm?lanId=1257
     https://www.choosechicago.com/articles/parks-outdoors/buckingham-fountain-in-grant-park/
@@ -1439,9 +1528,34 @@ SOFTWARE.
     https://esa-worldcover.org/en/data-access
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
-    USGS 3DEP | OpenStreetMap (2021)
+    USGS 3DEP | OverCut fieldwork 2021
+    Street survey 2021 | fieldwork/82/sheet.json
+    det2020 | MiSAIL 2020, ortofoto de 6 pulgadas del condado de Wayne, servicio de la ciudad de Detroit | 2020-03-07 | servicio público de la ciudad de Detroit y el condado de Wayne; el servicio no declara licencia
+    det2024 | MiSAIL primavera de 2024, ortofoto de 6 pulgadas del condado de Wayne | 2024-03 | servicio público de la ciudad de Detroit y el condado de Wayne; el servicio no declara licencia
+    naip2018 | NAIP 2018, m_4208241_nw_17_060_20180706 | 2018-07-06 | dominio público (USDA)
+    naip2022 | NAIP 2022, m_4208241_nw_17_060_20220811 | 2022-08-11 | dominio público (USDA)
+    guide2022 | 2022 Chevrolet Detroit Grand Prix, guía oficial con plano de la sede | 2022-05-31 | consulta
+    tv2021 | Imágenes del accidente de la curva 6, carrera 1 de 2021 | 2021-06-12 | consulta
+    ob2021l | Vuelta a bordo de Indy Lights, entrenamiento del 11 de junio de 2021 | 2021-06-11 | consulta
+    ob2021i | Cámaras a bordo y de pista de la carrera 2 de IndyCar de 2021 | 2021-06-13 | consulta
+    air2021 | Vista aérea en las imágenes de la carrera 2 de 2021 | 2021-06-13 | consulta
+    hl2021 | Resumen de la carrera 1 de 2021 | 2021-06-12 | consulta
+    sun2021 | Resumen del domingo de 2021 | 2021-06-13 | consulta
+    pole2019 | Vuelta de la pole de 2019 a bordo | 2019-06 | consulta
+    visor2018 | Vuelta con cámara en el casco, hacia 2018 | 2018-06 | consulta
+    visor2016 | Vuelta con cámara en el casco y calle de boxes de 2016 | 2016-06 | consulta
+    walk2022 | Paseo por la pista de 2022 | 2022-06 | consulta
+    build2012 | Belle Isle under construction in anticipation for Grand Prix, ClickOnDetroit | 2012-04-09 | consulta
+    carillon | Nancy Brown Peace Carillon, Wikipedia | 2026-12 | consulta
+    fountain | James Scott Memorial Fountain, Wikipedia | 2026-12 | consulta
+    casino | Belle Isle Casino, Historic Detroit | 2026-12 | consulta
+    conserv | Belle Isle Conservatory, Wikipedia | 2026-12 | consulta
+    williams | Alpheus Starkey Williams Monument, Historic Detroit | 2026-12 | consulta
+    dossin | Dossin Great Lakes Museum, Wikipedia | 2026-12 | consulta
+    trackwiki | Raceway at Belle Isle Park, Wikipedia | 2026-12 | consulta
+    indycar | Belle Isle, IndyCar | 2026-12 | consulta
     Service road: registered
-    Orthophoto
+    fieldwork/82
 
 083  Bristol Motor Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -2450,9 +2564,22 @@ SOFTWARE.
     https://esa-worldcover.org/en/data-access
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
-    USGS 3DEP | OpenTrackData
+    USGS 3DEP | OverCut fieldwork 2025 IndyCar
+    Street survey 2025 IndyCar | fieldwork/151/sheet.json
+    la2011 | LARIAC3 aerial 2011, 0.1 m | 2011-04-12 | County of Los Angeles terms of use: copy, publish, distribute and adapt
+    la2014 | LARIAC4 aerial 2014, 0.1 m | 2014-03-05 | County of Los Angeles terms of use: copy, publish, distribute and adapt
+    noaa2015 | NOAA NGS 2015 0.5 m | 2015-04-18 | public domain
+    noaa2025 | NOAA NGS 2025 0.25 m | 2025 (published 2025-04-02) | public domain
+    indycar_ph | IndyCar photographs 2025 | 2025-04-11/13 | reference only
+    changes24 | Streets of Long Beach receive changes | 2024-04 | reference only
+    map26 | IndyCar track map | 2026 | reference only
+    fan25 | 2025 Official Fan Guide, circuit map pp. 30-31 | 2025-04 | reference only
+    build25 | Track build for the 2025 Acura Grand Prix of Long Beach | 2025-02-20 | reference only
+    spfa | Rainbow Bridge, SPF:architects | 2017-12 | reference only
+    wyland | Planet Ocean mural, Long Beach Arena | 1992 | reference only
+    coaster | Pike footbridge build article | 2003 (article) | reference only
     Service road: registered
-    Orthophoto
+    fieldwork/151
 
 152  New Jersey Motorsports Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -2475,9 +2602,28 @@ SOFTWARE.
     https://esa-worldcover.org/en/data-access
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
-    Mapterhorn | bacinger/f1-circuits
+    Mapterhorn | OverCut fieldwork 2026
+    Street survey 2026 | fieldwork/153/sheet.json
+    sat26 | Ayuntamiento de Madrid, imagen de satélite, verano de 2026 (WMS IMAGENES_SATELITE, capa SATELITE_2026_VR, ~0,3 m) | 2026, verano | CC BY 4.0
+    orto25 | Ayuntamiento de Madrid, ortofoto 2025 (obra en curso), control de registro | 2025 | CC BY 4.0
+    rf26 | RaceFans, first pictures of the Madring | 2026-09-09
+    race26 | The Race, first impressions of the Madring | 2026-09
+    madring | Madring, ficha oficial del circuito | 2026
+    tel26 | OpenF1, posición de los coches, clasificación, sesión 11365 | 2026-09-12
+    f1 | Formula 1, ficha del Gran Premio de España 2026 | 2026
+    evmap | Madring, plano oficial del evento (PDF vectorial) | 2026 | consulta, sin copia
+    padmap | Madring, plano del paddock | 2026 | consulta, sin copia
+    pitbox | Madring, dimensiones de los garajes | 2026-06-15 | consulta, sin copia
+    nussli | Última Hora, gradas, hospitality y puentes del Madring | 2026-07-23 | consulta, sin copia
+    race26b | The Race, what we learned exploring F1's newest track | 2026-06-20 | consulta, sin copia
+    madpr | Madring, nota de prensa con fotos del recinto terminado | 2026-09 | consulta, sin copia
+    mcl26 | McLaren, meet the Madring (foto de la curva 1) | 2026-09 | consulta, sin copia
+    f1cg | Formula 1, guía del Madring (fotos del 9 de septiembre) | 2026-09-09 | consulta, sin copia
+    race27 | The Race, three changes planned for the Madring in 2027 | 2026-09 | consulta, sin copia
+    ovt | Overture Maps, Buildings | 2026 | ODbL 1.0
+    dtm | Modelo de elevaciones del Atlas, retornos de cubierta que quedan sobre los pabellones 12 y 14 | sin fecha por píxel | CC BY 4.0
     Service road: registered
-    way/1552567031
+    fieldwork/153
 
 154  Baku City Circuit
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -2489,9 +2635,30 @@ SOFTWARE.
     https://esa-worldcover.org/en/data-access
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
-    Mapterhorn | OpenTrackData
+    Mapterhorn | OverCut fieldwork 2025
+    Street survey 2025 | fieldwork/154/sheet.json
+    fia25map | FIA 2025 Baku event, circuit map (vector) | 2025-09-18 | FIA document, facts only
+    cadpit24 | FIA 2024 Azerbaijan GP, circuit map, pit lane drawing and red zones V2 | 2024-09-03 | FIA document, facts only
+    t1cad25 | FIA 2025 Azerbaijan GP, Race Director's event notes, drawing of turn 1 | 2025-09-18 | FIA document, facts only
+    entrycad25 | FIA 2025 Azerbaijan GP, Race Director's event notes, drawing of the pit entry | 2025-09-18 | FIA document, facts only
+    f2notes25 | FIA F2 2025 Baku event notes, photographs | 2025-09-18 | FIA document, facts only
+    skysat18 | Baku City Circuit, April 9, 2018 SkySat (Wikimedia Commons) | 2018-04-09 | CC BY-SA 4.0, Planet Labs
+    photo18 | 2018 Azerbaijan GP, trackside photographs of turn 16 (Ricciardo, Alonso, Vettel and others) | 2018-04 | see each Commons file
+    photo19 | 2019 Azerbaijan GP, race photographs of the pit straight | 2019-04-28 | see each Commons file
+    bcc97 | Baku City Circuit, Track changes at Baku City Circuit | undated, 2017 according to press copies | facts only
+    sky16 | Kerbs at turns 6 and 12 replaced by markings | 2016-06-17 | facts only
+    speedcafe21 | Ten track changes made to Baku street circuit | 2021-06-04 | facts only
+    racefans21 | Leclerc approves of turn eight kerb changes | 2021-06-03 | facts only
+    guide24 | Baku City Circuit, event guide 2024 with grandstand map | 2024
+    geobrugg24 | Geobrugg, Baku City Circuit project page: double mobile concrete barrier and debris fence | 2024
+    photo17 | 2017 Azerbaijan GP and F2, photographs of turns 8 to 12 | 2017-06
+    photo26 | 2026 Azerbaijan GP, race photographs (Wikimedia Commons); used for permanent items and building faces, panel colours of that year are noted | 2026-09
+    overture | Overture Maps building footprints (project context file atlas-context/154) | 2026
+    wiki | Wikimedia Commons photographs of the monuments along the lap (Maiden Tower, Government House, Philharmonic, Ismailiyya, Park Bulvar) | 2015-2016
+    planetf1_24 | FIA reveal 16 changes to the Baku track (list of the FIA notes of 2024) | 2024-09-12 | press article, facts only
+    formularapida25 | Baku City Circuit, circuit changes 2025 | 2025-09-18 | press article, facts only
     Service road: registered
-    way/1513267145
+    fieldwork/154
 
 155  Marina Bay Street Circuit
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -2503,9 +2670,32 @@ SOFTWARE.
     https://esa-worldcover.org/en/data-access
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
-    Mapterhorn | OpenTrackData
+    Mapterhorn | OverCut fieldwork 2025
+    Street survey 2025 | fieldwork/155/sheet.json
+    lta26 | LTA DataMall static geospatial data: KerbLine, LaneMarking, RetainingWall | 2026-09 | Singapore Open Data Licence
+    sky18 | Marina Bay Street Circuit, May 8, 2018 SkySat, about 0.94 m/px, Planet Labs | 2018-05-08 | CC BY-SA 4.0
+    f1pos | OpenF1 car positions, sessions 9602, 9892 and 11384, registered on the ruler | 2024-2026
+    osm | OpenStreetMap: raceway, pit lane and pit building | 2026-12 | ODbL
+    rsky24 | Rochor overhead view from Centennial Tower: T1 to T3 | 2024-04-26 | CC BY-SA 4.0
+    flyer24 | Pit straight at night from the Singapore Flyer, September 2024 | 2024-09-14 | CC BY-SA 4.0
+    flyer26 | Marina Bay Street Circuit near Singapore Flyer 11Jul2026 02 | 2026-07-11 | CC BY 4.0
+    bw23 | Preparations for the 2023 Singapore Grand Prix, BugWarp 01 to 25 (T12, Anderson Bridge, T18, T19, pit straight, Esplanade Bridge) | 2023-08-16 to 2023-08-20 | CC BY 4.0
+    kerb19 | Singapore SG Marina Bay Street Circuit 2019, 4479, 4482 and 4488 | 2019-11-04 | CC BY-SA 4.0
+    sc23 | First look at Singapore GP track changes, photographs consulted | 2023-09-14
+    fia24 | FIA Race Director's Event Notes, Singapore 2023 and 2024 | 2024-09
+    map23 | Official 2023 circuit map with turn numbers | 2022-10-14
+    o48 | Singapore grandstand guides (13 pages): seating plans with rows and seats, side of the track, screens, spectator photographs | 2023-06 to 2026-11 | consulted only
+    stb25 | F1 Pit Building Rental Info Kit, Singapore Tourism Board | 2025-09-16 | consulted only
+    gpss25 | Grand Prix Season Singapore 2025 guide, photograph of T1 to T3 | 2025-09 | consulted only
+    light08 | Singapore GP lighting system: aluminium truss 10 m high on steel pylons 32 m apart, projectors 4 m apart | 2008 | consulted only
+    mb22 | Mercedes-AMG F1, Singapore circuit changes article, photographs of 2022 | 2022-10 | consulted only
+    wiki | Marina Bay Street Circuit, Wikipedia | 2026-12 | CC BY-SA 4.0
+    know | General knowledge of the building, not checked against a document in this survey
+    roots | National Heritage Board: Singapore River Bridges, Civilian War Memorial | 2026-12 | consulted only
+    f1web | Formula 1, Singapore Grand Prix 2025: 4.927 km, 62 laps, 305.337 km, 19 turns | 2025-10
+    ctbuh | CTBUH, South Beach towers | 2026-12
     Service road: registered
-    way/100484287
+    fieldwork/155
 
 156  Buddh International Circuit
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -2535,3 +2725,146 @@ SOFTWARE.
     Service road: registered
     way/1037707300
     way/196193732
+
+158  Circuit de Monaco
+    IGN BD ORTHO | © IGN – BD ORTHO®, France, extraction 2026 | Licence Ouverte Etalab 2.0
+    https://geoservices.ign.fr/bdortho  https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    Mapterhorn | OverCut fieldwork 2025
+    Street survey 2025 | fieldwork/158/sheet.json
+    ign23 | 2023 | Licence Ouverte 2.0
+    op2020 | 2020 | Licence Ouverte 2.0
+    op2017 | 2017 | Licence Ouverte 2.0
+    op2014 | 2014 | Licence Ouverte 2.0
+    photos22 | 2022-05-23 | CC0
+    photos19 | 2019 | CC BY-SA
+    hamilton25 | 2025-05-23 | CC BY 4.0
+    osm | 2026-12 | ODbL
+    openf1 | 2024-2026 | open API
+    st_map | 2026 | consulted only
+    stands25 | 2025-05-31 | Wikimedia Commons
+    rest25 | 2025-05-31 | Wikimedia Commons
+    skysat18 | 2018-04-01 | CC BY-SA 4.0
+    fia25 | 2025-05 | consulted only
+    pitpass25 | 2025 | consulted only
+    Service road: registered
+    fieldwork/158
+
+159  Jeddah Corniche Circuit
+    ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
+    https://esa-worldcover.org/en/data-access  https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    Mapterhorn | OverCut fieldwork 2025
+    Street survey 2025 | fieldwork/159/sheet.json
+    umbra24 | Umbra open data, SAR GEC 0,5 m del 2024-03-09 06:37 UTC (sábado de carrera de 2024, con todo montado), registrada sobre el eje FIA y OpenF1 | 2024-03-09 | CC BY 4.0, Umbra
+    fia_map25 | FIA, 2025 Saudi Arabian Grand Prix, Circuit Map y Pit Lane Drawing | 2025-04-17 | documento público de la FIA, solo hechos
+    fia_notes25 | FIA, 2025 Race Director event notes V2, apartado 26 Changes to the Circuit | 2025-04-18 | documento público de la FIA, solo hechos
+    fia_notes23 | FIA, 2023 Race Director event notes V3, Changes to the Circuit | 2023-03-17 | documento público de la FIA, solo hechos
+    openf1 | OpenF1, posición de los coches, sesiones 9476 (2024) y 10018 (2025) | 2025-04-20 | API pública
+    osm | OpenStreetMap, vías highway=raceway y Pit Lane | 2026-03 | ODbL
+    rf_t2_23 | RaceFans / XPB, vista aérea de T1-T2 y T22-T23 (anclada por homografía) | 2023-03-18 | consulta visual, no se guarda
+    rf_t1_25 | RaceFans, tomas cenitales de T1 y T2 en 2025 | 2025-04-18 | consulta visual, no se guarda
+    xpb_day_23 | RaceFans / XPB, aérea de día de T8 a T18 (anclada en tres zonas) | 2023-03-17 | consulta visual, no se guarda
+    xpb_sky_23 | RaceFans / XPB, aérea nocturna de T6-T10 y T17-T20 (anclada) | 2023-03-18 | consulta visual, no se guarda
+    rb_sky_23 | RaceFans / Red Bull, aérea nocturna de T4-T6 y T19-T21 (anclada) | 2023-03-17 | consulta visual, no se guarda
+    pirelli_24 | RaceFans / Pirelli, fotos a pie de pista de T5 y T3 | 2024-03-06 | consulta visual, no se guarda
+    xpb_t27_23 | RaceFans / XPB, aérea de T27 (anclada) | 2023-03-18 | consulta visual, no se guarda
+    rb_t26_25 | RaceFans / Red Bull, cenital de T26 en 2025 | 2025-04-19 | consulta visual, no se guarda
+    rb_t27_25 | RaceFans / Red Bull, T27 en la carrera de 2025 | 2025-04-20 | consulta visual, no se guarda
+    rf_race25 | RaceFans, galería de la carrera de 2025 | 2025-04-20 | consulta visual, no se guarda
+    rf_quali25 | RaceFans, galería de la clasificación de 2025 | 2025-04-19 | consulta visual, no se guarda
+    rf_prac25 | RaceFans, galería de los libres de 2025 | 2025-04-18 | consulta visual, no se guarda
+    overture | Overture Maps, edificios, versión 2026-11-18 | 2026-11-18 | ODbL
+    sat26 | Jeddah Corniche Circuit viewed from above, vista satélite de baja resolución de 2026, Commons (GéoFr11) | 2026-06-10 | CC0 según Commons
+    aawsat | Asharq Al-Awsat, edificio de boxes del circuito | 2021 | prensa, solo hechos
+    rf_day24 | RaceFans / XPB, tomas de día y aéreas del Gran Premio de 2024 (cubierta de la tribuna, terraza de boxes, puente sur, puente de T25) | 2024-03-07 | consulta visual
+    as_25 | Motorsport Images, detalle de la celosía del paddock, abril de 2025 | 2025-04-18 | consulta visual
+    Service road: registered
+    fieldwork/159
+
+160  Las Vegas Strip Circuit
+    USGS The National Map / USDA NAIP | USGS The National Map, USDA National Agriculture Imagery Program (NAIP) | Public domain, United States
+    https://www.usgs.gov/faqs/what-are-urls-imagery-services-national-map-and-are-they-cached-or-dynamic  https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    Mapterhorn | OverCut fieldwork 2025
+    Street survey 2025 | fieldwork/160/sheet.json
+    naip24 | USDA NAIP orthophoto, Clark County NV, tile m_3611563_ne_11_060_20240516 | 2024-05-16 | public domain (USDA)
+    county20 | Clark County GISMO orthophoto, spring 2020 | 2020 | public county service, consulted for measurement, not redistributed
+    telemetry | Official car positions, cached and refitted to the measured limits (shift -2.97 m E, -2.42 m N, rotation -1.9 mrad, scale 1) | OpenF1 sessions 9640, 9854, 11416 (2024 to 2026) | facts
+    fia25 | Report of the race director's notes for the 2025 Las Vegas Grand Prix (summary of fia25n) | 2025-11-20 | facts
+    dhs25 | US DHS photographs of the 2025 Las Vegas Grand Prix, Wikimedia Commons (54941205802, 54942077056) | 2025-11 | public domain
+    ph26 | Wikimedia Commons photographs of turns 7 and 8 in 2026: Kimi Antonelli Kerb FP3, Lando Norris FP3, Charles Leclerc FP2 | 2026-11 | CC BY-SA, consulted, not stored
+    osm | OpenStreetMap raceway, pit lane 1223479152 and building 1198427833 | 2025 | ODbL
+    f1photo25 | Circuit photographs of the 2025 race week in the circuit guide of formula1.com | 2025-11 | copyright of the publisher, consulted only, nothing stored
+    rj25 | Las Vegas Review-Journal gallery, first day of the 2025 race week (21111950) | 2025-11-20 | copyright of the publisher, consulted only, nothing stored
+    rj24 | Las Vegas Review-Journal reports on the 2024 circuit build: Flamingo bridge, Koval footbridges, Harmon vehicular bridges, Bellagio club | 2024-12 | copyright of the publisher, consulted only, nothing stored
+    rj23 | Las Vegas Review-Journal: temporary bridge and barrier specifications | 2023-08 | copyright of the publisher, consulted only, nothing stored
+    rj26 | Las Vegas Review-Journal and agency photographs of the 2026 race week | 2026-11 | copyright of the publisher, consulted only, nothing stored
+    com24 | Wikimedia Commons, 2024 Las Vegas Grand Prix at the Sphere | 2024-11 | Creative Commons, consulted, not stored
+    osmap | Grandstand map of the Las Vegas Grand Prix | 2025 | copyright of the publisher, consulted only, nothing stored
+    enr | Engineering News-Record on the paddock building | 2023-06 | copyright of the publisher, consulted only, nothing stored
+    fia25n | FIA, 2025 Las Vegas Grand Prix, Race Director's Event Notes, document 4 of 19 November 2025, with drawings of the pit entry and pit exit | 2025-11-19 | copyright of the FIA, consulted only, nothing stored
+    fia24map | FIA, 2024 Las Vegas Grand Prix, Event Notes, Circuit Map and Red Zones, document 9 (vector drawing, registered to the measured permanent section: scale 3.476 m per point, median residual 0.8 m) | 2024-11-21 | copyright of the FIA, consulted only, nothing stored
+    fia24pit | FIA, 2024 Las Vegas Grand Prix, Event Notes, Pit Lane Drawing, document 14, with photographs of the pit entry and exit | 2024-11-21 | copyright of the FIA, consulted only, nothing stored
+    rj22 | Las Vegas Review-Journal, interview with the race project manager on access during the race | 2022 | copyright of the publisher, consulted only, nothing stored
+    Service road: registered
+    fieldwork/160
+
+161  Albert Park Circuit
+    ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
+    https://esa-worldcover.org/en/data-access  https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    Mapterhorn | OverCut fieldwork 2025
+    Street survey 2025 | fieldwork/161/sheet.json
+    sky18 | Melbourne Grand Prix Circuit, March 22, 2018 SkySat, Planet Labs | 2018-03-22 | CC BY-SA 4.0
+    agpc21 | Organiser aerials of the rebuilt corners published by Motor Sport Magazine | files uploaded 2021-06; flight day not published | press pictures, all rights reserved; only looked at and measured
+    press22 | Published widenings of the 2022 layout | 2021-2022 | press text, figures only
+    rd25 | 2025 Australian Grand Prix, Race Director Event Notes V2 | 2025-03 | FIA public document
+    cars26 | Photographs of cars on track at the 2026 Australian Grand Prix, for example McLaren MCL40 of Oscar Piastri (028A8508) | 2026-03 | CC BY-SA 4.0, as listed on Commons
+    osm | OpenStreetMap, Lakeside Drive 15856988, Ross Gregory Drive 987030985, footway 26830807 | edited 2022-2025, read 2026-12-24 | ODbL 1.0
+    telemetry | Car positions of sessions 9484, 9689 and 11230, OpenF1 | 2024-2026 | open data
+    map25 | Official visitor map, 2025 Australian Grand Prix | 2025-03 | copyright AGPC, consulted only
+    stands23 | Grandstand information, photographs from every stand | 2023 | copyright, consulted only
+    bird25 | Aerial from the St Kilda end, gallery of the 2025 Australian Grand Prix | 2025-03 | press photograph, consulted only
+    demol26 | Demolition of the Albert Park pit building | 2026-04 | press photographs, consulted only
+    pitbldg | Melbourne Grand Prix Circuit pit building | undated | CC BY-SA 2.5
+    main22 | Albert Park circuit main straight from above teams' garages, 2022 | 2022-04 | CC BY-SA 4.0
+    prostview | Prost grandstand view | 2023-2025 | copyright, consulted only
+    f1guide | Circuit guide, Albert Park | 2026 | copyright, consulted only
+    chic21 | Aerial of the rebuilt fast section under construction, Motor Sport Magazine (organiser picture) | 2021, during the works | press picture, all rights reserved; only looked at and measured
+    t6crash24 | Photographs of Turn 6 in 2024, two big track changes after F1 crashes in Melbourne | 2024-03, article 2025-01 | press pictures, only looked at
+    t6gpf25 | Turn 6 changes for 2025, interview with the organiser | 2025 | press text, facts only
+    Service road: registered
+    fieldwork/161
+
+163  Valencia Street Circuit
+    PNOA 2010 Valencia | PNOA 2010 CC BY 4.0 scne.es, IGN / CNIG y Generalitat Valenciana. Recorte y reproyección del puerto. | CC BY 4.0
+    https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&REQUEST=GetCapabilities  https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    Mapterhorn | OverCut fieldwork 2012
+    Street survey 2012 | fieldwork/163/sheet.json
+    air | Valencia 2008, aerial view of pit lane and grid, Autosport | 2008 | reference only
+    quay | Formula 1, European GP 2012, quay and yacht berths | 2012 | reference only
+    pnoa | Ortofotos históricas PNOA 2008, 2010 y 2012, IGN / CNIG | 2008–2012 | CC BY 4.0, IGN y comunidades autónomas
+    fia | FIA 2012 European GP race preview | 2012 | reference only
+    plan | 2012 circuit diagram and corner numbers | 2012 | reference only
+    race | Autocar India, 2012 European GP photograph | 2012-06 | reference only
+    bridge | El puente del circuito está listo | 2008-05-31 | reference only
+    stands | Valmor, zonas de público | 2010-06-19 | reference only
+    Service road: registered
+    fieldwork/163

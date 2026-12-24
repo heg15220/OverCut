@@ -10,7 +10,7 @@ import { applyRoadDetail } from "../circuitDetail/road";
 import { buildRoad, ribbonFrames } from "./road";
 import { raceSurface } from "./roadFilm";
 
-const setup = async id => {
+const setup = async (id, cast = false) => {
   const site = await loadSite(id);
   const circuit = circuitFor(atlasRace(site), 2014);
   const road = buildRoad(site, ribbonFrames(site));
@@ -19,6 +19,12 @@ const setup = async id => {
     mesh.material.map?.dispose();
     mesh.material.dispose();
     mesh.material = new THREE.MeshStandardMaterial();
+  }
+  if (cast) {
+    const kerb = road.getObjectByName("atlas-kerb");
+    kerb.geometry.dispose();
+    kerb.geometry = new THREE.BoxGeometry(0.35, 0.08, 0.15);
+    kerb.position.set(...site.points[50]);
   }
   const film = raceSurface(site, circuit, road, 22);
   const get = kind => road.getObjectByName("atlas-" + kind);
@@ -66,6 +72,14 @@ test.each([106, 116])("underpass and bridge %i get distinct rain and elevation c
   const [a,b] = pair.map(i=>filmSampleAt(field, lap.getX(i), 0));
   expect(Math.abs(a.mm-b.mm)).toBeGreaterThan(0.1);
   expect(Math.abs(a.rain-b.rain)).toBeGreaterThan(1);
+  dispose();
+});
+
+test("a separately cast kerb uses its own transform and the nearest road station", async () => {
+  const { get, circuit, dispose } = await setup(106, true);
+  const { position, aOcLap:lap } = get("kerb").geometry.attributes;
+  expect(lap.count).toBe(position.count);
+  for (let k=0; k<lap.count; k++) expect(lap.getX(k)).toBeCloseTo(circuit.distShare[50], 3);
   dispose();
 });
 

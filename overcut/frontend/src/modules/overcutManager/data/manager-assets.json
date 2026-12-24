@@ -1,7 +1,7 @@
 {
  "$comment": "GENERADO por tools/assets/build_assets.py: no editar a mano (SRS 4.3, RF-3D-01). Las rutas son relativas a /manager-assets/.",
  "version": 1,
- "hash": "55b42e8823e433a0",
+ "hash": "61aa5eca0a88fe30",
  "baseUrl": "/manager-assets/",
  "cars": [
   {
@@ -16019,16 +16019,16 @@
    "sha256": "59dac7af40055afa",
    "splineId": "imola-3",
    "spline": "splines/imola-3.json",
-   "lengthM": 4857.7,
+   "lengthM": 4857.5,
    "realKm": 4.909,
-   "lengthError": -0.0104,
+   "lengthError": -0.01049,
    "deviation": {
     "maxM": 3.7,
-    "p95M": 0.25,
-    "meanM": 0.076,
-    "measuredShare": 0.712,
-    "rawMaxM": 5.95,
-    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+    "p95M": 1.1,
+    "meanM": 0.143,
+    "measuredShare": 0.766,
+    "rawMaxM": 4.5,
+    "method": "Mediana de cinco muestras de la diferencia absoluta de semianchos Blender. Se excluyen ensanchamientos y huecos."
    },
    "mirroredFromSource": false,
    "meetsCriterion": false,
@@ -16036,7 +16036,7 @@
    "edgeReference": "líneas pintadas",
    "geoFit": null,
    "start": {
-    "source": "pit-complex",
+    "source": "main-road",
     "shiftM": 0,
     "confidence": "reviewed"
    },
@@ -16073,16 +16073,16 @@
    "sha256": "32c844bde0616ee5",
    "splineId": "indianapolis-2",
    "spline": "splines/indianapolis-2.json",
-   "lengthM": 4006.1,
+   "lengthM": 3998.9,
    "realKm": 4.192,
-   "lengthError": -0.0444,
+   "lengthError": -0.04606,
    "deviation": {
-    "maxM": 17.672,
-    "p95M": 9.629,
-    "meanM": 1.504,
-    "measuredShare": 0.415,
-    "rawMaxM": 18.516,
-    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+    "maxM": 17.69,
+    "p95M": 8.16,
+    "meanM": 4.205,
+    "measuredShare": 0.49,
+    "rawMaxM": 18.5,
+    "method": "Mediana de cinco muestras de la diferencia absoluta de semianchos Blender. Se excluyen ensanchamientos y huecos."
    },
    "mirroredFromSource": false,
    "meetsCriterion": false,
@@ -16093,7 +16093,7 @@
     "reflected": false
    },
    "start": {
-    "source": "sketch+manual",
+    "source": "main-road",
     "shiftM": 556,
     "confidence": "reviewed"
    },
@@ -16185,24 +16185,24 @@
    "sha256": "0e42bd61bc60b6e5",
    "splineId": "istanbul-1",
    "spline": "splines/istanbul-1.json",
-   "lengthM": 5301.5,
+   "lengthM": 5327.9,
    "realKm": 5.338,
-   "lengthError": -0.0068,
+   "lengthError": -0.00189,
    "deviation": {
-    "maxM": 0.297,
-    "p95M": 0.047,
-    "meanM": 0.012,
+    "maxM": 3.48,
+    "p95M": 0.14,
+    "meanM": 0.096,
     "measuredShare": 0.935,
-    "rawMaxM": 0.75,
-    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+    "rawMaxM": 3.595,
+    "method": "Mediana de cinco muestras de la diferencia absoluta de semianchos Blender. Se excluyen ensanchamientos y huecos."
    },
    "mirroredFromSource": false,
-   "meetsCriterion": true,
+   "meetsCriterion": false,
    "reviewApproved": true,
    "edgeReference": "asfalto",
    "geoFit": null,
    "start": {
-    "source": "pit-lane",
+    "source": "main-road",
     "shiftM": 0,
     "confidence": "reviewed"
    },
@@ -16344,16 +16344,16 @@
    "sha256": "e915d9d9f4432fae",
    "splineId": "magny-cours-3",
    "spline": "splines/magny-cours-3.json",
-   "lengthM": 4477.7,
+   "lengthM": 4445.8,
    "realKm": 4.411,
-   "lengthError": 0.0151,
+   "lengthError": 0.00789,
    "deviation": {
-    "maxM": 13.156,
-    "p95M": 7.016,
-    "meanM": 1.647,
-    "measuredShare": 0.448,
-    "rawMaxM": 15.828,
-    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+    "maxM": 13.155,
+    "p95M": 7.095,
+    "meanM": 2.423,
+    "measuredShare": 0.471,
+    "rawMaxM": 16.67,
+    "method": "Mediana de cinco muestras de la diferencia absoluta de semianchos Blender. Se excluyen ensanchamientos y huecos."
    },
    "mirroredFromSource": false,
    "meetsCriterion": false,
@@ -16364,7 +16364,7 @@
     "reflected": false
    },
    "start": {
-    "source": "sketch",
+    "source": "main-road",
     "shiftM": 0,
     "confidence": "reviewed"
    },
@@ -16606,16 +16606,16 @@
    "sha256": "981d29abf1388cb8",
    "splineId": "monza-6",
    "spline": "splines/monza-6.json",
-   "lengthM": 5846.9,
+   "lengthM": 5841.3,
    "realKm": 5.8,
-   "lengthError": 0.0081,
+   "lengthError": 0.00712,
    "deviation": {
     "maxM": 4.875,
-    "p95M": 1.312,
-    "meanM": 0.215,
-    "measuredShare": 0.791,
-    "rawMaxM": 6.078,
-    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+    "p95M": 1.315,
+    "meanM": 0.245,
+    "measuredShare": 0.748,
+    "rawMaxM": 6.08,
+    "method": "Mediana de cinco muestras de la diferencia absoluta de semianchos Blender. Se excluyen ensanchamientos y huecos."
    },
    "mirroredFromSource": false,
    "meetsCriterion": false,
@@ -16626,7 +16626,7 @@
     "reflected": false
    },
    "start": {
-    "source": "sketch+manual",
+    "source": "main-road",
     "shiftM": 2034,
     "confidence": "reviewed"
    },
@@ -16712,24 +16712,24 @@
    "sha256": "8f0bdf60025890c5",
    "splineId": "nurburgring-3",
    "spline": "splines/nurburgring-3.json",
-   "lengthM": 4550,
+   "lengthM": 4546.5,
    "realKm": 4.556,
-   "lengthError": -0.0013,
+   "lengthError": -0.00209,
    "deviation": {
-    "maxM": 2.094,
-    "p95M": 0.047,
+    "maxM": 0.53,
+    "p95M": 0.05,
     "meanM": 0.017,
-    "measuredShare": 0.814,
-    "rawMaxM": 3.828,
-    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+    "measuredShare": 0.812,
+    "rawMaxM": 0.935,
+    "method": "Mediana de cinco muestras de la diferencia absoluta de semianchos Blender. Se excluyen ensanchamientos y huecos."
    },
    "mirroredFromSource": false,
-   "meetsCriterion": false,
+   "meetsCriterion": true,
    "reviewApproved": true,
    "edgeReference": "asfalto",
    "geoFit": null,
    "start": {
-    "source": "manual",
+    "source": "main-road",
     "shiftM": 0,
     "confidence": "reviewed"
    },
@@ -17074,16 +17074,16 @@
    "sha256": "8229f010c3949e39",
    "splineId": "spa-francorchamps-4",
    "spline": "splines/spa-francorchamps-4.json",
-   "lengthM": 7038.8,
+   "lengthM": 7012.4,
    "realKm": 7.004,
-   "lengthError": 0.005,
+   "lengthError": 0.0012,
    "deviation": {
-    "maxM": 3.2,
-    "p95M": 0.1,
-    "meanM": 0.038,
-    "measuredShare": 0.687,
-    "rawMaxM": 4.4,
-    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+    "maxM": 4.1,
+    "p95M": 0.25,
+    "meanM": 0.057,
+    "measuredShare": 0.67,
+    "rawMaxM": 5.15,
+    "method": "Mediana de cinco muestras de la diferencia absoluta de semianchos Blender. Se excluyen ensanchamientos y huecos."
    },
    "mirroredFromSource": false,
    "meetsCriterion": false,
@@ -17091,7 +17091,7 @@
    "edgeReference": "líneas pintadas",
    "geoFit": null,
    "start": {
-    "source": "manual",
+    "source": "main-road",
     "shiftM": 0,
     "confidence": "reviewed"
    },
@@ -17243,16 +17243,16 @@
    "sha256": "9aeff0ae500937e0",
    "splineId": "suzuka-2",
    "spline": "splines/suzuka-2.json",
-   "lengthM": 5820.5,
+   "lengthM": 5815.9,
    "realKm": 5.807,
-   "lengthError": 0.0023,
+   "lengthError": 0.00153,
    "deviation": {
-    "maxM": 0.281,
-    "p95M": 0.031,
-    "meanM": 0.01,
-    "measuredShare": 0.847,
-    "rawMaxM": 1.047,
-    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+    "maxM": 1.785,
+    "p95M": 0.035,
+    "meanM": 0.026,
+    "measuredShare": 0.857,
+    "rawMaxM": 1.8,
+    "method": "Mediana de cinco muestras de la diferencia absoluta de semianchos Blender. Se excluyen ensanchamientos y huecos."
    },
    "mirroredFromSource": false,
    "meetsCriterion": true,
@@ -17260,7 +17260,7 @@
    "edgeReference": "asfalto",
    "geoFit": null,
    "start": {
-    "source": "manual",
+    "source": "main-road",
     "shiftM": 0,
     "confidence": "reviewed"
    },

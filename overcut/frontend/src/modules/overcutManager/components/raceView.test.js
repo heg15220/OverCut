@@ -55,7 +55,11 @@ describe("WP9 · the live view reads the step race (SIM-FISICA §3.7)", () => {
           return;
         }
         const drawn = onRacingLine(circuit, pose);
-        const i = Math.floor((((pose.progress % 1) + 1) % 1) * n) % n;
+        // P is distance. Check against the enclosing measured samples,
+        // independent of lineAt's optimised search through distShare.
+        const distance = (((pose.progress % 1) + 1) % 1) * circuit.length;
+        const next = circuit.dist.findIndex((s) => s > distance);
+        const i = next > 0 ? next - 1 : n - 1;
         const total = (drawn.lineOffset ?? 0) + (pose.lateral ?? 0);
         // Within the half widths of the samples either side of the car, less its half width and clearance; where a
         // kerb runs, up to the track-side wheel on the painted edge (OVERTAKE-AI §5.4.2: a car in a fight on the kerb).

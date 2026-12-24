@@ -32,7 +32,7 @@ export function mappedForest(survey) {
     const scale = diameter/(species==="conifer"?.446:species==="broad"?.955:.863);
     // Compensate for leaf reflectance. The original photograph already
     // includes self-shadowing and records a whole canopy from above.
-    const tint = new THREE.Color(colour).multiplyScalar(1.63);
+    const tint = new THREE.Color(colour).multiplyScalar(2.25);
     leaves.get(species)(plot,tint,0,0,0,scale,height,scale);
   }
   finish();
@@ -91,7 +91,7 @@ export function fromBlender(dir,info) {
     side:info.name==="atlas-expo-ceiling"?THREE.FrontSide:THREE.DoubleSide,
   });
   if(info.map){
-    if(info.map==="wire.png")mat.alphaTest=.36;
+    if(info.map==="wire.png"||info.map==="fence.png")mat.alphaTest=.36;
     mat.map=new THREE.Texture();
     mat.map.colorSpace=THREE.SRGBColorSpace;
     mat.map.userData.blenderFile=join(dir,info.map);

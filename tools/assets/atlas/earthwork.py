@@ -12,12 +12,29 @@ class Ground:
     def __init__(self,site):
         self.site = site
         self.frames = site.ribbons
+        dress = getattr(site,"dress",None)
+        if dress:
+            self.frames = dress.cor.platform(self.frames)
         self.tree = cKDTree(self.frames[:,:2])
         self.raw = np.fromfile(site.path/"detail.f32","<f4")
         side = math.isqrt(len(self.raw))
         self.raw.shape=(side,side)
         self.step = site.size/(side-1)
         self.filtered = site.lidar.dtm(cv.GaussianBlur(self.raw,(3,3),.58))
+        if dress and dress.sheet.get("bareEarthM"):
+            # The survey is a surface model: marquees, decks and tree crowns
+            # by the road read as boulders. Take off anything narrower than
+            # this span and leave the hillsides beyond the course alone.
+            k = max(3,int(dress.sheet["bareEarthM"]/self.step)|1)
+            disc = cv.getStructuringElement(cv.MORPH_ELLIPSE,(k,k))
+            bare = cv.morphologyEx(self.filtered.astype("f4"),cv.MORPH_OPEN,disc,borderType=cv.BORDER_REPLICATE)
+            bare = cv.GaussianBlur(bare,(0,0),3.5/self.step)
+            gz,gx = np.mgrid[:side,:side]*self.step
+            away = self.tree.query(np.column_stack((gx.ravel()+site.origin[0],gz.ravel()+site.origin[1])),
+                                   workers=2)[0].reshape(side,side)
+            t = np.clip((away-110)/90,0,1)
+            t = t*t*(3-2*t)
+            self.filtered = (bare*(1-t)+self.filtered*t).astype(self.filtered.dtype)
         # Exclude buildings from an older surface model that still contains
         # rooftop returns. Treat stadiums as a temporary floor at event height.
         self.stadium = site.id in (43,74)
@@ -70,7 +87,13 @@ class Ground:
                 active=active[np.argpartition(score.ravel()[active],-quota)[-quota:]]
             r,c=np.unravel_index(active,score.shape)
             selected[r*stride,c*stride]=True
-        selected[dist<(self.site.width/2+.5)]=False
+        if self.site.measured:
+            rows,cols=np.nonzero(selected&(dist<18))
+            q=self.site.origin+np.column_stack((cols,rows))*self.step
+            near=dist[rows,cols]<self.site.half_at(q)+.5
+            selected[rows[near],cols[near]]=False
+        else:
+            selected[dist<(self.site.width/2+.5)]=False
         rows,cols=np.nonzero(selected)
         return self.site.origin+np.column_stack((cols,rows))*self.step
 
@@ -101,13 +124,13 @@ class Ground:
         signed=np.sum((xz-f[:,:2])*f[:,3:5],axis=1)
         high=np.minimum(d1,d2)
         edge=np.where(signed<0,f[:,6],f[:,7])
-        y=f[:,2]+np.clip(signed,-self.site.width/2-.8,self.site.width/2+.8)*f[:,5]
+        y=f[:,2]+np.clip(signed,-f[:,10]-.8,f[:,10]+.8)*f[:,5]
         return y, high, edge, f[:,8]>.1
 
     def make_mesh(self):
         site=self.site
         f=self.frames
-        half=site.width/2
+        half=f[:,10]
         points=[self.adaptive_samples()]
         pit=getattr(site,"pit",None)
         if pit:
@@ -150,8 +173,9 @@ class Ground:
         # triangles cut a crown, lower just those vertices. This leaves both
         # flyover decks and their datum untouched.
         strips=[]
-        for side in np.linspace(-half,half,7):
-            p=f[:,:2]+f[:,3:5]*side
+        for share in np.linspace(-1,1,7):
+            side=half*share
+            p=f[:,:2]+f[:,3:5]*side[:,None]
             ph=f[:,2]+f[:,5]*side
             strips.extend((np.column_stack((p,ph)),np.column_stack(((p[1:]+p[:-1])/2,(ph[1:]+ph[:-1])/2))))
         # Include both paved rows and their triangle centroids. A diagonal

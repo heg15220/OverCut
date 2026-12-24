@@ -14,11 +14,13 @@ const ids = process.argv.slice(2).map(Number);
 const providers = {
  US: ["USGS The National Map / USDA NAIP","https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export"],
  FR: ["IGN BD ORTHO","https://data.geopf.fr/wms-r","ORTHOIMAGERY.ORTHOPHOTOS"],
+ MC: ["IGN BD ORTHO","https://data.geopf.fr/wms-r","ORTHOIMAGERY.ORTHOPHOTOS"],
  ES: ["PNOA MA CC BY 4.0 ign.es","https://www.ign.es/wms-inspire/pnoa-ma","OI.OrthoimageCoverage"],
  NL: ["PDOK Beeldmateriaal","https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0","Actueel_ortho25"],
 };
 const rlp=["© GeoBasis-DE / LVermGeoRP DOP20","https://geo4.service24.rlp.de/wms/rp_dop20.fcgi","rp_dop20"];
 const regional={
+ 163:["PNOA 2010 Valencia","https://www.ign.es/wms/pnoa-historico","PNOA2010"],
  20:["© GeoSN Sachsen DOP-RGB","https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest","sn_dop_020"],
  21:["DGT Portugal Ortofotomapas 2021","https://cartografia.dgterritorio.gov.pt/wms/ortos2021","Ortos2021-RGB"],
  36:["© GeoBasis-DE / LVermGeo LSA DOP20","https://www.geodatenportal.sachsen-anhalt.de/wss/service/ST_LVermGeo_DOP_WMS_OpenData/guest","lsa_lvermgeo_dop20_2"],
@@ -58,13 +60,19 @@ async function fetchSite(site){
  const [left,bottom]=mercator(geo([x,z+size])),[right,top]=mercator(geo([x+size,z]));
  const bbox=[left,bottom,right,top].join(",");
  const provider = process.env.ATLAS_SAT === "1" ? satellite : regional[id] || providers[country] || satellite;
- const width=provider===satellite ? Math.max(256, Math.ceil(size/8)) : size>2100?4096:2048;
+ const width=provider===satellite ? Math.max(256, Math.ceil(size/8)) : size>2100||country==='MC'?4096:2048;
  const [source,host,layer]=provider;
  const url=new URL(host);
  url.search=new URLSearchParams(layer?{SERVICE:"WMS",VERSION:"1.3.0",REQUEST:"GetMap",LAYERS:layer,STYLES:"",CRS:"EPSG:3857",BBOX:bbox,WIDTH:width,HEIGHT:width,FORMAT:"image/jpeg"}:
     {bbox,bboxSR:3857,imageSR:3857,size:width+","+width,format:"jpg",f:"image"});
  if (provider===satellite) url.searchParams.set("TIME","2021-01-01");
- const res=await fetch(url,{headers:{"User-Agent":"OverCut-geographic-catalogue/2.0"},signal:AbortSignal.timeout(90000)});
+ if (id===163 && provider!==satellite) {
+   url.searchParams.set("VERSION","1.1.1");
+   url.searchParams.delete("CRS");
+   url.searchParams.set("SRS","EPSG:3857");
+   url.searchParams.set("BBOX",[left,bottom,right,top].map(v=>v.toFixed(5)).join(","));
+ }
+ const res=await fetch(url,{headers:{"User-Agent":"geographic-catalogue/2.0"},signal:AbortSignal.timeout(90000)});
  if(!res.ok||!res.headers.get("content-type")?.includes("image"))throw Error(res.status+" "+(await res.text()).slice(0,200));
  const bytes=Buffer.from(await res.arrayBuffer());
  const stats=await sharp(bytes).resize(128,128).raw().toBuffer();

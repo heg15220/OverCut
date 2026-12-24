@@ -73,6 +73,13 @@ describe("RF-CAR-02 · world from the season pack", () => {
     expect(world.races[13].atlasId).toBeUndefined();
   });
 
+  it.each([2008, 2009, 2010, 2011, 2012])("RF-3D-03 · Valencia %i keeps the European GP distance and loads the port", year => {
+    const { world } = createCareer(context, { year, teamId: "ferrari", seed: "valencia" });
+    const race = world.races.find(r => r.layoutId === "valencia-1");
+    expect(race).toMatchObject({ atlasId: 163, lengthKm: 5.419, laps: 57 });
+    expect(race.atlasPit.revision).toBe(race.atlasRevision);
+  });
+
   it("RF-3D-03 · Adelaide 1989 uses the long Grand Prix layout and its own pit lane", () => {
     const { world } = createCareer(context, { year: 1989, teamId: "mclaren", seed: "adelaide" });
     const finale = world.races[15];

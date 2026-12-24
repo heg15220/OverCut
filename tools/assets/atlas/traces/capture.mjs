@@ -6,7 +6,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 const root=new URL('../../.cache/atlas-traces/',import.meta.url);
 await fs.mkdir(root,{recursive:true});
 const sites=JSON.parse(await fs.readFile(new URL('../sites.json',import.meta.url)));
-const userAgent='OverCut-Atlas/1.0 (offline closed track validation; https://github.com/heg15220/OverCut)';
+const userAgent='geographic-catalogue/2.0';
 async function capture(url,name,meta){
   const to=new URL(name,root);
   if(await fs.stat(to).catch(()=>null))return;
