@@ -89,7 +89,7 @@ const topics = [
   [["out", "incident-out"], "Abandono", "Retirement"],
   [["pit", "stop", "slower", "cancel", "box-wet", "box-dry", "box-plan", "sc-box", "advice"], "Boxes", "Pit stop"],
   [["strategy", "extend", "fuelSave", "save", "sc-stay", "sc-window"], "Estrategia", "Strategy"],
-  [["rain", "drying", "spray"], "Estado de pista", "Track conditions"],
+  [["rain", "drying", "spray", "rain-coming", "rain-ending"], "Estado de pista", "Track conditions"],
   [["puncture", "hot", "cliff"], "Neumáticos", "Tyres"],
   [["yellow"], "Bandera amarilla", "Yellow flag"],
   [["red"], "Bandera roja", "Red flag"],

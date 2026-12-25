@@ -1,14 +1,25 @@
 // RF-SIM-11. The race owns the live field in _sim. Use distance along the
 // circuit, never the equal-time bins of the pace trace, for all tyre contacts.
-import { createLiveWeather, liveView, stepLiveWeather } from "../weather/live";
+import { createLiveWeather, issueGuidance, liveView, stepLiveWeather } from "../weather/live";
 import { waterAt } from "../weather/surface";
 import { STATES, depthOfWetness, gripRatio, sprayLevelOf } from "../weather";
 
-export const raceField = ({ weather: w, seed, trackTemp }, circuit, race) => createLiveWeather({
-  circuit, race, seed, accuracy: w.forecastAccuracy, state: w.states[0],
-  line: w.water[0], off: w.offLine[0], sectors: w.sectors[0], offSectors: w.offSectors[0],
-  airC: w.air[0], trackC: trackTemp,
-});
+export const raceField = ({ weather: w, seed, trackTemp }, circuit, race) => {
+  const live = createLiveWeather({
+    circuit, race, seed, accuracy: w.forecastAccuracy, state: w.states[0],
+    line: w.water[0], off: w.offLine[0], sectors: w.sectors[0], offSectors: w.offSectors[0],
+    airC: w.air[0], trackC: trackTemp,
+  });
+  publishGuidance(live, w);
+  return live;
+};
+
+// The scenarios of this lap (weather/index.js refreshOutlook), once per update.
+const publishGuidance = (live, weather) => {
+  if (!weather.guidance || (live.issued === weather.guidance.issued && live.radar.guidance)) return;
+  issueGuidance(live, weather.guidance);
+  live.issued = weather.guidance.issued;
+};
 
 export const contactDepth = (sim, i) => {
   const { surface, hasWater } = sim.field;
@@ -27,6 +38,7 @@ export const planFieldGrip = (sim, i, compound) => {
 export const stepRaceField = ({ _sim: sim, cars, weather, trackTemp, laps }) => {
   const live = sim.field;
   const k = Math.min(laps, sim.leaderLap);
+  publishGuidance(live, weather);
   const passes = [];
   if (live.hasWater || live.forcing > 0) {
     for (let i = 0; i < sim.n; i++) {

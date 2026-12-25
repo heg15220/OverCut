@@ -74,6 +74,11 @@
  * (seasonTopShare 1.01 -> 0.977). lapFuelOf uses those ratios. Restoring only the old
  * powertrain data on 82548ffbe reproduced all 48 prior fingerprints. The 16 updated
  * cases are the 2015, 2021, 2024 and 2026 races, identical to unmodified 82548ffbe.
+ *
+ * 2026-12-25 (RF-SIM-11/13, RF-HQ-02): the strategists read a calibrated forecast issued every lap from the water on the
+ * road (weather/guidance.js) instead of the true afternoon shifted by one timing error, and the engineer announces the
+ * rain. The weather itself does not move. 9 of the 48 races change: the four with rain, and five dry ones by the rain
+ * radio or a threat that never came.
  */
 
 import crypto from "crypto";

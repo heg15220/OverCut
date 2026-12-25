@@ -2,10 +2,12 @@
  * RF-SIM-11, RF-WKD-02/03/05, RF-HQ-02, RNF-05/07.
  * Playable sessions have no leader lap. Reuse the circuit/month Markov chain
  * on a simulation clock. Only the initial water is taken from its pre-run.
- * The weather centre observes the present, never the list of future states.
+ * The weather centre observes the present and noisy guidance of the coming minutes (weather/guidance.js),
+ * never the list of future states itself. Nobody in the session sim reads it: it is the player's.
  */
 import { WEATHER_BALANCE as W, climateFor, hourlyConditions, relaxTrackTemp, tyreForDepth, weatherTimeline } from "../weather";
-import { createLiveWeather, stepLiveWeather } from "../weather/live";
+import { guidanceOf } from "../weather/guidance";
+import { createLiveWeather, issueGuidance, stepLiveWeather } from "../weather/live";
 import { SESSION_BALANCE as B } from "./formats";
 
 const dayRace = (state, day) => {
@@ -33,6 +35,15 @@ const targetAt = (clock, elapsed) => {
   return clock.conditions;
 };
 
+const forecastNow = (state) => {
+  const { clock } = state.climate;
+  const G = W.forecast.guidance;
+  issueGuidance(state.liveWeather, guidanceOf({
+    states: clock.states, index: clock.index, stepMinutes: 1, climate: climateFor(clock.race),
+    accuracy: state.climate.accuracy ?? W.forecast.defaultAccuracy, key: clock.guidanceKey, steps: G.horizonMin + G.minSpellMin,
+  }));
+};
+
 const startDay = (state, day) => {
   const race = dayRace(state, (state.schedule?.day ?? 0) + day);
   const seed = `${state.seed}::sessionWeather::${day}`;
@@ -47,7 +58,7 @@ const startDay = (state, day) => {
   });
   const climate = climateFor(race);
   const clock = {
-    elapsed: 0, index: -1, race, startSec: state.schedule?.startSec ?? B.clock.fallbackRaceStartHour * 3600,
+    elapsed: 0, index: -1, race, guidanceKey: timeline.guidanceKey, startSec: state.schedule?.startSec ?? B.clock.fallbackRaceStartHour * 3600,
     states: [], air: [], reference: climate.airC?.dry ?? W.temperature.fallbackAirC,
   };
   let at = 0;
@@ -70,6 +81,7 @@ const startDay = (state, day) => {
     state: clock.states[0], airC, trackC,
   });
   state.wetness = state.liveWeather.wetness;
+  forecastNow(state);
 };
 
 /** Same day: continue drying in the unplayed remainder of the break, with no passing cars.
@@ -84,11 +96,13 @@ export const startClimateSegment = (state, start) => {
 export const advanceClimate = (state, passes, dt = state.dt, running = true) => {
   const { clock } = state.climate;
   clock.elapsed += dt;
+  const minute = clock.index;
   const target = targetAt(clock, clock.elapsed);
   const live = state.liveWeather;
   const trackC = relaxTrackTemp(live.trackC, target.trackC, dt / 60);
   stepLiveWeather(live, { dt, passes, state: clock.states[clock.index], airC: target.airC, trackC });
   state.wetness = live.wetness;
+  if (clock.index !== minute) forecastNow(state);
   if (running) {
     state.climate.wetSeconds += dt * state.wetness;
     state.climate.seconds += dt;

@@ -8,7 +8,8 @@ function duel() {
   const state = weekend().make();
   const [car, rival, other] = state.cars;
   Object.assign(state, { cars: [rival, car, other], lap: 25, laps: 46 });
-  state.weather.outlook.fill(0);
+  state.weather.outlook = state.weather.outlook.map(() => 0);
+  state.weather.rivalOutlook = state.weather.outlook;
   state.weather.wetness.fill(0);
   for (const c of state.cars) Object.assign(c, {
     tyreAge: 22, tyreWear: 22, compound: "medium", compoundsUsed: ["medium"],

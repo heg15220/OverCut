@@ -76,7 +76,9 @@ export function simulateWindow(state, car, options, model) {
   const trackTemp = state.weatherNow?.trackTemp ?? state.trackTemp ?? 30;
   const evolution = state.weatherNow?.rubber ?? state.evolution ?? 0;
   const now = { ...state, weather: { air: [model.airOf(state, lap)] }, trackTemp, evolution };
-  const water = (n) => n <= lap + 1 ? wetness : weather?.outlook?.[n] ?? wetness;
+  // RF-HQ-02: rivals plan on their own service, the player on the team's weather centre.
+  const expected = car.isUser ? weather?.outlook : weather?.rivalOutlook ?? weather?.outlook;
+  const water = (n) => n <= lap + 1 ? wetness : expected?.[n] ?? wetness;
   const mandatory = state.sprint || wetness >= 0.2 || weather?.wetness?.slice(0, lap + 1).some((n) => n >= 0.2) ? 0 : rules.tyres.mandatoryDryCompounds;
   const used = grid ? [] : car.compoundsUsed || [];
   const mode = model.modes.includes(options.mode) ? options.mode : car.mode;

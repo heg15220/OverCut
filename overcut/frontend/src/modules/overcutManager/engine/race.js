@@ -63,8 +63,9 @@ import { driverPaceShiftOf, extractionMomentsOf } from "./drivers/model";
 import { WEATHER } from "../../overcutTrayectoria/engine/weather";
 import {
   INTER_CAPACITY_MM, WEATHER_BALANCE as WB, aquaplaningOf, depthOfWetness, gripRatio, sprayLevelOf, sprayLossOf, sprayRiskOf, tyreForWetness as tyreForWater, trackTargetOf,
-  updateLapWater, wetTyreAgeTime, weatherTimeline as weatherOf, climateTrackTempOf, rubberAtSessionStart,
+  updateLapWater, wetTyreAgeTime, weatherTimeline as weatherOf, climateTrackTempOf, refreshOutlook, rubberAtSessionStart,
 } from "./weather";
+import { changesOf } from "./weather/guidance";
 import { circuitFor } from "./venue";
 import { boostEffectOf, boostLevelsFor } from "./turboBoost";
 import { reviewCase, reviewDelay } from "./tia";
@@ -521,7 +522,8 @@ export const strategyScales = ({ race, rules, laps, baseLap = race.baseLap, lane
  * The whole afternoon's weather, decided before the start (RF-SIM-11): engine/weather's seven
  * states on the circuit's own chain (ERA5 climatology by month), the water on the line, off it
  * and per sector, and Friday's forecast with the weather centre's accuracy (RF-HQ-02). Its own
- * streams (`seed::weather`, `seed::forecast`), so the forecast never moves the race.
+ * streams (`seed::weather`, `seed::forecast`), so the forecast never moves the weather. The live
+ * outlook is issued again every lap (refreshOutlook).
  */
 export const weatherTimeline = weatherOf;
 
@@ -1628,6 +1630,13 @@ export const beginLapWorld = (state, lap) => {
   // Rubber goes down through a dry race and the track quickens; water washes it off (race-weather.json rubber).
   const h = weather.water ? weather.water[Math.min(lap, state.laps)] ?? 0 : depthOfWetness(wetness);
   state.evolution = nextRubber(state.evolution, h, state.laps);
+
+  // RF-SIM-11/13, RF-HQ-02: a new forecast from what the track and the sky are now.
+  refreshOutlook(weather, lap, {
+    race: state.race, trackC: state.trackTemp,
+    pace: state.safetyCar ? (state.safetyCar.virtual ? simBalance.safetyCar.virtualLapFactor : simBalance.safetyCar.lapFactor) : 1,
+    cars: state.cars.reduce((count, car) => count + (car.status === "running" ? 1 : 0), 0),
+  });
 
   if (weatherClass(previousWetness) !== climate && lap > 1) {
     pushEvent(state, { type: wetness > previousWetness ? "rain" : "drying", wetness }, lap);
@@ -2949,6 +2958,9 @@ export const scStopGain = (state, car, { lap = state.lap, rules = stateRules(sta
   return { gain: plans.stay.cost - (plans.now.cost + paid + traffic), plan: plans.now, stay: plans.stay, paid, traffic };
 };
 
+/** RF-HQ-02: a rival reads its own weather service, the player's cars read the player's. */
+export const expectedWater = (state, car) => (car.isUser ? state.weather?.outlook : state.weather?.rivalOutlook ?? state.weather?.outlook);
+
 /** RF-SIM-11/13. Compare both sets until the crossover reverses or the local
  * forecast ends. Charge the trip back to slicks for a short shower. If both
  * strategies must pit, only the cost of delaying the change matters. */
@@ -2959,7 +2971,7 @@ export const weatherStopGain = (state, car, target, { wetness, lap, rules = stat
   const rate = stintWearOf(state, car) * modeEffect(car.mode).wear;
   let saved = 0;
   for (let k = 1; k <= horizon; k++) {
-    const water = k === 1 ? wetness : state.weather?.outlook?.[lap + k] ?? wetness;
+    const water = k === 1 ? wetness : expectedWater(state, car)?.[lap + k] ?? wetness;
     if (k > 1 && tyreForWetness(water) === (isWetTyre(car.compound) ? car.compound : null)) {
       return saved - pit - (car.plan.stops.some((n) => n >= lap && n < lap + k) ? 0 : pit);
     }
@@ -3174,7 +3186,7 @@ export const strategyCall = (state, car, stream, { lap = state.lap, wetness } = 
   const due = (nextStop ?? Infinity) - lap;
   const worn = tyreLifeUsed(car, rules) >= BALANCE.strategy.maxLifeShare;
   if (lap - car.lastPitLap < BALANCE.strategy.minStintLaps || remaining < BALANCE.strategy.minStintLaps) return null;
-  const forecast = state.weather?.outlook;
+  const forecast = expectedWater(state, car);
   if (nextStop && due <= cfg.lookAhead && !rules.refuelling && !worn && forecast) {
     // Bridge a short gap to sustained rain when a second stop would cost more.
     const rainLap = forecast.slice(lap + 2, lap + cfg.lookAhead + 2)
@@ -3375,6 +3387,19 @@ const blueFlags = (state, running, baseLap) => {
 };
 
 /** What the race engineer tells the player's drivers (RF-CMD-03), after lap `lap`. */
+/** RF-CMD-03, RF-HQ-02: the next change of the weather once it is likely and near: rain coming, stopping or coming back. */
+const weatherRadio = (state, car, lap) => {
+  const R = WB.forecast.radio;
+  if (!state.weather?.guidance || lap >= state.laps) return;
+  const [next] = changesOf(state.weather.guidance, R.withinMin);
+  if (!next || next.p < R.minChance) return;
+  const minutesLeft = ((state.laps - lap) * state.race.baseLap) / 60;
+  if (next.from >= minutesLeft) return;
+  pushRadio(state, car, next.rain ? "rain-coming" : "rain-ending", {
+    chance: Math.min(WB.forecast.max, Math.round(next.p * 100)), from: Math.max(1, Math.round(next.from)), to: Math.max(1, Math.round(next.to)), ...(next.rain ? { peak: next.peak } : {}),
+  }, lap, R.cooldownLaps);
+};
+
 export const radioFor = (state, car, wetness, lap = state.lap) => {
   const rules = stateRules(state);
   const wanted = tyreForWetness(wetness);
@@ -3383,6 +3408,7 @@ export const radioFor = (state, car, wetness, lap = state.lap) => {
   else if (wanted === "wet" && car.compound === "inter" && wetness > 0.72) pushRadio(state, car, "box-wet", { compound: "wet" }, lap);
   else if (!wanted && isWetTyre(car.compound) && wetness < 0.16) pushRadio(state, car, "box-dry", {}, lap);
   else if (!isWetTyre(car.compound) && tyreLifeUsed(car, rules) > 1 && remaining > 5) pushRadio(state, car, "cliff", {}, lap);
+  weatherRadio(state, car, lap);
   if (hotForRadio(gripC(tyreThermalOf(state, car, rules)), tyreWindowOf(car, rules))) pushRadio(state, car, "hot", {}, lap);
   if (!rules.refuelling && car.fuel < remaining * (MIXES[car.fuelMode]?.burn ?? 1) + 0.15 && remaining > 1) {
     pushRadio(state, car, "fuel", { short: Math.round((remaining - car.fuel) * 10) / 10 }, lap);

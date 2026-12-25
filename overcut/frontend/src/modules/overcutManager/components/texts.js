@@ -408,6 +408,17 @@ export const COMPOUND = {
   wet: () => t("Lluvia", "Wet"),
 };
 
+/** A window of minutes, spoken: "en 1 minuto", "entre 6 y 12 minutos". */
+const minutesSpan = ({ from, to }) => (from === to
+  ? t(`en ${from} minuto${from === 1 ? "" : "s"}`, `in ${from} minute${from === 1 ? "" : "s"}`)
+  : t(`entre ${from} y ${to} minutos`, `in ${from} to ${to} minutes`));
+
+/** The rain of a weather state (race-weather.json states.list, 0..6) in words. */
+export const rainName = (state) => ({
+  3: t("llovizna", "drizzle"), 4: t("lluvia débil", "light rain"),
+  5: t("lluvia moderada", "moderate rain"), 6: t("lluvia fuerte", "heavy rain"),
+}[state] ?? t("lluvia", "rain"));
+
 export const COMPOUND_LETTER = { dry: "S", soft: "B", medium: "M", hard: "D", inter: "I", wet: "LL" };
 if (locale === "en") Object.assign(COMPOUND_LETTER, { soft: "S", hard: "H", wet: "W", dry: "D" });
 
@@ -791,6 +802,10 @@ export const radioText = (career, message, names) => {
     }
     case "box-wet":
       return t(`Ingeniero a ${who}: «Está lloviendo. Valoramos montar ${COMPOUND[message.compound]().toLowerCase()}».`, `Engineer to ${who}: "It's raining. We're considering the ${COMPOUND[message.compound]().toLowerCase()} tyre."`);
+    case "rain-coming":
+      return t(`Ingeniero a ${who}: «Se acerca ${rainName(message.peak)}, ${minutesSpan(message)}. Probabilidad del ${message.chance} %».`, `Engineer to ${who}: "We expect ${rainName(message.peak)} ${minutesSpan(message)}. ${message.chance}% chance."`);
+    case "rain-ending":
+      return t(`Ingeniero a ${who}: «Debería parar de llover ${minutesSpan(message)}. Probabilidad del ${message.chance} %».`, `Engineer to ${who}: "Rain should stop ${minutesSpan(message)}. ${message.chance}% chance."`);
     case "box-dry":
       return t(`Ingeniero a ${who}: «Estamos mirando el cambio a seco. ¿Cómo ves la pista?».`, `Engineer to ${who}: "Looking at dry tyres. How's the track?"`);
     case "cliff":

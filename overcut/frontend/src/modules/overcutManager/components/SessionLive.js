@@ -62,6 +62,7 @@ import { sessionLookOf, sessionWeatherOf } from "../three/lighting/session";
 import { mandatoryDryTyre } from "../engine/sessionSim/sessionClimate";
 import { liveView } from "../engine/weather/live";
 import { useRainChance } from "./useRainChance";
+import { useWeatherOutlook } from "./weatherOutlook";
 import WeatherRadar from "./WeatherRadar";
 import RaceStage from "./RaceStage";
 import { COMPOUND, PROGRAM, QUALI_STYLE, lapTime, t } from "./texts";
@@ -417,6 +418,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   const live = engine.liveWeather;
   const sessionWeather = live ? liveView(live) : sessionWeatherOf(engine.wetness);
   const forecast = useRainChance(sessionWeather?.radar) ?? rainChance;
+  const weatherOutlook = useWeatherOutlook(sessionWeather?.radar);
   const flag = engine.flag || now >= segment.duration;
   const over = engine.over;
   const alive = engine.cars.filter((car) => !car.eliminated);
@@ -716,7 +718,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
         waterMm={sessionWeather?.waterMm?.line}
         rainRate={sessionWeather?.rainRate}
         cloud={sessionWeather?.radar?.cloud}
-        change={formatNote}
+        change={[weatherOutlook?.headline, formatNote].filter(Boolean).join(" · ")}
         trackTemp={strip.trackC ?? trackTemp}
         wetness={engine.wetness}
         rubber={strip.rubber}

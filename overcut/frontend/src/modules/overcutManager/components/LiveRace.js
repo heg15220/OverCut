@@ -142,6 +142,7 @@ import { createReplayArchive, hasAction } from "./replay/replayArchive";
 import ReplayOverlay from "./replay/ReplayOverlay";
 import WeatherRadar from "./WeatherRadar";
 import { useRainChance } from "./useRainChance";
+import { useWeatherOutlook } from "./weatherOutlook";
 import { weatherAheadOf } from "../three/lighting/transition";
 import { BattleGraphic, LowerThird, RadioPlate, TelemetryBand, chipWords, useTelemetryBus } from "./BroadcastHud";
 import FlagBanner from "./FlagBanner";
@@ -1030,6 +1031,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   // timeline (read only) and the leader's progress through the lap, so the light blends instead of jumping at the line.
   const leaderProgress = Number.isFinite(leader?.pose?.progress) ? leader.pose.progress : 0;
   const rainChance = useRainChance(frameWeather?.radar);
+  const weatherOutlook = useWeatherOutlook(frameWeather?.radar);
   const weatherAhead = frameWeather?.radar ? null : weatherAheadOf(current.weather, Math.min(displayLap, current.laps), leaderProgress - Math.floor(leaderProgress));
   // The engine's spray is by its car index; the sound and the 3D view get it by car id / in their own order.
   const sprayById = source.steps && Array.isArray(current.spray) ? Object.fromEntries(current.cars.map((car, index) => [car.id, current.spray[index]]).filter(([, level]) => Number.isFinite(level))) : null;
@@ -1111,9 +1113,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   // ---- the conditions panel
   const weatherClassOf = (w) => (w >= 0.55 ? 2 : w >= 0.2 ? 1 : 0);
   let change = t("Condiciones estables", "Settled conditions");
-  // RF-HQ-02: the pit wall sees the forecast outlook (its timing error shrinks with the weather centre), not the future.
+  // RF-HQ-02: the pit wall sees the forecast (sharper with the weather centre and as the weather nears), not the future.
   const outlook = current.weather.outlook || current.weather.wetness;
-  if (rainChance !== null) change = t(`Lluvia a 5 min · ${rainChance}%`, `Rain in 5 min · ${rainChance}%`);
+  if (weatherOutlook) change = weatherOutlook.headline;
+  else if (rainChance !== null) change = t(`Lluvia a 5 min · ${rainChance}%`, `Rain in 5 min · ${rainChance}%`);
   for (let lap = displayLap + 1; rainChance === null && lap <= current.laps; lap += 1) {
     if (weatherClassOf(outlook[lap] ?? 0) !== weatherClassOf(wetness)) {
       const minutes = Math.max(1, Math.round(((lap - displayLap) * lapRef) / 60));

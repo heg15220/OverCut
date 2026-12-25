@@ -166,12 +166,24 @@
     }
   },
   "forecast": {
-    "$comment": "RF-HQ-02: pronóstico del viernes. % de lluvia = verdad × precisión + clima × (1 − precisión) + N(0, noise × (1 − precisión)); verdad 100 si la carrera tiene algún estado de lluvia, clima = la probabilidad de lluvia del circuito ese mes (cadena de climate.json). La vista en vivo lee `outlook`: el índice de cada vuelta desplazado por un error de hora N(0, timingSdMin × (1 − precisión)) minutos. precisión = efecto forecastAccuracy del centro meteorológico (hq.json, 0,55-0,9 por nivel; neutral 0,5). NV.",
+    "$comment": "RF-HQ-02, RF-SIM-11, RF-SIM-13. engine/weather/guidance.js. Pronóstico calibrado: posterior bayesiano de la cadena de climate.json dado el presente y una señal con ruido por minuto futuro. Una señal es verdadera con probabilidad (skill.base + skill.gain × precisión) × exp(−antelación / (reachMin.base + reachMin.gain × precisión)); si no, es un sorteo del clima de referencia (con un suelo uniforme referenceFloor). members: escenarios. horizonMin: hasta dónde mira la vista. window: cuantiles de la ventana de cada cambio. minSpellMin: un claro o chubasco más corto no se anuncia. changes: cambios que se siguen. weekend: el domingo visto desde el viernes, `signals` señales independientes sobre si lloverá, cada una verdadera con probabilidad skill × precisión. precisión = efecto forecastAccuracy del centro meteorológico (hq.json, 0,55-0,9 por nivel); los rivales usan rivalAccuracy. radio: el ingeniero avisa con esa probabilidad y antelación. Niveles NV, comprobados con tools/assets/forecast_validation.mjs.",
     "status": "NV",
-    "noise": 30,
+    "min": 2,
     "max": 98,
-    "timingSdMin": 25,
-    "defaultAccuracy": 0.5
+    "defaultAccuracy": 0.5,
+    "rivalAccuracy": 0.5,
+    "weekend": { "signals": 4, "skill": 0.55 },
+    "guidance": {
+      "members": 48,
+      "horizonMin": 60,
+      "skill": { "base": 0.25, "gain": 0.55 },
+      "reachMin": { "base": 5, "gain": 18 },
+      "referenceFloor": 0.2,
+      "window": [0.2, 0.8],
+      "minSpellMin": 3,
+      "changes": 3
+    },
+    "radio": { "minChance": 0.55, "withinMin": 20, "cooldownLaps": 5 }
   },
   "sessions": {
     "$comment": "Libres y clasificación: misma cadena y misma agua, la climatología de la hora de salida del circuito, durante la duración de la sesión (minutos; NV). Se devuelve el índice de humedad medio de la sesión.",
@@ -222,6 +234,7 @@
     "status": "NV",
     "waterShownAbove": 0.05,
     "sky": { "rainAbove": 0.2, "cloudAbovePct": 30 },
+    "outlook": { "minChance": 0.2, "stepMin": 5, "wetsFromMmPerHour": 1.5 },
     "gripBands": {
       "wet": [
         { "id": "veryLow", "above": 0.55 },

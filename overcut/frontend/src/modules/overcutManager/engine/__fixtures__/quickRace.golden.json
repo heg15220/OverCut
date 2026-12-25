@@ -1,6 +1,6 @@
 {
  "1976:g1": {
-  "sha256": "26574c642f622059ff59273a8b190472644d5c7ae78feea026418a1ddcd8a8af",
+  "sha256": "f9c793ccd728d7e2237090841776c40e119e24a9d746e9dffd26eef183c3227a",
   "types": [
    "control",
    "dnf",
@@ -25,78 +25,85 @@
    [
     "patrick-depailler",
     "finished",
-    3.371884211100223,
+    2.9269426222172115,
+    1,
+    0
+   ],
+   [
+    "niki-lauda",
+    "finished",
+    3.5383730268322324,
     1,
     0
    ],
    [
     "jody-scheckter",
     "finished",
-    77.78644093296589,
-    1,
-    0
-   ],
-   [
-    "john-watson",
-    "finished",
-    133.41021540220754,
-    1,
-    0
-   ],
-   [
-    "ingo-hoffmann",
-    "finished",
-    135.4783021814501,
-    1,
-    0
-   ],
-   [
-    "jean-pierre-jarier",
-    "finished",
-    137.06311305263262,
+    74.37734054399334,
     1,
     0
    ],
    [
     "carlos-pace",
     "finished",
-    137.5099304477235,
+    125.0518200450415,
     1,
     0
    ],
    [
-    "tom-pryce",
+    "ingo-hoffmann",
     "finished",
-    191.81545597101012,
+    143.58717650055496,
     1,
     0
    ],
    [
-    "ian-ashley",
+    "jean-pierre-jarier",
     "finished",
-    202.9697111563719,
-    1,
-    0
-   ],
-   [
-    "emerson-fittipaldi",
-    "finished",
-    209.56352866571342,
-    1,
-    0
-   ],
-   [
-    "jacky-ickx",
-    "finished",
-    214.34004377707333,
+    143.80862990803598,
     1,
     0
    ],
    [
     "james-hunt",
     "finished",
-    229.66433539749687,
+    169.89115788140953,
     0,
+    0
+   ],
+   [
+    "tom-pryce",
+    "finished",
+    193.08265089538236,
+    1,
+    0
+   ],
+   [
+    "mario-andretti",
+    "finished",
+    195.85391933146002,
+    1,
+    0
+   ],
+   [
+    "emerson-fittipaldi",
+    "finished",
+    202.23837882791668,
+    1,
+    0
+   ],
+   [
+    "ian-ashley",
+    "finished",
+    206.83725105711073,
+    1,
+    0
+   ],
+   [
+    "jacky-ickx",
+    "finished",
+    216.99276249066952,
+    1,
     0
    ],
    [
@@ -107,17 +114,10 @@
     0
    ],
    [
-    "niki-lauda",
+    "john-watson",
     "mechanical",
     null,
     1,
-    0
-   ],
-   [
-    "mario-andretti",
-    "accident",
-    null,
-    0,
     0
    ],
    [
@@ -344,7 +344,7 @@
   ]
  },
  "1976:orders": {
-  "sha256": "3b7ba81a5d9c13b8e597357dc5f0b0f84a238d77bda344ae7ad7ccdf65cc7914",
+  "sha256": "6cbd8238784d7eb67a478f507bff96086bf5deea42f969ad9685492f71c22486",
   "types": [
    "contact",
    "control",
@@ -352,11 +352,9 @@
    "drying",
    "fastest",
    "flag",
-   "investigation",
    "issue",
    "lead",
    "mistake",
-   "no-action",
    "pass",
    "pit",
    "swap",
@@ -371,99 +369,99 @@
     0
    ],
    [
-    "ronnie-peterson",
-    "finished",
-    22.68231462719268,
-    1,
-    0
-   ],
-   [
     "carlos-reutemann",
     "finished",
-    52.66069643501669,
+    52.326012811497094,
     2,
     0
    ],
    [
-    "clay-regazzoni",
+    "ronnie-peterson",
     "finished",
-    70.23946748138587,
-    1,
-    0
-   ],
-   [
-    "niki-lauda",
-    "finished",
-    74.2652261478479,
+    52.849931588259096,
     1,
     0
    ],
    [
     "mario-andretti",
     "finished",
-    83.36493489468285,
+    79.1754249572632,
     1,
     0
    ],
    [
-    "jody-scheckter",
+    "clay-regazzoni",
     "finished",
-    131.57566274959754,
-    1,
-    0
-   ],
-   [
-    "renzo-zorzi",
-    "finished",
-    132.37389236019135,
+    80.01325772359723,
     1,
     0
    ],
    [
     "carlos-pace",
     "finished",
-    134.65249737877275,
+    99.28932999751487,
     1,
     0
    ],
    [
-    "tom-pryce",
+    "niki-lauda",
     "finished",
-    186.19234173663153,
+    108.26999450358653,
     1,
     0
    ],
    [
-    "jacky-ickx",
+    "jody-scheckter",
     "finished",
-    202.01117103383785,
+    122.57087768057045,
     1,
     0
    ],
    [
     "emerson-fittipaldi",
     "finished",
-    255.98714843394555,
+    142.09598657400238,
+    1,
+    0
+   ],
+   [
+    "tom-pryce",
+    "finished",
+    161.13628385283664,
+    1,
+    0
+   ],
+   [
+    "jacky-ickx",
+    "finished",
+    181.13550793926333,
     1,
     0
    ],
    [
     "lella-lombardi",
     "finished",
-    274.6235621336,
+    262.0512188540615,
     1,
     0
    ],
    [
     "ian-ashley",
     "finished",
-    315.36617658387877,
+    301.1627887771401,
+    1,
+    0
+   ],
+   [
+    "renzo-zorzi",
+    "accident",
+    null,
     1,
     0
    ],
    [
     "jochen-mass",
-    "collision",
+    "accident",
     null,
     0,
     0
@@ -1403,7 +1401,7 @@
   ]
  },
  "1988:hot": {
-  "sha256": "7af80af4bfd5c117b345e81b6ba35fe6e75757afd49b2eca2ccd2fdffda25859",
+  "sha256": "61fc336d6be2706245cbf1e1bb3fd3f5d44660ee1be4a1941dca3789d74ad401",
   "types": [
    "call",
    "contact",
@@ -1427,133 +1425,133 @@
   ],
   "rows": [
    [
-    "nigel-mansell",
+    "derek-warwick",
     "finished",
     0,
     1,
     0
    ],
    [
-    "derek-warwick",
+    "mauricio-gugelmin",
     "finished",
-    26.065796561243587,
-    2,
+    8.526556837711723,
+    1,
     0
    ],
    [
     "michele-alboreto",
     "finished",
-    37.24291923725377,
+    35.51686642433833,
+    1,
+    0
+   ],
+   [
+    "gerhard-berger",
+    "finished",
+    75.06499883697961,
+    2,
+    0
+   ],
+   [
+    "alessandro-nannini",
+    "finished",
+    82.40979419360065,
     1,
     0
    ],
    [
     "riccardo-patrese",
     "finished",
-    59.95040675972177,
+    106.10823797749981,
     1,
     0
    ],
    [
     "philippe-alliot",
     "finished",
-    119.3789875454022,
+    155.2104508327302,
     1,
     0
    ],
    [
     "yannick-dalmas",
     "finished",
-    155.9195054099473,
+    195.75060142359052,
     1,
     60
    ],
    [
     "alex-caffi",
     "finished",
-    156.33654931886122,
+    196.445039307554,
     2,
+    0
+   ],
+   [
+    "adrian-campos",
+    "finished",
+    200.9182058608494,
+    1,
     0
    ],
    [
     "stefano-modena",
     "finished",
-    160.47286689312205,
+    202.0913688811952,
     1,
     0
    ],
    [
     "gabriele-tarquini",
     "finished",
-    178.2903061209263,
+    222.55552873968736,
     1,
     0
    ],
    [
     "eddie-cheever",
     "finished",
-    188.19549369354536,
+    232.2961065513,
     1,
     0
    ],
    [
+    "jonathan-palmer",
+    "finished",
+    235.12286583224432,
+    1,
+    60
+   ],
+   [
     "ivan-capelli",
     "finished",
-    194.53193088535318,
-    1,
+    254.3661063018917,
+    2,
     60
    ],
    [
     "ayrton-senna",
     "finished",
-    221.15916991337326,
+    261.58169426403947,
     0,
     60
    ],
    [
     "stefan-johansson",
     "finished",
-    250.49520711107652,
+    286.8599444966949,
     2,
     0
    ],
    [
     "alain-prost",
     "finished",
-    301.5171181410351,
+    335.53326681367525,
     0,
     60
    ],
    [
-    "jonathan-palmer",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "alessandro-nannini",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "adrian-campos",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "mauricio-gugelmin",
-    "mechanical",
-    null,
-    2,
-    0
-   ],
-   [
-    "gerhard-berger",
+    "nigel-mansell",
     "mechanical",
     null,
     1,
@@ -2176,7 +2174,7 @@
   ]
  },
  "1994:hot": {
-  "sha256": "f4678f21e87a66e475878f4ee371cb22deb7953ada09f94216e249185fd7e67d",
+  "sha256": "6ca7afc1521c349d8bab5455538bac242b841f5405ce09dd05f4640be6654a06",
   "types": [
    "contact",
    "control",
@@ -2215,42 +2213,42 @@
    [
     "eddie-irvine",
     "finished",
-    22.114509746750628,
+    22.35450974675041,
     2,
     0
    ],
    [
     "jacques-villeneuve",
     "finished",
-    31.440526409231097,
+    31.560526409230988,
     2,
     0
    ],
    [
     "alexander-wurz",
     "finished",
-    43.44496355060892,
+    43.56496355060881,
     2,
     0
    ],
    [
     "jarno-trulli",
     "finished",
-    158.4890825953389,
+    158.6090825953388,
     2,
     0
    ],
    [
     "esteban-tuero",
     "finished",
-    199.89830986761626,
-    2,
+    217.82062449047226,
+    3,
     0
    ],
    [
     "mika-hakkinen",
     "finished",
-    1840.7656475781787,
+    1840.8856475781786,
     1,
     0
    ],
@@ -2673,7 +2671,7 @@
   ]
  },
  "2005:orders": {
-  "sha256": "2c935f9d6c4a3712aeb5c048b758cedce0b969d87ecae1e0f31a8117f47f22ab",
+  "sha256": "893170014076f2e0bb931e2435986469f0c363e43d66fe2fdbfd8a1e30826776",
   "types": [
    "control",
    "dnf",
@@ -2835,7 +2833,7 @@
   ]
  },
  "2005:hot": {
-  "sha256": "e4f87162746ea7800214845fb77530ba944781d3a8f751484fe43e17bede2b9d",
+  "sha256": "864fe3bf0a2f052776c9d5ae280c5c74d82a5995d663ee9ee687e2df509c8cf6",
   "types": [
    "control",
    "dnf",
@@ -4038,7 +4036,7 @@
   ]
  },
  "2009:orders": {
-  "sha256": "13920e6c1c7afbb84c9027462f938f0a889058365a8a1d685eed403a557799f1",
+  "sha256": "3163b9ef7f579aecd32feb89ec2b14f7d8f96685807d272d44d4356a6be97027",
   "types": [
    "call",
    "contact",
@@ -4050,6 +4048,8 @@
    "mistake",
    "pass",
    "pit",
+   "red",
+   "restart",
    "sc",
    "sc-in",
    "yellow"
@@ -4065,117 +4065,117 @@
    [
     "felipe-massa",
     "finished",
-    4.391062408453763,
+    0.4499999999998181,
     2,
     0
    ],
    [
     "robert-kubica",
     "finished",
-    30.897227754415326,
+    0.8999999999996362,
     2,
     0
    ],
    [
     "fernando-alonso",
     "finished",
-    31.388330394006516,
+    1.3499999999994543,
     2,
     0
    ],
    [
     "sebastian-vettel",
     "finished",
-    50.13031125818452,
+    1.8363796875000844,
     2,
     0
    ],
    [
     "mark-webber",
     "finished",
-    77.28969465514456,
+    69.9410334084514,
     2,
     0
    ],
    [
     "jarno-trulli",
     "finished",
-    86.39189743539555,
+    70.39103340845122,
     2,
     0
    ],
    [
     "timo-glock",
     "finished",
-    92.92752280291097,
-    2,
-    0
-   ],
-   [
-    "nico-rosberg",
-    "finished",
-    105.63748570268945,
+    70.84103340845104,
     2,
     0
    ],
    [
     "jenson-button",
     "finished",
-    106.42415714160052,
+    71.29103340845086,
     2,
     0
    ],
    [
-    "nick-heidfeld",
+    "david-coulthard",
     "finished",
-    128.14183723654332,
+    71.77741309595149,
     2,
     0
    ],
    [
-    "kazuki-nakajima",
+    "sebastien-bourdais",
     "finished",
-    140.69346393782325,
+    72.43170200220175,
     2,
     0
    ],
    [
-    "adrian-sutil",
+    "nico-rosberg",
     "finished",
-    157.50271596758193,
+    73.21153216235871,
     2,
     0
    ],
    [
     "anthony-davidson",
     "finished",
-    185.5171385532667,
+    142.26588558125877,
     2,
     0
    ],
    [
-    "takuma-sato",
+    "kazuki-nakajima",
     "finished",
-    203.97222157958458,
+    142.7158855812586,
     2,
     0
    ],
    [
-    "sebastien-bourdais",
-    "mechanical",
-    null,
-    2,
-    0
-   ],
-   [
-    "david-coulthard",
-    "mechanical",
-    null,
+    "adrian-sutil",
+    "finished",
+    143.1658855812584,
     2,
     0
    ],
    [
     "giancarlo-fisichella",
+    "finished",
+    143.61588558125823,
+    2,
+    0
+   ],
+   [
+    "nick-heidfeld",
+    "accident",
+    null,
+    2,
+    0
+   ],
+   [
+    "takuma-sato",
     "mechanical",
     null,
     2,
@@ -4391,7 +4391,7 @@
   ]
  },
  "2010:g1": {
-  "sha256": "89bba61b9964c71399c8f227953886dd5fa51adb3397e9dfff337eed75e79be1",
+  "sha256": "aac386afd7aa8aa571fee9d2a9c9f791501c12cda6cd9291c597a5f99a5bc918",
   "types": [
    "call",
    "control",
@@ -6209,7 +6209,7 @@
   ]
  },
  "2015:orders": {
-  "sha256": "1fd5f18e1626e3d37534cf9dbe978478a0d77c1b409f2490d7de86fa3544a438",
+  "sha256": "b6268e8d501008ed4c7a0e4cebecb0ab51e48eb48328a7edd236a05319ee55b8",
   "types": [
    "call",
    "contact",

@@ -415,8 +415,11 @@ export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag 
 const SKY_ICON = { rain: IconRain, cloud: IconCloud, sun: IconSun };
 const degrees = (value) => (Number.isFinite(value) ? `${value.toFixed(0)} °C` : "—");
 
+// A film under a tenth of a millimetre already costs grip: never round it to a dry track.
+const waterText = (mm) => `${mm.toFixed(mm < 0.1 ? 2 : 1)} mm`;
+
 /**
- * The strip over the picture. `flag` is { kind: green|yellow|sc|vsc|red|chequered|session, label }.
+ * The strip over the picture. While it rains on a track still dry it gives the rain falling (mm/h), then the water (mm). `flag` is { kind: green|yellow|sc|vsc|red|chequered|session, label }.
  * HUD-4 status-strip-data: every value comes from the engine (components/hudConditions.js) - `waterMm`
  * the water on the racing line, `rubber` the engine's 0..1 - and the words from race-weather.json
  * display; a value the engine does not give shows as "—", never as a guess.
@@ -464,7 +467,7 @@ export const StatusStrip = ({ flag, clock, airTemp, rainChance, change, trackTem
           <IconDroplet size={16} />
           {water ? t("Agua", "Water") : t("Lluvia", "Rain")}
         </dt>
-        <dd>{water ? `${(Number.isFinite(waterMm) ? waterMm : depthOfWetness(wetness)).toFixed(1)} mm` : `${rainChance}%`}</dd>
+        <dd>{water ? waterText(Number.isFinite(waterMm) ? waterMm : depthOfWetness(wetness)) : rainRate > 0 ? `${rainRate.toFixed(1)} mm/h` : `${rainChance}%`}</dd>
       </div>
       <div>
         <dt>{t("Goma", "Rubber")}</dt>

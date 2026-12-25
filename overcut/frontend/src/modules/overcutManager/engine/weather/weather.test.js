@@ -209,13 +209,16 @@ describe("RF-SIM-11 · climate and the afternoon", () => {
       for (let k = 0; k < 80; k += 1) {
         const t = weatherTimeline({ race, laps: 52, seed: `f${k}`, accuracy });
         const truth = t.states.some((state) => state >= W.states.rainFrom) ? 100 : 0;
-        sum += Math.abs(t.forecast - truth) + Math.abs(t.forecastShiftLaps) * 3;
+        sum += (t.forecast - truth) ** 2;
       }
       return sum / 80;
     };
     expect(error(0.9)).toBeLessThan(error(0.55));
+    // Never certain, whatever the weather centre.
     const t = weatherTimeline({ race, laps: 52, seed: "f1" });
-    expect(forecastOf({ timeline: t, climateChance: 0.3, accuracy: 1, baseLap: 92, seed: "f1" }).outlook).toEqual(t.wetness);
+    const chance = forecastOf({ timeline: t, climateChance: 0.3, accuracy: 1, seed: "f1" });
+    expect(chance).toBeGreaterThanOrEqual(W.forecast.min);
+    expect(chance).toBeLessThanOrEqual(W.forecast.max);
   });
 });
 

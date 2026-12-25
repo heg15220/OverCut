@@ -38,6 +38,11 @@ export const createLiveWeather = ({
   };
 };
 
+/** RF-HQ-02: the radar carries the scenarios issued now. A new object, a replay frame keeps its own. */
+export const issueGuidance = (live, guidance) => {
+  live.radar = { ...live.radar, guidance: guidance ? { ...guidance, at: live.seconds } : undefined };
+};
+
 export const stepLiveWeather = (live, { dt, passes = [], state = live.state, airC = live.airC, trackC = live.trackC }) => {
   if (!(dt > 0 && Number.isFinite(dt))) return live;
   live.seconds += dt;

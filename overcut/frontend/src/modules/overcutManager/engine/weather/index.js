@@ -19,8 +19,8 @@
  *             `capacity` for the engine lanes that wire it in.
  *   wetness   the 0..1 index the rest of the engine reads (pace class, DRS, mistakes, incidents,
  *             red flag), piecewise in the water with 0.24 and 0.62 at the two crossovers.
- *   forecast  Friday's rain chance and the live outlook, with an error that shrinks with the
- *             team's weather centre (hq forecastAccuracy).
+ *   forecast  Friday's rain chance and the live scenarios (guidance.js): calibrated probabilities that
+ *             sharpen as the weather nears and with the team's weather centre (hq forecastAccuracy).
  *   track     WX-C3 / GS-14: the track's excess over the air follows the real height of the sun
  *             (NOAA, engine/weather/solar.js) and the cloud of the state, fitted on OpenF1's dry
  *             races (temperature.sun), relaxing with the asphalt's time constant; under rain it
@@ -33,13 +33,14 @@
  * (RF-SIM-15, RNF-05): only seeded streams (`seed::weather`, `seed::forecast`), no clock.
  */
 
-import { clamp, createStream } from "../../../overcutTrayectoria/engine/rng";
+import { clamp, createStream, hashSeed } from "../../../overcutTrayectoria/engine/rng";
 import W from "../../data/balance/race-weather.json";
 import SESSIONS from "../../data/balance/sessions.json";
 import CLIMATE from "../../data/weather/climate.json";
 import { SUN_SITES, clearSkyKw, siteOf, solarElevationDeg } from "./solar";
 import { raceCivilDate, raceSchedule } from "../eveningStart";
 import { atlasSunSite, isIndoorAtlas } from "../atlasSun";
+import { guidanceOf, stateOf } from "./guidance";
 
 export const WEATHER_BALANCE = W;
 export const STATES = W.states.list;
@@ -262,12 +263,18 @@ const transition = (matrix, s, minutes, stream) => {
   return draw(row, stream);
 };
 
-/** Chance of rain at any time in the next `hours` from the start-hour distribution (dry states only, absorbed by rain). */
+/** Chance of rain at any time in the next `hours` of a race (dry states only, absorbed by rain), minute by minute and
+ * from the same draw as the race: the start-hour distribution run through the chain's pre-race hours. */
 export const rainChanceOf = (climate, hours = 2) => {
-  let v = climate.start.map((p, s) => (s < RAIN_FROM ? p : 0));
-  for (let h = 0; h < Math.ceil(hours); h += 1) {
-    const next = new Array(STATE_COUNT).fill(0);
-    for (let i = 0; i < RAIN_FROM; i += 1) for (let j = 0; j < RAIN_FROM; j += 1) next[j] += v[i] * climate.matrix[i][j];
+  let v = climate.start;
+  for (let minute = 0; minute < W.chain.preMinutes; minute += 1) {
+    const from = v;
+    v = from.map((p, j) => p * (1 - 1 / 60) + from.reduce((sum, q, i) => sum + q * climate.matrix[i][j], 0) / 60);
+  }
+  v = v.map((p, s) => (s < RAIN_FROM ? p : 0));
+  for (let minute = 0; minute < Math.round(hours * 60); minute += 1) {
+    const next = v.map((p) => p * (1 - 1 / 60));
+    for (let i = 0; i < RAIN_FROM; i += 1) for (let j = 0; j < RAIN_FROM; j += 1) next[j] += (v[i] * climate.matrix[i][j]) / 60;
     v = next;
   }
   return clamp(1 - v.reduce((sum, value) => sum + value, 0), 0, 1);
@@ -380,7 +387,7 @@ export const kindOf = (wetness) => {
 /**
  * The afternoon, decided before the start on its own stream (`seed::weather`): per lap 0..laps
  * the state, the rain (mm/h), the water on the line, off it and per sector, the wetness index and
- * the air temperature; the Friday forecast and the live outlook (`seed::forecast`, error by
+ * the air temperature; the Friday forecast and the first live outlook (`seed::forecast`, skill by
  * `accuracy`). Laps 1.. are provisional: beginLapWorld recomputes each one from the previous with
  * the cars really running (`updateLapWater`). `startState` forces the state at the start (tests,
  * scenarios).
@@ -486,8 +493,10 @@ export const weatherTimeline = ({ race = {}, laps, cars = 20, seed = "weather", 
   }
   out.kind = kindOf(out.wetness);
   out.rainChance = Math.round(rainChanceOf(climate, (laps * baseLap) / 3600) * 100);
-  Object.assign(out, forecastOf({ timeline: out, climateChance: out.rainChance / 100, accuracy, baseLap, seed }));
-  if (climate === indoorClimate) out.forecast = 0;
+  out.forecastAccuracy = clamp(accuracy ?? W.forecast.defaultAccuracy, 0, 1);
+  out.guidanceKey = hashSeed(`${seed}::guidance`);
+  out.forecast = climate === indoorClimate ? 0 : forecastOf({ timeline: out, climateChance: out.rainChance / 100, accuracy: out.forecastAccuracy, seed });
+  refreshOutlook(out, 0, { race, cars, trackC: out.track[0] });
   return out;
 };
 
@@ -548,20 +557,61 @@ export const updateLapWater = (weather, lap, { cars, sc = false, trackC, baseLap
 // ------------------------------------------------------------------ forecast (RF-HQ-02)
 
 /**
- * Friday's rain chance (%) and the live outlook: the truth (rain in the race or not) weighed by
- * the weather centre's accuracy against the circuit's climate, with noise; the outlook is the
- * race's own wetness shifted by one timing error for the whole race.
+ * Friday's chance of rain on Sunday (%): Bayes over the circuit's climate and a few independent signals, each the truth
+ * with probability `weekend.skill` × accuracy and a draw of the climate otherwise. Calibrated: it rains in 60 % of the
+ * Sundays announced at 60 %.
  */
-export const forecastOf = ({ timeline, climateChance, accuracy = W.forecast.defaultAccuracy, baseLap = G.fallbackBaseLap, seed = "weather" }) => {
+export const forecastOf = ({ timeline, climateChance, accuracy = W.forecast.defaultAccuracy, seed = "weather" }) => {
   const f = W.forecast;
   const stream = createStream(`${seed}::forecast`);
-  const acc = clamp(accuracy, 0, 1);
-  const truth = timeline.states.some((state) => state >= RAIN_FROM) || timeline.wetness[0] >= W.kinds.mixedFrom ? 100 : 0;
-  const forecast = Math.round(clamp(truth * acc + climateChance * 100 * (1 - acc) + stream.normal(0, f.noise * (1 - acc)), 0, f.max));
-  const shift = Math.round((stream.normal(0, f.timingSdMin * (1 - acc)) * 60) / baseLap);
-  const last = timeline.wetness.length - 1;
-  const outlook = timeline.wetness.map((_, lap) => timeline.wetness[clamp(lap + shift, 0, last)]);
-  return { forecast, outlook, forecastShiftLaps: shift, forecastAccuracy: acc };
+  const rains = timeline.states.some((state) => state >= RAIN_FROM) || timeline.wetness[0] >= W.kinds.mixedFrom;
+  const skill = f.weekend.skill * clamp(accuracy, 0, 1);
+  const prior = clamp(climateChance, 0.01, 0.99);
+  let wet = prior;
+  let dry = 1 - prior;
+  for (let k = 0; k < f.weekend.signals; k += 1) {
+    const signal = stream.next() < skill ? rains : stream.next() < prior;
+    const noise = (1 - skill) * (signal ? prior : 1 - prior);
+    wet *= noise + (signal ? skill : 0);
+    dry *= noise + (signal ? 0 : skill);
+  }
+  return Math.round(clamp((100 * wet) / (wet + dry), f.min, f.max));
+};
+
+/** Water the strategists expect per lap: the median scenario from the water there is now, with these cars on track. */
+const outlookOf = (weather, guidance, lap, { cars, trackC, minutes }) => {
+  const out = weather.wetness.slice(0, lap + 1);
+  const from = weather.water[lap];
+  const depth = new Array(guidance.members).fill(from);
+  const half = guidance.members >> 1;
+  for (let k = lap + 1; k < weather.states.length; k += 1) {
+    for (let m = 0; m < depth.length; m += 1) {
+      const rain = STATES[stateOf(guidance, m, k - lap)].rainMmPerHour;
+      if (rain || depth[m]) depth[m] = waterStep(depth[m], { rain, trackC, cars, minutes });
+    }
+    out.push(wetnessOfDepth([...depth].sort((a, b) => a - b)[half]));
+  }
+  return out;
+};
+
+/**
+ * RF-SIM-11/13, RF-HQ-02 (both modes, every lap of the leader): the forecast from here. `guidance` and `outlook` with the
+ * player's weather centre, `rivalOutlook` with the rivals' service. Both start from the water really on the road and never
+ * see the future, only its signals. No stream is drawn.
+ */
+export const refreshOutlook = (weather, lap, { race = {}, cars = 20, trackC = W.water.refTrackC, pace = 1 } = {}) => {
+  if (!Number.isFinite(weather.guidanceKey) || !(lap + 1 < weather.states.length)) return;
+  // `pace` stretches the lap behind a safety car: the clock of the forecast is the track's, a step is a lap.
+  const minutes = pace * lapMinutes(race.baseLap || G.fallbackBaseLap, weather.wetness[lap]);
+  const climate = climateFor(race);
+  const left = weather.states.length - 1 - lap;
+  const view = Math.ceil((W.forecast.guidance.horizonMin + W.forecast.guidance.minSpellMin) / minutes) + 1;
+  const project = (accuracy) => guidanceOf({ states: weather.states, index: lap, stepMinutes: minutes, climate, accuracy, key: weather.guidanceKey, steps: Math.max(left, view) });
+  const water = { cars, trackC, minutes };
+  weather.guidance = { ...project(weather.forecastAccuracy), issued: lap };
+  weather.outlook = outlookOf(weather, weather.guidance, lap, water);
+  weather.rivalOutlook = weather.forecastAccuracy === W.forecast.rivalAccuracy ? weather.outlook
+    : outlookOf(weather, project(W.forecast.rivalAccuracy), lap, water);
 };
 
 // ------------------------------------------------------------------ sessions

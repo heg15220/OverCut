@@ -8,6 +8,7 @@ import { clamp, createStream, hashSeed } from "../../../overcutTrayectoria/engin
 import R from "../../data/balance/radar.json";
 import W from "../../data/balance/race-weather.json";
 import C from "../../data/weather/climate.json";
+import LIVE from "../../data/balance/live-weather.json";
 
 const unit = (value) => clamp(value, 0, 1);
 const TAU = 2 * Math.PI;
@@ -146,6 +147,14 @@ export const projectedClimate = (matrix, state, minutes) => {
   return mass;
 };
 
+/** Seconds since the last update of the guidance. A lap that drags on (red flag) stays the same step of the weather. */
+export const guidanceAge = (radar) => clamp(radar.seconds - radar.guidance.at, 0, radar.guidance.stepSec * 0.999);
+const guidedState = (radar, member, minutes) => {
+  const { paths, steps, members, stepSec } = radar.guidance;
+  const n = Math.min(steps, Math.floor((guidanceAge(radar) + minutes * 60) / stepSec));
+  return paths.charCodeAt((member % members) * (steps + 1) + n) - 48;
+};
+
 /**
  * Advection ensemble inspired by Pulkkinen et al. (2019), not the full
  * STEPS algorithm. First-order climate transition P(t)=I+t(P_hour-I) as in
@@ -153,10 +162,13 @@ export const projectedClimate = (matrix, state, minutes) => {
  * often. Common random numbers across horizons and updates limit HUD flicker.
  * Weather centre investment reduces the model's drift and intensity errors,
  * never changes the weather. Physical uncertainty remains even at accuracy 1.
+ * With guidance (guidance.js, RF-HQ-02) each member follows one of its scenarios, the same one at every horizon.
+ * Without it (old saves, isolated radars) the climate chain alone projects the present.
  */
 export const radarEnsemble = (radar, minutes) => {
   const hours = clamp(minutes / 60, 0, 1);
   if (!hours) return [radar];
+  const guided = radar.guidance;
   const lead = hours * 3600;
   const state = observedState(radar);
   const row = projectedClimate(radar.matrix, state, hours * 60);
@@ -169,7 +181,12 @@ export const radarEnsemble = (radar, minutes) => {
   for (let i = 0; i < R.members; i += 1) {
     let residual = (i + shift) / R.members;
     let rate = radar.rainRate;
-    for (let j = 0; j < row.length; j += 1) {
+    if (guided) {
+      // The forcing still relaxing towards the state it is in (live.js) has done so by then.
+      const next = guidedState(radar, i, minutes);
+      const target = W.states.list[next].rainMmPerHour;
+      rate = next === guided.now ? target + (rate - target) * Math.exp(-lead / LIVE.rainSeconds) : target;
+    } else for (let j = 0; j < row.length; j += 1) {
       if (j === state) continue;
       residual -= row[j];
       if (residual < 0) {

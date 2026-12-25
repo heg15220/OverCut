@@ -8,6 +8,8 @@ import R from "../data/balance/radar.json";
 import WX from "../data/balance/race-weather.json";
 import { chanceAtXY, radarForecast, rainAtXY } from "../engine/weather/radar";
 import { t } from "./texts";
+import { useRainChance } from "./useRainChance";
+import { changeText, useWeatherOutlook } from "./weatherOutlook";
 import "./styles/weatherRadar.css";
 
 const W = 336;
@@ -117,7 +119,7 @@ const readSectors = (radar, surface) => {
   return bins;
 };
 
-const RadarDetails = ({ radar, surface, circuit, near, minutes, setMinutes, setThreshold }) => {
+const RadarDetails = ({ radar, surface, circuit, near, hour, minutes, setMinutes, setThreshold }) => {
   const projection = useMemo(() => projectionOf(radar, circuit), [radar, circuit]);
   const lead = minutes || R.horizons[1];
   const outlook = useMemo(() => lead === R.horizons[1] ? near : radarForecast(radar, lead, near.threshold), [near, radar, lead]);
@@ -130,6 +132,7 @@ const RadarDetails = ({ radar, surface, circuit, near, minutes, setMinutes, setT
   const windLabel = t("Viento", "Wind");
   return (
     <div className="wx-detail">
+      {hour && <Hour outlook={hour} />}
       <div className="wx-leads" role="group" aria-label={t("Horizonte del radar", "Radar lead time")}>
         {R.horizons.map((m) =>
           <button type="button" key={m} aria-pressed={minutes === m} onClick={() => setMinutes(m)}>{label(m)}</button>
@@ -195,18 +198,36 @@ const RadarDetails = ({ radar, surface, circuit, near, minutes, setMinutes, setT
         </tbody>
       </table>
       <div className="wx-foot">
-        {t("Probabilidad en algún punto de la pista", "Probability anywhere on track")} ≥ {near.threshold} mm/h · {R.members} {t("escenarios", "scenarios")}
+        {t("Probabilidad en algún punto de la pista en ese instante", "Probability anywhere on track at that moment")} ≥ {near.threshold} mm/h · {R.members} {t("escenarios", "scenarios")}
       </div>
     </div>
   );
 };
+
+/** RF-SIM-11, RNF-09: the next hour at a glance, every spell of it in words too. */
+const Hour = ({ outlook }) => (
+  <div className="wx-hour">
+    <div className="wx-hour__bars" role="img"
+      aria-label={t("Probabilidad de lluvia por minuto", "Chance of rain by minute") + ": " + outlook.bars.map((b) => `+${b.minute} min ${b.chance}%`).join(", ")}>
+      {outlook.bars.map((bar) => (
+        <span key={bar.minute}><b>{bar.chance}</b><i><u style={{ height: bar.chance + "%" }} /></i><small>{bar.minute ? "+" + bar.minute : t("Ya", "Now")}</small></span>
+      ))}
+    </div>
+    <ol>
+      {outlook.changes.length ? outlook.changes.map((change, i) => <li key={i} data-rain={change.rain || undefined}>{changeText(change, i < 1)}</li>) : <li>{outlook.headline}</li>}
+    </ol>
+  </div>
+);
 
 const Radar = ({ radar, surface, circuit }) => {
   const [open, setOpen] = useState(false);
   const [minutes, setMinutes] = useState(0);
   const [threshold, setThreshold] = useState(R.threshold);
   const toggle = useRef(null);
+  const hour = useWeatherOutlook(radar);
+  const soon = useRainChance(radar);
   const near = useMemo(() => radarForecast(radar, R.horizons[1], open ? threshold : R.threshold), [radar, open, threshold]);
+  const chance = radar.guidance ? soon : near.chance;
   const close = (event) => {
     if (open && event.key === "Escape") {
       event.preventDefault();
@@ -221,12 +242,14 @@ const Radar = ({ radar, surface, circuit }) => {
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" width="18" height="18" aria-hidden="true">
           <circle cx="10" cy="10" r="8" /><circle cx="10" cy="10" r="4" /><path d="M10 10L17 3" />
         </svg>
-        Radar <span>{label(R.horizons[1])}</span> <strong>{near.chance}%</strong>
+        Radar {!open && hour?.changes.length
+          ? <em data-rain={hour.changes[0].rain || undefined}>{hour.headline}</em>
+          : <><span>{label(R.horizons[1])}</span> <strong>{chance}%</strong></>}
         <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
           <path d={open ? "M1 7L6 2L11 7" : "M1 1L6 6L11 1"} stroke="currentColor" strokeWidth="1.6" fill="none" />
         </svg>
       </button>
-      {open && <RadarDetails {...{ radar, surface, circuit, near, minutes, setMinutes, setThreshold }} />}
+      {open && <RadarDetails {...{ radar, surface, circuit, near, hour, minutes, setMinutes, setThreshold }} />}
     </section>
   );
 };
@@ -237,6 +260,7 @@ const WeatherRadar = memo(({ radar, surface, circuit }) => radar?.xy
   ? <Radar radar={radar} surface={surface} circuit={circuit} />
   : null,
 (a, b) => a.radar?.key === b.radar?.key && a.radar?.accuracy === b.radar?.accuracy
+    && a.radar?.guidance?.issued === b.radar?.guidance?.issued && a.radar?.guidance?.at === b.radar?.guidance?.at
     && a.circuit === b.circuit
     && Math.floor((a.radar?.seconds || 0) / R.refreshSeconds) === Math.floor((b.radar?.seconds || 0) / R.refreshSeconds));
 

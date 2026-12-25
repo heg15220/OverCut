@@ -225,9 +225,51 @@
       }
     },
     "forecast": {
-      "allOf": [{ "$ref": "#/definitions/block" }],
-      "required": ["noise", "max", "timingSdMin", "defaultAccuracy"],
-      "properties": { "defaultAccuracy": { "$ref": "#/definitions/share" } }
+      "allOf": [{"$ref": "#/definitions/block"}],
+      "required": ["min", "max", "defaultAccuracy", "rivalAccuracy", "weekend", "guidance", "radio"],
+      "properties": {
+        "min": {"type": "number", "minimum": 0, "maximum": 100},
+        "max": {"type": "number", "minimum": 0, "maximum": 100},
+        "defaultAccuracy": {"$ref": "#/definitions/share"},
+        "rivalAccuracy": {"$ref": "#/definitions/share"},
+        "weekend": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["signals", "skill"],
+          "properties": {"signals": {"type": "integer", "minimum": 1}, "skill": {"$ref": "#/definitions/share"}}
+        },
+        "guidance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["members", "horizonMin", "skill", "reachMin", "referenceFloor", "window", "minSpellMin", "changes"],
+          "properties": {
+            "members": {"type": "integer", "minimum": 8},
+            "horizonMin": {"type": "number", "exclusiveMinimum": 0},
+            "skill": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["base", "gain"],
+              "properties": {"base": {"type": "number", "minimum": 0}, "gain": {"type": "number", "minimum": 0}}
+            },
+            "reachMin": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["base", "gain"],
+              "properties": {"base": {"type": "number", "minimum": 0}, "gain": {"type": "number", "minimum": 0}}
+            },
+            "referenceFloor": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            "window": {"type": "array", "items": {"$ref": "#/definitions/share"}, "minItems": 2, "maxItems": 2},
+            "minSpellMin": {"type": "number", "minimum": 0},
+            "changes": {"type": "integer", "minimum": 1}
+          }
+        },
+        "radio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minChance", "withinMin", "cooldownLaps"],
+          "properties": {"minChance": {"$ref": "#/definitions/share"}, "withinMin": {"type": "number", "exclusiveMinimum": 0}, "cooldownLaps": {"type": "integer", "minimum": 1}}
+        }
+      }
     },
     "sessions": { "allOf": [{ "$ref": "#/definitions/block" }], "required": ["practice", "qualifying", "cars"] },
     "kinds": { "allOf": [{ "$ref": "#/definitions/block" }], "required": ["mixedFrom", "wetFrom", "wetShare"] },
@@ -236,11 +278,16 @@
       "$comment": "HUD-4 status-strip-data: umbrales de las palabras de la franja de condiciones (components/hudConditions.js).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "waterShownAbove", "sky", "gripBands"],
+      "required": ["$comment", "status", "waterShownAbove", "sky", "outlook", "gripBands"],
       "properties": {
         "$comment": { "type": "string" },
         "status": { "$ref": "#/definitions/status" },
         "waterShownAbove": { "$ref": "#/definitions/share" },
+        "outlook": {
+          "$comment": "RF-HQ-02. La previsión en la franja y el radar: cambios desde minChance de probabilidad y una barra cada stepMin minutos; una lluvia menor que wetsFromMmPerHour no moja la pista (llovizna: 0,006 mm tras 20 min) (components/weatherOutlook.js).",
+          "type": "object", "additionalProperties": false, "required": ["minChance", "stepMin", "wetsFromMmPerHour"],
+          "properties": { "minChance": { "$ref": "#/definitions/share" }, "stepMin": { "$ref": "#/definitions/positive" }, "wetsFromMmPerHour": { "$ref": "#/definitions/positive" } }
+        },
         "sky": {
           "type": "object",
           "additionalProperties": false,
