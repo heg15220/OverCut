@@ -57,11 +57,11 @@ SEASONS_DIR = os.path.join(REPO, "overcut", "frontend", "src", "modules", "overc
 CURATED_DIR = os.path.join(SEASONS_DIR, "curated")
 
 SCHEMA_VERSION = 2
-PACK_VERSION = "2.2.0"
+PACK_VERSION = "2.3.0"
 F1DB_VERSION = "v2026.20.0"
 RATINGS_METHOD = "v1-qualifying-gap"
 # RF-STF-02 / RF-STF-03: the twelve driver attributes (driver_attributes.py, data/balance/driver-attributes.json).
-SKILLS_METHOD = "v1-f1db-attributes"
+SKILLS_METHOD = "v2-f1db-attributes-level"
 # DRV-ML (docs/manager/QUALI-DRIVERS.md): the trained driver model (driver_model.py, data/balance/driver-model.json).
 MODEL_METHOD = driver_model.METHOD
 
@@ -747,8 +747,8 @@ def main():
     years = sorted(int(k) for k in regs_cur if k.isdigit()) if args.all else args.years
     if not years:
         parser.error("give --years or --all")
-    skills = driver_attributes.derive(con, years)
     model = driver_model.derive(con, years)
+    skills = driver_attributes.derive(con, years, model=driver_model.train(con)[0])
     for year in years:
         pack = build_pack(con, year, regs_cur, events_cur, assets_cur, skills, model)
         path = os.path.join(args.out, f"{year}.json")

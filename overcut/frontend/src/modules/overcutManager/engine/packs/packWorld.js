@@ -24,6 +24,7 @@ import { circuitProfile } from "../../../overcutTrayectoria/engine/circuits";
 import balance from "../../data/balance/pack-world.json";
 import atlasRoutes from "../../data/atlasGrandPrixRoutes.json";
 import anchorBalance from "../../data/balance/historical-anchors.json";
+import marketBalance from "../../data/balance/market.json";
 import { carFromRating } from "../car";
 import { ratingFromModel } from "../drivers/model";
 import { driverSalary } from "../economy";
@@ -408,7 +409,7 @@ export const buildPackWorld = ({ pack, bootstrap, reference: rawReference, seed 
       : null;
     own.slice(3).forEach((driverId) => addDriver({ driverId, team: null, status: "free", prestige, rating: ratingOf(driverId), until: null }));
 
-    if (seated.length === 2 && Math.abs(seated[0].rating - seated[1].rating) >= 4) {
+    if (seated.length === 2 && Math.abs(seated[0].rating - seated[1].rating) >= marketBalance.roles.gap) {
       const [lead, support] = seated[0].rating > seated[1].rating ? seated : [seated[1], seated[0]];
       lead.contract.role = "first";
       support.contract.role = "second";

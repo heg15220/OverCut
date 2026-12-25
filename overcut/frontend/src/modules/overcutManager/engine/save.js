@@ -18,7 +18,7 @@ import { DEFAULT_MODE, MANAGER_GAME, MANAGER_VERSION, MODES } from "./career";
 import { ensureDevelopment } from "./development";
 import { ensureFinance } from "./finance";
 import { ensureHq } from "./hq";
-import { ensureSkills } from "./drivers/skills";
+import { rescaleSkills } from "./drivers/skills";
 import { ensureForm } from "./drivers/form";
 import { initPaddock } from "./paddock";
 
@@ -58,10 +58,7 @@ export const MIGRATIONS = {
   // gives every driver the ones his six legacy attributes describe (engine/drivers/skills.js
   // skillsFromLegacy); the six stay as they were, so his pace rating does not move. Rivals take
   // their real (f1db) attributes from the next season's pack.
-  4: (career) => {
-    Object.values(career.world?.drivers || {}).forEach((driver) => ensureSkills(driver));
-    return career;
-  },
+  4: (career) => career, // the twelve are given in 7, on the scale they have now
   // v5 -> v6 (INC-4, INCIDENTS §4.6; RF-STF-05, RNF-06): driver form. Every driver starts neutral (no streak,
   // no recent incidents, no pressure); morale stays as saved. Designs saved before INC-3 carry no immaturity
   // (mature): nothing to add, the field's next upgrades bring it (engine/development/maturity.js).
@@ -71,6 +68,12 @@ export const MIGRATIONS = {
   },
   6: (career) => {
     initPaddock(career);
+    return career;
+  },
+  // v7 -> v8 (RF-STF-02, RNF-06): the twelve attributes share the overall rating's scale. The same drivers, on the
+  // new ruler (their z, and so the race, does not move); ratings stay as saved. Without the twelve (v4): given now.
+  7: (career) => {
+    Object.values(career.world?.drivers || {}).forEach((driver) => rescaleSkills(driver));
     return career;
   },
 };

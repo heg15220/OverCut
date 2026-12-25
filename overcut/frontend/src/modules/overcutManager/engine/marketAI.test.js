@@ -76,7 +76,7 @@ describe("SRS 6.5 · desirability and value", () => {
   it("keeps drivers more often at desirable teams and when they beat the team-mate", () => {
     expect(retainProbability({ desirability: 0.9, beat: true })).toBeGreaterThan(retainProbability({ desirability: 0.1, beat: true }));
     expect(retainProbability({ desirability: 0.5, beat: true })).toBeGreaterThan(retainProbability({ desirability: 0.5, beat: false }));
-    expect(retainProbability({ desirability: 0.1, isProtected: true })).toBe(balance.real.top3Stay);
+    expect(retainProbability({ desirability: 0.1, isProtected: true })).toBe(balance.protected.renewChance);
   });
 });
 

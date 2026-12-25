@@ -44,18 +44,23 @@ export const extractionMomentsOf = (entrants = []) => {
 
 /**
  * Pace points to add to Trayectoria's paceOf for this entrant: the rating's share of the driver term given back
- * (ratingShare − 1) and the measured extraction added (extractionShare), both centred on the field and compressed
- * by the weather as paceOf compresses its own terms. 0 when the field has no extraction.
+ * (ratingShare − 1) and the measured extraction added (extractionShare), both centred on the field. In the dry it is
+ * 0 when the field has no extraction. In the wet paceOf compresses car and driver alike; `engine.wetDriver` is the
+ * share of his dry advantage the driver keeps instead (RF-SIM-11: over 1, a great driver stands out more in the rain).
  */
 export const driverPaceShiftOf = ({ entrant, era, weather, moments }) => {
   const field = moments?.extraction;
-  if (!field || !moments?.driver) return 0;
+  if (!moments?.driver) return 0;
   const { ratingShare, extractionShare, pctPerPacePoint } = balance.engine;
   const driverZ = ((entrant.driverRating ?? moments.driver.mean) - moments.driver.mean) / moments.driver.sd;
   const ratingTerm = era.driverWeight * driverZ * era.fieldSigma;
+  const grip = gripFactorFor(weather);
+  // Water levels the cars, not the drivers: what paceOf's grip takes from the driver's own part comes back, and more.
+  const keep = (balance.engine.wetDriver[weather] ?? grip) - grip;
+  if (!field) return keep ? keep * ratingTerm : 0;
   const own = extractionOf(entrant);
   const extractionTerm = ((own ?? field.mean) - field.mean) / pctPerPacePoint;
-  return ((ratingShare - 1) * ratingTerm + extractionShare * extractionTerm) * gripFactorFor(weather);
+  return ((ratingShare - 1) * ratingTerm + extractionShare * extractionTerm) * grip + keep * (ratingShare * ratingTerm + extractionShare * extractionTerm);
 };
 
 /** The tier of a media (elite, top, solid, average, weak), as driver-model.json `tiers` sets them. */

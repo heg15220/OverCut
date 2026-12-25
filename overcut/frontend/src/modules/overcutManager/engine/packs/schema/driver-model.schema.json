@@ -3,7 +3,7 @@
   "$comment": "RNF-07: esquema de data/balance/driver-model.json (DRV-ML, docs/manager/QUALI-DRIVERS.md: modelo de pilotos entrenado sobre f1db por driver_model.py, escala de la media y del nivel, curva de fuerza del coche y entrada en el ritmo; RF-STF-02, RF-STF-03, RF-SIM-02). Lo comprueba engine/drivers/model.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "version", "training", "media", "pace", "tiers", "carStrength", "engine"],
+  "required": ["$comment", "version", "training", "media", "results", "profile", "pace", "tiers", "carStrength", "engine"],
   "definitions": {
     "text": {"type": "string", "minLength": 1},
     "positive": {"type": "number", "exclusiveMinimum": 0},
@@ -56,6 +56,54 @@
       }
     },
     "media": {"$ref": "#/definitions/scale"},
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "weights", "points", "priorStarts", "fullStarts", "carDiscount", "unknownCarStrength", "record"],
+      "properties": {
+        "$comment": {"$ref": "#/definitions/text"},
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["teammate", "season", "record"],
+          "properties": {"teammate": {"type": "number", "minimum": 0}, "season": {"type": "number", "minimum": 0}, "record": {"type": "number", "minimum": 0}}
+        },
+        "points": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/positive"}},
+        "priorStarts": {"type": "number", "minimum": 0},
+        "fullStarts": {"$ref": "#/definitions/positive"},
+        "carDiscount": {"$ref": "#/definitions/share"},
+        "unknownCarStrength": {"$ref": "#/definitions/share"},
+        "record": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["titles", "wins", "podiums", "poles", "decay", "years", "gain"],
+          "properties": {
+            "titles": {"type": "number", "minimum": 0},
+            "wins": {"type": "number", "minimum": 0},
+            "podiums": {"type": "number", "minimum": 0},
+            "poles": {"type": "number", "minimum": 0},
+            "decay": {"$ref": "#/definitions/share"},
+            "years": {"type": "integer", "minimum": 1},
+            "gain": {"$ref": "#/definitions/positive"}
+          }
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "perZ", "from"],
+      "properties": {
+        "$comment": {"$ref": "#/definitions/text"},
+        "perZ": {"type": "number", "minimum": 0},
+        "from": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pace", "qualifying", "racecraft", "consistency", "wet", "technical"],
+          "properties": {"pace": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/share"}}, "qualifying": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/share"}}, "racecraft": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/share"}}, "consistency": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/share"}}, "wet": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/share"}}, "technical": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/share"}}}
+        }
+      }
+    },
     "pace": {"$ref": "#/definitions/scale"},
     "tiers": {
       "type": "array",
@@ -78,13 +126,23 @@
     "engine": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "ratingShare", "extractionShare", "pctPerPacePoint", "maxExtractionPct"],
+      "required": ["$comment", "ratingShare", "extractionShare", "pctPerPacePoint", "maxExtractionPct", "wetDriver"],
       "properties": {
         "$comment": {"$ref": "#/definitions/text"},
         "ratingShare": {"$ref": "#/definitions/share"},
         "extractionShare": {"type": "number", "minimum": 0, "maximum": 2},
         "pctPerPacePoint": {"$ref": "#/definitions/positive"},
-        "maxExtractionPct": {"$ref": "#/definitions/positive"}
+        "maxExtractionPct": {"$ref": "#/definitions/positive"},
+        "wetDriver": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "mixed", "wet"],
+          "properties": {
+            "$comment": {"$ref": "#/definitions/text"},
+            "mixed": {"type": "number", "minimum": 0, "maximum": 3},
+            "wet": {"type": "number", "minimum": 0, "maximum": 3}
+          }
+        }
       }
     }
   }

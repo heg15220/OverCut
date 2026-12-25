@@ -10,7 +10,7 @@
     "commercialPerPoint": 0.004,
     "operationsBase": 56000000,
     "operationsPerPrestige": 215000000,
-    "driverSalary": { "base": 800000, "ratingFrom": 60, "ratingSlope": 0.13, "prestigeFloor": 0.7, "prestigeSlope": 0.6 },
+    "driverSalary": { "base": 800000, "ratingFrom": 60, "ratingSlope": 0.108, "prestigeFloor": 0.7, "prestigeSlope": 0.6 },
     "staffSalary": { "base": 500000, "ratingFrom": 50, "ratingSlope": 0.062 }
   },
   "categories": [

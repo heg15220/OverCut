@@ -28,8 +28,9 @@ import { carFromRating, carRatingOf } from "./car";
 import { driverSalary } from "./economy";
 import { shortCode, teamIdentity } from "./identity";
 import { inventPerson } from "./names";
-import { DRIVER_BALANCE, normaliseSkills } from "./drivers/skills";
+import { DRIVER_BALANCE, normaliseSkills, zOf } from "./drivers/skills";
 import { defaultForm } from "./drivers/form";
+import { DRIVER_MODEL } from "./drivers/model";
 
 const EXCLUDED_RACES = new Set(["Indianapolis 500"]);
 const MAX_POOL = 14;
@@ -126,8 +127,30 @@ const realTenure = (bootstrap, teamName, driverName, year) => {
   return until;
 };
 
+/**
+ * RF-STF-02 / RF-STF-03: the six attributes of a driver from his overall rating, with the weighted sum giving back
+ * exactly that rating. A driver with real race attributes (pack) gets their shape: better in the rain because he
+ * was, never because of a draw on his name. One without them keeps Trayectoria's spread, moved to his rating.
+ */
+export const profileAttributes = ({ name, rating, age, skills }) => {
+  const { perZ, from } = DRIVER_MODEL.profile;
+  const real = skills && Object.values(from).every((mix) => Object.keys(mix).every((key) => Number.isFinite(skills[key])));
+  const out = real
+    ? Object.fromEntries(Object.entries(from).map(([key, mix]) => [key, rating + perZ * Object.entries(mix).reduce((sum, [skill, weight]) => sum + weight * zOf(skills[skill]), 0)]))
+    : deriveAttributes({ name, rating, age });
+  // Moving all six by the same amount moves the overall by it; the clamp at the ends needs another pass.
+  for (let pass = 0; pass < 8; pass += 1) {
+    const delta = rating - overallOf(out);
+    if (Math.abs(delta) < 0.001) break;
+    Object.keys(out).forEach((key) => {
+      out[key] = clamp(out[key] + delta, 30, 99);
+    });
+  }
+  return out;
+};
+
 export const makeDriver = ({ name, rating, careerRating, age, nat = null, real = true, status = "free", year, teamId = null, until = null, salary = 0, seed, id, skills = null }) => {
-  const attributes = deriveAttributes({ name, rating, age });
+  const attributes = profileAttributes({ name, rating, age, skills });
   const stream = substream(seed || "drivers", "talent", name);
   // The ceiling a driver can still grow towards. Real careers say where it was; RF-STF-02: the
   // pack's potential (the real career's peak, driver_attributes.py) moves it.

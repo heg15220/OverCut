@@ -26,7 +26,7 @@
     "derivation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "seasonWeights", "poolYears", "gapClipPct", "newTeamRaces", "defendGridMargin", "scale", "minSample", "shrink", "aggression", "commercial", "passEras"],
+      "required": ["$comment", "status", "seasonWeights", "poolYears", "gapClipPct", "newTeamRaces", "defendGridMargin", "scale", "previousScale", "levelPrior", "minSample", "shrink", "aggression", "commercial", "passEras"],
       "properties": {
         "$comment": {"$ref": "#/definitions/text"},
         "status": {"$ref": "#/definitions/status"},
@@ -41,6 +41,13 @@
           "required": ["centre", "perSd", "min", "max"],
           "properties": {"centre": {"type": "number"}, "perSd": {"type": "number", "exclusiveMinimum": 0}, "min": {"type": "number"}, "max": {"type": "number"}}
         },
+        "previousScale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["centre", "perSd"],
+          "properties": {"centre": {"type": "number"}, "perSd": {"type": "number", "exclusiveMinimum": 0}}
+        },
+        "levelPrior": {"$ref": "#/definitions/share"},
         "minSample": {"$ref": "#/definitions/weights"},
         "shrink": {"$ref": "#/definitions/weights"},
         "aggression": {"$ref": "#/definitions/weights"},

@@ -361,6 +361,8 @@ export const DRIVER_MODEL = {
   title: () => t("Rendimiento real", "Real performance"),
   source: (year) => t(`Modelo entrenado con f1db · temporada ${year}`, `Model trained on f1db · ${year} season`),
   media: () => t("Media", "Overall"),
+  mediaHint: () =>
+    t("Duelos con sus compañeros, resultados de la temporada descontando el coche y palmarés reciente.", "Duels with his team-mates, the season's results beyond the car and his recent record."),
   pace: () => t("Nivel de pilotaje", "Driving level"),
   extraction: () => t("Extracción del coche", "Car extraction"),
   extractionHint: () =>

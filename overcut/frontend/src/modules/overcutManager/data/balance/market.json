@@ -30,15 +30,15 @@
   },
   "value": {
     "$comment": "Valor de un piloto para un equipo = rating + potentialWeight × (techo − rating) × juventud, con juventud = 1 hasta youthAge y 0 a partir de primeAge. potentialWeight se calibra para que la cuota de debutantes del modelo libre quede cerca de real.rookieSeatShare. pickNoise: desviación (puntos de rating) del ojeo de cada equipo al elegir, sembrada (RF-SIM-15). incumbentBonus: puntos extra en el draft para quien fue titular esta temporada (experiencia), calibrado para que la cuota de pilotos que se quedan sin asiento quede cerca de real.leftF1Rate.",
-    "incumbentBonus": 5,
+    "incumbentBonus": 6,
     "potentialWeight": 1.5,
     "youthAge": 22,
     "primeAge": 27,
-    "pickNoise": 2.5
+    "pickNoise": 4
   },
   "protected": {
-    "$comment": "Pilotos protegidos (RF-STF-04): los topCount mejores por rating de la parrilla. Su equipo siempre les ofrece renovar y no vende su contrato al jugador; se quedan con probabilidad real.top3Stay (0,803) si el contrato acaba; solo negocian con equipos de deseabilidad >= minDesirability (NV) y exigen ser n.º 1.",
-    "topCount": 3,
+    "$comment": "Pilotos protegidos (RF-STF-04): los topCount mejores por rating de la parrilla. Su equipo siempre les ofrece renovar y no vende su contrato al jugador; se quedan con probabilidad renewChance si el contrato acaba (menor que real.top3Stay, que también cuenta a los que tienen contrato en vigor; calibrada contra ella en marketAI.test.js); solo negocian con equipos de deseabilidad >= minDesirability (NV) y exigen ser n.º 1.",
+    "renewChance": 0.76, "topCount": 3,
     "minDesirability": 0.45
   },
   "retention": {
@@ -55,7 +55,7 @@
     "acceptSlope": 0.7,
     "acceptOffset": 0.15,
     "minAge": 18,
-    "strictRealBonus": 25,
+    "strictRealBonus": 30,
     "contractYears": [{ "maxAge": 24, "years": 3 }, { "maxAge": 31, "years": 2 }, { "maxAge": 99, "years": 1 }]
   },
   "reserves": {
@@ -64,7 +64,7 @@
   },
   "roles": {
     "$comment": "Papel en el equipo (RF-STF-04): n.º 1 / n.º 2 si los ratings se separan al menos gap puntos (el mismo criterio que packWorld.js usa para la temporada inicial); si no, iguales.",
-    "gap": 4
+    "gap": 5
   },
   "retirement": {
     "$comment": "Modo libre (en estricto se retiran en su año real, RF-STF-06): un piloto sin asiento se retira siempre a partir de alwaysAge y con probabilidad chance desde fromAge (NV, heredado de offseason.js). Las promesas pasan a libres a juniorUntil años.",
@@ -78,7 +78,7 @@
     "base": 0.32,
     "desirabilityWeight": 0.6,
     "availableBonus": 0.22,
-    "eliteRating": 84,
+    "eliteRating": 89,
     "elitePenalty": 0.2,
     "moraleNeutral": 55,
     "moraleDivisor": 180,

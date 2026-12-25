@@ -58,9 +58,9 @@
 
 import { clamp, createStream } from "../../overcutTrayectoria/engine/rng";
 import { addTilt, fadeTilt, normaliseFormRisk } from "./drivers/form";
-import { fieldMomentsOf as trayectoriaMomentsOf, paceOf as trayectoriaPaceOf } from "../../overcutTrayectoria/engine/race";
+import { fieldMomentsOf as trayectoriaMomentsOf, paceOf as trayectoriaPaceOf, wetSkillBonus } from "../../overcutTrayectoria/engine/race";
 import { driverPaceShiftOf, extractionMomentsOf } from "./drivers/model";
-import { WEATHER } from "../../overcutTrayectoria/engine/weather";
+import { WEATHER, gripFactorFor } from "../../overcutTrayectoria/engine/weather";
 import {
   INTER_CAPACITY_MM, WEATHER_BALANCE as WB, aquaplaningOf, depthOfWetness, gripRatio, sprayLevelOf, sprayLossOf, sprayRiskOf, tyreForWetness as tyreForWater, trackTargetOf,
   updateLapWater, wetTyreAgeTime, weatherTimeline as weatherOf, climateTrackTempOf, refreshOutlook, rubberAtSessionStart,
@@ -98,7 +98,10 @@ export { commandsFor, drsOpen, rulesFor };
  */
 export const fieldMomentsOf = (entrants) => ({ ...trayectoriaMomentsOf(entrants), extraction: extractionMomentsOf(entrants) });
 
-const paceOf = (args) => trayectoriaPaceOf(args) + driverPaceShiftOf(args);
+// RF-SIM-11: rain on a half-dry track asks the same of a driver as a soaked one, so his wet bonus is the wet's in both.
+const mixedAsWet = ({ entrant, weather, era }) =>
+  weather === WEATHER.MIXED ? wetSkillBonus(entrant, WEATHER.WET, era) * gripFactorFor(WEATHER.WET) - wetSkillBonus(entrant, weather, era) * gripFactorFor(weather) : 0;
+const paceOf = (args) => trayectoriaPaceOf(args) + driverPaceShiftOf(args) + mixedAsWet(args);
 
 /** The rules of a race: its era profile when it has one (pack regulations or a year), else the bare year. */
 export const rulesOf = (era, year) => rulesFor(era && typeof era === "object" && (era.year !== undefined || era.regulations) ? era : year);

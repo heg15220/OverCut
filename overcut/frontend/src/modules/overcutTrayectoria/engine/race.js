@@ -105,7 +105,7 @@ export const paceOf = ({ entrant, race, era, seasonProgress, weather, moments })
 };
 
 /** Rain rewards feel, and feel is the one thing a slow car cannot buy. */
-const wetSkillBonus = (entrant, weather, era) => {
+export const wetSkillBonus = (entrant, weather, era) => {
   if (weather === WEATHER.DRY) return 0;
   const edge = ((entrant.wet ?? 50) - 50) / 20;
   return edge * era.fieldSigma * (weather === WEATHER.WET ? 0.42 : 0.24);

@@ -20,6 +20,8 @@ import {
   startSkillTime, triggerFactorOf, volatilityFactorOf, wearSkillOf,
 } from "./skills";
 
+const CENTRE = BALANCE.derivation.scale.centre;
+
 let packs = {};
 let context = null;
 beforeAll(async () => {
@@ -29,7 +31,9 @@ beforeAll(async () => {
 });
 
 const at = (value) => ({ skills: Object.fromEntries(SKILL_KEYS.map((key) => [key, value])) });
-const withSkill = (key, value) => ({ skills: { ...at(60).skills, [key]: value } });
+/** An attribute value `z` standard deviations from the era's mean driver. */
+const zs = (z) => CENTRE + z * BALANCE.derivation.scale.perSd;
+const withSkill = (key, value) => ({ skills: { ...at(CENTRE).skills, [key]: value } });
 
 /** Pearson correlation. */
 const corr = (xs, ys) => {
@@ -63,7 +67,7 @@ describe("RNF-07 · driver-attributes.json", () => {
 describe("RF-STF-03 · attributes derived from f1db in every pack", () => {
   it("every driver who started a race has the twelve, on the scale, with the method named", () => {
     Object.values(packs).forEach((pack) => {
-      expect(pack.ratings.skillsMethod).toBe("v1-f1db-attributes");
+      expect(pack.ratings.skillsMethod).toBe("v2-f1db-attributes-level");
       pack.ratings.drivers
         .filter((row) => row.starts > 0)
         .forEach((row) => {
@@ -79,6 +83,7 @@ describe("RF-STF-03 · attributes derived from f1db in every pack", () => {
   it("follow the real results: team-mate pace, solo crashes, titles", () => {
     const pace = [];
     const gap = [];
+    const extraction = [];
     const control = [];
     const crashes = [];
     const commercial = [];
@@ -89,6 +94,7 @@ describe("RF-STF-03 · attributes derived from f1db in every pack", () => {
         if (row.medianGapToTeammatePct !== null) {
           pace.push((row.skills.cornering + row.skills.braking) / 2);
           gap.push(row.medianGapToTeammatePct);
+          extraction.push(row.model.extractionPct);
         }
         const solo = pack.realResults.filter((r) => r.driverId === row.driverId && ["Accident", "Spun off", "Spin"].includes(r.retired)).length;
         control.push(row.skills.control);
@@ -97,8 +103,10 @@ describe("RF-STF-03 · attributes derived from f1db in every pack", () => {
         wins.push(row.wins);
       });
     });
-    // Quicker than the team-mate in qualifying = better cornering and braking.
-    expect(corr(pace, gap)).toBeLessThan(-0.5);
+    // Quicker than the car in qualifying (the team-mate's own level counted) = better cornering and braking;
+    // the bare gap to the team-mate says less, because it does not know who the team-mate is.
+    expect(corr(pace, extraction)).toBeGreaterThan(0.6);
+    expect(corr(pace, gap)).toBeLessThan(-0.35);
     // More solo accidents = less control.
     expect(corr(control, crashes)).toBeLessThan(-0.3);
     // Winners are worth more.
@@ -113,10 +121,26 @@ describe("RF-STF-03 · attributes derived from f1db in every pack", () => {
     Object.values(career.world.drivers).forEach((driver) => expect(Object.keys(driver.skills).sort()).toEqual([...SKILL_KEYS].sort()));
     // Legacy: the profile, not the level - a racer whose racecraft is above his own mean overtakes better.
     const legacy = skillsFromLegacy({ pace: 80, qualifying: 80, racecraft: 90, consistency: 70, wet: 80, technical: 80 }, { talent: 85, rating: 80 });
-    expect(legacy.overtaking).toBeGreaterThan(60);
-    expect(legacy.control).toBeLessThan(60);
+    expect(legacy.overtaking).toBeGreaterThan(CENTRE);
+    expect(legacy.control).toBeLessThan(CENTRE);
     const flat = skillsFromLegacy({ pace: 90, qualifying: 90, racecraft: 90, consistency: 90, wet: 90, technical: 90 });
-    expect(flat.overtaking).toBe(60);
+    expect(flat.overtaking).toBe(CENTRE);
+  });
+});
+
+describe("RNF-06 · save migration v7 -> v8", () => {
+  it("moves the twelve to the overall rating's scale with the same z, and leaves the rating", () => {
+    const { previousScale, scale } = BALANCE.derivation;
+    const saved = JSON.parse(JSON.stringify(createCareer(context, { year: 2012, teamId: "williams", seed: "v7" })));
+    saved.v = 7;
+    const alonso = saved.world.drivers["fernando-alonso"];
+    alonso.skills.overtaking = previousScale.centre + 1.5 * previousScale.perSd;
+    alonso.skills.starts = previousScale.centre;
+    const { rating } = alonso;
+    const after = validateCareer(saved).world.drivers["fernando-alonso"];
+    expect(after.skills.overtaking).toBeCloseTo(scale.centre + 1.5 * scale.perSd, 1);
+    expect(after.skills.starts).toBe(scale.centre);
+    expect(after.rating).toBe(rating);
   });
 });
 
@@ -128,7 +152,7 @@ describe("RNF-06 · save migration v4 -> v5", () => {
     Object.values(saved.world.drivers).forEach((driver) => delete driver.skills);
     const ratings = Object.fromEntries(Object.values(saved.world.drivers).map((driver) => [driver.id, driver.rating]));
     const loaded = validateCareer(saved);
-    expect(MANAGER_VERSION).toBe(7);
+    expect(MANAGER_VERSION).toBe(8);
     expect(loaded.v).toBe(MANAGER_VERSION);
     Object.values(loaded.world.drivers).forEach((driver) => {
       expect(Object.keys(driver.skills).sort()).toEqual([...SKILL_KEYS].sort());
@@ -144,44 +168,44 @@ describe("RNF-06 · save migration v4 -> v5", () => {
 describe("RF-STF-02 · what each attribute does", () => {
   it("overtaking, defending, braking and aggression move the pass chance (both modes)", () => {
     const chance = (attacker, defender) => passChanceOf({ delta: 0.4, skill: passSkillTerm(attacker, defender) });
-    expect(chance(withSkill("overtaking", 75), at(60))).toBeGreaterThan(chance(at(60), at(60)));
-    expect(chance(at(60), withSkill("defending", 75))).toBeLessThan(chance(at(60), at(60)));
-    expect(chance(withSkill("aggression", 75), at(60))).toBeGreaterThan(chance(at(60), at(60)));
-    expect(passSkillTerm(at(60), at(60))).toBe(0);
+    expect(chance(withSkill("overtaking", zs(1.5)), at(CENTRE))).toBeGreaterThan(chance(at(CENTRE), at(CENTRE)));
+    expect(chance(at(CENTRE), withSkill("defending", zs(1.5)))).toBeLessThan(chance(at(CENTRE), at(CENTRE)));
+    expect(chance(withSkill("aggression", zs(1.5)), at(CENTRE))).toBeGreaterThan(chance(at(CENTRE), at(CENTRE)));
+    expect(passSkillTerm(at(CENTRE), at(CENTRE))).toBe(0);
     // The squeeze: an aggressive attacker touches more.
-    expect(contactFactorOf(withSkill("aggression", 80), at(60))).toBeGreaterThan(contactFactorOf(at(60), at(60)));
+    expect(contactFactorOf(withSkill("aggression", zs(2.0)), at(CENTRE))).toBeGreaterThan(contactFactorOf(at(CENTRE), at(CENTRE)));
   });
 
   it("control, adaptability, accuracy, smoothness and starts shape mistakes, scatter, wear and the launch", () => {
-    expect(mistakeFactorOf(withSkill("control", 75))).toBeLessThan(mistakeFactorOf(withSkill("control", 45)));
+    expect(mistakeFactorOf(withSkill("control", zs(1.5)))).toBeLessThan(mistakeFactorOf(withSkill("control", zs(-1.5))));
     // At the mean driver the old field-mean factor (consistency 69.4): rates calibrated against f1db do not move.
-    expect(mistakeFactorOf(at(60))).toBeCloseTo(BALANCE.effects.mistake.base, 6);
-    expect(mistakeFactorOf(withSkill("adaptability", 75), 0.6)).toBeLessThan(mistakeFactorOf(withSkill("adaptability", 45), 0.6));
-    expect(mistakeFactorOf(withSkill("adaptability", 75), 0)).toBe(mistakeFactorOf(withSkill("adaptability", 45), 0));
-    expect(volatilityFactorOf(withSkill("accuracy", 75))).toBeLessThan(volatilityFactorOf(withSkill("accuracy", 45)));
-    expect(cornerNoiseSigmaOf(withSkill("accuracy", 75))).toBeLessThan(cornerNoiseSigmaOf(withSkill("accuracy", 45)));
-    expect(wearSkillOf(withSkill("smoothness", 75))).toBeLessThan(1);
-    expect(wearSkillOf(withSkill("smoothness", 45))).toBeGreaterThan(1);
-    expect(startSkillTime(withSkill("starts", 75))).toBeGreaterThan(startSkillTime(withSkill("starts", 45)));
+    expect(mistakeFactorOf(at(CENTRE))).toBeCloseTo(BALANCE.effects.mistake.base, 6);
+    expect(mistakeFactorOf(withSkill("adaptability", zs(1.5)), 0.6)).toBeLessThan(mistakeFactorOf(withSkill("adaptability", zs(-1.5)), 0.6));
+    expect(mistakeFactorOf(withSkill("adaptability", zs(1.5)), 0)).toBe(mistakeFactorOf(withSkill("adaptability", zs(-1.5)), 0));
+    expect(volatilityFactorOf(withSkill("accuracy", zs(1.5)))).toBeLessThan(volatilityFactorOf(withSkill("accuracy", zs(-1.5))));
+    expect(cornerNoiseSigmaOf(withSkill("accuracy", zs(1.5)))).toBeLessThan(cornerNoiseSigmaOf(withSkill("accuracy", zs(-1.5))));
+    expect(wearSkillOf(withSkill("smoothness", zs(1.5)))).toBeLessThan(1);
+    expect(wearSkillOf(withSkill("smoothness", zs(-1.5)))).toBeGreaterThan(1);
+    expect(startSkillTime(withSkill("starts", zs(1.5)))).toBeGreaterThan(startSkillTime(withSkill("starts", zs(-1.5))));
     // Race-day form: zero mean, narrower for an adaptable driver.
     const draws = (car) => {
       const stream = createStream("form-test");
       return Array.from({ length: 4000 }, () => raceFormOf(car, 1988, stream));
     };
     const sd = (values) => Math.sqrt(values.reduce((s, v) => s + v * v, 0) / values.length);
-    const mean = draws(at(60)).reduce((s, v) => s + v, 0) / 4000;
+    const mean = draws(at(CENTRE)).reduce((s, v) => s + v, 0) / 4000;
     expect(Math.abs(mean)).toBeLessThan(0.0005);
-    expect(sd(draws(withSkill("adaptability", 80)))).toBeLessThan(sd(draws(withSkill("adaptability", 40))));
+    expect(sd(draws(withSkill("adaptability", zs(2.0))))).toBeLessThan(sd(draws(withSkill("adaptability", zs(-2.0)))));
   });
 
   it("aggression widens the attack gap; the defence style follows defending and aggression", () => {
-    expect(triggerFactorOf(withSkill("aggression", 80))).toBeGreaterThan(1);
-    expect(triggerFactorOf(withSkill("aggression", 40))).toBeLessThan(1);
-    expect(aiDefenceStyleOf({ skills: { ...at(60).skills, defending: 78, aggression: 78 } })).toBe("block");
-    expect(aiDefenceStyleOf(withSkill("aggression", 45))).toBe("holdRacingLine");
-    expect(aiDefenceStyleOf(at(60))).toBe("holdCarBehind");
-    expect(coverChanceOf(at(60), "block")).toBeGreaterThan(coverChanceOf(at(60), "holdCarBehind"));
-    expect(coverChanceOf(at(60), "holdRacingLine")).toBeLessThan(coverChanceOf(at(60), "holdCarBehind"));
+    expect(triggerFactorOf(withSkill("aggression", zs(2.0)))).toBeGreaterThan(1);
+    expect(triggerFactorOf(withSkill("aggression", zs(-2.0)))).toBeLessThan(1);
+    expect(aiDefenceStyleOf({ skills: { ...at(CENTRE).skills, defending: zs(1.8), aggression: zs(1.8) } })).toBe("block");
+    expect(aiDefenceStyleOf(withSkill("aggression", zs(-1.5)))).toBe("holdRacingLine");
+    expect(aiDefenceStyleOf(at(CENTRE))).toBe("holdCarBehind");
+    expect(coverChanceOf(at(CENTRE), "block")).toBeGreaterThan(coverChanceOf(at(CENTRE), "holdCarBehind"));
+    expect(coverChanceOf(at(CENTRE), "holdRacingLine")).toBeLessThan(coverChanceOf(at(CENTRE), "holdCarBehind"));
   });
 });
 
@@ -218,7 +242,7 @@ describe("RF-SIM-13 · the rival pit wall uses them", () => {
     car.gapBehind = 3;
     car.expected = 90;
     ahead.expected = 90;
-    car.skills = { ...car.skills, aggression: 60 };
+    car.skills = { ...car.skills, aggression: zs(0.0) };
     for (let lap = 10; lap < 10 + BALANCE.effects.ai.stuckLaps + 1; lap += 1) rivalCalls(state, car, lap);
     expect(car.mode).toBe(BALANCE.effects.ai.cleanAirMode);
     // With the pace to pass it keeps attacking.

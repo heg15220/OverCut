@@ -60,7 +60,7 @@ export const MANAGER_GAME = "overcut-manager";
  * v3: books, sponsors, HQ (RF-FIN, RF-HQ); v4: historical mode (RF-CAR-05); v5: the twelve driver attributes
  * (RF-STF-02); v6: driver form (INC-4, RF-STF-05). save.js migrates older saves.
  */
-export const MANAGER_VERSION = 7; // v7: constructor policies, conversations, scouts and academy.
+export const MANAGER_VERSION = 8; // v8: driver attributes on the overall rating's scale; v7: constructor policies, conversations, scouts and academy.
 
 /**
  * RF-CAR-05: Histórico estricto or Libre. Strict (the default, data/balance/historical-anchors.json):

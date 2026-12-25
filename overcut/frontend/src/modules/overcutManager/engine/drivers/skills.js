@@ -81,6 +81,17 @@ export const ensureSkills = (driver) => {
   return driver;
 };
 
+/** RNF-06: the twelve of a save made before v8 (`previousScale`) on today's scale, with the same z. */
+export const rescaleSkills = (driver) => {
+  const old = BALANCE.derivation.previousScale;
+  if (driver?.skills) {
+    SKILL_KEYS.forEach((key) => {
+      if (Number.isFinite(driver.skills[key])) driver.skills[key] = round1(clamp(SCALE.centre + (SCALE.perSd * (driver.skills[key] - old.centre)) / old.perSd, SCALE.min, SCALE.max));
+    });
+  }
+  return ensureSkills(driver);
+};
+
 /** SRS 6.5: a driver's skills moved towards the ones history gives him next season (pull k). */
 export const pullSkills = (driver, real, pull) => {
   if (!driver || !real?.skills) return driver;

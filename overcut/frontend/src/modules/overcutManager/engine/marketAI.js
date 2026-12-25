@@ -314,7 +314,7 @@ export const fillRivalSeats = ({ world, previous, userId, locked = new Set(), fi
 
 /** Free mode: does a team keep a driver whose contract ends? (market.json retention) */
 export const retainProbability = ({ desirability, beat, isProtected }) => {
-  if (isProtected) return balance.real.top3Stay;
+  if (isProtected) return balance.protected.renewChance;
   const r = balance.retention;
   const edge = beat === undefined ? 0 : beat ? r.mateEdge : -r.mateEdge;
   return clamp(r.base + r.tierSlope * (desirability - 0.5) + edge, r.min, r.max);

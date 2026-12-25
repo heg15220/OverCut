@@ -89,9 +89,10 @@
     "protected": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "topCount", "minDesirability"],
+      "required": ["$comment", "renewChance", "topCount", "minDesirability"],
       "properties": {
         "$comment": { "$ref": "#/definitions/comment" },
+        "renewChance": { "$ref": "#/definitions/share" },
         "topCount": { "type": "integer", "minimum": 0, "maximum": 10 },
         "minDesirability": { "$ref": "#/definitions/share" }
       }

@@ -21,14 +21,14 @@ export default function DriverModelPanel({ model }) {
         {view.year && <small>{DRIVER_MODEL.source(view.year)}</small>}
       </header>
       <div className="mn-dm__top">
-        <div className="mn-dm__media">
+        <div className="mn-dm__media" title={DRIVER_MODEL.mediaHint()}>
           <Rating value={view.media} size="md" />
           <span>
             <b>{DRIVER_MODEL.media()}</b>
             {view.tier && DRIVER_TIER[view.tier] && <Badge tone={view.tier === "elite" || view.tier === "top" ? "accent" : "neutral"}>{DRIVER_TIER[view.tier]()}</Badge>}
           </span>
         </div>
-        <Bar label={DRIVER_MODEL.pace()} value={view.pace} min={40} max={97} caption={Math.round(view.pace)} tone="gold" />
+        <Bar label={DRIVER_MODEL.pace()} value={view.pace} min={40} max={98} caption={Math.round(view.pace)} tone="gold" />
       </div>
       <dl className="mn-dm__facts">
         <div title={DRIVER_MODEL.extractionHint()}>

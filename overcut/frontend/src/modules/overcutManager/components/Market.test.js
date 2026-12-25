@@ -36,7 +36,7 @@ test("The market uses the same paddock contacts, shows the agent response and ho
   click("Negotiate");
   click(/Consult agent/);
   expect(career.paddock.contacts).toHaveLength(2);
-  fireEvent.change(screen.getAllByRole("slider")[0],{target:{value:"4300000"}});
+fireEvent.change(screen.getAllByRole("slider")[0],{target:{value:"2550000"}});
   click("Make offer");
   expect(career.paddock.history[0].intent).toBe("counter");
   expect(screen.getByText("Review counter-offer")).toBeVisible();

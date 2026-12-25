@@ -29,7 +29,8 @@ Method (every coefficient in data/balance/driver-model.json; nothing tuned by ha
    Breakdown's top-sensitive exponential curve.
 4. Stack: an L2 logistic regression on held-out team-mate duels (qualifying and race) combines the qualifying
    effect, the race effect and the driver-caused retirement rate into one score, the log-odds of beating an
-   average team-mate; standardised by season it is the media (0-100).
+   average team-mate. The media (0-100) adds to it the season's results over the car and the recent record
+   (`results`, results_scores), each standardised in its era.
 5. Validation: out-of-fold over `folds` race folds and forward (seasons before a year predict that year),
    against two baselines: F1Hub's Breakdown index recomputed here and the game's current ratings
    (v1-qualifying-gap teammateIndex). Report in docs/manager/validation/driver-model/.
@@ -61,7 +62,7 @@ CONFIG = os.path.join(MANAGER, "data", "balance", "driver-model.json")
 REGULATIONS = os.path.join(MANAGER, "data", "seasons", "curated", "regulations.json")
 REPORT_DIR = os.path.join(ROOT, "docs", "manager", "validation", "driver-model")
 DEFAULT_DB = os.path.join(ROOT, "tools", "assets", ".cache", "f1db", "f1db.db")
-METHOD = "v1-team-mate-effects"
+METHOD = "v2-team-mate-results-record"
 
 SOLO = driver_attributes.SOLO
 CONTACT = driver_attributes.CONTACT
@@ -834,7 +835,75 @@ def season_sd(values_by_key, starts, pool, min_starts):
     return out
 
 
-def build_outputs(data, cfg, hyper, weights, con_rank):
+def standardised(values, starts, pool, min_starts):
+    """z of each driver-season against the regular driver-seasons within ±pool years (its era)."""
+    out = {}
+    for year in sorted({y for (_, y) in values}):
+        vals = [v for k, v in values.items() if abs(k[1] - year) <= pool and starts.get(k, 0) >= min_starts]
+        mean = float(np.mean(vals)) if vals else 0.0
+        sd = float(np.std(vals)) if len(vals) > 1 else 1.0
+        for k, v in values.items():
+            if k[1] == year:
+                out[k] = (v - mean) / (sd or 1.0)
+    return out
+
+
+def season_results(con):
+    """{(driver, year): [points on one scale, wins, podiums, poles]}, the champions of the finished seasons and
+    the rounds of each season. The current season has no champion until it ends (f1db lists the leader)."""
+    tally, rounds = {}, {}
+    for r in _rows(con, """select r.year, rr.driver_id, rr.position_number as pos, rr.grid_position_number as grid
+                           from race_result rr join race r on r.id = rr.race_id"""):
+        tally.setdefault((r["driver_id"], r["year"]), []).append((r["pos"], r["grid"]))
+    for r in _rows(con, "select year, count(*) as n from race group by year"):
+        rounds[r["year"]] = r["n"]
+    last = max(rounds)
+    champions = {(r["driver_id"], r["year"]) for r in
+                 _rows(con, "select year, driver_id from season_driver_standing where position_number = 1") if r["year"] < last}
+    return tally, champions, rounds
+
+
+def results_scores(con, keys, starts, strength, cfg):
+    """RF-STF-03: what the driver achieved, as two raw scores per driver-season.
+    - season: points per start (one points scale for every era, so eras compare) minus `carDiscount` of what a car
+      of that strength usually scores in its era: winning with the best car counts, but less than without it;
+    - record: titles, wins, podiums and poles up to this season, each year back worth `decay` of the next."""
+    c = cfg["results"]
+    pool, min_starts = cfg["media"]["poolYears"], cfg["media"]["minStarts"]
+    tally, champions, rounds = season_results(con)
+    pts = c["points"]
+    level = {}
+    for k in keys:
+        points = sum(pts[p - 1] for p, _ in tally.get(k, []) if p and p <= len(pts))
+        level[k] = math.sqrt(points / pts[0] / (starts[k] + c["priorStarts"]))
+    car = {k: strength.get(k) if strength.get(k) is not None else c["unknownCarStrength"] for k in keys}
+    season = {}
+    for year in sorted({y for (_, y) in keys}):
+        near = [k for k in keys if abs(k[1] - year) <= pool and starts[k] >= min_starts]
+        A = np.array([[1.0, car[k], car[k] ** 2] for k in near])
+        beta = np.linalg.lstsq(A, np.array([level[k] for k in near]), rcond=None)[0]
+        for k in keys:
+            if k[1] == year:
+                season[k] = level[k] - c["carDiscount"] * float(beta @ np.array([1.0, car[k], car[k] ** 2]))
+    record = {}
+    w = c["record"]
+    for k in keys:
+        total = 0.0
+        for back in range(w["years"]):
+            past = (k[0], k[1] - back)
+            rows = tally.get(past)
+            if not rows:
+                continue
+            won = sum(1 for p, _ in rows if p == 1)
+            podiums = sum(1 for p, _ in rows if p and p <= 3)
+            poles = sum(1 for _, g in rows if g == 1)
+            share = (w["wins"] * won + w["podiums"] * podiums + w["poles"] * poles) / rounds[past[1]]
+            total += w["decay"] ** back * (w["titles"] * (past in champions) + share)
+        record[k] = math.log1p(w["gain"] * total)
+    return season, record
+
+
+def build_outputs(data, cfg, hyper, weights, con_rank, con):
     """The final model on every race: one record per driver-season."""
     allraces = set(data.order)
     m = Model(data, cfg, hyper, allraces, want_sd=True)
@@ -848,7 +917,6 @@ def build_outputs(data, cfg, hyper, weights, con_rank):
     qval = {k: float(m.q[data.idx[k]]) for k in keys}
     rval = {k: float(m.r[data.idx[k]]) for k in keys}
     pool, min_starts = cfg["media"]["poolYears"], cfg["media"]["minStarts"]
-    sd_s = season_sd(score, m.starts, pool, min_starts)
     sd_q = season_sd(qval, m.starts, pool, min_starts)
     sd_r = season_sd(rval, m.starts, pool, min_starts)
     # Median pole lap of each season, for the extraction in seconds.
@@ -868,18 +936,27 @@ def build_outputs(data, cfg, hyper, weights, con_rank):
         year = data.year_of(rid)
         vs_mate.setdefault((a, year), []).append(v)
         vs_mate.setdefault((b, year), []).append(-v)
+    # The media (RF-STF-03): the duels with the team-mate, the season's results over the car and the record.
+    team_of = {k: (bd.get(k) or {}).get("team") for k in keys}
+    season, record = results_scores(con, keys, m.starts, {k: strengths.get((team_of[k], k[1])) for k in keys}, cfg)
+    z_mate, z_season, z_record = (standardised(v, m.starts, pool, min_starts) for v in (score, season, record))
+    mix = cfg["results"]["weights"]
+    full = cfg["results"]["fullStarts"]
+    media_z = standardised({k: mix["teammate"] * z_mate[k] + mix["season"] * z_season[k] * min(1.0, m.starts[k] / full)
+                            + mix["record"] * z_record[k] for k in keys}, m.starts, pool, min_starts)
     out = {}
     for k in keys:
         did, year = k
         i = data.idx[k]
         b = bd.get(k, {})
         team = b.get("team")
-        media = scale_to(score[k] / sd_s[year], cfg["media"])
+        media = scale_to(media_z[k], cfg["media"])
         pace = scale_to(qval[k] / sd_q[year], cfg["pace"])
         lap = pole_lap.get(year, 90.0)
         t = h2h.get(k, {"quali": [0, 0], "race": [0, 0]})
         out[k] = {
             "media": media,
+            "mediaParts": {"teammate": round(z_mate[k], 2), "season": round(z_season[k], 2), "record": round(z_record[k], 2)},
             "pace": pace,
             "tier": tier_of(media, cfg["tiers"]),
             "extractionPct": round(qval[k], 3),
@@ -935,7 +1012,7 @@ def train(con, cfg=None, validate=False):
         summary["qualiOrderSpearman"] = {k: round(v, 4) for k, v in spearman.items()}
         summary["qualiOrderRaces"] = spearman_n
         summary["forward"] = forward(data, cfg, hyper)
-    out, m = build_outputs(data, cfg, hyper, weights, data.con_rank)
+    out, m = build_outputs(data, cfg, hyper, weights, data.con_rank, con)
     summary["noise"] = {"qualiSigmaPct": round(m.sigq, 4), "raceSigma": round(m.sigr, 4)}
     summary["seconds"] = round(time.time() - t0, 1)
     _CACHE[key] = (out, summary)
@@ -1002,7 +1079,10 @@ def write_report(summary, out, con, cfg, path=REPORT_DIR):
         "mediana de la temporada, y la fuerza 0-1 con la curva exponencial con codo del Breakdown de F1Hub.",
         "4. **Media**: regresión logística L2 sobre los duelos apartados (clasificación y carrera; en carrera un abandono por "
         "culpa del piloto es derrota) que combina el efecto de clasificación, el de carrera y la tasa de abandonos por culpa propia; "
-        "la puntuación (log-odds de ganar a un compañero medio) tipificada es la media 0-100. **Nivel de pilotaje** (pace): solo "
+        "la puntuación (log-odds de ganar a un compañero medio) tipificada es la parte de compañero de la media. La **media** "
+        "0-100 suma a esa parte los resultados de la temporada (puntos por salida en una misma escala, menos una parte de lo que "
+        "suele puntuar un coche de esa fuerza) y el palmarés reciente (títulos, victorias, podios y poles, con caducidad), con los "
+        "pesos de `results.weights`: son una decisión de diseño, no salen del entrenamiento. **Nivel de pilotaje** (pace): solo "
         "el efecto de clasificación en la misma escala. **Extracción**: el efecto de clasificación centrado en el campo de la "
         "temporada, en % de vuelta y en segundos sobre la pole mediana de ese año, con su desviación a posteriori.",
         "",

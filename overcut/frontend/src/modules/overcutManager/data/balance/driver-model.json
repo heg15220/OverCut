@@ -20,20 +20,42 @@
     "carMaxGapPct": 7
   },
   "media": {
-    "$comment": "media = centre + perSd·z, z = puntuación combinada (log-odds de ganar a un compañero medio) tipificada por la desviación de su era (piloto-temporadas con al menos minStarts salidas a ±poolYears años, cada temporada centrada en su campo). Misma escala que los ratings de piloto de pack-world.json (45-96).",
-    "centre": 70,
-    "perSd": 7.5,
+    "$comment": "media = centre + perSd·z, z = suma ponderada (results.weights) de tres partes, cada una tipificada en su era (piloto-temporadas con al menos minStarts salidas a ±poolYears años) y vuelta a tipificar: duelos con el compañero (log-odds de ganar a un compañero medio), resultados de la temporada descontando el coche y palmarés reciente. Es la misma escala que la de los doce atributos (driver-attributes.json derivation.scale). El rating del juego es exactamente esta media (world.js makeDriver).",
+    "centre": 72,
+    "perSd": 9,
     "min": 40,
-    "max": 97,
+    "max": 98,
     "poolYears": 5,
     "minStarts": 5
   },
+  "results": {
+    "$comment": "RF-STF-03: qué entra en la media además de los duelos con el compañero. Season: raíz de los puntos por salida en una sola escala (points, para comparar eras; priorStarts salidas vacías encogen las muestras cortas) menos carDiscount de lo que puntúa en su era un coche de esa fuerza; pesa del todo desde fullStarts salidas. Record: log(1 + gain·Σ decay^años·(títulos + (victorias, podios y poles) / carreras del año)) en los últimos years años; el campeón de la temporada en curso no cuenta hasta que acaba. Los pesos son una decisión de diseño (la media debe reconocer a los grandes nombres de cada año), no salen del entrenamiento: con ellos el campeón real está entre los tres primeros de la media en 49 de 51 temporadas.",
+    "weights": {"teammate": 1, "season": 1, "record": 0.6},
+    "points": [25, 18, 15, 12, 10, 8, 6, 4, 2, 1],
+    "priorStarts": 2,
+    "fullStarts": 6,
+    "carDiscount": 0.3,
+    "unknownCarStrength": 0.3,
+    "record": {"titles": 1, "wins": 1, "podiums": 0.35, "poles": 0.25, "decay": 0.8, "years": 12, "gain": 3}
+  },
+  "profile": {
+    "$comment": "Reparto de la media en los seis atributos antiguos (world.js profileAttributes): cada uno es la media más perZ puntos por cada desviación típica en que sus atributos de carrera (from) superan a los demás del piloto; la suma ponderada vuelve a dar la media exacta. Sin azar para los pilotos del pack.",
+    "perZ": 4,
+    "from": {
+      "pace": {"cornering": 0.5, "braking": 0.5},
+      "qualifying": {"cornering": 0.4, "braking": 0.4, "accuracy": 0.2},
+      "racecraft": {"overtaking": 0.5, "defending": 0.3, "starts": 0.2},
+      "consistency": {"accuracy": 0.5, "control": 0.5},
+      "wet": {"adaptability": 0.6, "control": 0.4},
+      "technical": {"smoothness": 0.6, "adaptability": 0.4}
+    }
+  },
   "pace": {
     "$comment": "Nivel de pilotaje: solo la velocidad (efecto de clasificación), misma escala que la media.",
-    "centre": 70,
-    "perSd": 7.5,
+    "centre": 72,
+    "perSd": 9,
     "min": 40,
-    "max": 97
+    "max": 98
   },
   "tiers": [
     {"id": "elite", "from": 87},
@@ -55,6 +77,11 @@
     "ratingShare": 0.6,
     "extractionShare": 0.15,
     "pctPerPacePoint": 0.12,
-    "maxExtractionPct": 2.5
+    "maxExtractionPct": 2.5,
+    "wetDriver": {
+      "$comment": "RF-SIM-02, RF-SIM-11: el agua iguala los coches (Trayectoria gripFactorFor: 0,6 en mixto y 0,4 en mojado), no a los pilotos. Parte de la ventaja en seco del piloto (media y extracción) que conserva en cada condición: por encima de 1 un gran piloto saca más que en seco, y uno flojo pierde más. Se suma a la bonificación de Trayectoria por el atributo de lluvia, que en mixto cuenta como en mojado (race.js paceOf): la ventaja del piloto es la misma en las dos. Sin cifra publicada (NV).",
+      "mixed": 1.35,
+      "wet": 1.35
+    }
   }
 }

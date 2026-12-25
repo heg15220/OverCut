@@ -13,7 +13,7 @@ the race engine's pass rates are calibrated against (scripts/measurePasses.js).
 
 Every attribute is one statistic of real results, made relative to the drivers of the same era
 (z-score over the seasons within `poolYears`), shrunk towards the era mean by its sample
-(z × n / (n + k), empirical Bayes) and put on the Manager's scale (centre + perSd × z, clamped).
+(z × n / (n + k), empirical Bayes; the rest is `levelPrior` of the driver's own media, driver_model.py) and put on the Manager's scale (centre + perSd × z, clamped).
 The statistic of each one (data/balance/driver-attributes.json `derivation`, whose shape
 values are marked NV there):
 
@@ -36,8 +36,8 @@ values are marked NV there):
   accuracy      the scatter of the race-by-race qualifying gap to the team-mate (MAD), smaller
                 is better
   aggression    collision retirements per start and the overtaking statistic, weighted
-  potential     the best season pace against the team-mate the driver reached from this season
-                to the end of his career (the real ceiling, known in hindsight)
+  potential     the best media (driver_model.py) the driver reached from this season to the end of his
+                career (the real ceiling, known in hindsight)
   commercial    titles, wins, podiums, poles and starts up to this season, log-weighted
   Value
 
@@ -143,8 +143,12 @@ def _fatal(reason):
     return bool(reason) and "Fatal" in reason
 
 
-def season_stats(res, cfg):
-    """Raw statistics per (driver, year), each with its own sample, over the weighted window."""
+def season_stats(res, cfg, model=None):
+    """Raw statistics per (driver, year), each with its own sample, over the weighted window. With the trained
+    model's records (driver_model.py) the gap to a team-mate counts the team-mate's own level: losing a tenth to
+    a great driver is not losing it to an average one."""
+    def level(driver, year):
+        return ((model or {}).get((driver, year)) or {}).get("extractionPct", 0.0)
     der = cfg["derivation"]
     weights = der["seasonWeights"]
     clip = der["gapClipPct"]
@@ -227,7 +231,7 @@ def season_stats(res, cfg):
                     g = max(-clip, min(clip, s["gap"] - m["gap"]))
                     share = 1 / len(mates)
                     o["gapAll"].append((g, share))
-                    (o["gapFast"] if fast else o["gapSlow"]).append((g, share))
+                    (o["gapFast"] if fast else o["gapSlow"]).append((g - level(m["driver"], year), share))
                     if new_circuit or new_team:
                         o["gapNew"].append((g, share))
                     # Race against qualifying: both classified on the lead lap, full race time.
@@ -333,15 +337,17 @@ def commercial_scores(con, years, cfg):
     return out
 
 
-def derive(con, years, cfg=None):
+def derive(con, years, cfg=None, model=None):
     """{year: {driverId: {skill: value, ..., "sample": {...}}}} for the seasons asked for."""
     cfg = cfg or load_config()
     der = cfg["derivation"]
     scale = der["scale"]
     res = Results(con)
-    stats = season_stats(res, cfg)
+    stats = season_stats(res, cfg, model)
     commercial = commercial_scores(con, years, cfg)
     pool = der["poolYears"]
+    import driver_model  # here and not above: it imports this module
+    model_media = driver_model.load_config()["media"]
 
     def to_scale(z):
         return round(max(scale["min"], min(scale["max"], scale["centre"] + scale["perSd"] * z)), 1)
@@ -360,6 +366,18 @@ def derive(con, years, cfg=None):
         k = der["shrink"][key]
         return z * n / (n + k), n
 
+    def media_z(driver, year):
+        """The driver's overall level (his media, driver_model.py) in standard deviations; 0 without a record."""
+        media = ((model or {}).get((driver, year)) or {}).get("media")
+        return (media - model_media["centre"]) / model_media["perSd"] if media is not None else 0.0
+
+    def towards_level(key, driver, year):
+        """What the statistic's sample does not decide is filled with the driver's own level, not with the era's
+        average driver (empirical Bayes with the media as prior, `levelPrior` of it)."""
+        z, n = zscore(key, driver, year)
+        k = der["shrink"][key]
+        return z + der["levelPrior"] * media_z(driver, year) * k / (n + k), n
+
     def pace_attr(driver, year):
         z, n = zscore("potential", driver, year, "pace")
         return z if n >= der["minSample"]["potential"] else None
@@ -375,18 +393,20 @@ def derive(con, years, cfg=None):
             skills = {}
             sample = {}
             for key in ("cornering", "braking", "control", "smoothness", "adaptability", "overtaking", "defending", "starts", "accuracy"):
-                z, n = zscore(key, driver, year)
+                z, n = towards_level(key, driver, year)
                 skills[key] = to_scale(z)
                 sample[key] = round(n, 1)
             zc, _ = zscore("aggression", driver, year, "collision")
             zo, _ = zscore("overtaking", driver, year)
             aw = der["aggression"]
             skills["aggression"] = to_scale(aw["collision"] * zc + aw["overtaking"] * zo)
-            # Potential: the best season pace from here to the end of the career (hindsight).
+            # Potential: the best season level from here to the end of the career (hindsight).
             later = [pace_attr(driver, y) for y in range(year, max(res.years) + 1) if (driver, y) in stats]
             later = [z for z in later if z is not None]
             now = pace_attr(driver, year)
             peak = max(later) if later else (now if now is not None else 0.0)
+            if model:
+                peak = max(media_z(driver, y) for y in range(year, max(res.years) + 1) if (driver, y) in stats)
             skills["potential"] = to_scale(peak)
             skills["commercialValue"] = to_scale(((commercial.get((driver, year), cm)) - cm) / cs)
             season[driver] = {"skills": {k: skills[k] for k in SKILL_KEYS}, "sample": sample}
@@ -455,7 +475,8 @@ def main():
             json.dump(cfg, fh, ensure_ascii=False, indent=2)
             fh.write("\n")
         print(f"wrote measured passes to {os.path.relpath(CONFIG, ROOT)}")
-    table = derive(con, args.years, cfg)
+    import driver_model
+    table = derive(con, args.years, cfg, driver_model.train(con)[0])
     for year in args.years:
         print(year)
         for driver, row in sorted(table[year].items(), key=lambda kv: -kv[1]["skills"]["cornering"]):

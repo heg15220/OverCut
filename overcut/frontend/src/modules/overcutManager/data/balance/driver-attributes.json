@@ -16,7 +16,7 @@
     "commercialValue"
   ],
   "derivation": {
-    "$comment": "Cada atributo es un estadístico de f1db relativo a los pilotos de su era (z sobre las temporadas a ±poolYears), encogido hacia la media por su muestra (z·n/(n+k)) y llevado a la escala centre + perSd·z. La elección de cada estadístico y todos estos números de forma son NV: f1db da los resultados, no cómo se reparten entre atributos.",
+    "$comment": "Cada atributo es un estadístico de f1db relativo a los pilotos de su era (z sobre las temporadas a ±poolYears), encogido por su muestra (z·n/(n+k)) hacia levelPrior veces la z de la media del piloto (driver-model.json: lo que la muestra no decide lo pone su nivel, no el piloto medio) y llevado a la escala centre + perSd·z, la misma de la media. En curva y frenada el hueco con el compañero cuenta el nivel del compañero. previousScale: la escala de los guardados anteriores a la v8 (save.js). La elección de cada estadístico y todos estos números de forma son NV: f1db da los resultados, no cómo se reparten entre atributos.",
     "status": "NV",
     "seasonWeights": [
       1,
@@ -28,11 +28,16 @@
     "newTeamRaces": 4,
     "defendGridMargin": 3,
     "scale": {
-      "centre": 60,
-      "perSd": 10,
+      "centre": 72,
+      "perSd": 9,
       "min": 30,
       "max": 99
     },
+    "previousScale": {
+      "centre": 60,
+      "perSd": 10
+    },
+    "levelPrior": 0.7,
     "minSample": {
       "cornering": 4,
       "braking": 4,
@@ -288,7 +293,7 @@
     "status": "NV",
     "legacy": {
       "$comment": "RF-STF-03, respaldo: un piloto sin atributos en el pack (inventado, mercado sin pack, guardado anterior) los saca de sus seis atributos antiguos, cada uno contra la media de los seis (su perfil, no su nivel), × gain. potential: centre + (talento − rating) × potentialPerPoint; commercialValue: centre + (rating − commercialReference) × commercialPerPoint.",
-      "gain": 1.2,
+      "gain": 1.08,
       "from": {
         "cornering": {
           "pace": 0.6,
@@ -328,9 +333,9 @@
           "consistency": -0.6
         }
       },
-      "potentialPerPoint": 2,
-      "commercialReference": 70,
-      "commercialPerPoint": 1
+      "potentialPerPoint": 1.8,
+      "commercialReference": 72,
+      "commercialPerPoint": 0.9
     },
     "pass": {
       "$comment": "RF-SIM-07: suma a la probabilidad de pase (modo rápido race.js passChanceOf y duelo del modo por pasos, la misma). Sustituye a la diferencia de racecraft × 0,004 por punto (≈ 0,04 por z).",
@@ -534,8 +539,8 @@
       "cooldownLaps": 10
     },
     "confidence": {
-      "$comment": "La confianza con el reglaje de los libres (0-1, 0,6 neutra) suma (confianza − 0,6) × controlPerShare puntos al control del domingo (antes a la consistencia, con el mismo número).",
-      "controlPerShare": 15
+      "$comment": "La confianza con el reglaje de los libres (0-1, 0,6 neutra) suma (confianza − 0,6) × controlPerShare puntos al control del domingo (antes a la consistencia; el mismo efecto en la escala actual).",
+      "controlPerShare": 13.5
     },
     "potential": {
       "$comment": "RF-STF-02: el potencial real (derivado del techo de la carrera en f1db) mueve el techo de crecimiento (talent) en (potencial − centre) × talentPerPoint puntos; solo pilotos con atributos del pack.",

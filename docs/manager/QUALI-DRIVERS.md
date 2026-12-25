@@ -232,6 +232,28 @@ Los controles siguen activos sin excepciones nuevas.
 `session.test.js` y `stepSession.test.js` contrastan la evolución entre rondas con f1db y la frecuencia
 de amarillas e impedimentos con las mediciones de OpenF1 del repositorio.
 
+### 3.5 Medias de los pilotos coherentes con su temporada (26/12/2026)
+
+RF-STF-02, RF-STF-03, RNF-05, RNF-06, RNF-07. La media salía solo de los duelos con el compañero y el juego la volvía a
+sortear al repartirla en seis atributos con un ruido fijo por nombre (Prost 1989: 81,2 en los datos y 77,3 en pantalla;
+campeón real fuera de los tres mejores en 14 de 51 temporadas según los datos). Ahora:
+
+- la media suma duelos con el compañero, resultados de la temporada descontando el coche y palmarés reciente
+  (`driver_model.py results_scores`, `driver-model.json results`), en escala 72 ± 9;
+- el rating del juego es la media exacta; los seis atributos toman su forma de los doce reales (`world.js profileAttributes`);
+- los doce atributos comparten esa escala, se encogen hacia el nivel del piloto y no hacia el piloto medio, y en curva y
+  frenada cuentan el nivel del compañero (`driver_attributes.py`); guardado v8 con migración que conserva su z;
+- salarios: `finance.json driverSalary.ratingSlope` 0,13 → 0,108, el mismo reparto con la escala más ancha.
+
+Campeón real entre los tres mejores en 49 de 51 temporadas (fuera: Vettel 2010, 4.º; Antonelli 2026, 5.º). Los resultados
+entran en la media, así que esa cifra comprueba la coherencia, no predice nada.
+
+**Lluvia (RF-SIM-11).** El agua encogía también la ventaja del piloto (0,6 en mixto y 0,4 en mojado): Senna 1993 sacaba a su
+compañero 6,9 puntos de ritmo en seco y 4,5 en mojado. Ahora iguala los coches pero no a los pilotos: la parte del piloto
+vale 1,35 veces la de seco, igual en mixto que en mojado (`driver-model.json engine.wetDriver`, NV; `drivers/model.js`,
+`race.js mixedAsWet`), y Senna saca 11,1. En carrera, con siete coches de prueba, el efecto es moderado: el agua también
+trae paradas, errores y coches de seguridad.
+
 ### Dónde retomar
 
 El objetivo pendiente es reducir el error de paso por curva conservando las diferencias de coche,
