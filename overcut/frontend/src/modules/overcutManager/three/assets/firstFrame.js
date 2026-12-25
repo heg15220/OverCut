@@ -1,6 +1,8 @@
 /** RF-3D-01/02/04, RNF-02/04/09. A JS chunk resolving is not a frame.
  * Let IO, the height grid and the first car LODs overlap. Avoid compiling
- * the throwaway scene on cold starts. Never wait for camera upgrades. */
+ * the throwaway scene on cold starts. Never wait for camera upgrades.
+ * The circuit is always waited for whole: trackReady comes with its GLB on
+ * the scene (or once it is known to have failed), never from a time limit. */
 import UI from "../../data/balance/weekend-ui.json";
 
 export function firstFrame(start, limits = UI.circuitLoading) {
@@ -40,8 +42,12 @@ export function firstFrame(start, limits = UI.circuitLoading) {
     next(now, notify) {
       if (ready) return "draw";
       if (renderingAt === null) {
-        if (now - start < limits.assetWaitMs && !(track && grid && effects)) {
-          report(!track ? "circuit" : !grid ? "grid" : "render", notify);
+        if (!track) {
+          report("circuit", notify);
+          return now - start < limits.trackWaitMs ? "wait" : "map";
+        }
+        if (now - start < limits.assetWaitMs && !(grid && effects)) {
+          report(!grid ? "grid" : "render", notify);
           return "wait";
         }
         renderingAt = now;

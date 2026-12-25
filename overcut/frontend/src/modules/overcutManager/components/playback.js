@@ -33,6 +33,9 @@ export { LIVE_VIEW, HUD };
 /** RF-CMD-04: the speed scale, the same in every session. */
 export const speedsOf = (config = LIVE_VIEW) => config.speeds.list.slice();
 
+/** Race seconds per real second at a speed: its own number, or live-view.json speeds.rates (×16 is the fast forward). */
+export const rateOf = (speed, config = LIVE_VIEW) => config.speeds.rates?.[speed] ?? speed;
+
 /** The speed a session starts at: race, raceReplay, practice, qualifying or shootout. */
 export const defaultSpeedOf = (kind, config = LIVE_VIEW) => {
   const speeds = speedsOf(config);
@@ -218,6 +221,7 @@ export const reasonText = (reason) =>
     redFlag: () => t("Bandera roja", "Red flag"),
     safetyCar: () => t("Coche de seguridad", "Safety car"),
     virtualSafetyCar: () => t("Coche de seguridad virtual", "Virtual safety car"),
+    trackIncident: () => t("Incidente en pista", "Incident on track"),
     ownContact: () => t("Contacto de tu coche", "Contact for your car"),
     ownPenalty: () => t("Sanción a tu equipo", "Penalty for your team"),
     ownKnockedOut: () => t("Tu coche queda eliminado", "Your car is knocked out"),

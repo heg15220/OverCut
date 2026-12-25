@@ -67,8 +67,8 @@ describe("HUD-C2 · data (RNF-07)", () => {
     expect(HUD.tower.liveSectors.enabled).toBe(true);
     expect(LIVE_VIEW.views.ring.order).toBe("broadcast.json cycleOrder.cameras");
     expect(LIVE_VIEW.views.mirror.camera).toBe("tcamRear");
-    // The 3D at ×8 is ours: the switch to the map stays an option, off at the start (§1.5 «Avance rápido»).
-    expect(LIVE_VIEW.fastForward.enabled).toBe(false);
+    // ×8 and ×16 go to the map from the start (the user, 25/12/2026); the button turns it off.
+    expect(LIVE_VIEW.fastForward.enabled).toBe(true);
   });
 });
 
@@ -264,6 +264,11 @@ describe("VIEW-17 · fast forward to the map, the camera given back", () => {
     expect(fastForwardStep(createFastForward(), { ...before, speed: 8, enabled: true, has3D: false })).toMatchObject(before);
   });
 
+  it("is on from the start: ×8 and ×16 go to the map", () => {
+    expect(LIVE_VIEW.fastForward.enabled).toBe(true);
+    expect(LIVE_VIEW.fastForward.mapAtSpeed).toBe(8);
+  });
+
   it("a view the player picks while it is fast wins", () => {
     const memo = createFastForward();
     fastForwardStep(memo, { view: "tv", camera: "chase", speed: 8, enabled: true });
@@ -348,7 +353,6 @@ describe("VIEW-14 / VIEW-17 · in the race view (3D stubbed)", () => {
     fireEvent.keyUp(window, { key: LIVE_VIEW.views.mirror.key });
     expect(screen.getByTestId("race3d").dataset.mode).toBe(chosen);
     // VIEW-17 / RF-3D-04: hide the stage at ×8, resume the same canvas at ×1.
-    fireEvent.click(screen.getByTestId("ff-map"));
     fireEvent.click(screen.getByRole("radio", { name: "×8" }));
     expect(stage.hidden).toBe(true);
     fireEvent.click(screen.getByRole("radio", { name: "×1" }));

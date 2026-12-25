@@ -251,6 +251,15 @@
       "repairFrom": "race-reliability.json contact.repairAbove"
     }
   },
+  "strategyBoard": {
+    "$comment": "Tablero de estrategia (components/StrategyBoard.js; RF-SIM-13, RNF-09), solo presentación. tyreWords: vida restante desde la que el neumático se llama como nuevo, en buen estado o gastado (por debajo, al límite). sameSec: diferencia con el plan actual, en segundos, que se cuenta como igual de rápido. alternatives: otros planes que se ofrecen. minStintShare: ancho mínimo de un tramo en la barra de la carrera; shortStintShare: por debajo, el tramo solo lleva el neumático y el número.",
+    "status": "behaviour",
+    "tyreWords": { "fresh": 0.8, "good": 0.5, "worn": 0.25 },
+    "sameSec": 0.5,
+    "alternatives": 3,
+    "minStintShare": 0.06,
+    "shortStintShare": 0.1
+  },
   "pitDialog": {
     "$comment": "HUD-3 (pit-widget-and-dialog): diálogo de parada (un Sheet). pauseOnOpen: la sesión se para mientras está abierto (live-view.json pauseOn pitDialog: el reloj de la vista no corre y no se piden pasos al motor). Lee engine/sim/pitLane.js previewPit (PIT-1): pérdida neta frente a seguir en pista (verde; SC y VSC solo si la era los tiene), parada típica, espera por parada doble, posición estimada a la salida y distancia a la entrada del pit. quickCall: los botones de compuesto de la tarjeta siguen pidiendo la parada sin abrir el diálogo. lapPicker: pending, requestPit siempre es la próxima entrada al pit.",
     "status": "behaviour",

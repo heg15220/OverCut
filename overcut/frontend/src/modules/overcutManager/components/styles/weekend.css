@@ -486,6 +486,16 @@
   margin-left: auto;
 }
 
+.wk-manual > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--mn-text-2);
+}
+
+.wk-manual[open] > * + * {
+  margin-top: var(--mn-s-3);
+}
+
 .wk-stints {
   display: flex;
   gap: var(--mn-s-1);

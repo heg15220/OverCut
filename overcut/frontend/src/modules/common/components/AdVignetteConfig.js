@@ -36,13 +36,16 @@ const createSlot = (id, overrides = {}) => ({
   ...overrides,
 });
 
-// Live GPs only. Fractions of the leader's distance, end exclusive.
+// Live GPs only. The lap each one is due on, from the leader's lap: `lap`, or `lapsBefore` laps before the leader
+// reaches `share` of the race distance. If race control or the player's pit call is on air it may still open during its `windowLaps` laps.
 // Set imageUrl and targetUrl together to replace a local OverCut promotion.
 export const RACE_BREAKS = [
-  createSlot("race-games", { provider: "overcut", from: 0.30, until: 0.45, durationMs: 12000,
+  createSlot("race-games", { lap: 2, windowLaps: 2, durationMs: 12000,
     title: "OverCut Games", es: "Pon a prueba tu talento", en: "Put your skills to the test", targetUrl: "#/overcutgames-info", imageUrl: "" }),
-  createSlot("race-history", { provider: "overcut", from: 0.65, until: 0.80, durationMs: 12000,
+  createSlot("race-history", { share: 0.25, lapsBefore: 2, windowLaps: 2, durationMs: 12000,
     title: "OverCut F1Hub", es: "Explora los circuitos", en: "Explore the circuits", targetUrl: "#/circuits", imageUrl: "" }),
+  createSlot("race-career", { share: 0.5, lapsBefore: 2, windowLaps: 2, durationMs: 12000,
+    title: "OverCut", es: "Empieza tu trayectoria", en: "Start your career", targetUrl: "#/careerMode", imageUrl: "" }),
 ];
 
 export const DESKTOP_AD_VIGNETTE_SLOTS = [

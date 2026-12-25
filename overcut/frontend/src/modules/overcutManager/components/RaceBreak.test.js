@@ -4,12 +4,13 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useOptionalConsent } from "../../../cookies/ConsentContext";
 import { RACE_BREAKS } from "../../common/components/AdVignetteConfig";
 import * as config from "../../common/components/AdVignetteConfig";
-import { raceSlot, useRaceBreak } from "./RaceBreak";
+import { raceSchedule, raceSlot, useRaceBreak } from "./RaceBreak";
 import { hudZonesOf } from "./hudLayout";
 
 jest.mock("../../../cookies/ConsentContext", () => ({ useOptionalConsent: jest.fn() }));
 
-const frame = { green: true, laps: 60, lap: 19, fraction: 0 };
+// 60 laps: due on laps 2, 13 (15 - 2) and 28 (30 - 2).
+const frame = { green: true, laps: 60, lap: 13 };
 function Probe({ preview, ...props }) {
   const { active, close } = useRaceBreak({ ...frame, ...props }, preview);
   return active ? <button type="button" onClick={close}>{active.id}</button> : null;
@@ -30,18 +31,18 @@ test("RF-WKD-02 · Google only opens on player pause, once per window and withou
   expect(screen.queryByRole("button")).toBeNull();
   rerender(<Probe paused />);
   act(() => jest.advanceTimersByTime(60000));
-  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[0].id);
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[1].id);
   rerender(<Probe />);
   expect(screen.queryByRole("button")).toBeNull();
   rerender(<Probe paused />);
   expect(screen.queryByRole("button")).toBeNull();
-  rerender(<Probe lap={40} paused />);
-  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[1].id);
-  rerender(<Probe lap={40} paused blocked />);
+  rerender(<Probe lap={28} paused />);
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[2].id);
+  rerender(<Probe lap={28} paused blocked />);
   expect(screen.queryByRole("button")).toBeNull();
 });
 
-test("RF-WKD-02 · opening preview shows both slots once after lights out, with consent", () => {
+test("RF-WKD-02 · opening preview shows every slot once after lights out, with consent", () => {
   useOptionalConsent.mockReturnValue({ loaded: true, ads: false });
   const { rerender } = render(<Probe lap={1} preview />);
   expect(screen.queryByRole("button")).toBeNull();
@@ -53,25 +54,25 @@ test("RF-WKD-02 · opening preview shows both slots once after lights out, with 
   act(() => jest.advanceTimersByTime(RACE_BREAKS[0].durationMs));
   expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[1].id);
   fireEvent.click(screen.getByRole("button"));
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[2].id);
+  fireEvent.click(screen.getByRole("button"));
   expect(screen.queryByRole("button")).toBeNull();
   rerender(<Probe lap={19} preview />);
   expect(screen.queryByRole("button")).toBeNull();
 });
 
-test("only two windows between 30% and 80% of a GP, never on the opening or final lap", () => {
-  expect(RACE_BREAKS).toHaveLength(2);
-  for (const laps of [1, 2, 3, 5, 17, 44, 57, 78]) {
-    const slots = new Set();
-    const outside = [];
-    for (let n = 0; n < laps * 10; n++) {
-      const lap = Math.floor(n / 10) + 1;
-      const slot = raceSlot({ ...frame, lap, laps, fraction: n % 10 / 10 });
-      if (slot) slots.add(slot.id);
-      const protectedLap = lap === 1 || lap === laps || n < laps * 3 || n >= laps * 8;
-      if (protectedLap && slot) outside.push(n);
-    }
-    expect(outside).toEqual([]);
-    expect(slots.size).toBe(laps < 3 ? 0 : laps === 3 ? 1 : 2);
+test("due on lap 2 and two laps before a quarter and a half of the race, never on the opening or final lap", () => {
+  const laps = (n) => raceSchedule(n).map(({ from }) => from);
+  expect(laps(57)).toEqual([2, 13, 27]);
+  expect(laps(44)).toEqual([2, 9, 20]);
+  expect(laps(78)).toEqual([2, 18, 37]);
+  // Short races: whatever would fall on lap 2 or before is dropped.
+  expect(laps(12)).toEqual([2, 4]);
+  expect(laps(2)).toEqual([]);
+  for (let n = 1; n <= 80; n++) {
+    expect(raceSlot({ ...frame, lap: 1, laps: n })).toBeNull();
+    expect(raceSlot({ ...frame, lap: n, laps: n })).toBeNull();
+    raceSchedule(n).forEach(({ slot, from }) => expect(raceSlot({ ...frame, lap: from, laps: n })).toBe(slot));
   }
   expect(raceSlot({ ...frame, sprint: true })).toBeNull();
 });
@@ -114,30 +115,39 @@ test("hidden tabs do not start a slot and revocation immediately removes it", ()
   }
 });
 
-test("real-time expiry, rotation, dismiss and skips cannot restart a promotion", () => {
-  const { rerender } = render(<React.StrictMode><Probe /></React.StrictMode>);
+test("real-time expiry, dismiss and skips cannot restart a promotion", () => {
+  const strict = (props) => <React.StrictMode><Probe {...props} /></React.StrictMode>;
+  const { rerender } = render(strict());
   act(() => jest.advanceTimersByTime(11000));
-  rerender(<React.StrictMode><Probe lap={20} /></React.StrictMode>);
-  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[0].id);
+  rerender(strict({ lap: 14 }));
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[1].id);
   act(() => jest.advanceTimersByTime(1000));
   expect(screen.queryByRole("button")).toBeNull();
-  rerender(<React.StrictMode><Probe lap={40} /></React.StrictMode>);
-  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[1].id);
+  rerender(strict({ lap: 28 }));
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[2].id);
   fireEvent.click(screen.getByRole("button"));
   expect(screen.queryByRole("button")).toBeNull();
-  rerender(<React.StrictMode><Probe lap={1} /></React.StrictMode>);
-  rerender(<React.StrictMode><Probe lap={19} /></React.StrictMode>);
+  rerender(strict({ lap: 13 }));
   expect(screen.queryByRole("button")).toBeNull();
 });
 
-test("leaving the window removes the strip immediately, including a skip to the flag", () => {
+test("at ×16 it keeps its real seconds past its laps, and a skip to the flag removes it", () => {
   const { rerender } = render(<Probe />);
-  rerender(<Probe lap={28} />);
+  rerender(<Probe lap={17} />);
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[1].id);
+  act(() => jest.advanceTimersByTime(12000));
   expect(screen.queryByRole("button")).toBeNull();
-  rerender(<Probe lap={40} />);
+  rerender(<Probe lap={28} />);
   expect(screen.getByRole("button")).toBeInTheDocument();
   rerender(<Probe lap={60} />);
   expect(screen.queryByRole("button")).toBeNull();
+});
+
+test("a yellow flag on its lap delays it to the next lap, then it is lost", () => {
+  const { rerender } = render(<Probe green={false} />);
+  rerender(<Probe lap={14} />);
+  expect(screen.getByRole("button")).toHaveTextContent(RACE_BREAKS[1].id);
+  expect(raceSlot({ ...frame, lap: 15 })).toBeNull();
 });
 
 test.each([[1101,560,60],[1280,720,78],[1920,1080,78],[1280,720,240],[1920,1080,240]])("reserves the strip on %i x %i", (w,h,stripHeight) => {

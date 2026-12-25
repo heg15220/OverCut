@@ -116,7 +116,7 @@ import { createCardRadio, mirrorBattle, pitCardOf, radioOf, sayOrder } from "./d
 import { tvShotOf } from "./tvDirector";
 import { PACING } from "../three/cutPacing";
 import { countdownReplacesBanners, createSectorClock, hasSectorTimes, incidentOf, lapCountdownOf, lapSectorsOf, lastLapOf, raceInLap, raceOutLap, sectorClockBest, sectorClockSectors, stepSectorClock, stopsOf, towerModeName, towerModesFor, yellowFlag } from "./tower";
-import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, engineChunk, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, raceTriggers, reasonText, segmentName, speedsOf, stepCar, viewName, viewsOf } from "./playback";
+import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, engineChunk, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, raceTriggers, rateOf, reasonText, segmentName, speedsOf, stepCar, viewName, viewsOf } from "./playback";
 import useAutoSpeed from "./useAutoSpeed";
 import { IconFastForward, IconFlag, IconHeadset, IconBattle, IconLock, IconShuffle, IconRadio } from "./icons";
 import { createTowerTiming, lifePercent, observeTyres, tyresAt } from "./raceReadouts";
@@ -715,7 +715,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
         replayClock.current += dt * (content ? rate : 1);
       }
       if (isPlaying && !finishedRef.current) playback.tick(tau.current);
-      const rate = playback.machine.speed;
+      const rate = rateOf(playback.machine.speed);
       if (isPlaying && !finishedRef.current) {
         if (!introDone.current) {
           // HUD-4 (§1.5): the procedure clock runs only as far as the engine has run its PRE_START; the
@@ -1429,7 +1429,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
     flag: Boolean(flagBanner),
   };
   const spot = useRaceBreak({
-    lap: displayLap, laps: current.laps, fraction: leaderProgress - Math.floor(leaderProgress),
+    lap: displayLap, laps: current.laps,
     green: flag.kind === "green", sprint: sprint || current.sprint,
     paused: !playing, drawerOpen: compact && !!drawer, width: shell.box.w, height: shell.box.h,
     blocked: !source.steps || auto.held || !!replay || !!pitCar || pitEntries.length > 0 ||

@@ -18,7 +18,7 @@ function settings(overrides = {}) {
   }
 }
 
-test("a single switch controls the device units for every panel, including both GP windows", () => {
+test("a single switch controls the device units for every panel, including the GP windows", () => {
   const config = settings();
   const off = settings({ REACT_APP_ADSENSE_ENABLED: "false" });
   for (const [device, id, slots] of [

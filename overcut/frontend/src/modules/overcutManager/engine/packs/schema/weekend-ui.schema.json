@@ -10,8 +10,9 @@
     "circuitLoading": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["assetWaitMs", "frameWaitMs"],
+      "required": ["trackWaitMs", "assetWaitMs", "frameWaitMs"],
       "properties": {
+        "trackWaitMs": { "type": "integer", "minimum": 1 },
         "$comment": {"type": "string"},
         "assetWaitMs": {"type": "integer", "minimum": 0},
         "frameWaitMs": {"type": "integer", "minimum": 1}

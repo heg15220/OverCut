@@ -2,18 +2,19 @@
   "$comment": "RNF-07 / RF-CMD-04, RF-3D-04, RNF-05, RNF-09 (docs/manager/F1M24-GAMEPLAY.md §1.5, §2.12.1; paquete HUD-1): cómo se reproduce una sesión en directo (carrera, libres, clasificación, shootout). Escala de velocidades única, velocidad inicial por sesión, auto-velocidad (baja sola cuando pasa algo de tu equipo o de dirección de carrera), pausa con los diálogos, a qué para «siguiente evento», y las vistas y cámaras del selector. Lo leen components/playback.js y components/useAutoSpeed.js; lo comprueba components/playback.test.js con engine/packs/schema/live-view.schema.json. Nada de esto cambia el motor (§1.4 regla 5): solo cuánto tiempo de carrera pide la vista por segundo real. status: srs (lo fija el SRS), behaviour (decisión de diseño de OverCut, sin fuente externa que medir; de F1 Manager 24 solo la idea, ningún valor), pending (lo decide otro paquete).",
   "version": 1,
   "speeds": {
-    "$comment": "RF-CMD-04: ×1, ×2, ×4, ×8, ×16 contra el tiempo real; ×1 es una vuelta real. Una sola lista para carrera y sesiones (§1.5); antes las sesiones iban a 1/4/10/30/60.",
+    "$comment": "RF-CMD-04: ×1, ×2, ×4, ×8, ×16 contra el tiempo real; ×1 es una vuelta real. Una sola lista para carrera y sesiones (§1.5); antes las sesiones iban a 1/4/10/30/60. rates: segundos de carrera por segundo real de un botón cuando no es su propio número; ×16 es el avance rápido y corre a 30 (25/12/2026: medido en la app, a 16 reales una carrera se hacía larga).",
     "status": "srs",
-    "list": [1, 2, 4, 8, 16]
+    "list": [1, 2, 4, 8, 16],
+    "rates": { "16": 30 }
   },
   "defaultSpeed": {
-    "$comment": "Velocidad con la que empieza cada sesión. race: carrera por pasos en directo; raceReplay: carrera del modo rápido repetida desde su historial. Libres y clasificación duran 60/18-12 min de reloj: a ×16 una hora de libres son 3:45 min reales.",
+    "$comment": "Velocidad con la que empieza cada sesión. Todas a ×1 por decisión del usuario (25/12/2026): quien quiera ir deprisa sube la velocidad. race: carrera por pasos en directo; raceReplay: carrera del modo rápido repetida desde su historial.",
     "status": "behaviour",
-    "race": 4,
-    "raceReplay": 8,
-    "practice": 16,
-    "qualifying": 8,
-    "shootout": 8
+    "race": 1,
+    "raceReplay": 1,
+    "practice": 1,
+    "qualifying": 1,
+    "shootout": 1
   },
   "engineLead": {
     "$comment": "Carrera por pasos: cuánta carrera se pide al worker de una vez para que el motor vaya un poco por delante de la imagen a cualquier velocidad. Trozo = max(minChunkSec, velocidad × chunkPerSpeedSec) segundos de carrera; se pide otro cuando queda menos de medio. No cambia la carrera (el worker la trocea en pasos fijos de 0,25 s, RF-SIM-15). Antes, literales en LiveRace.js.",
@@ -34,7 +35,7 @@
     "restoreAfter": { "enabled": true, "simSec": 20 }
   },
   "eventPriority": {
-    "$comment": "Disparador → prioridad (0 = no baja). La vista decide «coche propio» con el equipo del jugador (car.isUser); los disparadores salen de triggers.",
+    "$comment": "Disparador → prioridad (0 = no baja). La vista decide «coche propio» con el equipo del jugador (car.isUser); los disparadores salen de triggers. ownPass y ownMistake a 0 (25/12/2026): el avance rápido solo se corta con lo que pide una decisión (incidente con amarilla, SC, VSC, roja, boxes propios, abandono, contacto o sanción propios, lluvia, bandera a cuadros).",
     "status": "behaviour",
     "map": {
       "ownPitEntry": 3,
@@ -44,19 +45,21 @@
       "redFlag": 3,
       "safetyCar": 2,
       "virtualSafetyCar": 2,
+      "trackIncident": 2,
       "ownContact": 2,
       "ownPenalty": 2,
       "ownKnockedOut": 2,
       "ownFlyingLap": 1,
-      "ownPass": 1,
-      "ownMistake": 1,
+      "ownPass": 0,
+      "ownMistake": 0,
       "rain": 1
     }
   },
   "triggers": {
     "$comment": "De dónde sale cada disparador. raceEvents/sessionEvents: tipo de evento del motor (race.js, engine/sim, engine/sessionSim) para cualquier coche; ownRaceEvents/ownSessionEvents: el mismo evento solo si es de un coche del jugador (carId u otherId); ownSessionPhases: el coche propio entra en esa fase de sesión (carStatus.phase); ownPitEntry: el coche propio entra en el pit lane (pose.inPit pasa a cierto, en carrera).",
     "status": "behaviour",
-    "raceEvents": { "sc": "safetyCar", "vsc": "virtualSafetyCar", "red": "redFlag", "flag": "chequered", "rain": "rain" },
+    "raceEvents": { "sc": "safetyCar", "vsc": "virtualSafetyCar",
+      "yellow": "trackIncident", "red": "redFlag", "flag": "chequered", "rain": "rain" },
     "ownRaceEvents": { "dnf": "ownRetirement", "contact": "ownContact", "penalty": "ownPenalty", "pass": "ownPass", "mistake": "ownMistake" },
     "sessionEvents": { "flag": "chequered" },
     "ownSessionEvents": { "eliminated": "ownKnockedOut" },
@@ -139,9 +142,9 @@
     "fallbackSpeedFactor": 1.6
   },
   "fastForward": {
-    "$comment": "VIEW-17 (F1M24-CHINA §1.5 «Avance rápido», §2.5; RF-CMD-04): con enabled y la velocidad ≥ mapAtSpeed la vista pasa sola al mapa 2D y, al bajar, vuelve a la cámara que tenía (restoreCamera). Apagado por defecto: el 3D a ×8 es una ventaja nuestra. Es decisión de vista; el sonido entra en su modo fastForward siempre por su cuenta (audio.json mixer.views.fastForward.minSpeed, AUD-C-1), y para eso la vista le pasa la velocidad en cada audio.frame (HUD-C1). Clave creada por HUD-C1 (contrato de la ola 1); la usa HUD-C2.",
+    "$comment": "VIEW-17 (F1M24-CHINA §1.5 «Avance rápido», §2.5; RF-CMD-04): con enabled y la velocidad ≥ mapAtSpeed la vista pasa sola al mapa 2D y, al bajar, vuelve a la cámara que tenía (restoreCamera). Encendido por defecto (decisión del usuario, 25/12/2026): a ×8 y ×16 siempre el mapa, donde además no saltan repeticiones que paren la carrera. Es decisión de vista; el sonido entra en su modo fastForward siempre por su cuenta (audio.json mixer.views.fastForward.minSpeed, AUD-C-1), y para eso la vista le pasa la velocidad en cada audio.frame (HUD-C1). Clave creada por HUD-C1 (contrato de la ola 1); la usa HUD-C2.",
     "status": "behaviour",
-    "enabled": false,
+    "enabled": true,
     "mapAtSpeed": 8,
     "restoreCamera": true,
     "$userToggle": "HUD-C2 (VIEW-17): la opción la enciende el jugador con un botón de la barra de reproducción («Mapa en avance rápido»); enabled es su estado al abrir la sesión. Con la opción y la velocidad ≥ mapAtSpeed la vista pasa al mapa; al bajar de mapAtSpeed vuelve a la vista y la cámara de antes (components/playback.js fastForwardStep), salvo que el jugador haya elegido otra vista mientras tanto (entonces manda la suya). Sin 3D no cambia nada (ya es el mapa o la cenital).",

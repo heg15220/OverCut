@@ -25,8 +25,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Sheet, Tyre } from "./atoms";
 import { isWetTyre } from "../engine/race";
 import { previewPit } from "../engine/sim/pitLane";
-import { COMPOUND, t } from "./texts";
-import StrategyBoard from "./StrategyBoard";
+import { COMPOUND, ordinal, t } from "./texts";
+import StrategyBoard, { tyreWord } from "./StrategyBoard";
 
 const seconds = (value) => (Number.isFinite(value) ? `${value.toFixed(1)} s` : "—");
 
@@ -91,6 +91,9 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
   const estimate = pitEstimateOf(preview, neutralised);
   const life = Number.isFinite(tyreLife) ? tyreLife : null;
   const exitDelta = preview?.exitPos && position ? preview.exitPos - position : null;
+  // What it costs now: under the SC or VSC that is out, when the era has it.
+  const neutralLoss = neutralised === "sc" ? preview?.scAllowed && preview.lossSc : neutralised === "vsc" ? preview?.vscAllowed && preview.lossVsc : null;
+  const lossNow = neutralLoss || preview?.lossGreen;
   const km = Number.isFinite(preview?.distanceToPitEntry) ? preview.distanceToPitEntry / 1000 : null;
   const title = t(`Parada de ${car.name}`, `${car.name}: pit stop`);
 
@@ -106,7 +109,7 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
 
         {onStrategy && (
           <button type="button" className="oc-st__toggle" aria-expanded={strategy} onClick={() => setStrategy(!strategy)}>
-            {strategy ? t("Cerrar simulador", "Close simulator") : t("Simular estrategias y desgaste", "Simulate strategies and wear")}
+            {strategy ? t("Volver a la parada", "Back to the stop") : t("¿Qué me conviene? Comparar estrategias", "What suits me? Compare strategies")}
           </button>
         )}
         {strategy && onStrategy && (
@@ -114,12 +117,14 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
             earliest={strategyLap + (progress && pitThisLap ? 0 : 1)} progress={progress} tyreLife={tyreLife} onApply={onStrategy} />
         )}
 
+        {!(strategy && onStrategy) && <>
+
         {compounds.length > 0 && (
           <section aria-label={t("Neumático", "Tyre")}>
             <p className="lv-pitdlg__note">
-              {t("Montado", "Fitted")}: <Tyre compound={car.compound} age={car.tyreAge} size={16} /> {COMPOUND[car.compound]?.()}
-              {life !== null ? ` · ${Math.round(life * 100)}%` : ""}
-              {planned ? ` · ${t("Plan", "Plan")}: ${COMPOUND[planned]?.() ?? planned}` : ""}
+              {t("Montado", "Fitted")}: <Tyre compound={car.compound} size={16} /> {COMPOUND[car.compound]?.()} · {car.tyreAge} {car.tyreAge === 1 ? t("vuelta", "lap") : t("vueltas", "laps")}
+              {life !== null ? ` · ${tyreWord(life).text} (${Math.round(life * 100)}%)` : ""}
+              {planned ? ` · ${t("Tu plan", "Your plan")}: ${COMPOUND[planned]?.() ?? planned}` : ""}
             </p>
             <div className="lv-pitdlg__tyres" role="radiogroup" aria-label={t("Neumático a montar", "Tyre to fit")}>
               {compounds.map((value) => (
@@ -133,8 +138,8 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
             {rule.mandatory >= 2 && (
               <p className={rule.after < rule.mandatory ? "lv-pitdlg__warn" : "lv-pitdlg__note"}>
                 {t(
-                  `Regla de compuestos (en seco): ${rule.before} de ${rule.mandatory} usados; con esta parada, ${Math.min(rule.after, rule.mandatory)} de ${rule.mandatory}`,
-                  `Compound rule (dry race): ${rule.before} of ${rule.mandatory} used; with this stop, ${Math.min(rule.after, rule.mandatory)} of ${rule.mandatory}`,
+                  rule.after < rule.mandatory ? `En seco tienes que usar ${rule.mandatory} compuestos distintos y con esta parada llevarías ${rule.after}` : `Con esta parada cumples la regla de los ${rule.mandatory} compuestos`,
+                  rule.after < rule.mandatory ? `In the dry you must use ${rule.mandatory} different compounds and this stop makes ${rule.after}` : `This stop meets the ${rule.mandatory}-compound rule`,
                 )}
               </p>
             )}
@@ -157,6 +162,20 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
           </div>
         )}
 
+        <section className="lv-pitdlg__cost" aria-label={t("Lo que te cuesta parar", "What the stop costs you")}>
+          <div>
+            <span>{neutralLoss ? t("Con la carrera neutralizada pierdes", "With the race neutralised you lose") : t("Parando pierdes", "Stopping costs you")}</span>
+            <strong>{Number.isFinite(lossNow) ? t(`${Math.round(lossNow)} s`, `${Math.round(lossNow)} s`) : "—"}</strong>
+          </div>
+          <div>
+            <span>{t("Volverías a pista", "You would rejoin")}</span>
+            <strong>{preview?.exitPos ? ordinal(preview.exitPos) : "—"}</strong>
+            {exitDelta !== null && <small>{exitDelta > 0 ? t(`pierdes ${exitDelta} ${exitDelta === 1 ? "puesto" : "puestos"}`, `${exitDelta} ${exitDelta === 1 ? "place" : "places"} lost`) : t("sin perder puestos", "no places lost")}</small>}
+          </div>
+        </section>
+
+        <details className="lv-pitdlg__more">
+          <summary>{t("Ver los tiempos de la parada", "See the stop times")}</summary>
         <dl className="lv-pitdlg__facts">
           <div>
             <dt>{t("Pérdida en verde", "Loss under green")}</dt>
@@ -199,6 +218,7 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
           )}
           {preview?.queueSec > 0 ? t(`, más ${preview.queueSec.toFixed(1)} s esperando al compañero`, `, plus ${preview.queueSec.toFixed(1)} s waiting for the team-mate`) : ""}
         </p>
+        </details>
         {preview?.teamMateSameLap && (
           <p className="lv-pitdlg__warn" role="alert">
             {t("Tu compañero para en la misma vuelta: parada doble", "Your team-mate stops on the same lap: double stack")}
@@ -218,6 +238,7 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
             {t("Pedir la parada", "Call the stop")}
           </button>
         </div>
+        </>}
       </div>
     </Sheet>
   );

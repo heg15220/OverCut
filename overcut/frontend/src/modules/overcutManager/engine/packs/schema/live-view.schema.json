@@ -32,6 +32,7 @@
       "additionalProperties": false,
       "required": ["$comment", "status", "list"],
       "properties": {
+        "rates": { "type": "object", "additionalProperties": false, "patternProperties": { "^(1|2|4|8|16)$": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 } } },
         "$comment": { "type": "string" },
         "status": { "$ref": "#/definitions/status" },
         "list": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/definitions/speed" } }

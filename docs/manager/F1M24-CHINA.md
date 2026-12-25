@@ -399,7 +399,7 @@ intervalo VER–HAM 0,0–0,5 s durante 20 vueltas; paradas 1,96 / 2,28 / 2,21 /
   bloque en %; fichas plegables a una línea; barra de reproducción de una fila.
 - **VIEW-16** `hud.json lapCountdown [15,10,3,"last"]`, modo `sectors` en `components/tower.js`, minimapa SVG con zonas
   DRS solo en 2011+, panel de boxes por `pit.phase` (`components/pitTimer.js`), textos por react-intl.
-- **VIEW-17** `live-view.json fastForward {mapAtSpeed: 8, enabled: false}` con restauración de la cámara previa.
+- **VIEW-17** `live-view.json fastForward {mapAtSpeed: 8, enabled: false}` con restauración de la cámara previa. Cambio del usuario (25/12/2026): `enabled: true`, así que ×8 y ×16 van siempre al mapa; todas las sesiones empiezan a ×1 y ×16 corre a 30 s de carrera por segundo real (`speeds.rates`).
 
 **Qué lo hace pulido.**
 1. Jerarquía clara de interrupciones y regreso exacto al estado del usuario.

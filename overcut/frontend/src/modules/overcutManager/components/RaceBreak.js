@@ -7,11 +7,20 @@ import { Track } from "./CircuitLoading";
 import { IconClose, IconExternal } from "./icons";
 import { raceName, t } from "./texts";
 
-export function raceSlot({ lap, laps, fraction, green, sprint, blocked }) {
+/** The laps of a race with a promotion: [{ slot, from, until }], `until` exclusive. A short race drops the ones that
+ * would fall before lap 2, on top of an earlier one or on the last lap. */
+export function raceSchedule(laps) {
+  const due = [];
+  for (const slot of RACE_BREAKS) {
+    const from = slot.lap ?? Math.ceil(laps * slot.share) - slot.lapsBefore;
+    if (from > (due.length ? due[due.length - 1].from : 1) && from < laps) due.push({ slot, from });
+  }
+  return due.map(({ slot, from }, i) => ({ slot, from, until: Math.min(from + slot.windowLaps, due[i + 1]?.from ?? laps, laps) }));
+}
+
+export function raceSlot({ lap, laps, green, sprint, blocked }) {
   if (!green || blocked || sprint || !(lap > 1 && lap < laps)) return null;
-  // Round once at the boundary, e.g. 62.4 / 78 is just below 0.8 in floating point.
-  const distance = Math.round(((lap - 1 + fraction) / laps) * 1e9) / 1e9;
-  return RACE_BREAKS.find(slot => distance >= slot.from && distance < slot.until) || null;
+  return raceSchedule(laps).find(({ from, until }) => lap >= from && lap < until)?.slot || null;
 }
 
 // Local manual check (RF-WKD-02, RF-CMD-04). Never change the production windows.
@@ -31,8 +40,10 @@ export function useRaceBreak(frame, preview = previewStart) {
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
+  // Once on air it keeps its real seconds whatever the playback speed (a lap at ×16 is over in three).
+  const running = state.active && frame.green && !frame.blocked && frame.lap < frame.laps ? state.active : null;
   const candidate = allowed && visible
-    ? (preview ? openingSlot(frame, state) : raceSlot(frame)) : null;
+    ? (preview ? openingSlot(frame, state) : running || raceSlot(frame)) : null;
   const device = adDevice(frame.width || window.innerWidth, frame.height || window.innerHeight,
     window.matchMedia?.("(pointer: coarse)")?.matches);
   const unit = candidate && !preview ? googleUnit(candidate, device) : null;

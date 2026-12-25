@@ -6,7 +6,6 @@ import { googleUnit, RACE_BREAKS } from "./AdVignetteConfig";
 const promotions = [
   ...RACE_BREAKS,
   { title: "OverCut Manager", es: "Dirige tu escudería", en: "Manage your team", targetUrl: "#/careerMode/manager" },
-  { title: "OverCut", es: "Empieza tu trayectoria", en: "Start your career", targetUrl: "#/careerMode" },
 ];
 
 export default function AdPreviewCard({ slot, device, locale, index = 0 }) {

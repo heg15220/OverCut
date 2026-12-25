@@ -684,9 +684,15 @@ function PlanEditor({ driver, color, preview }) {
           {driver.name}
         </strong>
         <Badge tone={delta < 0.5 ? "pos" : delta < 8 ? "neutral" : "warn"} dot>
-          {delta == null ? t("Plan meteorológico", "Weather plan") : delta < 0.5 ? t("Referencia en seco", "Dry baseline") : t(`+${delta.toFixed(1)} s en seco`, `+${delta.toFixed(1)} s in the dry`)}
+          {delta == null ? t("Plan para la lluvia", "Plan for the rain") : delta < 0.5 ? t("El plan más rápido en seco", "The fastest plan in the dry") : t(`${Math.round(delta) || 1} s más lento que el mejor en seco`, `${Math.round(delta) || 1} s slower than the best in the dry`)}
         </Badge>
       </header>
+      {car && <StrategyBoard grid state={preview} car={car} savedMode={plan.mode} fuelLocked={fuelLocked}
+        firstCompound={locked.tyre || (rules.tyres.topTenStartTyres !== "none" && car.grid <= 10 ? car.compound : null)}
+        onApply={(selected, mode) => update({ ...selected, mode, compounds: selected.compounds.map((c, i) =>
+          !i && isWetTyre(c) ? plan.compounds[0] : c) })} />}
+      <details className="wk-manual" open={!car}>
+        <summary>{t("Prefiero ajustarlo a mano", "I would rather set it by hand")}</summary>
       <Segmented label={t("Paradas", "Stops")} value={plan.stops.length} onChange={setStops} options={Array.from({ length: maxStops - minStops + 1 }, (_, index) => ({ value: minStops + index, label: `${minStops + index} ${minStops + index === 1 ? t("parada", "stop") : t("paradas", "stops")}` }))} />
       <div className="wk-stints">
         {plan.compounds.map((compound, index) => (
@@ -717,10 +723,7 @@ function PlanEditor({ driver, color, preview }) {
           ))}
         </div>
       )}
-      {car && <StrategyBoard grid state={preview} car={car} savedMode={plan.mode} fuelLocked={fuelLocked}
-        firstCompound={locked.tyre || (rules.tyres.topTenStartTyres !== "none" && car.grid <= 10 ? car.compound : null)}
-        onApply={(selected, mode) => update({ ...selected, mode, compounds: selected.compounds.map((c, i) =>
-          !i && isWetTyre(c) ? plan.compounds[0] : c) })} />}
+      </details>
       {(fuelLocked || locked.tyre) && (
         <p className="wk-note">
           <IconLock size={14} /> {t("Parque cerrado", "Parc fermé")}:{" "}

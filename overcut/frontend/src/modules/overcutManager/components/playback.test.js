@@ -28,7 +28,7 @@ import { liveCarAt } from "./raceClock";
 import { PlaybackBar, SpeedCallout } from "./Broadcast";
 import useAutoSpeed from "./useAutoSpeed";
 import {
-  cameraModeOf, camerasOf, chooseSpeed, createAutoSpeed, defaultSpeedOf, defaultViewOf, engineChunk, notify, raceTriggers, reasonText, runToNextSessionEvent,
+  cameraModeOf, camerasOf, chooseSpeed, createAutoSpeed, defaultSpeedOf, defaultViewOf, engineChunk, notify, raceTriggers, rateOf, reasonText, runToNextSessionEvent,
   sessionTriggers, setAutoSpeedEnabled, speedsOf, stepCar, tickAutoSpeed,
 } from "./playback";
 
@@ -68,6 +68,13 @@ describe("HUD-1 · speeds-unify (RF-CMD-04)", () => {
     expect(defaultSpeedOf("sprint")).toBe(defaultSpeedOf("race"));
   });
 
+  it("every session starts at ×1, and only ×16 runs faster than its number", () => {
+    ["race", "raceReplay", "practice", "qualifying", "shootout"].forEach((kind) => expect(defaultSpeedOf(kind)).toBe(1));
+    [1, 2, 4, 8].forEach((speed) => expect(rateOf(speed)).toBe(speed));
+    expect(rateOf(16)).toBeGreaterThan(16);
+    expect(rateOf(16, { speeds: {} })).toBe(16);
+  });
+
   it("the engine is asked for the same chunks as before the move to JSON", () => {
     const old = (requested, tau, speed) => {
       const chunk = Math.max(0.5, speed * 0.25);
@@ -105,18 +112,24 @@ describe("HUD-1 · auto-velocidad and auto-speed-drop", () => {
 
   it("never speeds up what the player slowed, and lower priorities only cap higher speeds", () => {
     const machine = createAutoSpeed({ speed: 2 });
-    expect(notify(machine, ["ownPass"], 10, 0)).toBe(false);
+    expect(notify(machine, ["rain"], 10, 0)).toBe(false);
     expect(machine.speed).toBe(2);
     const fast = createAutoSpeed({ speed: 16 });
-    notify(fast, ["ownPass"], 10, 0);
+    notify(fast, ["rain"], 10, 0);
     for (let k = 1; k < 20; k += 1) tickAutoSpeed(fast, 10, k);
     expect(fast.speed).toBe(4);
     // A higher priority on top takes it lower; the restore waits for the last trigger.
-    notify(fast, ["safetyCar", "ownPass"], 15, 30);
+    notify(fast, ["safetyCar", "rain"], 15, 30);
     for (let k = 31; k < 50; k += 1) tickAutoSpeed(fast, 16, k);
     expect(fast.speed).toBe(2);
     tickAutoSpeed(fast, 15 + restore, 60);
     expect(fast.speed).toBe(16);
+  });
+
+  it("×16 is only cut by what asks for a decision: a pass or a small mistake of your car is not", () => {
+    ["ownPass", "ownMistake"].forEach((id) => expect(notify(createAutoSpeed({ speed: 16 }), [id], 10, 0)).toBe(false));
+    ["trackIncident", "safetyCar", "virtualSafetyCar", "redFlag", "ownPitEntry", "ownRetirement"].forEach((id) => expect(notify(createAutoSpeed({ speed: 16 }), [id], 10, 0)).toBe(true));
+    expect(raceTriggers({ events: [{ type: "yellow", carId: "x" }] })).toEqual(["trackIncident"]);
   });
 
   it("a speed the player picks during a drop is theirs: nothing is given back over it", () => {

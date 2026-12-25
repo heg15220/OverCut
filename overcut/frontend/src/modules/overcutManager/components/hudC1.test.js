@@ -58,8 +58,8 @@ describe("HUD-C1 · data and the wave-1 contracts (RNF-07, §3.2)", () => {
     expect(HUD.lapCountdown).toHaveProperty("enabled");
     expect(HUD.lapCountdown.laps).toContain("last");
     expect(LIVE_VIEW.continuity).toMatchObject({ enabled: true, k: 1.2, marginM: 2 });
-    // The 3D at ×8 is ours: the automatic switch to the map stays off (§1.5 «Avance rápido»).
-    expect(LIVE_VIEW.fastForward.enabled).toBe(false);
+    // ×8 and ×16 go to the map from the start (the user, 25/12/2026).
+    expect(LIVE_VIEW.fastForward.enabled).toBe(true);
     // HUD-C2: the ring by era comes from cameras.json (views.ring); camerasByEra stays empty on purpose.
     expect(LIVE_VIEW.views.camerasByEra).toMatchObject({ list: [] });
   });

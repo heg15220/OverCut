@@ -43,7 +43,7 @@ import { SESSION_BALANCE, advanceTo, carStatus, command, createSession, defaultC
 import { Segmented, Tyre, readableOn } from "./atoms";
 import { Feed, HudMiniMap, PlaybackBar, SectorBars, SpeedCallout, StatusStrip, TimingTower } from "./Broadcast";
 import { boxDistanceOf, distanceText, isInPhase, isOutPhase, lapSectorsOf, runPhaseOf, runPhaseText, sessionYellowsAt, towerModeName, towerModesFor, yellowFlag } from "./tower";
-import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, reasonText, runToNextSessionEvent, segmentName as cameraSegmentName, sessionTriggers, speedsOf, stepCar, viewName, viewsOf } from "./playback";
+import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, rateOf, reasonText, runToNextSessionEvent, segmentName as cameraSegmentName, sessionTriggers, speedsOf, stepCar, viewName, viewsOf } from "./playback";
 import { sessionRadioText } from "./sessionRadioTexts";
 import useAutoSpeed from "./useAutoSpeed";
 import { IconCheck, IconExit, IconFlag, IconFuel, IconLock, IconNextEvent, IconPit, IconPlay, IconTimer, IconTyre, IconWrench } from "./icons";
@@ -387,7 +387,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       }
       if (playRef.current.playing && !engine.over) {
         playRef.current.auto.tick(tau.current);
-        tau.current += dt * playRef.current.auto.machine.speed;
+        tau.current += dt * rateOf(playRef.current.auto.machine.speed);
         advanceTo(engine, tau.current);
         if (engine.over) tau.current = engine.clock;
         digest();
