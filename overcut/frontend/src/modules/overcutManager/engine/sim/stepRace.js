@@ -84,7 +84,7 @@ import { buildTrackTables, dAt, dirtyAt, fullBinsOf, inCorner, isStreetCircuit, 
 import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, atlasLaneRules, atlasLaneStep, atlasRelease, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, rejoinAccel, sampleProfile, timeAtS } from "./pitLane";
 import { stageAt, stageInfoAt, stopEvents } from "./pitStop";
 import { contactDepth, fieldReport, planFieldGrip, raceField, stepRaceField } from "./raceField";
-import { contactEvidence } from "../tia";
+import { approachTrail, contactEvidence, trailPush } from "../tia";
 import { penaltyCrossing } from "../race";
 import { STATES, WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
@@ -262,6 +262,8 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     P0: new Float64Array(n),
     approachV: new Float64Array(n),
     approachLatV: new Float64Array(n),
+    // RF-SIM-10: the last seconds of every car, so the stewards see how a touch was reached (tia.js approachOf).
+    trail: approachTrail(n, balance.step.dt),
     tau0: new Float64Array(n),
     budget: new Float64Array(n),
     // WP3: share of the budget over the physical trace, spent by band (race-physics.json `budget`).
@@ -3573,6 +3575,7 @@ export const stepOnce = (state) => {
   // slow or separate the pair. P0 and side.prev hold the matching positions.
   sim.approachV.set(sim.v);
   sim.approachLatV.set(sim.side.nV);
+  trailPush(sim);
   for (let i = 0; i < sim.n; i += 1) {
     sim.P0[i] = sim.P[i];
     sim.tau0[i] = sim.tau[i];

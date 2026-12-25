@@ -931,6 +931,7 @@ export function tiaWords(event, names = {}) {
     doubleYellow: t("Doble amarilla en el puesto de comisarios", "Double yellow at the marshal post"),
     yellow: t("Amarilla en el puesto de comisarios", "Single yellow at the marshal post"),
     rear: t("Alcance por detrás", "Rear-end contact"),
+    lunge: t("Se lanzó desde atrás sin derecho a espacio", "Lunged from behind with no right to room"),
     squeeze: t("Cerró el espacio al rival", "Closed the other car’s line"),
     dive: t("Frenada tardía sin control suficiente", "Uncontrolled late braking"),
     braking: t("Cambio de trayectoria en frenada", "Moved under braking"),
@@ -951,7 +952,10 @@ export function tiaWords(event, names = {}) {
   const reason = [label, strike && `×${strike}`, detail, event.mitigated && t("Con atenuantes", "Mitigated"), conversion].filter(Boolean).join(" · ");
   const evidence = [
     Number.isFinite(cause?.distance) && t(`Tráfico a ${cause.distance.toFixed(1)} m`, `Traffic ${cause.distance.toFixed(1)} m away`),
-    Number.isFinite(cause?.closure) && `${t("Diferencia de velocidad", "Speed difference")} ${Math.abs(cause.closure * 3.6).toFixed(1)} km/h`,
+    ["rear", "lunge"].includes(finding) && cause?.approach
+      ? t(`Se acercó desde ${cause.approach.from.toFixed(1)} coches a +${(cause.approach.peak * 3.6).toFixed(0)} km/h`,
+        `Closed from ${cause.approach.from.toFixed(1)} car lengths at +${(cause.approach.peak * 3.6).toFixed(0)} km/h`)
+      : Number.isFinite(cause?.closure) && `${t("Diferencia de velocidad", "Speed difference")} ${Math.abs(cause.closure * 3.6).toFixed(1)} km/h`,
     Number.isFinite(cause?.overlap) && `${t("Solapamiento", "Overlap")} ${Math.round(100 * Math.min(1, cause.overlap))}%`,
     cause?.line === "inside" && t("Ataque interior", "Inside attack"),
     cause?.line === "outside" && t("Ataque exterior", "Outside attack"),

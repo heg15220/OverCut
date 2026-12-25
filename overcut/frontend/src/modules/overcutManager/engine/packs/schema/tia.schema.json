@@ -4,9 +4,38 @@
   "required": [
     "version",
     "simulation",
+    "approach",
     "standards"
   ],
   "properties": {
+    "approach": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "windowSeconds",
+        "fromLengths",
+        "leadMoveSeconds",
+        "leadMoveMetres"
+      ],
+      "properties": {
+        "windowSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fromLengths": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "leadMoveSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "leadMoveMetres": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
     "version": {
       "const": 1
     },

@@ -3,18 +3,62 @@
 import model from "../data/tia.model.json";
 import policy from "../data/balance/tia.json";
 
-const { simulation: P, standards } = policy;
+const { simulation: P, approach: A, standards } = policy;
 const clamp = (x, lo = -1, hi = 1) => Math.min(hi, Math.max(lo, x));
 const round = n => Math.round(n * 1000) / 1000;
 const bit = value => value ? 1 : 0;
 
+/** RF-SIM-10: a ring with the state of every car at the start of each step of the last `windowSeconds`. No draw. */
+export const approachTrail = (n, dt) => {
+  const size = Math.ceil(A.windowSeconds / dt);
+  return { n, size, dt, count: 0, P: new Float64Array(n * size), v: new Float64Array(n * size), lat: new Float64Array(n * size) };
+};
+
+export const trailPush = (sim) => {
+  const trail = sim.trail;
+  if (!trail) return;
+  const at = (trail.count % trail.size) * trail.n;
+  trail.P.set(sim.P, at);
+  trail.v.set(sim.v, at);
+  trail.lat.set(sim.lat, at);
+  trail.count += 1;
+};
+
+/**
+ * How the car behind reached the touch. At the touch itself a late braker has already slowed to the speed of
+ * the car in front, or below it, so that instant alone hides the lunge. `from`: the furthest it was behind (car lengths),
+ * `peak`: the highest closing speed (m/s), `overlap`: the most it ever had, `leadMove`: how far the car in front
+ * moved towards it in the last moment (m).
+ */
+function approachOf(s, a, b, atContact, lengths) {
+  const trail = s.trail;
+  if (!trail?.count || !atContact) return null;
+  const behind = atContact > 0 ? a : b;
+  const lead = behind === a ? b : a;
+  let from = 0;
+  let peak = 0;
+  let nearest = Math.abs(atContact);
+  const kept = Math.min(trail.count, trail.size);
+  const row = (back) => ((trail.count - 1 - back) % trail.size) * trail.n;
+  for (let back = 0; back < kept; back += 1) {
+    const at = row(back);
+    const gap = lengths(trail.P[at + behind], trail.P[at + lead]);
+    from = Math.max(from, gap);
+    nearest = Math.min(nearest, gap);
+    peak = Math.max(peak, trail.v[at + behind] - trail.v[at + lead]);
+  }
+  const then = row(Math.min(kept, Math.max(1, Math.round(A.leadMoveSeconds / trail.dt))) - 1);
+  const lateral = s.side.prev ?? s.lat;
+  const towards = Math.sign(lateral[behind] - lateral[lead]);
+  return { behind: behind === a ? "a" : "b", from: round(from), peak: round(peak),
+    overlap: round(clamp(1 - nearest, 0, 1)), leadMove: round(towards * (lateral[lead] - trail.lat[then + lead])) + 0 };
+}
+
 // Snapshot before crash physics, retirement or the lateral solver reset either car.
 export function contactEvidence(state, a, b, corner, entry, outcome, opening = false, pack = false) {
   const s = state._sim;
-  const lengths = (positions) => {
-    const delta = positions[b] - positions[a];
-    return round((delta - Math.round(delta)) * s.tables.length / s.side.spec.carLength);
-  };
+  const apart = (from, to) => (to - from - Math.round(to - from)) * s.tables.length / s.side.spec.carLength;
+  const lengths = positions => round(apart(positions[a], positions[b]));
   const atContact = lengths(s.P);
   const gap = lengths(s.P0 ?? s.P);
   const lateral = s.side.prev ?? s.lat;
@@ -25,6 +69,7 @@ export function contactEvidence(state, a, b, corner, entry, outcome, opening = f
   return {
     contact: true, corner, opening, crowd: Boolean(pack || entry?.claim > 2 || entry?.crowd > 2),
     gap, atContact, closure: round(speeds[a] - speeds[b]),
+    approach: approachOf(s, a, b, atContact, apart),
     inwardA: round(direction * transverse[a]), inwardB: round(-direction * transverse[b]),
     // Measure actual overlap both on approach and at contact. ovAch is a
     // projected execution, sometimes several car lengths beyond the rival.
@@ -70,9 +115,36 @@ const baseline = (offence, year, fallback) => {
   return (row[10] || 0) > (row[5] || 0) ? "time10" : "time5";
 };
 
+/**
+ * RF-SIM-10: the car behind came from clear of the other, closed on it and hit it without the overlap that earns room.
+ * That is its fault, whatever the speeds were at the touch. Not when the car in front moved under braking, nor
+ * when the car behind had earned its room and the one in front came across it.
+ */
+function lunge(e) {
+  const p = e.approach;
+  if (!p || e.block || !(p.from >= A.fromLengths) || !(p.peak > P.minClosingMs)) return null;
+  const attacker = p.behind === "a";
+  const claimed = attacker && Boolean(e.line);
+  const room = e.line === "outside" ? P.outsideOverlap : P.insideOverlap;
+  const apart = Math.abs(e.atContact);
+  if (apart < (claimed ? 1 - room : P.rearGapLengths)) return null;
+  const earned = p.overlap >= room;
+  if (earned && apart < P.rearGapLengths) return null;
+  // Well alongside, on either line, and the car in front came across: no clear fault here, the network decides.
+  if (p.overlap >= P.insideOverlap && p.leadMove > A.leadMoveMetres) return null;
+  return { reason: claimed && !earned ? "lunge" : "rear", defender: !attacker, closing: p.peak };
+}
+
 function collision(e, year) {
   if (!e?.contact || ![e.gap, e.closure, e.inwardA, e.inwardB].every(Number.isFinite)) return dismiss("insufficient");
   if (e.consequence === "loss" && Number.isFinite(e.lost) && e.lost <= P.minorLossSeconds) return dismiss("minor");
+  const usual = year >= standards.baselineFrom ? "time10" : "time5";
+  const ruled = (reason, defender, closing) => {
+    const mitigated = Boolean(e.wet || e.opening || e.crowd) && closing < P.strongClosingMs;
+    return { reason, defender, mitigated, type: mitigated ? "time5" : baseline("collision", year, usual) };
+  };
+  const direct = lunge(e);
+  if (direct) return ruled(direct.reason, direct.defender, direct.closing);
   const scores = faultScores(e, year);
   const defender = scores[2] > scores[1];
   const confidence = scores[defender ? 2 : 1];
@@ -100,10 +172,7 @@ function collision(e, year) {
       (!Number.isFinite(e.overlap) || e.overlap < (e.line === "inside" ? P.insideOverlap : P.outsideOverlap))) return neutral();
     reason = "squeeze";
   }
-  const mitigated = (e.wet || e.opening || e.crowd) && closing < P.strongClosingMs;
-  const usual = year >= standards.baselineFrom ? "time10" : "time5";
-  return { reason, defender, mitigated, scores: scores.map(round),
-    type: mitigated ? "time5" : baseline("collision", year, usual) };
+  return { ...ruled(reason, defender, closing), scores: scores.map(round) };
 }
 
 export const reviewDelay = (offence, evidence) => {

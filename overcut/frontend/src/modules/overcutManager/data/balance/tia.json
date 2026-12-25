@@ -16,6 +16,12 @@
     "wetFrom": 0.35,
     "reviewLaps": { "technical": 1, "contact": 2, "complex": 3 }
   },
+  "approach": {
+    "windowSeconds": 2.5,
+    "fromLengths": 1,
+    "leadMoveSeconds": 1,
+    "leadMoveMetres": 0.6
+  },
   "standards": {
     "modernFrom": 2025,
     "baselineFrom": 2024,

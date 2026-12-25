@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "overcut/frontend/src/modules/overcutManager/data"
 CONFIG = json.loads((DATA / "balance/tia.json").read_text())
 P = CONFIG["simulation"]
+# The direct rule on the approach runs before the network and labels no example.
+LABELS = {k: v for k, v in CONFIG.items() if k != "approach"}
 CACHE = ROOT / "tools/assets/.cache/radio-ai/timing"
 SEED = 18062026
 TRAIN_SIZE = 3200000
@@ -165,7 +167,7 @@ if __name__ == "__main__":
     metrics = {k:evaluate(weights, k) for k in ("holdout", "stress", "approach")}
     print(json.dumps([prior, metrics]), flush=True)
     model = dict(version=2, features=FEATURES+DERIVED, seed=SEED, trainingExamples=TRAIN_SIZE,
-                 config=hashlib.sha256(json.dumps(CONFIG,sort_keys=True).encode()).hexdigest(),
+                 config=hashlib.sha256(json.dumps(LABELS,sort_keys=True).encode()).hexdigest(),
                  historical=prior, synthetic=metrics, layers=[dict(w=w.tolist(), b=b.tolist())
                     for w,b in zip(weights[::2],weights[1::2])])
     (DATA / "tia.model.json").write_text(json.dumps(model,separators=(',',':'))+"\n", encoding="utf8")

@@ -43,9 +43,15 @@ async function audit() {
         assert.deepEqual(new Set([original.carId,original.otherId]),new Set([e.carId,e.otherId]));
         assert(e.type === "penalty" || e.type === "no-action");
         if (e.type === "penalty" && e.offence === "collision") {
-          assert(e.scores && e.scores.length === 3);
           const index = e.carId === original.carId ? 1 : 2;
-          assert.equal(Math.max(...e.scores), e.scores[index]);
+          if (e.scores) {
+            assert.equal(e.scores.length, 3);
+            assert.equal(Math.max(...e.scores), e.scores[index]);
+          } else {
+            // Ruled on the approach: the penalised car is always the one that came from behind.
+            assert(["lunge", "rear"].includes(e.finding));
+            assert.equal(original.cause.approach.behind, index === 1 ? "a" : "b");
+          }
         }
         open.delete(e.caseId);
       }

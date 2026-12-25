@@ -3,10 +3,10 @@ import hashlib
 import json
 import subprocess
 import numpy as np
-from train import ROOT, DATA, CONFIG, SEED, FEATURES, DERIVED, examples
+from train import ROOT, DATA, LABELS, SEED, FEATURES, DERIVED, examples
 
 MODEL = json.loads((DATA / "tia.model.json").read_bytes())
-if MODEL["config"] != hashlib.sha256(json.dumps(CONFIG, sort_keys=True).encode()).hexdigest():
+if MODEL["config"] != hashlib.sha256(json.dumps(LABELS, sort_keys=True).encode()).hexdigest():
     raise ValueError("Re-train after changing the policy")
 if MODEL["features"] != FEATURES + DERIVED:
     raise ValueError("Incompatible feature order")

@@ -8,6 +8,8 @@ En la simulación por pasos, la TIA abre un expediente por cada pareja con conta
 
 La red estima tres alternativas. Puede faltar una responsabilidad predominante, ser responsable el primer coche o serlo el segundo. La hipótesis de sanción necesita una puntuación mínima de 0,89 y una ventaja de 0,72 sobre la siguiente. Son umbrales de juego, sin interpretación de probabilidad judicial. Además, el motor exige pruebas físicas coherentes de alcance, frenada tardía, cambio en frenada o cierre de espacio. En una maniobra dudosa puede abstenerse aunque la red sugiera una sanción. La lluvia, la primera curva y un grupo de tres o más coches pueden atenuar la decisión.
 
+Antes de consultar la red se aplica una regla directa sobre la aproximación (25 de diciembre de 2026). El motor conserva 2,5 s de posición, velocidad y lateral de cada coche, porque en el instante del toque quien se lanza ya ha frenado y suele ir más lento que el de delante. El coche que venía al menos una longitud por detrás, se acercó a más de 2,4 m/s y golpea sin el solapamiento que da derecho a espacio es responsable («lunge», o «rear» si llegó a emparejarse y volvió a quedar detrás). No se aplica si el de delante se movió en la frenada, ni si iban emparejados y cruzó más de 0,6 m hacia el atacante. Esos casos pasan a la red. Los umbrales están en `data/balance/tia.json approach`. No cambian las etiquetas de entrenamiento, por lo que la huella del modelo los excluye.
+
 La simulación rápida por vueltas conserva la detección sembrada de infracciones técnicas. Si un contacto carece de cinemática, se investiga y se archiva por falta de pruebas. Los incidentes y los errores humanos pueden variar con la semilla. Resolver el mismo expediente con el mismo reglamento es determinista.
 
 | Acción | Evidencia y decisión |
@@ -59,6 +61,8 @@ Estas cifras miden concordancia con las reglas de etiquetado. La validación rep
 Con las semillas `tia-audit-0` a `tia-audit-47` y las temporadas 1993, 2005, 2014, 2024, 2025 y 2026 se cerraron 96 expedientes. De ellos, 62 fueron contactos, 19 salidas inseguras de boxes, 11 excesos de velocidad y 4 salidas en falso. Los contactos dieron lugar a 55 resoluciones sin responsabilidad predominante, dos alcances, cuatro cierres de espacio y un archivo por retirada. Dos sanciones pasaron a la siguiente parrilla. En esta muestra no hubo adelantamientos sancionables bajo amarilla. Las pruebas específicas reproducen ese supuesto con ambas banderas y con confirmación diferida.
 
 La prueba RNF-01 de 22 coches y 70 vueltas superó el límite de 4 s en Jest tanto en el código original como en la integración. Fuera de Jest, tres ejecuciones consecutivas dieron una mediana de 2,397 s en el original y de 2,401 s con TIA en el mismo equipo. El objetivo de 2 s sigue pendiente.
+
+Con la regla de aproximación, las mismas 48 semillas cierran 74 expedientes, 43 de ellos por contacto. Son 18 sanciones (9 lanzadas, 6 alcances y 3 cierres de espacio), 24 resoluciones sin responsabilidad predominante y un archivo por retirada. En la auditoría del 18 de diciembre fueron 6 sanciones de 62 contactos, con una versión anterior del motor de colisiones.
 
 ## Reproducción
 

@@ -3,7 +3,7 @@ import Ajv from "ajv";
 import model from "../data/tia.model.json";
 import policy from "../data/balance/tia.json";
 import schema from "./packs/schema/tia.schema.json";
-import { reviewCase, contactEvidence } from "./tia";
+import { approachTrail, reviewCase, contactEvidence, trailPush } from "./tia";
 import { rulesFor, raceBalance } from "./rules";
 import { finishRace, investigate, collisionInvestigation, decideInvestigations, applyGridPenalties } from "./race";
 import { atlasRelease } from "./sim/pitLane";
@@ -56,6 +56,46 @@ test.each([null, {}, { ...rear, contact: false }, { ...rear, closure: NaN },
   { ...defence, line: "outside", overlap: .4, block: false },
 ])("RF-SIM-10 · insufficient or conflicting evidence %j", input => {
   expect(rule(input).type).toBeNull();
+});
+
+// The lunge from far behind on the inside that ends on the rear wheel: by the touch the attacker is no longer the faster car.
+const lunged = { contact: true, corner: 3, gap: .97, atContact: 1.07, closure: -2.3, inwardA: 1, inwardB: -2, overlap: 0,
+  line: "inside", late: false, locked: false, block: false, consequence: "suspension",
+  approach: { behind: "a", from: 2.5, peak: 7.5, overlap: .1, leadMove: 0 } };
+const approach = change => ({ ...lunged, approach: { ...lunged.approach, ...change } });
+
+test("RF-SIM-10 · a lunge from behind onto the rear wheel is penalised whatever the speeds are at the touch", () => {
+  expect(rule(lunged)).toMatchObject({ type: "time10", reason: "lunge", defender: false });
+  expect(rule({ ...lunged, atContact: .6 }).reason).toBe("lunge");
+  expect(rule(lunged, 2012).type).toBe("driveThrough");
+  expect(rule({ ...lunged, crowd: true })).toMatchObject({ type: "time5", mitigated: true });
+  expect(rule(approach({ overlap: 1 })).reason).toBe("rear");
+  expect(rule({ ...approach({ behind: "b" }), line: null, atContact: -1 })).toMatchObject({ reason: "rear", defender: true });
+});
+
+test.each([
+  ["it never closed on the car", approach({ peak: 1 })],
+  ["it was alongside all along", approach({ from: .5 })],
+  ["the defender moved under braking", { ...lunged, block: true }],
+  ["it had earned its room and still has part of it", { ...approach({ overlap: .9 }), atContact: .5 }],
+  ["the car in front came across it", approach({ overlap: .9, leadMove: 2 })],
+  ["there is no approach", { ...lunged, approach: null }],
+])("RF-SIM-10 · no lunge when %s", (_, input) => {
+  expect(rule(input).type).toBeNull();
+});
+
+test("RF-SIM-10 · the trail keeps the closing speed that braking hides, over the timing line", () => {
+  const trail = approachTrail(2, .25);
+  const sim = { trail, leaderLap: 2, tables: { length: 5000 }, side: { spec: { carLength: 5 }, nV: [0, 0] }, lat: [-2, 0] };
+  for (let k = 0; k < 14; k += 1) {
+    const gap = Math.max(1, 4 - k * .25);
+    trailPush(Object.assign(sim, { P: [1.0005 - gap / 1000, 1.0005], v: gap > 1 ? [55, 50] : [40, 42] }));
+  }
+  const cause = contactEvidence({ _sim: sim }, 0, 1, 3, { line: "inside" });
+  expect(cause.closure).toBe(-2);
+  expect(cause.approach).toMatchObject({ behind: "a", peak: 5, overlap: 0, leadMove: 0 });
+  expect(cause.approach.from).toBeCloseTo(3, 1);
+  expect(rule(cause)).toMatchObject({ reason: "lunge", defender: false });
 });
 
 test("RF-SIM-09 · wrap at the timing line and lateral signs from both cars before retirement", () => {
