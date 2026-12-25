@@ -203,7 +203,8 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
   const LIGHTS = audioData.ambience.startLights;
   const GRID = audioData.ambience.gridRevs;
   let lightsSeen = null;
-  let riseAt = null;
+  let riseSec = null;
+  const launchRevs = new Map();
   const gridPicks = new Map();
   const random = createStream(`${seed}::audio`).next;
   // crowds: the stands' one-shots on their own seeded stream (RF-SIM-15), and each stand's last level (a jump fires a burst).
@@ -354,8 +355,9 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
       const lights = startLightsStep(lightsSeen, start, { reset: skipped });
       lightsSeen = lights.seen;
       const rising = Boolean(start) && start.phase === "lights" && (Number(start.lights) || 0) >= GRID.fromLight;
-      if (!rising) riseAt = null;
-      else if (riseAt === null || skipped) riseAt = tau;
+      // The race clock stands at 0 until the lights go out, so the rise runs on the sound's own clock while playing.
+      if (!rising) riseSec = null;
+      else riseSec = riseSec === null || skipped ? 0 : riseSec + (playing ? dt : 0);
       if (frameCircuit !== undefined && frameCircuit !== kerbCircuit) {
         kerbCircuit = frameCircuit;
         kerbZones = kerbZonesFor(frameCircuit);
@@ -407,11 +409,23 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
         drive.set(id, state);
         // Standing on the grid: idle, then the launch revs from the light (unless the engine gives rpm).
         if (start && !Number.isFinite(pose.rpm) && state.v * KMH < GRID.stationaryKmh) {
-          const revs = gridRevsOf(spec, start, riseAt === null ? -1 : tau - riseAt, gridPickOf(id));
+          const revs = gridRevsOf(spec, start, riseSec === null ? -1 : riseSec, gridPickOf(id));
           if (revs) {
+            if (rising) launchRevs.set(id, revs);
+            else launchRevs.delete(id);
             state.rpm = revs.rpm;
             state.load = revs.load;
             state.limiter = false;
+          }
+        }
+        // Lights out: the revs held on the grid stay until its trace has reached them, launchHoldSec at most
+        // (its first samples climb from idle, which would drop the engine for an instant at the launch).
+        const held = lightsOut ? launchRevs.get(id) : null;
+        if (held) {
+          if (skipped || state.rpm >= held.rpm || tau > GRID.launchHoldSec) launchRevs.delete(id);
+          else {
+            state.rpm = held.rpm;
+            state.load = Math.max(state.load, held.load);
           }
         }
         // wp/pit-sound-fix (RF-SIM-12): in the box, idle until the car drops off the jacks, then the revs for the release.
@@ -442,7 +456,7 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
           focusId,
           mode,
           slots: slots.slice(),
-          cars: placed.map((car) => ({ id: car.id, kmh: car.state.v * KMH, rpm: car.state.rpm, gear: car.state.gear, load: car.state.load, poseRpm: car.pose.rpm, poseGear: car.pose.gear, poseV: car.pose.v, progress: car.pose.progress, lap: car.pose.lap, throttle: car.pose.throttle, brake: car.pose.brake, inPit: car.pose.inPit, bank: bankIdOf(car.spec), loaded: Boolean(bankFor(car.spec)), revLimit: car.spec.revLimit })),
+          cars: placed.map((car) => ({ id: car.id, x: car.x, y: car.y, kmh: car.state.v * KMH, rpm: car.state.rpm, gear: car.state.gear, load: car.state.load, poseRpm: car.pose.rpm, poseGear: car.pose.gear, poseV: car.pose.v, progress: car.pose.progress, lap: car.pose.lap, throttle: car.pose.throttle, brake: car.pose.brake, inPit: car.pose.inPit, bank: bankIdOf(car.spec), loaded: Boolean(bankFor(car.spec)), revLimit: car.spec.revLimit })),
         };
       }
       const focus = byId.get(focusId) || placed.find((car) => car.id !== SAFETY_CAR_ID);
@@ -460,6 +474,9 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
         heading = mix.listener === "post" && focus ? Math.atan2(focus.y - listener.y, focus.x - listener.x) : focus?.pose.heading || 0;
       }
       mixer.setListener(listener, heading, now);
+      if (process.env.NODE_ENV === "development" && typeof window !== "undefined" && window.__ocAudioDebug) {
+        window.__ocAudioDebug.ear = { x: listener.x, y: listener.y, z: listener.z, camera: useCamera ? onAir.id ?? onAir.kind : null };
+      }
 
       // Voices: the focus car and the loudest others, kept on their voice.
       slots = assignVoices(slots, selectVoices(placed, listener, focus?.id), voices.length);
@@ -681,10 +698,12 @@ export const useRaceAudio = ({ seed, year, circuitId = null, date = null, circui
     return ok;
   }, []);
 
-  // Browsers only let audio start inside a gesture: the viewer's first click or key in the
-  // live view turns the sound on (their saved mix, mute included, still applies).
+  // Browsers only let audio start once the page has had a gesture. The click that opened the session is
+  // one, so the sound is on from the start (their saved mix, mute included, still applies). A browser
+  // that wants the gesture in this view gets it with the first click or key, which resumes the context.
   useEffect(() => {
-    if (enabled || !audioSupported() || typeof window === "undefined") return undefined;
+    if (!audioSupported() || typeof window === "undefined") return undefined;
+    if (window.navigator?.userActivation?.hasBeenActive) enable();
     const onGesture = () => enable();
     const opts = { once: true, capture: true };
     window.addEventListener("pointerdown", onGesture, opts);
@@ -693,7 +712,7 @@ export const useRaceAudio = ({ seed, year, circuitId = null, date = null, circui
       window.removeEventListener("pointerdown", onGesture, opts);
       window.removeEventListener("keydown", onGesture, opts);
     };
-  }, [enabled, enable]);
+  }, [enable]);
   // Interface clicks (AUD-4): every button of the page while this view is mounted and the
   // sound is on (ui.click.selector; data-ui-sound="off" silences a container).
   useEffect(() => {

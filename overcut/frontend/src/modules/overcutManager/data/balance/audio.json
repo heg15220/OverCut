@@ -461,12 +461,12 @@
         "bed": {"gain": 0.1, "bandHz": 600, "q": 0.4, "lowpassHz": 2500, "decorrelateSec": 0.73}
       },
       "cut": {
-        "$comment": "AUD-C2 (F1M24-CHINA §2.7; RF-3D-04, RNF-07): en cada corte de cámara, y al cambiar de coche en la misma cámara (onFocusChange), los buses de motor y de ambiente bajan a gapDb en outMs, se quedan ahí gapMs (el hueco casi en silencio) y vuelven en inMs; la mezcla nueva entra al fondo del hueco. Lineal en dB, con constante de tiempo tauMs en la ganancia. No se aplica en las vistas de skipViews (el avance rápido ya es un lecho difuso; pausa y menús ya están callados). Sin este bloque, el corte es el fundido encadenado de crossfadeMs. NV, diseño propio (ejemplo del §2.7: 70/150/300/−24).",
+        "$comment": "AUD-C2 (F1M24-CHINA §2.7; RF-3D-04, RNF-07): en cada corte de cámara, y al cambiar de coche en la misma cámara (onFocusChange), los buses de motor y de ambiente bajan a gapDb en outMs, se quedan ahí gapMs (el hueco casi en silencio) y vuelven en inMs; la mezcla nueva entra al fondo del hueco. Lineal en dB, con constante de tiempo tauMs en la ganancia. No se aplica en las vistas de skipViews (el avance rápido ya es un lecho difuso; pausa y menús ya están callados). Sin este bloque, el corte es el fundido encadenado de crossfadeMs. NV, diseño propio (ejemplo del §2.7: 70/150/300/−24). 26/12/2026: era 70/150/300/−24; medido en la app a ×1, cada corte (uno cada 4-9 s) dejaba 0,3 s casi mudos (−60 dBFS) que se oían como un fallo; queda en una bajada corta y audible.",
         "status": "NV",
-        "outMs": 70,
-        "gapMs": 150,
-        "inMs": 300,
-        "gapDb": -24,
+        "outMs": 60,
+        "gapMs": 20,
+        "inMs": 160,
+        "gapDb": -5,
         "tauMs": 8,
         "onFocusChange": true,
         "skipViews": ["fastForward", "paused", "menu"]
@@ -634,6 +634,7 @@
     "gridRevs": {
       "$comment": "Vueltas en la parrilla (gridRevs, AUD-3): con snapshot.start en 'grid' los coches parados suenan al ralentí de parrilla; en 'lights', desde la luz fromLight, suben a sus vueltas de salida en riseSec y las mantienen hasta el apagado (embrague en el punto de mordida). Medido en OpenF1 car_data (fuente openf1Grid): Baréin 2023 y 2024, once salidas de siete pilotos, coches a 0 km/h antes de moverse: ralentí 3.540-4.070 rpm de media por coche, subida de ~3.600 a ~9.000 rpm en 0,8-0,9 s (muestreo ~3,7 Hz, ±0,3 s), retención 8.880-10.440 rpm (una sola subida sostenida, sin subidas sueltas), acelerador 13-37 % (holdLoad 0,25). La subida empieza 5,4-6,3 s antes de que el coche se mueva, lo que con luces cada segundo y la espera de la FIA cae en la primera luz: fromLight 1 es inferido (OpenF1 no da los instantes de las luces). Cada coche toma su ralentí y su retención dentro del rango con un flujo con semilla por coche (RF-SIM-15). Solo 2023-2025 está medido; las demás eras usan el ralentí y las vueltas de salida de su era (eras[].idleRpm, launchRpm, lo que suena hoy con el coche parado) y la subida y la carga del bloque fallback, pending hasta tener telemetría. Si el motor da rpm en la pose (race-powertrain.json), manda el motor y esto no se aplica.",
       "stationaryKmh": 1,
+      "launchHoldSec": 0.3,
       "fromLight": 1,
       "fromLightStatus": "inferred",
       "byEra": [
