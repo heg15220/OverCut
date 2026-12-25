@@ -34,6 +34,7 @@ import { createStream } from "../../../overcutTrayectoria/engine/rng";
 import { trackDataFor } from "../trackData";
 import { kerbSidesFor } from "../trackKerbs";
 import { isStreetCircuit, tauAtD } from "./trackTables";
+import { hazardSetup } from "./hazards";
 
 export const CRASH = physicsData.crash;
 const G_ACCEL = physicsData.constants.g;
@@ -42,6 +43,8 @@ const DEG = Math.PI / 180;
 /** §3.1 `motion` / `mo`. */
 export const MOTION = Object.freeze({ NORMAL: 0, SLIDE: 1, OFF: 2, STOPPED: 3, CRASHED: 4, LIMP: 5, PARKED: 6 });
 /** §3.1 `surface` / `sf`. */
+/** The motions in which a retired car is still an obstacle (hazards.js). */
+export const OBSTACLE_MOTIONS = new Set([1, 4, 5, 6]);
 export const SURFACE = Object.freeze({ TRACK: 0, KERB: 1, GRASS: 2, GRAVEL: 3, RUNOFF: 4 });
 /** §3.1 `smoke.kind` / `sk`. */
 export const SMOKE = Object.freeze({ NONE: 0, TYRE: 1, STEAM: 2, OIL: 3, FIRE: 4, DUST: 5, BRAKES: 6 });
@@ -117,6 +120,13 @@ export const runoffOf = (track, tables, m, year, data = CRASH) => {
         }
       }
     });
+  }
+  // A barrier closes in along the road, never across it in one step: a car sliding by the outside of a corner was
+  // thrown up to 22 m sideways where the wide run-off ended (Suzuka 2024). Only ever narrower than the run-off drawn.
+  const most = (R.taper * len) / m;
+  for (const width of [widthL, widthR]) {
+    for (let s = 0; s < 2 * m; s += 1) width[s % m] = Math.min(width[s % m], width[(s + m - 1) % m] + most);
+    for (let s = 2 * m - 1; s >= 0; s -= 1) width[s % m] = Math.min(width[s % m], width[(s + 1) % m] + most);
   }
   return { widthL, widthR, surfL, surfR };
 };
@@ -215,7 +225,12 @@ export const crashSetup = ({ track, tables, side, n, year, seed, data = CRASH })
     // INC-2: 1 while a racing car limps (broken suspension to the line, a puncture to the pits), for the watchers.
     limp: new Uint8Array(n),
     pullSide: new Int8Array(n),
+    // hazards.js: the car stopped or spinning on the road each car has to go round.
+    avoid: hazardSetup(n),
     bypassSide: new Int8Array(n),
+    // When it retired, and whether it had already moved that step (stepRace.js): the view's step must not add another.
+    outAt: new Float64Array(n),
+    moved: new Uint8Array(n),
     limpSince: new Float64Array(n),
     // INC-3 in the step mode (§4.4): a failure's phase - 0 none, 1 symptom (progressive: limping with smoke growing),
     // 2 stopped (retired; the smoke fades) - since when, and where on the lap a progressive one starts showing.
@@ -351,6 +366,8 @@ export const startRetired = (state, i, { crash = false, turn = 0 } = {}) => {
   const going = C.off[i] === 1;
   C.off[i] = 0;
   C.cos[i] = 1;
+  C.outAt[i] = sim.clock;
+  C.moved[i] = sim.moving ? 1 : 0;
   C.settle[i] = 0;
   if (going && C.phase[i] === PH.SLIDE) {
     C.cause[i] = CAUSE.CRASH;
@@ -580,7 +597,10 @@ const subStep = (state, i, h, push) => {
   } else if (phase === PH.WIDE_BACK) {
     const room = roomOf(C, sim, P);
     const offSide = C.y[i] > room.hi ? 1 : C.y[i] < room.lo ? -1 : 0;
-    const blocked = offSide !== 0 && !C.granted[i];
+    // It gives way at the edge, not further out: stopped beyond rejoin.edgeM it was never let back (Suzuka 2024: 40 s
+    // on the grass for a 3 s error).
+    const beyond = offSide > 0 ? C.y[i] - room.hi : offSide < 0 ? room.lo - C.y[i] : 0;
+    const blocked = offSide !== 0 && !C.granted[i] && beyond <= D.rejoin.edgeM;
     // Giving way along the edge: it lifts (wide.brakeG) so that the cars arriving go by, then comes across.
     if (blocked) {
       const speed = Math.max(0, vs - D.wide.brakeG * G_ACCEL * h);
@@ -623,7 +643,10 @@ const subStep = (state, i, h, push) => {
     C.vy[i] = -W.restitution * vy;
     C.vs[i] = vs * (1 - W.scrub * clamp(vn / Math.max(1, Math.hypot(vs, vy)), 0, 1));
     if (C.phase[i] === PH.SLIDE || C.phase[i] === PH.WIDE_OUT) C.yawRate[i] += (right ? -1 : 1) * W.yawKickDegS * DEG * severity;
-    if (C.phase[i] === PH.WIDE_OUT) C.phase[i] = PH.WIDE_BACK;
+    if (C.phase[i] === PH.WIDE_OUT) {
+      C.phase[i] = PH.WIDE_BACK;
+      C.until[i] = sim.clock;
+    }
     // One impact per hit: scraping along the barrier afterwards (the road turning into it) is not a new one until
     // wall.rehitSec have gone by or it comes in harder.
     if (vn * 3.6 >= W.severityKmh[0] && (sim.clock - C.lastHit[i] >= W.rehitSec || severity > C.lastSeverity[i] + W.rehitMargin)) {
@@ -691,10 +714,13 @@ const phaseStep = (state, i, push) => {
     }
   } else if (phase === PH.WIDE_OUT) {
     const beyond = offSide > 0 ? C.y[i] - room.hi : offSide < 0 ? room.lo - C.y[i] : 0;
-    if (beyond >= D.wide.outM || sim.clock - C.t0[i] >= D.wide.maxOutSec) C.phase[i] = PH.WIDE_BACK;
+    if (beyond >= D.wide.outM || sim.clock - C.t0[i] >= D.wide.maxOutSec) {
+      C.phase[i] = PH.WIDE_BACK;
+      C.until[i] = sim.clock;
+    }
   } else if (phase === PH.WIDE_BACK) {
     const edgeDist = offSide > 0 ? C.y[i] - room.hi : offSide < 0 ? room.lo - C.y[i] : 0;
-    if (!C.granted[i] && edgeDist <= D.rejoin.edgeM && (clearAt(state, C, i, C.P[i]) || tooLong)) C.granted[i] = 1;
+    if (!C.granted[i] && edgeDist <= D.rejoin.edgeM && (clearAt(state, C, i, C.P[i]) || tooLong || sim.clock - C.until[i] > D.wide.maxWaitSec)) C.granted[i] = 1;
     if (offSide === 0) return true;
     // PISTA-FLUIDA PF-4 ronda 3 (Albert Park 2012 pc-4: Vergne parado en la hierba en WIDE_BACK, vs = vy = 0, y la carrera
     // sin terminar): a wide moment that came to a stop off the road drives back as any stopped car (DRIVE) once the

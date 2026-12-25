@@ -74,8 +74,10 @@ export const eventBanners = ({ events = [], timeOf = (event) => event.at ?? 0, p
   // tellPass) never reached a timing point, so it earns no banner; the pass that undid it does.
   const undoneAt = new Map();
   events.forEach((event) => {
-    if (event.type !== "pass" || !event.undoes) return;
-    const key = `${event.otherId}>${event.carId}`;
+    // `pass-undone`: taken back on the road by a rival whose own pass is not settled yet.
+    const taken = event.type === "pass-undone";
+    if (!taken && (event.type !== "pass" || !event.undoes)) return;
+    const key = taken ? `${event.carId}>${event.otherId}` : `${event.otherId}>${event.carId}`;
     if (!undoneAt.has(key)) undoneAt.set(key, []);
     undoneAt.get(key).push(timeOf(event));
   });

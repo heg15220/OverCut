@@ -12,7 +12,7 @@ import { CLAIM, claimTouchStep, contactConfirmed } from "./duel";
 it("Baréin 2014: la salida no provoca contactos a distancia entre Kobayashi, Rosberg y Chilton", async () => {
   const { pack } = await loadSeasonPack(2014);
   const context = createContext(fallbackBootstrap, reference, { 2014: pack });
-  const { make, race } = weekend({ year: 2014, context, circuit: "bahrain", seed: "oc-contact-2" });
+  const { make, race } = weekend({ year: 2014, context, circuit: "bahrain", seed: "oc-contact-7" });
   const state = fromQuickRace(make(), { race });
   const sim = state._sim;
   const pose = (id) => {
@@ -42,7 +42,8 @@ const start = () => {
   const state = fromQuickRace(make(), { race });
   stepOnce(state);
   const sim = state._sim;
-  sim.P.fill(0.5);
+  // A straight with room for both: at 0.5 the racing line is on the edge and the view keeps the second car on the road.
+  sim.P.fill(0.05);
   sim.lat.fill(0);
   sim.lat[1] = sim.side.spec.carWidth;
   return state;

@@ -1044,3 +1044,20 @@ terminaron con los valores finales y no se ha comprobado en el juego). Pruebas q
 | Ubicación de datos | §6.1 tabla; esquema de `racecraft`; `runoff` fuera de la v1 |
 | Trazabilidad | Catálogo no normativo; `brakeMove` desde 2017; columna Defensa pendiente |
 | Medidas | §6 coste; §7.2 "una maniobra" por `defState`; dispersión de la cuota invertida; búfer circular; test de narración |
+
+### 10.9 Correcciones del 25/12/2026 (RF-SIM-07, RF-SIM-09, RF-SIM-10)
+
+Sustituye en lo que indica a la lista «Pendiente» de §10.8.
+
+- Coche averiado: dos coches a la par ya no se bloquean detrás (`retired.zipMps`).
+- Pase deshecho en pista antes de su línea de cronometraje: evento `pass-undone`, que retira el aviso (VIEW-09).
+- Coche de seguridad: el tren no espera a un coche que no puede alcanzarlo en el tiempo que queda (`trainGrouped`).
+- Coche parado o trompeando en la pista: es un obstáculo que se esquiva o ante el que se frena (`engine/sim/hazards.js`,
+  `crash.avoid`). En 48 carreras, los coches atravesados a la vista bajan de unos 65 a 22, casi todos en el instante del trompo.
+- Un coche que abandona ya no avanza dos pasos de golpe, la barrera no se estrecha en escalón (`runoffDefault.taper`),
+  una salida ancha a más de 2 m del borde vuelve a pista y al volver no se arrastra la trazada anterior.
+
+Pendiente: `failureTraffic` en Albert Park 2002 (0 de 6 pasan al averiado); regrabar las huellas `LIVE` de
+`raceWorker.hudPit.test.js`; aceleración lateral de `roadDuel` en el límite (13,9–14,2 frente a 14); sin resultado
+`hazards.test.js`, `raceDamage`, `defects`, `equivalence`, `orderWatch` y el resto de la batería con el código final;
+sin ver en pantalla.

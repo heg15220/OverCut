@@ -7,8 +7,8 @@ import { MOTION } from "./crash";
 let packs;
 beforeAll(async () => { packs = await packContext(); }, 30000);
 
-const traffic = (circuit = "bahrain", year = 2024) => {
-  const w = weekend({ seed: "inc3-symptom", circuit, year, teamId: year === 1988 ? "mclaren" : "ferrari",
+const traffic = (circuit = "bahrain", year = 2024, seed = "inc3-symptom") => {
+  const w = weekend({ seed, circuit, year, teamId: year === 1988 ? "mclaren" : "ferrari",
     context: year === 2002 ? packs : undefined });
   const state = fromQuickRace(w.make(), { race: w.race });
   const sim = state._sim;
@@ -27,9 +27,12 @@ const breakdown = ({ sim, car, i }) => {
   sim.crash.symptomTau[i] = sim.tau[i] + 0.00001;
 };
 
-test.each([["bahrain", 2024], ["detroit", 1988], ["albert_park", 2002], ["monaco", 2024],
-  ["baku", 2024], ["suzuka", 2024]])("%s %i clears the six following cars without overlaps or fictitious duels", (circuit, year) => {
-  const field = traffic(circuit, year);
+test.each([["bahrain", 2024, "inc3-symptom"], ["detroit", 1988, "inc3-symptom"], ["albert_park", 2002, "inc3-symptom"], ["monaco", 2024, "inc3-symptom"],
+  // Baku: the usual seed brings out the safety car on lap 1, and nobody may pass behind it. Suzuka b3: two cars arrive
+  // abreast, the one on the clear side boxing the other in (stepRace.js zipBehind).
+  ["baku", 2024, "b2"], ["suzuka", 2024, "inc3-symptom"], ["suzuka", 2024, "b3"]])("%s %i (%s) clears the six following cars without overlaps or fictitious duels", (circuit, year, seed) => {
+  const field = traffic(circuit, year, seed);
+  if (circuit === "baku") expect(field.state.safetyCar).toBeFalsy();
   const { state, sim, i, car, pack } = field;
   const start = sim.clock;
   const from = state.events.length;

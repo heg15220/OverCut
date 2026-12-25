@@ -136,7 +136,7 @@ describe("INC-2 scenario: a spin into the barrier damages the part that hits (Ba
 });
 
 describe("INC-2 races (RF-DEV-08, RF-SIM-12)", () => {
-  const SEEDS = ["inc2-a", "inc2-b", "inc2-c", "inc2-d"];
+  const SEEDS = ["inc2-a", "inc2-b", "inc2-c", "inc2-d", "inc2-e", "inc2-f"];
   const runs = SEEDS.map((seed) => {
     const w = weekend({ seed });
     const state = fromQuickRace(w.make(), { race: w.race });

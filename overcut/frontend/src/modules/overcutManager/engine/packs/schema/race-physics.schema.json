@@ -453,7 +453,7 @@
           }
         },
         "wide": {
-          "type": "object", "additionalProperties": false, "required": ["followShare", "brakeG", "minShare", "yawDeg", "outM", "maxOutSec", "backRateMs", "status", "source"],
+          "type": "object", "additionalProperties": false, "required": ["followShare", "brakeG", "minShare", "yawDeg", "outM", "maxOutSec", "backRateMs", "maxWaitSec", "status", "source"],
           "properties": {
             "$comment": {"type": "string"},
             "followShare": {"type": "number", "minimum": 0, "maximum": 1},
@@ -463,6 +463,7 @@
             "outM": {"type": "number", "minimum": 0, "maximum": 50},
             "maxOutSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 30},
             "backRateMs": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
+            "maxWaitSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 60},
             "status": {"$ref": "#/properties/crash/definitions/status"},
             "source": {"type": "string", "minLength": 1}
           }
@@ -484,10 +485,11 @@
           }
         },
         "runoffDefault": {
-          "type": "object", "additionalProperties": false, "required": ["kerbM", "entryMetres", "exitMetres", "asphaltFrom", "byKind", "inside", "straight", "street", "status", "source"],
+          "type": "object", "additionalProperties": false, "required": ["kerbM", "taper", "entryMetres", "exitMetres", "asphaltFrom", "byKind", "inside", "straight", "street", "status", "source"],
           "properties": {
             "$comment": {"type": "string"},
             "kerbM": {"type": "number", "minimum": 0, "maximum": 5},
+            "taper": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
             "entryMetres": {"type": "number", "minimum": 0, "maximum": 500},
             "exitMetres": {"type": "number", "minimum": 0, "maximum": 500},
             "asphaltFrom": {"type": "integer", "minimum": 1950, "maximum": 2100},
@@ -528,15 +530,30 @@
             "source": {"type": "string", "minLength": 1}
           }
         },
+        "avoid": {
+          "type": "object", "additionalProperties": false, "required": ["enabled", "approachM", "lookSec", "brakeMps2", "marginM", "crawlMps", "clearSec", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "enabled": {"type": "boolean"},
+            "approachM": {"type": "number", "exclusiveMinimum": 0, "maximum": 500},
+            "lookSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
+            "brakeMps2": {"type": "number", "exclusiveMinimum": 0, "maximum": 60},
+            "marginM": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
+            "crawlMps": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
+            "clearSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 120},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
         "retired": {
-          "type": "object", "additionalProperties": false, "required": ["yawRateDegS", "parkDecelG", "parkLateralMs", "parkOffEdgeM", "parkCrawlKmh", "limpShare", "limpMaxSec", "bypassApproachM", "status", "source"],
+          "type": "object", "additionalProperties": false, "required": ["yawRateDegS", "parkDecelG", "parkLateralMs", "parkOffEdgeM", "parkCrawlKmh", "limpShare", "limpMaxSec", "bypassApproachM", "zipMps", "status", "source"],
           "properties": {
             "$comment": {"type": "string"},
             "yawRateDegS": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
             "parkDecelG": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
             "parkLateralMs": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
             "limpMaxSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 90},
-            "bypassApproachM": {"type": "number", "exclusiveMinimum": 0, "maximum": 300},
+            "bypassApproachM": {"type": "number", "exclusiveMinimum": 0, "maximum": 300}, "zipMps": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
             "parkOffEdgeM": {"type": "number", "minimum": 0, "maximum": 50},
             "parkCrawlKmh": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
             "limpShare": {"type": "number", "minimum": 0, "maximum": 1},

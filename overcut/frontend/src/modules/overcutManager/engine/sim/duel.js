@@ -1040,6 +1040,30 @@ export const startPass = (state, a, b, sign, extra = {}) => {
 };
 
 /**
+ * VIEW-09 (RF-SIM-07, RNF-05): the last step before a told pass reaches its timing line, with the passed car back in
+ * front in a new fight not settled yet (Bahrain 2024 gs5-5: Norris alongside Sargeant again at T6): the timing line will
+ * not show that pass, so `pass-undone` takes it back - the view drops it (components/hudBanners.js), as with `undoes`.
+ */
+const passUndoneStep = (state) => {
+  const sim = state._sim;
+  const at = sim.passConfirmAt;
+  if (!at) return;
+  const { n, dt } = sim;
+  for (let k = 0; k < at.length; k += 1) {
+    if (!(at[k] > 0) || sim.clock + dt < at[k]) continue;
+    const due = at[k];
+    const a = Math.floor(k / n);
+    const b = k % n;
+    at[k] = 0;
+    if (due < sim.clock || !sim.active[a] || !sim.active[b] || sim.inPit[a] !== 0 || sim.inPit[b] !== 0) continue;
+    const lead = sim.P[a] - sim.P[b];
+    const closing = (sim.v[b] - sim.v[a]) / sim.tables.length;
+    if (lead - Math.max(0, closing) * dt > 0) continue;
+    pushEvent(state, sim.laps[a] + 1, { type: "pass-undone", carId: state.cars[a].id, otherId: state.cars[b].id, confirmedAt: due, t: r3(sim.clock) });
+  }
+};
+
+/**
  * SIM-C3 (F1M24-CHINA §2.2 VIEW-09, §3.1 «0 pases invertidos tras confirmedAt»; RF-SIM-07, RNF-05), every step after the
  * passes are settled: a pass fought for (startPass with `duel`, and a straight pass carried on into the braking zone) is
  * told once the attacker is clear of the car it passed (traffic.minGapMetres ahead, as settleDuels calls it made) or,
@@ -1070,6 +1094,7 @@ export const passTellStep = (state) => {
     }
     tellPass(state, a, b, event);
   }
+  passUndoneStep(state);
 };
 
 /**
@@ -1253,7 +1278,7 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
     return false;
   };
   if (ahead < 0 || gapSec > d.triggerSec * triggerFactorOf(state.cars[i])) return no("trigger");
-  if (sim.crash?.pullSide?.[i] || sim.crash?.pullSide?.[ahead] || sim.crash?.bypassSide?.[i]) return no("aheadBusy");
+  if (sim.crash?.pullSide?.[i] || sim.crash?.pullSide?.[ahead] || sim.crash?.bypassSide?.[i] || sim.crash?.avoid?.of[i] >= 0) return no("aheadBusy");
   // SIM-8: the cool-down is per pair (a touch still stops the attacker for a while, contact below).
   // OVERTAKE-AI §3.1 A2 on the road: a dive keeps the pair's cool-down too (SIM-8, duelGeometry.test.js): it waits,
   // and the log says so (`cooldown`).

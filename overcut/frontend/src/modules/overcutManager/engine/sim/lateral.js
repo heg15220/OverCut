@@ -40,6 +40,7 @@ import physicsData from "../../data/balance/race-physics.json";
 import { lineAt, lineStation, positionAt, roadRoomAt, trackDataFor } from "../trackData";
 import { kerbReachOf, kerbSidesFor } from "../trackKerbs";
 import { carFor, muAt } from "./physics";
+import { hazardTarget } from "./hazards";
 
 export const LATERAL = physicsData.lateral;
 
@@ -690,6 +691,18 @@ const nextTurnSign = (sim, tau) => {
  */
 export const towTargetOf = (side, latAhead, attackMetres, separation) => side * Math.max(attackMetres, side * latAhead + separation);
 
+/** Car `i` starts afresh on the road: no lane, line or manoeuvre kept from before (the pit lane, a trip off the road). */
+export const forgetLane = (G, i) => {
+  if (!G.smooth) return;
+  G.smooth.carry[i] = G.smooth.release[i] = 0;
+  G.smooth.tOut[i] = G.smooth.tRaw[i] = G.smooth.tRoad[i] = NaN;
+  if (G.smooth.natural) {
+    G.smooth.lineOut[i] = G.smooth.natural.raw[i] = G.smooth.natural.want[i] = NaN;
+    G.smooth.natural.keeping[i] = 0;
+    G.smooth.natural.frame[i] = 1;
+  }
+};
+
 /** Each car's target across the road and its lateral state (`roles` are duel.js ROLE.NONE). */
 const targets = (sim, roleNone, mistake, yieldShare) => {
   const G = sim.side;
@@ -700,6 +713,7 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
     const d = sim.P[i];
     const pull = sim.crash?.pullSide;
     const bypass = sim.crash?.bypassSide?.[i];
+    const avoid = sim.crash?.avoid && sim.crash.avoid.of[i] >= 0 ? sim.crash.avoid : null;
     let target;
     if (G.exitAt[i] >= 0 && (sim.P[i] - G.exitAt[i]) * len > G.data.pitExit.holdMetres) G.exitAt[i] = -1;
     if (sim.incident[i] && sim.wideSign[i]) {
@@ -723,6 +737,10 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       // PF-1: following the racing line through the last corners and drifting over after the last apex (pitDriftOf).
       target = pitTargetAt(G, d);
       sim.latState[i] = LANE.PIT;
+    } else if (avoid && !(pull && pull[i])) {
+      // RF-SIM-09: round a car stopped or spinning on the road (hazards.js), whatever it was doing.
+      target = hazardTarget(avoid, i);
+      sim.latState[i] = LANE.YIELD;
     } else if (pull && pull[i]) {
       target = roomAt(G, d, pull[i]);
       sim.latState[i] = LANE.YIELD;
@@ -768,13 +786,7 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
     const pit = sim.latState[i] === LANE.PIT || sim.latState[i] === LANE.PIT_EXIT;
     if (G.smooth && pit) {
       // The service lane has its own frame. Never carry a pre-stop manoeuvre into the merge.
-      G.smooth.carry[i] = G.smooth.release[i] = 0;
-      G.smooth.tOut[i] = G.smooth.tRaw[i] = G.smooth.tRoad[i] = NaN;
-      if (G.smooth.natural) {
-        G.smooth.lineOut[i] = G.smooth.natural.raw[i] = G.smooth.natural.want[i] = NaN;
-        G.smooth.natural.keeping[i] = 0;
-        G.smooth.natural.frame[i] = 1;
-      }
+      forgetLane(G, i);
     }
     G.target[i] = G.smooth && !pit ? (G.smooth.natural ? naturalTarget : smoothTarget)(G, sim, i, target) : clampFor(G, sim, i, d, target);
   }
@@ -1012,7 +1024,9 @@ const naturalTarget = (G, sim, i, target) => {
   const line = lineOffsetAt(N.base, sim.P[i]);
   const was = Number.isFinite(S.lineOut[i]) ? S.lineOut[i] : line;
   S.lineOut[i] = line;
-  if (lane !== LANE.RACING && !inFight(sim, i)) {
+  // A stricken car, or one going round it, moves over whatever fight it was in: holding its lane left two abreast stuck.
+  const stricken = Boolean(sim.crash && (sim.crash.pullSide[i] || sim.crash.bypassSide[i] || sim.crash.avoid?.of[i] >= 0));
+  if (stricken || (lane !== LANE.RACING && !inFight(sim, i))) {
     // Out of its hands (an error, a blue flag, a stricken car): as decided; it merges back from there afterwards.
     S.carry[i] = 0;
     N.keeping[i] = 0;
@@ -1267,6 +1281,7 @@ const steer = (sim, i, dt) => {
     const lane = sim.latState[i];
     const straight = sim.spPhase && sim.spPhase[i] !== 0;
     const lim = straight ? null : lane === LANE.RACING ? (N.u[i] < 1 ? N.back : null) : lane === LANE.CUTBACK ? N.cutback : maneuverOf(sim, i) === (G.maneuver && G.maneuver.cover) ? N.cover : inFight(sim, i) ? N.pullOut : null;
+    if (sim.crash?.avoid.of[i] >= 0) maxRate = Math.max(maxRate, N.cover.maxRate);
     if (lim) {
       const grip = G.maneuver ? G.maneuver.gripBin[Math.min(G.maneuver.M - 1, (frac(sim.tau[i]) * G.maneuver.M) | 0)] : Infinity;
       const braking = Number.isFinite(N.vWas[i]) && (N.vWas[i] - v) / dt > N.brakingMps2;

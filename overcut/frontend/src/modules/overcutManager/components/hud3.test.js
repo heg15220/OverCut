@@ -76,6 +76,16 @@ describe("HUD-3 · event banners (event-banners)", () => {
     expect(eventBanners({ events: late, positions, isUser }).map((banner) => banner.carId)).toEqual(["a", "b"]);
   });
 
+  it("a pass taken back on the road before its timing line (`pass-undone`) earns no banner; a later one does (VIEW-09)", () => {
+    const events = [
+      { type: "pass", carId: "a", otherId: "b", lap: 4, at: 300, confirmedAt: 324 },
+      { type: "pass-undone", carId: "a", otherId: "b", lap: 4, at: 323.75, confirmedAt: 324 },
+    ];
+    expect(eventBanners({ events, positions, isUser })).toEqual([]);
+    const again = [...events, { type: "pass", carId: "a", otherId: "b", lap: 5, at: 380, confirmedAt: 390 }];
+    expect(eventBanners({ events: again, positions, isUser }).map((banner) => banner.at)).toEqual([390]);
+  });
+
   it("scope: passes at the back only when one of your cars is in them; race control for everybody", () => {
     const events = [
       { type: "pass", carId: "d", otherId: "c", lap: 5, at: 10 },

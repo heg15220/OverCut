@@ -75,7 +75,7 @@ import { byYear, raceBalance } from "../rules";
 import { calibrationFor, damageOf, RELIABILITY } from "../incidents";
 import { circuitFor } from "../venue";
 import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, confirmContact, contactClaim, contactConfirmed, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, insideOverlapStep, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
-import { LANE, alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, naturalSetup, smoothSetup, stepLateral } from "./lateral";
+import { forgetLane, LANE, alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, naturalSetup, smoothSetup, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
@@ -97,6 +97,7 @@ import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitC
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
 import { RACE_DAMAGE, anyDamage, extraLossOf, floorStateOf, freshParts, touchWheelOf, wallDamage, wallHitOf, wingStateOf } from "./raceDamage";
 import { CAUSE, carImpact, contactSpins, contactVictim, cosmeticStep, crashOn, crashSetup, crashStep, crashView, failurePhase, kickOf, lineAt as crashLineAt, lossStep, rejoinCar, startRetired, startSpin, startWide } from "./crash";
+import { hazardBlocks, hazardReach, hazardStep } from "./hazards";
 
 export const SIM_BALANCE = balanceData;
 
@@ -1431,6 +1432,22 @@ const failureTraffic = (state) => {
   }
 };
 
+/** Is car `i`, beside `a` and on the clear side, what keeps `a` boxed in behind the stricken car both have to pass? */
+const zipBehind = (sim, i, a, gapM) => {
+  const C = sim.crash;
+  // The same behind a car stopped on the road (hazards.js).
+  if (C?.avoid.of[a] >= 0 && C.avoid.of[a] === C.avoid.of[i]) {
+    const H = C.avoid;
+    return gapM < sim.balance.traffic.minGapMetres && Math.abs(sim.lat[a] - sim.lat[i]) >= sim.side.spec.carWidth &&
+      hazardBlocks(H, a, sim.lat[a]) && !hazardBlocks(H, i, sim.lat[i]) && H.side[a] === H.side[i];
+  }
+  const side = C?.bypassSide[i];
+  if (!side || C.bypassSide[a] !== side || gapM >= sim.balance.traffic.minGapMetres || (sim.lat[a] - sim.lat[i]) * side < sim.side.spec.carWidth) return false;
+  let x = sim.ahead[a];
+  while (x >= 0 && x !== a && x !== i && C.bypassSide[x] === side) x = sim.ahead[x];
+  return x >= 0 && Boolean(C.pullSide[x]) && Math.abs(sim.lat[a] - sim.lat[x]) < sim.side.spec.separation - 1e-9;
+};
+
 // Reserve the same clear side for approaching traffic. Otherwise a second
 // attacker can box in the first follower and pin the whole train to the edge.
 const routeAroundFailures = (sim) => {
@@ -1874,6 +1891,29 @@ const advance = (state, i) => {
     !sim.crash.pullSide[i] && !sim.inPit[a] && !sim.pitCall[a] &&
     Math.abs(sim.lat[i] - sim.lat[a]) >= sim.side.spec.separation - 1e-9;
 
+  // Two abreast behind a stricken car (RF-SIM-09; Suzuka 2024): the one on the clear side has the other, a nose ahead,
+  // boxed in behind it and may not go by without a duel - neither ever got past. It drops back to minGapMetres; the other slots in
+  // ahead of it and both go by in order.
+  if (a >= 0 && zipBehind(sim, i, a, gapM)) {
+    const most = sim.P0[i] + Math.max(0, sim.P[a] - sim.P0[a] - (sim.crash.data.retired.zipMps * dt) / tables.length);
+    if (P1 > most) {
+      P1 = most;
+      tau1 = Math.max(tau0, tauAtD(tables, P1 - laps));
+      sim.lapFlags[i] |= 8;
+      sim.heldBy[i] = HELD_BY.MIN_GAP;
+    }
+  }
+
+  // Nor through one stopped or spinning on the road (RF-SIM-09, hazards.js).
+  if (sim.crash && sim.crash.avoid.of[i] >= 0 && sim.inPit[i] === 0) {
+    const most = sim.P0[i] + hazardReach(sim, i) / tables.length;
+    if (P1 > most) {
+      P1 = most;
+      tau1 = Math.max(tau0, tauAtD(tables, P1 - laps));
+      sim.lapFlags[i] |= 8;
+    }
+  }
+
   // Nobody drives through the car in front (unless passing it or lapping it).
   if (a >= 0 && sim.inPit[i] === 0) {
     const exempt =
@@ -2093,6 +2133,8 @@ const advanceCrash = (state, i, rate) => {
   lossStep(C, i, dt, tau1 - tau0, rate, false);
   if (back) {
     rejoinCar(state, i);
+    // The racing line has moved under it since it left: carried from there, it jumped up to 5 m sideways.
+    forgetLane(sim.side, i);
     // Rejoin before this step’s separation pass. buildRing left the car out while off track.
     sim.ring[sim.ringSize++] = i;
   }
@@ -3525,6 +3567,7 @@ export const stepOnce = (state) => {
   buildRing(sim);
   const first = measureGaps(sim);
   routeAroundFailures(sim);
+  hazardStep(sim);
   neutralLeader(state);
   // RF-SIM-10. Preserve velocities before the following and spacing solvers
   // slow or separate the pair. P0 and side.prev hold the matching positions.
@@ -3547,6 +3590,7 @@ export const stepOnce = (state) => {
   if (sim.ovt && sim.ovt.towPullOut) towPullOutStep(state, towOpsFor(state));
   // OVERTAKE-AI §3.1 A2 on the road (08/12/2026): a nose at the rear wheel with the inside dives (or says why not).
   if (sim.ovt && sim.ovt.attackPlanner) diveStep(state, diveOpsFor(state));
+  sim.moving = true;
   // Front to back around the loop, starting behind the biggest gap, so each car sees
   // the car ahead where it already is this step.
   for (let k = 0; k < sim.ringSize; k += 1) {
@@ -3582,8 +3626,14 @@ export const stepOnce = (state) => {
     for (let i = 0; i < sim.n; i += 1) {
       if (sim.active[i] && C.off[i] && C.t0[i] < sim.clock && sim.inPit[i] === 0) advance(state, i);
     }
-    for (let i = 0; i < sim.n; i += 1) if (C.cos[i]) cosmeticStep(state, i, pushEvent);
+    // A car retired at a checkpoint had moved already: a second step here made it jump up to 50 m.
+    for (let i = 0; i < sim.n; i += 1) {
+      if (!C.cos[i]) continue;
+      if (C.moved[i]) C.moved[i] = 0;
+      else cosmeticStep(state, i, pushEvent);
+    }
   }
+  sim.moving = false;
   // SIM-C3 (PIT-C2 handover, AUD-C7): the end of the painted exit line for the cars just out of the lane.
   const exitWatch = sim.lane.exitShare0;
   for (let i = 0; i < sim.n; i += 1) if (Number.isFinite(exitWatch[i]) && sim.lane.exitT0[i] < sim.clock) exitLineStep(state, i);

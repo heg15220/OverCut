@@ -835,14 +835,18 @@ export const scLimit = (sim, i, P1) => {
 };
 
 /** Is the field in line behind the safety car, every car within trainMaxLengths car lengths of the one ahead? */
-export const trainGrouped = (state) => {
+export const trainGrouped = (state, waitSec = Infinity) => {
   const sim = state._sim;
   const N = sim.neutral;
+  // RF-SIM-10: a car so far back that at the catch-up pace it cannot reach the train in the `waitSec` left (nearly a
+  // lap down after a long stop) is not waited for: the whole field used to sit out maxWaitSec for it, in vain.
+  const lap = state.race.baseLap;
+  const closing = sim.tables.length * (1 / (lap * catchUpLapFactorOf(sim.rules.year ?? state.year)) - 1 / (lap * SC_BALANCE.lapFactor));
   const most = (SC_BALANCE.sc.trainMaxLengths + 1) * sim.side.spec.carLength;
   for (let i = 0; i < sim.n; i += 1) {
     if (!sim.active[i] || sim.inPit[i] !== 0 || state.cars[i].status !== "running" || N.unlap[i] === 1) continue;
     const gap = i === N.leader ? gapToSc(sim, N, i) : sim.ahead[i] >= 0 ? frac(sim.P[sim.ahead[i]] - sim.P[i]) * sim.tables.length : 0;
-    if (gap > most) return false;
+    if (gap > most && !(i !== N.leader && closing > 0 && gap / closing > waitSec)) return false;
   }
   return true;
 };
@@ -894,7 +898,7 @@ export const neutralAfter = (state, push) => {
       lightsOff(state, N, push, { grouped, forced: forced && !grouped, wetStart: true, release });
     }
   } else if (N.phase === SC_PHASE.TRAIN) {
-    const grouped = trainGrouped(state);
+    const grouped = trainGrouped(state, Math.max(0, N.cleanupUntil - sim.clock) + SC_BALANCE.sc.maxWaitSec - Math.max(0, sim.clock - N.cleanupUntil));
     if (grouped) N.groupedOnce = true;
     const due = sim.clock >= N.cleanupUntil;
     const forced = due && sim.clock - N.cleanupUntil > SC_BALANCE.sc.maxWaitSec;

@@ -62,6 +62,9 @@ export const watchPasses = ({ seed, year = 2024, teamId = "ferrari", circuit = "
         // no longer this check's.
         for (let k = pending.length - 1; k >= 0; k -= 1) if (pending[k].a === id.get(event.otherId) && pending[k].b === id.get(event.carId)) pending.splice(k, 1);
       }
+      if (event.type === "pass-undone") {
+        for (let k = pending.length - 1; k >= 0; k -= 1) if (pending[k].a === id.get(event.carId) && pending[k].b === id.get(event.otherId)) pending.splice(k, 1);
+      }
       if (event.type === "pass" && !event.switchback && Number.isFinite(event.confirmedAt)) pending.push({ a: id.get(event.carId), b: id.get(event.otherId), at: event.confirmedAt, straight: Boolean(event.straight) });
     }
     for (let k = pending.length - 1; k >= 0; k -= 1) {

@@ -701,7 +701,7 @@
       "source": "V: trompo de OCO, Baréin 104:29 (repetición 104:38-104:47): ≈ 180° en 0,8-1,0 s (≈ 200°/s), ≈ 360° en total, humo ≈ 2 s, parado ≈ 1 s, ≈ 5 s hasta volver (INCIDENTS §1). stopKmh de diseño, NV."
     },
     "wide": {
-      "$comment": "Salida ancha (mistake kind wide): el coche gira solo followShare de lo que gira la carretera (subviraje) mientras frena a brakeG·g hasta minShare de su velocidad, con un giro yawDeg hacia dentro; recorre la escapatoria hasta outM más allá del borde (o maxOutSec) y vuelve hacia la pista a backRateMs de lado, cediendo a quien llegue (rejoin.gapSec) a lo largo del borde.",
+      "$comment": "Salida ancha (mistake kind wide): el coche gira solo followShare de lo que gira la carretera (subviraje) mientras frena a brakeG·g hasta minShare de su velocidad, con un giro yawDeg hacia dentro; recorre la escapatoria hasta outM más allá del borde (o maxOutSec) y vuelve hacia la pista a backRateMs de lado, cediendo a quien llegue (rejoin.gapSec) a lo largo del borde, como mucho maxWaitSec.",
       "followShare": 0.85,
       "brakeG": 0.6,
       "minShare": 0.7,
@@ -709,6 +709,7 @@
       "outM": 3,
       "maxOutSec": 2,
       "backRateMs": 4,
+      "maxWaitSec": 6,
       "status": "pending",
       "source": "NV: diseño propio; la salida ancha del juego de referencia (Baréin, China) vuelve en 2-4 s sin trompo."
     },
@@ -726,8 +727,9 @@
       "source": "V: cruza el piano despacio (≈ 2 s) y acelera (Baréin 104:44-104:47). gapSec y los topes de diseño, NV."
     },
     "runoffDefault": {
-      "$comment": "Escapatoria por defecto mientras no haya un fichero por circuito (data/circuits/<splineId>/runoff.json, trabajo futuro con tools/assets/runoff.mjs): ancho del borde pintado a la barrera (widthM) y superficie, por tipo de curva (trackTables: hairpin/slow/medium/fast por la velocidad de la traza en el vértice) en el exterior, desde entryMetres antes de la curva hasta exitMetres después; el interior de las curvas (inside) y las rectas (straight). En un circuito urbano (duel.tactics.classes.streetRefs) todo es street. Antes de asphaltFrom las escapatorias de asfalto son grava. kerbM: piano junto al borde donde trackKerbs lo tiene.",
+      "$comment": "Escapatoria por defecto mientras no haya un fichero por circuito (data/circuits/<splineId>/runoff.json, trabajo futuro con tools/assets/runoff.mjs): ancho del borde pintado a la barrera (widthM) y superficie, por tipo de curva (trackTables: hairpin/slow/medium/fast por la velocidad de la traza en el vértice) en el exterior, desde entryMetres antes de la curva hasta exitMetres después; el interior de las curvas (inside) y las rectas (straight). En un circuito urbano (duel.tactics.classes.streetRefs) todo es street. Antes de asphaltFrom las escapatorias de asfalto son grava. kerbM: piano junto al borde donde trackKerbs lo tiene. taper: metros que la barrera puede cerrarse por metro de pista (sin escalones, NV).",
       "kerbM": 1.2,
+      "taper": 0.5,
       "entryMetres": 60,
       "exitMetres": 120,
       "asphaltFrom": 2000,
@@ -766,13 +768,26 @@
       "status": "pending",
       "source": "V: toque GAS-Sauber, Baréin 91:50 (rueda con rueda, trompo del Sauber de ≈ 360° en 0,8-1 s); toque por detrás en China 39:50 (alerón y restos). Reparto de diseño, NV."
     },
+    "avoid": {
+      "$comment": "RF-SIM-09 (engine/sim/hazards.js). Un coche parado o trompeando en la pista es un obstáculo: quien llega a approachM (o a lookSec a su velocidad) elige el lado libre más cercano, se aparta y frena como mucho a brakeMps2 mientras lo tenga delante, hasta quedar a marginM a crawlMps. Un retirado deja de serlo a los clearSec, cuando la vista lo retira (view-look.json fx.retired.blockedSec).",
+      "enabled": true,
+      "approachM": 100,
+      "lookSec": 2.5,
+      "brakeMps2": 45,
+      "marginM": 9,
+      "crawlMps": 4,
+      "clearSec": 8,
+      "status": "pending",
+      "source": "NV: valores de diseño; frenada máxima de un F1 unos 5 g."
+    },
     "retired": {
-      "$comment": "RF-SIM-09. Una avería progresiva limita la marcha a limpMaxSec desde el primer síntoma. El grupo que llega a bypassApproachM reserva un paso por el lado libre. Tras el abandono, el coche conserva el lado elegido y frena a parkDecelG hasta estacionar donde permita la barrera. Los accidentes conservan el deslizamiento hasta detenerse.",
+      "$comment": "RF-SIM-09. Una avería progresiva limita la marcha a limpMaxSec desde el primer síntoma. El grupo que llega a bypassApproachM reserva un paso por el lado libre; de dos coches a la par, el que tapa el paso al otro se descuelga a zipMps m/s y salen en fila (NV). Tras el abandono, el coche conserva el lado elegido y frena a parkDecelG hasta estacionar donde permita la barrera. Los accidentes conservan el deslizamiento hasta detenerse.",
       "yawRateDegS": 240,
       "parkDecelG": 0.55,
       "parkLateralMs": 3.5,
       "limpMaxSec": 10,
       "bypassApproachM": 85,
+      "zipMps": 3,
       "parkOffEdgeM": 4,
       "parkCrawlKmh": 15,
       "limpShare": 0.3,
