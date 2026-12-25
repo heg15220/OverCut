@@ -68,28 +68,31 @@ test("a late inside overlap can become one real pass without a contact or premat
 }, 60000);
 
 test("an unscripted grid can both complete and defend a late inside move", () => {
-  const w = weekend({ year: 2013, context, circuit: "shanghai", seed: "inside-1" });
-  const state = fromQuickRace(w.make(), { race: w.race });
-  const sim = state._sim;
-  const open = new Set();
   let defended = 0;
   let passed = 0;
-  while (!state.finished && sim.leaderLap <= 1 && sim.clock < 240) {
-    const first = state.events.length;
-    const from = state.duels.length;
-    stepOnce(state);
-    for (const row of state.duels.slice(from)) {
-      const key = [row.attacker, row.defender, row.corner].join("/");
-      if (row.decided === "turn-in") open.add(key);
-      if (row.sbs && row.outcome === "defended" && open.delete(key)) defended++;
-    }
-    for (const event of state.events.slice(first)) {
-      const key = [event.carId, event.otherId, event.corner].join("/");
-      if (event.type !== "pass" || !open.delete(key)) continue;
-      const a = state.cars.findIndex(car => car.id === event.carId);
-      const b = state.cars.findIndex(car => car.id === event.otherId);
-      expect(sim.P[a]).toBeGreaterThan(sim.P[b]);
-      passed++;
+  // Several opening laps: one grid alone has one to five such moves, and may win or lose them all.
+  for (const seed of ["inside-1", "inside-2", "inside-3", "inside-4", "inside-5"]) {
+    const w = weekend({ year: 2013, context, circuit: "shanghai", seed });
+    const state = fromQuickRace(w.make(), { race: w.race });
+    const sim = state._sim;
+    const open = new Set();
+    while (!state.finished && sim.leaderLap <= 1 && sim.clock < 240) {
+      const first = state.events.length;
+      const from = state.duels.length;
+      stepOnce(state);
+      for (const row of state.duels.slice(from)) {
+        const key = [row.attacker, row.defender, row.corner].join("/");
+        if (row.decided === "turn-in") open.add(key);
+        if (row.sbs && row.outcome === "defended" && open.delete(key)) defended++;
+      }
+      for (const event of state.events.slice(first)) {
+        const key = [event.carId, event.otherId, event.corner].join("/");
+        if (event.type !== "pass" || !open.delete(key)) continue;
+        const a = state.cars.findIndex(car => car.id === event.carId);
+        const b = state.cars.findIndex(car => car.id === event.otherId);
+        expect(sim.P[a]).toBeGreaterThan(sim.P[b]);
+        passed++;
+      }
     }
   }
   expect(defended).toBeGreaterThan(0);

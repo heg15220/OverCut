@@ -12,20 +12,24 @@
  *   alongside      two cars side by side (within a length along, a width apart): seconds, share of steps one of them
  *                  was held, and reversals per second of their relative speed (beyond relMps each way) - one surging,
  *                  then the other, the "tirones" of a parallel.
+ *   hardPerMin     steps whose path in the world bends more than hardMps2 beyond the racing line's own at that place, and
+ *   snapsPerMin    those bends changing sign by more than snapMps2 (§5.4.4): what the eye sees as sliding and weaving.
+ *                  Free of any lane reference: only the drawn path and the racing line's; above pathMinMps.
  * Steps under a safety car or a red flag, and before the leader's lap `fromLap`, are left out. Reads only; no draw.
  */
 
-import { lineStation, trackDataFor } from "../trackData";
-import { inFight } from "./lateral";
+import { lineStation, positionAt } from "../trackData";
+import { inFight, smoothedLine } from "./lateral";
 
 const frac = (x) => x - Math.floor(x);
 
-const DEFAULTS = { fromLap: 2, zigSec: 1.5, hysteresis: 0.25, flipMetres: 0.5, flipSec: 1, relMps: 0.5 };
+const DEFAULTS = { fromLap: 2, zigSec: 1.5, hysteresis: 0.25, flipMetres: 0.5, flipSec: 1, relMps: 0.5, hardMps2: 8, snapMps2: 10, pathMinMps: 25 };
 
 export const fightMetricsSetup = (sim, options = {}) => {
   const n = sim.n;
   const o = { ...DEFAULTS, ...options };
-  const line = trackDataFor(sim.side.track).line;
+  // §5.4.4: against the smoothed line: the measured centreline wobbles, and a car driving straight on counted as weaving.
+  const line = smoothedLine(sim.side.track);
   return {
     o,
     line,
@@ -49,6 +53,11 @@ export const fightMetricsSetup = (sim, options = {}) => {
     tDir: new Int8Array(n),
     tAt: new Float64Array(n).fill(-1e9),
     relSign: new Int8Array(n * n),
+    pathSec: 0,
+    hard: 0,
+    snaps: 0,
+    path: Array.from({ length: n }, () => []),
+    bend: new Float64Array(n).fill(NaN),
   };
 };
 
@@ -90,12 +99,37 @@ const turn = (r, i, ext, dir, at, clock, h) => {
   return -1;
 };
 
+/** Sideways acceleration (m/s²) of a path through the points a, b, c at speed v. */
+const bendOf = (a, b, c, v, dt) => {
+  const d = Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(b.y - a.y, b.x - a.x);
+  return (Math.atan2(Math.sin(d), Math.cos(d)) * v) / dt;
+};
+
+/** The world path of car i this step against the racing line's (hardPerMin, snapsPerMin). */
+const pathStep = (sim, M, i, fight) => {
+  const { o } = M;
+  const q = M.path[i];
+  q.push([positionAt(M.track, sim.P[i], sim.lat[i]), positionAt(M.track, sim.P[i], 0)]);
+  if (q.length > 3) q.shift();
+  if (q.length < 3 || !fight || sim.v[i] <= o.pathMinMps) {
+    M.bend[i] = NaN;
+    return;
+  }
+  const side = (k) => bendOf(q[0][k], q[1][k], q[2][k], sim.v[i], sim.dt);
+  const bend = side(0) - side(1);
+  M.pathSec += sim.dt;
+  if (Math.abs(bend) > o.hardMps2) M.hard += 1;
+  if (M.bend[i] * bend < 0 && Math.abs(bend - M.bend[i]) > o.snapMps2) M.snaps += 1;
+  M.bend[i] = bend;
+};
+
 export const fightMetricsStep = (state, M) => {
   const sim = state._sim;
   const { o } = M;
   const dt = sim.dt;
   if (state.safetyCar || sim.red || sim.leaderLap < o.fromLap) {
     M.prevLat.fill(NaN);
+    M.path.forEach((q) => { q.length = 0; });
     return;
   }
   const L = sim.side.spec.carLength;
@@ -106,10 +140,12 @@ export const fightMetricsStep = (state, M) => {
       M.prevLat[i] = NaN;
       M.ext[i] = NaN;
       M.tExt[i] = NaN;
+      M.path[i].length = 0;
       continue;
     }
     const lat = sim.lat[i];
     const fight = inFight(sim, i);
+    pathStep(sim, M, i, fight);
     if (fight && Number.isFinite(M.prevLat[i])) {
       M.fightSec += dt;
       const v = (lat - M.prevLat[i]) / dt;
@@ -159,6 +195,8 @@ export const fightMetricsSummary = (M) => {
     zigzagsPerMin: perMin(M.zig),
     turnsPerMin: perMin(M.turns),
     targetFlipsPerMin: perMin(M.flips),
+    hardPerMin: M.pathSec > 0 ? (M.hard / M.pathSec) * 60 : 0,
+    snapsPerMin: M.pathSec > 0 ? (M.snaps / M.pathSec) * 60 : 0,
     alongsideSec: M.alongSec,
     alongsideHeldShare: M.alongSteps ? M.alongHeld / M.alongSteps : 0,
     alongsideReversalsPerSec: M.alongSec > 0 ? M.relRev / M.alongSec : 0,

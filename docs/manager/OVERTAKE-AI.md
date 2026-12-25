@@ -394,6 +394,24 @@ paralelo, entonces permítelo SIEMPRE que haya al menos 1 rueda dentro de la pis
 - **Vista**: `components/raceClock.js easedLateral` interpola el lateral entre instantáneas con una cúbica monótona
   (tangentes de Fritsch-Carlson) en vez de una recta: sin quiebro cada 0,25 s y sin pasarse de los dos valores.
 
+### 5.4.4 Trazadas naturales en la pelea (bandera `naturalLines`, petición del usuario del 25/12/2026)
+
+*En ataque y defensa los coches se deslizan por la pista y van de un lado a otro.* RF-SIM-07, RF-3D-03, RF-SIM-15, RNF-05,
+RNF-07. Datos en `race-physics.json lateral.natural` (NV); necesita `smoothLateral`. Código en `lateral.js naturalTarget`:
+
+- **Un carril por recta**: la decisión pone al coche en un sitio de la carretera y ahí se queda. Un movimiento hacia el
+  otro lado espera `holdSec`; otro del mismo tipo a menos de `sameMoveMetres` no es un movimiento nuevo. Al volver de la
+  estela no se sale otra vez hasta `attack.tow.againSec`.
+- **Marco sin ondulación**: el carril se mide contra la trazada suavizada (`laneSmoothM`), no contra el eje central
+  medido, que ondula (Monza, Spa, Suzuka) y hacía zigzaguear a un coche que iba recto.
+- **Curvas**: sin nadie a menos de `besideLengths` a su lado ni rival comprometido, el coche se junta con la trazada hasta
+  el vértice y no estrena carril dentro de la curva. Con un rival al lado mantiene su sitio, como en §5.6.
+- **Final de la pelea**: vuelve a la trazada en `mergeSec`, no de golpe en la frenada.
+- **Topes**: `maxSlip` metros de lado por metro recorrido, `maxJerk` y límites por maniobra (`pullOut`, `cover`, `cutback`,
+  `back`); en frenada fuerte, `brakingShare`. Las rectas con DRS (SIM-C2) conservan los suyos.
+- **Banco**: `fightMetrics.js` mide el camino en el mundo (`hardPerMin`, `snapsPerMin`) con topes en `natural.limits`
+  (`lateral.natural.test.js`), y los zigzags de §5.4.3 ahora contra la trazada suavizada.
+
 ### 5.5 Resolución en dos etapas
 
 1. **Probabilidad base** (como hoy): `p = clamp(chance · stepScale · f_cover · f_tactic, 0, d.max)`.
@@ -962,6 +980,35 @@ Pendiente:
 - Suite completa no ejecutada (el usuario la dispensó el 08/12/2026); pasados raceGolden, tactics.*, lateral.smooth,
   stepRace, duelGeometry, orderWatch, skills, esquemas y las huellas re-grabadas de HP-0.
 - Resto de OVT-3 (amago, cruce, presión, mojado, energía, radio).
+
+### 10.8 Trazadas naturales (25/12/2026)
+
+Camino en el mundo, por minuto de pelea, 10 vueltas y una semilla por circuito, antes → después:
+
+| Carrera | Pasos con > 8 m/s² de lado de más | Volantazos |
+|---|---|---|
+| Baréin 2024 | 56,2 → 15,4 | 22,5 → 10,4 |
+| Primera de 2012 | 71,8 → 18,2 | 24,1 → 7,9 |
+| Primera de 1988 | 35,5 → 10,6 | 18,8 → 7,3 |
+| Monza 2008 | 44,2 → 18,4 | 26,7 → 10,0 |
+| Suzuka 2018 | 64,4 → 24,7 | 31,6 → 8,8 |
+| Spa 2005 | 64,5 → 22,5 | 20,5 → 6,0 |
+
+Las peleas se conservan (6 carreras de 25 vueltas): Baréin 2024, 359 s a la par por carrera (291), 37,0 pases (35,7) y 4,7
+defensas al vértice (5,5); Shanghái 2012, 758 s (782), 23,3 (24,8) y 5,0 (4,3).
+
+Cambios en pruebas: `trackLimits.test.js` mira el borde en la estación real del coche (las muestras no están
+equiespaciadas) y `insideOverlap.test.js` junta cinco salidas en vez de una.
+
+Pendiente (el usuario dio por suficientes las pruebas el 25/12/2026; la equivalencia 4.2, `lateral.test.js` y otras no
+terminaron con los valores finales y no se ha comprobado en el juego). Pruebas que pasaban antes y ahora fallan:
+- `failureTraffic`: en Suzuka 2024 dos coches se solapan al rodear a un averiado; en Bakú 2024 no pasa ninguno de los seis
+  (con los valores anteriores era un coche de seguridad en esa semilla; sin confirmar con los finales).
+- `orderWatch` (VIEW-09): 2 pases narrados con el atacante detrás en 32 carreras (-10,4 m y -0,1 m).
+- `safetyCar`: en un caso el tren no llega agrupado a IN_THIS_LAP.
+- Por poco: `roadDuel` accel95 14,18 (< 14) y `lateral.smooth` Baréin, objetivos deshechos 1,59/min (≤ 1,5).
+- `defects` (WP11): la muestra ya no trae ninguna bandera roja.
+- `raceWorker.hudPit`: tres huellas del estado por grabar de nuevo (el movimiento cambia a propósito).
 
 ## 11. Respuesta a las revisiones (05/12)
 

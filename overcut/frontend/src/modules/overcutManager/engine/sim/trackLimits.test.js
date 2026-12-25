@@ -8,7 +8,7 @@
 
 import physicsData from "../../data/balance/race-physics.json";
 import { kerbReachOf, kerbSidesFor, maxKerbReach, KERB_FILES } from "../trackKerbs";
-import { lineAt, trackDataFor } from "../trackData";
+import { lineAt, lineStation, trackDataFor } from "../trackData";
 import { fromQuickRace, stepOnce } from "./index";
 import { MOTION } from "./crash";
 import { weekend, packContext } from "./simTestKit";
@@ -93,13 +93,17 @@ describe("OVERTAKE-AI §5.4.2: kerbs in a fight, one wheel on the track (RF-SIM-
             offMotions.add(sim.crash.motion[i]);
             continue;
           }
-          const k = Math.min(G.m - 1, ((sim.P[i] - Math.floor(sim.P[i])) * G.m) | 0);
+          // The track at the car itself: its station by distance (the samples are not evenly spaced), between two samples.
+          const x = lineStation(G.track, sim.P[i], G.m);
+          const k = Math.floor(x) % G.m;
+          const at = (values) => values[k] + (values[(k + 1) % G.m] - values[k]) * (x - Math.floor(x));
           const l = sim.lat[i];
-          if (l > G.hi[k] + 1e-6 || l < G.lo[k] - 1e-6) beyond += 1;
-          const right = td.line[k] + l - half + tyre - td.wr[k];
-          const left = -(td.line[k] + l) - half + tyre - td.wl[k];
+          const [hi, lo] = [at(G.hi), at(G.lo)];
+          if (l > hi + 1e-6 || l < lo - 1e-6) beyond += 1;
+          const right = at(td.line) + l - half + tyre - at(td.wr);
+          const left = -(at(td.line) + l) - half + tyre - at(td.wl);
           // Off the track only past both the painted edge and the old room (a cell where the old margin was already wider).
-          if ((right > 1e-6 && l > G.hi[k] + 1e-6) || (left > 1e-6 && l < G.lo[k] - 1e-6)) wheelOut += 1;
+          if ((right > 1e-6 && l > hi + 1e-6) || (left > 1e-6 && l < lo - 1e-6)) wheelOut += 1;
         }
       }
     }

@@ -154,6 +154,7 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     // Where each car was at the last defenceStep (it runs before the cars move, when tau0 is still tau).
     coverSeenTau: new Float64Array(n).fill(-1),
     // A1 (§3.1): the side a follower has pulled out of the tow to on a straight (0 in line).
+    towAgainAt: new Float64Array(n),
     towSide: new Int8Array(n),
     brakeMove: new Uint8Array(n),
     weave: new Uint8Array(n),
@@ -629,6 +630,8 @@ export const towPullOutStep = (state, ops, spec = tacticsSpec()) => {
       if (!ok || d > C.dropLengths * L) {
         tac.towSide[i] = 0;
         if (tac.tacSide[i] !== 0 && sim.duelRole[i] === 0) tac.tacSide[i] = 0;
+        // §5.4.4: tucked in again, it does not pull out once more within C.againSec (no weaving behind the same car).
+        tac.towAgainAt[i] = sim.clock + (C.againSec || 0);
       }
       continue;
     }
@@ -657,6 +660,7 @@ export const towPullOutStep = (state, ops, spec = tacticsSpec()) => {
     // the tow is the follower's only way alongside.
     if (z < 0 || (attacks[z].drs >= 0 && sim.drsOpen[i] - 1 === attacks[z].drs)) continue;
     if ((best * len) / Math.max(10, sim.v[i]) < C.minSec) continue;
+    if (ops.natural && sim.clock < tac.towAgainAt[i]) continue;
     const inside = attacks[z].sign || 1;
     const room = (s) => s * ops.roomAt(sim.P[i], s) - (s * sim.lat[a] + sim.side.spec.separation);
     const side = room(inside) >= 0 ? inside : room(-inside) >= 0 ? -inside : 0;

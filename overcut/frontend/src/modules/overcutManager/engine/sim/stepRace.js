@@ -75,7 +75,7 @@ import { byYear, raceBalance } from "../rules";
 import { calibrationFor, damageOf, RELIABILITY } from "../incidents";
 import { circuitFor } from "../venue";
 import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, confirmContact, contactClaim, contactConfirmed, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, insideOverlapStep, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
-import { LANE, alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, smoothSetup, stepLateral } from "./lateral";
+import { LANE, alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, naturalSetup, smoothSetup, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
@@ -647,6 +647,8 @@ const ovtSetup = (state, sim, track) => {
     attackPlanner: featureOn("attackPlanner") && featureOn("twoStage"),
     // OVERTAKE-AI §5.4.3 (08/12/2026): smooth, committed lateral movement in a fight.
     smoothLateral: featureOn("smoothLateral"),
+    // OVERTAKE-AI §5.4.4 (25/12/2026): lane changes and lines through the corners as a driver draws them.
+    naturalLines: featureOn("naturalLines") && featureOn("smoothLateral"),
     // OVERTAKE-AI §5.6 (08/12/2026): the braking of a pair side by side (late anchor, squeeze, the outside's go for the next inside).
     sbsBraking: featureOn("sbsBraking") && featureOn("sideBySide"),
   };
@@ -661,6 +663,7 @@ const ovtSetup = (state, sim, track) => {
   }
   if (flags.maneuverLateral) sim.side.maneuver = maneuverSetup(sim.side, sim.tables, year, track.ref || null, sim.n);
   if (flags.smoothLateral) sim.side.smooth = smoothSetup(sim.side, track, sim.n);
+  if (flags.naturalLines) sim.side.smooth.natural = naturalSetup(sim.side, track, sim.tables, sim.n);
   // The wake by side needs its widths even when only the physical wake is on.
   if (flags.physicalWake) {
     if (!sim.wakeSide) sim.wakeSide = { halfWidth: W.halfWidth, fade: W.fade, norm: 1 };
@@ -3493,6 +3496,7 @@ const towOpsFor = (state) => {
   TOW_OPS.mayAttack = (i) => mayAttack(state, i);
   TOW_OPS.fullAt = (i) => sim.fullBin[cellOf(i)] === 1;
   TOW_OPS.cornerAt = (i) => inCorner(sim.tables, frac(sim.P[i]));
+  TOW_OPS.natural = Boolean(sim.ovt && sim.ovt.naturalLines);
   TOW_OPS.roomAt = (P, s) => fightRoomAt(sim.side, P, s);
   TOW_OPS.dAt = (tau) => dAt(sim.tables, tau);
   return TOW_OPS;

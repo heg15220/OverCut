@@ -770,8 +770,13 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       // The service lane has its own frame. Never carry a pre-stop manoeuvre into the merge.
       G.smooth.carry[i] = G.smooth.release[i] = 0;
       G.smooth.tOut[i] = G.smooth.tRaw[i] = G.smooth.tRoad[i] = NaN;
+      if (G.smooth.natural) {
+        G.smooth.lineOut[i] = G.smooth.natural.raw[i] = G.smooth.natural.want[i] = NaN;
+        G.smooth.natural.keeping[i] = 0;
+        G.smooth.natural.frame[i] = 1;
+      }
     }
-    G.target[i] = G.smooth && !pit ? smoothTarget(G, sim, i, target) : clampFor(G, sim, i, d, target);
+    G.target[i] = G.smooth && !pit ? (G.smooth.natural ? naturalTarget : smoothTarget)(G, sim, i, target) : clampFor(G, sim, i, d, target);
   }
 };
 
@@ -849,7 +854,243 @@ export const smoothSetup = (G, track, n, data = LATERAL) => {
     carry: new Float64Array(n),
     tHoldAt: new Float64Array(n).fill(-Infinity),
     tLane: new Int8Array(n).fill(-1),
+    natural: null,
   };
+};
+
+/** §5.4.4: the racing line's offset from the centreline without its fast changes (circular Gaussian of `sigma` metres). */
+export const smoothedLine = (track, sigma = LATERAL.natural.laneSmoothM) => {
+  const { line } = trackDataFor(track);
+  const m = line.length;
+  const spacing = track.length / m;
+  const out = new Float64Array(m);
+  const half = Math.min((m - 1) >> 1, Math.ceil((3 * sigma) / spacing));
+  for (let k = 0; k < m; k += 1) {
+    let sum = 0;
+    let weight = 0;
+    for (let q = -half; q <= half; q += 1) {
+      const w = Math.exp(-0.5 * ((q * spacing) / sigma) ** 2);
+      sum += w * line[(k + q + m) % m];
+      weight += w;
+    }
+    out[k] = sum / weight;
+  }
+  return out;
+};
+
+/**
+ * OVERTAKE-AI §5.4.4 (petición del usuario del 25/12/2026; RF-SIM-07, RF-3D-03, RNF-07; flag naturalLines): the drawing of
+ * a move as a driver makes it (race-physics.json lateral.natural). Per sample, `merge` is how far a car with nobody
+ * beside it has come back to the racing line because of the corner there: 0 on a straight, rising from
+ * merge.beforeTurnM before the turn-in to 1 at the apex - every line through a corner meets there - and 1 to its
+ * exit. Corners taken above merge.flatShare of the top speed are no corners for this. Built once per race (RNF-01).
+ */
+export const naturalSetup = (G, track, tables, n, data = LATERAL) => {
+  const cfg = data.natural;
+  const { m } = G;
+  const len = track.length;
+  const merge = new Float64Array(m);
+  let top = 0;
+  for (let j = 0; tables.vRef && j < tables.M; j += 1) top = Math.max(top, tables.vRef[j]);
+  (track.corners || []).forEach((corner) => {
+    if (!Number.isFinite(corner.apex)) return;
+    const tau = tables.apexTau.get(corner.number);
+    const v = top > 0 && tau !== undefined ? tables.vRef[Math.min(tables.M - 1, (frac(tau) * tables.M) | 0)] : 0;
+    if (v > top * cfg.merge.flatShare) return;
+    const rise = Math.max(cfg.merge.minMetres, frac(corner.apex - corner.from) * len + cfg.merge.beforeTurnM);
+    const out = frac(corner.to - corner.apex) * len;
+    for (let k = 0; k < m; k += 1) {
+      const d = track.distShare?.[k] ?? k / m;
+      const past = frac(d - corner.apex) * len;
+      const before = frac(corner.apex - d) * len;
+      const u = past <= out ? 1 : before < rise ? 1 - before / rise : 0;
+      merge[k] = Math.max(merge[k], u * u * (3 - 2 * u));
+    }
+  });
+  // The lanes are held against the racing line without its sweeps (a circular Gaussian of `laneSmoothM`), not against
+  // the measured centreline: that one wobbles by a metre in places (Monza, Spa, Suzuka) and a car holding its lane from
+  // it weaved. What the racing line keeps of that wobble, taken out, is left out of the lane too.
+  const lane = smoothedLine(track, cfg.laneSmoothM);
+  const spacing = len / m;
+  // The room for a lane held from here on: the narrowest of a fight's over the next lookaheadMetres, in the lane's frame.
+  const laneLo = new Float64Array(m);
+  const laneHi = new Float64Array(m);
+  const ahead = Math.max(1, Math.ceil(data.smooth.lookaheadMetres / spacing));
+  for (let k = 0; k < m; k += 1) {
+    let lo = -Infinity;
+    let hi = Infinity;
+    for (let q = 0; q <= ahead; q += 1) {
+      const at = (k + q) % m;
+      lo = Math.max(lo, G.loK[at] + lane[at]);
+      hi = Math.min(hi, G.hiK[at] + lane[at]);
+    }
+    laneLo[k] = lo > hi ? (lo + hi) / 2 : lo;
+    laneHi[k] = lo > hi ? (lo + hi) / 2 : hi;
+  }
+  const none = () => new Float64Array(n).fill(NaN);
+  return {
+    ...cfg,
+    mergeAt: merge,
+    laneLo,
+    laneHi,
+    cap: new Float64Array(n).fill(data.maxRate),
+    base: { track, line: lane },
+    // The place across the road (from the centreline) the car holds, how far it has merged from it to the racing line
+    // (`u`, linear) and the share of the line's own sweep it is carried by (`frame`).
+    hold: none(),
+    u: new Float64Array(n).fill(1),
+    frame: new Float64Array(n).fill(1),
+    want: none(),
+    raw: none(),
+    lane: new Int8Array(n).fill(-1),
+    keeping: new Uint8Array(n).fill(1),
+    movedAt: new Float64Array(n).fill(-Infinity),
+    side: new Int8Array(n),
+    share: new Float64Array(n).fill(1),
+    freshAt: none(),
+    vWas: none(),
+  };
+};
+
+/** §5.4.4: the kinds of lane - attacking, defending, side by side. Within one, a fight is one move. */
+const LANE_KIND = new Uint8Array(LANE_NAMES.length);
+[LANE.ATTACK_IN, LANE.ATTACK_OUT, LANE.FEINT].forEach((lane) => { LANE_KIND[lane] = 1; });
+[LANE.DEFEND, LANE.COVER].forEach((lane) => { LANE_KIND[lane] = 2; });
+[LANE.ALONGSIDE, LANE.SIDE_BY_SIDE].forEach((lane) => { LANE_KIND[lane] = 3; });
+LANE_KIND[LANE.CUTBACK] = 4;
+
+/** §5.4.4: an attacker still too far behind its rival to need a lane of its own (duel.js ROLE 1 passing, 3 held). */
+const outOfReach = (sim, i) => {
+  const N = sim.side.smooth.natural;
+  const o = sim.duelOther[i];
+  const role = sim.duelRole[i];
+  if (o < 0 || (role !== 1 && role !== 3)) return false;
+  const behind = (sim.P[o] - sim.P[i] - Math.round(sim.P[o] - sim.P[i])) * sim.tables.length;
+  return behind > (role === 1 ? N.reachLengths : N.lookLengths) * sim.side.spec.carLength;
+};
+
+/** §5.4.4: is a car beside `i`, or its rival close enough in a corner still being fought for? It then keeps its lane. */
+const besideOf = (sim, i) => {
+  const G = sim.side;
+  const reach = G.smooth.natural.besideLengths * G.spec.carLength;
+  for (const j of [sim.ahead[i], sim.behind[i]]) {
+    if (j >= 0 && j !== i && sim.active[j] && sim.inPit[j] === 0 && Math.abs(sim.P[i] - sim.P[j] - Math.round(sim.P[i] - sim.P[j])) * sim.tables.length < reach && Math.abs(sim.lat[i] - sim.lat[j]) >= G.spec.carWidth * 0.5) return true;
+  }
+  return false;
+};
+
+const engaged = (sim, i) => {
+  const G = sim.side;
+  const N = G.smooth.natural;
+  const len = sim.tables.length;
+  const L = G.spec.carLength;
+  const along = (j) => Math.abs(sim.P[i] - sim.P[j] - Math.round(sim.P[i] - sim.P[j])) * len;
+  const { tac } = sim;
+  if (tac && tac.sbsSqTarget && Number.isFinite(tac.sbsSqTarget[i])) return true;
+  const o = sim.duelOther[i];
+  if (o >= 0 && along(o) < (sim.duelRole[i] === 1 ? N.passLengths : N.engageLengths) * L) {
+    // duel.js ROLE: 1 passing, 2 yielding, 5 side by side; or a claim whose apex has not been judged yet.
+    const role = sim.duelRole[i];
+    if (role === 1 || role === 2 || role === 5) return true;
+    if (tac && tac.ckStage && ((tac.ckStage[i] === 1 && tac.ckOther[i] === o) || (tac.ckStage[o] === 1 && tac.ckOther[o] === i))) return true;
+  }
+  return besideOf(sim, i);
+};
+
+/**
+ * OVERTAKE-AI §5.4.4: the target of car `i` as a driver would drive it. One move at a time: a decision puts the car on a
+ * lane of the road and it stays there along the straight; a change of mind back the other way waits `holdSec`. With
+ * nobody beside it, it never follows a corner on that lane: from the turn-in its line closes on the racing line and
+ * meets it at the apex (`mergeAt`), and no new lane is taken until the corner is behind. When the fight is over it
+ * glides back over `mergeSec`. The racing line's own sweep is carried by the same share, eased over `frameSec`, so
+ * leaving or joining the line never kinks the path.
+ */
+const naturalTarget = (G, sim, i, target) => {
+  const S = G.smooth;
+  const N = S.natural;
+  const lane = sim.latState[i];
+  const line = lineOffsetAt(N.base, sim.P[i]);
+  const was = Number.isFinite(S.lineOut[i]) ? S.lineOut[i] : line;
+  S.lineOut[i] = line;
+  if (lane !== LANE.RACING && !inFight(sim, i)) {
+    // Out of its hands (an error, a blue flag, a stricken car): as decided; it merges back from there afterwards.
+    S.carry[i] = 0;
+    N.keeping[i] = 0;
+    N.frame[i] = 1;
+    N.lane[i] = lane;
+    N.raw[i] = NaN;
+    N.want[i] = NaN;
+    return clampFor(G, sim, i, sim.P[i], target);
+  }
+  const here = was + sim.lat[i];
+  const x = lineStation(S.track, sim.P[i], G.m);
+  const k = Math.floor(x) % G.m;
+  const corner = N.mergeAt[k] + (N.mergeAt[(k + 1) % G.m] - N.mergeAt[k]) * (x - Math.floor(x));
+  const close = engaged(sim, i);
+  const beside = besideOf(sim, i);
+  const keep = lane === LANE.RACING || Math.abs(target) < S.deadbandMetres || (!beside && (outOfReach(sim, i) ||
+    // Held off, and already on the brakes: too late to show its nose.
+    (sim.duelRole[i] === 3 && N.keeping[i] && (N.vWas[i] - sim.v[i]) / sim.dt > N.brakingMps2)));
+  if (keep) {
+    if (!N.keeping[i]) {
+      N.hold[i] = here;
+      N.u[i] = Math.abs(sim.lat[i]) < S.deadbandMetres ? 1 : 0;
+    }
+    N.keeping[i] = 1;
+    N.raw[i] = NaN;
+    if (!beside) N.u[i] = Math.min(1, N.u[i] + sim.dt / N.mergeSec);
+  } else {
+    // Already off the line for this fight: the same kind of move, or a car now beside it, asks for no new lane.
+    const kind = LANE_KIND[lane];
+    const squeeze = Boolean(sim.tac && sim.tac.sbsSqTarget && Number.isFinite(sim.tac.sbsSqTarget[i]));
+    const settled = !squeeze && Math.abs(target - N.raw[i]) < N.sameMoveMetres && (kind === LANE_KIND[N.lane[i]] || kind === 3);
+    const fresh = N.keeping[i] ? !(beside && !squeeze && kind === 3) : squeeze ? !(Math.abs(target - N.raw[i]) < S.deadbandMetres) : !settled;
+    if (N.keeping[i] && !fresh) {
+      N.hold[i] = here;
+      N.u[i] = 0;
+      N.raw[i] = target;
+      N.keeping[i] = 0;
+      N.lane[i] = lane;
+    }
+    const road = line + target;
+    const side = Math.sign(road - here);
+    const back = side !== 0 && side === -N.side[i] && sim.clock - N.movedAt[i] < N.holdSec;
+    // Nobody beside and in a corner: the lane waits for the next straight. A swerve back waits too, unless it is a pass.
+    if (fresh && !(!close && corner > 0) && !(back && !close)) {
+      const same = !N.keeping[i] && Math.abs(road - N.hold[i]) < S.deadbandMetres;
+      N.hold[i] = same ? N.hold[i] : road;
+      N.u[i] = 0;
+      N.freshAt[i] = sim.clock;
+      N.raw[i] = target;
+      N.keeping[i] = 0;
+      N.lane[i] = lane;
+      if (side !== 0 && Math.abs(road - here) > S.deadbandMetres) {
+        N.movedAt[i] = sim.clock;
+        N.side[i] = side;
+      }
+    }
+  }
+  let share = Math.max(N.u[i] * N.u[i] * (3 - 2 * N.u[i]), close ? 0 : corner);
+  // A rival coming beside half way back to the line: it holds the place it has reached, not the lane it had left.
+  if (N.u[i] > 0 || !(share < N.share[i])) N.share[i] = share;
+  else {
+    if (N.freshAt[i] !== sim.clock) N.hold[i] = here;
+    share = 0;
+    N.share[i] = 0;
+  }
+  if (share > 0.999) N.u[i] = 1;
+  const ease = sim.dt / Math.max(sim.dt, N.frameSec);
+  N.frame[i] += Math.max(-ease, Math.min(ease, share - N.frame[i]));
+  S.carry[i] = (1 - N.frame[i]) * (was - line);
+  // The lane held is inside the narrowest road ahead.
+  const next = (k + 1) % G.m;
+  const lo = N.laneLo[k] + (N.laneLo[next] - N.laneLo[k]) * (x - Math.floor(x));
+  const hi = N.laneHi[k] + (N.laneHi[next] - N.laneHi[k]) * (x - Math.floor(x));
+  let hold = Number.isFinite(N.hold[i]) ? N.hold[i] : line;
+  hold = hold < lo ? lo : hold > hi ? hi : hold;
+  const out = clampFor(G, sim, i, sim.P[i], (hold - line) * (1 - share));
+  N.want[i] = out;
+  return out;
 };
 
 /**
@@ -998,6 +1239,8 @@ const maneuverOf = (sim, i) => {
   }
 };
 
+const lost = (diff, v) => v !== 0 && (Math.abs(diff) < 1e-6 || Math.sign(v) !== Math.sign(diff));
+
 /** Rate- and acceleration-limited move toward the target (SIM-FISICA §3.1 `nV`). */
 const steer = (sim, i, dt) => {
   const G = sim.side;
@@ -1017,6 +1260,22 @@ const steer = (sim, i, dt) => {
     }
     G.maneuver.rate[i] = maxRate;
   }
+  // §5.4.4: a driver's lane change, not a side step - within the slip a car shows at its speed, gentler while braking.
+  const N = G.smooth && G.smooth.natural;
+  if (N) {
+    const v = sim.v[i];
+    const lane = sim.latState[i];
+    const straight = sim.spPhase && sim.spPhase[i] !== 0;
+    const lim = straight ? null : lane === LANE.RACING ? (N.u[i] < 1 ? N.back : null) : lane === LANE.CUTBACK ? N.cutback : maneuverOf(sim, i) === (G.maneuver && G.maneuver.cover) ? N.cover : inFight(sim, i) ? N.pullOut : null;
+    if (lim) {
+      const grip = G.maneuver ? G.maneuver.gripBin[Math.min(G.maneuver.M - 1, (frac(sim.tau[i]) * G.maneuver.M) | 0)] : Infinity;
+      const braking = Number.isFinite(N.vWas[i]) && (N.vWas[i] - v) / dt > N.brakingMps2;
+      maxAccel = Math.max(N.minAccel, Math.min(lim.maxAccel, grip)) * (braking ? N.brakingShare : 1);
+      maxRate = Math.min(lim.maxRate, Math.max(N.minRate, N.maxSlip * v));
+    }
+    N.cap[i] = maxRate;
+    N.vWas[i] = v;
+  }
   // HUD-PIT HP-4 capa 2: a car making for the pit side measures its lateral from the racing line, which moves under it
   // (into the last corner it sweeps across the road): the room's edge moving with it is the line's movement, not the
   // car's - the car is carried by it and steers the rest at its own lateral speed.
@@ -1031,7 +1290,10 @@ const steer = (sim, i, dt) => {
   const S = G.smooth && !boxing ? G.smooth : null;
   // Start the next rate-limited step at the target actually available after all neighbours.
   // Otherwise the old, blocked target springs back the instant a rival moves out of range.
-  if (S && inFight(sim, i)) S.tOut[i] = G.target[i] + S.lineOut[i];
+  if (S && inFight(sim, i)) {
+    S.tOut[i] = G.target[i] + S.lineOut[i];
+    if (N && N.u[i] === 0 && Math.abs(G.target[i] - N.want[i]) > 1e-6) N.hold[i] = S.tOut[i];
+  }
   const brakeA = S ? maxAccel * S.brakeShare : maxAccel;
   // Reserve the distance consumed while braking over this finite step.
   // The continuous sqrt(2as) alone overshoots near the target and the
@@ -1045,9 +1307,15 @@ const steer = (sim, i, dt) => {
   const dv = want - G.nV[i];
   const step = maxAccel * dt;
   let dvStep = dv > step ? step : dv < -step ? -step : dv;
-  if (S) {
+  // §5.4.4: drifting away from where it wants to be (pushed by the edge or a rival), it is caught at once.
+  const caught = N && lost(diff, G.nV[i]);
+  if (caught) {
+    const grab = G.data.tactics.cover.maxAccel * dt;
+    dvStep = dv > grab ? grab : dv < -grab ? -grab : dv;
+    if (S) S.aL[i] = dvStep / dt;
+  } else if (S) {
     const aPrev = S.aL[i];
-    const jStep = S.maxJerk * dt;
+    const jStep = (N ? N.maxJerk : S.maxJerk) * dt;
     const a = dvStep / dt;
     const aj = a > aPrev + jStep ? aPrev + jStep : a < aPrev - jStep ? aPrev - jStep : a;
     // Never past the speed wanted (the jerk limit only softens how it is reached).
@@ -1338,6 +1606,11 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
   for (let k = 0; k < size; k += 1) {
     const i = G.order[k];
     G.nV[i] = (lat[i] - prev[i] - G.carryUsed[i]) / dt;
+    // §5.4.4: what the edge of the road or a rival moved it by is no steering speed of its own to carry on with.
+    if (smooth && smooth.natural && sim.latState[i] !== LANE.PIT) {
+      const cap = smooth.natural.cap[i];
+      G.nV[i] = G.nV[i] > cap ? cap : G.nV[i] < -cap ? -cap : G.nV[i];
+    }
     // §5.4.3: the acceleration the car really had this step (pushed, held or clamped), within the manoeuvres' limit.
     if (smooth) {
       const a = (G.nV[i] - smooth.vOld[i]) / dt;
