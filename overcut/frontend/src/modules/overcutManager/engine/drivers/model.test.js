@@ -42,7 +42,7 @@ describe("driver-model.json (RNF-07)", () => {
 describe("the model in every pack (RF-STF-03)", () => {
   test("every driver who started has a record; the media is centred on the season", () => {
     Object.values(packs).forEach((pack) => {
-      expect(pack.packVersion).toBe("2.3.0");
+      expect(pack.packVersion).toBe("2.3.1");
       expect(pack.ratings.modelMethod).toBe("v2-team-mate-results-record");
       const rated = pack.ratings.drivers.filter((rating) => rating.starts > 0);
       rated.forEach((rating) => {
@@ -50,8 +50,9 @@ describe("the model in every pack (RF-STF-03)", () => {
         expect(rating.model.tier).toBe(tierOf(rating.model.media));
       });
       // The season's field (weighted by starts) averages the scale's centre and zero extraction.
+      // 3 points: with carDiscount 0.6 a season of evenly matched cars (2009, +2.8) discounts less car to everyone.
       const regular = rated.filter((rating) => rating.model.starts >= 5);
-      expect(Math.abs(mean(regular.map((rating) => rating.model.media)) - BALANCE.media.centre)).toBeLessThan(2.5);
+      expect(Math.abs(mean(regular.map((rating) => rating.model.media)) - BALANCE.media.centre)).toBeLessThan(3);
       expect(Math.abs(mean(regular.map((rating) => rating.model.extractionPct)))).toBeLessThan(0.25);
     });
   });

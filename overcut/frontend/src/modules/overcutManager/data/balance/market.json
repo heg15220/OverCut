@@ -45,7 +45,7 @@
     "$comment": "Modo libre, piloto rival al que se le acaba el contrato: se queda con probabilidad base + tierSlope × (deseabilidad − 0,5) + mateEdge si batió a su compañero (− mateEdge si no), recortada a [min, max]. Con contrato en vigor siempre se queda (los contratos se respetan). base, tierSlope y mateEdge se calibran en marketAI.test.js contra real.stayByTier, real.beatMateStay y real.lostMateStay (contando también a los que tienen contrato).",
     "base": 0.54,
     "tierSlope": 0.3,
-    "mateEdge": 0.07,
+    "mateEdge": 0.08,
     "min": 0.05,
     "max": 0.95
   },

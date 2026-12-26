@@ -79,7 +79,7 @@ Derivados de la clasificación real, nunca puestos a mano:
   `teammateIndex = clamp(75 − 20 × gap, 40, 99)`. Es **relativo al compañero**: para comparar pilotos de equipos
   distintos hay que combinarlo con el `paceIndex` del equipo (fase 3).
 
-## Modelo de pilotos `v2-team-mate-results-record` (DRV-ML, packs 2.3.0; RF-STF-02, RF-STF-03, RF-SIM-02)
+## Modelo de pilotos `v2-team-mate-results-record` (DRV-ML, packs 2.3.1; RF-STF-02, RF-STF-03, RF-SIM-02)
 
 `ratings.drivers[].model` (null si no tomó la salida) lo escribe el generador con
 `overcut/src/main/resources/scripts/driver_model.py`, entrenado sobre f1db con los coeficientes de

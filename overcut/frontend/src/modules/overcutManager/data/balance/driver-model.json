@@ -29,12 +29,12 @@
     "minStarts": 5
   },
   "results": {
-    "$comment": "RF-STF-03: qué entra en la media además de los duelos con el compañero. Season: raíz de los puntos por salida en una sola escala (points, para comparar eras; priorStarts salidas vacías encogen las muestras cortas) menos carDiscount de lo que puntúa en su era un coche de esa fuerza; pesa del todo desde fullStarts salidas. Record: log(1 + gain·Σ decay^años·(títulos + (victorias, podios y poles) / carreras del año)) en los últimos years años; el campeón de la temporada en curso no cuenta hasta que acaba. Los pesos son una decisión de diseño (la media debe reconocer a los grandes nombres de cada año), no salen del entrenamiento: con ellos el campeón real está entre los tres primeros de la media en 49 de 51 temporadas.",
+    "$comment": "RF-STF-03: qué entra en la media además de los duelos con el compañero. Season: raíz de los puntos por salida en una sola escala (points, para comparar eras; priorStarts salidas vacías encogen las muestras cortas) menos carDiscount de lo que puntúa en su era un coche de esa fuerza; pesa del todo desde fullStarts salidas. Record: log(1 + gain·Σ decay^años·(títulos + (victorias, podios y poles) / carreras del año)) en los últimos years años; el campeón de la temporada en curso no cuenta hasta que acaba. Los pesos son una decisión de diseño (la media debe reconocer a los grandes nombres de cada año), no salen del entrenamiento: con ellos el campeón real está entre los tres primeros de la media en 48 de 51 temporadas.",
     "weights": {"teammate": 1, "season": 1, "record": 0.6},
     "points": [25, 18, 15, 12, 10, 8, 6, 4, 2, 1],
     "priorStarts": 2,
     "fullStarts": 6,
-    "carDiscount": 0.3,
+    "carDiscount": 0.6,
     "unknownCarStrength": 0.3,
     "record": {"titles": 1, "wins": 1, "podiums": 0.35, "poles": 0.25, "decay": 0.8, "years": 12, "gain": 3}
   },

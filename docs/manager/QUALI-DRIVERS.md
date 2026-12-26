@@ -248,6 +248,14 @@ campeón real fuera de los tres mejores en 14 de 51 temporadas según los datos)
 Campeón real entre los tres mejores en 49 de 51 temporadas (fuera: Vettel 2010, 4.º; Antonelli 2026, 5.º). Los resultados
 entran en la media, así que esa cifra comprueba la coherencia, no predice nada.
 
+**Descuento del coche (26/12/2026, packs 2.3.1).** `results.carDiscount` pasa de 0,3 a 0,6: la media reconocía poco lo que un
+piloto sacaba de un coche flojo. Alonso 2023 (Aston Martin, fuerza 0,29) sube de 81,7 a 84,5 y pasa del 3.º al 2.º; ningún
+piloto se mueve más de 2,9 puntos y la masa salarial queda igual (−0,1 %). A cambio, el campeón real está entre los tres mejores
+en 48 de 51 temporadas (fuera: Hamilton 2008, 4.º; Vettel 2010, 5.º; Antonelli 2026, 5.º). Con un descuento de 1 serían ocho
+o más las temporadas fuera. Los guardados conservan las medias con las que se crearon. El mercado se
+recalibra contra f1db con `market.json retention.mateEdge` 0,07 → 0,08, y la referencia de carreras rápidas se regenera. Efecto
+secundario: 2009, con los coches muy igualados, queda con su parrilla 2,8 puntos por encima del centro de la escala (antes 1,4).
+
 **Lluvia (RF-SIM-11).** El agua encogía también la ventaja del piloto (0,6 en mixto y 0,4 en mojado): Senna 1993 sacaba a su
 compañero 6,9 puntos de ritmo en seco y 4,5 en mojado. Ahora iguala los coches pero no a los pilotos: la parte del piloto
 vale 1,35 veces la de seco, igual en mixto que en mojado (`driver-model.json engine.wetDriver`, NV; `drivers/model.js`,

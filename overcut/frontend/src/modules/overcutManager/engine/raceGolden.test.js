@@ -11,6 +11,7 @@
  *
  * Regenerated on purpose (WRITE_GOLDEN=1) when the quick mode's model changes, never to make a
  * refactor pass. 2026-12-24 · RF-SIM-03/13. Replan stints for traffic, forecast, wear and SC track position.
+ * 2026-12-26 · RF-STF-03. Packs 2.3.1: driver-model.json results.carDiscount 0.3 to 0.6 moves the driver ratings.
  * Earlier updates follow.
  * 2026-11-23: physical pit lane loss, stops by stages, pole from refLaps (SIM-FISICA
  * WP6/WP7/WP10), and the WP11 strategy (stops from the real ones, SC closing at racing pace). 2026-11-23 again:

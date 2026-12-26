@@ -57,7 +57,7 @@ SEASONS_DIR = os.path.join(REPO, "overcut", "frontend", "src", "modules", "overc
 CURATED_DIR = os.path.join(SEASONS_DIR, "curated")
 
 SCHEMA_VERSION = 2
-PACK_VERSION = "2.3.0"
+PACK_VERSION = "2.3.1"
 F1DB_VERSION = "v2026.20.0"
 RATINGS_METHOD = "v1-qualifying-gap"
 # RF-STF-02 / RF-STF-03: the twelve driver attributes (driver_attributes.py, data/balance/driver-attributes.json).
