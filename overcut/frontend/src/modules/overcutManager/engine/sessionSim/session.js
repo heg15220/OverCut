@@ -1072,6 +1072,44 @@ const shiftLapAt = (state, record, at, delta) => {
   }
 };
 
+/** The rest of a lap `added` seconds later after a lift: its end, pit entry, sectors and yellow. */
+const shiftForLift = (state, record, { at, dur }, added) => {
+  gpsEpoch += 1;
+  const middle = lapShareAt(record, at + dur / 2);
+  record.end += added;
+  if (record.in && record.pit) record.pit.entryAt += added;
+  if (Number.isFinite(record.flying)) record.flying += added;
+  if (Array.isArray(record.sectors)) {
+    const [a, b] = state.sectorShares;
+    const sector = middle < a ? 0 : middle < b ? 1 : 2;
+    record.sectors = record.sectors.map((time, index) => (index === sector ? time + added : time));
+  }
+  const own = record.yellow;
+  if (own && !own.waved && !own.dropped && own.at > at) {
+    const duration = own.until - own.at;
+    own.at = lapTimeAtShare(record, own.share);
+    own.until = own.at + duration;
+  }
+};
+
+/**
+ * RF-WKD-02, RF-SIM-01. A hold that starts with another one becomes part of it: the losses add up over a longer cut
+ * whose recovery stays within impeded.accelMps2 (heldShapeOf). False, and nothing changes, when it does not fit.
+ */
+const mergeHold = (state, record, twin, loss) => {
+  const rest = record.lifts.filter((lift) => lift !== twin);
+  const alone = { ...record, lifts: rest, end: record.end - twin.loss };
+  const total = twin.loss + loss;
+  const held = heldShapeOf(state, alone, twin.at, twin.dur, total, twin.ramp);
+  const trackEnd = record.in && record.pit ? record.pit.entryAt : record.end;
+  if (!(held.dur <= trackEnd - EPS - twin.at)) return false;
+  const lift = { ...twin, dur: round3(held.dur), loss: round3(total), rampUp: round3(held.rampUp) };
+  if (rest.some((other) => other.at < lift.at + lift.dur && other.at + other.dur > lift.at) && minPaceWith(alone, lift) < YIELD.minPaceShare) return false;
+  record.lifts = [...rest, lift];
+  shiftForLift(state, record, lift, lift.loss - twin.loss);
+  return true;
+};
+
 /**
  * PF-2: a lift of `loss` seconds over [at, at + dur] on `record` (see liftCurve): eased, never slower than
  * 1 − 2 × loss / dur of its pace, ended before the lap's track part ends (an in-lap's pit entry, else the line; shortened
@@ -1079,6 +1117,10 @@ const shiftLapAt = (state, record, at, delta) => {
  * in-lap's pit entry and the car's own mistake further on carry the loss. Returns whether it was added.
  */
 const addLift = (state, record, from, span, loss, ramp = null) => {
+  // Held at one moment by several cars (a queue at the pit exit): one hold with the whole loss. Equal lifts on top of
+  // each other also stacked their way back up: 52 m/s2 out of the pits in Bahrain 2024.
+  const twin = ramp && record.lifts ? record.lifts.find((lift) => lift.ramp && Math.abs(lift.at - Math.max(from, record.track ? record.track.at : record.start)) < state.dt / 2) : null;
+  if (twin) return mergeHold(state, record, twin, loss);
   // PF-2 r3: never before the car is on the track (an out-lap still in the pit lane or queued at the light): the lap's
   // track timeline starts there, and a lift before it moved the car behind the pit exit or to the line in one frame
   // (jumps of 500 m in a frame in Melbourne 2012 with the field sent out at once). Same end, shorter.
@@ -1113,24 +1155,8 @@ const addLift = (state, record, from, span, loss, ramp = null) => {
   // metres in a frame, Melbourne 2012 with the whole field sent out at once).
   if (record.lifts && record.lifts.some((other) => other.at < lift.at + lift.dur && other.at + other.dur > lift.at) && minPaceWith(record, lift) < YIELD.minPaceShare) return false;
 
-  gpsEpoch += 1;
-  const middle = lapShareAt(record, at + length / 2);
   record.lifts = [...(record.lifts || []), lift];
-  const added = record.lifts[record.lifts.length - 1].loss;
-  record.end += added;
-  if (record.in && record.pit) record.pit.entryAt += added;
-  if (Number.isFinite(record.flying)) record.flying += added;
-  if (Array.isArray(record.sectors)) {
-    const [a, b] = state.sectorShares;
-    const sector = middle < a ? 0 : middle < b ? 1 : 2;
-    record.sectors = record.sectors.map((time, index) => (index === sector ? time + added : time));
-  }
-  const own = record.yellow;
-  if (own && !own.waved && !own.dropped && own.at > at) {
-    const duration = own.until - own.at;
-    own.at = lapTimeAtShare(record, own.share);
-    own.until = own.at + duration;
-  }
+  shiftForLift(state, record, lift, lift.loss);
   return true;
 };
 

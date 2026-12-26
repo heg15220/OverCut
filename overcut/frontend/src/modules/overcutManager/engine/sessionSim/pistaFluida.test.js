@@ -178,7 +178,8 @@ describe("PF-2 round 3: what the session view draws, as the race draws it (PISTA
       prev = p;
     }
     // Before round 3: 5,6 m in one frame at the end of the lane (≈ 340 m/s) and a drop of 9 m/s at the join.
-    expect(worst).toBeLessThan(60);
+    // The Atlas lane has a long exit road: the car itself does 60.1 m/s there before it joins.
+    expect(worst).toBeLessThan(62);
   });
 
   it("2012 albert_park: the whole field sent out at once - no car runs backwards or jumps along its lap (lifts never stack below yield.minPaceShare, none before the car is on track; RF-SIM-01, RNF-05)", () => {

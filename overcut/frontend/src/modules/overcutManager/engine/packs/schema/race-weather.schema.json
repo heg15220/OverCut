@@ -291,8 +291,8 @@
         "sky": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["rainAbove", "cloudAbovePct"],
-          "properties": { "rainAbove": { "$ref": "#/definitions/share" }, "cloudAbovePct": { "type": "number", "minimum": 0, "maximum": 100 } }
+          "required": ["rainAbove", "cloudAbovePct", "partlyAboveCover", "cloudAboveCover"],
+          "properties": { "rainAbove": { "$ref": "#/definitions/share" }, "cloudAbovePct": { "type": "number", "minimum": 0, "maximum": 100 }, "partlyAboveCover": { "$ref": "#/definitions/share" }, "cloudAboveCover": { "$ref": "#/definitions/share" } }
         },
         "gripBands": {
           "type": "object",

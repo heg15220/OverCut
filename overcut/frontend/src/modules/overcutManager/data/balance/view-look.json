@@ -41,9 +41,14 @@
       "status": "sourced",
       "values": { "sunny": 0.19, "cloudy": 0.69, "overcast": 1, "drizzle": 1, "light": 1, "moderate": 1, "heavy": 1 }
     },
+    "fairSky": {
+      "$comment": "RF-3D-04, RNF-05. Solo imagen: con el estado soleado del motor (nubosidad media sourced de cloudByState) el cielo del día lleva entre cover[0] y cover[1] de nubes, sembrado con el circuito y la fecha. Entre soleado y nuboso vuelve a la nubosidad del motor.",
+      "status": "design",
+      "cover": [0, 0.2]
+    },
     "sun": {
       "status": "current",
-      "intensityMax": 2.6,
+      "intensityMax": 3.7,
       "colour": "#fff3dd",
       "meinel": { "solarConstantKw": 1.353, "base": 0.7, "exponent": 0.678, "status": "sourced" },
       "airMass": { "model": "kastenYoung1989", "status": "sourced" },
@@ -66,12 +71,14 @@
       "ground": "#4b5a3a",
       "intensity": 1.1,
       "cloudGain": { "value": 0.35, "status": "design" },
+      "sunlitLoss": { "value": 0.2, "status": "design" },
       "overcastSky": { "value": "#d3d8dc", "status": "design" }
     },
     "shadow": {
       "$comment": "opacidad = 1 − nubes·opacityPerCloud (diseño: VIEW-06); radio del PCF suave de radiusMin (sol limpio) a radiusMax (cubierto), monótono con la nubosidad.",
       "status": "design",
       "opacityPerCloud": 1,
+      "cloudExponent": 1.8,
       "minOpacity": 0,
       "radiusMin": 1,
       "radiusMax": 8,
@@ -81,7 +88,7 @@
       "$comment": "Parámetros del shader Sky de three/examples (Preetham et al., 'A Practical Analytic Model for Daylight', SIGGRAPH 1999). Diseño propio; con nubes sube la turbidez y baja Rayleigh (cielo blanco lechoso).",
       "status": "design",
       "scale": 4000,
-      "clear": { "turbidity": 4, "rayleigh": 1.6, "mieCoefficient": 0.005, "mieDirectionalG": 0.8 },
+      "clear": { "turbidity": 2.2, "rayleigh": 2.6, "mieCoefficient": 0.005, "mieDirectionalG": 0.8 },
       "overcast": { "turbidity": 14, "rayleigh": 0.4, "mieCoefficient": 0.02, "mieDirectionalG": 0.6 }
     }
   },
@@ -104,11 +111,11 @@
   "grade": {
     "$comment": "Grading de retransmisión de día tras el tone mapping (sRGB): out = lift + (1 − lift)·in^gamma, y saturación por luma Rec. 709. Diseño propio dentro de la aceptación de VIEW-06 (p2 de luminancia 0,05–0,12: negros levantados). Con nubes baja algo la saturación (cielo cubierto, luz difusa).",
     "status": "design",
-    "lift": 0.06,
+    "lift": 0.05,
     "gamma": 1.02,
     "gain": 1,
-    "saturation": 0.85,
-    "cloudSaturation": -0.08,
+    "saturation": 1.02,
+    "cloudSaturation": -0.25,
     "lumaWeights": [0.2126, 0.7152, 0.0722]
   },
   "exposure": {
@@ -707,7 +714,7 @@
       "$comment": "Perfiles del grading (post/grade.js gradeFor), mezclados con los pesos de día, crepúsculo, noche y lluvia. day = el grading de siempre (grade: current). Noche: negros sin levantar y algo más fría; crepúsculo más cálido; lluvia desaturada y fría (diseño). temperature: + calienta (R arriba, B abajo); tint: + verde.",
       "status": "design",
       "profiles": {
-        "day": { "lift": 0.06, "gamma": 1.02, "saturation": 0.85, "temperature": 0, "tint": 0 },
+        "day": { "lift": 0.05, "gamma": 1.02, "saturation": 1.02, "temperature": 0, "tint": 0 },
         "twilight": { "lift": 0.035, "gamma": 1.04, "saturation": 0.9, "temperature": 0.05, "tint": -0.01 },
         "night": { "lift": 0.012, "gamma": 1.06, "saturation": 0.92, "temperature": -0.03, "tint": 0 },
         "rain": { "lift": 0.05, "gamma": 1, "saturation": 0.7, "temperature": -0.035, "tint": 0.005 }

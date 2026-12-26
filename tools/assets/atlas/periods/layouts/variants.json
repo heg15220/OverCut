@@ -21,7 +21,7 @@
   {"id":174,"layout":"hungaroring-2","base":53,"km":3.975,"from":1989,"to":2002},
   {"id":175,"layout":"imola-1","base":72,"km":5.04,"from":1980,"to":1994},
   {"id":176,"layout":"imola-2","base":72,"km":4.933,"from":1995,"to":2006},
-  {"id":177,"layout":"indianapolis-2","base":71,"km":4.192,"from":2000,"to":2007,"landmarks":["IMS Pagoda","IMS Timing & Scoring Pylon","IMS Flag Stand"]},
+  {"id":177,"layout":"indianapolis-2","reverse":true,"pitShift":[[4,0.8,0]],"base":71,"km":4.192,"from":2000,"to":2007,"landmarks":["IMS Pagoda","IMS Timing & Scoring Pylon","IMS Flag Stand"]},
   {"id":178,"layout":"interlagos-1","pitEndM":300,"base":95,"km":7.96,"from":1976,"to":1980,"kerbs":["#b8322b","#ece9df"]},
   {"id":179,"layout":"jerez-1","base":31,"km":4.218,"from":1986,"to":1990},
   {"id":180,"layout":"long-beach-1","base":151,"km":3.251,"from":1976,"to":1981,"landmarks":["Long Beach Arena"]},

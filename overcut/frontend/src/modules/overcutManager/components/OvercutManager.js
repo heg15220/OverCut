@@ -259,7 +259,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     (career) => {
       const refresh = career.customSeason
         ? import("../engine/customSeason").then(({ refreshAtlasRounds }) => refreshAtlasRounds(career)).catch(() => undefined)
-        : Promise.resolve();
+        : import("../engine/packs/packWorld").then(({ adoptAtlasRounds }) => adoptAtlasRounds(career));
       Promise.all([careerPacks(contextRef.current, career), refresh]).then(() => enterCareer(career, false));
     },
     [enterCareer],

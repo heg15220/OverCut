@@ -113,10 +113,8 @@ test("RF-CAR-02 RF-3D-03 RF-SIM-12 §7.2 | GP and Atlas picks use the same regis
     expect(a.atlasPit.hash).toBe(b.atlasPit.hash);
     expect(circuitFor(a,2024).ref).toBe("atlas-"+(153+k));
   });
-  // The former layouts load their own model unless they had a historical GLB.
-  expect(races.slice(ids.length).map(r=>r.atlasId)).toEqual([undefined,186,187,undefined]);
-  expect(circuitFor(races[ids.length],2024).splineId).toBe("marina-bay-1");
-  expect(circuitFor(races[ids.length+3],2024).splineId).toBe("yeongam-1");
+  // Every former layout loads its own Atlas model.
+  expect(races.slice(ids.length).map(r=>r.atlasId)).toEqual([185,186,187,222]);
 });
 
 test("RF-SIM-02 pole, fastest, sprint, both constructors' cars and final multiplier", async () => {

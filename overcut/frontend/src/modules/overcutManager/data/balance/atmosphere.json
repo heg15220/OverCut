@@ -1,5 +1,5 @@
 {
-  "$comment": "RF-SIM-11, RF-3D-04, RNF-02/05/07. Parámetros visuales de diseño pendientes de calibración fotométrica. Alturas respecto al origen local, extinción en m⁻¹, asimetría de Henyey-Greenstein. Ruido periódico RG8 de nubosidad y primer nivel del radar, detalle R8 tridimensional.",
+  "$comment": "RF-SIM-11, RF-3D-04, RNF-02/05/07. Parámetros visuales de diseño pendientes de calibración fotométrica. Alturas respecto al origen local, extinción en m⁻¹, asimetría de Henyey-Greenstein. Ruido periódico RG8 de nubosidad y primer nivel del radar, detalle R8 tridimensional. Cielo soleado (fair*): pesa entero hasta fairFrom de nubes visibles y nada desde fairTo; fairSkyGain tiñe la cúpula en lineal RGB y se apaga con el seno de la altura solar fairSkySunSin.",
   "status": "design",
   "viewSteps": { "low": 1, "medium": 7, "high": 15, "reflection": 3 },
   "lightSteps": { "low": 0, "medium": 1, "high": 3, "reflection": 0 },
@@ -26,6 +26,14 @@
   "cirrusM": 6500,
   "cirrusWindScale": 1.65,
   "cirrusOpacity": 0.22,
+  "fairFrom": 0.25,
+  "fairTo": 0.6,
+  "fairErosion": 0.04,
+  "fairWhite": 2.1,
+  "fairBase": 0.92,
+  "fairHazeSin": 0.06,
+  "fairSkyGain": [0.2, 0.36, 0.66],
+  "fairSkySunSin": [0.08, 0.45],
   "wetGroundLoss": 0.34,
   "wetFilmMm": 0.55,
   "filmIntervals": 20

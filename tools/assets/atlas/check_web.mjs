@@ -1,6 +1,6 @@
 // RF-3D-01/02/03/04, RNF-02/03/04/09, SRS §7.2. Run after installing the assets.
 // node tools/assets/atlas/check_web.mjs [3 6 70 ...] [--software]
-// node tools/assets/atlas/check_web.mjs --race [3 87 105] [--tv] [--wet]
+// node tools/assets/atlas/check_web.mjs --race [3 87 105] [--tv] [--wet] [--start=19:30] [--sky=0..2]
 // node tools/assets/atlas/check_web.mjs --weekend [3 87 105]
 // node tools/assets/atlas/check_web.mjs --weekend --historical yeongam-1 marina-bay-1
 // node tools/assets/atlas/check_web.mjs --grid [3 87 105]
@@ -27,6 +27,11 @@ const season = weekend && process.argv.includes("--2013") ? 2013 : 2014;
 const seed = weekend ? process.argv.find(s=>s.startsWith("--seed="))?.slice(7) : undefined;
 if (seed !== undefined) assert.match(seed,/^[a-zA-Z0-9_-]{1,48}$/);
 const wet = process.argv.includes("--wet");
+const option = name => process.argv.find(s=>s.startsWith(`--${name}=`))?.split("=")[1];
+const start = option("start") ?? "14:00";
+assert.match(start,/^\d{2}:\d{2}$/);
+const sky = option("sky") === undefined ? undefined : Number(option("sky"));
+assert.ok(sky === undefined || [0,1,2].includes(sky),"Dry sky states only");
 const race = weekend || process.argv.includes("--race");
 const output = join(root,"../.cache/atlas-stage/qa",grid?"grid":weekend?"weekend":race?"race":"browser");
 const manifest = JSON.parse(readFileSync(join(manager,"data/atlasModels.json")));
@@ -157,7 +162,7 @@ try {
     const mode=weekend?"weekend":process.argv.includes("--tv")?"tv":"chase";
     for (const [k,id] of ids.entries()) {
       if(k) await page.reload();
-      const stats=await page.evaluate(([i,m,water,y,s])=>m==="weekend"?window.runWeekend(i,y,s):window.runRace(i,m,0,water),[id,mode,wet,season,seed]);
+      const stats=await page.evaluate(([i,m,water,y,s,at,state])=>m==="weekend"?window.runWeekend(i,y,s):window.runRace(i,m,0,water,at,state),[id,mode,wet,season,seed,start,sky]);
       assert.deepEqual(failures,[]);
       if (weekend) {
         assert.equal(stats.engine,"worker");
@@ -171,7 +176,7 @@ try {
       const carTypes=new Set([...counts.keys()].map(s=>s.match(/cars\/201[34]\/(.+?)\./)?.[1]).filter(Boolean));
       assert.equal(carTypes.size,weekend ? stats.teams : 11,"Incomplete field for "+season);
       console.log(stats);
-      const file=join(output,id+"-"+mode+(season===2013?"-2013":"")+(wet?"-wet":"")+(seed?"-"+seed:""));
+      const file=join(output,id+"-"+mode+(season===2013?"-2013":"")+(wet?"-wet":"")+(start==="14:00"?"":"-"+start.replace(":",""))+(sky===undefined?"":"-sky"+sky)+(seed?"-"+seed:""));
       writeFileSync(file+".json",JSON.stringify({hash:historical ? catalogue.hash : manifest.hash,stats},null,2)+"\n");
       await page.screenshot({path:file+".jpg",quality:90});
       if (weekend && process.argv.includes("--launch")) {

@@ -286,6 +286,10 @@ const pitSideShareOf = (circuit, place, d) => {
   if (place.outLap) {
     const lines = pitLinesFor(circuit);
     const toShare = lines ? lines.exit.toShare : circuit.pit.exit;
+    // The engine's exit profile can end well before a long white line does (Atlas lanes: 60 m of 450 m in
+    // Melbourne). The car keeps to the edge up to the end of the line.
+    const fromShare = lines ? lines.exit.laneEndShare : toShare;
+    if (fromShare < toShare && d >= fromShare && d < toShare) return 1;
     const past = frac(d - toShare) * L;
     // Just short of the line's end (the step that ends the profile): still on the edge. Never back across the start
     // line: where the exit line ends within the merge (Monaco, 137 m) the end of the same lap fell in this window.

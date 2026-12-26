@@ -23,6 +23,7 @@ import ATMOSPHERE from "../data/balance/atmosphere.json";
 import { eveningStart, raceCivilDate } from "../engine/eveningStart";
 import SITES from "../data/circuits/sites.json";
 import { atlasSunSite } from "../engine/atlasSun";
+import { hash01, seedFor } from "./rain/seeded";
 
 export const VIEW_LOOK = LOOK;
 const SKY = LOOK.sky;
@@ -168,6 +169,19 @@ export const cloudCoverOf = (state) => {
   return lerp(values[STATE_IDS[i]], values[STATE_IDS[j]], s - i);
 };
 
+/**
+ * RF-3D-04, RNF-05. The cover the picture shows. A sunny state is a climate mean, not a fixed deck: the
+ * day's own share (view-look.json sky.fairSky.cover, seeded by circuit and date in lookContextFor)
+ * replaces it, and blends back into the engine's cover by the cloudy state. Monotone in `cover`.
+ */
+export const visibleCoverOf = (cover, fairCover) => {
+  if (!Number.isFinite(fairCover)) return cover;
+  const { sunny, cloudy } = SKY.cloudByState.values;
+  if (cover >= cloudy) return cover;
+  if (cover <= sunny) return fairCover * (cover / sunny);
+  return lerp(fairCover, cloudy, (cover - sunny) / (cloudy - sunny));
+};
+
 /** Relative optical air mass (Kasten and Young 1989) at an apparent elevation in degrees. */
 export const airMassOf = (elevationDeg) => {
   const e = Math.max(elevationDeg, -0.5);
@@ -211,7 +225,7 @@ export const sunColourOf = (elevationDeg) => {
 /**
  * Lights for a sun elevation and a cloud fraction:
  *   sunIntensity    DirectionalLight intensity: intensityMax × Meinel clear sky × (1 − a·N^b)
- *   shadowOpacity   1 − N·opacityPerCloud (hard shadows in the sun, none under full cover)
+ *   shadowOpacity   1 − N^cloudExponent·opacityPerCloud (hard shadows in the sun, none under full cover)
  *   shadowRadius    PCF softness, radiusMin → radiusMax with the cover
  *   hemiIntensity   hemispheric (sky) light, more with clouds (the light comes from the whole dome)
  * All monotone in `cloud` (sky.test.js).
@@ -227,9 +241,10 @@ export const lightingFor = ({ elevationDeg = 45, cloud = 0 } = {}) => {
     sunIntensity: intensityMax * direct * cloudFactor,
     sunColour: sunColourOf(elevationDeg),
     castShadow: up,
-    shadowOpacity: up ? clamp(1 - N * sh.opacityPerCloud, sh.minOpacity, 1) : 0,
+    shadowOpacity: up ? clamp(1 - N ** sh.cloudExponent * sh.opacityPerCloud, sh.minOpacity, 1) : 0,
     shadowRadius: lerp(sh.radiusMin, sh.radiusMax, N),
-    hemiIntensity: SKY.hemi.intensity * (1 + SKY.hemi.cloudGain.value * N),
+    // The camera exposes for the sun: a clear high sun leaves the shade darker. None of it at night.
+    hemiIntensity: SKY.hemi.intensity * (1 + SKY.hemi.cloudGain.value * N) * (1 - SKY.hemi.sunlitLoss.value * direct * (1 - N)),
     hemiSkyColour: mixHex(SKY.hemi.sky, SKY.hemi.overcastSky.value, N),
     hemiGroundColour: SKY.hemi.ground,
   };
@@ -275,9 +290,9 @@ export const domeParamsFor = (cloud) => {
  * `{lat, lon, date, hour, tzHours?, northDeg?, layoutId?, state, humidity?}` →
  * `{sun, light, fogDensity, dome, cloud}`.
  */
-export const lookAt = ({ lat, lon, date, hour, tzHours, northDeg, layoutId, state = 0, humidity, cover, film = 0 } = {}) => {
+export const lookAt = ({ lat, lon, date, hour, tzHours, northDeg, layoutId, state = 0, humidity, cover, fairCover, film = 0 } = {}) => {
   const sun = sunDirection(lat, lon, date, hour, { tzHours, northDeg, layoutId });
-  const cloud = Number.isFinite(cover) ? clamp(cover, 0, 1) : cloudCoverOf(state);
+  const cloud = visibleCoverOf(Number.isFinite(cover) ? clamp(cover, 0, 1) : cloudCoverOf(state), fairCover);
   return {
     sun,
     cloud,
@@ -366,6 +381,7 @@ export const lookContextFor = ({ circuit, year, tau = 0, session = null, weather
     layoutId: circuit?.splineId ?? null,
     state,
     cover: Number.isFinite(cover) ? Math.round(clamp(cover, 0, 1) * cloudIntervals) / cloudIntervals : undefined,
+    fairCover: lerp(...SKY.fairSky.cover, hash01(seedFor("fair-sky", site.circuitId, date), 0)),
     film: Number.isFinite(water) ? Math.round(clamp(water / wetFilmMm, 0, 1) * filmIntervals) / filmIntervals : 0,
     humidity: rh,
   };

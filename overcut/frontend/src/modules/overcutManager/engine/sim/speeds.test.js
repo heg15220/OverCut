@@ -42,6 +42,13 @@ import pack2013 from "../../data/seasons/2013.json";
 import pack2024 from "../../data/seasons/2024.json";
 import telemetry from "./__fixtures__/openf1-powertrain.json";
 
+/** These benches name each corner by its number on the calibrated spline the physics was fitted on. The Atlas
+ * model of the same layout splits some corners differently; its lap is checked in engine/atlasLayouts.test.js. */
+const measuredWeekend = (options) => {
+  const w = weekend(options);
+  return { ...w, race: { ...w.race, atlasId: undefined } };
+};
+
 let context = null;
 beforeAll(async () => {
   context = await packContext();
@@ -54,7 +61,7 @@ beforeAll(async () => {
  * the field one or two green laps to reach its top speed in.
  */
 const raceTop = (year, circuit, laps = 6, seed = "speeds") => {
-  const w = weekend({ year, circuit, context, seed });
+  const w = measuredWeekend({ year, circuit, context, seed });
   const state = fromQuickRace(neutralPace(w.make()), { race: w.race });
   let top = 0;
   let min = Infinity;
@@ -330,7 +337,7 @@ const benchOf = (circuit, { year = BENCH.year, source = null, seed = BENCH.seed 
   const key = `${circuit}@${year}@${seed}`;
   if (benchCache[key]) return benchCache[key];
   const given = source || defaultSource(circuit);
-  const w = weekend({ year, circuit, context, seed });
+  const w = measuredWeekend({ year, circuit, context, seed });
   const state = fromQuickRace(neutralPace(w.make()), { race: w.race });
   const track = circuitFor(w.race, year);
   const trace = greenLapTrace(state, BENCH.lap);

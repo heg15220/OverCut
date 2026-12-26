@@ -159,7 +159,7 @@ describe("steering on real circuits (RF-SIM-01, RF-SIM-02, RF-3D-05)", () => {
     [2008, "silverstone"],
   ])("%i %s: at every listed corner the wheel turns to the corner's side (+ right-hander)", (year, circuit) => {
     const v = venue(year, circuit);
-    expect(v.track.splineId).toBeTruthy();
+    expect(v.track.splineId || v.track.atlasId).toBeTruthy();
     const profile = lapProfile(v);
     v.track.corners.forEach((corner) => {
       let sum = 0;

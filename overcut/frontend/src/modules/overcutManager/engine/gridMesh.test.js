@@ -141,7 +141,8 @@ describe("a standing start from the painted grid (RF-SIM-01, RF-SIM-10)", () => 
     [2013, "yeongam", "yeongam-1", "grid-2"],
   ])("%i %s: cars wait still in their boxes, pull away forwards without a sideways jump and run the race", (year, ref, id, seed) => {
     const { career, race } = weekend({ year, circuit: ref, seed, context });
-    const args = { race: { ...race, laps: 3 }, era: eraOf(career), year: career.year, entrants: entrantsFor(career), seed };
+    // The older GLB, now the fallback of the Atlas model, keeps its painted grid.
+    const args = { race: { ...race, atlasId: undefined, laps: 3 }, era: eraOf(career), year: career.year, entrants: entrantsFor(career), seed };
     const state = createStepRace(args);
     const sim = state._sim;
     expect(sim.side.track.splineId).toBe(id);

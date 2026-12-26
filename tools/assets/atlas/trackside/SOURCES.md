@@ -14,6 +14,10 @@ Las referencias incluyen la [ficha de Jerez de la RFME](https://rfme.com/wp-cont
 
 En las 16 sedes con WMS de detalle, `detail.mjs` conserva la fuente de la ortofoto base y solicita teselas del corredor. Se almacenan localmente para medir el color y los límites. Los créditos de cada vuelo y del relieve se conservan en el manifiesto. En `survey.trackside`, `detailSamples` cuenta consultas, `contrastM` mide el tramo de piano con contraste cercano y `mappedBarrierShare` estima la proporción con referencia cartográfica. Las áreas estimadas y las inferidas por imagen pueden solaparse con las capas de terreno base.
 
+## Pianos por trazado y época
+
+[kerb_sheets.json](kerb_sheets.json) recoge, para cada trazado actual o histórico con fotografías, la longitud del bloque, el perfil, los colores de salida, los tonos de grava y hierba, la confianza y los enlaces. El tono de los bloques está en `atlas-kerbs.json` con el mismo número. `kerb_import.py` incorpora fichas nuevas a los dos ficheros. Las longitudes y los colores se leen a ojo sobre las fotos. Cuando un circuito cambió de pintura dentro del mismo trazado se usa un solo esquema: Interlagos, Hockenheim 1982–2001, Silverstone, Albert Park, Brands Hatch, Kyalami y el A1-Ring lo hicieron. Una ficha sin colores indica que las fotos no enseñan pianos pintados.
+
 ## 154 · Baku · S
 
 Azerbaijan Grand Prix 2019, Wikimedia Commons.

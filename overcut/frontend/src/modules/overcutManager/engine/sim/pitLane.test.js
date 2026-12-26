@@ -108,7 +108,9 @@ const watch = (state) => {
       if (phase === PHASE.STATIONARY || phase === PHASE.QUEUE) {
         seen.stoppedSteps += 1;
         if (cars.v[i] !== 0) seen.movingInStop += 1;
-        if (Math.abs(cars.s[i] - cars.boxS[i]) > 1e-9) seen.wrongBox += 1;
+        // In a double stack the second car waits short of the box, behind its team-mate.
+        const place = cars.s[i] - cars.boxS[i];
+        if (phase === PHASE.STATIONARY ? Math.abs(place) > 1e-9 : place > 1e-9) seen.wrongBox += 1;
       }
       const geo = sim.lane.geo;
       if (cars.s[i] >= geo.limitFromS && cars.s[i] <= geo.limitToS && cars.v[i] > sim.lane.vLimit + 1e-9) seen.overLimit.push({ id: state.cars[i].id, kmh: cars.v[i] * 3.6, late: Boolean(cars.over[i]) });

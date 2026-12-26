@@ -16,6 +16,8 @@ import {
   sunDirection,
   julianDay,
   cloudCoverOf,
+  visibleCoverOf,
+  lookContextFor,
   lightingFor,
   clearSkyDirectOf,
   airMassOf,
@@ -195,6 +197,28 @@ describe("nubes, luz y sombra", () => {
     expect(cloudCoverOf("sunny")).toBeLessThan(cloudCoverOf("cloudy"));
     expect(cloudCoverOf("heavy")).toBe(1);
     expect(cloudCoverOf(undefined)).toBe(cloudCoverOf("sunny"));
+  });
+
+  it("RF-3D-04/RNF-05: un día soleado lleva entre 0 y 20 % de nubes, fijo por circuito y fecha; nuboso o más no cambia", () => {
+    const [lo, hi] = LOOK.sky.fairSky.cover;
+    const seen = Array.from({ length: 28 }, (_, k) => {
+      const ask = () => lookContextFor({ circuit: { ref: "monza" }, year: 2024, session: { circuitId: "monza", date: `2024-06-${String(k + 1).padStart(2, "0")}` } }).fairCover;
+      expect(ask()).toBe(ask());
+      return ask();
+    });
+    seen.forEach((v) => { expect(v).toBeGreaterThanOrEqual(lo); expect(v).toBeLessThanOrEqual(hi); });
+    expect(Math.max(...seen) - Math.min(...seen)).toBeGreaterThan(0.1);
+    seen.forEach((fair) => {
+      let last = -1;
+      for (let c = 0; c <= 1.0001; c += 0.01) {
+        const v = visibleCoverOf(c, fair);
+        expect(v).toBeGreaterThanOrEqual(last - 1e-12);
+        last = v;
+      }
+      expect(visibleCoverOf(cloudCoverOf("sunny"), fair)).toBeCloseTo(fair, 12);
+      expect(visibleCoverOf(cloudCoverOf("cloudy"), fair)).toBe(cloudCoverOf("cloudy"));
+    });
+    expect(visibleCoverOf(0.19)).toBe(0.19);
   });
 
   it("sombra monótona con la nubosidad a cualquier altura del sol", () => {

@@ -6,9 +6,12 @@
  * (procedural or not extracted) has no kerbs. The engine owns this data: the step race lets a car in a fight onto a
  * kerb (engine/sim/lateral.js), the view keeps it drawn there (engine/trackData.js lineAt) and the kerb rumble reads
  * it (three/audio/kerbs.js re-exports it).
+ * An Atlas circuit reads data/atlasKerbs.json instead: rows [side, from, to, edgeM] in shares of the lap, taken from
+ * its own built kerb mesh by tools/assets/atlas/trackside/kerb_zones.py.
  */
 
 import physicsData from "../data/balance/race-physics.json";
+import atlasKerbs from "../data/atlasKerbs.json";
 import bahrain1 from "../data/circuits/bahrain-1/kerbs.json";
 import hungaroring3 from "../data/circuits/hungaroring-3/kerbs.json";
 import interlagos2 from "../data/circuits/interlagos-2/kerbs.json";
@@ -67,6 +70,11 @@ const cache = new Map();
  * `to` < `from` for a kerb across the line. Empty without data.
  */
 export const kerbZonesFor = (circuit, files = KERB_FILES) => {
+  if (circuit?.atlasId) {
+    const key = `atlas:${circuit.atlasId}`;
+    if (!cache.has(key)) cache.set(key, (atlasKerbs[circuit.atlasId] || []).map(([side, from, to, edgeM]) => ({ from, to, side, edgeM, stripeM: null })));
+    return cache.get(key);
+  }
   const id = splineIdOf(circuit);
   const data = id ? files[id] : null;
   if (!data || !(data.lengthM > 0)) return [];

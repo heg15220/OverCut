@@ -88,7 +88,7 @@ export async function refreshAtlasRounds(career, fetchSite = loadSite) {
         const site = await fetchSite(race.atlasId);
         if (!site.closed || site.id !== race.atlasId) continue;
         const updated = { ...race, ...atlasRace(site) };
-        updated.baseLap = Math.round(circuitFor(updated,career.year).simulatedLap * 100) / 100;
+        if (!race.refLaps) updated.baseLap = Math.round(circuitFor(updated,career.year).simulatedLap * 100) / 100;
         Object.assign(race, updated);
       } catch {
         // Preserve the saved geometry for a later retry.
@@ -121,7 +121,8 @@ async function makeRound({id, laps, sprint}, index, world, count, fetchSite) {
   const modelSite = track.atlasId || siteByLayout[id];
   if (modelSite) Object.assign(race,atlasRace(await fetchSite(modelSite)));
   else if (track.path) race.customPath = track.path;
-  if (!historical || modelSite) race.baseLap = Math.round(circuitFor(race,year).simulatedLap * 100) / 100;
+  // A round of that season keeps its real reference lap on the Atlas path.
+  if (!race.refLaps) race.baseLap = Math.round(circuitFor(race,year).simulatedLap * 100) / 100;
   return race;
 }
 

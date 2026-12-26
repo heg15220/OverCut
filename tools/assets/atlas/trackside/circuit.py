@@ -11,7 +11,7 @@ from trackside.corridor import Corridor, REACH
 from trackside.ground import Surfaces
 from trackside.kit import Kit, Frame
 from trackside.street import Street
-from trackside.edges import cast, detail, kerb_mask
+from trackside.edges import SHEETS as KERBS, cast, detail, kerb_mask
 
 CELL = .5
 OFFS = np.arange(.25, REACH-1, CELL)
@@ -325,6 +325,13 @@ class CircuitDressing:
         self.tints = dict(turf=hexed(turf*1.12), gravel=hexed(gravel*1.18))
         if sheet.get("arid"):
             self.tints.update(turf="#ceae82",gravel="#c4aa8d")
+        # Trap stone read from ground photographs of the period. Aerial grass keeps half its weight.
+        look = KERBS.get(str(self.site.id), {})
+        if look.get("gravel"):
+            self.tints["gravel"] = look["gravel"]
+        if look.get("grass") and not sheet.get("arid"):
+            mix = [round((int(self.tints["turf"][k:k+2],16)+int(look["grass"][k:k+2],16))/2) for k in (1,3,5)]
+            self.tints["turf"] = "#%02x%02x%02x"%tuple(mix)
         for name, spare in (("red", (48, 56, 186)), ("green", (96, 134, 44)), ("blue", (166, 104, 44))):
             t = tone(name, spare)
             # Haze and resampling wash the paint out: only a hint of it is kept.

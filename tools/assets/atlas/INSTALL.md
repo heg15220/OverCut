@@ -4,6 +4,8 @@ Reconstrucción georreferenciada en curso. Los datos públicos combinan vuelos, 
 
 ## Para jugar
 
+La edición `atlas-20261226-kerbs` cambia 95 modelos sobre `atlas-20261226-history`. Instala primero la anterior con los pasos siguientes. Después descomprime encima los ZIP `OverCut-Atlas-Web-kerbs-*.zip` de la [release nueva](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261226-kerbs) y usa el código de su misma etiqueta. Los paquetes Blender, GLB-PNG y Geo no se han regenerado. Los modelos editables se obtienen con `tools/assets/atlas/README.md`.
+
 Usa el código de la etiqueta `atlas-20261226-history` del repositorio OverCut. Descarga de la [release privada](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261226-history) los 16 ZIP `OverCut-Atlas-Web-*.zip`. Cada paquete es independiente y los números indican el intervalo de identificadores. Los intervalos 164–217 y 255–283 son versiones históricas de otras sedes. Si solo necesitas una sede puedes descargar su intervalo. Verifica las descargas con `SHA256SUMS.txt`.
 
 Descomprime los ZIP Web en `overcut/frontend/public/`. Los modelos deben quedar en `overcut/frontend/public/manager-assets/circuits/atlas/`. Mantén también las licencias de la carpeta `Atlas`. El repositorio incluye `atlas-credits.txt`, el catálogo, las trayectorias y el manifiesto con las huellas SHA-256. Los decodificadores Basis usados por todo el Manager deben permanecer en `manager-assets/basis/`.

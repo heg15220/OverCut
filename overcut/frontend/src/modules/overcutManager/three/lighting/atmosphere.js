@@ -20,6 +20,7 @@ const air = NIGHT.air;
 const skyTint = new THREE.Color();
 const mix = (a, b, t) => a + (b - a) * t;
 const half = A.coverageCells / 2;
+const smoothstep = (a, b, x) => THREE.MathUtils.smoothstep(x, a, b);
 
 // Keep the field centred on the circuit. Wrap the sample indices, not just the positions,
 // so bilinear interpolation is continuous between the last and first columns at any tau.
@@ -76,6 +77,8 @@ export const createVolume = () => {
       ocHaze: { value: new THREE.Color() },
       ocRain: { value: 0 },
       ocDark: { value: 0 },
+      ocFair: { value: 0 },
+      ocFairSky: { value: new THREE.Vector3(1, 1, 1) },
       ocAge: { value: 0 },
     },
     dispose() {
@@ -103,6 +106,11 @@ export const setVolume = (field, rig, camera, drift, tau) => {
   const dusk = 4 * rig.dayWeight * dark * rig.sky.afterglow * (1 - rain);
   u.ocHaze.value.lerp(skyTint.set(rig.sky.duskMist ?? air.duskMist), dusk * 0.59);
   u.ocDark.value = dark;
+  // A sunny day: small white cumulus, a deeper blue and haze only at the horizon.
+  u.ocFair.value = (1 - smoothstep(A.fairFrom, A.fairTo, rig.cloud)) * rig.dayWeight * (1 - rain);
+  // The analytic dome washes out in the tone mapper. A low sun keeps its own colours.
+  const blue = u.ocFair.value * smoothstep(...A.fairSkySunSin, sun.dir.y);
+  u.ocFairSky.value.set(...A.fairSkyGain.map((gain) => mix(1, gain, blue)));
   u.ocAmbient.value.set(hemi.sky).lerp(skyTint.set(air.moonFill), dark).lerp(skyTint.set(air.duskSky), dusk)
     .multiplyScalar(A.ambient * hemi.intensity / LOOK.sky.hemi.intensity * mix(1, air.ambientShare, dark));
   u.ocGlow.value.set(flood.colour).lerp(skyTint.set(rig.sky.glow), air.cloudTint)
@@ -118,10 +126,10 @@ const volumeGLSL = (quality) => /* glsl */ `
   #define OC_LIGHT ${A.lightSteps[quality] ?? A.lightSteps.medium}
   uniform highp sampler2D ocCoverage;
   uniform highp sampler3D ocDetail;
-  uniform vec3 ocOrigin, ocSun, ocDirect, ocAmbient, ocGlow, ocHaze, ocTwilight;
+  uniform vec3 ocOrigin, ocSun, ocDirect, ocAmbient, ocGlow, ocHaze, ocTwilight, ocFairSky;
   uniform vec4 ocLayer;
   uniform vec2 ocWind;
-  uniform float ocRain, ocAge, ocDark;
+  uniform float ocRain, ocAge, ocDark, ocFair;
 
   vec2 ocLattice(vec2 p) {
     vec2 uv = floor(p) + smoothstep(vec2(0.0), vec2(1.0), fract(p)) + 0.5;
@@ -150,7 +158,7 @@ const volumeGLSL = (quality) => /* glsl */ `
         textureGain += ocDark * ${f(A.erosionGain)} * (textureLod(ocDetail, wisps, 0.0).r - 0.5);
       #endif
     #endif
-    float shape = large + textureGain - (1.0 - shell) * (0.25 - 0.12 * ocRain);
+    float shape = large + textureGain - (1.0 - shell) * (0.25 - 0.12 * ocRain) - ocFair * ${f(A.fairErosion)};
     float cover = smoothstep(-${f(cloud.edge)}, ${f(cloud.edge)}, shape);
     float body = mix(0.45, 1.0, smoothstep(-0.15, 0.52, large + textureGain));
     return shell * mix(cover, 1.0, ocRain * 0.42) * body * (0.8 + 0.4 * billow);
@@ -176,7 +184,8 @@ const volumeGLSL = (quality) => /* glsl */ `
     #if OC_STEPS == ${A.viewSteps.reflection}
       if (rd.y <= 0.0) return background;
     #endif
-    vec3 clearSky = mix(ocHaze, background, smoothstep(0.0, mix(0.18, 0.39, ocDark), rd.y));
+    background *= ocFairSky;
+    vec3 clearSky = mix(ocHaze, background, smoothstep(0.0, mix(mix(0.18, ${f(A.fairHazeSin)}, ocFair), 0.39, ocDark), rd.y));
     float glow = pow(max(dot(rd,ocSun),0.0), 8.0);
     clearSky += ocTwilight * glow * exp(-abs(rd.y) * 5.0);
     if (rd.y <= 0.0 || ocLayer.w <= 0.0) return clearSky;
@@ -226,8 +235,8 @@ const volumeGLSL = (quality) => /* glsl */ `
       float h = (p.y - ocLayer.x) / ocLayer.y;
       float light = 0.0;
       if (ocSun.y > 0.0) light = ocLighting(p, h, density);
-      vec3 ambient = (ocAmbient * mix(0.55, 1.12, h) + ocGlow * local * (1.0 - h)) * storm;
-      ambient *= 1.1 - 0.36 * density;
+      vec3 ambient = (ocAmbient * mix(1.0, ${f(A.fairWhite)}, ocFair) * mix(mix(0.55, ${f(A.fairBase)}, ocFair), 1.12, h) + ocGlow * local * (1.0 - h)) * storm;
+      ambient *= 1.1 - 0.36 * density * (1.0 - ocFair);
       float through = exp(-ocLayer.z * delta * density);
       integrated += T * (1.0 - through) * (ambient + key * light + twilight * (0.5 + h));
       T *= through;

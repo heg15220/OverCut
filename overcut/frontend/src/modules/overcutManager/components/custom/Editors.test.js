@@ -13,7 +13,7 @@ test("Jerez shows the exact historical variants and Atlas in the search and sele
   render(<Schedule world={{year:2014}} calendar={calendar} setCalendar={setCalendar}/>);
   change("searchbox", "jerez");
   expect(screen.getAllByRole("button", {name:/Jerez.*GLB Atlas.*1986–1990.*4.218 km/})).toHaveLength(2);
-  expect(screen.getAllByRole("button", {name:/Jerez.*(Historical GLB|GLB histórico).*1994, 1997.*4.428 km/})).toHaveLength(2);
+  expect(screen.getAllByRole("button", {name:/Jerez.*GLB Atlas.*1994, 1997.*4.428 km/})).toHaveLength(2);
   change("combobox", "glb");
   expect(screen.getAllByRole("button", {name:/Jerez.*GLB Atlas.*1986–1990/})).toHaveLength(2);
   fireEvent.click(screen.getByRole("button", {name:/Jerez.*GLB Atlas.*4.430 km/}));
@@ -77,6 +77,5 @@ test("the GLB filter respects the public build and never borrows a model from a 
   change("combobox", "glb");
   expect(screen.queryByRole("button", {name:/(Generated track|Trazado generado)/})).toBeNull();
   change("searchbox", "catalunya-4");
-  const model = screen.queryByRole("button", {name:/Catalunya.*(Historical GLB|GLB histórico).*2007–2020/});
-  expect(Boolean(model)).toBe(process.env.REACT_APP_PUBLIC_BUILD !== "true");
+  expect(screen.getByRole("button", {name:/Catalunya.*GLB Atlas.*2007–2020/})).toBeEnabled();
 });

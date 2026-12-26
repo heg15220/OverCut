@@ -43,12 +43,12 @@ import { MARK_ICON, bannerIconOf, bannerToneOf } from "./incidentIcons";
 import "./styles/tia.css";
 import { markTone, markWords } from "./incidentModel";
 import { DUR, TweenNumber, reducedMotion } from "./motion";
-import { IconBattle, IconCamera, IconCloud, IconDroplet, IconPause, IconRain, IconSafetyCar, IconSun, IconThermometer } from "./icons";
+import { IconBattle, IconCamera, IconCloud, IconDroplet, IconPause, IconRain, IconSafetyCar, IconSun, IconSunCloud, IconThermometer } from "./icons";
 import { t } from "./texts";
 import { headerFlagOf, sectorTone } from "./tower";
 import { bannerText } from "./hudBanners";
 import ReplayDrivers from "./replay/ReplayDrivers";
-import { gripLevel, rubberLevel, showsWater, skyOf } from "./hudConditions";
+import { gripLevel, rubberLevel, showsWater, skyName, skyNowOf, skyOf } from "./hudConditions";
 import { depthOfWetness } from "../engine/weather";
 import "./styles/weekend.css";
 import "./styles/playback.css";
@@ -412,7 +412,7 @@ export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag 
   );
 };
 
-const SKY_ICON = { rain: IconRain, cloud: IconCloud, sun: IconSun };
+const SKY_ICON = { rain: IconRain, cloud: IconCloud, partly: IconSunCloud, sun: IconSun };
 const degrees = (value) => (Number.isFinite(value) ? `${value.toFixed(0)} °C` : "—");
 
 // A film under a tenth of a millimetre already costs grip: never round it to a dry track.
@@ -429,7 +429,7 @@ const waterText = (mm) => `${mm.toFixed(mm < 0.1 ? 2 : 1)} mm`;
  * slippery sectors, low grip, DRS disabled; hudRaceControl.raceControlLabel), or nothing.
  */
 export const StatusStrip = ({ flag, clock, airTemp, rainChance, change, trackTemp, rainRate, cloud, wetness = 0, waterMm = null, rubber = null, rubberBand = null, notes = null, raceControl = null }) => {
-  const sky = Number.isFinite(cloud) ? (rainRate > 0 ? "rain" : skyOf(0, cloud * 100)) : skyOf(wetness, rainChance);
+  const sky = Number.isFinite(cloud) ? skyNowOf(rainRate, cloud) : skyOf(wetness, rainChance);
   const Sky = SKY_ICON[sky];
   const water = showsWater(wetness);
   const rubberNow = rubberLevel(rubber, rubberBand);
@@ -450,7 +450,7 @@ export const StatusStrip = ({ flag, clock, airTemp, rainChance, change, trackTem
     <dl className="lv-status__grid">
       <div title={t("Aire", "Air")}>
         <dt>
-          <Sky size={16} />
+          <Sky size={16} title={skyName(sky)} />
           {t("Aire", "Air")}
         </dt>
         <dd>{degrees(airTemp)}</dd>

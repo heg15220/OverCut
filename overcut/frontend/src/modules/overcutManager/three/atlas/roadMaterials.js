@@ -49,7 +49,7 @@ function pavement(seed, dirt) {
   });
 }
 
-export const kerbStripes = id => (palette.venues[id] || palette.default).stripes;
+export const kerbStripes = (id, base = id) => (palette.venues[id] || palette.venues[base] || palette.default).stripes;
 
 const kerbs = (seed, stripes) => tile(128, 256, seed, (u, v, noise) => {
   const stripe = v * stripes.length;
@@ -78,7 +78,7 @@ export function roadMaterials(site) {
   const create = {
     asphalt: () => make({ map: pavement(seed, false) }, "asphalt"),
     dirt: () => make({ map: pavement(seed, true) }, "gravel"),
-    kerb: () => make({ map: kerbs(seed, kerbStripes(site.base || site.id)) }, "kerb"),
+    kerb: () => make({ map: kerbs(seed, kerbStripes(site.id, site.base)) }, "kerb"),
     shoulder: () => make({ vertexColors: true }, site.kind === "street" ? "runoff" : "gravel"),
     paint: () => make({ vertexColors: true, polygonOffset: true, polygonOffsetUnits: -2, polygonOffsetFactor: -1 }, "paint"),
     concrete: () => make({ vertexColors: true }, "runoff"),

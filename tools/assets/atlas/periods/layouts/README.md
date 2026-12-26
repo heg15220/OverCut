@@ -16,7 +16,9 @@ RF-CAR-02, RF-3D-01/02/03, RF-SIM-12, RNF-03/05/07, SRS §6.1 y §7.2.
 
 - Antes de 2006 no hay escapatorias pintadas y las protecciones son de neumáticos.
 - Antes de 2000 las escapatorias de asfalto pasan a grava, o a hierba si el trazado dejó de usarse antes de 1984.
-- `kerbs`, `clear`, `pitOf`, `pitFromM`, `pitEndM`, `startAt`, `start`, `half` y `tolM` son ajustes por sede. `clear: "loop"` retira también los edificios del interior junto a la pista.
+- `kerbs`, `clear`, `pitOf`, `pitFromM`, `pitEndM`, `startAt`, `start`, `half` y `tolM` son ajustes por sede. `clear: "loop"` retira también los edificios del interior junto a la pista. Los pianos de `trackside/kerb_sheets.json` tienen preferencia sobre `kerbs` y, en los urbanos, cambian los colores de la hoja medida.
+- `reverse` invierte el sentido de marcha del eje y de la calle de boxes (Indianápolis 2000–2007 rodaba al revés que el óvalo).
+- `pitShift` mueve un vértice del eje de boxes (separa 0,8 m la calle de la base del pilar de tiempos del IMS).
 - `moved` endereza tramos cuyo asfalto actual va por otro sitio (recta principal de Monza).
 - `twin`, `crossing` y `banks` dan la doble calzada, el paso elevado y el peralte de Monza 1955–1961 (9,98 km). El puente usa las reglas de [BRIDGES.md](../../BRIDGES.md).
 - `without`, `mouths`, `pitStart` y `pitRamp` abren y nivelan la entrada a boxes de Mónaco 1950–1975.

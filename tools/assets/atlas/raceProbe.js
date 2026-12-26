@@ -37,10 +37,10 @@ function waterField(site) {
     surface:{n,width,halfM:site.width/2,rain,mm} };
 }
 
-window.runRace = async (id, mode, start, wet) => {
+window.runRace = async (id, mode, start, wet, startLocal = "14:00", sky) => {
   const site = await loadSite(id);
   const circuit = circuitFor(atlasRace(site), year);
-  const session = { circuitId: circuit.ref, date: site.lat < 0 ? "2014-12-14" : "2014-06-15", startLocal: "14:00" };
+  const session = { circuitId: circuit.ref, date: site.lat < 0 ? "2014-12-14" : "2014-06-15", startLocal };
   const stamps = [];
   let phase, failure;
   const speed = 49;
@@ -59,7 +59,7 @@ window.runRace = async (id, mode, start, wet) => {
   root.render(<>
     <style>{"body{margin:0;overflow:hidden}.mn-race3d{width:1920px;height:1080px;position:relative}"}</style>
     <Race3D year={year} circuit={circuit} cars={cars} focusId="qa12" teams={teams}
-      weather={wet && id !== 74 ? waterField(site) : null}
+      weather={wet && id !== 74 ? waterField(site) : sky === undefined ? null : { waterMm:{line:0,off:0}, rainRate:0, state:sky }}
       quality="medium" mode={mode} sample={sample} clock={clock} seed="atlas-qa" session={session}
       onFailure={() => { failure = "Race3D failure"; }}
       onPhase={state => { phase = state; }} />

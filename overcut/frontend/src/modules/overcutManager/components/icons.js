@@ -359,6 +359,14 @@ export const IconSun = make("Sun", (
   </>
 ));
 
+/** Sun behind a small cloud: broken cover. */
+export const IconSunCloud = make("SunCloud", (
+  <>
+    <path d="M12.2 6.2a3.6 3.6 0 0 0-6 4M9 1.8v1.7M2.4 8.4h1.7M4.3 3.7l1.2 1.2M13.7 3.7l-1.2 1.2" />
+    <path d="M9.4 19.5a3.3 3.3 0 0 1-.3-6.6 4.8 4.8 0 0 1 9.2 1.1 2.8 2.8 0 0 1-.2 5.5z" />
+  </>
+));
+
 export const IconCloud = make("Cloud", <path d="M7 18.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6 1.3 3.4 3.4 0 0 1-.2 6.7z" />);
 
 /** A stopwatch: fastest lap. */

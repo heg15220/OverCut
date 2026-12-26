@@ -515,3 +515,16 @@ export const roundLineup = ({ world, team, race, isUser, userTeamId = null }) =>
   return lineup.slice(0, entered.length);
 };
 
+/** RF-3D-01/03 RNF-06. A saved season takes the Atlas layout, or its newer
+ * survey, in the rounds that have not started. Dates, laps, official distance
+ * and reference laps stay. Custom calendars use refreshAtlasRounds. */
+export const adoptAtlasRounds = (career, routes = atlasRoutes) => {
+  if (career?.customSeason || !career?.world?.races) return;
+  const next = career.round + (career.weekend?.round === career.round ? 1 : 0);
+  for (const race of career.world.races.slice(next)) {
+    const route = routes[race.layoutId];
+    if (route && (race.atlasRevision !== route.atlasRevision || race.atlasPit?.hash !== route.atlasPit?.hash)) {
+      Object.assign(race, route, { lengthKm: race.lengthKm });
+    }
+  }
+};

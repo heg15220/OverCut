@@ -35,7 +35,7 @@ test("one versioned GLB per geographic route, within the circuit budget and cent
   const items = Object.values(manifest.models);
   expect(real).toHaveLength(278);
   expect(items).toHaveLength(real.length);
-  expect(manifest.release).toBe("atlas-20261226-history");
+  expect(manifest.release).toBe("atlas-20261226-kerbs");
   expect(items.filter(item => item.survey.pit?.kind === "survey")).toHaveLength(221);
   expect(items.filter(item => item.survey.pit?.kind === "apron")).toHaveLength(56);
   for (const id of [4,5,6,7,47,82,151,153,154,155,158,159,160,161,163]) {

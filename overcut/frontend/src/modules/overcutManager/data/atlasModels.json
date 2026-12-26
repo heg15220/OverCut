@@ -1,14 +1,14 @@
 {
-  "hash": "e925f346b9fdc42d",
+  "hash": "b24514a2de9ded4a",
   "author": "OverCut",
   "credits": "atlas-credits.txt",
-  "release": "atlas-20261226-history",
+  "release": "atlas-20261226-kerbs",
   "models": {
     "1": {
       "path": "circuits/atlas/001-circuit-paul-ricard.glb",
-      "bytes": 52141064,
-      "sha256": "5b3e01dc31be79cf930701ef2445a985d78d034089955b4bb17bab5cada54e04",
-      "triangles": 2974710,
+      "bytes": 52613132,
+      "sha256": "6956078413787f0a1e515070ec6088c6e468628ebf63b89696872c57506ad1c8",
+      "triangles": 2998590,
       "instances": 10998,
       "textures": 20,
       "maxDeviationM": 0.0001,
@@ -31,15 +31,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1660,
+            "units": 2655,
             "entryM": 1410,
-            "exitM": 1245,
+            "exitM": 1244,
             "contrastM": 975,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8324a",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.654,
           "barrierM": {
@@ -362,9 +362,9 @@
     },
     "9": {
       "path": "circuits/atlas/009-autodromo-hermanos-rodriguez.glb",
-      "bytes": 28146580,
-      "sha256": "f1e7097beb42fa72c8d7193ab0cd6012ea3e974b38d1f1c10db553865ddc01a5",
-      "triangles": 2231988,
+      "bytes": 28239008,
+      "sha256": "b6bac1ca7212c80c00f2cffeab3eaabbdb98358aae3ed516b333fbcdaf4f1efe",
+      "triangles": 2236524,
       "instances": 9102,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -387,15 +387,15 @@
         "photogrammetricTreeHeights": 3929,
         "trackside": {
           "kerbs": {
-            "units": 1458,
-            "entryM": 1419,
-            "exitM": 1052,
+            "units": 1647,
+            "entryM": 1417,
+            "exitM": 1054,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#cf3a30",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.573,
           "barrierM": {
@@ -1021,9 +1021,9 @@
     },
     "21": {
       "path": "circuits/atlas/021-algarve-international-circuit.glb",
-      "bytes": 47197588,
-      "sha256": "7c4cae33bc71bb4a8b5093243af924233c127d45152c6c6abfd19212cade3ec0",
-      "triangles": 1411754,
+      "bytes": 46841340,
+      "sha256": "b600e98b692980cdbbf062def58ef166bfc4ac00bbbee73007fce591518502cd",
+      "triangles": 1393874,
       "instances": 2809,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -1046,15 +1046,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1596,
-            "entryM": 1508,
-            "exitM": 1042,
+            "units": 851,
+            "entryM": 1504,
+            "exitM": 1048,
             "contrastM": 1442,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c9303a",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.443,
           "barrierM": {
@@ -1184,9 +1184,9 @@
     },
     "24": {
       "path": "circuits/atlas/024-autodromo-internazionale-del-mugello.glb",
-      "bytes": 48334232,
-      "sha256": "99264798d891e4c3a410304c0b428345cb5867b876359abcb43cd23e48a7cb04",
-      "triangles": 2595559,
+      "bytes": 48226696,
+      "sha256": "0b84fdea870868cb267cc14ee0bf182ea59d7808cc8fafcd1b79e21da58301f6",
+      "triangles": 2582743,
       "instances": 8463,
       "textures": 20,
       "maxDeviationM": 0.0001,
@@ -1209,16 +1209,17 @@
         "photogrammetricTreeHeights": 4211,
         "trackside": {
           "kerbs": {
-            "units": 1781,
-            "entryM": 1407,
-            "exitM": 1088,
+            "units": 1247,
+            "entryM": 1408,
+            "exitM": 1087,
             "contrastM": 10,
             "colours": [
-              "#ce3230",
-              "#178054",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9",
+              "#2b9363",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.228,
           "barrierM": {
@@ -1378,9 +1379,9 @@
     },
     "28": {
       "path": "circuits/atlas/028-circuit-park-zandvoort.glb",
-      "bytes": 28344808,
-      "sha256": "667f6762256ba47988839d784d856561df1ebd46d6de085f91dcee1819e04668",
-      "triangles": 1344045,
+      "bytes": 28982068,
+      "sha256": "d64ac07745a1af00f4d659747f2037a8ba72c054fba0e19cb58caba4a9908552",
+      "triangles": 1375341,
       "instances": 3603,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -1403,15 +1404,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1300,
+            "units": 2604,
             "entryM": 1219,
             "exitM": 861,
             "contrastM": 238,
             "colours": [
-              "#ed7725",
-              "#f2f1e7"
+              "#ee8a2c",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.187,
           "barrierM": {
@@ -1567,8 +1568,8 @@
     },
     "31": {
       "path": "circuits/atlas/031-circuito-de-jerez-angel-nieto.glb",
-      "bytes": 30027476,
-      "sha256": "1327294838551acbc7c3a949557995776b5fd6f6b442b197ec875dc531e22d16",
+      "bytes": 30027396,
+      "sha256": "a9573acf2e004f573909352f414f55bf026a3c31c312ad29d32f009a2fa6234f",
       "triangles": 2418147,
       "instances": 9574,
       "textures": 23,
@@ -1597,10 +1598,10 @@
             "exitM": 1162,
             "contrastM": 1119,
             "colours": [
-              "#2469ae",
-              "#f2f1e7"
+              "#4f83c4",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.602,
           "barrierM": {
@@ -1695,9 +1696,9 @@
     },
     "33": {
       "path": "circuits/atlas/033-circuit-de-nevers-magny-cours.glb",
-      "bytes": 30763376,
-      "sha256": "9a91918a94f8c7a300259d541120d9d96cbee786d3fe2769e36b0e41cd542f9a",
-      "triangles": 1391273,
+      "bytes": 31066716,
+      "sha256": "03b59371a2d05afeffae6003d4d54829410b62e276433703395f65e43c86a76d",
+      "triangles": 1406441,
       "instances": 2143,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -1720,15 +1721,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1144,
-            "entryM": 1109,
-            "exitM": 667,
+            "units": 1776,
+            "entryM": 1111,
+            "exitM": 666,
             "contrastM": 373,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.789,
           "barrierM": {
@@ -1950,9 +1951,9 @@
     },
     "38": {
       "path": "circuits/atlas/038-fuji-international-speedway.glb",
-      "bytes": 47940608,
-      "sha256": "d6cc51a080edd70647126ff6d7ab7ff66e6afaa8da04771af16c1cadebd90d45",
-      "triangles": 2547216,
+      "bytes": 47833292,
+      "sha256": "f45529092019ab49c47b5b0a947a9caabe8f805ed26916baf189b307c1ce872e",
+      "triangles": 2541768,
       "instances": 9866,
       "textures": 20,
       "maxDeviationM": 0.0001,
@@ -1975,15 +1976,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1274,
-            "entryM": 1267,
-            "exitM": 831,
+            "units": 1047,
+            "entryM": 1269,
+            "exitM": 829,
             "contrastM": 409,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.817,
           "barrierM": {
@@ -2401,9 +2402,9 @@
     },
     "48": {
       "path": "circuits/atlas/048-circuit-de-barcelona-catalunya.glb",
-      "bytes": 33571088,
-      "sha256": "e42c90ab20972de7d263bde1d64b3c2a3284bfdc8492ffacf3218ad4da5d15b2",
-      "triangles": 2633108,
+      "bytes": 33622020,
+      "sha256": "eb0c080c94fb05f97ca17c15fd4b29a8ddfd0d0ec0e61338fa31641739910733",
+      "triangles": 2635652,
       "instances": 10053,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -2426,15 +2427,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1607,
-            "entryM": 1532,
-            "exitM": 1041,
+            "units": 1713,
+            "entryM": 1531,
+            "exitM": 1042,
             "contrastM": 1221,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#cf2233",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.782,
           "barrierM": {
@@ -2567,9 +2568,9 @@
     },
     "52": {
       "path": "circuits/atlas/052-hockenheimring.glb",
-      "bytes": 47858092,
-      "sha256": "8669609d5cb6755155879938c0c99b42f16c97059fe3b099d8ab3de7bf401140",
-      "triangles": 2506162,
+      "bytes": 47901520,
+      "sha256": "4748dcec637f4e2f4b6c88d2c0fdeca85790c750494b0f9683ce5dfd6e13f0bc",
+      "triangles": 2508250,
       "instances": 9901,
       "textures": 23,
       "maxDeviationM": 0.0001,
@@ -2592,15 +2593,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1370,
-            "entryM": 1290,
-            "exitM": 900,
+            "units": 1457,
+            "entryM": 1285,
+            "exitM": 905,
             "contrastM": 590,
             "colours": [
-              "#2469ae",
-              "#f2f1e7"
+              "#2f8fd0",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.81,
           "barrierM": {
@@ -2629,9 +2630,9 @@
     },
     "53": {
       "path": "circuits/atlas/053-hungaroring.glb",
-      "bytes": 28112400,
-      "sha256": "2833763b03e136a9a0e8a1c5ed227ab68c0dc88a1e17ee3b0f9fc42dd631cc7b",
-      "triangles": 2171861,
+      "bytes": 28156488,
+      "sha256": "0d7c9982848f704cf514993e70db81eae794bba48ceeed3f5caada36a82ad5c8",
+      "triangles": 2174069,
       "instances": 8988,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -2654,15 +2655,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1348,
-            "entryM": 1206,
-            "exitM": 953,
+            "units": 1440,
+            "entryM": 1205,
+            "exitM": 954,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.147,
           "barrierM": {
@@ -2849,9 +2850,9 @@
     },
     "60": {
       "path": "circuits/atlas/060-red-bull-ring-spielberg.glb",
-      "bytes": 44282200,
-      "sha256": "b62757ffaceda06c80e201edc45c08d6f7327c27de33ea3260ec4251fc3b2ed4",
-      "triangles": 2407495,
+      "bytes": 44457612,
+      "sha256": "4f48f07244cfb35152958b673fae1549a7b6472031ded72373fa314f0b6a09fe",
+      "triangles": 2416351,
       "instances": 9352,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -2874,15 +2875,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 885,
-            "entryM": 842,
-            "exitM": 663,
+            "units": 1254,
+            "entryM": 841,
+            "exitM": 664,
             "contrastM": 264,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.909,
           "barrierM": {
@@ -3107,9 +3108,9 @@
     },
     "66": {
       "path": "circuits/atlas/066-silverstone-circuit.glb",
-      "bytes": 35347864,
-      "sha256": "fc25f0bd9cbf804883412183997d21a102740656cc76b0ceede56e2eb5c87986",
-      "triangles": 2334648,
+      "bytes": 35604784,
+      "sha256": "da03b13706c0b26af8f1b5a52d1a03ff5f51ac0629d8d89c56701b666985ae9f",
+      "triangles": 2347464,
       "instances": 7729,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -3132,15 +3133,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1608,
+            "units": 2142,
             "entryM": 1478,
             "exitM": 1091,
             "contrastM": 0,
             "colours": [
-              "#21232a",
-              "#f2f1e7"
+              "#2b2b2d",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.631,
           "barrierM": {
@@ -3390,8 +3391,8 @@
     },
     "72": {
       "path": "circuits/atlas/072-autodromo-internazionale-enzo-e-dino-ferrari.glb",
-      "bytes": 46619668,
-      "sha256": "81a7cbf535dad2b6695eda5c533de2886daa4d598c62a4410f2e728ebba845fd",
+      "bytes": 46910768,
+      "sha256": "0220b4d930f7468514f3f7d7fbfab47d0e86e9b8edba4ce2339e170c04327bd2",
       "triangles": 2574450,
       "instances": 10610,
       "textures": 23,
@@ -3420,10 +3421,11 @@
             "exitM": 843,
             "contrastM": 53,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#2b9363",
+              "#f1efe9",
+              "#c8322b"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.232,
           "barrierM": {
@@ -3807,9 +3809,9 @@
     },
     "81": {
       "path": "circuits/atlas/081-circuit-of-the-americas.glb",
-      "bytes": 49141068,
-      "sha256": "b0077714f18ff7aba91c50ba627885eb689287095d95f77af8509b9d468f65c0",
-      "triangles": 2693249,
+      "bytes": 49783136,
+      "sha256": "6122f99e7f870833e8f6077f5f4d8615f94bf5c4229aadfe825b8d656cc2cb66",
+      "triangles": 2725625,
       "instances": 10420,
       "textures": 20,
       "maxDeviationM": 0.0001,
@@ -3832,15 +3834,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1926,
-            "entryM": 1722,
-            "exitM": 1553,
+            "units": 3275,
+            "entryM": 1725,
+            "exitM": 1554,
             "contrastM": 820,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8283c",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.82,
           "barrierM": {
@@ -4039,9 +4041,9 @@
     },
     "87": {
       "path": "circuits/atlas/087-circuit-de-spa-francorchamps.glb",
-      "bytes": 53352152,
-      "sha256": "b5e174dcbefebaa819519e5072839c08daad3610a6cf8c011f9ac4b3e98536f6",
-      "triangles": 3912585,
+      "bytes": 53407828,
+      "sha256": "b54ab4c50d9761c929e28f591b5ec2dff4a0c62b58c545a4e9a96180483043e0",
+      "triangles": 3915393,
       "instances": 15148,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -4064,15 +4066,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1741,
-            "entryM": 1798,
-            "exitM": 989,
+            "units": 1858,
+            "entryM": 1793,
+            "exitM": 994,
             "contrastM": 1239,
             "colours": [
-              "#ce3230",
-              "#f3c52f"
+              "#c62f2c",
+              "#f0cf2e"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.74,
           "barrierM": {
@@ -4298,9 +4300,9 @@
     },
     "93": {
       "path": "circuits/atlas/093-autodromo-nazionale-monza.glb",
-      "bytes": 47972088,
-      "sha256": "051f712dbdda8a00bf637393d15b24cf19a68db8742d37767c99f5551987a6ce",
-      "triangles": 2995326,
+      "bytes": 48171048,
+      "sha256": "7f7e98e7c5320c63f786a17a997c320e7d6deec729a30162b5af2231a57ce5b4",
+      "triangles": 3005406,
       "instances": 12533,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -4323,16 +4325,17 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 927,
-            "entryM": 745,
+            "units": 1347,
+            "entryM": 746,
             "exitM": 602,
             "contrastM": 118,
             "colours": [
-              "#ce3230",
-              "#f2f1e7",
-              "#178054"
+              "#c8322b",
+              "#f1efe9",
+              "#2b9363",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.191,
           "barrierM": {
@@ -4360,8 +4363,8 @@
     },
     "94": {
       "path": "circuits/atlas/094-nurburgring-grand-prix-strecke.glb",
-      "bytes": 49640616,
-      "sha256": "70ab0d9f6c89369e3caec420654a4fe9249fd0cf1ef2e19716954c5d8bc58a19",
+      "bytes": 49643744,
+      "sha256": "14b24ab711d35e9cfe0ec6b08a9fac51118a7471eb9410dd2bc9022f314f8302",
       "triangles": 2817352,
       "instances": 10928,
       "textures": 22,
@@ -4390,10 +4393,10 @@
             "exitM": 1110,
             "contrastM": 387,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.891,
           "barrierM": {
@@ -4422,9 +4425,9 @@
     },
     "95": {
       "path": "circuits/atlas/095-autodromo-jose-carlos-pace.glb",
-      "bytes": 47461924,
-      "sha256": "f03d18141740af9c804d97f542f979e0259612cf0b110f25fdade14746f6c553",
-      "triangles": 2273605,
+      "bytes": 48164712,
+      "sha256": "f7fe19b2fa7c0f8cf452ebe68f43dc96798e267f13e29ba838058d711d79f863",
+      "triangles": 2308429,
       "instances": 8654,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -4447,16 +4450,16 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1451,
-            "entryM": 1274,
-            "exitM": 757,
+            "units": 2902,
+            "entryM": 1271,
+            "exitM": 760,
             "contrastM": 362,
             "colours": [
-              "#178054",
-              "#f2f1e7",
-              "#f3c52f"
+              "#f1efe9",
+              "#e3b81e",
+              "#128a45"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.266,
           "barrierM": {
@@ -4555,9 +4558,9 @@
     },
     "98": {
       "path": "circuits/atlas/098-circuit-gilles-villeneuve.glb",
-      "bytes": 41786032,
-      "sha256": "8339aed4af692c74404debb546f3b834119c52b77570c91d54e1504d4c8b2948",
-      "triangles": 1260204,
+      "bytes": 42027700,
+      "sha256": "f92f555ffeb8b007973288a821e00f67c332b6c18afcfa75593da7c212bc0c87",
+      "triangles": 1272132,
       "instances": 3600,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -4580,15 +4583,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 997,
-            "entryM": 968,
-            "exitM": 526,
+            "units": 1494,
+            "entryM": 969,
+            "exitM": 523,
             "contrastM": 6,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.201,
           "barrierM": {
@@ -4616,9 +4619,9 @@
     },
     "99": {
       "path": "circuits/atlas/099-brands-hatch-circuit.glb",
-      "bytes": 27781932,
-      "sha256": "b3915787fef923e6c716a207c88f48e245100019e9d46d6969ab42a8bda90510",
-      "triangles": 2237219,
+      "bytes": 28365788,
+      "sha256": "41f9eefa2e3d998506336f8db5fb586bf312a4e36f59d52276d37767bcff5cc8",
+      "triangles": 2266307,
       "instances": 8453,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -4641,15 +4644,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1061,
+            "units": 2273,
             "entryM": 1036,
             "exitM": 555,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#b8282b",
+              "#e8b92e"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.149,
           "barrierM": {
@@ -4679,9 +4682,9 @@
     },
     "100": {
       "path": "circuits/atlas/100-silverstone-circuit-2008.glb",
-      "bytes": 35901880,
-      "sha256": "a51bcb719fbbb71664b468458122873cf1145bc1c684a38c900de9f038211aea",
-      "triangles": 2551573,
+      "bytes": 36310516,
+      "sha256": "af7b1b4fd127a1c16207175938a4996d20e9976629df4370789ca4ef94ab41a9",
+      "triangles": 2571733,
       "instances": 7958,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -4704,15 +4707,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1402,
+            "units": 2242,
             "entryM": 1402,
             "exitM": 840,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#2a47a0",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.659,
           "barrierM": {
@@ -4934,9 +4937,9 @@
     },
     "106": {
       "path": "circuits/atlas/106-suzuka-international-racing-course.glb",
-      "bytes": 37013260,
-      "sha256": "704ff089ecc64ec3ae169502a8e07919497a4882701e107f9583c599ba7d51e1",
-      "triangles": 2534990,
+      "bytes": 37436684,
+      "sha256": "bed78e2a2c42e68078ece3c53f5c45f4eb8c76a25e6c48ecf3ec149bfd8df35e",
+      "triangles": 2556350,
       "instances": 7660,
       "textures": 25,
       "maxDeviationM": 0.0001,
@@ -4959,15 +4962,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1780,
-            "entryM": 1602,
+            "units": 2670,
+            "entryM": 1599,
             "exitM": 1068,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.504,
           "barrierM": {
@@ -4997,9 +5000,9 @@
     },
     "107": {
       "path": "circuits/atlas/107-canadian-tire-motorsport-park.glb",
-      "bytes": 42094820,
-      "sha256": "f5b9f7d6fc90c4475bf231cc1ca9fa891019532ef550fafe404f3f4846119b1c",
-      "triangles": 2176445,
+      "bytes": 42320612,
+      "sha256": "73173784d0b2d9d0817b493f2d8e61332104827f60f5e19a99de6f5cc688a1f7",
+      "triangles": 2187941,
       "instances": 8548,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -5022,15 +5025,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 798,
+            "units": 1277,
             "entryM": 791,
             "exitM": 486,
             "contrastM": 43,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#bd5a50",
+              "#d9d5cb"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.606,
           "barrierM": {
@@ -5474,8 +5477,8 @@
     },
     "118": {
       "path": "circuits/atlas/118-donington-park-racing-circuit.glb",
-      "bytes": 29787600,
-      "sha256": "a32416a8de310a05c5588c1f99e216dbf446253000f224d8e81d1b42a0d05851",
+      "bytes": 29771616,
+      "sha256": "0e57347454faa782559aa08078f5af0b8e0cef04b62f632bc931301bb420ada9",
       "triangles": 1718156,
       "instances": 4647,
       "textures": 22,
@@ -5504,10 +5507,10 @@
             "exitM": 666,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#f1efe9",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.591,
           "barrierM": {
@@ -6959,9 +6962,9 @@
     },
     "156": {
       "path": "circuits/atlas/156-buddh-international-circuit.glb",
-      "bytes": 27464296,
-      "sha256": "0a5b02efd141585c1419abfaefcada3e8b25c4dcfa96879e627a4249c98c0621",
-      "triangles": 1262536,
+      "bytes": 27329748,
+      "sha256": "13d516f14f9a7ce1fc186129bc611ff9c602816eccd97ff324c19ba544c5be07",
+      "triangles": 1255840,
       "instances": 2522,
       "textures": 20,
       "maxDeviationM": 0.0001,
@@ -6984,15 +6987,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1403,
-            "entryM": 1210,
-            "exitM": 1033,
+            "units": 1124,
+            "entryM": 1211,
+            "exitM": 1032,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.0,
           "barrierM": {
@@ -7022,9 +7025,9 @@
     },
     "157": {
       "path": "circuits/atlas/157-lusail-international-circuit.glb",
-      "bytes": 28307852,
-      "sha256": "9667498eab6059382ff2efbe205fa3d83c406d95ee0427349d4182df5155cd24",
-      "triangles": 1303808,
+      "bytes": 28097272,
+      "sha256": "504897e72ee806a39d0b302fb4049d312c9584a0d5ce8d64283ae8642287fa83",
+      "triangles": 1293272,
       "instances": 1909,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -7047,15 +7050,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1745,
+            "units": 1306,
             "entryM": 1374,
             "exitM": 1237,
             "contrastM": 0,
             "colours": [
-              "#8e2449",
-              "#f2f1e7"
+              "#7d1f3f",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.068,
           "barrierM": {
@@ -7254,9 +7257,9 @@
     },
     "218": {
       "path": "circuits/atlas/218-sepang-international-circuit.glb",
-      "bytes": 27201536,
-      "sha256": "7a43ad458b8768d89877d35264ccd6ae01be1be748816562a6516832a47009b7",
-      "triangles": 1826464,
+      "bytes": 27006644,
+      "sha256": "70f3bd3a74b8d6e2e14615e1bbfaf8a5378e385088bbbd6fe4811c9284a33d9b",
+      "triangles": 1816816,
       "instances": 6693,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -7279,15 +7282,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1615,
-            "entryM": 1432,
-            "exitM": 987,
+            "units": 1213,
+            "entryM": 1433,
+            "exitM": 986,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.175,
           "barrierM": {
@@ -7315,9 +7318,9 @@
     },
     "219": {
       "path": "circuits/atlas/219-shanghai-international-circuit.glb",
-      "bytes": 28725504,
-      "sha256": "a44987b6b8785a277cd7f98604a417d6003bb8b0c97dcbaf30b139302cc7547c",
-      "triangles": 1506587,
+      "bytes": 28569608,
+      "sha256": "7fbba29a67dc243025551eb0c0574ec03239d33727ba27e2ff8517f7748b4a28",
+      "triangles": 1499003,
       "instances": 3814,
       "textures": 19,
       "maxDeviationM": 0.0001,
@@ -7340,15 +7343,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1263,
-            "entryM": 1141,
-            "exitM": 752,
+            "units": 947,
+            "entryM": 1139,
+            "exitM": 754,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.0,
           "barrierM": {
@@ -7376,9 +7379,9 @@
     },
     "220": {
       "path": "circuits/atlas/220-tosfed-istanbul-park.glb",
-      "bytes": 27649080,
-      "sha256": "72a32e935063745728dfbc5f4b27eff3c0b70d605e01d7365b7b7460af67cced",
-      "triangles": 1815563,
+      "bytes": 27448056,
+      "sha256": "2ca8af7d8fd5718e3ba9e38258659eecd44b8fd89a309681a3f8f001fc3b95b2",
+      "triangles": 1805435,
       "instances": 5778,
       "textures": 18,
       "maxDeviationM": 0.0001,
@@ -7401,15 +7404,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1683,
-            "entryM": 1460,
-            "exitM": 1064,
+            "units": 1261,
+            "entryM": 1462,
+            "exitM": 1062,
             "contrastM": 0,
             "colours": [
-              "#2469ae",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.0,
           "barrierM": {
@@ -7437,9 +7440,9 @@
     },
     "221": {
       "path": "circuits/atlas/221-yas-marina-circuit.glb",
-      "bytes": 29735264,
-      "sha256": "b417072dca74c69cec277efb06431897c2536ca10175e042deb71cb01c544626",
-      "triangles": 1354017,
+      "bytes": 29375940,
+      "sha256": "c9ee25758e61da3f6c0556ff98665f3efe29cf1d32aed288218be41e0fd96b84",
+      "triangles": 1336497,
       "instances": 2966,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -7462,15 +7465,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1447,
-            "entryM": 1185,
-            "exitM": 979,
+            "units": 717,
+            "entryM": 1186,
+            "exitM": 978,
             "contrastM": 0,
             "colours": [
-              "#2469ae",
-              "#f2f1e7"
+              "#d23a35",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.091,
           "barrierM": {
@@ -7498,9 +7501,9 @@
     },
     "222": {
       "path": "circuits/atlas/222-korea-international-circuit.glb",
-      "bytes": 27315644,
-      "sha256": "cdb9bc6f23237ffd71a26707cdff0d5be50b771ec417b03817c31f6c916df14b",
-      "triangles": 1059217,
+      "bytes": 27105496,
+      "sha256": "11706eeaf070b626bfd2e2c3efbf6aa8b31509e6b3ea8844f96f8a278856df33",
+      "triangles": 1048513,
       "instances": 1821,
       "textures": 20,
       "maxDeviationM": 0.0001,
@@ -7523,15 +7526,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1793,
-            "entryM": 1481,
-            "exitM": 1205,
+            "units": 1347,
+            "entryM": 1485,
+            "exitM": 1201,
             "contrastM": 0,
             "colours": [
-              "#2469ae",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.759,
           "barrierM": {
@@ -7560,9 +7563,9 @@
     },
     "223": {
       "path": "circuits/atlas/223-bahrain-international-circuit.glb",
-      "bytes": 25837820,
-      "sha256": "b4f852d3d09bc6e451d2a6a0480055c42774df58b7002ae32b0ed22183e83683",
-      "triangles": 1091057,
+      "bytes": 25660808,
+      "sha256": "49ef1ddddde382af37cda47b34103adf5bc09050321000400ad5ac294061d3e7",
+      "triangles": 1082345,
       "instances": 1702,
       "textures": 19,
       "maxDeviationM": 0.0001,
@@ -7585,15 +7588,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1445,
+            "units": 1082,
             "entryM": 1246,
             "exitM": 922,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.632,
           "barrierM": {
@@ -7621,8 +7624,8 @@
     },
     "224": {
       "path": "circuits/atlas/224-autodromo-do-estoril.glb",
-      "bytes": 32581976,
-      "sha256": "767cda99d6a2f26a13af350f3adcdbce2a037e42b96cfa172a30dd28a895c20b",
+      "bytes": 32580708,
+      "sha256": "34884ce944b777019b7b35d3e250778e05c74172f62b96b50fdaaa93b332e106",
       "triangles": 1809416,
       "instances": 4417,
       "textures": 21,
@@ -7651,10 +7654,10 @@
             "exitM": 625,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#cc4a4a",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "V"
           },
           "mappedBarrierShare": 0.917,
           "barrierM": {
@@ -7683,9 +7686,9 @@
     },
     "225": {
       "path": "circuits/atlas/225-kyalami-racing-circuit.glb",
-      "bytes": 25877476,
-      "sha256": "c390e2ecbaae80a35bf2099378347cfc8f6b9a122ef1d0340baac34714c39690",
-      "triangles": 1600106,
+      "bytes": 26214064,
+      "sha256": "b833166fc972b8f4ec21866f3f9b98a427c0d16bf965010eb0b4bc2f512ea3e9",
+      "triangles": 1616738,
       "instances": 4965,
       "textures": 19,
       "maxDeviationM": 0.0001,
@@ -7708,15 +7711,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1389,
-            "entryM": 1235,
+            "units": 2082,
+            "entryM": 1236,
             "exitM": 847,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c4474c",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.0,
           "barrierM": {
@@ -7744,8 +7747,8 @@
     },
     "226": {
       "path": "circuits/atlas/226-circuito-de-madrid-jarama-race.glb",
-      "bytes": 29796972,
-      "sha256": "ae459102720b689cc9c8dbae6f8fa3169b594e22cc1b5287a833737c7b777417",
+      "bytes": 29801668,
+      "sha256": "a41597362744776fadf8cbf7ecd15969a2c6f1e961582d6a60bc69ab8186785c",
       "triangles": 1210753,
       "instances": 1673,
       "textures": 21,
@@ -7774,10 +7777,10 @@
             "exitM": 728,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#b8505a",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "V"
           },
           "mappedBarrierShare": 0.0,
           "barrierM": {
@@ -7806,8 +7809,8 @@
     },
     "227": {
       "path": "circuits/atlas/227-anderstorp-raceway.glb",
-      "bytes": 23068840,
-      "sha256": "962207a69ac47036c8158b5dd0adc180837d9a36bb205ed743c975409aca6bb3",
+      "bytes": 23056200,
+      "sha256": "d0f9cf4d078f4ddbad222c15e4f308741297894f4c0d6f12acc81021c55ea91e",
       "triangles": 2153613,
       "instances": 8683,
       "textures": 19,
@@ -7836,8 +7839,7 @@
             "exitM": 404,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#b4b0a5"
             ],
             "confidence": "NV"
           },
@@ -7866,8 +7868,8 @@
     },
     "228": {
       "path": "circuits/atlas/228-dijon-prenois.glb",
-      "bytes": 27695608,
-      "sha256": "f30226ebaed2a01c3faa1ebbd28e93f669ce58c656888dd21f72c0261f62a394",
+      "bytes": 27695604,
+      "sha256": "4717a2d15ec39ca41ce5b9b368ac54339a15ccc66627561f2e4221a9846d6302",
       "triangles": 2121337,
       "instances": 8059,
       "textures": 22,
@@ -7896,10 +7898,10 @@
             "exitM": 504,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c0453a",
+              "#efece4"
             ],
-            "confidence": "NV"
+            "confidence": "V"
           },
           "mappedBarrierShare": 0.844,
           "barrierM": {
@@ -7988,9 +7990,9 @@
     },
     "230": {
       "path": "circuits/atlas/230-autodromo-juan-y-oscar-galvez.glb",
-      "bytes": 27891456,
-      "sha256": "9854efb77a495f5f99dd3805a52cc0d1decb0cd3cd4980d719472b2e3a7fba2e",
-      "triangles": 1125275,
+      "bytes": 27709252,
+      "sha256": "805b6e06202abea1be8198ae44d04518dbfffb291c31d5afdb693562afd24bfe",
+      "triangles": 1116395,
       "instances": 1326,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -8013,15 +8015,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1487,
-            "entryM": 1516,
-            "exitM": 716,
+            "units": 1117,
+            "entryM": 1517,
+            "exitM": 715,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c23a46",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.004,
           "barrierM": {
@@ -9291,9 +9293,9 @@
     },
     "262": {
       "path": "circuits/atlas/262-autodromo-de-buenos-aires-1974-1981.glb",
-      "bytes": 30087456,
-      "sha256": "a7ab95a446dacf5a2300b52822d77016e158aa69b08d8a954bf5c8e28b21a9f2",
-      "triangles": 1564090,
+      "bytes": 31090660,
+      "sha256": "bb1556597cec1552368ed03c383de83b12df7670b440b4ca5df161e952b9657a",
+      "triangles": 1613434,
       "instances": 3808,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -9316,15 +9318,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1372,
-            "entryM": 1454,
-            "exitM": 602,
+            "units": 3428,
+            "entryM": 1457,
+            "exitM": 599,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c84a5a",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.004,
           "barrierM": {
@@ -9351,9 +9353,9 @@
     },
     "164": {
       "path": "circuits/atlas/164-circuit-de-barcelona-catalunya-1991-1994.glb",
-      "bytes": 35981792,
-      "sha256": "8b5de763aa4a551491b6925ca8909fa2bcebe88ae7ff59643c974c08b5be6f70",
-      "triangles": 2940267,
+      "bytes": 36032996,
+      "sha256": "0cd9758fe470e35064d5cc4a7e653441bbc620fa30a53c447e6c07b8242be9d6",
+      "triangles": 2942787,
       "instances": 10256,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -9376,15 +9378,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1521,
-            "entryM": 1461,
-            "exitM": 978,
+            "units": 1626,
+            "entryM": 1464,
+            "exitM": 975,
             "contrastM": 750,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#4a86bd",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.754,
           "barrierM": {
@@ -9414,9 +9416,9 @@
     },
     "165": {
       "path": "circuits/atlas/165-circuit-de-barcelona-catalunya-1995-2003.glb",
-      "bytes": 35345312,
-      "sha256": "5a1f9e54fa87f12a62991eb9ccdbfbc8f9af82de06f49f678055853d89d7f56d",
-      "triangles": 2891715,
+      "bytes": 35392212,
+      "sha256": "fc93eaf2bc683970e798b8c0ce6dac5b8af0ddfbfa9715358e25b223062b2ff0",
+      "triangles": 2894019,
       "instances": 10220,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -9439,15 +9441,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1419,
-            "entryM": 1345,
-            "exitM": 930,
+            "units": 1515,
+            "entryM": 1344,
+            "exitM": 931,
             "contrastM": 744,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#4a80b8",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.728,
           "barrierM": {
@@ -9477,9 +9479,9 @@
     },
     "166": {
       "path": "circuits/atlas/166-circuit-de-barcelona-catalunya-2004-2006.glb",
-      "bytes": 35602964,
-      "sha256": "b375f4959de736154f06fdb8cca3dfb0644327e66087ba923f7ea27e7e762039",
-      "triangles": 2881518,
+      "bytes": 35649996,
+      "sha256": "6d94ac26a0c3c51e52d8bc158bc18491355b4630879b5a4ab7752d8e5157fcbf",
+      "triangles": 2883846,
       "instances": 10006,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -9502,15 +9504,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1457,
+            "units": 1554,
             "entryM": 1344,
             "exitM": 990,
             "contrastM": 725,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#d2323a",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.756,
           "barrierM": {
@@ -9540,9 +9542,9 @@
     },
     "167": {
       "path": "circuits/atlas/167-circuit-de-barcelona-catalunya-2007-2020.glb",
-      "bytes": 33257004,
-      "sha256": "90e282fae0b61be4141a561f784224fb94c00c9915691fbd19b0083ea4786ed2",
-      "triangles": 2618200,
+      "bytes": 33306800,
+      "sha256": "3f07ec1cbddbb12f3beec60f9ce7452f9fa63a663e388e3d1a28f57be0404f57",
+      "triangles": 2620696,
       "instances": 10021,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -9565,15 +9567,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1570,
-            "entryM": 1414,
-            "exitM": 1099,
+            "units": 1674,
+            "entryM": 1411,
+            "exitM": 1102,
             "contrastM": 1096,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#cc2a30",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.773,
           "barrierM": {
@@ -9607,9 +9609,9 @@
     },
     "168": {
       "path": "circuits/atlas/168-circuit-de-barcelona-catalunya-2021-2022.glb",
-      "bytes": 33216544,
-      "sha256": "38fe51e95d653a70467c9d99deb81a86323f5082541876d28cfb3a055b96fd83",
-      "triangles": 2622305,
+      "bytes": 33266736,
+      "sha256": "2c1a9ba89e708e6d439a9b2c5cc403660609261fb598148f3c5571de118d27be",
+      "triangles": 2624801,
       "instances": 10055,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -9632,13 +9634,13 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1553,
-            "entryM": 1450,
-            "exitM": 1037,
+            "units": 1657,
+            "entryM": 1446,
+            "exitM": 1041,
             "contrastM": 1047,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#cc2a30",
+              "#f1efe9"
             ],
             "confidence": "V"
           },
@@ -9674,9 +9676,9 @@
     },
     "169": {
       "path": "circuits/atlas/169-fuji-international-speedway-1976-1977.glb",
-      "bytes": 45701212,
-      "sha256": "d5c788f8c7b510eb56bd816fcfe4837dbbb7d4b69814a1d6ba47e982327d246d",
-      "triangles": 2456959,
+      "bytes": 46232720,
+      "sha256": "6cdca87dc5fbf1095c4bb8ec04666b8373f084c0ff6d4bce3a040d1a7783fa5e",
+      "triangles": 2483815,
       "instances": 9553,
       "textures": 20,
       "maxDeviationM": 0.0001,
@@ -9699,15 +9701,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 640,
+            "units": 1759,
             "entryM": 713,
             "exitM": 342,
             "contrastM": 49,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#a8433f",
+              "#e6e0d6"
             ],
-            "confidence": "NV"
+            "confidence": "V"
           },
           "mappedBarrierShare": 0.565,
           "barrierM": {
@@ -9736,9 +9738,9 @@
     },
     "170": {
       "path": "circuits/atlas/170-hockenheimring-1977-1981.glb",
-      "bytes": 51911760,
-      "sha256": "d707227a9fb13343f015c2aed7242cb1eb2f606c836be5aaf59ced0b4d129af6",
-      "triangles": 3582963,
+      "bytes": 52234176,
+      "sha256": "5245f5913630796d7a25dd7a4610ef3dc9b4171cd6b27a96d030dfd976d1f4de",
+      "triangles": 3598875,
       "instances": 14494,
       "textures": 23,
       "maxDeviationM": 0.0002,
@@ -9761,15 +9763,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1106,
-            "entryM": 1051,
-            "exitM": 718,
+            "units": 1769,
+            "entryM": 1049,
+            "exitM": 719,
             "contrastM": 57,
             "colours": [
-              "#2469ae",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.382,
           "barrierM": {
@@ -9798,9 +9800,9 @@
     },
     "171": {
       "path": "circuits/atlas/171-hockenheimring-1982-2001.glb",
-      "bytes": 52335668,
-      "sha256": "1c1a2af469be60ac1330f6df99b902b7373ccb5c24c5ac2fd89c71b06d047557",
-      "triangles": 3621145,
+      "bytes": 52372944,
+      "sha256": "81f3d0ab618cfd2a44d0ab65fe5be594bd7484758c2edc7a08a7f8ae213d609f",
+      "triangles": 3622969,
       "instances": 14510,
       "textures": 23,
       "maxDeviationM": 0.0002,
@@ -9823,15 +9825,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1154,
+            "units": 1230,
             "entryM": 1123,
             "exitM": 725,
             "contrastM": 41,
             "colours": [
-              "#2469ae",
-              "#f2f1e7"
+              "#2c4f9e",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.382,
           "barrierM": {
@@ -9860,9 +9862,9 @@
     },
     "173": {
       "path": "circuits/atlas/173-hungaroring-1986-1988.glb",
-      "bytes": 31018368,
-      "sha256": "2359d8944c813af53d8f94600e25b1c7575177d323689e2aa56cf9c41f987166",
-      "triangles": 2379582,
+      "bytes": 31455640,
+      "sha256": "4fef0f1e15ef4c9d95e447ba9adc76894ea4b5ea18fc2139645cadf07dd65d91",
+      "triangles": 2400870,
       "instances": 8277,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -9885,15 +9887,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1477,
+            "units": 2364,
             "entryM": 1353,
-            "exitM": 1011,
+            "exitM": 1012,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.131,
           "barrierM": {
@@ -9921,9 +9923,9 @@
     },
     "174": {
       "path": "circuits/atlas/174-hungaroring-1989-2002.glb",
-      "bytes": 30113148,
-      "sha256": "5f95c49aa58605c3010ee732a72f4c255f3e21e64b2ae57b5c47158c16e0d3b7",
-      "triangles": 2308643,
+      "bytes": 30338180,
+      "sha256": "7e3b5c455cf0ca8d667ac4507e9dfe0a3512ba723c7479d2bfcfa9ecf3bc2583",
+      "triangles": 2319491,
       "instances": 8277,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -9946,15 +9948,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1354,
-            "entryM": 1217,
-            "exitM": 951,
+            "units": 1806,
+            "entryM": 1219,
+            "exitM": 949,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.134,
           "barrierM": {
@@ -9982,9 +9984,9 @@
     },
     "175": {
       "path": "circuits/atlas/175-autodromo-internazionale-enzo-e-dino-ferrari-1980-1994.glb",
-      "bytes": 48898160,
-      "sha256": "104f753ac80186eb01a2e389bc86741a8ab862df04aa2ef17f9f8a9283ab8f4b",
-      "triangles": 2836475,
+      "bytes": 48645760,
+      "sha256": "41393b9eb16dcf5c2298a4d8902d85c06885e5a13eb04d36cd582afb1295bb28",
+      "triangles": 2823875,
       "instances": 10689,
       "textures": 23,
       "maxDeviationM": 0.0001,
@@ -10007,15 +10009,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1093,
-            "entryM": 892,
-            "exitM": 805,
+            "units": 568,
+            "entryM": 890,
+            "exitM": 807,
             "contrastM": 3,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.234,
           "barrierM": {
@@ -10045,8 +10047,8 @@
     },
     "176": {
       "path": "circuits/atlas/176-autodromo-internazionale-enzo-e-dino-ferrari-1995-2006.glb",
-      "bytes": 49426072,
-      "sha256": "fd77624c9726bdfad801a81366ba980317c3f460ba00cb4fc699eadfee49a031",
+      "bytes": 49407812,
+      "sha256": "d47f995cd731087236bf6ddbf2b547dd1feb51d906256fcbefdf48893ea85891",
       "triangles": 2870753,
       "instances": 10641,
       "textures": 23,
@@ -10075,10 +10077,10 @@
             "exitM": 966,
             "contrastM": 3,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#f1efe9",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.231,
           "barrierM": {
@@ -10108,9 +10110,9 @@
     },
     "177": {
       "path": "circuits/atlas/177-indianapolis-motor-speedway-2000-2007.glb",
-      "bytes": 45627064,
-      "sha256": "efb3d79387aaf62908c8cea2b59daf16422cfe95473c797ac0b597ee4d4abb57",
-      "triangles": 1002881,
+      "bytes": 45636560,
+      "sha256": "166c42f1d51d84808bdf92fe523f8a7e049039ea7999f84e187ba619191ab2b3",
+      "triangles": 1003346,
       "instances": 2046,
       "textures": 15,
       "maxDeviationM": 0.0001,
@@ -10133,17 +10135,17 @@
         "photogrammetricTreeHeights": 0,
         "pit": {
           "kind": "survey",
-          "hash": "8264b14adb276018",
-          "lengthM": 1575.436,
+          "hash": "f7fa5020eb2598f6",
+          "lengthM": 1574.979,
           "widthM": 7.5
         }
       }
     },
     "178": {
       "path": "circuits/atlas/178-autodromo-jose-carlos-pace-1976-1980.glb",
-      "bytes": 56282164,
-      "sha256": "449215fd531f60b05427faf2ad3bbfe363dae316ced2d7389c096cfc1b1e6a64",
-      "triangles": 3062612,
+      "bytes": 57071724,
+      "sha256": "e9f7b59a026b3672071c8d7b1ebf69e58dc46c2964b4f9707127d57db9c98c8b",
+      "triangles": 3101084,
       "instances": 10407,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -10166,15 +10168,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 2145,
-            "entryM": 1824,
-            "exitM": 1176,
+            "units": 3748,
+            "entryM": 1825,
+            "exitM": 1175,
             "contrastM": 198,
             "colours": [
-              "#b8322b",
-              "#ece9df"
+              "#3a3a3c",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.128,
           "barrierM": {
@@ -10204,9 +10206,9 @@
     },
     "179": {
       "path": "circuits/atlas/179-circuito-de-jerez-angel-nieto-1986-1990.glb",
-      "bytes": 32717332,
-      "sha256": "a483e27413b6e1a09589e809862167bdb1f4ae3c52401b828c85a134cfaf9827",
-      "triangles": 2648313,
+      "bytes": 34543500,
+      "sha256": "d9468ce696b1d88887da179dd83cfa42c6f3e10af0b6dea6ca5fb4857363c59a",
+      "triangles": 2737929,
       "instances": 9151,
       "textures": 23,
       "maxDeviationM": 0.0001,
@@ -10229,15 +10231,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1866,
-            "entryM": 1598,
-            "exitM": 1202,
+            "units": 5600,
+            "entryM": 1599,
+            "exitM": 1201,
             "contrastM": 954,
             "colours": [
-              "#2469ae",
-              "#f2f1e7"
+              "#f1efe9",
+              "#3a4a7a"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.551,
           "barrierM": {
@@ -10269,9 +10271,9 @@
     },
     "180": {
       "path": "circuits/atlas/180-long-beach-street-circuit-1976-1981.glb",
-      "bytes": 48691892,
-      "sha256": "152a04487a356331f3651496e142ce4a2db41efe77678f40ee4aa6fd90c59c42",
-      "triangles": 1275266,
+      "bytes": 48701916,
+      "sha256": "d960f40fdc73b132f2ef19a9784165235699723085ffc9e5d3a378a0aeed4159",
+      "triangles": 1275560,
       "instances": 2394,
       "textures": 23,
       "maxDeviationM": 0.0001,
@@ -10302,9 +10304,9 @@
     },
     "181": {
       "path": "circuits/atlas/181-long-beach-street-circuit-1982.glb",
-      "bytes": 49179532,
-      "sha256": "dd59f9e9e1a7150a3eb884115d97ba579b5b46d68f0bcaaf5b9fefbf8017343a",
-      "triangles": 1292992,
+      "bytes": 49181160,
+      "sha256": "d6f43255e87da28f6a731e8e163e34f6d8713961b5eeed1e6776d1b3b1636f00",
+      "triangles": 1293140,
       "instances": 2448,
       "textures": 23,
       "maxDeviationM": 0.0001,
@@ -10335,9 +10337,9 @@
     },
     "182": {
       "path": "circuits/atlas/182-long-beach-street-circuit-1983.glb",
-      "bytes": 47656504,
-      "sha256": "ff7af541dd47662c86019d22505d199df042468951769ebe4a542a8dd88ea025",
-      "triangles": 1184172,
+      "bytes": 47654004,
+      "sha256": "d905fd03b8e3d7fa763f2b36b2be7a7c1cc0d70035fb05ea5fc053b324a68b1d",
+      "triangles": 1184187,
       "instances": 2139,
       "textures": 23,
       "maxDeviationM": 0.0001,
@@ -10431,9 +10433,9 @@
     },
     "184": {
       "path": "circuits/atlas/184-circuit-de-nevers-magny-cours-1992-2002.glb",
-      "bytes": 29226864,
-      "sha256": "9bc6017667982e2a38008a833f15d159c1fa4279822aa3d8495dca983a6931e1",
-      "triangles": 1268248,
+      "bytes": 29500484,
+      "sha256": "de34720ea1d460550d3df53b7ca570c8d3ecd39b7762db03df0ea4bc41c3313a",
+      "triangles": 1281952,
       "instances": 2061,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -10456,15 +10458,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1036,
-            "entryM": 1000,
+            "units": 1607,
+            "entryM": 1002,
             "exitM": 607,
             "contrastM": 118,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.775,
           "barrierM": {
@@ -10494,9 +10496,9 @@
     },
     "185": {
       "path": "circuits/atlas/185-marina-bay-street-circuit-2008-2012.glb",
-      "bytes": 42939848,
-      "sha256": "3113fad6137214259306b94af0b12f6a52554c9db8d7bec85377c2fc8072191a",
-      "triangles": 1695613,
+      "bytes": 42894320,
+      "sha256": "a454407347d3082860dc460c7dbf2083839e039489847b0ebafc22f19046cfaf",
+      "triangles": 1694351,
       "instances": 3478,
       "textures": 25,
       "maxDeviationM": 0.0001,
@@ -10527,9 +10529,9 @@
     },
     "186": {
       "path": "circuits/atlas/186-marina-bay-street-circuit-2013-2014.glb",
-      "bytes": 43111860,
-      "sha256": "be66a44da606819572df8c9f233de04975fbf80649cac4fd7f90a0728090d0a9",
-      "triangles": 1705617,
+      "bytes": 42991500,
+      "sha256": "e7d4766af8c062359ac4b58da2da675a6c48f50c37e1982ce8aa66e9d36ded76",
+      "triangles": 1701987,
       "instances": 3504,
       "textures": 25,
       "maxDeviationM": 0.0001,
@@ -10560,9 +10562,9 @@
     },
     "187": {
       "path": "circuits/atlas/187-marina-bay-street-circuit-2015-2022.glb",
-      "bytes": 43063152,
-      "sha256": "8f4494354a895ad2146f35a41d57be3ef094a1d491a5a769a89ed5cd2acc05b7",
-      "triangles": 1699684,
+      "bytes": 42942660,
+      "sha256": "5c328604291192c317dd2adbd68b2e7c5c8c7a0e209340b638604d0a4b868f66",
+      "triangles": 1696054,
       "instances": 3482,
       "textures": 25,
       "maxDeviationM": 0.0001,
@@ -10593,9 +10595,9 @@
     },
     "188": {
       "path": "circuits/atlas/188-albert-park-circuit-1996-2019.glb",
-      "bytes": 42349992,
-      "sha256": "122844fa57be6b346bc45120648562a7f6e4b241780b6786278c3a29298428e8",
-      "triangles": 1915170,
+      "bytes": 42459036,
+      "sha256": "800105dbac4c0315cacb0f66c03b1a8eab52f2acfc55016b0fa90d2bc8c45200",
+      "triangles": 1918362,
       "instances": 3358,
       "textures": 25,
       "maxDeviationM": 0.0001,
@@ -10626,9 +10628,9 @@
     },
     "189": {
       "path": "circuits/atlas/189-autodromo-hermanos-rodriguez-1986-1992.glb",
-      "bytes": 31007816,
-      "sha256": "090ea3c25d107003a8fd794a4468b594ef5ed899c3491b5cb4d1deb58f790397",
-      "triangles": 2470548,
+      "bytes": 30790168,
+      "sha256": "49336d652d1ab9ad868d5ca8e65acfbfcf8e0d8164150568489465008c5f77e0",
+      "triangles": 2459796,
       "instances": 8974,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -10651,15 +10653,17 @@
         "photogrammetricTreeHeights": 3865,
         "trackside": {
           "kerbs": {
-            "units": 1412,
-            "entryM": 1519,
-            "exitM": 883,
+            "units": 964,
+            "entryM": 1516,
+            "exitM": 886,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#f1efe9",
+              "#c9707a",
+              "#f1efe9",
+              "#8fb0a0"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.575,
           "barrierM": {
@@ -10754,9 +10758,9 @@
     },
     "192": {
       "path": "circuits/atlas/192-circuit-gilles-villeneuve-1978.glb",
-      "bytes": 45397356,
-      "sha256": "9282153c3bb831e18e0a44366e08a93c171dba41285073f6facc23e4f3660539",
-      "triangles": 1552936,
+      "bytes": 46274316,
+      "sha256": "e38625bdbbd45b2b98b782fbac85968279df1bfdab99989cb5890620c0500a84",
+      "triangles": 1595824,
       "instances": 3586,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -10779,15 +10783,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1191,
-            "entryM": 1204,
-            "exitM": 583,
+            "units": 2978,
+            "entryM": 1207,
+            "exitM": 581,
             "contrastM": 7,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#a8433a",
+              "#dcd8cf"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.154,
           "barrierM": {
@@ -10816,9 +10820,9 @@
     },
     "193": {
       "path": "circuits/atlas/193-circuit-gilles-villeneuve-1979-1986.glb",
-      "bytes": 44869812,
-      "sha256": "03a5016c61e6addbfe2aeba73d10fa52eb9741d7877408acd5b6682ef08c9f63",
-      "triangles": 1508200,
+      "bytes": 45324636,
+      "sha256": "9cf9a308b79f2a263c9661551a85eb8607471a3aaeef01bdcd773b3345cf8441",
+      "triangles": 1530592,
       "instances": 3564,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -10841,15 +10845,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1064,
+            "units": 1997,
             "entryM": 1048,
             "exitM": 550,
             "contrastM": 29,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#b04038",
+              "#dcd8cf"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.171,
           "barrierM": {
@@ -10878,9 +10882,9 @@
     },
     "194": {
       "path": "circuits/atlas/194-circuit-gilles-villeneuve-1988-1993.glb",
-      "bytes": 44486804,
-      "sha256": "428281c2477e038487ea41884fc4c799b856163fd1f7e0efdc96a5514ef1160f",
-      "triangles": 1478577,
+      "bytes": 44571224,
+      "sha256": "37abf16304732fc566eb0cf0bdcbe97030c33119326c5f001df6b86d2d37cb71",
+      "triangles": 1482537,
       "instances": 3584,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -10903,15 +10907,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1075,
-            "entryM": 1061,
-            "exitM": 549,
+            "units": 1240,
+            "entryM": 1060,
+            "exitM": 550,
             "contrastM": 7,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#b5382e",
+              "#ecebe6"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.172,
           "barrierM": {
@@ -10940,9 +10944,9 @@
     },
     "195": {
       "path": "circuits/atlas/195-circuit-gilles-villeneuve-1994-1995.glb",
-      "bytes": 44742296,
-      "sha256": "eec4eb29dfda0922c854e535979669a0828036644bb1abae581082555d95984f",
-      "triangles": 1496212,
+      "bytes": 45731284,
+      "sha256": "0d9fbdf1ac8e94233196f87af70d12d1041e6f916f0df77a394b346a3920098b",
+      "triangles": 1544572,
       "instances": 3572,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -10965,15 +10969,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1171,
-            "entryM": 1137,
-            "exitM": 617,
+            "units": 3186,
+            "entryM": 1138,
+            "exitM": 616,
             "contrastM": 6,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#a8283a",
+              "#efece8"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.155,
           "barrierM": {
@@ -11002,9 +11006,9 @@
     },
     "196": {
       "path": "circuits/atlas/196-circuit-gilles-villeneuve-1996-2001.glb",
-      "bytes": 43957292,
-      "sha256": "21fef8e43955d13d608bf1546c6273ed8407797c7470b949b788675c79c55132",
-      "triangles": 1440229,
+      "bytes": 44078920,
+      "sha256": "51d6c024039975e1323d6120d26abda5bd5735226aa1f2c066d7b663a07a9561",
+      "triangles": 1446253,
       "instances": 3614,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11027,15 +11031,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 997,
-            "entryM": 958,
-            "exitM": 535,
+            "units": 1248,
+            "entryM": 960,
+            "exitM": 533,
             "contrastM": 7,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.19,
           "barrierM": {
@@ -11064,9 +11068,9 @@
     },
     "197": {
       "path": "circuits/atlas/197-autodromo-nazionale-monza-1976-1999.glb",
-      "bytes": 50840308,
-      "sha256": "1e8cece04ef52a22cfcea258f0d19774b8dc39aa56f41c06209bac53045a5184",
-      "triangles": 3237260,
+      "bytes": 50827532,
+      "sha256": "b2f5ab5bd98bc57e4032c5891e2b1a8ef0352249936184cd1837b12030117bc2",
+      "triangles": 3236396,
       "instances": 12504,
       "textures": 23,
       "maxDeviationM": 0.0001,
@@ -11089,16 +11093,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1039,
-            "entryM": 870,
-            "exitM": 637,
+            "units": 1003,
+            "entryM": 871,
+            "exitM": 636,
             "contrastM": 132,
             "colours": [
-              "#ce3230",
-              "#f2f1e7",
-              "#178054"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.186,
           "barrierM": {
@@ -11127,10 +11130,10 @@
     },
     "198": {
       "path": "circuits/atlas/198-nurburgring-nordschleife-1976.glb",
-      "bytes": 59938500,
-      "sha256": "68d72f6e362f90ad9b99b1830f9846d07f7bf0b610b1f847eae76d26e4f008e1",
-      "triangles": 4476560,
-      "instances": 16816,
+      "bytes": 59877012,
+      "sha256": "7b27d7c091149b645b0efac9a1475eec9e180b843b0e9e82123192466346df11",
+      "triangles": 4477542,
+      "instances": 16822,
       "textures": 22,
       "maxDeviationM": 0.0003,
       "build": "survey-5",
@@ -11139,16 +11142,16 @@
         "imageUrl": "https://geo4.service24.rlp.de/wms/rp_dop20.fcgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
         "terrain": "LVermGeo Rheinland-Pfalz – DOM1 / DGM1",
         "sampleM": 1.719,
-        "trees": 8390,
+        "trees": 8393,
         "buildings": 560,
         "grandstands": 0,
         "landmarks": 0,
-        "district": 810,
+        "district": 808,
         "water": 15,
         "landscapeM": 26800,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 8386,
+        "laserTreeHeights": 8389,
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
@@ -11157,8 +11160,7 @@
             "exitM": 1664,
             "contrastM": 1321,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#b4b0a5"
             ],
             "confidence": "V"
           },
@@ -11189,9 +11191,9 @@
     },
     "199": {
       "path": "circuits/atlas/199-nurburgring-grand-prix-strecke-1984-1985.glb",
-      "bytes": 50395436,
-      "sha256": "889d6768fedb64bf7df3e71a369d25c704a154bd608dd65d6e9fd1b10d363163",
-      "triangles": 2780556,
+      "bytes": 50707940,
+      "sha256": "b8e213d20e84b45ad193f786a05edc1a29e1223e20945d5b07110a49b5bb21bf",
+      "triangles": 2796348,
       "instances": 9675,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11214,15 +11216,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1305,
-            "entryM": 1167,
-            "exitM": 796,
+            "units": 1963,
+            "entryM": 1168,
+            "exitM": 794,
             "contrastM": 176,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.859,
           "barrierM": {
@@ -11251,9 +11253,9 @@
     },
     "200": {
       "path": "circuits/atlas/200-nurburgring-grand-prix-strecke-1995-2001.glb",
-      "bytes": 50448220,
-      "sha256": "885717e3d611bfc47670052b6187a2db74d54ce1bded3e2368829f7381ed56a7",
-      "triangles": 2787653,
+      "bytes": 50294436,
+      "sha256": "9b7a3b37933036ebd79e8a74ca149a293215eb7f0b8b6192eb13e408c055642b",
+      "triangles": 2779733,
       "instances": 9691,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11276,15 +11278,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1325,
-            "entryM": 1157,
-            "exitM": 837,
+            "units": 995,
+            "entryM": 1158,
+            "exitM": 836,
             "contrastM": 206,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.865,
           "barrierM": {
@@ -11313,9 +11315,9 @@
     },
     "201": {
       "path": "circuits/atlas/201-circuit-paul-ricard-1976-1985.glb",
-      "bytes": 51645244,
-      "sha256": "4ba9f102c49c41cfcdab9b30fb192b575a9abce8ef4cfdea6821ea2d75d59a8a",
-      "triangles": 2996262,
+      "bytes": 52055476,
+      "sha256": "556bdf2ec7ace0a7e39a951c5d2e343f62cd99daa53fd012259701a03d05924c",
+      "triangles": 3017310,
       "instances": 10877,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11338,15 +11340,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1463,
-            "entryM": 1409,
-            "exitM": 931,
+            "units": 2340,
+            "entryM": 1406,
+            "exitM": 933,
             "contrastM": 699,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8323c",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.64,
           "barrierM": {
@@ -11375,9 +11377,9 @@
     },
     "202": {
       "path": "circuits/atlas/202-circuit-paul-ricard-1986-1990.glb",
-      "bytes": 46934584,
-      "sha256": "2faf74fb5d9fce136451cd0d0a6b200198d8cf48ded333366611e7accddbcb66",
-      "triangles": 2118518,
+      "bytes": 47234164,
+      "sha256": "3cb8d8fddab330289e6192bf8c09054d6a3f87d4e6dffd2ba070581411a51b9e",
+      "triangles": 2133494,
       "instances": 7255,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11400,15 +11402,17 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1042,
-            "entryM": 916,
-            "exitM": 750,
+            "units": 1666,
+            "entryM": 917,
+            "exitM": 749,
             "contrastM": 527,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#f1efe9",
+              "#2a3f9c",
+              "#e9b92a",
+              "#c8322b"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.599,
           "barrierM": {
@@ -11437,9 +11441,9 @@
     },
     "203": {
       "path": "circuits/atlas/203-silverstone-circuit-1977-1985.glb",
-      "bytes": 32410068,
-      "sha256": "a10c33e0bbda89b9e455e4a0dd547798136148d5040bdfcad6540ee2de0e0e79",
-      "triangles": 2321979,
+      "bytes": 32674168,
+      "sha256": "e67b4297bf7f11532b9f14674ab724c1f89d79ce5a1deafc59ecfeedacc19b64",
+      "triangles": 2335227,
       "instances": 7936,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11462,15 +11466,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 922,
-            "entryM": 903,
-            "exitM": 571,
+            "units": 1474,
+            "entryM": 902,
+            "exitM": 572,
             "contrastM": 0,
             "colours": [
-              "#21232a",
-              "#f2f1e7"
+              "#c4412c",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.572,
           "barrierM": {
@@ -11499,9 +11503,9 @@
     },
     "204": {
       "path": "circuits/atlas/204-silverstone-circuit-1987-1990.glb",
-      "bytes": 32599656,
-      "sha256": "938e1d055d1cd807b8c536f656d837a6585a6ce125d6d73c2c73318898781c2f",
-      "triangles": 2344922,
+      "bytes": 32854728,
+      "sha256": "8dc9ee23b198c9b2ddfeda1694eaac48ffa7954607869579a07266894f2e60d9",
+      "triangles": 2357738,
       "instances": 8030,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11524,15 +11528,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 890,
+            "units": 1424,
             "entryM": 891,
             "exitM": 533,
             "contrastM": 0,
             "colours": [
-              "#21232a",
-              "#f2f1e7"
+              "#1f2a3d",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.598,
           "barrierM": {
@@ -11561,9 +11565,9 @@
     },
     "205": {
       "path": "circuits/atlas/205-silverstone-circuit-1991-1993.glb",
-      "bytes": 36960852,
-      "sha256": "062af54fdd9ffe40d31dc94f18cfef8b64be47486bf7e1873d13d2a97885c67b",
-      "triangles": 2677666,
+      "bytes": 37439744,
+      "sha256": "f12abb494ba337b3140c827663d7962d7818dc9cc88b2817b38ba9001d296482",
+      "triangles": 2701858,
       "instances": 8056,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11586,15 +11590,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1684,
+            "units": 2692,
             "entryM": 1602,
-            "exitM": 1090,
+            "exitM": 1092,
             "contrastM": 0,
             "colours": [
-              "#21232a",
-              "#f2f1e7"
+              "#24406f",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.576,
           "barrierM": {
@@ -11623,9 +11627,9 @@
     },
     "206": {
       "path": "circuits/atlas/206-silverstone-circuit-1994-1996.glb",
-      "bytes": 36565968,
-      "sha256": "75fd838cfa50bb49211083e78be95a3895112b2819cfb57257afd42281d658a3",
-      "triangles": 2601665,
+      "bytes": 37019700,
+      "sha256": "15b1acd37d64567eec54b8076e3f0d5cd29931ac11b1e4c8da596c2d58ce8bf2",
+      "triangles": 2624513,
       "instances": 7870,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11648,15 +11652,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1590,
-            "entryM": 1520,
-            "exitM": 1022,
+            "units": 2542,
+            "entryM": 1517,
+            "exitM": 1024,
             "contrastM": 0,
             "colours": [
-              "#21232a",
-              "#f2f1e7"
+              "#2c4a8c",
+              "#f1efe9"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.612,
           "barrierM": {
@@ -11685,9 +11689,9 @@
     },
     "208": {
       "path": "circuits/atlas/208-circuit-de-spa-francorchamps-1983-2002.glb",
-      "bytes": 53049868,
-      "sha256": "8de814357e16f0841e5b8a0661353402d73d448c011ae5ae79da3eff0bfec3c3",
-      "triangles": 3895992,
+      "bytes": 53931108,
+      "sha256": "98a7d53813c8b0700430239e19cce6459b0bfee718b1eb0b9dfd54a1e3fa376b",
+      "triangles": 3940800,
       "instances": 15070,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11710,15 +11714,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1867,
-            "entryM": 1919,
-            "exitM": 1067,
+            "units": 3734,
+            "entryM": 1918,
+            "exitM": 1068,
             "contrastM": 1089,
             "colours": [
-              "#b8322b",
-              "#ece9df"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.727,
           "barrierM": {
@@ -11747,9 +11751,9 @@
     },
     "209": {
       "path": "circuits/atlas/209-circuit-de-spa-francorchamps-2004-2005.glb",
-      "bytes": 53351776,
-      "sha256": "cbd164d7b1609f77119f971dcdf92c25ffe72103d2e3a30c26db542f20acd9e7",
-      "triangles": 3924705,
+      "bytes": 54247220,
+      "sha256": "d7baf5f2424a38d2d130979a1cb39ba29236edbdf0f3039a297ef4c8db91dcf2",
+      "triangles": 3970257,
       "instances": 15096,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -11772,15 +11776,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1901,
-            "entryM": 1932,
-            "exitM": 1105,
+            "units": 3799,
+            "entryM": 1927,
+            "exitM": 1111,
             "contrastM": 1078,
             "colours": [
-              "#b8322b",
-              "#ece9df"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.726,
           "barrierM": {
@@ -11809,8 +11813,8 @@
     },
     "210": {
       "path": "circuits/atlas/210-red-bull-ring-spielberg-1976.glb",
-      "bytes": 45741568,
-      "sha256": "10878720f4242877d1aaedcbb6322b5500cf42d77c3a9b0277eb1e88b999212f",
+      "bytes": 45730236,
+      "sha256": "0f0f383e4d6eef413e7d8d82e830bb42b209db8bf2937dc9926b50f06da906b3",
       "triangles": 2993767,
       "instances": 11935,
       "textures": 21,
@@ -11839,10 +11843,9 @@
             "exitM": 465,
             "contrastM": 60,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#b4b0a5"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.523,
           "barrierM": {
@@ -11871,8 +11874,8 @@
     },
     "211": {
       "path": "circuits/atlas/211-red-bull-ring-spielberg-1977-1987.glb",
-      "bytes": 46611712,
-      "sha256": "c221eb673ef01d55bc289599bc54b61b3d2efb9ebfcadb493efb9ae86f9aa45e",
+      "bytes": 46597980,
+      "sha256": "98d5a1d1c9bb65a1b882f1ab196dbe58d0629782754f18b18acd8c53493c480a",
       "triangles": 3067751,
       "instances": 11953,
       "textures": 21,
@@ -11901,10 +11904,9 @@
             "exitM": 559,
             "contrastM": 69,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#b4b0a5"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.522,
           "barrierM": {
@@ -11933,9 +11935,9 @@
     },
     "212": {
       "path": "circuits/atlas/212-suzuka-international-racing-course-1987-2002.glb",
-      "bytes": 36851584,
-      "sha256": "60d69ed4fc427b1c9ba5b86c751085909c6ca8c34ce8b843ebfa687885c1711c",
-      "triangles": 2536739,
+      "bytes": 37592496,
+      "sha256": "4ce1fec6011c099a00b27225e79642aa30bb45ff1e0705f26085cb2074f6c3d3",
+      "triangles": 2574131,
       "instances": 7683,
       "textures": 24,
       "maxDeviationM": 0.0001,
@@ -11958,15 +11960,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1774,
+            "units": 3332,
             "entryM": 1593,
             "exitM": 1071,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.508,
           "barrierM": {
@@ -11996,9 +11998,9 @@
     },
     "213": {
       "path": "circuits/atlas/213-watkins-glen-international-1976-1980.glb",
-      "bytes": 46592712,
-      "sha256": "f8e9bb852dee9d007995b7e31790ad09cf7fead875d4f01a64c9df631e8fde3d",
-      "triangles": 2679063,
+      "bytes": 47190324,
+      "sha256": "1b2df0679e3d614e6719a3bef21ca2ab80578d5b9469e5b6e14a6f4a2b518e1f",
+      "triangles": 2708631,
       "instances": 10646,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -12021,15 +12023,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1083,
+            "units": 2315,
             "entryM": 1014,
             "exitM": 608,
             "contrastM": 13,
             "colours": [
-              "#ce3230",
-              "#f3c52f"
+              "#2b2b2b",
+              "#eceae4"
             ],
-            "confidence": "V"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.42,
           "barrierM": {
@@ -12058,10 +12060,10 @@
     },
     "214": {
       "path": "circuits/atlas/214-circuit-park-zandvoort-1976-1978.glb",
-      "bytes": 29067032,
-      "sha256": "4b28bedb5af1405e6adc92233c3ff553414635218e69085fb8a0ce0db6795a87",
-      "triangles": 1881454,
-      "instances": 6048,
+      "bytes": 30087260,
+      "sha256": "4bd6381d9a3df2a6800e7ae215e0a57d5b800eff342c3e34bea9a1b99e2ea9f3",
+      "triangles": 1909531,
+      "instances": 6062,
       "textures": 22,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
@@ -12070,40 +12072,40 @@
         "imageUrl": "https://www.pdok.nl/-/luchtfoto-2025-nu-beschikbaar-bij-pdok",
         "terrain": "Actueel Hoogtebestand Nederland – DSM / DTM 0.50 m",
         "sampleM": 0.938,
-        "trees": 3005,
-        "buildings": 689,
+        "trees": 3012,
+        "buildings": 656,
         "grandstands": 1,
         "landmarks": 0,
-        "district": 1593,
+        "district": 1586,
         "water": 38,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 2700,
+        "laserTreeHeights": 2703,
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 993,
-            "entryM": 1043,
-            "exitM": 546,
+            "units": 1988,
+            "entryM": 1045,
+            "exitM": 544,
             "contrastM": 41,
             "colours": [
-              "#b8322b",
-              "#ece9df"
+              "#b5402f",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "V"
           },
           "mappedBarrierShare": 0.103,
           "barrierM": {
-            "armco": 7839,
-            "fence": 1418,
-            "tyres": 573,
+            "armco": 7840,
+            "fence": 1419,
+            "tyres": 574,
             "concrete": 310
           },
           "surfaceM2": {
             "runoff": 3565,
             "gravel": 4527,
-            "turf": 66521
+            "turf": 66569
           },
           "assumedGravelM2": 0,
           "photoGravelM2": 3843,
@@ -12120,10 +12122,10 @@
     },
     "215": {
       "path": "circuits/atlas/215-circuit-park-zandvoort-1979.glb",
-      "bytes": 29118632,
-      "sha256": "d30e0e98bdf0860614c159661130b3d79bef846967570749940696233a257d48",
-      "triangles": 1886397,
-      "instances": 6052,
+      "bytes": 30162700,
+      "sha256": "146f4089fe23fcdb650ba98807babbbd794bb64da16d5b39d0dec7eb1d4018e3",
+      "triangles": 1913644,
+      "instances": 6058,
       "textures": 22,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
@@ -12132,40 +12134,40 @@
         "imageUrl": "https://www.pdok.nl/-/luchtfoto-2025-nu-beschikbaar-bij-pdok",
         "terrain": "Actueel Hoogtebestand Nederland – DSM / DTM 0.50 m",
         "sampleM": 0.938,
-        "trees": 3007,
-        "buildings": 689,
+        "trees": 3010,
+        "buildings": 656,
         "grandstands": 1,
         "landmarks": 0,
-        "district": 1593,
+        "district": 1586,
         "water": 38,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 2706,
+        "laserTreeHeights": 2707,
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1019,
+            "units": 2036,
             "entryM": 1028,
             "exitM": 599,
             "contrastM": 33,
             "colours": [
-              "#b8322b",
-              "#ece9df"
+              "#b5402f",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "V"
           },
           "mappedBarrierShare": 0.103,
           "barrierM": {
             "armco": 7844,
             "fence": 1424,
-            "tyres": 582,
+            "tyres": 583,
             "concrete": 308
           },
           "surfaceM2": {
             "runoff": 3652,
             "gravel": 4873,
-            "turf": 66091
+            "turf": 66072
           },
           "assumedGravelM2": 0,
           "photoGravelM2": 4207,
@@ -12182,10 +12184,10 @@
     },
     "216": {
       "path": "circuits/atlas/216-circuit-park-zandvoort-1980-1985.glb",
-      "bytes": 29460004,
-      "sha256": "10a0118561b80106f551fec14cb7bc9d9f381c8b6f5c360c649a465ab1cdd565",
-      "triangles": 1906406,
-      "instances": 6038,
+      "bytes": 30522092,
+      "sha256": "622cce62ec9d73f8f38dfa3a2b9abbd3bc4bb5d88f77f6e93b8398243e1a1ea0",
+      "triangles": 1934305,
+      "instances": 6058,
       "textures": 22,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
@@ -12194,40 +12196,40 @@
         "imageUrl": "https://www.pdok.nl/-/luchtfoto-2025-nu-beschikbaar-bij-pdok",
         "terrain": "Actueel Hoogtebestand Nederland – DSM / DTM 0.50 m",
         "sampleM": 0.938,
-        "trees": 3000,
-        "buildings": 689,
+        "trees": 3010,
+        "buildings": 656,
         "grandstands": 1,
         "landmarks": 0,
-        "district": 1593,
+        "district": 1586,
         "water": 38,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 2700,
+        "laserTreeHeights": 2705,
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1087,
+            "units": 2174,
             "entryM": 1098,
             "exitM": 638,
             "contrastM": 47,
             "colours": [
-              "#b8322b",
-              "#ece9df"
+              "#b5402f",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.103,
           "barrierM": {
             "armco": 7932,
-            "fence": 1455,
+            "fence": 1456,
             "tyres": 612,
             "concrete": 313
           },
           "surfaceM2": {
             "runoff": 3708,
             "gravel": 6243,
-            "turf": 65418
+            "turf": 65532
           },
           "assumedGravelM2": 0,
           "photoGravelM2": 3922,
@@ -12244,9 +12246,9 @@
     },
     "217": {
       "path": "circuits/atlas/217-circuit-zolder-1976-1984.glb",
-      "bytes": 44001584,
-      "sha256": "89f6faf34e84c51f8aa05d830deb8de846502234da1f52d671597669b497edde",
-      "triangles": 2343575,
+      "bytes": 44287188,
+      "sha256": "b9ea5a33bbf0725f5f2db2b49e3046753499070615a04602212e20bf8307d76d",
+      "triangles": 2357783,
       "instances": 8791,
       "textures": 21,
       "maxDeviationM": 0.0001,
@@ -12269,15 +12271,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1188,
+            "units": 1780,
             "entryM": 1182,
             "exitM": 598,
             "contrastM": 6,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.038,
           "barrierM": {
@@ -12307,9 +12309,9 @@
     },
     "255": {
       "path": "circuits/atlas/255-yas-marina-circuit-2009-2020.glb",
-      "bytes": 30655216,
-      "sha256": "b42c9d8c69272044fa63ee69e6c6b5837f8aea4553c1af268bd74b79e8304c61",
-      "triangles": 1402760,
+      "bytes": 30217304,
+      "sha256": "866ad6df9772adf683d3bafc73bee9a82e718027938121d03395184cf2e70b45",
+      "triangles": 1381352,
       "instances": 2980,
       "textures": 22,
       "maxDeviationM": 0.0001,
@@ -12332,15 +12334,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 1765,
-            "entryM": 1417,
-            "exitM": 1221,
+            "units": 873,
+            "entryM": 1420,
+            "exitM": 1218,
             "contrastM": 0,
             "colours": [
-              "#2469ae",
-              "#f2f1e7"
+              "#d8472f",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.108,
           "barrierM": {
@@ -12368,9 +12370,9 @@
     },
     "256": {
       "path": "circuits/atlas/256-bahrain-international-circuit-2010.glb",
-      "bytes": 28172520,
-      "sha256": "00037e31668ac945045c6fcdf041f751f88134f9a176fa4b5b0657c89016d159",
-      "triangles": 1235360,
+      "bytes": 27924764,
+      "sha256": "dbdea3d4f3e929fc3f5d6588cf1755ec93beae7b62e804543776fd2d377560c6",
+      "triangles": 1223144,
       "instances": 1706,
       "textures": 19,
       "maxDeviationM": 0.0001,
@@ -12393,15 +12395,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 2034,
-            "entryM": 1884,
-            "exitM": 1169,
+            "units": 1525,
+            "entryM": 1885,
+            "exitM": 1168,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#a92b40",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.64,
           "barrierM": {
@@ -12429,9 +12431,9 @@
     },
     "257": {
       "path": "circuits/atlas/257-bahrain-international-circuit-2020.glb",
-      "bytes": 22813160,
-      "sha256": "4b6cef22ae8bad9cb19493e1e4027a4f33f8fd9c9e1e8e7c5c5abb26c5c681b9",
-      "triangles": 917152,
+      "bytes": 23616272,
+      "sha256": "e48ad8101a897855e6a3c0107b63ae06c86d2c5f39bcd0ec5ed46bf1a2040dd4",
+      "triangles": 957304,
       "instances": 1704,
       "textures": 19,
       "maxDeviationM": 0.0001,
@@ -12454,15 +12456,15 @@
         "photogrammetricTreeHeights": 0,
         "trackside": {
           "kerbs": {
-            "units": 837,
-            "entryM": 789,
-            "exitM": 466,
+            "units": 2510,
+            "entryM": 788,
+            "exitM": 467,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#c8322b",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.547,
           "barrierM": {
@@ -12490,8 +12492,8 @@
     },
     "258": {
       "path": "circuits/atlas/258-autodromo-do-estoril-1984-1993.glb",
-      "bytes": 31573736,
-      "sha256": "5ba9defafd5ef91bde148a09e45b84de8175f929be602c6e5a1fbcad881e622c",
+      "bytes": 31571808,
+      "sha256": "eb867d29a345c3db62a8a5c655803c0ff834e10c3694eab728872b2ca1f29b7d",
       "triangles": 1751719,
       "instances": 4561,
       "textures": 21,
@@ -12520,10 +12522,10 @@
             "exitM": 626,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#cc4a4a",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.913,
           "barrierM": {
@@ -12552,8 +12554,8 @@
     },
     "259": {
       "path": "circuits/atlas/259-kyalami-racing-circuit-1967-1985.glb",
-      "bytes": 23535220,
-      "sha256": "16c3100bda43177bee6a82fe32b94b39a312d2ccc670c465caba705e4c274178",
+      "bytes": 23522008,
+      "sha256": "c6e3ecc34797eb8d4ef9ebfa782219493e486320da7737ec0704e8dd4ff54eb7",
       "triangles": 1451620,
       "instances": 4821,
       "textures": 18,
@@ -12582,10 +12584,10 @@
             "exitM": 547,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#e4dfd2",
+              "#e4dfd2"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.0,
           "barrierM": {
@@ -12613,8 +12615,8 @@
     },
     "260": {
       "path": "circuits/atlas/260-circuito-de-madrid-jarama-race-1968-1979.glb",
-      "bytes": 29572720,
-      "sha256": "cd690bc66ae3008d91ea0580061bf19a06c6461e605c888ee04bf5a0cbd5f427",
+      "bytes": 29577844,
+      "sha256": "b94e4fccf5b69d1907d307b2564fe245c5d739b535f28a50a3844a0b2f82219e",
       "triangles": 1198326,
       "instances": 1759,
       "textures": 21,
@@ -12643,10 +12645,10 @@
             "exitM": 667,
             "contrastM": 0,
             "colours": [
-              "#ce3230",
-              "#f2f1e7"
+              "#b8505a",
+              "#f1efe9"
             ],
-            "confidence": "NV"
+            "confidence": "S"
           },
           "mappedBarrierShare": 0.0,
           "barrierM": {

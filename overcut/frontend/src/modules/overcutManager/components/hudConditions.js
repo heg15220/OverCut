@@ -137,5 +137,13 @@ export const gripLevel = (wetness, rubber, display = DISPLAY) => {
 /** Show the water on the line (mm) rather than the chance of rain from this wetness on. */
 export const showsWater = (wetness, display = DISPLAY) => wetness > display.waterShownAbove;
 
+/** The sky as it is now, from the engine's rain (mm/h) and cloud cover (0..1): rain, cloud, partly or sun (RF-SIM-11). */
+export const skyNowOf = (rainRate, cover, { sky } = DISPLAY) =>
+  rainRate > 0 ? "rain" : cover > sky.cloudAboveCover ? "cloud" : cover > sky.partlyAboveCover ? "partly" : "sun";
+
+export const skyName = (id) => ({
+  rain: t("Lluvia", "Rain"), cloud: t("Nublado", "Cloudy"), partly: t("Sol y nubes", "Sun and clouds"), sun: t("Soleado", "Sunny"),
+}[id]);
+
 /** The rain icon from this wetness on, the cloud from this chance of rain (%) on. */
 export const skyOf = (wetness, rainChance, display = DISPLAY) => (wetness > display.sky.rainAbove ? "rain" : rainChance > display.sky.cloudAbovePct ? "cloud" : "sun");

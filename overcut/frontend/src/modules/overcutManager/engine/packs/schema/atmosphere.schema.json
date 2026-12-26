@@ -23,10 +23,18 @@
     "cloudIntervals", "baseM", "rainBaseM", "depthM", "rainDepthM", "detailM", "detailGain",
     "erosionGain", "maxRangeM", "extinction", "rainExtinction", "asymmetry", "direct", "ambient",
     "rim", "floodBounce", "twilightScatter", "rainContrast", "cirrusM", "cirrusWindScale",
-    "cirrusOpacity", "wetGroundLoss", "wetFilmMm", "filmIntervals"
+    "cirrusOpacity", "fairFrom", "fairTo", "fairErosion", "fairWhite", "fairBase", "fairHazeSin", "fairSkyGain", "fairSkySunSin", "wetGroundLoss", "wetFilmMm", "filmIntervals"
   ],
   "properties": {
     "$comment": { "type": "string" },
+    "fairFrom": { "$ref": "#/definitions/unit" },
+    "fairTo": { "$ref": "#/definitions/unit" },
+    "fairErosion": { "$ref": "#/definitions/unit" },
+    "fairWhite": { "$ref": "#/definitions/positive" },
+    "fairBase": { "$ref": "#/definitions/positive" },
+    "fairHazeSin": { "$ref": "#/definitions/unit" },
+    "fairSkyGain": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/definitions/positive" } },
+    "fairSkySunSin": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/unit" } },
     "status": { "enum": ["design", "measured"] },
     "viewSteps": {
       "allOf": [

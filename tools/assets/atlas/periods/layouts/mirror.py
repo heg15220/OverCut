@@ -46,6 +46,8 @@ SPEC = load(HERE/"variants.json")
 NODE = shutil.which("node")
 
 
+PALETTE = ATLAS.parents[2]/"overcut/frontend/src/modules/overcutManager/data/balance/atlas-kerbs.json"
+
 def write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.unlink(missing_ok=True)            # never through a link into the original
@@ -126,6 +128,8 @@ class Change:
         self.trace = next(t for t in load(ATLAS/"traces/periods.json") if t["id"] == row["id"])
         self.path = self.base.local(np.array(self.trace["points"]))
         self.halves = np.array(self.trace.get("halves") or [row.get("half", self.base.width/2)]*len(self.path))
+        if row.get("reverse"):               # the period ran the other way round (Indianapolis road course)
+            self.path, self.halves = self.path[::-1], self.halves[::-1]
         self.start = np.array(row["start"], float) if "start" in row else self.base.frames[0, :2]
         if "startAt" in row:                # lap metres of the present course
             f = self.base.frames
@@ -442,6 +446,14 @@ def street(ch, home):
     line.update(points=v.geographic(path).round(8).tolist(), halves=halves.round(3).tolist(), lapM=round(float(s[-1]), 2),
                 kerbs=[k for k in kerbs if k], covered=[k for k in spans(line["covered"]) if k])
     sheet["kerbs"] = [k for k, ok in zip(sheet["kerbs"], kerbs) if ok]
+    # Same places, with the paint seen in photographs of this layout. None of it where they show bare road.
+    look = load(ATLAS/"trackside/kerb_sheets.json").get(str(row["id"]))
+    paint = load(PALETTE)["venues"].get(str(row["id"])) if look else None
+    if paint:
+        tones = ["#%02x%02x%02x" % tuple(c) for c in paint["stripes"]]
+        sheet["kerbs"] = [{**k, "colours": tones, "stripe": look.get("blockM", 1.2), "conf": paint["confidence"]} for k in sheet["kerbs"]]
+    elif look:
+        sheet["kerbs"], line["kerbs"] = [], []
     tight = ch.new.buffer(ch.half+1.)
     left = ch.gone.buffer(ch.half+9).difference(ch.line.buffer(ch.half+4))
     off = shp.union_all([tight, left])
@@ -551,6 +563,11 @@ def data(ch, home):
         pit = dict(pits[str(row["pitOf"])])
         pit["points"] = v.local(other.geographic(np.array(pit["points"]))).round(2).tolist()
     pit.update(row.get("pit") or {})
+    for k, dx, dz in row.get("pitShift", []):   # mapped vertex, metres east and south
+        x, z = pit["points"][k]
+        pit["points"] = [*pit["points"][:k], [round(x+dx, 2), round(z+dz, 2)], *pit["points"][k+1:]]
+    if row.get("reverse") and pit.get("points"):
+        pit["points"] = pit["points"][::-1]
     if "pitFromM" in row:                   # leaves the old course this far before the line
         q, join, whole = np.array(pit["points"]), 70, ch.line.length
         lap = (shp.line_locate_point(ch.line, shp.points(q))+whole/2) % whole-whole/2
@@ -660,7 +677,17 @@ def adapt(home, row):
         if str(row["base"]) in sheets:
             sheets[str(row["base"])].update(cushion="tyres", foam=["#25272a", "#f2f1e7"])
             write(file, sheets)
-    if row.get("kerbs"):
+    # Kerbs seen in photographs of this layout replace those of the present venue.
+    kerbs = home/"atlas/trackside/kerb_sheets.json"
+    looks = load(kerbs)
+    look = looks.pop(str(row["id"]), None)
+    looks.pop(str(row["base"]), None)
+    if look:
+        looks[str(row["base"])] = look
+        changes.append(("trackside/edges.py", "    palette = PALETTE[str(site.id)]\n",
+                        f"    palette = PALETTE.get('{row['id']}', PALETTE[str(site.id)])\n"))
+    write(kerbs, looks)
+    if row.get("kerbs") and not look:
         tones = [[int(c[k:k+2], 16) for k in (1, 3, 5)] for c in row["kerbs"]]
         changes.append(("trackside/edges.py", "    palette = PALETTE[str(site.id)]\n",
                         f"    palette = {{**PALETTE[str(site.id)], 'stripes': {tones}, 'confidence': 'NV'}}\n"))

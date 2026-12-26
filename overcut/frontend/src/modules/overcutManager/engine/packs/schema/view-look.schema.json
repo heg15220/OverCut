@@ -93,7 +93,7 @@
     "sky": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "timezone", "session", "refraction", "northDegByLayout", "cloudByState", "sun", "hemi", "shadow", "dome"],
+      "required": ["$comment", "status", "timezone", "session", "refraction", "northDegByLayout", "cloudByState", "fairSky", "sun", "hemi", "shadow", "dome"],
       "properties": {
         "$comment": { "type": "string" },
         "status": { "$ref": "#/definitions/status" },
@@ -134,6 +134,16 @@
                 "properties": { "deg": { "type": "number", "minimum": -360, "maximum": 360 }, "source": { "type": "string" }, "status": { "$ref": "#/definitions/status" } }
               }
             }
+          }
+        },
+        "fairSky": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "cover"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "cover": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/share" } }
           }
         },
         "cloudByState": {
@@ -214,24 +224,26 @@
         "hemi": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["status", "sky", "ground", "intensity", "cloudGain", "overcastSky"],
+          "required": ["status", "sky", "ground", "intensity", "cloudGain", "sunlitLoss", "overcastSky"],
           "properties": {
             "status": { "$ref": "#/definitions/status" },
             "sky": { "$ref": "#/definitions/colour" },
             "ground": { "$ref": "#/definitions/colour" },
             "intensity": { "$ref": "#/definitions/positive" },
             "cloudGain": { "allOf": [{ "$ref": "#/definitions/valued" }, { "properties": { "value": { "type": "number", "minimum": 0, "maximum": 3 } } }] },
+            "sunlitLoss": { "allOf": [{ "$ref": "#/definitions/valued" }, { "properties": { "value": { "$ref": "#/definitions/share" } } }] },
             "overcastSky": { "allOf": [{ "$ref": "#/definitions/valued" }, { "properties": { "value": { "$ref": "#/definitions/colour" } } }] }
           }
         },
         "shadow": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["$comment", "status", "opacityPerCloud", "minOpacity", "radiusMin", "radiusMax", "lightDistanceM"],
+          "required": ["$comment", "status", "opacityPerCloud", "cloudExponent", "minOpacity", "radiusMin", "radiusMax", "lightDistanceM"],
           "properties": {
             "$comment": { "type": "string" },
             "status": { "$ref": "#/definitions/status" },
             "opacityPerCloud": { "$ref": "#/definitions/share" },
+            "cloudExponent": { "$ref": "#/definitions/positive" },
             "minOpacity": { "$ref": "#/definitions/share" },
             "radiusMin": { "$ref": "#/definitions/positive" },
             "radiusMax": { "$ref": "#/definitions/positive" },

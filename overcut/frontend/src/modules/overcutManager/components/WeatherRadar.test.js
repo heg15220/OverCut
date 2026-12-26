@@ -6,6 +6,8 @@ import { guidanceOf } from "../engine/weather/guidance";
 import WeatherRadar from "./WeatherRadar";
 import { rainChanceOf } from "./useRainChance";
 import { StatusStrip } from "./Broadcast";
+import { skyNowOf } from "./hudConditions";
+import RACE_WEATHER from "../data/balance/race-weather.json";
 import { changeText, outlookOf } from "./weatherOutlook";
 
 jest.mock("../../../helpers/sourceTictactoeImages", () => {
@@ -82,4 +84,10 @@ describe("RF-SIM-11, RF-HQ-02, RNF-08/09 · the forecast in words", () => {
     expect(screen.getByRole("img", { name: /\+60 min \d+%/ })).toBeTruthy();
     expect(screen.getAllByRole("listitem").length).toBeGreaterThan(0);
   });
+});
+
+it("RF-SIM-11: the strip shows the sun only under an almost clear sky", () => {
+  const { sunny, cloudy, overcast } = RACE_WEATHER.temperature.sun.cloudByState;
+  expect([sunny, 0.45, cloudy, overcast].map((cover) => skyNowOf(0, cover))).toEqual(["sun", "partly", "cloud", "cloud"]);
+  expect(skyNowOf(0.4, sunny)).toBe("rain");
 });

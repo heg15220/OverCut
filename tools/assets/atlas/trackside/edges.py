@@ -4,6 +4,19 @@ from scipy.ndimage import maximum_filter1d, uniform_filter1d, gaussian_filter1d
 from blender_mesh import Batch
 
 PALETTE = load(HERE.parents[2]/"overcut/frontend/src/modules/overcutManager/data/balance/atlas-kerbs.json")["venues"]
+# Block length, profile, exit colours and ground tones seen in photographs of each layout (kerb_import.py).
+SHEETS = load(HERE/"trackside/kerb_sheets.json")
+RISE = dict(raised=1.35, sausage=1.35, sawtooth=1.15)
+BARE = "#b4b0a5"
+
+
+def _triangles(verts):
+    """Three pieces of one block: a painted triangle on the track side and its two pale flanks."""
+    u = np.array([0., .13, .86, 1.])
+    apex = np.linspace(0, .5, 5)
+    lines = [np.zeros(5), apex, 1-apex, np.ones(5)]
+    rows = [np.array([[np.interp(line[c], u, verts[:, c, k]) for k in range(3)] for c in range(5)]) for line in lines]
+    return [np.stack(rows[k:k+2]) for k in range(3)]
 
 
 def detail(site, points, base):
@@ -80,6 +93,12 @@ def cast(site, cor, layer, sheet, survey):
     f = cor.f
     palette = PALETTE[str(site.id)]
     tones = ["#%02x%02x%02x"%tuple(rgb) for rgb in palette["stripes"]]
+    look = SHEETS.get(str(site.id), {})
+    if look.get("bare"):
+        tones = [BARE]
+    outer = look.get("exitStripes") or tones
+    block = look.get("blockM", sheet["pitchM"])
+    rise = sheet["riseM"]*RISE.get(look.get("profile"), 1.)
     result = dict(units=0,entryM=0,exitM=0,contrastM=0,colours=tones,confidence=palette["confidence"])
     for side in (-1,1):
         widths, exits, measured = survey[side]
@@ -95,7 +114,7 @@ def cast(site, cor, layer, sheet, survey):
             start = seq[group[0]]
             end = seq[group[-1]]
             length = (end-start)%len(ok) if end>=start else end+cor.length-start
-            count = max(3,round(length/sheet["pitchM"]))
+            count = max(3,round(length/block))
             marks = np.linspace(0,length,count+1)
             # Four radial samples per unit, duplicated paint boundaries.
             step = length/count
@@ -105,7 +124,7 @@ def cast(site, cor, layer, sheet, survey):
             w = np.interp(s,cor.s,widths,period=cor.length)*sheet["widthM"]
             w *= np.clip(np.minimum(t,length-t)/2,.14,1)
             outside = exits[indices]
-            high = sheet["riseM"]*np.where(outside,.62,1.)*np.minimum(1,w/.75)
+            high = rise*np.where(outside,.62,1.)*np.minimum(1,w/.75)
             high *= np.tile([.65,.83,1.,.65],count)
             # Piecewise-linear interpolation of both edges, not a smoothed
             # copy of the chassis racing line. Shared joints stay watertight.
@@ -124,7 +143,24 @@ def cast(site, cor, layer, sheet, survey):
                 faces = faces[:,::-1]
             tri = faces.ravel().tolist()
             for j, v in enumerate(verts):
-                tone = tones[j%len(tones)]
+                row = outer if outside[j*4] else tones
+                tone = row[j%len(row)]
+                if look.get("bands") == "all" or (look.get("bands") == "exit" and outside[j*4]):
+                    # Paint along the kerb: the first tone lies next to the track.
+                    for c in range(4):
+                        part = v.reshape(4,5,3)[:,c:c+2].reshape(8,3)
+                        flat = (np.arange(0,6,2)[:,None]+[0,1,2,1,3,2]).reshape(-1,3)
+                        flat = flat[:,::-1] if side<0 else flat
+                        batch.add(part.tolist(),flat.ravel().tolist(),row[c*len(row)//4],(part[:,:2]/1.8).tolist())
+                    continue
+                if look.get("pattern") == "triangles":
+                    for k, part in enumerate(_triangles(v.reshape(4,5,3))):
+                        near = np.arange(4)
+                        flat = (near[:,None]+[0,1,5,1,6,5]).reshape(-1,3)
+                        flat = flat[:,::-1] if side<0 else flat
+                        part = part.reshape(10,3)
+                        batch.add(part.tolist(),flat.ravel().tolist(),tones[0 if k==1 else 1],(part[:,:2]/1.8).tolist())
+                    continue
                 # Helmet tribute at the Senna S, 2024. The rest of the track
                 # retains the green/yellow/white family.
                 if site.id==95 and 0<s[j*4]<550:

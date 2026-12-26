@@ -1,5 +1,6 @@
 /** RF-CAR-02 RF-3D-03 §7.2. Exact F1DB layout matches only.
- * Keep earlier Marina Bay chicanes on their original geometry. */
+ * Every season drives the Atlas version of its layout; the older GLB stays as
+ * a fallback for layouts without one (Sochi). */
 export const layoutBySite = {
   6: "adelaide-1",
   153: "madring-1", 154: "baku-1", 155: "marina-bay-4", 156: "buddh-1", 157: "lusail-1",
@@ -8,8 +9,13 @@ export const layoutBySite = {
   // Present-day circuits that are the exact layout of those seasons.
   1: "paul-ricard-3", 7: "miami-1", 9: "mexico-city-3", 21: "portimao-1", 24: "mugello-1", 28: "zandvoort-5",
   38: "fuji-2", 99: "brands-hatch-2", 107: "mosport-1", 118: "donington-1", 124: "aida-1",
-  // Former layouts (tools/assets/atlas/periods/layouts/variants.json) of
-  // seasons that had no surveyed model. The rest keep their historical GLB.
+  31: "jerez-2", 33: "magny-cours-3", 48: "catalunya-6", 52: "hockenheimring-4", 53: "hungaroring-3",
+  60: "spielberg-3", 66: "silverstone-8", 72: "imola-3", 81: "austin-1", 87: "spa-francorchamps-4",
+  93: "monza-7", 94: "nurburgring-4", 95: "interlagos-2", 98: "montreal-6", 100: "silverstone-7", 106: "suzuka-2",
+  218: "sepang-1", 219: "shanghai-1", 220: "istanbul-1", 221: "yas-marina-2", 222: "yeongam-1", 223: "bahrain-1",
+  // Former layouts (tools/assets/atlas/periods/layouts/variants.json).
+  167: "catalunya-4", 177: "indianapolis-2", 185: "marina-bay-1", 188: "melbourne-1", 197: "monza-6",
+  200: "nurburgring-3", 208: "spa-francorchamps-2", 212: "suzuka-1", 255: "yas-marina-1",
   164: "catalunya-1", 165: "catalunya-2", 166: "catalunya-3", 168: "catalunya-5", 169: "fuji-1",
   170: "hockenheimring-1", 171: "hockenheimring-3", 173: "hungaroring-1", 174: "hungaroring-2",
   175: "imola-1", 176: "imola-2", 178: "interlagos-1", 179: "jerez-1",
@@ -42,6 +48,7 @@ export const siteByLayout = {
   ...Object.fromEntries(Object.entries(layoutBySite).map(([id, layout]) => [layout, Number(id)])),
   // F1DB numbers a change of corner radii that the drawing does not show.
   "silverstone-6": 206,
+  "hockenheimring-2": 171,
 };
 
 const names = {

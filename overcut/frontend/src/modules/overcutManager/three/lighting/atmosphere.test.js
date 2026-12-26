@@ -4,7 +4,7 @@ import Ajv from "ajv";
 import A from "../../data/balance/atmosphere.json";
 import schema from "../../engine/packs/schema/atmosphere.schema.json";
 import { corner } from "../../engine/weather/radar";
-import { createSkyDome, lookAt, lookContextFor, lookIsStale } from "../sky";
+import { createSkyDome, lookAt, lookContextFor, lookIsStale, visibleCoverOf } from "../sky";
 import { lightRigFor } from "./rig";
 import { createNightDome, environmentSceneFor } from "./environment";
 import { cloudCookieOffset, updateCloudSky, valueNoise2 } from "./cloudShadow";
@@ -18,7 +18,7 @@ const context = (water, cloud = radar.cloud) => lookContextFor({
 describe("RF-SIM-11 / RF-3D-04 · atmospheric transport", () => {
   it("uses the radar and residual film even in the same nominal weather state", () => {
     const dry = context(0);
-    expect(lookAt(dry).cloud).toBeCloseTo(radar.cloud);
+    expect(lookAt(dry).cloud).toBeCloseTo(visibleCoverOf(radar.cloud, dry.fairCover));
     const wet = context(1);
     expect(lookIsStale(dry, wet)).toBe(true);
     expect(lookIsStale(dry, context(0, 0.24))).toBe(true);

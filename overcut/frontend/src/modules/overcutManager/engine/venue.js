@@ -12,6 +12,7 @@ import { buildCircuit, buildCircuitFromPath } from "./trackGeometry";
 import { LAYOUTS, LAYOUT_REFS, layoutFor } from "./layouts";
 import calibrated from "../data/splines.json";
 import { decodePath } from "./atlasPath";
+import { trackDataFor } from "./trackData";
 
 const GP_VENUES = {
   "70th Anniversary Grand Prix": "silverstone",
@@ -172,8 +173,15 @@ export const circuitFor = (race = {}, year = 2020, splines = undefined) => {
       // RF-3D-03 RF-SIM-12. Pit samples use centimetres. The historic mesh
       // loader accepts decimetres and measures entry on this exact lap.
       if (lane) path.pit = { ...lane, atlas:true, points:decodePath(lane.path).map(v => v / 10) };
-      cache.set(key, { ref, atlasId: race.atlasId, atlasWidth: race.atlasWidth, atlasHalves: race.atlasHalves, atlasElevationCm: race.atlasElevationCm,
-        ...buildCircuitFromPath(path, bucketYear(year)) });
+      const survey = { ref, atlasId: race.atlasId, atlasWidth: race.atlasWidth, atlasHalves: race.atlasHalves, atlasElevationCm: race.atlasElevationCm };
+      let built = { ...survey, ...buildCircuitFromPath(path, bucketYear(year)) };
+      if (race.atlasId) {
+        // RF-SIM-01/02. The lap speed runs on the same minimum-curvature line that the cars drive within the
+        // surveyed width, as on the calibrated splines. The stand-in line made every Atlas lap 6 % slower.
+        const line = Array.from(trackDataFor(built).line, (metres) => metres * 10);
+        built = { ...survey, ...buildCircuitFromPath({ ...path, line }, bucketYear(year)) };
+      }
+      cache.set(key, built);
     }
     return cache.get(key);
   }

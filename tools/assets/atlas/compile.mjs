@@ -62,17 +62,20 @@ const code={
     ...["__init__.py","circuit.py","corridor.py","facades.py","ground.py","kit.py","street.py","tunnel.py","venues.json"].map(s=>join(here,"trackside",s))]),
   check:files(at(["check_master.py"])),
 };
+const kerbSheets=read(join(here,"trackside/kerb_sheets.json"));
 const landmarks=read(join(here,"landmarks/catalog.json"));
 const wallReview=read(join(here,"trackside/wall_review.json")).venues;
 const laserWalls=read(join(here,"trackside/laser_walls.json"));
 
 function fingerprints(site){
+  let kerb="";
   const id=site.id, dir=scene(id), file=ext=>join(cache,"atlas-lidar",id+ext);
   const local=["frames.json","grid.bin","detail.f32","verge.f32","verge.u32"].map(p=>join(dir,p));
   const sources=["ortho/"+id+".jpg","ortho/"+id+".json","context/"+id+".json","stage/data/atlas/"+id+".json"]
     .map(p=>join(cache,"atlas-"+p));
   if(site.kind==="road"){
     sources.push(...at(["trackside/permanent.json","trackside/edges.py"]));
+    kerb=JSON.stringify(kerbSheets[id]||null);
     const edges=join(cache,"atlas-edges",String(id));
     if(existsSync(join(edges,"index.json"))) {
       sources.push(join(edges,"index.json"),...read(join(edges,"index.json")).entries.map(t=>join(edges,t.file)));
@@ -106,7 +109,7 @@ function fingerprints(site){
   if(id===43||id===74) sources.push(join(here,"periods/events.py"));
   if(id===24) sources.push(join(cache,"atlas-elevation/local/24.objects"));
   const laser=[".json",".f32",".u8",".ground"].map(file).filter(existsSync);
-  const survey=digest(code.survey,JSON.stringify(site),JSON.stringify(pits[id]||null),
+  const survey=digest(code.survey,kerb,JSON.stringify(site),JSON.stringify(pits[id]||null),
     files(at(["pit/registry.py","pit/photo.py"])),files([...local,...sources,...laser]));
   const foundation=digest(survey,code.base);
   const extras=files(at(id===43||id===74?["pavilions.py"]:id===106||id===116||site.crossing?["bridges.py"]:
