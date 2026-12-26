@@ -515,7 +515,7 @@ export const frameWidth = (cam, pairGapM = null) => {
  * assets/assetCircuit.js); `heightAt(share)` the road height along the lap. Returns the cameras with
  * absolute positions (`abs: true`).
  */
-export const fitRig = (rig, circuit, field, heightAt) => {
+export const fitRig = (rig, circuit, field, heightAt, { relief = true } = {}) => {
   const fit = ZONES.fit;
   const L = circuit.length;
   const fitted = [];
@@ -571,7 +571,165 @@ export const fitRig = (rig, circuit, field, heightAt) => {
     const mask = sightMaskOf(best.pos, circuit, field, heightAt, cam.from, span);
     fitted.push({ ...cam, x: best.pos.x, y: best.pos.y, z: best.pos.z, side: best.side, abs: true, seen: best.seen, mask });
   });
-  return fitted;
+  // zonesPolicy.view: what each camera will see down the road, so the director never has to lose the car to know.
+  fitted.forEach((cam) => {
+    cam.view = viewOf(cam, circuit, field, heightAt);
+    cam.viewFast = bridged(cam.view, L);
+  });
+  if (!relief) return fitted;
+  const work = reliefTowers(fitted, circuit, field, heightAt);
+  let step = work.next();
+  while (!step.done) step = work.next();
+  return [...fitted, ...step.value];
+};
+
+/** The same table for fast forward: gaps of up to view.fastBlipM, a blink of the clock, do not end a run. */
+const bridged = (view, L) => {
+  const n = view.length;
+  const step = L / n;
+  const most = Math.floor(ZONES.view.fastBlipM / step);
+  const seen = Uint8Array.from(view, (m) => (m > 0 ? 1 : 0));
+  const out = new Float32Array(n);
+  let gap = most + 1;
+  let ahead = 0;
+  for (let k = 3 * n - 1; k >= 0; k -= 1) {
+    const i = k % n;
+    if (seen[i]) {
+      ahead = gap > most ? step : Math.min(L, ahead + (gap + 1) * step);
+      gap = 0;
+    } else gap += 1;
+    if (k < n) out[i] = seen[i] ? ahead : gap <= most && k > 0 && gap > 0 ? ahead : 0;
+  }
+  return out;
+};
+
+/** A run of the visibility table in metres, capped at `cap`: past a whole shot at race pace, more is no better. */
+const worth = (run, cap) => Math.min(run, cap);
+
+/**
+ * Relief towers (zonesPolicy.relief, RF-3D-04): where the template cameras lose the car soon - a street between
+ * buildings, a road through a wood - the director had only the chase camera left. Points beside the road, on
+ * the ground, a terrace or a mast, are tried along the lap and kept one by one, each the one that adds most
+ * metres of clear road to the best view there already is, until maxPerKm or minGainM. They stay out of the zone
+ * draw (`relief`): the director turns to them when no camera of the zone holds the car. A generator: it
+ * pauses after every point of the lap so the view can spread the work over frames (Race3D); returns the towers.
+ */
+export const reliefTowers = function* reliefTowers(rig, circuit, field, heightAt, cfg = ZONES.relief) {
+  if (!cfg || !field?.topNear) return [];
+  const L = circuit.length;
+  const coarse = { ...ZONES.view, stepM: cfg.stepM };
+  const n = Math.max(3, Math.ceil(L / cfg.stepM));
+  const best = new Float32Array(n);
+  rig.forEach((cam) => {
+    if (isMoving(cam)) return;
+    for (let k = 0; k < n; k += 1) best[k] = Math.max(best[k], worth(cam.view[Math.floor((k / n) * cam.view.length)], cfg.goodM));
+  });
+  const candidates = [];
+  for (let m = 0; m < L; m += cfg.everyM) {
+    const share = m / L;
+    // Only where the road is short of a good view.
+    if (best[Math.floor(share * n) % n] >= cfg.goodM) continue;
+    yield;
+    const road = heightAt(share);
+    const aim = positionAt(circuit, share, 0);
+    [-1, 1].forEach((side) => cfg.distM.forEach((dist) => {
+      const p = outsidePoint(circuit, share, side, dist, 0);
+      const ground = field.topNear(p.x, p.z, 1);
+      if (ground === null || ground - road > cfg.maxMountM) return;
+      let last = -Infinity;
+      cfg.heightM.forEach((h) => {
+        const y = Math.max(road + h, ground + cfg.clearanceM);
+        if (y - last < 1) return;
+        last = y;
+        const cam = { x: p.x, y, z: p.z, from: share, to: share };
+        if (lensBlocked(cam, aim, field)) return;
+        cam.view = viewOf(cam, circuit, field, heightAt, coarse);
+        candidates.push(cam);
+      });
+    }));
+  }
+  const type = cfg.type;
+  const kept = [];
+  const limit = Math.ceil((L / 1000) * cfg.maxPerKm);
+  const gainOf = (cam) => {
+    let gain = 0;
+    for (let k = 0; k < n; k += 1) gain += Math.max(0, worth(cam.view[k], cfg.goodM) - best[k]);
+    return gain / n;
+  };
+  candidates.forEach((cam) => { cam.gain = gainOf(cam); });
+  while (kept.length < limit) {
+    // Lazy greedy: a gain only falls as towers are added, so the first that keeps its place is the best.
+    candidates.sort((a, b) => b.gain - a.gain);
+    let pick = null;
+    while (candidates.length) {
+      const cam = candidates[0];
+      const gain = gainOf(cam);
+      if (gain < cfg.minGainM) {
+        candidates.shift();
+        continue;
+      }
+      if (candidates.length < 2 || gain >= candidates[1].gain) {
+        pick = candidates.shift();
+        break;
+      }
+      cam.gain = gain;
+      candidates.sort((a, b) => b.gain - a.gain);
+    }
+    yield;
+    if (!pick) break;
+    for (let k = 0; k < n; k += 1) best[k] = Math.max(best[k], worth(pick.view[k], cfg.goodM));
+    const cam = { type, id: `relief-${kept.length}`, x: pick.x, y: pick.y, z: pick.z, from: pick.from, to: pick.to, priority: 0, weight: 0, width: rigType(type).width, relief: true, abs: true };
+    cam.view = viewOf(cam, circuit, field, heightAt);
+    cam.viewFast = bridged(cam.view, L);
+    kept.push(cam);
+  }
+  return kept;
+};
+
+/**
+ * The road a fitted camera sees (zonesPolicy.view, RF-3D-04): for every stepM of the lap, the metres from
+ * there on that it goes on seeing the whole car - both view.heightsM, within reachM - before a wall, a tree,
+ * a bridge or a rise hides it; 0 where it is hidden. One table read per frame, whatever the speed of the race.
+ */
+export const viewOf = (cam, circuit, field, heightAt, cfg = ZONES.view) => {
+  const L = circuit.length;
+  const n = Math.max(3, Math.ceil(L / cfg.stepM));
+  const step = L / n;
+  const run = new Float32Array(n);
+  const moving = isMoving(cam);
+  const span = wrap(cam.to - cam.from);
+  const fixed = moving ? null : { x: cam.x, y: cam.y, z: cam.z };
+  for (let k = 0; k < n; k += 1) {
+    const s = k / n;
+    // A moving camera rides with its car, over its own zone only.
+    if (moving && wrap(s - cam.from) > span) continue;
+    const p = positionAt(circuit, s, 0);
+    if (fixed && Math.hypot(p.x - fixed.x, p.y - fixed.z) > cfg.reachM) continue;
+    const at = fixed || movingCamAt(cam, circuit, s, heightAt);
+    const y = heightAt(s);
+    if (cfg.heightsM.every((h) => field.sight(at, { x: p.x, y: y + h, z: p.y }, cfg.sight))) run[k] = 1;
+  }
+  // Twice round, backwards: a run may cross the line.
+  let ahead = 0;
+  for (let k = 2 * n - 1; k >= 0; k -= 1) {
+    const i = k % n;
+    ahead = run[i] > 0 ? Math.min(L, ahead + step) : 0;
+    if (k < n) run[i] = ahead;
+  }
+  return run;
+};
+
+/** Metres of road from lap share `share` on that a camera sees without a break (viewOf); Infinity without a table. */
+export const clearRunM = (cam, share, fast = false) => {
+  const view = (fast && cam?.viewFast) || cam?.view;
+  if (!view || !view.length) return Infinity;
+  const n = view.length;
+  const at = wrap(share) * n;
+  const k = Math.floor(at) % n;
+  const here = view[k];
+  const next = view[(k + 1) % n];
+  // Between a hidden sample and a clear one the car counts as hidden.
+  return here > 0 && next > 0 ? here : 0;
 };
 
 /**
@@ -614,7 +772,7 @@ const movingSeen = (cam, circuit, field, heightAt, from, span, samples) => {
     const s = wrap(from + (span * k) / (samples - 1));
     const q = positionAt(circuit, s, 0);
     const pos = movingCamAt(cam, circuit, s, heightAt);
-    if (field.sight(pos, { x: q.x, y: heightAt(s) + carHeightM, z: q.y })) seen += 1;
+    if (field.sight(pos, { x: q.x, y: heightAt(s) + carHeightM, z: q.y }, ZONES.view.sight)) seen += 1;
   }
   return seen / samples;
 };
@@ -626,7 +784,7 @@ const seenShare = (pos, circuit, field, heightAt, from, span, samples) => {
   for (let k = 0; k < samples; k += 1) {
     const s = wrap(from + (span * k) / (samples - 1));
     const q = positionAt(circuit, s, 0);
-    if (field.sight(pos, { x: q.x, y: heightAt(s) + carHeightM, z: q.y })) seen += 1;
+    if (field.sight(pos, { x: q.x, y: heightAt(s) + carHeightM, z: q.y }, ZONES.view.sight)) seen += 1;
   }
   return seen / samples;
 };
@@ -638,7 +796,7 @@ const sightMaskOf = (pos, circuit, field, heightAt, from, span) => {
   for (let k = 0; k < samples; k += 1) {
     const s = wrap(from + (span * k) / (samples - 1));
     const p = positionAt(circuit, s, 0);
-    mask[k] = field.sight(pos, { x: p.x, y: heightAt(s) + carHeightM, z: p.y }) ? 1 : 0;
+    mask[k] = field.sight(pos, { x: p.x, y: heightAt(s) + carHeightM, z: p.y }, ZONES.view.sight) ? 1 : 0;
   }
   return mask;
 };
@@ -896,7 +1054,22 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   // No tower sees a car under a roof; otherwise one ray march over the height grid.
   // A fitted tower's mask (fitRig) first: a table read that knows the stretches it cannot see.
   // 2026-12-08: a moving camera is checked too (it rode behind walls and fences unseen); its mask is its fit.
-  const clear = (cam) => !field || (!covered && (isMoving(cam) ? field.sight(camPos(cam), target) : visibleOn(cam, share) && field.sight(camPos(cam), target)));
+  const clear = (cam) => !field || (!covered && clearRunM(cam, share) > 0 && (isMoving(cam) || cam.view ? true : visibleOn(cam, share)) && field.sight(camPos(cam), target, ZONES.view.sight));
+  // zonesPolicy.view: how long the shot will last before something hides the car, at the speed of the clock.
+  const wallMps = Math.max(1, (focus.speed || 0) * Math.max(1, Number.isFinite(state.ffRate) ? state.ffRate : 1));
+  const clearSec = (cam) => clearRunM(cam, share, Boolean(state.fastForward)) / wallMps;
+  const aboutToHide = (cam) => clearSec(cam) < ZONES.view.leadSec;
+  // The camera of a list to cut to: the first that holds the car a whole shot, else the one that holds it longest.
+  const longest = (cams) => {
+    let best = null;
+    for (const cam of cams) {
+      const sec = clearSec(cam);
+      if (sec < ZONES.view.minSec || (best && sec <= best.sec) || !clear(cam)) continue;
+      if (sec >= ZONES.view.goodSec) return cam;
+      best = { cam, sec };
+    }
+    return best?.cam ?? null;
+  };
   // Shot length by camera (zonesPolicy.shotByType, wall-clock: RF-3D-04): each type has its own
   // minimum, maximum and end - a tele or a head-on is spent once the car runs away from it, a wide
   // shot holds a small car longer, a tracking camera has a ceiling. shotVerdict decides; at ×4-×16
@@ -984,7 +1157,7 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     return shot;
   };
   if (state.ffHeli) return fallbackShot("tvFast");
-  const sightOf = field ? (a, b) => field.sight(a, b) : null;
+  const sightOf = field ? (a, b) => field.sight(a, b, ZONES.view.sight) : null;
   // The road the car will cover in `aheadM`, from the car itself (for towerAhead).
   const aheadOf = (aheadM) => roadAhead(circuit, share, aheadM, ff.samples, real ? world.heightAt : null, target);
   let current = null;
@@ -1002,7 +1175,7 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       if (field && state.tick % SIGHT_EVERY === 0) state.sightGone = sightLost(kept, floor);
       // A blind run of the tower's mask counts as lost only past hideToleranceM scaled by the rate (the
       // same blink in wall-clock time as at 1x).
-      const blind = hiddenAheadM(kept, share, L) > ZONES.hideToleranceM * Math.max(1, state.ffRate);
+      const blind = kept.view ? aboutToHide(kept) : hiddenAheadM(kept, share, L) > ZONES.hideToleranceM * Math.max(1, state.ffRate);
       const far = d > ff.reachM * (state.shotSec < floor ? ZONES.pacing.holdReachX : 1);
       const lost = covered || Boolean(state.sightGone) || far || blind;
       spent = state.shotSec >= floor && recedeOf(at, focus, dir.x, dir.z) >= ff.recedeCos && d > ff.releaseM;
@@ -1024,7 +1197,11 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     // Back from the fallback shot only once it has been on air minFallbackSec (as at 1x).
     if ((!kept || spent) && !covered && (!state.fallback || (state.tick % SIGHT_EVERY === 0 && state.shotSec >= ZONES.minFallbackSec))) {
       const aheadM = Math.max(ff.aheadMinM, Math.max(0, focus.speed || 0) * state.ffRate * ff.aheadSec);
-      const best = towerAhead({ rig, posOf: camPos, points: aheadOf(aheadM), reachM: ff.reachM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, minCover: ff.minCover, exclude: kept || dropped ? new Set([kept || dropped]) : null, visible: (cam) => visibleOn(cam, share) && hiddenAheadM(cam, share, L) <= ZONES.hideToleranceM * Math.max(1, state.ffRate) });
+      const exclude = kept || dropped ? new Set([kept || dropped]) : null;
+      const look = (minSec) => towerAhead({ rig, posOf: camPos, points: aheadOf(aheadM), reachM: ff.reachM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, minCover: ff.minCover, exclude,
+        visible: (cam) => (cam.view ? clearSec(cam) >= minSec : visibleOn(cam, share) && hiddenAheadM(cam, share, L) <= ZONES.hideToleranceM * Math.max(1, state.ffRate)) });
+      // First a tower that holds the car the whole shot, then one that holds it for minSec, never one about to lose it.
+      const best = look(ZONES.view.goodSec) || look(ZONES.view.minSec);
       if (best) {
         state.cut = best.cam !== state.tvCam || Boolean(state.fallback);
         if (state.cut) state.shotSec = 0;
@@ -1042,6 +1219,15 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   } else if (state.lockCam) {
     // A replay angle (CAM-3): this tower and no other, wherever the car goes.
     current = state.lockCam;
+    // ...unless something hides the car from it (a replay, an incident, the start script): the tower that holds the
+    // car longest takes over, and keeps the shot while it sees it (no swapping back and forth).
+    const stood = state.lockSub?.cam && state.lockSub.for === current ? state.lockSub.cam : null;
+    if (field && current.view && !covered && (stood || clearRunM(current, share) === 0)) {
+      const seeing = (cam) => !cam.view || clearRunM(cam, share) > 0;
+      const other = stood && seeing(stood) ? stood : towerAhead({ rig, posOf: camPos, points: aheadOf(ff.aheadMinM), reachM: ZONES.nearRadiusM, sight: sightOf, heading: dir, approachBonus: ff.approachBonus, visible: seeing })?.cam;
+      state.lockSub = other ? { for: current, cam: other } : null;
+      current = other || current;
+    }
     state.fallback = false;
     state.cut = state.tvCam !== current;
     if (state.cut) state.shotSec = 0;
@@ -1065,7 +1251,8 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
         // a few frames apart, like the occlusion); with none, it stays on air.
         current = kept;
         if (state.tick % SIGHT_EVERY === 0) {
-          const other = comingCams(state.skip, kept).find(clear);
+          const coming = comingCams(state.skip, kept);
+          const other = longest(coming) || (kept.view ? null : coming.find(clear));
           if (other) {
             state.cutWhy = "release";
             current = other;
@@ -1080,7 +1267,7 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     }
     // The occlusion check: every frame against the tower's mask (the car entering a stretch it does
     // not see is cut at once), and one ray march over the height grid a few frames apart.
-    if (current && field && !isMoving(current) && !covered && hiddenAheadM(current, share, L) > ZONES.hideToleranceM) {
+    if (current && field && !covered && (current.view ? aboutToHide(current) : !isMoving(current) && hiddenAheadM(current, share, L) > ZONES.hideToleranceM)) {
       state.cutWhy = "mask";
       state.skip.add(current);
       state.hidden = 0;
@@ -1105,12 +1292,14 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       // the first that sees it now.
       const ahead = field ? roadAhead(circuit, share, ZONES.sightAheadM, 2, world.heightAt, target)[1] : null;
       const aheadShare = wrap(share + ZONES.sightAheadM / L);
-      current = covering.find((cam) => clear(cam) && visibleOn(cam, aheadShare) && (!ahead || field.sight(camPos(cam), ahead))) || covering.find(clear) || null;
+      current = longest(covering);
+      const blindFit = (cam) => !cam.view;
+      if (!current) current = covering.find((cam) => blindFit(cam) && clear(cam) && visibleOn(cam, aheadShare) && (!ahead || field.sight(camPos(cam), ahead))) || covering.find((cam) => blindFit(cam) && clear(cam)) || null;
       state.tvLoose = false;
       if (!current && !covered) {
         // No camera of the zone sees it: the tower near by that holds the car longest (towerAhead),
         // before the helicopter.
-        const best = towerAhead({ rig, posOf: camPos, points: aheadOf(ff.aheadMinM), reachM: ZONES.nearRadiusM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, exclude: state.skip, visible: (cam) => visibleOn(cam, share) });
+        const best = towerAhead({ rig, posOf: camPos, points: aheadOf(ff.aheadMinM), reachM: ZONES.nearRadiusM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, exclude: state.skip, visible: (cam) => (cam.view ? clearSec(cam) >= ZONES.view.minSec : visibleOn(cam, share)) });
         current = best?.cam || null;
         state.tvLoose = Boolean(current);
       }
@@ -1675,7 +1864,9 @@ export const rigCamOfType = (rig, type, focus) => {
   const hx = Number.isFinite(focus.heading) ? Math.cos(focus.heading) : 0;
   const hz = Number.isFinite(focus.heading) ? Math.sin(focus.heading) : 0;
   (rig || []).forEach((cam) => {
-    if (cam.type !== type || cam.moving || !Number.isFinite(cam.x)) return;
+    if (cam.type !== type || cam.moving || cam.relief || !Number.isFinite(cam.x)) return;
+    // One that does not see the car is no shot (a table exists only on a real circuit).
+    if (Number.isFinite(focus.share) && clearRunM(cam, focus.share) === 0) return;
     const d = Math.hypot(cam.x - focus.x, cam.z - focus.z);
     if (!best || d < best.d) best = { cam, d };
     if ((hx || hz) && recedeOf(cam, focus, hx, hz) < 0 && (!ahead || d < ahead.d)) ahead = { cam, d };

@@ -1,9 +1,10 @@
 /**
  * The strategy desk (RF-SIM-13, RF-CMD-01, RF-CMD-02, RNF-07, RNF-08, RNF-09): what to do first, in plain words and
- * with the race drawn as tyre stints; the figures behind it stay one click away, under "Ver los números".
+ * the race drawn as the life of every set, up to three plans in a row each, and the five paces with what each costs. On
+ * the grid a click decides; in the race it shows the plan and a button applies it. The figures stay under "Ver los números".
  * It only reads engine/race.js strategyOutlook, so nothing here changes the race (RNF-05).
  */
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { rulesOf, strategyOutlook } from "../engine/race";
 import HUD from "../data/balance/hud.json";
 import { IconAlert, IconCheck, IconDroplet } from "./icons";
@@ -41,18 +42,18 @@ export const planHeadline = (plan, { lap = 0, grid = false, fuelOnly = false } =
   return now ? t(`Entra ya y monta el ${fit}`, `Pit now and fit the ${fit}`) : t(`Para en la vuelta ${stops[0]} y monta el ${fit}`, `Stop on lap ${stops[0]} and fit the ${fit}`);
 };
 
-/** The time against the current plan, in words. */
-export const gainText = (value, same = CONFIG.sameSec) =>
-  Math.abs(value) < same ? t("Igual de rápido que tu plan", "As fast as your plan")
-    : value < 0 ? t(`${secondsText(-value)} s más rápido que tu plan`, `${secondsText(-value)} s faster than your plan`)
-      : t(`${secondsText(value)} s más lento que tu plan`, `${secondsText(value)} s slower than your plan`);
-
 const lapsText = (n) => t(`${n} ${n === 1 ? "vuelta" : "vueltas"}`, `${n} ${n === 1 ? "lap" : "laps"}`);
+const stopsText = (n) => n ? t(`${n} ${n === 1 ? "parada" : "paradas"}`, `${n} ${n === 1 ? "stop" : "stops"}`) : t("Sin parar", "No stops");
+const keyOf = ({ plan }) => plan.stops.join() + plan.compounds.join();
 
-// The engine never trades finished tyres for a few seconds: say so when that is why it prefers a plan.
-const why = ({ reason, target, atRisk, delta: against }, reference) => reason === "pace" && reference.atRisk > atRisk && against > -CONFIG.sameSec
-  ? t(`Más seguro: tu plan rueda ${lapsText(reference.atRisk)} con el neumático agotado.`, `Safer: your plan runs ${lapsText(reference.atRisk)} on finished tyres.`) : ({
-  pace: t("Es el reparto de neumáticos más rápido.", "It is the fastest way to share out the tyres."),
+/** A plan's time against the recommended one, short enough for a row. */
+export const gapText = (value, { sameSec, capSec } = CONFIG) =>
+  Math.abs(value) < sameSec ? t("Igual de rápido", "Just as fast")
+    : value > capSec ? t(`Más de ${capSec} s más lento`, `Over ${capSec} s slower`)
+      : `${value > 0 ? "+" : "−"}${secondsText(Math.abs(value))} s`;
+
+/** Why it is worth it, when there is more to it than the fastest tyres. */
+const why = ({ reason, target }) => ({
   cover: t(`Responde a la parada de ${target} para no perder el puesto.`, `Answers ${target}'s stop to keep the place.`),
   undercut: t(`Parando antes que ${target} puedes pasarle en boxes.`, `Stopping before ${target} can get you past in the pits.`),
   overcut: t(`Alargando más que ${target} puedes salir por delante.`, `Staying out longer than ${target} can put you ahead.`),
@@ -62,40 +63,106 @@ const why = ({ reason, target, atRisk, delta: against }, reference) => reason ==
   weather: t("Se adelanta al cambio de tiempo previsto.", "Gets ahead of the forecast change in the weather."),
 }[reason]);
 
-// Include the current plan and preserve diversity across numbers of stops
-// before showing tiny variations of the same stop.
-function shortlist(view) {
-  const list = [];
-  const types = new Set();
-  for (const choice of view.choices) {
-    if (choice.current) continue;
-    const type = choice.reason + choice.plan.stops.length + choice.plan.compounds.join();
-    if (!types.has(type)) list.push(choice);
-    types.add(type);
+/** The few plans worth a look: the recommended one first, really different ones that are not far off, and always the player's. */
+export function plansOf(view, { plans, maxSlowerSec, maxRiskLaps } = CONFIG) {
+  const { best, reference, choices, lap } = view;
+  if (!best) return [reference];
+  const typeOf = ({ plan }) => `${plan.stops[0] <= lap}/${plan.compounds.join()}`;
+  const list = [best];
+  const types = new Set([typeOf(best)]);
+  for (const choice of choices) {
+    if (list.length >= plans) break;
+    if (types.has(typeOf(choice)) || choice.delta - best.delta > maxSlowerSec || choice.atRisk > best.atRisk + maxRiskLaps) continue;
+    types.add(typeOf(choice));
+    list.push(choice);
   }
-  for (const choice of view.choices) if (!choice.current && !list.includes(choice)) list.push(choice);
-  return list.slice(0, CONFIG.alternatives);
+  if (list.includes(reference)) return list;
+  // The player's plan takes the place of its twin a lap earlier or later.
+  const twin = list.findIndex((item, i) => i > 0 && typeOf(item) === typeOf(reference));
+  if (twin > 0) return list.map((item, i) => (i === twin ? reference : item));
+  return [...(list.length >= plans ? list.slice(0, -1) : list), reference];
 }
 
-/** The race as a strip of tyres: what is done, then every stint with its compound, its letter and its laps. */
-function StintBar({ plan, lap, laps }) {
+/** The laps around a plan's first stop that cost next to nothing more (null: only that lap). */
+export function windowOf(view, item, limit = CONFIG.windowSec) {
+  const [first, ...later] = item.plan.stops;
+  if (!first) return null;
+  const laps = view.choices.filter(({ plan, delta: d, atRisk }) => plan.stops.length === item.plan.stops.length
+    && plan.stops.slice(1).join() === later.join() && plan.compounds.join() === item.plan.compounds.join()
+    && d - item.delta <= limit && atRisk <= item.atRisk).map(({ plan }) => plan.stops[0]);
+  let [from, to] = [first, first];
+  while (laps.includes(from - 1)) from--;
+  while (laps.includes(to + 1)) to++;
+  return to > from ? [from, to] : null;
+}
+
+/** The race drawn: how much life each set has left lap by lap, the stops, the window of the first one and the risk zone. */
+function RaceChart({ view, item, laps, window }) {
+  const at = (n) => `${(n / laps) * 100}%`;
+  const { stints, plan } = item;
+  const risk = view.wornFrom * 100;
+  const marks = [];
+  for (let n = CONFIG.axisLaps; n <= laps - CONFIG.axisLaps / 2; n += CONFIG.axisLaps) marks.push(n);
   const ends = [...plan.stops, laps];
+  const described = stints.map((stint, i) => `${COMPOUND[stint.compound]?.()}: ${t(`vueltas ${stint.from} a ${ends[i]}`, `laps ${stint.from} to ${ends[i]}`)}`).join(". ");
   return (
-    <div className="oc-st__race">
-      {lap > 0 && <span className="is-done" style={{ flexGrow: lap }} title={t(`${lap} vueltas hechas`, `${lap} laps done`)} />}
-      {plan.compounds.map((compound, i) => {
-        const from = i ? plan.stops[i - 1] : lap;
-        const length = Math.max(0, ends[i] - from);
-        return (
-          <span key={i} className={`oc-st__stint${length < laps * CONFIG.shortStintShare ? " is-short" : ""}`} style={{ flexGrow: Math.max(length, laps * CONFIG.minStintShare), "--tyre": TYRE_COLORS[compound] }}
-            title={`${COMPOUND[compound]?.()} · ${t(`vueltas ${from} a ${ends[i]}`, `laps ${from} to ${ends[i]}`)}`}>
-            {i > 0 && <i>{lapText(plan.stops[i - 1])}</i>}
-            <Tyre compound={compound} size={20} />
-            <b>{length}<small> {t("v", "laps")}</small></b>
+    <div className="oc-st__chart" role="img" aria-label={`${t("Vida del neumático durante la carrera", "Tyre life through the race")}. ${described}`}>
+      <div className="oc-st__plot">
+        <svg viewBox={`0 0 ${laps} 100`} preserveAspectRatio="none" aria-hidden="true">
+          {marks.map((n) => <path key={n} d={`M${n} 0V100`} className="is-grid" />)}
+          {stints.map(({ compound, from, life }, i) => {
+            const line = life.map((v, k) => `${from + k},${(100 - v * 100).toFixed(1)}`);
+            return (
+              <g key={i} style={{ color: TYRE_COLORS[compound] }}>
+                <polygon points={[`${from},100`, ...line, `${from + life.length - 1},100`].join(" ")} />
+                <polyline points={line.join(" ")} />
+              </g>
+            );
+          })}
+          <rect y={100 - risk} width={laps} height={risk} className="is-risk" />
+          <path d={`M0 ${100 - risk}H${laps}`} className="is-limit" />
+        </svg>
+        {view.lap > 0 && <span className="oc-st__done" style={{ width: at(view.lap) }} />}
+        {window && <span className="oc-st__window" style={{ left: at(window[0]), width: at(window[1] - window[0]) }} />}
+        {plan.stops.map((n) => <span key={n} className="oc-st__stop" style={{ left: at(n) }}><b>{lapText(n)}</b></span>)}
+      </div>
+      <div className="oc-st__axis" aria-hidden="true">
+        {marks.map((n) => <span key={n} style={{ left: at(n) }}>{n}</span>)}
+        <span className="is-end">{laps}</span>
+      </div>
+      <div className="oc-st__race" aria-hidden="true">
+        {stints.map(({ compound, from }, i) => (
+          <span key={i} style={{ left: at(from), width: at(ends[i] - from), "--tyre": TYRE_COLORS[compound] }}>
+            <Tyre compound={compound} size={24} />
+            {ends[i] - from >= laps * CONFIG.shortStintShare && <b>{ends[i] - from} {t("v", "laps")}</b>}
           </span>
-        );
-      })}
+        ))}
+      </div>
     </div>
+  );
+}
+
+function PlanRow({ item, letter, view, laps, picked, disabled, onPick }) {
+  const { plan, current, atRisk } = item;
+  const best = item === view.best;
+  const gap = view.best ? item.delta - view.best.delta : 0;
+  return (
+    <button type="button" role="radio" aria-checked={picked} disabled={disabled} className="oc-st__plan" onClick={onPick}>
+      <b className="oc-st__letter">{letter}</b>
+      <span className="oc-st__seq">
+        <strong>{stopsText(plan.stops.length)}</strong>
+        <span>
+          {plan.compounds.map((compound, i) => (
+            <React.Fragment key={i}>{i > 0 && <small>{lapText(plan.stops[i - 1])}</small>}<Tyre compound={compound} size={20} /></React.Fragment>
+          ))}
+        </span>
+      </span>
+      <span className="oc-st__meta">
+        {best ? <em className="is-best">{t("Recomendado", "Recommended")}</em> : <em>{gapText(gap)}</em>}
+        {current && <small>{t("Tu plan", "Your plan")}</small>}
+        {atRisk > 0 && <small className="oc-st__warn"><IconAlert size={12} /> {t(`${atRisk} v sin goma`, `${atRisk} laps on dead tyres`)}</small>}
+      </span>
+    </button>
   );
 }
 
@@ -104,7 +171,7 @@ function LifeChart({ view, selected }) {
   const stop = view.reference.plan.stops[0] - view.lap;
   const x = (n) => (n * 400) / span;
   return (
-    <div className="oc-st__chart">
+    <div className="oc-st__lives">
       <svg viewBox="0 0 400 88" preserveAspectRatio="none" role="img" aria-label={t("Vida restante por vuelta y ritmo", "Remaining life by lap and pace")}>
         {[2, 23, 44, 65, 86].map((y) => <path key={y} d={`M0 ${y}H400`} stroke="#ffffff22" />)}
         {view.trends.map(({ mode, curve }) => (
@@ -120,110 +187,99 @@ function LifeChart({ view, selected }) {
   );
 }
 
-function PlanCard({ item, view, laps, lead = false, fuelOnly, grid, action, onAction }) {
-  const { plan, exit, current, atRisk } = item;
-  const best = item === view.best;
-  return (
-    <article className={`oc-st__plan${lead ? " is-lead" : ""}${best ? " is-best" : ""}`}>
-      <div className="oc-st__tags">
-        {best && <span className="oc-st__tag is-best"><IconCheck size={13} /> {t("Recomendado", "Recommended")}</span>}
-        {current && <span className="oc-st__tag">{t("Tu plan actual", "Your current plan")}</span>}
-        {!current && <span className={`oc-st__gain${item.delta < -CONFIG.sameSec ? " is-faster" : item.delta > CONFIG.sameSec && !best ? " is-slower" : ""}`}>{gainText(item.delta)}</span>}
-      </div>
-      <h4>{planHeadline(plan, { lap: view.lap, grid, fuelOnly })}</h4>
-      <StintBar plan={plan} lap={view.lap} laps={laps} />
-      {(lead || item.target) && <p>{why(item, view.reference)}</p>}
-      <ul>
-        {exit && <li>{t(`Volverías a pista ${ordinal(exit.position)}`, `You would rejoin ${ordinal(exit.position)}`)}, {exit.train ? t("con tráfico delante", "in traffic") : t("con pista libre", "in clear track")}</li>}
-        {exit?.queue > 0 && <li>{t(`Esperas ${exit.queue.toFixed(1)} s en boxes a tu compañero`, `You wait ${exit.queue.toFixed(1)} s in the box for your team-mate`)}</li>}
-        {atRisk > 0 && <li className="oc-st__warn"><IconAlert size={14} /> {t(`${lapsText(atRisk)} con el neumático agotado`, `${lapsText(atRisk)} on finished tyres`)}</li>}
-      </ul>
-      {action && <button type="button" className="oc-st__apply" onClick={onAction}>{action}</button>}
-    </article>
-  );
-}
-
 export default function StrategyBoard({ state, car, grid = false, firstCompound = null, fuelLocked = false,
-  lap = 0, earliest = 1, progress, tyreLife, onApply, savedMode }) {
-  const [picked, setPicked] = useState(null);
-  const selected = picked || car.mode;
+  lap = 0, earliest = 1, progress, tyreLife, onApply, onAdopt = null, savedMode }) {
+  const [pickedMode, setPickedMode] = useState(null);
+  const [pickedPlan, setPickedPlan] = useState(null);
+  const selected = pickedMode || car.mode;
   // The held TV frame rebuilds the progress map on every paint. Recalculate
   // only when the simulation snapshot or the actual positions change.
   const positions = progress && JSON.stringify(progress);
   const view = useMemo(() => strategyOutlook(state, car, { grid, lap, earliest, mode: selected, firstCompound, fuelLocked,
     progress: positions && JSON.parse(positions) }),
     [state, car, grid, lap, earliest, selected, firstCompound, fuelLocked, positions]);
+  // Until the player picks one, the plan in hand is the recommended one. Its neighbours are looked at again after each
+  // step, so it takes a few to settle; the limit keeps two near-equal plans from swapping for ever.
+  const steps = useRef(0);
+  useEffect(() => {
+    if (!onAdopt || !view.best || view.best.current || steps.current >= CONFIG.adoptSteps) return;
+    steps.current += 1;
+    onAdopt(view.best.plan);
+  }, [view, onAdopt]);
   const trend = view.trends.find((row) => row.mode === selected);
-  const unavailable = !grid && (car.pitRequest || car.stopPlan || car.pitCommitted || (state.safetyCar?.wetStart && state.wetStart?.mandatory));
-  const changedMode = Boolean(picked && (grid ? savedMode !== picked : car.auto?.pace || picked !== car.mode));
+  const unavailable = !grid && Boolean(car.pitRequest || car.stopPlan || car.pitCommitted || (state.safetyCar?.wetStart && state.wetStart?.mandatory));
+  const changedMode = Boolean(pickedMode && (grid ? savedMode !== pickedMode : car.auto?.pace || pickedMode !== car.mode));
   const after = view.horizon;
   const transition = view.cross[0];
   const fuelOnly = !rulesOf(state.era, state.year).tyres.changesInRace;
   const life = tyreLife ?? trend.curve[0];
-  const word = tyreWord(life);
-  const others = shortlist(view);
-  // The recommendation leads; without a better one, the plan already in hand does.
-  const lead = view.best && !view.best.current ? view.best : view.reference;
-  const rest = [...(lead === view.reference ? [] : [view.reference]), ...others.filter((item) => item !== lead)];
-  const actionOf = (item) => {
-    if (unavailable || (item.current && (!changedMode || !view.valid))) return null;
-    if (item.current) return t("Usar este ritmo", "Use this pace");
-    return picked ? t("Usar este plan y ritmo", "Use this plan and pace") : t("Usar este plan", "Use this plan");
+  const plans = plansOf(view);
+  // On the grid a click is the decision; in the race it is a look at the plan until the button is pressed.
+  const shown = plans.find((item) => keyOf(item) === pickedPlan) || view.reference;
+  const window = windowOf(view, shown);
+  const canApply = !grid && !unavailable && (shown !== view.reference || (changedMode && view.valid));
+  const pickPlan = (item) => (grid ? onApply(item.plan, savedMode) : setPickedPlan(keyOf(item)));
+  const pickMode = (mode) => {
+    setPickedMode(mode);
+    if (grid) onApply(view.reference.plan, mode);
   };
-  const card = (item, isLead) => (
-    <PlanCard key={item.plan.stops.join() + item.plan.compounds.join()} item={item} view={view} laps={state.laps} lead={isLead} fuelOnly={fuelOnly} grid={grid}
-      action={actionOf(item)} onAction={() => onApply(item.plan, picked || savedMode)} />
-  );
-  const lasts = trend.cliff == null ? t("Aguanta hasta la meta", "Lasts to the flag") : t(`Aguanta hasta la vuelta ${view.lap + trend.cliff}`, `Lasts until lap ${view.lap + trend.cliff}`);
-  const normal = view.trends.find((row) => row.mode === "normal");
-  const paceDelta = trend.delta - normal.delta;
-  const paceText = Math.abs(paceDelta) < 0.05
-    ? t("Ritmo de referencia: equilibrio entre velocidad y desgaste.", "The reference pace: speed and wear in balance.")
-    : paceDelta < 0
-      ? t(`Gana ${(-paceDelta).toFixed(1)} s por vuelta a cambio de gastar más neumático.`, `Gains ${(-paceDelta).toFixed(1)} s a lap at the cost of more wear.`)
-      : t(`Pierde ${paceDelta.toFixed(1)} s por vuelta y cuida el neumático.`, `Loses ${paceDelta.toFixed(1)} s a lap and saves the tyre.`);
+  const engineer = grid ? !savedMode : Boolean(car.auto?.pace && !pickedMode);
+  const reason = why(shown);
+  const { exit, atRisk } = shown;
 
   return (
     <div className="oc-st">
-      <section className="oc-st__tyre" data-wear={word.id} aria-label={t("Neumático", "Tyre")}>
-        <Tyre compound={car.compound} size={44} />
-        <div>
-          <strong>{COMPOUND[car.compound]?.()} · {word.text}</strong>
-          <div className="oc-st__life" role="img" aria-label={t(`Vida del neumático: ${pct(life)}`, `Tyre life: ${pct(life)}`)}><i style={{ width: pct(life) }} /></div>
-          <span>{lasts}</span>
-        </div>
-        <b>{pct(life)}</b>
-      </section>
+      <header className="oc-st__head">
+        <h4>{planHeadline(shown.plan, { lap: view.lap, grid, fuelOnly })}</h4>
+        {!grid && <span><Tyre compound={car.compound} size={22} /> {tyreWord(life).text} · {pct(life)}</span>}
+      </header>
 
-      {transition && (
-        <p className="oc-st__notice"><IconDroplet size={16} /> {transition.target
+      <RaceChart view={view} item={shown} laps={state.laps} window={window} />
+
+      <ul className="oc-st__facts">
+        {window && <li><i className="is-window" /> {grid || shown.plan.stops.length > 1 ? t(`Primera parada: entre las vueltas ${window[0]} y ${window[1]}`, `First stop: between laps ${window[0]} and ${window[1]}`) : t(`Parada: entre las vueltas ${window[0]} y ${window[1]}`, `Stop: between laps ${window[0]} and ${window[1]}`)}</li>}
+        {reason && <li>{reason}</li>}
+        {exit && <li>{t(`Volverías a pista ${ordinal(exit.position)}`, `You would rejoin ${ordinal(exit.position)}`)}, {exit.train ? t("con tráfico delante", "in traffic") : t("con pista libre", "in clear track")}</li>}
+        {exit?.queue > 0 && <li>{t(`Esperas ${exit.queue.toFixed(1)} s en boxes a tu compañero`, `You wait ${exit.queue.toFixed(1)} s in the box for your team-mate`)}</li>}
+        {atRisk > 0
+          ? <li className="oc-st__warn"><IconAlert size={14} /> {t(`${lapsText(atRisk)} con la goma agotada: serás lento y puede reventar`, `${lapsText(atRisk)} on dead tyres: you will be slow and one may blow`)}</li>
+          : <li><i className="is-risk" /> {t(`Por debajo del ${pct(view.wornFrom)} pierdes ritmo y puede reventar`, `Below ${pct(view.wornFrom)} you lose pace and one may blow`)}</li>}
+        {transition && <li><IconDroplet size={14} /> {transition.target
           ? t(`Prevemos montar ${compoundName(transition.target)} hacia la vuelta ${transition.n + 1}`, `We expect to need ${compoundName(transition.target)} tyres around lap ${transition.n + 1}`)
-          : t(`Prevemos volver a neumáticos de seco hacia la vuelta ${transition.n + 1}`, `We expect to go back to dry tyres around lap ${transition.n + 1}`)}</p>
-      )}
+          : t(`Prevemos volver a neumáticos de seco hacia la vuelta ${transition.n + 1}`, `We expect to go back to dry tyres around lap ${transition.n + 1}`)}</li>}
+      </ul>
       {!view.valid && <p className="oc-st__notice is-warn"><IconAlert size={16} /> {t("Tu plan actual no se puede cumplir. Elige otro o revisa los compuestos obligatorios, el combustible y las vueltas de parada.", "Your current plan cannot be run. Pick another or check mandatory compounds, fuel and stop laps.")}</p>}
       {view.reference.reserve < 0 && <p className="oc-st__notice is-warn"><IconAlert size={16} /> {t(`Te faltarían ${(-view.reference.reserve).toFixed(1)} vueltas de combustible. Baja el ritmo o ahorra mezcla.`, `You would be ${(-view.reference.reserve).toFixed(1)} laps short of fuel. Slow down or save fuel.`)}</p>}
       {unavailable && <p className="oc-st__notice">{t("La parada ya está en marcha: ahora solo puedes consultar.", "The stop is already under way: for now you can only look.")}</p>}
 
-      {card(lead, true)}
+      <section className="oc-st__plans" role="radiogroup" aria-label={t("Plan de carrera", "Race plan")}>
+        {plans.map((item, i) => (
+          <PlanRow key={keyOf(item)} item={item} letter={String.fromCharCode(65 + i)} view={view} laps={state.laps}
+            picked={item === shown} disabled={unavailable} onPick={() => pickPlan(item)} />
+        ))}
+      </section>
 
       <section className="oc-st__pace" aria-label={t("Ritmo del piloto", "Driver's pace")}>
-        <h4>{t("¿A qué ritmo?", "At what pace?")}</h4>
+        <div className="oc-st__sub">
+          <h4>{t("Ritmo", "Pace")}</h4>
+          {engineer ? <span>{t("Lo ajusta el ingeniero", "Set by the engineer")}</span>
+            : grid && <button type="button" className="oc-st__link" onClick={() => { setPickedMode(null); onApply(view.reference.plan, null); }}>{t("Que decida el ingeniero", "Let the engineer decide")}</button>}
+        </div>
         <div role="group">
           {view.trends.map((row, i) => (
-            <button type="button" key={row.mode} style={{ "--line": color[row.mode] }} aria-pressed={selected === row.mode} onClick={() => setPicked(row.mode)}>
+            <button type="button" key={row.mode} style={{ "--line": color[row.mode] }} aria-pressed={selected === row.mode} onClick={() => pickMode(row.mode)}>
               <span className="oc-st__bars" aria-hidden="true">{view.trends.map((_, n) => <i key={n} className={n <= i ? "is-on" : ""} />)}</span>
-              {MODE[row.mode]()}
+              <b>{MODE[row.mode]()}</b>
+              <small>{Math.abs(row.delta) < 0.05 ? t("referencia", "reference") : `${row.delta > 0 ? "+" : "−"}${Math.abs(row.delta).toFixed(1)} ${t("s/v", "s/lap")}`}</small>
+              <small>{row.cliff == null ? t("goma hasta meta", "tyre to the flag") : t(`goma hasta V${view.lap + row.cliff}`, `tyre to L${view.lap + row.cliff}`)}</small>
             </button>
           ))}
         </div>
-        <p>{paceText} {lasts}.</p>
-        {grid && savedMode && <button type="button" className="oc-st__link" onClick={() => { setPicked(null); onApply(view.reference.plan, null); }}>{t("Que decida el ingeniero", "Let the engineer decide")}</button>}
       </section>
 
-      <section className="oc-st__others" aria-label={t("Otras opciones", "Other options")}>
-        <h4>{t("Otras opciones", "Other options")}</h4>
-        {rest.map((item) => card(item, false))}
-      </section>
+      {canApply && <button type="button" className="oc-st__apply" onClick={() => onApply(shown.plan, pickedMode || savedMode)}>
+        <IconCheck size={16} /> {shown === view.reference ? t("Usar este ritmo", "Use this pace") : pickedMode ? t("Usar este plan y ritmo", "Use this plan and pace") : t("Usar este plan", "Use this plan")}
+      </button>}
 
       <details className="oc-st__numbers">
         <summary>{t("Ver los números", "See the numbers")}</summary>

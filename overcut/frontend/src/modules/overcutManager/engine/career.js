@@ -999,6 +999,8 @@ export const setPlan = (career, driverId, plan) => {
   const next = lockedPlan(career, driverId, { stops: [...(plan.stops || [])], compounds: [...(plan.compounds || [])] });
   if (MODE_KEYS.includes(plan.mode)) next.mode = plan.mode;
   if (plan.weatherPlan) next.weatherPlan = true;
+  // The player's own choice: the strategy screen no longer keeps it on the recommended plan.
+  if (plan.chosen) next.chosen = true;
   career.weekend.plans[driverId] = next;
   return career;
 };

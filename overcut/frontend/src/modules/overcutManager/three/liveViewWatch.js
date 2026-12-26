@@ -35,7 +35,7 @@ import { createContinuity, liveCarAt } from "../components/raceClock";
 import liveView from "../data/balance/live-view.json";
 import { offRoadMotion, onRacingLine } from "./racingLine";
 import { boxPenetration, boxSpecFor, overlapPass } from "./viewOverlap";
-import { drawnYawTarget, engineYawOf } from "./drawnYaw";
+import { drawnYawTarget, drawnYawAtRest, engineYawOf } from "./drawnYaw";
 
 const frac = (value) => value - Math.floor(value);
 const unwrap = (from, to) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
@@ -83,7 +83,7 @@ export const watchLiveStart = ({ year, teamId, seed, circuit: ref = null, contex
       if (prev) {
         const travelled = Math.hypot(pose.x - prev.x, pose.y - prev.y);
         const motion = Math.atan2(pose.y - prev.y, pose.x - prev.x);
-        if (travelled > 0.05) heading += (unwrap(heading, legacy ? motion : drawnYawTarget(pose, motion)) - heading) * Math.min(1, 1 - Math.exp(-14 * dt));
+        if (travelled > 0.05 || !legacy) heading += (unwrap(heading, legacy ? motion : travelled > 0.05 ? drawnYawTarget(pose, motion) : drawnYawAtRest(pose, heading)) - heading) * Math.min(1, 1 - Math.exp(-14 * dt));
       }
       yaw.set(car.id, heading);
       const dev = Math.abs(Math.atan2(Math.sin(heading - pose.heading), Math.cos(heading - pose.heading))) * (180 / Math.PI);

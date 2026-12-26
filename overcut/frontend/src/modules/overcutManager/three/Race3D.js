@@ -77,7 +77,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { buildCar } from "./carModel";
 import { buildTrack } from "./trackScene";
-import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, followTv, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryCorrection, gantryShareOf, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
+import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, reliefTowers, followTv, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryCorrection, gantryShareOf, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
 import { layoutTags, tagPolicyOf } from "./nameTags";
 import { shiftRpmFor, wheelFrameOf } from "./wheelDisplay";
 import { boostEffectOf } from "../engine/turboBoost";
@@ -139,13 +139,16 @@ import { carSprayOf, createSprayLayer, frameWeatherFor, isRaining, lensDrops, ra
 import { racingLine } from "./racingLine";
 import { poseAt } from "../engine/trackGeometry";
 import { roadRoomAt } from "../engine/trackData";
-import { drawnYawTarget, engineYawOf } from "./drawnYaw";
+import { drawnYawTarget, drawnYawAtRest, engineYawOf } from "./drawnYaw";
 import { VIEW_STEER_RATE, viewSteerFallback } from "../engine/sim/steering";
 import { viewWheelAngle } from "./steeringRig";
 import driverFigure from "../data/balance/driver-figure.json";
 // HUD-PIT HP-0 (§7 pre-commit 2): the pit-lane offset and the pit crew behind one hook each (HP-4 and HP-5 fill them).
 import { pitLanePose } from "./pitLanePose";
 import { createPitCrewRig } from "./pitCrewRig";
+
+/** Milliseconds a frame may give to looking for relief towers (RNF-02). */
+const RELIEF_SLICE_MS = 6;
 
 const MASK_LAYER = LOOK.blur.maskLayer;
 const IK_MAX_DISTANCE = driverFigure.steer.ikMaxDistanceM;
@@ -706,8 +709,20 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
             if (disposed || !field) return;
             state.field = field;
             state.flood?.place({ heightAt, field });
-            state.rig = fitRig(buildZoneRig(circuit).filter(liveTvCamera), circuit, field, heightAt);
+            const fitted = fitRig(buildZoneRig(circuit).filter(liveTvCamera), circuit, field, heightAt, { relief: false });
+            state.rig = fitted;
             state.camState = {};
+            // RNF-02: the relief towers are looked for a few milliseconds at a time; the race goes on meanwhile.
+            const search = reliefTowers(fitted, circuit, field, heightAt);
+            const look = () => {
+              if (disposed || state.field !== field) return;
+              const until = performance.now() + RELIEF_SLICE_MS;
+              let step = search.next();
+              while (!step.done && performance.now() < until) step = search.next();
+              if (step.done) state.rig = [...fitted, ...step.value];
+              else setTimeout(look, 0);
+            };
+            look();
           });
         })
         .catch(() => {})
@@ -954,7 +969,7 @@ function step(state, props, dt) {
       // RF-3D-03: align with the garage even after motion falls below the yaw threshold.
       // Otherwise the last diagonal approach can leave the nose across a live Atlas lane.
       const align = !engineYaw && state.circuit?.pit?.atlas && pose.inPit && pose.pitPhase === "STATIONARY";
-      const target = align ? unwrap(entry.yaw, pose.heading) : travelled > 0.05 || engineYaw ? unwrap(entry.yaw, yawWanted) : entry.yaw;
+      const target = align ? unwrap(entry.yaw, pose.heading) : travelled > 0.05 || engineYaw ? unwrap(entry.yaw, yawWanted) : unwrap(entry.yaw, drawnYawAtRest(pose, entry.yaw));
       const previousYaw = entry.yaw;
       entry.yaw += (target - entry.yaw) * Math.min(1, smooth(engineYaw ? 40 : 14));
       const yawRate = (entry.yaw - previousYaw) / simDt;

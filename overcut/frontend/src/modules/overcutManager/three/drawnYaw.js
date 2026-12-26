@@ -41,5 +41,12 @@ export const drawnYawTarget = (pose, motionYaw, maxSlip = MAX_SLIP) => {
   return pose.heading + Math.max(-maxSlip, Math.min(maxSlip, slip));
 };
 
+/**
+ * The yaw of a car that has hardly moved since the last frame (its motion says nothing): the one it has, but on the
+ * road never further than the slip cap from the road it stands on - a car crawling round a hairpin kept the yaw of
+ * its entry and ended up across the road (2026-12-26, Bahrain 2024). Garage, box and pit lane keep theirs.
+ */
+export const drawnYawAtRest = (pose, yaw) => (pose.garage || pose.stopped ? yaw : drawnYawTarget(pose, yaw));
+
 /** The maximum slip in radians (data). */
 export const MAX_DRAWN_SLIP = MAX_SLIP;

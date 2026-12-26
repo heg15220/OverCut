@@ -198,6 +198,8 @@
 .wk-c5 { grid-column: span 5; }
 .wk-c7 { grid-column: span 7; }
 .wk-c8 { grid-column: span 8; }
+.wk-c3 { grid-column: span 3; }
+.wk-c9 { grid-column: span 9; }
 .wk-c12 { grid-column: 1 / -1; }
 
 .wk-stack {
@@ -454,17 +456,18 @@
 
 /* ============================================================ strategy */
 
+/* The team's cars side by side: comparing them needs no scrolling. */
+.wk-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: var(--mn-s-5);
+}
+
 .wk-plan {
   display: flex;
   flex-direction: column;
   gap: var(--mn-s-3);
-  padding-bottom: var(--mn-s-5);
-  border-bottom: 1px solid var(--mn-hairline);
-}
-
-.wk-plan:last-of-type {
-  padding-bottom: 0;
-  border-bottom: 0;
+  min-width: 0;
 }
 
 .wk-plan__head {
@@ -482,8 +485,9 @@
   font-weight: 600;
 }
 
-.wk-plan__head .mn-tag2 {
+.wk-plan__head > span {
   margin-left: auto;
+  color: var(--mn-text-2);
 }
 
 .wk-manual > summary {
@@ -1707,6 +1711,8 @@
 }
 
 @media (max-width: 1200px) {
+  .wk-c3,
+  .wk-c9,
   .wk-c4,
   .wk-c5,
   .wk-c7,

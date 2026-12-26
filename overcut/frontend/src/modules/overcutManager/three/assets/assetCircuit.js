@@ -67,9 +67,10 @@ const EMPTY = -1e9;
  * than `margin` metres from the road is left out, and so is anything more than
  * `ceiling` metres above the highest road (a sky dome or a stray far object
  * would otherwise cover the whole map). The work yields to the browser every
- * `chunk` triangles so the race keeps running while it is built.
+ * `chunk` triangles so the race keeps running while it is built. `crownShare` is a
+ * crown's radius over the width of its instance (0.5 would be the outermost leaf).
  */
-export const buildHeightField = async (scene, points, { seatProbe = null, cell = 2, margin = 320, ceiling = 150, maxCells = 3.5e6, chunk = 120000, ySampleM = 0.5, underSlackM = 0.6, yieldTo = () => new Promise((resolve) => setTimeout(resolve, 0)) } = {}) => {
+export const buildHeightField = async (scene, points, { seatProbe = null, cell = 2, margin = 320, ceiling = 150, maxCells = 3.5e6, chunk = 120000, ySampleM = 0.5, underSlackM = 0.6, crownShare = 0.46, yieldTo = () => new Promise((resolve) => setTimeout(resolve, 0)) } = {}) => {
   if (!points?.length) return null;
   let minX = Infinity;
   let maxX = -Infinity;
@@ -141,7 +142,7 @@ export const buildHeightField = async (scene, points, { seatProbe = null, cell =
         const { min, max } = bounds;
         if (min.y > limit || min.x > maxX || max.x < minX || min.z > maxZ || max.z < minZ) continue;
         volumes.push([(min.x + max.x) / 2, (min.z + max.z) / 2, min.y, max.y,
-          (max.x - min.x) * .38, (max.z - min.z) * .38]);
+          (max.x - min.x) * crownShare, (max.z - min.z) * crownShare]);
       }
     } else meshes.push(node);
   });

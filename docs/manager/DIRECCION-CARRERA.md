@@ -42,3 +42,10 @@ El coche se para donde se acaba el combustible, sea la vuelta que sea, también 
 - Detenidos a petición del usuario, sin resultado: la validación 7.2, `incidents`, `simBalance`, `equivalence` y `stepRace`. La última validación 7.2 es anterior a estos cambios.
 - Siguen fallando, como antes, `hud7` y tres casos de `raceWorker.hudPit`.
 - Las salidas tras el coche de seguridad y tras bandera roja no se han visto todavía en el juego.
+
+## Pantalla de estrategia (2026-12-26, RF-SIM-13, RF-CMD-02, RNF-07)
+
+`StrategyBoard.js` compara hasta tres planes con la vida de cada neumático, las paradas y la zona de riesgo por debajo del
+20 %. El plan recomendado se usa mientras el jugador no elija otro. `strategyScales` descarta los desgastes con los que
+ningún plan aguanta. Baja el desgaste de todos los coches en Australia y Baréin 2013 (escala de 2,61 a 1,96). La validación
+7.2 no se ha repetido con este cambio.

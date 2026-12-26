@@ -154,3 +154,38 @@ de descartadas al instante y se volvía a ella: ahora sigue descartada hasta que
 Abierto: los planos generales en avance rápido siguen perdiendo al coche (≈ 1 de cada 4 fotogramas); el guion del
 coche de seguridad tiene encuadres tapados y diminutos; el «después» tiene planos más pequeños (las alturas
 extra de `fit.rise`).
+
+## 9. Ninguna cámara detrás de un obstáculo (2026-12-26, RF-3D-03, RF-3D-04, RNF-02)
+
+Petición del usuario: que ningún plano quede detrás de un muro, un árbol o un puente.
+
+**Causas.** El director reaccionaba cuando el coche ya estaba tapado, y además esperaba. A ×4 el coche recorre unos
+300 m por segundo de reloj. Las copas de los árboles ocupaban en el mapa de visión menos que en el modelo. Las cámaras
+fijadas (repeticiones, accidentes y guion de salida) no se comprobaban.
+
+**Cambios** (`three/cameras.js`, `broadcast.json zonesPolicy.view` y `zonesPolicy.relief`):
+
+- `viewOf` calcula al cargar, por cámara y cada 8 m de vuelta, cuántos metros seguidos verá el coche entero.
+- El director solo corta a una cámara que lo vaya a ver al menos `minSec`, prefiere la que lo ve `goodSec` y la suelta
+  `leadSec` antes de perderlo.
+- `reliefTowers` añade torres donde las de plantilla pierden pronto el coche. La búsqueda se reparte en trozos de 6 ms.
+- Una cámara fijada que no ve el coche cede el plano a otra que sí lo ve.
+- `assetCircuit.js crownShare`: las copas ocupan casi todo su volumen real.
+
+**Medición** sin navegador: dos vueltas a ×4 y una a ×1 con el director real y seis rayos al coche contra la malla del
+Atlas, valla de alambre aparte por ser transparente. Un fotograma cuenta como tapado si fallan tres o más rayos. Media
+de los 277 trazados cerrados:
+
+| | tapado ×1 | tapado ×4 | peor circuito ×4 | persecución ×4 | duración del plano ×4 |
+| --- | --- | --- | --- | --- | --- |
+| Antes (240 trazados) | 1,3 % | 7,9 % | 25 % | 1,2 % | 3,9 s |
+| Después | 0,1 % | 0,5 % | 6,8 % | 4,6 % | 3,6 s |
+
+En el juego, Albert Park 2013 a ×1: 115 comprobaciones con `__ocTvProbe`, ninguna tapada.
+
+**Límites.** En Mónaco, Bakú, Valencia y Montjuïc hay tramos que ninguna cámara ve el tiempo suficiente a ×4, y entonces
+entra la persecución (en Mónaco, alrededor del 60 % del tiempo a ×4 y un tercio a ×1). Las cámaras de boxes y las del
+guion de salida conservan su colocación propia.
+
+De paso: un coche que casi no se mueve conserva el rumbo de la pista (`drawnYaw.js drawnYawAtRest`). En una horquilla
+lenta se quedaba girado hasta 50°.

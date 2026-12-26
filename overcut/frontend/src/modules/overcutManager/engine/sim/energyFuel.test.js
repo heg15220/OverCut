@@ -222,7 +222,9 @@ const forcedScRace = ({ year, seed, circuit = null, share = 0.32, laps = 4, step
  * Whether the race had a neutralisation of its own besides the forced one (a late SC, or a second one, saves fuel no
  * window can burn any more: it is not what the criterion measures).
  */
-const otherNeutralisation = ({ state }) => state.events.some((event) => (event.type === "sc" || event.type === "vsc" || event.type === "red") && !event.forced);
+// ... or the forced one kept out longer by an accident under it (raceControl.js): the slow laps save fuel nobody planned.
+const otherNeutralisation = ({ state, from }) => state.events.some((event) => ((event.type === "sc" || event.type === "vsc" || event.type === "red") && !event.forced)
+  || (!state._sim && event.type === "sc-in" && event.lap > from + 4));
 
 /** Of the windowed cars, the ones with a stop from the safety car's lap to `to`. */
 const stoppedUnder = ({ state, windowed, from }, to) =>

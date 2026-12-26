@@ -149,8 +149,10 @@ export function simulateWindow(state, car, options, model) {
   add(base);
   if (grid) {
     const seen = new Set();
-    for (const { plan: p } of model.ranked(paceWear)) {
-      const type = p.stops.length + "/" + p.compounds[0];
+    // The desk also looks at plans laid for harder wear: the heavy first stint costs more than the average lap.
+    const laid = (ai ? [1] : W.gridWearMargins).flatMap((margin) => model.ranked(paceWear * margin).map(({ plan: p }) => ({ p, margin })));
+    for (const { p, margin } of laid) {
+      const type = margin + "/" + p.stops.length + "/" + p.compounds[0];
       if (seen.has(type)) continue;
       seen.add(type);
       add({ stops: p.stops.map((n, i) => !i && fuelLocked ? next : n), compounds: [wet(car.compound) ? car.compound : p.compounds[0], ...p.compounds.slice(1)] });
@@ -208,6 +210,8 @@ export function simulateWindow(state, car, options, model) {
     let exitLoss = 0;
     let atStop = life(d);
     let atRisk = 0;
+    // The life of each set, lap by lap, for the desk's chart (RNF-09). The rivals' calls do not need it.
+    const stints = ai ? null : [{ compound: compounds[0], from: lap, life: [atStop] }];
     let gap = car.gapAhead;
     let index = 0;
     let margin = null;
@@ -222,6 +226,7 @@ export function simulateWindow(state, car, options, model) {
         if (ai && n - lap > W.lookAhead) d.mode = "normal";
         const time = path(d, n, gap, world);
         elapsed += time;
+        if (stints) stints[stints.length - 1].life.push(life(d));
         if (tyreLifeUsed(d, rules) > 1 && !wet(d.compound)) atRisk++;
         if (n === first) atStop = life(d);
         if (chase && n <= Math.min(ahead.box, first + strategy.pitCalls.undercutLookLaps)) {
@@ -258,6 +263,7 @@ export function simulateWindow(state, car, options, model) {
         d.tyreAge = d.tyreWear = 0;
         model.fitFreshSet(world, d, rules, n);
       }
+      if (stints) stints.push({ compound: d.compound, from: n, life: [life(d)] });
     }
     const trafficTime = blocked + (traffic?.queue || 0);
     if (cross.length && compounds.some(wet)) reason = "weather";
@@ -284,7 +290,7 @@ export function simulateWindow(state, car, options, model) {
     const positionGain = target ? W.positionValueSec : 0;
     // The rank protects viable sets. Never present the safety penalty as time.
     const reserve = rules.refuelling ? null : d.fuel;
-    return { plan, elapsed, score: elapsed - positionGain + model.riskCost * atRisk, reserve, reason, target, margin, atStop, atRisk, exitLoss, trafficTime,
+    return { plan, stints, elapsed, score: elapsed - positionGain + model.riskCost * atRisk, reserve, reason, target, margin, atStop, atRisk, exitLoss, trafficTime,
       exit: traffic && { position: traffic.position, gap: traffic.gap, name: traffic.ahead?.car.name, train: traffic.train, queue: traffic.queue } };
   };
   const existing = key(base);
@@ -297,6 +303,6 @@ export function simulateWindow(state, car, options, model) {
     if (item.reason === "pace" && item.exit && reference.trafficTime - item.trafficTime > W.marginSec) item.reason = "traffic";
   });
   choices.sort((a, b) => a.score - b.score);
-  return { lap, earliest, mode, wetness, trackTemp, evolution, loss, trends, horizon: Math.min(laps - lap, W.lookAhead),
+  return { lap, earliest, wornFrom: model.wornFrom, mode, wetness, trackTemp, evolution, loss, trends, horizon: Math.min(laps - lap, W.lookAhead),
     cross, choices, reference, valid: plans.has(existing), best: choices[0] };
 }

@@ -17,7 +17,7 @@ import {
   CAMERA_LABELS, CAMERA_MODES, ONBOARDS, SIGHT_EVERY, buildCameraZones, buildPitRig, buildRig, buildZoneRig, critDampStep, fitRig, frame, frameWidth, framingFor,
   laneBoxOf, lanePoseAt, modeForYear, onboardsFor, pickVariant, pitShot, seedOf, shakeOffset, tvRival, zonesFor,
   heliGeometry, hfovOf, onboardFor, vfovOf, REF_ASPECT, angularShake, carBodyFrame, onboardWobble, roadRoughness,
-  carScreenShare, hasLeftShot, lensBlocked, recedeOf, roadAhead, shotRuleFor, shotVerdict, towerAhead, visibleOn,
+  carScreenShare, clearRunM, hasLeftShot, lensBlocked, recedeOf, roadAhead, shotRuleFor, shotVerdict, towerAhead, visibleOn,
 } from "./cameras";
 import { onRacingLine } from "./racingLine";
 import { positionAt, trackDataFor } from "../engine/trackData";
@@ -178,6 +178,34 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     expect(fitRig(rig, circuit, open, heightAt).length).toBeGreaterThan(0);
     const walled = { ...open, topNear: (x, z, radius = 0) => (radius > 0 ? 98 : 300) };
     expect(fitRig(rig, circuit, walled, heightAt)).toEqual([]);
+  });
+
+  it("zonesPolicy.view: the table knows where a wall hides the car, and the director leaves before it (2026-12-26)", () => {
+    // A wall hides every point of the road east of the middle of the circuit from any camera.
+    const middle = positionAt(circuit, 0.3, 0).x;
+    const field = { topNear: () => 98, floorNear: () => null, sight: (a, b) => b.x < middle };
+    const rig = fitRig(buildRig(circuit), circuit, field, heightAt);
+    const cam = rig.find((item) => !item.moving && item.view.some((m) => m > 0) && item.view.some((m) => m === 0));
+    expect(cam).toBeTruthy();
+    for (let k = 0; k < 400; k += 1) {
+      if (clearRunM(cam, k / 400) > 0) expect(positionAt(circuit, k / 400, 0).x).toBeLessThan(middle + 8);
+    }
+    // Two laps at race pace: no trackside camera is on air where the wall hides the car.
+    [1, 4].forEach((rate) => {
+      const state = { seed: 3, aspect: 16 / 9 };
+      for (let share = 0.01; share < 2; share += (60 * rate) / 30 / circuit.length) {
+        const s = share % 1;
+        const focus = { ...focusAt(s, heightAt(s)), share };
+        state.simDt = rate / 30;
+        const shot = frame("tv", focus, circuit, rig, state, 1 / 30, { heightAt, field });
+        if (shot.camType) expect(positionAt(circuit, s, 0).x).toBeLessThan(middle + 8);
+      }
+    });
+    // A locked camera (a replay) that is hidden hands over to one that sees the car, when there is one.
+    const hidden = { ...cam, view: cam.view.map(() => 0) };
+    const at = Array.from({ length: 400 }, (_, k) => k / 400).find((s) => clearRunM(cam, s) > 100);
+    const swapped = frame("tv", focusAt(at, heightAt(at)), circuit, rig, { lockCam: hidden }, 0.016, { heightAt, field });
+    expect(clearRunM(rig.find((item) => item.id === swapped.cameraId && item.view.some((m) => m > 0)), at)).toBeGreaterThan(0);
   });
 
   it("cut away from a tower that loses the car, to the low chase shot (never the helicopter) if none sees it", () => {

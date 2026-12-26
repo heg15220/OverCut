@@ -119,3 +119,17 @@ test("grid pace persists and a live order changes the worker plan", () => {
   const tick = session.handle({ type: "command", name: "setStrategy", args: [user.id, plan] });
   expect(tick.cars.find(c => c.id === user.id).plan.stops).toEqual(plan.stops);
 });
+
+/** RF-SIM-13 (user request of 2026-12-26): at a real three-stop race the recommended plan has tyres to the flag. */
+test("2013 Melbourne: no circuit is so hard that the best plan runs on dead tyres", async () => {
+  const { packContext, weekend } = await import("./sim/simTestKit");
+  const { strategyOutlook } = await import("./race");
+  const state = weekend({ year: 2013, circuit: "albert_park", seed: "q1", context: await packContext() }).make();
+  const car = state.cars.find((entry) => entry.isUser);
+  const view = strategyOutlook(state, car, { grid: true, lap: 0, mode: "normal" });
+  expect(view.best.atRisk).toBe(0);
+  // The chart's data: one line per set, from its first lap to its stop, starting on a full life.
+  expect(view.best.stints.map(({ from }) => from)).toEqual([0, ...view.best.plan.stops]);
+  view.best.stints.forEach(({ life }) => expect(life[0]).toBe(1));
+  expect(view.best.stints.reduce((sum, { life }) => sum + life.length - 1, 0)).toBe(state.laps);
+});

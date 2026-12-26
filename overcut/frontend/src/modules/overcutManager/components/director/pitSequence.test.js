@@ -201,7 +201,7 @@ describe("directorState runs the sequence over the zones (F1M24-GAMEPLAY §2.5 s
 
 describe("driven by the engine: a real stop of the step race (raceClock.liveCarAt poses)", () => {
   it("the engine's phases run the whole sequence in order", () => {
-    const w = weekend({ seed: "pit-sequence" });
+    const w = weekend({ seed: "pit-sequence-2" });
     const args = weekendRaceArgs(w.career);
     const session = createRaceSession();
     const mirror = mirrorOf(session.handle({ type: "create", args }));

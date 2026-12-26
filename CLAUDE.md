@@ -117,6 +117,8 @@ Reglas:
 
 - Dirección de carrera, neumático gastado y depósito vacío (2026-12-26): `engine/raceControl.js`, valores en `race-eras.json` (`raceControl.response`, `tyres.worn`). Tras bandera roja se sale siempre desde la parrilla. Estado, enmienda y pruebas pendientes en [DIRECCION-CARRERA](docs/manager/DIRECCION-CARRERA.md).
 
+- Cámaras de TV sin obstáculos (2026-12-26): el director lee qué tramo ve cada cámara (`three/cameras.js viewOf`) y hay torres de apoyo (`reliefTowers`), con valores en `broadcast.json zonesPolicy.view` y `relief`. Medición en [TV-DIRECTOR §9](docs/manager/TV-DIRECTOR.md).
+
 - Para preparar la integración del Manager en `BackUp-OverCutServer`, consultar la [especificación de despliegue y capacidad del VPS](docs/manager/SPEC-VPS-MANAGER.md). Mantener el coste adicional en 0 €, verificar las condiciones de cada servicio y registrar los resultados de las pruebas en el acta de la especificación.
 
 - Manager · punto de reanudación del 13/12/2026 en `wp/overtake-ai`. El objetivo es que la IA aproveche el coche en vuelta lanzada y que los cambios, la posición y el cronómetro coincidan. Los [resultados y el trabajo pendiente](docs/manager/QUALI-DRIVERS.md#dónde-retomar) incluyen la comparación con 40 curvas de OpenF1. El aviso de repetición con cascos ofrece 15 s reales y se ha corregido la vista desde el casco. La entrega de modelos del Atlas sigue en `atlas-20261213-grand-prix`.

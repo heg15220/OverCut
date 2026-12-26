@@ -501,7 +501,19 @@ export const strategyScales = ({ race, rules, laps, baseLap = race.baseLap, lane
   const wear = Number.isFinite(trackWear) ? trackWear : strategyTrackWearOf({ race, rules, laps });
   const key = `${kind}|${rules.year}|${race.round}|${race.name}|${laps}|${baseLap}|${laneLoss}|${real.median}|${fuel ? fuel.secPerLap : null}|${wear}`;
   if (scaleCache.has(key)) return scaleCache.get(key);
-  const stopsWith = (scale) => suggestPlan({ era: rules, laps, baseLap, profile: race.profile, laneLoss, fuel, trackWear: wear, [kind]: scale }).stops.length;
+  const plans = new Map();
+  const planWith = (scale) => {
+    if (!plans.has(scale)) plans.set(scale, suggestPlan({ era: rules, laps, baseLap, profile: race.profile, laneLoss, fuel, trackWear: wear, [kind]: scale }));
+    return plans.get(scale);
+  };
+  const stopsWith = (scale) => planWith(scale).stops.length;
+  // With the real count at the era's most stops every harsher scale gives it too, even those where no set lasts its
+  // stint: a circuit is never so hard that its own best plan runs out of tyres.
+  const lasts = (scale) => {
+    const plan = planWith(scale);
+    const wearFactor = wearFactorFor(race.profile) * scale * wear;
+    return stintLengths(plan, laps).every((length, i) => (length - 1) * wearFactor <= tyreSpec(plan.compounds[i], rules).life * BALANCE.strategy.maxLifeShare);
+  };
   const ratio = (cfg.scaleMax / cfg.scaleMin) ** (1 / (cfg.steps - 1));
   const grid = Array.from({ length: cfg.steps }, (_, k) => cfg.scaleMin * ratio ** k);
   // More wear means more stops; a dearer stop means fewer: read the grid so the count rises.
@@ -516,7 +528,9 @@ export const strategyScales = ({ race, rules, laps, baseLap = race.baseLap, lane
   if (lo === hi) {
     // The geometric middle of the scales that give exactly the real count (or the nearest count).
     const best = Math.min(...counts.map((count) => Math.abs(count - lo)));
-    const hits = grid.filter((_, k) => Math.abs(counts[k] - lo) === best);
+    const all = grid.filter((_, k) => Math.abs(counts[k] - lo) === best);
+    const lasting = kind === "wearScale" ? all.filter(lasts) : all;
+    const hits = lasting.length ? lasting : all;
     scale = Math.sqrt(hits[0] * hits[hits.length - 1]);
   } else {
     // Between two counts: the step where the plan goes from `lo` stops to `hi`.
@@ -3186,7 +3200,7 @@ export const strategyOutlook = (state, car, opts = {}) => {
     rules, modes: MODE_KEYS, fitFreshSet, lapBudget, endLapWear, restoreKers, airOf, tyreForWetness, tyreLifeUsed,
     pitLaneLoss, stationaryTime, replanFrom, overcutGainOf, dryCompoundFor, minStint: BALANCE.strategy.minStintLaps,
     nextRubber: (value, water, laps) => nextRubber(value, depthOfWetness(water), laps),
-    modeEffect, riskCost: BALANCE.strategy.overLifePenalty,
+    modeEffect, riskCost: BALANCE.strategy.overLifePenalty, wornFrom: WORN.fromLeft,
     ranked: (paceWear) => rankPlans({ year: state.year, era: rules, laps: state.laps, profile: state.race.profile,
       baseLap: state.race.baseLap, firstCompound: opts.firstCompound, crew: car.crew, fuel: state.fuelSpec,
       laneLoss: pitLaneLoss(state), wearScale: (car.wearFactor / wearFactorFor(state.race.profile)) * paceWear, stopScale: state.stopScale, trackWear: state.planWear }),
