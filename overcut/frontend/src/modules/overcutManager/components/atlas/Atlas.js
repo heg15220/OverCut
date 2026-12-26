@@ -247,7 +247,7 @@ function Credits({ site }) {
         <span>Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium</span>
         {survey.estimatedCanopyHeights > 0 && <span>© Meta / WRI · High Resolution Canopy Height (2024)</span>}
         {survey.vicmapTreeHeights > 0 && <span>© State of Victoria · Vicmap Vegetation (CC BY 4.0)</span>}
-        {site.id === 95 && <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">© GeoSampa · CC BY-SA 4.0</a>}
+        {(site.base || site.id) === 95 && <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">© GeoSampa · CC BY-SA 4.0</a>}
         {[37, 54].includes(site.id) && <a href="https://kartverket.no/api-og-data/vilkar-for-bruk" target="_blank" rel="noreferrer">© Kartverket</a>}
       </>}
       {(survey?.landscapeM > 0 || /mapterhorn/i.test(sources)) &&
@@ -366,7 +366,7 @@ function Circuit({ entry }) {
   if (data.estimated?.includes("width")) approximate.push(t("anchura", "width"));
   if (data.estimated?.includes("bank")) approximate.push(t("peralte", "banking"));
   if (data.estimated?.includes("surface")) approximate.push(t("superficie", "surface"));
-  if (data.id === 106 || data.id === 116) approximate.push(t("altura del puente", "bridge clearance"));
+  if ([106, 116].includes(data.base || data.id)) approximate.push(t("altura del puente", "bridge clearance"));
   const notices = [];
   if (approximate.length) notices.push(t("Datos estimados", "Estimated data") + " · " + approximate.join(", "));
   if (data.estimated?.includes("variant")) {

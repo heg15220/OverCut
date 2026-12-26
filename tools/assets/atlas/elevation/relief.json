@@ -1,0 +1,16 @@
+{
+  "_note": "RF-3D-02/03 RNF-07 SRS §7.2. Terrain corrections by venue. openM: radius of the morphological opening for satellite surface models (30 m Copernicus) that include stands, hotels and later buildings. grade: maximum longitudinal slope kept where the ground was rebuilt after the races. Estimates (NV), reviewed on the profile and the render.",
+  "219": { "openM": 60, "grade": 0.03 },
+  "221": { "openM": 54, "grade": 0.04 },
+  "222": { "openM": 60, "grade": 0.035 },
+  "229": { "openM": 90, "grade": 0.02 },
+  "231": { "grade": 0.025 },
+  "232": { "grade": 0.045 },
+  "233": { "grade": 0.035 },
+  "240": { "grade": 0.05 },
+  "242": { "grade": 0.075 },
+  "246": { "grade": 0.075 },
+  "247": { "grade": 0.065 },
+  "249": { "grade": 0.09 },
+  "252": { "grade": 0.12 }
+}

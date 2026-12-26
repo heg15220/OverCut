@@ -194,9 +194,19 @@
   "venues": {
     "163": {
       "word": "VALENCIA",
-      "wraps": ["#154f91", "#fffdf2", "#155987"],
-      "foam": ["#315fa6", "#f0ece2"],
-      "kerb": ["#e17031", "#f1c248"],
+      "wraps": [
+        "#154f91",
+        "#fffdf2",
+        "#155987"
+      ],
+      "foam": [
+        "#315fa6",
+        "#f0ece2"
+      ],
+      "kerb": [
+        "#e17031",
+        "#f1c248"
+      ],
       "steel": "#90999d",
       "pavement": "#baaea0",
       "fenceM": 2.85,
@@ -398,6 +408,83 @@
       "word": "DETROIT",
       "cushion": "tyres",
       "runoffM": 8,
+      "confidence": "NV",
+      "source": null
+    },
+    "231": {
+      "word": "CAESARS PALACE",
+      "cushion": "tyres",
+      "foam": [
+        "#25272a",
+        "#f2f1e7"
+      ],
+      "runoffM": 9,
+      "pavement": "#b8ab96",
+      "confidence": "NV",
+      "source": null
+    },
+    "232": {
+      "word": "DETROIT",
+      "cushion": "tyres",
+      "foam": [
+        "#25272a",
+        "#f2f1e7"
+      ],
+      "runoffM": 8,
+      "confidence": "NV",
+      "source": null
+    },
+    "233": {
+      "word": "DALLAS",
+      "cushion": "tyres",
+      "foam": [
+        "#25272a",
+        "#f2f1e7"
+      ],
+      "runoffM": 8,
+      "confidence": "NV",
+      "source": null
+    },
+    "234": {
+      "word": "PHOENIX",
+      "cushion": "tyres",
+      "foam": [
+        "#25272a",
+        "#f2f1e7"
+      ],
+      "runoffM": 8,
+      "confidence": "NV",
+      "source": null
+    },
+    "241": {
+      "word": "MONTJUIC",
+      "barrier": "armco",
+      "rails": 2,
+      "cushion": "tyres",
+      "foam": [
+        "#25272a"
+      ],
+      "fenceM": 1.8,
+      "runoffM": 5,
+      "fronts": "riviera",
+      "confidence": "NV",
+      "source": null
+    },
+    "247": {
+      "word": "PEDRALBES",
+      "barrier": "bales",
+      "cushion": "tyres",
+      "runoffM": 6,
+      "fronts": "riviera",
+      "confidence": "NV",
+      "source": null
+    },
+    "248": {
+      "word": "BOAVISTA",
+      "barrier": "bales",
+      "cushion": "tyres",
+      "runoffM": 6,
+      "fronts": "riviera",
       "confidence": "NV",
       "source": null
     }

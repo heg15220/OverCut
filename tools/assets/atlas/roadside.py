@@ -415,6 +415,9 @@ def barriers(site,layer,stats):
             if seg.length<1.6:
                 continue
             near=(seg.distance(site.track)<site.width/2+5 and b=="wall" and (oval or street))
+            # The laser tells a bare pit wall from one that carries a fence.
+            if f.get("source") in ("Laser","Review"):
+                near=f["fence"]
             length=barrier(site,batches,seg.simplify(.07),b,f.get("height"),near)
             lengths[b]=lengths.get(b,0)+length
             if b in ("wall","guard_rail","retaining_wall"):

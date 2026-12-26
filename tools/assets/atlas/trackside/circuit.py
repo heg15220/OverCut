@@ -450,6 +450,13 @@ class CircuitDressing:
                 cuts = np.r_[0, np.flatnonzero(kind[1:] != kind[:-1])+1, len(ids)]
                 for a, b in zip(cuts, cuts[1:]):
                     part = ids[a:min(len(ids), b+1)]
+                    if sheet["barrier"] == "bales" and not (kind[a].startswith("wall") and
+                                                            np.minimum(cor.s[part], cor.length-cor.s[part]).max() < 300):
+                        # Open roads of the fifties: straw outside the turns only.
+                        near = self._frame(side, part, -.35) if kind[a].startswith("cushion") else None
+                        if near is not None and near.length > 6:
+                            kit.bales(near)
+                        continue
                     fr = self._frame(side, part, .28)
                     if fr is None:
                         continue
@@ -458,7 +465,7 @@ class CircuitDressing:
                         kit.concrete(fr, top, lambda s: 0)
                     else:
                         top = kit.armco(fr, sheet["rails"],sheet.get("railPaint"))
-                    if kind[a].endswith("+"):
+                    if kind[a].endswith("+") and sheet["barrier"] != "bales":
                         kit.fence(fr, top, sheet["fenceM"])
                     if kind[a].startswith("cushion"):
                         near = self._frame(side, part, -.35)

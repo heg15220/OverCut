@@ -16,6 +16,8 @@ const providers = {
  FR: ["IGN BD ORTHO","https://data.geopf.fr/wms-r","ORTHOIMAGERY.ORTHOPHOTOS"],
  MC: ["IGN BD ORTHO","https://data.geopf.fr/wms-r","ORTHOIMAGERY.ORTHOPHOTOS"],
  ES: ["PNOA MA CC BY 4.0 ign.es","https://www.ign.es/wms-inspire/pnoa-ma","OI.OrthoimageCoverage"],
+ PT: ["Direção-Geral do Território – Ortofotomapas 2025","https://cartografia.dgterritorio.gov.pt/wms/ortos2025","Ortos2025-RGB"],
+ CH: ["© swisstopo SWISSIMAGE","https://wms.geo.admin.ch/","ch.swisstopo.swissimage"],
  NL: ["PDOK Beeldmateriaal","https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0","Actueel_ortho25"],
 };
 const rlp=["© GeoBasis-DE / LVermGeoRP DOP20","https://geo4.service24.rlp.de/wms/rp_dop20.fcgi","rp_dop20"];
@@ -27,6 +29,10 @@ const regional={
  52:["© LGL-BW (2026) DOP20","https://owsproxy.lgl-bw.de/owsproxy/ows/WMS_LGL-BW_ATKIS_DOP_20_C","IMAGES_DOP_20_RGB"],
  70:rlp,94:rlp,
  87:["© SPW Wallonie ORTHO 2024","https://geoservices.wallonie.be/arcgis/services/IMAGERIE/ORTHO_2024/MapServer/WMSServer","0"],
+ 240:["© SPW Wallonie ORTHO_LAST","https://geoservices.wallonie.be/arcgis/rest/services/IMAGERIE/ORTHO_LAST/MapServer/export"],
+ 253:["© SPW Wallonie ORTHO_LAST","https://geoservices.wallonie.be/arcgis/rest/services/IMAGERIE/ORTHO_LAST/MapServer/export"],
+ 243:["Land Steiermark – Orthophotos 2022–2024","https://gis.stmk.gv.at/image/services/OGD_DOP/Flug_2022_2024_RGB/ImageServer/WMSServer","Flug_2022_2024_RGB"],
+ 251:["Geoportal Berlin / TrueDOP20RGB 2024 (dl-de/zero-2-0)","https://gdi.berlin.de/services/wms/truedop_2024","truedop_2024"],
  143:["© Digitaal Vlaanderen","https://geo.api.vlaanderen.be/ofw/wms","OFW"],
 };
 const satellite=["ESA WorldCover / Sentinel-2 2021","https://titiler.terrascope.be/wms","esa-worldcover-s2rgbnir-10m-2021-v2_tcc"];

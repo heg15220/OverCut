@@ -28,15 +28,17 @@ class Crossing:
         self.suzuka = site.id == 106
         self.a, self.b = int(raised[0]), int(raised[-1])
         self.deck = f[self.a:self.b+1]
-        # The lower branch precedes the upper one on both laps. Intersect
+        # The lower branch precedes the upper one, unless the venue says that
+        # the deck comes first (site.crossing). Intersect
         # whole segments, as the nearest sampled pair can be several m away.
-        under = LineString(f[:self.a-1, :2])
+        lo, hi = (self.b+2, len(f)) if site.site.get("crossing")=="first" else (0, self.a-1)
+        under = LineString(f[lo:hi, :2])
         over = LineString(self.deck[:, :2])
         point = over.intersection(under)
         if point.is_empty or point.geom_type != "Point":
             raise ValueError(f"{site.id} expected one crossing")
         self.origin = np.array(point.coords[0])
-        self.i = int(np.argmin(np.linalg.norm(f[:self.a-1, :2]-self.origin, axis=1)))
+        self.i = lo+int(np.argmin(np.linalg.norm(f[lo:hi, :2]-self.origin, axis=1)))
         self.lower = f[self.i-6:self.i+7]
         self.line = LineString(self.lower[:, :2])
         # Skew the abutments to match the lower corridor. This axis points
@@ -111,7 +113,7 @@ class Crossing:
 
 
 def carve(site):
-    if site.id in REFERENCES:
+    if site.id in REFERENCES or site.site.get("crossing"):
         site.crossing = Crossing(site)
         site.crossing.cut()
         if site.id == 106:
@@ -220,7 +222,7 @@ def fascia(site, span, sign, stone):
     light, dark = (linen,ink) if span.suzuka else (ink,linen)
     photo[:] = dark
     photo[:7] = photo[-7:] = light
-    title = "S U Z U K A" if span.suzuka else "O R A N   P A R K"
+    title = {93: "M O N Z A", 106: "S U Z U K A"}.get(site.id, "O R A N   P A R K")
     font = cv.FONT_HERSHEY_DUPLEX
     (width,height),_ = cv.getTextSize(title,font,4.55,9)
     cv.putText(photo,title,((2048-width)//2,94+height//2),font,4.55,light,9,cv.LINE_AA)
@@ -435,7 +437,7 @@ def finishes(site, stone):
 
 
 def build(site,layer,stats):
-    if site.id not in REFERENCES:
+    if site.id not in REFERENCES and not site.site.get("crossing"):
         return []
     from blender_mesh import Batch
     span = site.crossing
@@ -448,7 +450,7 @@ def build(site,layer,stats):
     structure(span,stone,metal)
     fascia(site,span,sign,stone)
     ties = Batch("crossover-ties",roughness=.57,metalness=.46)
-    if not span.suzuka:
+    if site.id == 116:
         oran_arch(span,metal,paint,ties)
         tyre_packs(span,paint)
     protection(span,paint,metal,wire)
@@ -458,6 +460,6 @@ def build(site,layer,stats):
     meshes = [b.finish(site,layer) for b in batches if b.verts]
     stats["crossover"] = dict(upperStations=[span.a,span.b], lowerStation=span.i,
         centreXZ=np.round(span.origin,4).tolist(), correctedTerrainVertices=span.cut_count,
-        openingNormalM=2*span.opening, estimated=True, references=REFERENCES[site.id],
+        openingNormalM=2*span.opening, estimated=True, references=REFERENCES.get(site.id, []),
         triangles=sum(mesh["triangles"] for mesh in meshes))
     return meshes

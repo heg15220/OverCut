@@ -37,7 +37,7 @@ const kindFor = track => ({ STREET:"street", RACE:"road", ROAD:"road" }[track.ty
 const displayName = track => {
   if (track.atlasId === 21) return track.name + " (Portimão)";
   if (track.venue === "yeongam") return "Korea International Circuit (Yeongam)";
-  if (track.venue === "marina-bay" || track.atlasId === 155) return track.name + t(" (Singapur)", " (Singapore)");
+  if (track.venue === "marina-bay" || [155,185,186,187].includes(track.atlasId)) return track.name + t(" (Singapur)", " (Singapore)");
   return track.name;
 };
 

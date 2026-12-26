@@ -45,7 +45,9 @@ for (const r of Object.values(layouts)) r.ref = byCircuit[r.venue];
 const { atlasRace } = await import("../../overcut/frontend/src/modules/overcutManager/engine/atlasRace.js");
 const { loadSite } = await import("../../overcut/frontend/src/modules/overcutManager/components/atlas/atlasData.js");
 const { siteByLayout } = await import("../../overcut/frontend/src/modules/overcutManager/engine/atlasGrandPrix.js");
-const routes = {};
+// Sochi left the Atlas, but its season keeps the measured path.
+const { "sirius-1": sochi } = JSON.parse(readFileSync(new URL("atlasGrandPrixRoutes.json",data)));
+const routes = { "sirius-1": sochi };
 for (const [layout, siteId] of Object.entries(siteByLayout)) {
   if (layouts[layout]) routes[layout] = atlasRace(await loadSite(siteId));
 }

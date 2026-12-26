@@ -74,7 +74,7 @@ class Lane:
         # Taking the nearest racing section on both sides of a hairpin
         # introduced a height step in the middle of the service road.
         start,end,fade={26:(-30.,127.,30.),60:(770.,910.,34.),
-                        95:(202.,1002.,85.)}[self.site.id]
+                        95:(202.,1002.,85.)}.get(self.site.id) or self.site.site["pitRamp"]
         return ease((s-start)/fade)*ease((end-s)/fade)
 
     def breaklines(self,ground):
@@ -93,7 +93,8 @@ class Lane:
             # also contains the ravine immediately against its rear wall.
             shelf = ease((self.s-154)/35)*ease((634-self.s)/36)
             mix *= 1-shelf
-        self.rated=self.site.id in (26,60,95) and self.site.lidar.present and self.site.lidar.ground is not None
+        self.rated=(self.site.id in (26,60,95) and self.site.lidar.present and self.site.lidar.ground is not None
+                    or bool(self.site.site.get("pitRamp")))
         ramp=self.ramp(self.s) if self.rated else np.zeros(len(q))
         mix+=ramp*(1-mix)
         mix[bridge]=1

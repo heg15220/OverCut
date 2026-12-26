@@ -197,7 +197,7 @@ function paths(site, sim, shares) {
 }
 
 const rounds = tracks.filter((t) => t.atlasId && !t.disabled).sort((a, b) => a.atlasId - b.atlasId);
-assert.equal(rounds.length, 159);
+if (!process.env.ATLAS_LAYOUT) assert.equal(rounds.length, staging ? 197 : 277);
 const selected = rounds.map((r) => r.atlasId).filter((id) => !ids.length || ids.includes(id));
 assert.equal(selected.length, ids.length || rounds.length, "unknown or duplicate ID");
 const model = geometry(selected);

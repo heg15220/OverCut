@@ -13,6 +13,8 @@ El terreno es una triangulación de una superficie única. Para resolver el tún
 
 Las cotas relativas, luces, secciones, colores y detalles constructivos son estimaciones visuales ajustadas al perfil y al espacio de circulación. La escena guarda esta limitación y las fuentes en `construction.crossover`. La distancia entre estribos indicada se mide en la normal del muro. La longitud del tablero cambia con el ángulo de cruce.
 
+Monza 1955–1961 (274, trazado histórico) reutiliza el mismo sistema. `crossing` y `crossingM` en `periods/layouts/variants.json` indican qué rama pasa por encima y la altura. El anillo peraltado cruza sobre la recta de Serraglio, con 8,2 m entre calzadas y 27° de peralte en las curvas. Son dimensiones estimadas.
+
 ## Prueba de integración
 
 Tras compilar las dos entradas, ejecuta desde la raíz del repositorio `node --test tools/assets/atlas/bridges.integration.mjs`. Requiere los GLB web y las secciones de `atlas-stage`. La prueba descodifica Meshopt y toma una zona de 84 m centrada en el cruce, con las coordenadas del juego. Comprueba los triángulos, las dos alturas de rodadura, la separación frente al terreno, los rayos verticales al intradós y la visibilidad desde ambas calzadas. Los márgenes del test sirven para detectar regresiones en el modelo, sin certificar medidas de obra.

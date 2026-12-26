@@ -281,6 +281,19 @@ class Kit:
             brick(self.foam, p, -.03, .03, -.32, -.18, .1, 1.1, "#3a3f42", ends=False)
         self.tally("foam", fr.length)
 
+    def bales(self, fr):
+        """Straw bales of 1.05 x .46 x .42 m, two courses, before guardrails."""
+        n = max(1, int(fr.length/1.09))
+        for i in range(n):
+            s = (i+.5)*fr.length/n
+            p = fr.module(max(0, s-.52), min(fr.length, s+.52))
+            for row in (0, 1):
+                h = (math.sin((i*2+row)*91.7+fr.side*37.1)*43758.5453) % 1
+                tone = ("#c9ab62", "#bd9d54", "#d3b770", "#b3934c")[int(h*4)]
+                shift = (h-.5)*.09
+                brick(self.foam, p, .01+row*.03, .985, .02+shift, .48+shift, row*.42-.04*(1-row), .41+row*.42, tone, bevel=.03)
+        self.tally("bales", fr.length)
+
     def tyres(self, fr, rows=2, belt=None):
         """Bolted stacks. Six sided bulge per tyre, conveyor belt in front."""
         r, tall, count = .31, .205, 5

@@ -23,15 +23,17 @@ try {
 }
 const layer=new VectorTile(new Pbf(data)).layers['2x2Gitter'];
 const files=[];
+// A wider window asks for its own sheets.
+const named=process.argv.find(a=>a.startsWith('--sheets='))?.slice(9).split(',')??['467-5462','467-5464','469-5462','469-5464'];
 for(let i=0;i<layer.length;i++){
   const sheet=JSON.parse(layer.feature(i).properties.metadata);
-  if(!/^(467|469)-546[24]$/.test(sheet.name))continue;
+  if(!named.includes(sheet.name))continue;
   for(const product of sheet.products.flatMap(p=>p.types)){
     if(!['DGM025','DOM1'].includes(product.type))continue;
     files.push({name:product.fileName,url:'https://opengeodata.lgl-bw.de'+product.downloadURL,type:product.type});
   }
 }
-if(files.length!==8)throw Error('Incomplete laser survey '+JSON.stringify(files.map(x=>x.type)));
+if(files.length!==2*named.length)throw Error('Incomplete laser survey '+JSON.stringify(files.map(x=>x.type)));
 if(process.argv.includes('--acquire')) {
   const child=spawnSync(process.execPath,[fileURLToPath(new URL('./surveyTiles.mjs',import.meta.url))],{
     input:JSON.stringify(files),stdio:['pipe','inherit','inherit'],

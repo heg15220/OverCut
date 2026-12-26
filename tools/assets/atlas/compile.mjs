@@ -63,6 +63,8 @@ const code={
   check:files(at(["check_master.py"])),
 };
 const landmarks=read(join(here,"landmarks/catalog.json"));
+const wallReview=read(join(here,"trackside/wall_review.json")).venues;
+const laserWalls=read(join(here,"trackside/laser_walls.json"));
 
 function fingerprints(site){
   const id=site.id, dir=scene(id), file=ext=>join(cache,"atlas-lidar",id+ext);
@@ -107,7 +109,7 @@ function fingerprints(site){
   const survey=digest(code.survey,JSON.stringify(site),JSON.stringify(pits[id]||null),
     files(at(["pit/registry.py","pit/photo.py"])),files([...local,...sources,...laser]));
   const foundation=digest(survey,code.base);
-  const extras=files(at(id===43||id===74?["pavilions.py"]:id===106||id===116?["bridges.py"]:
+  const extras=files(at(id===43||id===74?["pavilions.py"]:id===106||id===116||site.crossing?["bridges.py"]:
     id===6||id===8?["venues/sa.py"]:[]));
   const detail=files(at(id===31?["venues/jerez_stands.py"]:
     id===37?["venues/rudskogen.py"]:[70,94].includes(id)?["venues/nuerburgring.py"]:
@@ -120,7 +122,8 @@ function fingerprints(site){
   const city=join(here,"venues/city"), own="c"+String(id).padStart(3,"0");
   if ([5,47,82,151,163].includes(id)) gp.push(files([join(city,"waterfront.py")]));
   if (existsSync(city)) for (const f of readdirSync(city).filter(f=>(f.startsWith(own) || f==="__init__.py")).sort()) gp.push(files([join(city,f)]));
-  const blend=digest(foundation,code.blend,extras,detail,...gp,JSON.stringify(pits[id]||null),JSON.stringify(landmarks[id]||[]),
+  const walls=laserWalls[id]||wallReview[id]?files(at(["trackside/evidence.py"]))+JSON.stringify([laserWalls[id],wallReview[id]]):"";
+  const blend=digest(foundation,code.blend,walls,extras,detail,...gp,JSON.stringify(pits[id]||null),JSON.stringify(landmarks[id]||[]),
     JSON.stringify([pitDimensions.survey,pitDimensions.apron]));
   const web=digest(blend,code.base);
   return [survey,foundation,blend,web,digest(web,code.check)];

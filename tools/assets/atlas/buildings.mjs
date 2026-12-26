@@ -8,7 +8,7 @@ import { projection } from "./elevation.mjs";
 
 export function buildings(site, points) {
   // Exclude demolished and temporary indoor venues from modern mapping.
-  if ([43, 74, 84, 114, 116, 130, 136, 145].includes(site.id)) return [];
+  if ([43, 74, 84, 114, 116, 130, 136, 145, 229, 231, 240, 242].includes(site.id)) return [];
   const { local } = projection(site);
   const blocks = [];
   const samples = points.filter((_, i) => !(i % 8));

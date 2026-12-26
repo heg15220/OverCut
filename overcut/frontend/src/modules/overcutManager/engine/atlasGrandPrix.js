@@ -5,10 +5,44 @@ export const layoutBySite = {
   153: "madring-1", 154: "baku-1", 155: "marina-bay-4", 156: "buddh-1", 157: "lusail-1",
   158: "monaco-6", 159: "jeddah-1", 160: "las-vegas-1", 161: "melbourne-2",
   163: "valencia-1",
+  // Present-day circuits that are the exact layout of those seasons.
+  1: "paul-ricard-3", 7: "miami-1", 9: "mexico-city-3", 21: "portimao-1", 24: "mugello-1", 28: "zandvoort-5",
+  38: "fuji-2", 99: "brands-hatch-2", 107: "mosport-1", 118: "donington-1", 124: "aida-1",
+  // Former layouts (tools/assets/atlas/periods/layouts/variants.json) of
+  // seasons that had no surveyed model. The rest keep their historical GLB.
+  164: "catalunya-1", 165: "catalunya-2", 166: "catalunya-3", 168: "catalunya-5", 169: "fuji-1",
+  170: "hockenheimring-1", 171: "hockenheimring-3", 173: "hungaroring-1", 174: "hungaroring-2",
+  175: "imola-1", 176: "imola-2", 178: "interlagos-1", 179: "jerez-1",
+  180: "long-beach-1", 181: "long-beach-2", 182: "long-beach-3", 183: "magny-cours-1", 184: "magny-cours-2",
+  186: "marina-bay-2", 187: "marina-bay-3", 189: "mexico-city-2", 190: "monaco-4", 191: "monaco-5",
+  192: "montreal-1", 193: "montreal-2", 194: "montreal-3", 195: "montreal-4", 196: "montreal-5",
+  198: "nurburgring-1", 199: "nurburgring-2", 201: "paul-ricard-1", 202: "paul-ricard-2",
+  203: "silverstone-2", 204: "silverstone-3", 205: "silverstone-4", 206: "silverstone-5",
+  209: "spa-francorchamps-3", 210: "spielberg-1", 211: "spielberg-2", 213: "watkins-glen-3",
+  214: "zandvoort-2", 215: "zandvoort-3", 216: "zandvoort-4", 217: "zolder-2",
+  // Venues that left the calendar (periods/courses) and their older layouts,
+  // with the 1950-1975 courses of the present ones.
+  224: "estoril-2", 225: "kyalami-2", 226: "jarama-2", 227: "anderstorp-1", 228: "dijon-2",
+  229: "jacarepagua-1", 230: "buenos-aires-4", 231: "caesars-palace-1", 232: "detroit-2",
+  233: "dallas-1", 234: "phoenix-2", 235: "bugatti-1", 236: "mont-tremblant-1",
+  237: "clermont-ferrand-1", 238: "east-london-1", 239: "aintree-1", 240: "nivelles-1",
+  241: "montjuic-1", 242: "riverside-1", 243: "zeltweg-1", 244: "rouen-2", 245: "reims-2",
+  246: "bremgarten-1", 247: "pedralbes-1", 248: "porto-1", 249: "monsanto-1", 250: "ain-diab-1",
+  251: "avus-1", 252: "pescara-1", 253: "spa-francorchamps-1", 254: "sebring-1", 256: "bahrain-2",
+  257: "bahrain-3", 258: "estoril-1", 259: "kyalami-1", 260: "jarama-1", 261: "dijon-1",
+  262: "buenos-aires-3", 263: "buenos-aires-2", 264: "buenos-aires-1", 265: "detroit-1",
+  266: "phoenix-1", 267: "rouen-1", 268: "reims-1", 269: "silverstone-1", 270: "monaco-1",
+  271: "monaco-2", 272: "monaco-3", 273: "monza-1", 274: "monza-2", 275: "monza-3", 276: "monza-4",
+  277: "monza-5", 278: "zandvoort-1", 279: "watkins-glen-1", 280: "watkins-glen-2",
+  281: "mexico-city-1", 282: "brands-hatch-1", 283: "zolder-1",
+  // The Indianapolis 500 counted for the championship until 1960.
+  71: "indianapolis-1",
 };
-export const siteByLayout = Object.fromEntries(
-  Object.entries(layoutBySite).map(([id, layout]) => [layout, Number(id)])
-);
+export const siteByLayout = {
+  ...Object.fromEntries(Object.entries(layoutBySite).map(([id, layout]) => [layout, Number(id)])),
+  // F1DB numbers a change of corner radii that the drawing does not show.
+  "silverstone-6": 206,
+};
 
 const names = {
   adelaide: "Adelaide Street Circuit Adelaida Australia",

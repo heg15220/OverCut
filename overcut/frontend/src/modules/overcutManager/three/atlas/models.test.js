@@ -33,11 +33,11 @@ beforeEach(() => jest.clearAllMocks());
 test("one versioned GLB per geographic route, within the circuit budget and centreline tolerance", () => {
   const real = catalog.filter(entry => entry.available);
   const items = Object.values(manifest.models);
-  expect(real).toHaveLength(160);
+  expect(real).toHaveLength(278);
   expect(items).toHaveLength(real.length);
-  expect(manifest.release).toBe("atlas-20261224-permanent");
-  expect(items.filter(item => item.survey.pit?.kind === "survey")).toHaveLength(133);
-  expect(items.filter(item => item.survey.pit?.kind === "apron")).toHaveLength(26);
+  expect(manifest.release).toBe("atlas-20261226-history");
+  expect(items.filter(item => item.survey.pit?.kind === "survey")).toHaveLength(221);
+  expect(items.filter(item => item.survey.pit?.kind === "apron")).toHaveLength(56);
   for (const id of [4,5,6,7,47,82,151,153,154,155,158,159,160,161,163]) {
     expect(manifest.models[id].survey.pit.kind).toBe("survey");
   }
@@ -46,7 +46,7 @@ test("one versioned GLB per geographic route, within the circuit budget and cent
   expect(manifest.models[31].survey.frontageM).toBeGreaterThan(300);
   expect(manifest.models[7].survey.frontageM).toBeCloseTo(265.42, 0);
   expect(manifest.models[163].survey).toMatchObject({ garageCount: 24, frontageM: 193.94 });
-  expect(items.filter(item => item.survey.frontageM > 0)).toHaveLength(23);
+  expect(items.filter(item => item.survey.frontageM > 0)).toHaveLength(37);
   expect(new Set(items.map(item => item.path)).size).toBe(real.length);
   for (const entry of real) {
     const model = manifest.models[entry.id];

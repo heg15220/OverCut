@@ -11,7 +11,7 @@ import subprocess
 import sys
 import zoneinfo
 
-from release_data import CACHE, IDS, MANAGER, SITES
+from release_data import CACHE, IDS, MANAGER, SITES, former
 
 
 def build():
@@ -32,6 +32,9 @@ def build():
         if len(choices) != 1 or choices[0].startswith("Etc/"):
             raise ValueError(f"{i} requires verification of its civil zone: {choices}")
         sites[i] = [*point, choices[0]]
+    # A former layout stands on the ground of its venue.
+    for row in former()[1]:
+        sites[row["site"]["id"]] = sites[row["site"]["base"]]
     first, last = 1950, 2030
     zones = {}
     for zone in sorted({p[2] for p in sites.values()}):

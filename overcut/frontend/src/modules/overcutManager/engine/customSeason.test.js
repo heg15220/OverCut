@@ -29,7 +29,7 @@ test("RF-CAR-02 all playable grids, years and layouts are represented, including
     expect(calendar.every(r=>!!byTrack[r.id])).toBe(true);
     expect(pack.drivers.every(d=>byDriver[d.id].packs.includes(pack.year))).toBe(true);
   }
-  expect(tracks.filter(track=>!track.disabled && track.atlasId)).toHaveLength(159);
+  expect(tracks.filter(track=>!track.disabled && track.atlasId)).toHaveLength(277);
 });
 
 test("RF-3D-03 Valencia uses the same port and pit lane in both catalog entries", async () => {
@@ -113,7 +113,8 @@ test("RF-CAR-02 RF-3D-03 RF-SIM-12 §7.2 | GP and Atlas picks use the same regis
     expect(a.atlasPit.hash).toBe(b.atlasPit.hash);
     expect(circuitFor(a,2024).ref).toBe("atlas-"+(153+k));
   });
-  for (const race of races.slice(ids.length)) expect(race.atlasId).toBeUndefined();
+  // The former layouts load their own model unless they had a historical GLB.
+  expect(races.slice(ids.length).map(r=>r.atlasId)).toEqual([undefined,186,187,undefined]);
   expect(circuitFor(races[ids.length],2024).splineId).toBe("marina-bay-1");
   expect(circuitFor(races[ids.length+3],2024).splineId).toBe("yeongam-1");
 });

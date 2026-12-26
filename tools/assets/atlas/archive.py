@@ -4,7 +4,7 @@ python archive.py 1               # venues 1 to 25, all four formats
 python archive.py --finalize      # verify every ZIP against the installed set
 """
 from release_data import (HERE,REPO,CACHE,STAGE,MANAGER,PUBLIC,OUT,IDS,TAG,READ,SITES,sha,
-                          encode,scene,credits,publication)
+                          encode,scene,credits,publication,former)
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED,ZIP_STORED
 import hashlib
 import shutil
@@ -15,7 +15,11 @@ from urllib.request import urlopen
 from pathlib import Path
 
 FORMATS=("Web","Blender","GLB-PNG","Geo")
-BANDS=((1,25),(26,50),(51,75),(76,100),(101,125),(126,152),(153,157),(158,163))
+BANDS=((1,25),(26,50),(51,75),(76,100),(101,125),(126,152),(153,157),(158,163),(218,230),(231,243),(244,262))
+# Former layouts share numbers 164-217 and 255-283 with no venue of their own.
+# Their inputs are the Geo package of the venue plus periods/layouts/mirror.py.
+FORMER=((164,181),(182,199),(200,217),(255,268),(269,283))
+FORMER_FORMATS=("Web","Blender","GLB-PNG")
 LICENSES={
     "GPL-3.0.txt":("GPL-3.0-only","fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"),
     "CDLA-Permissive-2.0.txt":("CDLA-Permissive-2.0","4531a67d443284d93ffed0803df5b10634aff21c3d77e381f2d48af01d875868"),
@@ -169,6 +173,52 @@ def bundle(lo,hi,formats):
         print(out.name,out.stat().st_size,h,flush=True)
 
 
+def former_source(kind,row):
+    """File, entry name and expected SHA-256 of a former layout."""
+    i,base=row["site"]["id"],row["site"]["base"]
+    path=Path(row["model"]["path"])
+    stage=CACHE/f"atlas-mirror/{i}/tools/assets/.cache/atlas-stage"
+    if kind=="Web":
+        return CACHE/f"atlas-layouts/{i}"/path.name,"manager-assets/"+path.as_posix(),row["model"]["sha256"]
+    if kind=="Blender":
+        return stage/f"blend/{base:03}.blend","blend/"+path.stem+".blend",row["audit"]["blendSha"]
+    # The master keeps the number of its venue inside the file.
+    return next((stage/"masters").glob(f"{base:03}-*.glb")),"masters/"+path.name,row["audit"]["editableSha"]
+
+
+def bundle_former(lo,hi,formats=FORMER_FORMATS):
+    rows=[row for row in former()[1] if lo<=row["site"]["id"]<=hi]
+    ids=[row["site"]["id"] for row in rows]
+    for kind in formats:
+        out=filename(kind,lo,hi)
+        temp=out.with_suffix(".zip.tmp")
+        header="Atlas/"+out.stem.replace("OverCut-Atlas-","")+"/"
+        with ZipFile(temp,"w") as z:
+            hashes=[]
+            def add(name,data,store=False):
+                h=append(z,name,data,store)
+                hashes.append(f"{h}  {name}")
+                return h
+            add(header+"atlas-credits.txt",credits([])+("\n\n".join(row["credit"] for row in rows)+"\n").encode())
+            add(header+"index.json",encode(dict(release=TAG,format=kind,ids=ids,models={str(r["site"]["id"]):r["model"] for r in rows})))
+            add(header+"checks.json",encode([row["audit"] for row in rows]))
+            add(header+"README.md",HERE/"INSTALL.md")
+            for name,path in licenses():
+                add(header+"licenses/"+name,path)
+            for row in rows:
+                source,name,digest=former_source(kind,row)
+                if add(name,source,source.suffix==".blend")!=digest:
+                    raise ValueError(f"Edited during packaging: {name}")
+            append(z,header+"SHA256SUMS",("\n".join(hashes)+"\n").encode())
+        if temp.stat().st_size>=MAX_FILE:
+            raise ValueError(f"Too large for a single upload: {out.name}")
+        with ZipFile(temp) as z:
+            if z.testzip() is not None:
+                raise ValueError(out.name)
+        temp.replace(out)
+        print(out.name,len(ids),out.stat().st_size,sha(out),flush=True)
+
+
 def finalize():
     manifest=READ(MANAGER/"data/atlasModels.json")
     report=READ(OUT/"Atlas-audit.json")
@@ -203,6 +253,27 @@ def finalize():
             print("READY",path.name,flush=True)
         if seen!=IDS:
             raise ValueError("Inconsistent coverage "+kind)
+    rows=former()[1]
+    for kind in FORMER_FORMATS:
+        seen=[]
+        for lo,hi in FORMER:
+            path=filename(kind,lo,hi)
+            folder="Atlas/"+path.stem.replace("OverCut-Atlas-","")+"/"
+            with ZipFile(path) as z:
+                index=json.loads(z.read(folder+"index.json"))
+                hashes={line[66:]:line[:64] for line in z.read(folder+"SHA256SUMS").decode().splitlines()}
+                for row in rows:
+                    i=row["site"]["id"]
+                    if lo<=i<=hi:
+                        source,name,digest=former_source(kind,row)
+                        if (hashes[name]!=digest or manifest["models"][str(i)]!=index["models"][str(i)] or
+                                index["release"]!=TAG or z.getinfo(name).file_size!=source.stat().st_size):
+                            raise ValueError(f"Repackage changed layout: {path.name} {i}")
+                        seen.append(i)
+            items.append(path)
+            print("READY",path.name,flush=True)
+        if sorted(seen)!=sorted(row["site"]["id"] for row in rows):
+            raise ValueError("Inconsistent layout coverage "+kind)
     for file,name in [(PUBLIC/"atlas-credits.txt","atlas-credits.txt"),
                       (MANAGER/"data/atlasModels.json","atlasModels.json"),
                       (MANAGER/"data/atlasCatalog.json","atlasCatalog.json"),
@@ -227,3 +298,6 @@ if __name__=="__main__":
         for k,(lo,hi) in enumerate(BANDS,1):
             if not selection or k in selection:
                 bundle(lo,hi,formats or FORMATS)
+        for k,(lo,hi) in enumerate(FORMER,len(BANDS)+1):
+            if not selection or k in selection:
+                bundle_former(lo,hi,[s for s in FORMER_FORMATS if not formats or s in formats])

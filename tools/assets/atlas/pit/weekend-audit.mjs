@@ -82,7 +82,7 @@ function roundTrip(career) {
 const initial = roundTrip(fresh);
 const encoded = await exportLongCode(initial.copy);
 const restored = await importLongCode(encoded);
-assert.equal(rounds.length, 159);
+if (!process.env.ATLAS_LAYOUT) assert.equal(rounds.length, staging ? 197 : 277);
 assert.equal(restored.world.races.length, rounds.length);
 const roundIds = restored.world.races.map((r) => r.atlasId);
 const selected = roundIds.filter((id) => !ids.length || ids.includes(id));
@@ -97,15 +97,17 @@ for (let i = 0; i < rounds.length; i++) {
   assert.equal(Boolean(c.pit?.atlas), Boolean(b.atlasPit), "pit fallback " + b.atlasId);
 }
 // Mimic a legacy career. Only an unstarted future weekend can be upgraded.
-const old = structuredClone(restored);
-old.round = 1;
-startWeekend(old);
-for (const race of old.world.races.slice(0, 3)) delete race.atlasPit;
-const oldCopy = roundTrip(old).copy;
-await refreshAtlasRounds(oldCopy);
-assert.equal(oldCopy.world.races[0].atlasPit, undefined);
-assert.equal(oldCopy.world.races[1].atlasPit, undefined);
-assert.deepEqual(oldCopy.world.races[2].atlasPit, restored.world.races[2].atlasPit);
+if (rounds.length > 2) {
+  const old = structuredClone(restored);
+  old.round = 1;
+  startWeekend(old);
+  for (const race of old.world.races.slice(0, 3)) delete race.atlasPit;
+  const oldCopy = roundTrip(old).copy;
+  await refreshAtlasRounds(oldCopy);
+  assert.equal(oldCopy.world.races[0].atlasPit, undefined);
+  assert.equal(oldCopy.world.races[1].atlasPit, undefined);
+  assert.deepEqual(oldCopy.world.races[2].atlasPit, restored.world.races[2].atlasPit);
+}
 
 function sessions(career, id) {
   if (quick) {

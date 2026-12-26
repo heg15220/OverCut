@@ -6,6 +6,7 @@ scenes, the georeferenced inputs and the evidence needed to audit them.
 from pathlib import Path
 import hashlib
 import json
+import os
 import re
 import shutil
 import struct
@@ -18,7 +19,7 @@ STAGE=CACHE/"atlas-stage"
 PUBLIC=REPO/"overcut/frontend/public"
 MANAGER=REPO/"overcut/frontend/src/modules/overcutManager"
 NOTICES=PUBLIC/"atlas-credits.txt"
-TAG="atlas-20261224-permanent"
+TAG="atlas-20261226-history"
 OUT=STAGE/TAG
 OUT.mkdir(exist_ok=True)
 READ=lambda path:json.loads(path.read_bytes())
@@ -27,7 +28,11 @@ SITES={row["id"]:row for row in CATALOG if row["available"]}
 IDS=sorted(SITES)
 PHOTO_CREDITS=READ(HERE/"orthos/credits.json")
 FOLDERS=("web","masters","blend")
-if set(IDS)!=set(range(1,164))-{56,148,162} or {s["id"] for s in CATALOG if not s["available"]}!={56,148}:
+# A former layout is authored in a tree of its own (periods/layouts/mirror.py).
+LAYOUT=os.environ.get("ATLAS_LAYOUT")=="1"
+# Venues of former Grands Prix (periods/courses). 164 to 217 are layouts.
+COURSES={row["id"] for row in READ(HERE/"periods/courses/venues.json")["venues"]}
+if not LAYOUT and (set(IDS)!=set(range(1,164))-{56,148,162}|COURSES or {s["id"] for s in CATALOG if not s["available"]}!={56,148}):
     raise ValueError("Unexpected atlas coverage")
 
 
@@ -135,7 +140,7 @@ def checked(i):
                 and min(kerbs["entryM"],kerbs["exitM"])>0 and edge["barrierM"]):
             raise ValueError(f"{i} missing circuit kerbs or barriers")
         shades=READ(MANAGER/"data/balance/atlas-kerbs.json")["venues"][str(i)]["stripes"]
-        if kerbs["colours"]!=["#%02x%02x%02x"%tuple(rgb) for rgb in shades]:
+        if not LAYOUT and kerbs["colours"]!=["#%02x%02x%02x"%tuple(rgb) for rgb in shades]:
             raise ValueError(f"{i} stale kerb colours")
     sheet=HERE/f"fieldwork/{i}/sheet.json"
     if sheet.exists():
@@ -288,6 +293,18 @@ def materialize(src,destination):
     temp.replace(destination)
 
 
+def former():
+    """Checked layouts of earlier seasons, collected by periods/layouts/collect.py."""
+    folder=CACHE/"atlas-layouts"
+    rows=[READ(p) for p in sorted(folder.glob("*/entry.json"),key=lambda p:int(p.parent.name))]
+    for row in rows:
+        i=row["site"]["id"]
+        glb=folder/str(i)/Path(row["model"]["path"]).name
+        if i in SITES or i<164 or sha(glb)!=row["model"]["sha256"] or glb.stat().st_size!=row["model"]["bytes"]:
+            raise ValueError(f"{i} incomplete layout")
+    return folder,rows
+
+
 def install(ids=IDS):
     from pit.pack import package
     manifest,results=publication(ids)
@@ -297,9 +314,13 @@ def install(ids=IDS):
         shipped=READ(MANAGER/"data/atlasModels.json")["models"]
         merged={str(i):manifest["models"].get(str(i)) or shipped[str(i)] for i in IDS}
         manifest["models"]=merged
-        manifest["hash"]=hashlib.sha256(encode(merged)).hexdigest()[:16]
+    folder,layouts=former()
+    manifest["models"]|={str(row["site"]["id"]):row["model"] for row in layouts}
+    manifest["hash"]=hashlib.sha256(encode(manifest["models"])).hexdigest()[:16]
     roads={str(i):READ(scene(i)/"pit.json") for i in IDS if SITES[i]["kind"]!="hill"}
     materialize(package(roads),STAGE/"data/atlasPitLanes.json")
+    lanes=READ(STAGE/"data/atlasPitLanes.json")|{str(row["site"]["id"]):row["pit"] for row in layouts}
+    lanes=("{\n"+",\n".join(json.dumps(k)+":"+json.dumps(v,separators=(",",":")) for k,v in lanes.items())+"\n}\n").encode()
     materialize(encode(manifest),STAGE/"data/atlasModels.json")
     materialize(encode(results),OUT/"Atlas-audit.json")
     # Write binaries first. Do not remove any files from earlier releases.
@@ -311,15 +332,28 @@ def install(ids=IDS):
     for i in IDS:
         path=f"atlas/{i}.json"
         materialize(STAGE/"data"/path,MANAGER/"data"/path)
-    for name in ("atlasCatalog.json","atlasPitLanes.json","atlasModels.json"):
-        materialize(STAGE/"data"/name,MANAGER/"data"/name)
-    materialize(credits(IDS),NOTICES)
+    for row in layouts:
+        i=row["site"]["id"]
+        name=Path(row["model"]["path"]).name
+        materialize(folder/str(i)/name,PUBLIC/"manager-assets"/row["model"]["path"])
+        materialize(folder/str(i)/"layout.json",MANAGER/f"data/atlas/{i}.json")
+    catalogue=READ(STAGE/"data/atlasCatalog.json")+[row["site"] for row in layouts]
+    materialize((json.dumps(catalogue,ensure_ascii=False,separators=(",",":"))+"\n").encode(),MANAGER/"data/atlasCatalog.json")
+    materialize(lanes,MANAGER/"data/atlasPitLanes.json")
+    materialize(STAGE/"data/atlasModels.json",MANAGER/"data/atlasModels.json")
+    materialize(credits(IDS).rstrip()+("".join("\n\n"+row["credit"] for row in layouts)+"\n").encode(),NOTICES)
     print("INSTALLED",len(ids),"of",len(IDS),manifest["hash"],sum(s["bytes"] for s in manifest["models"].values()))
 
 
 if __name__=="__main__":
     if sys.argv[1:2]==["--install"]:
         install(sorted(int(n) for n in sys.argv[2:]) or IDS)
+    elif sys.argv[1:2]==["--export"]:
+        from pit.pack import compact
+        manifest,results=publication(IDS)
+        i=IDS[0]
+        row=dict(site=SITES[i],model=manifest["models"][str(i)],pit=compact(READ(scene(i)/"pit.json")),credit=site_credit(i),audit=results[0])
+        Path(sys.argv[2]).write_bytes(encode(row))
     else:
         ids=[int(n) for n in sys.argv[1:]] or IDS
         manifest,results=publication(ids)

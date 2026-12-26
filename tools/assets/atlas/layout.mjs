@@ -1,7 +1,7 @@
 // RF-3D-02/03 §7.2. Shared sampled centreline and elevation for Blender,
 // the atlas and a custom race. Driving line offsets belong to the simulator.
 import fs from "node:fs";
-import { projection, elevations } from "./elevation/index.mjs";
+import { projection, elevations, limitGrade } from "./elevation/index.mjs";
 const raceSpecs=JSON.parse(fs.readFileSync(new URL("./elevation/race-specs.json",import.meta.url)));
 import { readSections, refineSections } from "./elevation/sections.mjs";
 import { reviewGrades, dirtGrades } from "./elevation/grades.mjs";
@@ -171,7 +171,7 @@ export async function makeLayout(site, { path, closed, measured, halves, kerbs }
   const { alt, heightBase, terrain, source, spacingM, bankProfile } = await elevations(site, xy);
   const corrected = bridgeProfiles(alt,spacing,closed,site.kind);
   const fit=readSections(site,xy,heightBase);
-  const refined=refineSections(fit,spacing,closed,corrected.alt,bankProfile || alt.map(()=>0));
+  const refined=refineSections(fit,spacing,closed,limitGrade(site,corrected.alt,spacing),bankProfile || alt.map(()=>0));
   const profile = reviewGrades(site, xy, heightProfile(refined.alt, spacing, closed, oval), source, refined.survey);
   const y = site.id === 41 && source === "Mapterhorn" && !refined.survey && !fit
     ? winton(site, xy, profile) : dirtGrades(site, xy, profile, fit, refined.survey);
@@ -202,7 +202,7 @@ export async function makeLayout(site, { path, closed, measured, halves, kerbs }
   // A DEM encodes a single height at a crossing. Reconstruct the two decks
   // with a smooth transition. Suzuka's eastbound back straight is on top
   // (OSM way 175231434). For Oran Park use the later bridge approach.
-  if (site.id === 106 || site.id === 116) {
+  if (site.id === 106 || site.id === 116 || site.crossing) {
     let best = Infinity,
       upper,
       lower;
@@ -221,7 +221,8 @@ export async function makeLayout(site, { path, closed, measured, halves, kerbs }
         Math.abs(xs[upper] - xs[index(upper - 1)]) < Math.abs(xs[lower] - xs[index(lower - 1)])
       )
         [upper, lower] = [lower, upper];
-      const lift = Math.max(0, 7.2 + y[lower] - y[upper]);
+      if (site.crossing === "first") [upper, lower] = [lower, upper];
+      const lift = Math.max(0, (site.crossingM || 7.2) + y[lower] - y[upper]);
       for (let k = -Math.floor(85 / spacing); k <= 85 / spacing; k++) {
         const change = (lift * (1 + Math.cos((Math.PI * k * spacing) / 85))) / 2;
         y[index(upper + k)] += change * 0.45;
@@ -243,7 +244,7 @@ export async function makeLayout(site, { path, closed, measured, halves, kerbs }
   );
   const finalBank = bankProfile ? refined.banks :
     (refined.survey ? refineSections(fit,spacing,closed,corrected.alt,bank).banks : bank);
-  const specification=raceSpecs[site.id];
+  const specification=site.specification || raceSpecs[site.id];
   const points = xy.map(([x,z],i)=>{
     const t=i/xy.length;
     let roll=finalBank[i], rise=0;

@@ -122,8 +122,9 @@ export const floodlitFor = (circuitId, year, cfg = L.floodlit) => Boolean(floodl
 // The lighting equipment belongs to the selected layout, not the cars.
 export function raceLightingSite(circuitId, year, atlasId) {
   const installation = {
-    155: ["marina-bay", 2023], 157: ["lusail", 2021],
+    155: ["marina-bay", 2023], 185: ["marina-bay", 2008], 186: ["marina-bay", 2013], 187: ["marina-bay", 2015], 157: ["lusail", 2021],
     159: ["jeddah", 2025], 160: ["las-vegas", 2025],
+    221: ["yas-marina", 2021], 255: ["yas-marina", 2009], 223: ["bahrain", 2014], 257: ["bahrain", 2020],
   }[atlasId];
   const [id, layoutYear] = installation || [circuitId, year];
   return { circuitId:id, floodlit:floodlitFor(id, layoutYear) };

@@ -1,6 +1,6 @@
 {
  "1976:g1": {
-  "sha256": "1086a16c0b5f612b504fa10f42caf745862767daebdfc0886e535db201977fc0",
+  "sha256": "87dc0685e8fb8c5090ec7c216697f1891bc957b9fd49d970a82b9cb6ddbb45ac",
   "types": [
    "control",
    "dnf",
@@ -24,131 +24,131 @@
    [
     "tom-pryce",
     "finished",
-    35.2599945552256,
-    1,
-    0
-   ],
-   [
-    "niki-lauda",
-    "finished",
-    56.22065207275955,
+    37.85230174463413,
     1,
     0
    ],
    [
     "john-watson",
     "finished",
-    64.43858464067853,
+    50.616168535578254,
     1,
     0
    ],
    [
-    "patrick-depailler",
+    "niki-lauda",
     "finished",
-    93.87477944163948,
+    63.14687976234654,
     1,
     0
    ],
    [
     "jochen-mass",
     "finished",
-    98.05489784194924,
+    99.12532490326885,
     0,
     0
    ],
    [
-    "vittorio-brambilla",
+    "patrick-depailler",
     "finished",
-    117.44013369745335,
+    99.96979551845743,
+    1,
+    0
+   ],
+   [
+    "clay-regazzoni",
+    "finished",
+    131.9621449996339,
     1,
     0
    ],
    [
     "hans-joachim-stuck",
     "finished",
-    157.6329078355211,
+    151.6054048534197,
     1,
-    0
-   ],
-   [
-    "carlos-reutemann",
-    "finished",
-    167.02577668578942,
-    1,
-    0
-   ],
-   [
-    "jacques-laffite",
-    "finished",
-    169.23054228875662,
-    1,
-    0
-   ],
-   [
-    "james-hunt",
-    "finished",
-    169.38054228875626,
-    0,
     0
    ],
    [
     "ronnie-peterson",
     "finished",
-    175.92248989744894,
+    191.71899400630082,
     1,
     0
    ],
    [
     "jean-pierre-jarier",
     "finished",
-    194.83359703767474,
+    194.02939102976325,
     1,
     0
    ],
    [
-    "ian-ashley",
+    "carlos-pace",
     "finished",
-    240.4308376461595,
+    213.0748108359794,
     1,
     0
    ],
    [
-    "ingo-hoffmann",
+    "jacky-ickx",
     "finished",
-    242.5473707724559,
+    251.82987561725713,
     0,
     0
    ],
    [
     "lella-lombardi",
     "finished",
-    324.9177594231387,
+    326.94149110078615,
     1,
     0
    ],
    [
-    "jacky-ickx",
+    "vittorio-brambilla",
     "mechanical",
     null,
-    0,
-    0
-   ],
-   [
-    "clay-regazzoni",
-    "mechanical",
-    null,
-    0,
+    1,
     0
    ],
    [
     "emerson-fittipaldi",
     "mechanical",
     null,
+    1,
+    0
+   ],
+   [
+    "jacques-laffite",
+    "mechanical",
+    null,
     0,
     0
    ],
    [
-    "carlos-pace",
+    "james-hunt",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "carlos-reutemann",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "ingo-hoffmann",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "ian-ashley",
     "mechanical",
     null,
     0,
@@ -171,17 +171,14 @@
   ]
  },
  "1976:g2": {
-  "sha256": "b8cab40777227b15b9f89b7485d65b56e072f8bbfc43b93f9baa754a22647dc9",
+  "sha256": "7c69ef66fa892cec62203ee4b461afa4bc3c515b421f2b23028f8777f6b39afe",
   "types": [
    "contact",
    "dnf",
    "fastest",
    "flag",
-   "investigation",
    "mistake",
-   "no-action",
    "pass",
-   "pit",
    "yellow"
   ],
   "rows": [
@@ -195,70 +192,91 @@
    [
     "jochen-mass",
     "finished",
-    0.8352218057516438,
+    2.213413850809957,
+    0,
+    0
+   ],
+   [
+    "ronnie-peterson",
+    "finished",
+    2.5470404217257965,
     0,
     0
    ],
    [
     "james-hunt",
     "finished",
-    12.024173811759283,
+    9.649240015115538,
     0,
     0
    ],
    [
     "patrick-depailler",
     "finished",
-    57.431106993941285,
+    43.972443920608384,
+    0,
+    0
+   ],
+   [
+    "vittorio-brambilla",
+    "finished",
+    45.40506319883934,
     0,
     0
    ],
    [
     "tom-pryce",
     "finished",
-    58.23959782520342,
+    46.759005785831505,
     0,
     0
    ],
    [
-    "jody-scheckter",
+    "hans-joachim-stuck",
     "finished",
-    86.33282702877477,
-    0,
-    0
-   ],
-   [
-    "carlos-pace",
-    "finished",
-    87.89353515452785,
-    0,
-    0
-   ],
-   [
-    "john-watson",
-    "finished",
-    112.57270156407685,
+    77.08074174523153,
     0,
     0
    ],
    [
     "jacky-ickx",
     "finished",
-    125.31936365038928,
+    122.79646831324135,
     0,
     0
    ],
    [
-    "carlos-reutemann",
+    "jacques-laffite",
     "finished",
-    235.27419347676368,
+    130.29909993440742,
+    0,
+    0
+   ],
+   [
+    "renzo-zorzi",
+    "finished",
+    130.85572936528297,
     0,
     0
    ],
    [
     "lella-lombardi",
     "finished",
-    237.64705862867595,
+    131.7570142918521,
+    0,
+    0
+   ],
+   [
+    "mario-andretti",
+    "accident",
+    null,
+    0,
+    0
+   ],
+   [
+    "carlos-pace",
+    "mechanical",
+    null,
     0,
     0
    ],
@@ -270,17 +288,24 @@
     0
    ],
    [
-    "renzo-zorzi",
+    "john-watson",
     "mechanical",
     null,
     0,
     0
    ],
    [
-    "jacques-laffite",
+    "jody-scheckter",
     "mechanical",
     null,
-    1,
+    0,
+    0
+   ],
+   [
+    "carlos-reutemann",
+    "accident",
+    null,
+    0,
     0
    ],
    [
@@ -291,36 +316,8 @@
     0
    ],
    [
-    "ronnie-peterson",
-    "accident",
-    null,
-    0,
-    0
-   ],
-   [
-    "hans-joachim-stuck",
-    "collision",
-    null,
-    0,
-    0
-   ],
-   [
-    "vittorio-brambilla",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "mario-andretti",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
     "ian-ashley",
-    "mechanical",
+    "accident",
     null,
     0,
     0
@@ -342,7 +339,7 @@
   ]
  },
  "1976:orders": {
-  "sha256": "247db934f20514cc2c693e01e92ecc357f5233987ddcc3d2fddf594cd85e470d",
+  "sha256": "fb8d081866c36304fe92906e513a5298448dd3164215091085e4b9b95dae2c8b",
   "types": [
    "contact",
    "control",
@@ -355,95 +352,103 @@
    "mistake",
    "pass",
    "pit",
+   "swap",
    "yellow"
   ],
   "rows": [
    [
-    "mario-andretti",
+    "john-watson",
     "finished",
     0,
     1,
     0
    ],
    [
-    "jody-scheckter",
+    "clay-regazzoni",
     "finished",
-    28.3057148693797,
-    1,
-    0
-   ],
-   [
-    "vittorio-brambilla",
-    "finished",
-    29.980035262038655,
-    1,
-    0
-   ],
-   [
-    "emerson-fittipaldi",
-    "finished",
-    38.30534346866352,
+    123.09760828982962,
     1,
     0
    ],
    [
     "niki-lauda",
     "finished",
-    73.59771594227459,
+    127.41658066171294,
+    1,
+    0
+   ],
+   [
+    "jody-scheckter",
+    "finished",
+    142.50985547312484,
+    1,
+    0
+   ],
+   [
+    "vittorio-brambilla",
+    "finished",
+    174.8561862119068,
     1,
     0
    ],
    [
     "jacques-laffite",
     "finished",
-    74.69022355482502,
+    176.18447161834047,
     1,
     0
    ],
    [
     "hans-joachim-stuck",
     "finished",
-    90.81555772410866,
-    1,
-    0
-   ],
-   [
-    "carlos-reutemann",
-    "finished",
-    97.20445270857726,
+    202.45800931434314,
     1,
     0
    ],
    [
     "renzo-zorzi",
     "finished",
-    99.02632517655911,
+    211.6983714588414,
     1,
     0
    ],
    [
-    "jacky-ickx",
+    "ronnie-peterson",
     "finished",
-    140.18206704214936,
+    215.45655457299745,
     1,
     0
    ],
    [
     "ingo-hoffmann",
     "finished",
-    174.98763449565013,
+    291.09917960345865,
+    1,
+    0
+   ],
+   [
+    "lella-lombardi",
+    "finished",
+    335.7760656861974,
     1,
     0
    ],
    [
     "ian-ashley",
     "finished",
-    279.13856034232685,
+    425.58457601264126,
     1,
     0
    ],
    [
-    "james-hunt",
+    "tom-pryce",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "carlos-reutemann",
     "accident",
     null,
     1,
@@ -451,44 +456,37 @@
    ],
    [
     "jochen-mass",
-    "fuel",
-    null,
-    0,
-    0
-   ],
-   [
-    "lella-lombardi",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "tom-pryce",
     "accident",
     null,
     0,
     0
    ],
    [
-    "john-watson",
+    "jacky-ickx",
     "mechanical",
     null,
     0,
     0
    ],
    [
-    "ronnie-peterson",
+    "emerson-fittipaldi",
     "mechanical",
     null,
     0,
     0
    ],
    [
-    "clay-regazzoni",
+    "mario-andretti",
     "mechanical",
     null,
     0,
+    0
+   ],
+   [
+    "james-hunt",
+    "mechanical",
+    null,
+    1,
     0
    ],
    [
@@ -515,148 +513,138 @@
   ]
  },
  "1976:hot": {
-  "sha256": "2672596bf215d72b46164558430eeafd03814057f332c94be494ca4e9d557a08",
+  "sha256": "62ab31a46f5aef804c93e58d3da0e038317c2e749a61d4d931e1f2857f01ada1",
   "types": [
    "dnf",
    "fastest",
    "flag",
    "investigation",
-   "issue",
    "lead",
    "mistake",
    "pass",
    "penalty",
    "penalty-applied",
-   "red",
-   "restart",
    "yellow"
   ],
   "rows": [
    [
-    "clay-regazzoni",
-    "finished",
-    0,
-    0,
-    0
-   ],
-   [
     "james-hunt",
     "finished",
-    5.882711584985373,
     0,
-    0
-   ],
-   [
-    "jody-scheckter",
-    "finished",
-    6.2149425165061984,
     0,
     0
    ],
    [
     "patrick-depailler",
     "finished",
-    19.27498668165572,
+    18.552665881120447,
     0,
     0
    ],
    [
     "ronnie-peterson",
     "finished",
-    32.8550932346634,
+    26.93585470020207,
     0,
     0
    ],
    [
     "niki-lauda",
     "finished",
-    41.130036410861976,
-    0,
-    0
-   ],
-   [
-    "vittorio-brambilla",
-    "finished",
-    41.75464500736962,
-    0,
-    0
-   ],
-   [
-    "john-watson",
-    "finished",
-    51.304065235102826,
+    39.18690870947103,
     0,
     0
    ],
    [
     "carlos-pace",
     "finished",
-    87.76856285676058,
+    40.852990583953215,
     0,
     0
    ],
    [
-    "jacques-laffite",
+    "john-watson",
     "finished",
-    89.48364196406965,
+    50.944790192432265,
     0,
-    60
+    0
+   ],
+   [
+    "hans-joachim-stuck",
+    "finished",
+    108.62491978732214,
+    0,
+    0
    ],
    [
     "jean-pierre-jarier",
     "finished",
-    101.01670741553971,
+    108.96180116717551,
     0,
     0
    ],
    [
+    "tom-pryce",
+    "finished",
+    154.83689004803546,
+    0,
+    60
+   ],
+   [
     "mario-andretti",
     "finished",
-    168.24343424275594,
+    164.03270130912188,
     0,
     0
    ],
    [
     "ingo-hoffmann",
     "finished",
-    172.054357734959,
-    0,
-    0
-   ],
-   [
-    "ian-ashley",
-    "finished",
-    221.7446391104122,
+    169.39298916162352,
     0,
     0
    ],
    [
     "emerson-fittipaldi",
     "finished",
-    225.45958748941302,
+    223.14823972474915,
+    0,
+    0
+   ],
+   [
+    "ian-ashley",
+    "finished",
+    223.87180531132253,
     0,
     0
    ],
    [
     "renzo-zorzi",
     "finished",
-    254.68588313246528,
+    255.51461933946757,
     0,
     60
    ],
    [
     "lella-lombardi",
     "finished",
-    266.2696529515615,
+    264.12332170692116,
     0,
     60
    ],
    [
     "jacky-ickx",
     "finished",
-    296.61543227254515,
+    303.2566409809424,
     0,
     60
+   ],
+   [
+    "vittorio-brambilla",
+    "mechanical",
+    null,
+    0,
+    0
    ],
    [
     "jochen-mass",
@@ -666,21 +654,28 @@
     0
    ],
    [
+    "clay-regazzoni",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "jacques-laffite",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "jody-scheckter",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
     "carlos-reutemann",
-    "accident",
-    null,
-    0,
-    0
-   ],
-   [
-    "hans-joachim-stuck",
-    "accident",
-    null,
-    0,
-    0
-   ],
-   [
-    "tom-pryce",
     "mechanical",
     null,
     0,
@@ -689,201 +684,169 @@
   ]
  },
  "1988:g1": {
-  "sha256": "5ffbb1167ee240c1dfea769ec62838a0f2434b279f257a2b10b340037f2e7160",
+  "sha256": "0ae2e3105ef54614bed2520ff5fb66c10f0574171f406762da4f4294c3439426",
   "types": [
    "call",
    "dnf",
-   "fastest",
    "flag",
    "investigation",
-   "issue",
-   "lead",
    "mistake",
    "no-action",
    "pass",
    "pit",
-   "swap",
    "yellow"
   ],
   "rows": [
    [
-    "alain-prost",
+    "ayrton-senna",
     "finished",
     0,
-    1,
+    2,
+    0
+   ],
+   [
+    "alain-prost",
+    "finished",
+    19.653158647482087,
+    2,
     0
    ],
    [
     "gerhard-berger",
     "finished",
-    46.98837403372545,
-    1,
+    49.987289327345934,
+    2,
     0
    ],
    [
     "nelson-piquet",
     "finished",
-    103.32043718382738,
-    1,
+    113.30865935122893,
+    2,
     0
    ],
    [
-    "alex-caffi",
+    "thierry-boutsen",
     "finished",
-    165.452276334403,
-    1,
+    139.38893329604343,
+    2,
     0
    ],
    [
-    "eddie-cheever",
+    "alessandro-nannini",
     "finished",
-    182.34460277390372,
-    1,
+    155.43359556428277,
+    2,
     0
    ],
    [
-    "riccardo-patrese",
+    "nigel-mansell",
     "finished",
-    184.72579750430305,
-    1,
+    176.8507688446407,
+    2,
     0
    ],
    [
-    "piercarlo-ghinzani",
+    "philippe-alliot",
     "finished",
-    207.3092615482019,
-    1,
+    218.9929205966664,
+    2,
     0
    ],
    [
     "ivan-capelli",
     "finished",
-    210.4028934117223,
-    1,
+    229.4526349754633,
+    2,
+    0
+   ],
+   [
+    "andrea-de-cesaris",
+    "finished",
+    246.90973512488654,
+    2,
     0
    ],
    [
     "jonathan-palmer",
     "finished",
-    219.2319673089396,
-    1,
-    0
-   ],
-   [
-    "yannick-dalmas",
-    "finished",
-    259.0521449599164,
-    1,
-    0
-   ],
-   [
-    "mauricio-gugelmin",
-    "finished",
-    260.970800352743,
-    1,
-    0
-   ],
-   [
-    "gabriele-tarquini",
-    "finished",
-    276.00744825040056,
-    1,
-    0
-   ],
-   [
-    "adrian-campos",
-    "finished",
-    307.88215195208704,
-    1,
-    0
-   ],
-   [
-    "rene-arnoux",
-    "finished",
-    318.5805005493876,
-    1,
-    0
-   ],
-   [
-    "stefano-modena",
-    "finished",
-    329.6668054036227,
-    1,
+    253.40282974624552,
+    2,
     0
    ],
    [
     "bernd-schneider",
     "finished",
-    336.46741913388905,
-    1,
+    289.88389144538087,
+    2,
     0
    ],
    [
-    "luis-perez-sala",
+    "julian-bailey",
     "finished",
-    361.9646581040479,
-    1,
+    303.1834470314925,
+    2,
     0
    ],
    [
-    "philippe-alliot",
-    "mechanical",
-    null,
-    1,
+    "gabriele-tarquini",
+    "finished",
+    305.0079048668749,
+    2,
+    0
+   ],
+   [
+    "stefano-modena",
+    "finished",
+    314.84159320841445,
+    2,
+    0
+   ],
+   [
+    "rene-arnoux",
+    "finished",
+    326.34783614396565,
+    2,
     0
    ],
    [
     "stefan-johansson",
     "mechanical",
     null,
-    1,
+    2,
     0
    ],
    [
-    "oscar-larrauri",
+    "nicola-larini",
     "mechanical",
     null,
-    1,
-    0
-   ],
-   [
-    "julian-bailey",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "andrea-de-cesaris",
-    "mechanical",
-    null,
-    1,
+    2,
     0
    ],
    [
     "michele-alboreto",
-    "mechanical",
+    "accident",
     null,
-    1,
+    2,
     0
    ],
    [
-    "derek-warwick",
-    "mechanical",
+    "satoru-nakajima",
+    "accident",
     null,
-    1,
+    2,
     0
    ],
    [
-    "nigel-mansell",
+    "alex-caffi",
     "mechanical",
     null,
-    1,
+    2,
     0
    ],
    [
-    "thierry-boutsen",
-    "collision",
+    "mauricio-gugelmin",
+    "accident",
     null,
     1,
     0
@@ -896,28 +859,56 @@
     0
    ],
    [
-    "alessandro-nannini",
+    "eddie-cheever",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "derek-warwick",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "piercarlo-ghinzani",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "yannick-dalmas",
+    "collision",
+    null,
+    1,
+    0
+   ],
+   [
+    "adrian-campos",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "riccardo-patrese",
+    "collision",
+    null,
+    0,
+    0
+   ],
+   [
+    "oscar-larrauri",
     "mechanical",
     null,
     0,
     0
    ],
    [
-    "ayrton-senna",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "satoru-nakajima",
-    "accident",
-    null,
-    0,
-    0
-   ],
-   [
-    "nicola-larini",
+    "luis-perez-sala",
     "mechanical",
     null,
     0,
@@ -926,11 +917,12 @@
   ]
  },
  "1988:g2": {
-  "sha256": "23cffa3e456535a1f34ab8b2afecca367e58540775cfa03c1a719d85e00459b4",
+  "sha256": "6c664bdef13f0c62a20c171143365524aaf8788163dae14df902378057f2dcd9",
   "types": [
    "contact",
    "control",
    "dnf",
+   "fastest",
    "flag",
    "investigation",
    "issue",
@@ -938,7 +930,6 @@
    "no-action",
    "pass",
    "pit",
-   "swap",
    "yellow"
   ],
   "rows": [
@@ -952,145 +943,138 @@
    [
     "alain-prost",
     "finished",
-    41.03404093082099,
+    27.558881910399577,
     0,
     0
    ],
    [
     "riccardo-patrese",
     "finished",
-    46.60681786919122,
+    30.735183921164207,
     0,
     0
    ],
    [
     "gerhard-berger",
     "finished",
-    61.38910729781219,
+    55.05198097502307,
+    0,
+    0
+   ],
+   [
+    "andrea-de-cesaris",
+    "finished",
+    63.56163865046983,
     0,
     0
    ],
    [
     "nelson-piquet",
     "finished",
-    83.58551018845264,
+    84.66322695673898,
     0,
     0
    ],
    [
     "nigel-mansell",
     "finished",
-    84.2863763615851,
+    85.31134074195779,
+    0,
+    0
+   ],
+   [
+    "michele-alboreto",
+    "finished",
+    118.42201065901372,
     0,
     0
    ],
    [
     "derek-warwick",
     "finished",
-    122.74934825076707,
-    0,
-    0
-   ],
-   [
-    "satoru-nakajima",
-    "finished",
-    124.59816198787121,
-    0,
-    0
-   ],
-   [
-    "alessandro-nannini",
-    "finished",
-    152.35632293560684,
+    119.79036672440179,
     0,
     0
    ],
    [
     "mauricio-gugelmin",
     "finished",
-    153.1759995028051,
+    130.43951170676155,
     0,
     0
    ],
    [
-    "yannick-dalmas",
+    "eddie-cheever",
     "finished",
-    154.11590465661266,
+    136.28287499408452,
     0,
     0
    ],
    [
     "rene-arnoux",
     "finished",
-    154.99494386978768,
+    147.48120298031517,
     1,
-    0
-   ],
-   [
-    "ivan-capelli",
-    "finished",
-    176.9244164299098,
-    0,
-    0
-   ],
-   [
-    "thierry-boutsen",
-    "finished",
-    202.6033539258351,
-    0,
     0
    ],
    [
     "gabriele-tarquini",
     "finished",
-    245.8943425092275,
-    0,
-    0
-   ],
-   [
-    "oscar-larrauri",
-    "finished",
-    259.31255255039105,
-    0,
-    0
-   ],
-   [
-    "stefan-johansson",
-    "finished",
-    263.7279923796805,
-    0,
-    0
-   ],
-   [
-    "adrian-campos",
-    "finished",
-    269.66696732614946,
+    236.59358506178341,
     0,
     0
    ],
    [
     "luis-perez-sala",
     "finished",
-    310.1659552098772,
+    237.39793887481937,
+    0,
+    0
+   ],
+   [
+    "julian-bailey",
+    "finished",
+    252.61068803072885,
+    0,
+    0
+   ],
+   [
+    "oscar-larrauri",
+    "finished",
+    254.8468131891641,
+    0,
+    0
+   ],
+   [
+    "stefan-johansson",
+    "finished",
+    256.56459110624655,
+    0,
+    0
+   ],
+   [
+    "adrian-campos",
+    "finished",
+    258.05246404024183,
+    0,
+    0
+   ],
+   [
+    "bernd-schneider",
+    "finished",
+    303.94450024644084,
     0,
     0
    ],
    [
     "jonathan-palmer",
     "finished",
-    382.3581829684599,
+    368.909546409609,
     0,
     0
    ],
    [
-    "alex-caffi",
-    "collision",
-    null,
-    0,
-    0
-   ],
-   [
-    "julian-bailey",
+    "alessandro-nannini",
     "mechanical",
     null,
     0,
@@ -1104,28 +1088,35 @@
     0
    ],
    [
-    "bernd-schneider",
+    "yannick-dalmas",
     "mechanical",
     null,
     0,
     0
    ],
    [
-    "eddie-cheever",
-    "accident",
-    null,
-    0,
-    0
-   ],
-   [
-    "andrea-de-cesaris",
+    "alex-caffi",
     "mechanical",
     null,
     0,
     0
    ],
    [
-    "michele-alboreto",
+    "satoru-nakajima",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "thierry-boutsen",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "ivan-capelli",
     "mechanical",
     null,
     0,
@@ -1162,18 +1153,17 @@
   ]
  },
  "1988:orders": {
-  "sha256": "fd250f6f5d3caa5d7d992ebc136b8f6d7c4251c4b5b945563fceb89938cf5d83",
+  "sha256": "291d937c1a0214afd6cfec67d5978e58975f9bfba08acc999e5308f32a257dd7",
   "types": [
    "call",
    "contact",
    "control",
    "dnf",
+   "fastest",
    "flag",
-   "investigation",
    "issue",
    "lead",
    "mistake",
-   "no-action",
    "pass",
    "pit",
    "puncture",
@@ -1182,126 +1172,175 @@
   ],
   "rows": [
    [
-    "gerhard-berger",
+    "nigel-mansell",
     "finished",
     0,
-    1,
+    2,
     0
    ],
    [
-    "yannick-dalmas",
+    "nelson-piquet",
     "finished",
-    56.16394328181559,
-    1,
+    65.89889241355195,
+    2,
     0
    ],
    [
     "thierry-boutsen",
     "finished",
-    67.15425866132409,
+    90.607702039777,
     3,
+    0
+   ],
+   [
+    "michele-alboreto",
+    "finished",
+    138.4403139533897,
+    2,
+    0
+   ],
+   [
+    "jonathan-palmer",
+    "finished",
+    148.91875096468448,
+    2,
     0
    ],
    [
     "stefano-modena",
     "finished",
-    90.27909403280228,
-    1,
-    0
-   ],
-   [
-    "eddie-cheever",
-    "finished",
-    140.02280470135247,
-    1,
-    0
-   ],
-   [
-    "derek-warwick",
-    "finished",
-    167.39211995096503,
-    1,
-    0
-   ],
-   [
-    "gabriele-tarquini",
-    "finished",
-    176.36130467133808,
-    1,
+    154.01322895389512,
+    2,
     0
    ],
    [
     "luis-perez-sala",
     "finished",
-    234.17707095752303,
-    1,
+    189.74116013780167,
+    2,
     0
    ],
    [
-    "rene-arnoux",
+    "yannick-dalmas",
     "finished",
-    239.7693411063574,
-    1,
+    206.97856435548874,
+    2,
     0
    ],
    [
     "julian-bailey",
     "finished",
-    242.5082791628347,
-    1,
-    0
-   ],
-   [
-    "adrian-campos",
-    "finished",
-    251.82215746817747,
-    1,
+    213.68489269476322,
+    2,
     0
    ],
    [
     "nicola-larini",
     "finished",
-    290.0916081929963,
-    1,
+    239.21706537375303,
+    2,
+    0
+   ],
+   [
+    "alex-caffi",
+    "finished",
+    256.9496228859962,
+    2,
+    0
+   ],
+   [
+    "eddie-cheever",
+    "finished",
+    259.4723509841742,
+    2,
+    0
+   ],
+   [
+    "mauricio-gugelmin",
+    "finished",
+    266.74067108843155,
+    2,
+    0
+   ],
+   [
+    "gabriele-tarquini",
+    "finished",
+    286.5609130135117,
+    2,
+    0
+   ],
+   [
+    "derek-warwick",
+    "finished",
+    297.7352682571254,
+    2,
+    0
+   ],
+   [
+    "oscar-larrauri",
+    "finished",
+    312.73700912883487,
+    2,
+    0
+   ],
+   [
+    "philippe-alliot",
+    "finished",
+    312.96320533705693,
+    2,
+    0
+   ],
+   [
+    "adrian-campos",
+    "finished",
+    313.4139383213578,
+    2,
+    0
+   ],
+   [
+    "rene-arnoux",
+    "finished",
+    316.0942656635443,
+    2,
+    0
+   ],
+   [
+    "bernd-schneider",
+    "finished",
+    358.35532677649826,
+    2,
     0
    ],
    [
     "ayrton-senna",
     "fuel",
     null,
+    3,
+    0
+   ],
+   [
+    "riccardo-patrese",
+    "accident",
+    null,
+    2,
+    0
+   ],
+   [
+    "piercarlo-ghinzani",
+    "accident",
+    null,
     2,
     0
    ],
    [
     "alain-prost",
-    "fuel",
+    "accident",
     null,
-    1,
-    0
-   ],
-   [
-    "riccardo-patrese",
-    "mechanical",
-    null,
-    1,
+    2,
     0
    ],
    [
     "philippe-streiff",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "bernd-schneider",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "nelson-piquet",
     "mechanical",
     null,
     1,
@@ -1322,59 +1361,10 @@
     0
    ],
    [
-    "philippe-alliot",
+    "gerhard-berger",
     "mechanical",
     null,
-    0,
-    0
-   ],
-   [
-    "nigel-mansell",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "jonathan-palmer",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "michele-alboreto",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "alex-caffi",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "piercarlo-ghinzani",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "mauricio-gugelmin",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "oscar-larrauri",
-    "accident",
-    null,
-    0,
+    1,
     0
    ],
    [
@@ -1401,8 +1391,9 @@
   ]
  },
  "1988:hot": {
-  "sha256": "1f2cf061805216d13bbdb882eb22c4eef02791d5e483313e87b0f9727627490e",
+  "sha256": "5d67e0043c9bd3efb2bf634196044274f80fc6b993226473d0c440871339931a",
   "types": [
+   "call",
    "contact",
    "control",
    "dnf",
@@ -1424,7 +1415,7 @@
   ],
   "rows": [
    [
-    "derek-warwick",
+    "mauricio-gugelmin",
     "finished",
     0,
     1,
@@ -1433,180 +1424,180 @@
    [
     "michele-alboreto",
     "finished",
-    2.7971581791034623,
-    1,
-    0
-   ],
-   [
-    "satoru-nakajima",
-    "finished",
-    15.178436626579241,
-    1,
+    15.171013905492146,
+    2,
     0
    ],
    [
     "alessandro-nannini",
     "finished",
-    55.33883789426545,
-    1,
+    62.87388375851879,
+    2,
     60
-   ],
-   [
-    "thierry-boutsen",
-    "finished",
-    64.21587837369952,
-    1,
-    0
-   ],
-   [
-    "nigel-mansell",
-    "finished",
-    88.34134939464366,
-    1,
-    0
    ],
    [
     "gerhard-berger",
     "finished",
-    101.61734382880331,
+    90.85845986075674,
     1,
     0
    ],
    [
-    "riccardo-patrese",
+    "thierry-boutsen",
     "finished",
-    113.80605563842073,
+    97.19168061975233,
+    2,
+    0
+   ],
+   [
+    "nelson-piquet",
+    "finished",
+    108.05185507487204,
     1,
     0
    ],
    [
-    "rene-arnoux",
+    "piercarlo-ghinzani",
     "finished",
-    149.52205027790023,
+    171.29319387163196,
     1,
     0
-   ],
-   [
-    "yannick-dalmas",
-    "finished",
-    195.70633652257402,
-    1,
-    60
    ],
    [
     "philippe-streiff",
     "finished",
-    202.4672767503207,
+    175.47549203931703,
     1,
     0
    ],
    [
     "gabriele-tarquini",
     "finished",
-    203.96607491958548,
+    198.8169196195313,
+    2,
+    0
+   ],
+   [
+    "eddie-cheever",
+    "finished",
+    228.93937801124412,
+    1,
+    60
+   ],
+   [
+    "stefan-johansson",
+    "finished",
+    246.1800283648954,
+    2,
+    0
+   ],
+   [
+    "stefano-modena",
+    "finished",
+    259.7564075427981,
+    2,
+    60
+   ],
+   [
+    "ayrton-senna",
+    "finished",
+    285.64559499440475,
+    1,
+    60
+   ],
+   [
+    "philippe-alliot",
+    "finished",
+    290.0184512373444,
+    2,
+    0
+   ],
+   [
+    "luis-perez-sala",
+    "finished",
+    324.07794306610595,
+    2,
+    60
+   ],
+   [
+    "alain-prost",
+    "finished",
+    325.06841691431964,
+    0,
+    60
+   ],
+   [
+    "yannick-dalmas",
+    "collision",
+    null,
+    2,
+    0
+   ],
+   [
+    "andrea-de-cesaris",
+    "mechanical",
+    null,
+    3,
+    0
+   ],
+   [
+    "riccardo-patrese",
+    "collision",
+    null,
+    1,
+    0
+   ],
+   [
+    "satoru-nakajima",
+    "collision",
+    null,
     1,
     0
    ],
    [
     "julian-bailey",
-    "finished",
-    218.32634200364555,
+    "mechanical",
+    null,
     1,
     0
-   ],
-   [
-    "stefan-johansson",
-    "finished",
-    241.81520849264598,
-    1,
-    0
-   ],
-   [
-    "alex-caffi",
-    "finished",
-    250.5297719762102,
-    2,
-    0
-   ],
-   [
-    "philippe-alliot",
-    "finished",
-    279.5849397434722,
-    1,
-    0
-   ],
-   [
-    "alain-prost",
-    "finished",
-    295.89081457711836,
-    0,
-    60
-   ],
-   [
-    "luis-perez-sala",
-    "finished",
-    309.41510161695805,
-    1,
-    60
    ],
    [
     "nicola-larini",
     "mechanical",
     null,
-    1,
+    2,
     0
    ],
    [
-    "nelson-piquet",
+    "alex-caffi",
     "mechanical",
     null,
     1,
     0
    ],
    [
-    "stefano-modena",
+    "rene-arnoux",
     "mechanical",
     null,
-    1,
+    0,
+    0
+   ],
+   [
+    "nigel-mansell",
+    "mechanical",
+    null,
+    0,
     0
    ],
    [
     "jonathan-palmer",
     "mechanical",
     null,
-    1,
-    0
-   ],
-   [
-    "piercarlo-ghinzani",
-    "mechanical",
-    null,
-    2,
-    0
-   ],
-   [
-    "ayrton-senna",
-    "mechanical",
-    null,
     0,
     0
    ],
    [
-    "mauricio-gugelmin",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "eddie-cheever",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "andrea-de-cesaris",
+    "derek-warwick",
     "mechanical",
     null,
     0,

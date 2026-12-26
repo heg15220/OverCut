@@ -203,10 +203,12 @@ def construct(number):
     from pit.deck import Lane
     site.pit=Lane(site) if site.site["closed"] else None
     import trackside
+    from trackside import evidence
+    laser = evidence.apply(site)
     # The graded platform reaches the wall, so survey the corridor first.
     site.dress = trackside.prepare(site,survey["trees"])
     site.ground=Ground(site)
-    if number in (106,116):
+    if number in (106,116) or site.site.get("crossing"):
         import bridges
         bridges.carve(site)
     site.height=site.ground.height
@@ -222,7 +224,7 @@ def construct(number):
     for desc in inputs["transfers"]:
         instantiate(site,desc,prototypes,canopy)
     stats = dict(trees=len(survey["trees"]),vegetation=survey["treeCounts"],photo=survey["source"],
-                 photoStepM=survey["sampleM"],lakes=len(site.ground.ponds),laserTreeHeights=survey["laserTreeHeights"],
+                 laserWallM=round(laser),photoStepM=survey["sampleM"],lakes=len(site.ground.ponds),laserTreeHeights=survey["laserTreeHeights"],
                  sourceSamples=int(site.ground.raw.size),reliefVertices=len(site.ground.xz),
                  minimumClearanceM=round(site.ground.clearance,4),
                  minimumApronClearanceM=round(site.ground.apron_clearance,4))
@@ -338,7 +340,7 @@ def construct(number):
         if str(number) in load(HERE/"pit/infield.json"):
             from pit import infield
             meshes.extend(infield.build(site,collection("43 · Infield and pit stations"),stats))
-    if number in (106,116):
+    if number in (106,116) or site.site.get("crossing"):
         meshes.extend(bridges.build(site,collection("41 · Crossovers"),stats))
     stats["lidar"] = site.lidar.summary()
     stats["estimatedCanopyHeights"]=survey["estimatedCanopyHeights"]

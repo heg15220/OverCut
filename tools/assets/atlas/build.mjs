@@ -19,7 +19,7 @@ const write = (p, v) => fs.writeFileSync(out + p, JSON.stringify(v) + "\n");
 const sites = read(dir + "sites.json"),
   names = read(dir + "names.json");
 const starts = fs.existsSync(dir + "traces/starts.json") ? read(dir + "traces/starts.json") : {};
-const specials = ["traces/reviewed.json", "special.json", "ovals.json"].flatMap((file) =>
+const specials = ["traces/reviewed.json", "traces/courses.json", "special.json", "ovals.json"].flatMap((file) =>
   fs.existsSync(dir + file) ? read(dir + file) : [],
 );
 const f1 = read(root + "f1.geojson").features;
@@ -227,7 +227,8 @@ function select(site) {
       return sum + x * b - z * a;
     }, 0) > 0;
   const ccw =
-    ["oval", "trioval"].includes(site.kind) || [7, 13, 20, 26, 29, 40, 72, 75, 81, 95, 105, 154, 155, 159, 160].includes(id);
+    ["oval", "trioval"].includes(site.kind) || [7, 13, 20, 26, 29, 40, 72, 75, 81, 95, 105, 154, 155, 159, 160,
+        220, 221, 222, 225, 229, 231, 232, 233, 234, 241, 248, 251].includes(id);
   if (clockwise === ccw) path.reverse();
   path.push(path[0]);
   return alignStart(site, { ...best, path }, starts[id] || start);
@@ -257,13 +258,19 @@ for (const site of sites) {
   }
   site.halves = route.halves;
   site.covered = route.covered;
+  // Unsmoothed axis for the former layouts of the venue (periods/layouts).
+  if (process.env.ATLAS_ROUTES) {
+    fs.mkdirSync(process.env.ATLAS_ROUTES, { recursive: true });
+    fs.writeFileSync(process.env.ATLAS_ROUTES + "/" + id + ".json", JSON.stringify({ id, path: route.path, halves: route.halves, width: site.width }));
+    continue;
+  }
   const layout = await makeLayout(site, route);
   if (layout.halves) site.width = entry.width = layout.gridWidthM;
   layout.terrain.cover = cover(site, layout.terrain);
   layout.buildings = buildings(site, layout.points);
   if (route.error > 0.035) console.log(id, name, Math.round(route.measured), site.length);
   if (route.error > 0.035 || [101, 135].includes(id)) entry.estimated = [...entry.estimated, "variant"];
-  if ([61, 146, 149, 150].includes(id)) entry.estimated = [...entry.estimated, "era"];
+  if ([61, 146, 149, 150].includes(id) && !entry.estimated.includes("era")) entry.estimated = [...entry.estimated, "era"];
   const source = route.geometrySource;
   totals[source] = (totals[source] || 0) + 1;
   Object.assign(entry, {
@@ -282,6 +289,7 @@ for (const site of sites) {
   layouts.push(layout);
 }
 if (missing.length || (!selection.length && catalog.length !== names.length)) throw Error("Incomplete atlas: " + missing.join(", "));
+if (process.env.ATLAS_ROUTES) process.exit(0);
 for (const layout of layouts) write("atlas/" + layout.id + ".json", layout);
 if (selection.length) {
   // Merge staged reviews without touching the live catalogue.

@@ -10,6 +10,7 @@ import {regional} from "./local.mjs";
 export {projection};
 
 const dir = new URL("../../.cache/atlas-elevation/",import.meta.url);
+const relief = JSON.parse(fs.readFileSync(new URL("./relief.json",import.meta.url)));
 const metres = (a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 
 function tiff(site) {
@@ -103,10 +104,73 @@ function bounds(points) {
   return {x:Math.floor((left+right-size)/2),z:Math.floor((top+bottom-size)/2),n:241,step:size/240};
 }
 
-function reconstruct(site,points,bbox,{source,spacingM,sample,estimated,roadOnly}) {
+// Satellite surface models raise the ground under stands and hotels. A
+// morphological opening removes features narrower than twice the radius
+// and keeps slopes. Same result for the road, the terrain and the master.
+const opened = new WeakMap();
+function ground(site,bbox,sample) {
+  const radius = relief[site.id]?.openM;
+  if(!radius) return sample;
+  if(opened.has(sample)) return opened.get(sample);
+  const step=6, pad=radius+30, extent=(bbox.n-1)*bbox.step+2*pad, n=1+Math.ceil(extent/step);
+  const x0=bbox.x-pad, z0=bbox.z-pad, inside=(v,a)=>Math.max(a,Math.min(v,a+extent-2*pad));
+  let grid=Float64Array.from({length:n*n},(_,i)=>sample([inside(x0+(i%n)*step,bbox.x),inside(z0+Math.floor(i/n)*step,bbox.z)]));
+  if(!grid.every(Number.isFinite)) return sample;
+  const pass=(a,r,pick)=>{
+    for(const [u,v] of [[1,n],[n,1]]) {
+      const b=new Float64Array(a.length);
+      for(let q=0;q<n;q++)for(let p=0;p<n;p++) {
+        let m=a[p*u+q*v];
+        for(let k=Math.max(0,p-r);k<=Math.min(n-1,p+r);k++) m=pick(m,a[k*u+q*v]);
+        b[p*u+q*v]=m;
+      }
+      a=b;
+    }
+    return a;
+  };
+  const mean=(a,r)=>{
+    for(const [u,v] of [[1,n],[n,1]]) {
+      const b=new Float64Array(a.length);
+      for(let q=0;q<n;q++)for(let p=0;p<n;p++) {
+        let s=0,w=0;
+        for(let k=Math.max(0,p-r);k<=Math.min(n-1,p+r);k++) {s+=a[k*u+q*v];w++;}
+        b[p*u+q*v]=s/w;
+      }
+      a=b;
+    }
+    return a;
+  };
+  const r=Math.round(radius/step);
+  grid=mean(pass(pass(grid,r,Math.min),r,Math.max),4);
+  const f=([x,z])=>{
+    const p=Math.max(0,Math.min(n-1.001,(x-x0)/step)), q=Math.max(0,Math.min(n-1.001,(z-z0)/step));
+    const i=Math.floor(p), j=Math.floor(q), a=p-i, b=q-j, k=i+j*n;
+    return (grid[k]*(1-a)+grid[k+1]*a)*(1-b)+(grid[k+n]*(1-a)+grid[k+n+1]*a)*b;
+  };
+  opened.set(sample,f);
+  return f;
+}
+
+// Mean of the lower and upper envelopes at the reviewed maximum grade.
+// Underpasses, new embankments and roofs do not belong to the old road.
+export function limitGrade(site,alt,spacing) {
+  const grade=relief[site.id]?.grade;
+  if(!grade) return alt;
+  const n=alt.length, low=[...alt], high=[...alt], d=grade*spacing;
+  for(let k=0;k<2*n;k++) {
+    const i=k%n, a=(i+n-1)%n, r=n-1-i, b=(r+1)%n;
+    low[i]=Math.min(low[i],low[a]+d); high[i]=Math.max(high[i],high[a]-d);
+    low[r]=Math.min(low[r],low[b]+d); high[r]=Math.max(high[r],high[b]-d);
+  }
+  return low.map((v,i)=>(v+high[i])/2);
+}
+
+function reconstruct(site,points,bbox,{source,spacingM,sample:raw,estimated,roadOnly}) {
+  const sample=ground(site,bbox,raw);
   const alt=points.map(sample);
   if(!alt.every(Number.isFinite)) return null;
-  const heightBase=Math.round(alt[0]);
+  // Former layouts keep the datum of the surveys of their venue.
+  const heightBase=site.datum ?? Math.round(alt[0]);
   const {n,step,x,z}=bbox, heights=[];
   for(let row=0;row<n;row++) {
     for(let col=0;col<n;col++) {
@@ -130,9 +194,10 @@ export async function detailGrid(site) {
   const extent=(n-1)*step;
   const direct=regional(site) || tiff(site);
   const zoom=Math.round(Math.log2(40075016.686*Math.cos(site.lat*Math.PI/180)/(512*site.gridSpacingM)));
-  const sample=site.elevationSource===direct?.source ? direct.sample :
+  const raw=site.elevationSource===direct?.source ? direct.sample :
     site.elevationSource==="Mapterhorn" ? await mosaic(site,site.terrain,zoom) : null;
-  if(!sample)throw Error("Missing primary DEM for Blender "+site.id);
+  if(!raw)throw Error("Missing primary DEM for Blender "+site.id);
+  const sample=ground(site,site.terrain,raw);
   const side=Math.max(257,Math.min(1537,1+128*Math.ceil(extent/(site.gridSpacingM*128))));
   const spacing=extent/(side-1);
   const heights=new Float32Array(side*side);
@@ -147,7 +212,9 @@ export async function detailGrid(site) {
 export async function elevations(site,points) {
   // TC2000 changed branches at pit entry. Keep the existing 1360 m
   // survey window registered to its water, canopy and district rasters.
-  const bbox=site.id===73 ? {x:-640,z:-553,n:241,step:1360/240} : bounds(points);
+  const own=site.window; // A former layout keeps the survey window of its venue
+  const bbox=own ? {x:own[0],z:own[1],n:241,step:own[2]/240} :
+    site.id===73 ? {x:-640,z:-553,n:241,step:1360/240} : bounds(points);
   const direct=regional(site) || tiff(site);
   if(direct) {
     const result=reconstruct(site,points,bbox,direct);

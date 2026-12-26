@@ -65,12 +65,12 @@ describe("RF-CAR-02 · world from the season pack", () => {
     expect(() => validateCareer(JSON.parse(JSON.stringify(career)))).not.toThrow();
   });
 
-  it("RF-3D-03 · Baku 2017 uses the Atlas road and pit without changing the historical Singapore layout", () => {
+  it("RF-3D-03 · Baku 2017 uses the Atlas road and pit and Singapore keeps its 2015–2022 layout", () => {
     const { world } = createCareer(context, { year: 2017, teamId: "mercedes", seed: "baku" });
     expect(world.races[7]).toMatchObject({ layoutId: "baku-1", atlasId: 154, lengthKm: packs[2017].calendar[7].lengthKm });
     expect(world.races[7].atlasPit.revision).toBe(world.races[7].atlasRevision);
     expect(world.races[13].layoutId).toBe("marina-bay-3");
-    expect(world.races[13].atlasId).toBeUndefined();
+    expect(world.races[13]).toMatchObject({ atlasId: 187, lengthKm: packs[2017].calendar[13].lengthKm });
   });
 
   it.each([2008, 2009, 2010, 2011, 2012])("RF-3D-03 · Valencia %i keeps the European GP distance and loads the port", year => {

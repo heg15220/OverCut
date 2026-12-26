@@ -89,6 +89,12 @@ class Dressing:
                     return Frame(q, height(q), side) if len(q) > 1 else None
                 family = lambda i: ("foam" if outer[i] > .42 and deep[i] > sheet["foamFromM"] else "plain")
                 back = sheet["barrier"]
+                if back == "bales":
+                    for name, sel in self._segments(side, order, lambda i: "bales" if outer[i] > .3 else "open"):
+                        f2 = frame(sel, -.12) if name == "bales" else None
+                        if f2 is not None and f2.length > 5:
+                            kit.bales(f2)
+                    continue
                 fr = frame(order, .28)
                 if fr is None:
                     continue

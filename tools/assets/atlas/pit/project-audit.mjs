@@ -1,8 +1,8 @@
 /** RF-SIM-12, RF-3D-03, RNF-05/06/07, SRS §7.2. Test data only. */
 import "../../engine_loader.mjs";
-import { mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { basename, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { registerHooks } from "node:module";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
@@ -24,11 +24,15 @@ mkdirSync(out, { recursive: true });
 
 const base = new URL("data/", manager);
 const fromStage = (name) => join(stage, "data", name);
+// A former layout is checked in a tree that links to this project, and
+// Node resolves links before it gets here.
+const roots = [base.href, pathToFileURL(realpathSync(fileURLToPath(base))).href + "/"];
 if (staging) {
   registerHooks({
     load(url, context, next) {
-      if (url.startsWith(base.href)) {
-        const name = url.slice(base.href.length);
+      const root = roots.find((r) => url.startsWith(r));
+      if (root) {
+        const name = url.slice(root.length);
         if (
           ["atlasCatalog.json", "atlasPitLanes.json", "atlasModels.json"].includes(name) ||
           /^atlas\/\d+\.json$/.test(name)

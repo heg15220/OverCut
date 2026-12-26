@@ -1,10 +1,10 @@
-# Atlas de OverCut · Corte del 24 de diciembre de 2026
+# Atlas de OverCut · Corte del 26 de diciembre de 2026
 
 Reconstrucción georreferenciada en curso. Los datos públicos combinan vuelos, ortofotos, modelos digitales, cartografía y reconstrucciones documentales. No todas las zonas cuentan con observaciones LiDAR. Las superficies, los colores y las dimensiones sin medida directa son estimaciones. Algunas imágenes de entorno y construcciones pertenecen a campañas distintas de la fecha de competición.
 
 ## Para jugar
 
-Usa el código de la etiqueta `atlas-20261224-permanent` del repositorio OverCut. Descarga de la [release privada](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261224-permanent) los ocho ZIP `OverCut-Atlas-Web-*.zip`. Cada paquete es independiente y los números indican el intervalo de identificadores. Si solo necesitas una sede puedes descargar su intervalo. Verifica las descargas con `SHA256SUMS.txt`.
+Usa el código de la etiqueta `atlas-20261226-history` del repositorio OverCut. Descarga de la [release privada](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261226-history) los 16 ZIP `OverCut-Atlas-Web-*.zip`. Cada paquete es independiente y los números indican el intervalo de identificadores. Los intervalos 164–217 y 255–283 son versiones históricas de otras sedes. Si solo necesitas una sede puedes descargar su intervalo. Verifica las descargas con `SHA256SUMS.txt`.
 
 Descomprime los ZIP Web en `overcut/frontend/public/`. Los modelos deben quedar en `overcut/frontend/public/manager-assets/circuits/atlas/`. Mantén también las licencias de la carpeta `Atlas`. El repositorio incluye `atlas-credits.txt`, el catálogo, las trayectorias y el manifiesto con las huellas SHA-256. Los decodificadores Basis usados por todo el Manager deben permanecer en `manager-assets/basis/`.
 
@@ -18,7 +18,7 @@ foreach ($file in 'basis_transcoder.js','basis_transcoder.wasm') {
 }
 ```
 
-Los identificadores 56 y 148 corresponden a pistas ficticias. Mount Washington, 55, es una subida abierta. El visor admite los 160 recorridos geográficos y el calendario personalizado admite 159 recorridos cerrados.
+Los identificadores 56 y 148 corresponden a pistas ficticias. Mount Washington, 55, es una subida abierta. El visor admite 278 modelos (198 sedes y 80 trazados históricos) y el calendario personalizado admite 277 recorridos cerrados.
 
 ## Qué representa el modelo
 
@@ -28,13 +28,13 @@ Consulta en `atlasModels.json` el campo `survey` de cada sede. `image` y `sample
 
 La capa de agua conserva islas y orillas. `water` cuenta las superficies resueltas y `district` los volúmenes del entorno exterior. `statistics.district` en la auditoría distingue alturas cartográficas, estimaciones y alturas obtenidas de superficies observadas. Las fachadas y sus acabados son interpretaciones.
 
-Cada uno de los 159 trazados cerrados tiene una calle de boxes vinculada a la revisión del eje. En `survey.pit.kind`, `survey` indica una vía registrada con cartografía, una ortofoto o un plano del evento (133 casos). `apron` indica una solución provisional para la simulación (26 casos). Usa el archivo `atlasPitLanes.json` de la misma versión. Los paquetes Geo contienen los puntos y cotas de trabajo, las capas urbanas e hidrográficas y los datos del registro de boxes.
+Cada uno de los 277 trazados cerrados tiene una calle de boxes vinculada a la revisión del eje. En `survey.pit.kind`, `survey` indica una vía registrada con cartografía, una ortofoto o un plano del evento (221 casos). `apron` indica una solución provisional para la simulación (56 casos). Usa el archivo `atlasPitLanes.json` de la misma versión. Los paquetes Geo contienen los puntos y cotas de trabajo, las capas urbanas e hidrográficas y los datos del registro de boxes.
 
 ## Para editar o reanudar
 
 - **Blender** contiene los proyectos `.blend` con las imágenes empaquetadas, las cámaras y los objetos editables. Se han verificado en Blender 5.2.
 - **GLB-PNG** contiene los GLB sin compresión Meshopt ni texturas KTX2. Sirven para importar en herramientas de modelado.
-- **Geo** contiene las entradas georreferenciadas procesadas, las máscaras, las cotas y las secciones de cada modelo. Descomprime estos ZIP en la raíz de la copia de trabajo. Los archivos de caché van bajo `tools/assets/.cache`. Descarga todos los intervalos para recompilar las 160 entradas. Conserva una copia aparte si tienes mediciones locales más recientes.
+- **Geo** contiene las entradas georreferenciadas procesadas, las máscaras, las cotas y las secciones de cada modelo. Descomprime estos ZIP en la raíz de la copia de trabajo. Los archivos de caché van bajo `tools/assets/.cache`. Descarga todos los intervalos para recompilar las 198 sedes. Los trazados históricos no llevan paquete Geo. Se regeneran desde el de su sede con `periods/layouts/mirror.py`. Conserva una copia aparte si tienes mediciones locales más recientes.
 - Cada paquete contiene su índice, comprobaciones, créditos y sumas en `Atlas/<tipo>-<intervalo>/`. El informe global es `Atlas-audit.json`. Las verificaciones de eje y malla comprueban la exportación, sin certificar la exactitud absoluta de la cartografía.
 
 Las imágenes modificadas de Interlagos conservan CC BY-SA 4.0. El paquete Geo 076–100 incluye su textura y su original recortado, los datos fuente de altura PMSP, las capas derivadas y sus avisos independientes. El código de reconstrucción está en `tools/assets/atlas`. La base geográfica derivada se comparte con ODbL 1.0. Consulta `atlas-credits.txt` y los créditos del paquete para las fuentes de cada sede.

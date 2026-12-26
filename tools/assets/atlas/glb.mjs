@@ -275,12 +275,13 @@ async function make(site, aerialRdo) {
       ".glb";
     const master = await io.writeBinary(doc);
     writeFileSync(join(stage, "masters", filename), master);
-    // Las Vegas and Valencia have dense skylines. Limit only the web
+    // Las Vegas, Valencia and Porto have dense skylines. Limit only the web
     // scenery's mantissa to a 1/256 m grid (under 2 mm per axis). Shared
     // corners snap to identical values. Never touch the road or pit deck.
-    if (site.id === 160 || site.id === 163 || permanent[site.id]) {
+    if (site.id === 160 || site.id === 163 || site.id === 248 || permanent[site.id]) {
       for (const mesh of doc.getRoot().listMeshes()) {
-        if (!/^atlas-(city-|relief-|street-|fence-|wall-|infrastructure-|masonry|towers|glazed|district|roofline|windows|frames|grandstands|stand-|sidewalk|access|hills)/.test(mesh.getName())) continue;
+        const dense = site.id === 248 && /^atlas-(concrete|steel)/.test(mesh.getName());
+        if (!dense && !/^atlas-(city-|relief-|street-|fence-|wall-|infrastructure-|masonry|towers|glazed|district|roofline|windows|frames|grandstands|stand-|sidewalk|access|hills)/.test(mesh.getName())) continue;
         const prim = mesh.listPrimitives()[0];
         const xyz = prim.getAttribute("POSITION").getArray();
         for (let i = 0; i < xyz.length; i++) xyz[i] = Math.round(xyz[i] * 256) / 256;
