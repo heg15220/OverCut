@@ -17,10 +17,22 @@
       "hard": { "offset": 0, "wear": 0.032, "life": 40 }
     },
     "eraScale": [
-      { "from": 1950, "to": 2006, "offset": 0.7, "wear": 0.75, "life": 1.35 },
+      { "from": 1950, "to": 2004, "offset": 0.7, "wear": 0.75, "life": 1.35 },
+      { "from": 2005, "to": 2005, "offset": 0.7, "wear": 0.75, "life": 2.3 },
+      { "from": 2006, "to": 2006, "offset": 0.7, "wear": 0.75, "life": 1.35 },
       { "from": 2007, "to": 2026, "offset": 1, "wear": 1, "life": 1 }
     ],
-    "cliffPerLap": 0.28,
+    "worn": {
+      "$comment": "RF-SIM-03 / RF-SIM-09 (petición del usuario del 26/12/2026), diseño propio, NV. Con la vida que queda por debajo de fromLeft (0,2 = 20 %), cada punto que baja cuesta más que el anterior: paceSec × x² s por vuelta, con x = (fromLeft − vida que queda) / fromLeft (x = 1 con la vida a cero; sigue creciendo después). Además el neumático puede reventar: probabilidad por vuelta = blowoutChance × x^blowoutPower × el desgaste del ritmo de carrera (modes.wear), hasta blowoutMax. limpLoss: parte de una vuelta que se pierde volviendo a boxes. Sustituye al antiguo cliffPerLap (0,28 s por vuelta pasada la vida). La estrategia cobra la misma curva, y la IA cambia el juego sin plan desde changeAt de su vida si quedan más de changeLapsLeft vueltas. En 2005 (un juego para toda la carrera) la vida es mayor: eraScale.",
+      "fromLeft": 0.2,
+      "paceSec": 1.6,
+      "blowoutChance": 0.0025,
+      "blowoutPower": 6,
+      "blowoutMax": 0.35,
+      "limpLoss": [0.25, 0.6],
+      "changeAt": 0.95,
+      "changeLapsLeft": 5
+    },
     "wetLifeLaps": 45,
     "thermal": {
       "$comment": "RF-SIM-03: desde SIM-6 el calor del neumático va en °C (engine/tyres/thermal.js, data/balance/race-tyres.json: dos nodos, mantas por era, ventana por compuesto, coste en tiempo y desgaste). Aquí quedan: (1) la escala 0..1 heredada que leen las vistas antiguas (LiveRace TEMP_LABEL): car.tyreTemp = coldBelow + (gripC − inicio de ventana) / anchura × (overheatAbove − coldBelow), acotada a [min, max]; solo lectura, nada de la carrera la usa; (2) el resto del desgaste: × (1 + calor + aire sucio × dirtyWear + ala negativa × negativeWingWear) × (1 + (pista − trackRefC) × trackWearPerC), con SC × scWear (race.js lapBudget).",
@@ -49,6 +61,7 @@
       "standard": { "time": 0, "burn": 1 },
       "rich": { "time": -0.18, "burn": 1.07 }
     },
+    "refuelWarnLaps": 3,
     "modeBurn": {
       "$comment": "RF-SIM-04 (rnf07-race, SIM-1): consumo relativo de los ritmos que no lo fijan en modes[].burn (race.js endLapWear); el resto consume 1.",
       "save": 0.97,
@@ -174,16 +187,58 @@
     "extraPerZone": 0.1
   },
   "raceControl": {
-    "$comment": "RF-SIM-10. deployChance: probabilidad de SC/VSC tras un accidente; los primeros años del SC lo usaban poco. yellow: un trompo o un accidente sin SC pone amarillas en esa curva y baja la probabilidad de adelantar esa vuelta (new). redFlag: accidente grave o lluvia torrencial (new). RF-HIS-00: ningún accidente es mortal; un accidente grave solo retira el coche.",
+    "$comment": "RF-SIM-10. deployChance: uso del SC en la era, relativo a response.eraReference; los primeros años lo usaban poco. yellow: un trompo o un accidente sin SC pone amarillas en esa curva y baja la probabilidad de adelantar esa vuelta (new). redFlag: accidente grave o lluvia torrencial (new). RF-HIS-00: ningún accidente es mortal; un accidente grave solo retira el coche.",
     "safetyCar": [
       { "from": 1993, "to": 1999, "deployChance": 0.3 },
       { "from": 2000, "to": 2026, "deployChance": 0.45 }
     ],
-    "vscShare": 0.38,
-    "vscOnFailure": 0.1,
+    "response": {
+      "$comment": "RF-SIM-10 (engine/raceControl.js, 2026-12-26). La respuesta a un coche parado sale de lo ocurrido: choque (crash) o avería (stopped); dónde queda (road: en el asfalto o a menos de roadEdgeM del borde; off: en la escapatoria); fuerza del golpe (heavySeverity, la severidad 0-1 de los impactos) y coches implicados. chance: probabilidad de SC y VSC en la era moderna, × deployChance de la era / eraReference; la del SC, también × el factor del circuito (scRate). Antes de 2015, vscToScBefore de lo que hoy cubre el VSC sacaba el SC. red: redFlag.crashChance, × heavyFactor en un golpe fuerte, + perCar por coche de más. quickOnRoad: parte que queda en el asfalto o a su borde, para el modo rápido (medida en el modo por pasos: 106 carreras de 2024). El modo por pasos responde cuando el coche se ha parado, entre minSec y maxSec, y junta los que paran a menos de togetherM en togetherSec. Con una neutralización en marcha, un VSC pasa a SC y la limpieza se alarga. Total ajustado a OpenF1 2023-2025 (70 carreras, curated/circuit-sc-rates.json): 0,66 SC, 0,46 VSC y 0,16 rojas por carrera, y SC en el 47 % de las carreras.",
+      "status": "derived",
+      "roadEdgeM": 4,
+      "heavySeverity": 0.7,
+      "eraReference": 0.45,
+      "chance": {
+        "crash": { "road": { "sc": 0.72, "vsc": 0.16 }, "off": { "sc": 0.38, "vsc": 0.3 } },
+        "stopped": { "road": { "sc": 0.3, "vsc": 0.4 }, "off": { "sc": 0.06, "vsc": 0.17 } }
+      },
+      "eras": {
+        "$comment": "Factores por época del SC y de la bandera roja, ajustados a las veces que salieron por carrera: SC 0,11 (1993-96), 0,34 (1997-2002), 0,55 (2003-05), 0,70 (2006-08), 0,73 (2009-14), 0,75 (2015-21) y 0,66 (OpenF1 2023-25); rojas 0,14 (años 80), 0,12 (1993-96), 0,09 (1997-2002), 0,02 (2003-08), 0,08 (2009-14), 0,11 (2015-21) y 0,16 (2023-25). Fuente de los años anteriores a 2023: TracingInsights RaceData, safety_cars.csv y red_flags.csv.",
+        "rows": [
+          { "from": 1950, "to": 1992, "sc": 1, "red": 0.5 },
+          { "from": 1993, "to": 1996, "sc": 0.04, "red": 0.8 },
+          { "from": 1997, "to": 2002, "sc": 0.25, "red": 0.5 },
+          { "from": 2003, "to": 2005, "sc": 0.34, "red": 0.2 },
+          { "from": 2006, "to": 2008, "sc": 0.55, "red": 0.2 },
+          { "from": 2009, "to": 2014, "sc": 0.45, "red": 0.45 },
+          { "from": 2015, "to": 2021, "sc": 1.05, "red": 0.65 },
+          { "from": 2022, "to": 2100, "sc": 1, "red": 1.8 }
+        ]
+      },
+      "scPerCar": 0.1,
+      "scMax": 0.95,
+      "vscToScBefore": 0.35,
+      "red": { "heavyFactor": 2.5, "perCar": 0.05, "max": 0.9 },
+      "quickOnRoad": { "accident": 0.41, "collision": 0.65, "mechanical": 0 },
+      "minSec": 3,
+      "maxSec": 15,
+      "togetherSec": 12,
+      "togetherM": 200,
+      "stillMps": 0.5
+    },
+    "temper": {
+      "$comment": "RF-SIM-09. El carácter de cada carrera: factor de media 1 sorteado una vez en su propio flujo, porque los abandonos por incidente varían entre carreras reales más que el azar (f1db 1976-2026, 893 carreras: coeficiente de variación 0,54 en seco y 0,44 en mojado, ya descontado Poisson; wet_incidents_from_f1db.py). Multiplica accidentes y toques, y su raíz los errores. swingGain: × (1 + ganancia × cambio de humedad en swingLaps vueltas), pista que se moja o se seca. restartGain: toques en las restartLaps vueltas tras una reanudación. Las dos últimas, NV.",
+      "status": "derived",
+      "cv": 0.45,
+      "range": [0.3, 3],
+      "swingLaps": 3,
+      "swingGain": 1,
+      "restartLaps": 2,
+      "restartGain": 1.3
+    },
     "yellow": { "passFactor": 0.7, "mistakeKinds": ["spin", "wide"] },
     "redFlag": {
-      "crashChance": 0.02,
+      "crashChance": 0.06,
       "rainWetness": 0.86,
       "rainChance": 0.2,
       "maxPerRace": 1,

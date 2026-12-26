@@ -21,6 +21,7 @@ import {
   pushEvent as quickPushEvent, radioFor as quickRadioFor, restoreKers, retire as quickRetire, rivalCalls as quickRivalCalls, rollMistake, startTerm, stateRules,
   wetnessOn,
 } from "../race";
+import { raceRiskOf } from "../raceControl";
 
 // Lapped drivers share the leader's physical track at this instant.
 export const wetnessAt = (state, lap) => state._sim?.field?.wetness ?? wetnessOn(state, lap);
@@ -62,7 +63,7 @@ export const planLap = (state, car, lap, stream, { gridIndex = 0, scrumShare = 1
   }
   let time = plan.expected + stream.normal(0, plan.volatility);
   if (lap === 1) time += startTerm(car, gridIndex, stream, scrumShare);
-  car.mistakeKind = rollMistake(car, plan, stream);
+  car.mistakeKind = rollMistake(car, { ...plan, risk: raceRiskOf(state, lap).mistake }, stream);
   endLapWear(state, car, plan, { wetness, sc, rules });
   return time;
 };
@@ -83,11 +84,11 @@ export const rollFailure = (state, car, lap, stream) => {
 
 /**
  * Retire a car where it is (race.js retire): its lap, where on the lap and at which
- * corner are the step sim's; race control (red flag, SC/VSC, yellows) answers exactly
- * as in the quick mode, counting race laps on the leader's.
+ * corner are the step sim's; race control answers with the quick mode's rules (race.js
+ * answerIncident) once the car has come to rest (stepRace.js answerRest).
  */
 export const retire = (state, car, lap, reason, corner, stream, share) =>
-  quickRetire(state, car, reason, { lap, raceLap: state._sim ? state._sim.leaderLap : lap, stream, corner: corner ?? null, share });
+  quickRetire(state, car, reason, { lap, raceLap: state._sim ? state._sim.leaderLap : lap, stream, corner: corner ?? null, share, defer: true });
 
 /** race.js pitDecision at pit entry on lap `lap`, with the step sim's running order (by distance covered). */
 export const pitDecision = (state, car, lap, order, stream) => quickPitDecision(state, car, wetnessAt(state, lap), stream, { lap, order });

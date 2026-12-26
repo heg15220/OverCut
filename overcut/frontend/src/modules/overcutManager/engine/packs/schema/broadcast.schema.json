@@ -11,7 +11,7 @@
     "secOrNull": {"oneOf": [{"type": "null"}, {"type": "number", "minimum": 0, "maximum": 600}]},
     "view": {"enum": ["map", "tv", "camera"]},
     "cameraId": {"type": "string", "pattern": "^[a-zA-Z]+$"},
-    "scPhase": {"enum": ["DEPLOYED", "PICKUP", "TRAIN", "UNLAPPING", "IN_THIS_LAP", "RESTART"]},
+    "scPhase": {"enum": ["START_BEHIND_SC", "DEPLOYED", "PICKUP", "TRAIN", "UNLAPPING", "IN_THIS_LAP", "RESTART"]},
     "hexColor": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
     "shot": {
       "type": "object",

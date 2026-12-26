@@ -208,6 +208,7 @@
           }
         },
         "confirmMetres": {"$ref": "#/definitions/nonNegative"},
+        "wetGain": {"$ref": "#/definitions/nonNegative"},
         "stepRiskScale": {"$ref": "#/definitions/positive"},
         "stepRiskNote": {"type": "string"},
         "confirmMetresNote": {"type": "string"},
@@ -226,7 +227,7 @@
       "properties": {
         "$comment": {"type": "string"},
         "status": {"$ref": "#/definitions/status"},
-        "brakeBelowKmh": {"$ref": "#/definitions/positive"},
+        "maxChance": {"$ref": "#/definitions/share"}, "brakeBelowKmh": {"$ref": "#/definitions/positive"},
         "metres": {"$ref": "#/definitions/range"},
         "tau": {"$ref": "#/definitions/positive"},
         "chain": {"$ref": "#/definitions/share"},
@@ -263,7 +264,7 @@
             "properties": {
               "from": {"type": "integer"}, "to": {"type": "integer"},
               "mechanical": {"$ref": "#/definitions/positive"}, "accident": {"$ref": "#/definitions/positive"}, "collision": {"$ref": "#/definitions/positive"},
-              "stepCollision": {"$ref": "#/definitions/positive"}, "turnOne": {"$ref": "#/definitions/share"}, "chain": {"$ref": "#/definitions/share"}
+              "stepCollision": {"$ref": "#/definitions/positive"}, "stepTurnOne": {"$ref": "#/definitions/positive"}, "turnOne": {"$ref": "#/definitions/share"}, "chain": {"$ref": "#/definitions/share"}
             }
           }
         }

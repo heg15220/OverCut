@@ -65,14 +65,15 @@
 import balanceData from "../../data/balance/race-sim.json";
 import { clamp, createStream } from "../../../overcutTrayectoria/engine/rng";
 import {
-  applyContact, applyPitStop, budgetBeforeService, cancelPit as quickCancelPit, createRace, decideInvestigations, investigate, pitStopTime, delayStop as quickDelayStop, skipStop as quickSkipStop, duePitPenalty, energyStep, jumpStartChecks, markPenaltyServed, mixEffect, modeEffect, pitLaneLoss,
+  answerIncident, applyContact, applyPitStop, budgetBeforeService, cancelPit as quickCancelPit, createRace, decideInvestigations, investigate, pitStopTime, delayStop as quickDelayStop, skipStop as quickSkipStop, duePitPenalty, energyStep, jumpStartChecks, markPenaltyServed, mixEffect, modeEffect, pitLaneLoss,
   rainRedFlagCheck, redFlagRestart, redFlagTyres, requestPit as quickRequestPit, restartProcedureOf, setErs as quickSetErs, setMix as quickSetMix, setAuto as quickSetAuto, setBoost as quickSetBoost, boostOfCar,
   setMode as quickSetMode, setTeamOrder as quickSetTeamOrder, showRedFlag, spotOn, stateRules, waveYellow,
-  activeDebris, applyDebrisPuncture, collisionInvestigation, debrisPass, judgeTrackLimits, rollFloorDamage, rollTrackLimits, setTactics as quickSetTactics, tacticTime,
+  activeDebris, applyDebrisPuncture, collisionInvestigation, debrisPass, wornPass, judgeTrackLimits, rollFloorDamage, rollTrackLimits, setTactics as quickSetTactics, tacticTime,
   cleanAirOf, launchLapOf, tyreLifeUsed,
 } from "../race";
+import { isCrash, placeFrom } from "../raceControl";
 import { byYear, raceBalance } from "../rules";
-import { calibrationFor, damageOf, RELIABILITY } from "../incidents";
+import { calibrationFor, damageOf, RELIABILITY, turnOnePlan } from "../incidents";
 import { circuitFor } from "../venue";
 import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, confirmContact, contactClaim, contactConfirmed, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, insideOverlapStep, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
 import { forgetLane, LANE, alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, naturalSetup, smoothSetup, stepLateral } from "./lateral";
@@ -93,10 +94,10 @@ import { aeroSetup, wingsOf } from "./aero";
 import { anyFeatureOn, circuitClassOf, defenceStep, diveStep, featureOn, latRingPush, tacticsBlockOf, tacticsSetup, towPullOutStep } from "./tactics";
 import { cornerRatioOf, downforceCutOf, dragCutOf, towStep, wakePhysicsSetup } from "./wakePhysics";
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
-import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
+import { SC_BALANCE, neutralAfter, gridDue, neutralEnding, releaseToGrid, neutralLeader, neutralLine, neutralStep, pitClosedFor, redRateCap, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
 import { RACE_DAMAGE, anyDamage, extraLossOf, floorStateOf, freshParts, touchWheelOf, wallDamage, wallHitOf, wingStateOf } from "./raceDamage";
-import { CAUSE, carImpact, contactSpins, contactVictim, cosmeticStep, crashOn, crashSetup, crashStep, crashView, failurePhase, kickOf, lineAt as crashLineAt, lossStep, rejoinCar, startRetired, startSpin, startWide } from "./crash";
+import { CAUSE, OBSTACLE_MOTIONS, carImpact, contactSpins, contactVictim, cosmeticStep, crashOn, crashSetup, crashStep, crashView, failurePhase, kickOf, lineAt as crashLineAt, lossStep, rejoinCar, startRetired, startSpin, startWide } from "./crash";
 import { hazardBlocks, hazardReach, hazardStep } from "./hazards";
 
 export const SIM_BALANCE = balanceData;
@@ -255,6 +256,8 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     yellows: [],
     // SIM-4: the first event a yellow sync has not looked at yet (the race.js `yellow` events it completes).
     yellowScan: 0,
+    // RF-SIM-10: the cars just retired on the road, waiting for race control's answer (answerRest).
+    rests: [],
     red: null,
     tau: new Float64Array(n),
     laps: new Int32Array(n),
@@ -314,6 +317,9 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     limitsTau: new Float64Array(n).fill(-1),
     limitsCorner: new Int32Array(n).fill(-1),
     debrisTau: new Float64Array(n).fill(-1),
+    debrisWorn: new Uint8Array(n),
+    // RF-SIM-04: the kg of this lap's fuel left in the tank of a car that runs dry on it (-1: it has enough).
+    dryKg: new Float64Array(n).fill(-1),
     debrisCorner: new Int32Array(n).fill(-1),
     debrisLimp: new Float64Array(n),
     lapFlags: new Uint8Array(n),
@@ -961,6 +967,14 @@ const start = (state) => {
   sim.started = true;
   // SIM-3 (RNF-05): what the PRE_START did to the drive state is dropped, so the race is the one without it.
   if (sim.pre) sim.drive = createDrive(sim.n);
+  // The quick mode's plan pairs cars by their arrival time; on the road most of those pairs are not alongside and their
+  // touch never happens (contactConfirmed), so the same plan names more candidates (race-reliability.json turnOne.step).
+  if (state.turnOne) {
+    state.turnOne = turnOnePlan({
+      cars: state.cars, circuit: sim.side.track, year: sim.rules.year ?? state.year, wetness: state.weather.wetness[0], grid: sim.balance.grid,
+      stream: createStream(`${state.seed}::start`), candidates: calibrationFor(sim.rules.year ?? state.year).stepTurnOne, temper: state.temper,
+    });
+  }
   beginLeaderLap(state, 1);
   // SIM-3 / F1M24-GAMEPLAY §1.7: the lights go out (race time 0; `t` on the procedure's clock).
   pushEvent(state, 1, { type: "lightsOut", t: sim.pre ? Math.round(sim.pre.tOut * 1000) / 1000 : 0 });
@@ -1147,9 +1161,13 @@ const beginLap = (state, i, lap, t) => {
     sim.mistakeTau[i] = apexTauOf(sim, corner, stream);
   }
   sim.failTau[i] = -1;
+  sim.dryKg[i] = -1;
   // A predicted retirement need not occur. Keep the independent failure check.
   const failure = rollFailure(state, car, lap, sim.streams.incidents);
-  if (failure) {
+  if (failure && failure.reason === "fuel") {
+    // RF-SIM-04: it stops where the tank empties, by the fuel it really burns on the road (dryStep).
+    sim.dryKg[i] = Math.max(0, fuelBefore) * sim.kgPerLap;
+  } else if (failure) {
     const inc = sim.streams.incidents;
     let at;
     let corner = null;
@@ -1190,8 +1208,9 @@ const lapExtras = (state, i, lap) => {
   }
   rollFloorDamage(state, car, { lap, kind: car.pendingMistake ? car.mistakeKind : null, rules: sim.rules, sc, stream: sim.streams.damage });
   sim.debrisTau[i] = -1;
-  const debris = debrisPass(state, car, { raceLap: sim.leaderLap, stream: sim.streams.damage });
+  const debris = debrisPass(state, car, { raceLap: sim.leaderLap, stream: sim.streams.damage }) || wornPass(state, car, { rules: sim.rules, lap });
   if (debris) {
+    sim.debrisWorn[i] = debris.worn ? 1 : 0;
     sim.debrisCorner[i] = debris.corner ?? -1;
     sim.debrisLimp[i] = debris.limp;
     sim.debrisTau[i] = apexTauOf(sim, debris.corner ?? null, sim.streams.damage);
@@ -1292,8 +1311,7 @@ const endLap = (state, i, lap, tc) => {
     sim.leaderLap = lap + 1;
     const sc = state.safetyCar;
     if (sim.red) {
-      // RF-SIM-10: the field has come round behind the red flag; restart by the era's procedure.
-      sim.red.lineUpLap = lap;
+      // RF-SIM-10: under the red flag the field goes round to the grid (gridSoon).
     } else if (sc && sim.neutral && sim.neutral.ref === sc) {
       // SIM-5: the safety car's phases end it (safetyCar.js), the restart at this line in the "control" eras.
       neutralLine(state, pushEvent);
@@ -1376,15 +1394,18 @@ const retireCar = (state, i, reason, corner) => {
   const lap = sim.laps[i] + 1;
   const share = clamp(frac(sim.tau[i]), 0.001, 0.999);
   retire(state, car, lap, reason, corner || null, sim.streams.incidents, share);
-  if (state.safetyCar && state.safetyCar.since === undefined) state.safetyCar.since = scSince(state);
-  syncYellows(state);
   car.history.push({ lap, start: sim.lapStart[i], end: sim.clock, retired: true, share });
   // INC-1 (§4.1, §5 "coche retirado"): already counted above; from now on the car moves for the view only - a crash slides
   // on to the barrier or to a stop (CRASHED), anything else pulls over off the road (PARKED). Not in the pit lane.
   if (sim.crash && sim.inPit[i] === 0) {
     const crash = (reason === "accident" || reason === "collision") && !(car.retireAtLine && lap >= car.retireAtLine);
     startRetired(state, i, { crash, turn: turnSignOf(sim, corner) });
+    // RF-SIM-10: the marshals wave yellows at once; the rest is decided when the car has stopped (answerRest).
+    const at = corner || sim.crash.post[Math.min(sim.crash.m - 1, (frac(sim.crash.P[i]) * sim.crash.m) | 0)];
+    if (!state.safetyCar && at > 0) waveYellow(state, at, car.id, lap);
+    sim.rests.push({ i, reason, corner: at > 0 ? at : null, lap, share, since: sim.clock, m: sim.crash.P[i] });
   }
+  syncYellows(state);
   sim.active[i] = 0;
   sim.inPit[i] = 0;
   if (sim.duelOther[i] >= 0) endDuel(sim, i);
@@ -1688,6 +1709,7 @@ const advance = (state, i) => {
     if (sc.virtual) rate = Math.min(rate, scRate);
     else if (a >= 0 && sim.lapDiff[i] >= 0 && gapM > balance.safetyCar.trainGapMetres && car.position > 1) rate = Math.min(rate, scRate * balance.safetyCar.catchUp);
     else rate = Math.min(rate, scRate);
+    if (sc.red) rate = redRateCap(state, i, rate);
     sim.lapFlags[i] |= 1;
   } else if (a >= 0 && sim.inPit[i] === 0) {
     const inTurn = inCorner(tables, d0);
@@ -2047,8 +2069,8 @@ const advance = (state, i) => {
     }
   }
   // WP11: forming the grid behind a red flag - nobody drives past its slot.
-  if (sim.red && sim.red.slot && Number.isFinite(sim.red.slot[i]) && P1 > sim.red.slot[i]) {
-    P1 = Math.max(sim.P0[i], sim.red.slot[i]);
+  if (sim.red && sim.red.slot && Number.isFinite(sim.red.slot[i]) && P1 > boxLimit(sim, i)) {
+    P1 = Math.max(sim.P0[i], boxLimit(sim, i));
     tau1 = Math.max(tau0, tauAtD(tables, P1 - laps));
   }
   // SIM-2 (RF-SIM-07): no box runs into another - closer than a car's length only a car's width
@@ -2415,7 +2437,7 @@ const checkpoints = (state, i, from, to) => {
   if (sim.debrisTau[i] >= 0 && (sim.debrisTau[i] > from && sim.debrisTau[i] <= to)) {
     sim.debrisTau[i] = -1;
     if (sim.inPit[i] === 0 && !car.puncture) {
-      sim.delay[i] += applyDebrisPuncture(state, car, { corner: sim.debrisCorner[i] >= 0 ? sim.debrisCorner[i] : null, limp: sim.debrisLimp[i] }, lap);
+      sim.delay[i] += applyDebrisPuncture(state, car, { corner: sim.debrisCorner[i] >= 0 ? sim.debrisCorner[i] : null, limp: sim.debrisLimp[i], worn: sim.debrisWorn[i] === 1 }, lap);
       // INC-2: the puncture on its wheel (drawn on the crash stream: debris has no geometry).
       if (car.parts) syncParts(state, i, "debris");
     }
@@ -3096,45 +3118,50 @@ const startRed = (state) => {
   showRedFlag(state, reason, lap);
   sim.yellows.length = 0;
   state.yellowZones = [];
-  if (sim.rules.raceControl.redFlag.aggregate) {
-    redFlagTyres(state, runningCars(state), wetnessAt(state, lap), lap);
-    redFlagRestart(state, lap);
-    if (state.safetyCar) state.safetyCar.since = scSince(state);
-    return;
-  }
   sim.red = { reason, lineUpLap: null };
   state.safetyCar = { laps: 0, virtual: false, red: true, since: lap };
   for (let i = 0; i < sim.n; i += 1) if (sim.duelOther[i] >= 0) endDuel(sim, i);
 };
 
 /**
- * The leader is at the line behind the red flag (WP11, race-sim.json redFlag): the grid forms by
- * driving. Every car on the leader's lap gets its slot behind the line in race order (lapped cars
- * stay lapped); a car already past the line waits where it is (`slot` = its place now).
+ * RF-SIM-10 (WP11, race-sim.json redFlag): the grid forms by driving, as before a normal start. Once the leader is
+ * approachMetres from the pole, every car gets the painted box of its place in the queue and brakes into it; lapped cars
+ * keep their laps. A lapped car between the leader and the line goes round and takes the last boxes.
  */
-const formGrid = (state) => {
+const gridSoon = (state) => {
   const sim = state._sim;
-  const { tables, balance } = sim;
-  const lap = sim.red.lineUpLap;
-  const ordered = [];
-  for (let k = 0; k < sim.n; k += 1) {
-    const i = sim.order[k];
-    if (state.cars[i].status === "running" && sim.active[i] && sim.inPit[i] === 0) ordered.push(i);
-  }
-  ordered.sort((x, y) => sim.P[y] - sim.P[x]);
-  const front = ordered.length ? sim.P[ordered[0]] : 0;
-  sim.red.slot = new Float64Array(sim.n).fill(NaN);
-  sim.red.formingSince = sim.clock;
-  ordered.forEach((i, k) => {
-    if (k === 0 || sim.laps[i] >= lap) {
-      sim.red.slot[i] = sim.P[i];
-      return;
-    }
-    if (front - sim.P[i] >= 1) return;
-    const slot = sim.side.track.atlasId ? lap + gridSlotOf(sim.side.track, k).P
-      : lap - (balance.grid.poleBackMetres + k * balance.grid.gapMetres) / tables.length;
-    if (slot > sim.laps[i]) sim.red.slot[i] = slot;
+  const L = sim.tables.length;
+  const { order } = sim;
+  let leader = -1;
+  for (let k = 0; k < sim.n && leader < 0; k += 1) if (sim.active[order[k]] && state.cars[order[k]].status === "running" && sim.inPit[order[k]] === 0) leader = order[k];
+  if (leader < 0) return;
+  const lap = sim.laps[leader] + 1;
+  const left = (lap + gridSlotOf(sim.side.track, 0).P - sim.P[leader]) * L;
+  if (left > sim.balance.redFlag.approachMetres || left < sim.balance.redFlag.brakeRoomMetres) return;
+  // A wet start released to the grid: the safety car must have left the road first (FIA 2024 art. 51.1).
+  if (!sim.red && !releaseToGrid(state, pushEvent)) return;
+  formGrid(state, leader, lap);
+};
+
+const formGrid = (state, leader, lap) => {
+  const sim = state._sim;
+  const { track } = sim.side;
+  const queue = [];
+  for (let i = 0; i < sim.n; i += 1) if (state.cars[i].status === "running" && sim.active[i] && sim.inPit[i] === 0) queue.push({ i, behind: i === leader ? 0 : frac(sim.P[leader] - sim.P[i]) });
+  queue.sort((a, b) => a.behind - b.behind || a.i - b.i);
+  Object.assign(sim.red, { lineUpLap: lap, formingSince: sim.clock, slot: new Float64Array(sim.n).fill(NaN), lat: new Float64Array(sim.n).fill(NaN), lights: null });
+  queue.forEach(({ i, behind }, k) => {
+    const box = gridSlotOf(track, k);
+    sim.red.slot[i] = sim.P[i] + behind + (lap + box.P - sim.P[leader]);
+    sim.red.lat[i] = box.lat;
   });
+};
+
+/** The furthest car `i` may be after this step on its way into its box: braking at gridDecel, never past it. */
+const boxLimit = (sim, i) => {
+  const slot = sim.red.slot[i];
+  const room = Math.max(0, slot - sim.P0[i]) * sim.tables.length;
+  return Math.min(slot, sim.P0[i] + (Math.sqrt(2 * sim.balance.redFlag.gridDecel * room) * sim.dt) / sim.tables.length);
 };
 
 /** Is everyone with a slot in it (or has the wait run out)? */
@@ -3143,53 +3170,113 @@ const gridFormed = (state) => {
   if (sim.clock - sim.red.formingSince > sim.balance.redFlag.lineUpTimeoutLaps * state.race.baseLap) return true;
   for (let i = 0; i < sim.n; i += 1) {
     const slot = sim.red.slot[i];
-    if (Number.isFinite(slot) && sim.active[i] && state.cars[i].status === "running" && sim.P[i] < slot - 1e-9) return false;
+    if (Number.isFinite(slot) && sim.active[i] && state.cars[i].status === "running" && sim.P[i] < slot - 1e-7) return false;
   }
   return true;
 };
 
-/** The grid is formed behind the red flag: tyres by the rules and the restart. */
+/** RF-SIM-10: the lights of the restart, as at the start of the race (the era's procedure, its own seeded wait). True when they go out. */
+const restartLights = (state) => {
+  const sim = state._sim;
+  const { red } = sim;
+  const { spec } = sim.startPlan;
+  if (!spec) return true;
+  if (!red.lights) {
+    const hold = createStream(`${state.seed}::step::restart::${sim.leaderLap}`).range(spec.holdSec.min, spec.holdSec.max);
+    const first = sim.clock + sim.balance.start.gridSettleSec;
+    red.lights = { first, lit: 0, out: first + (spec.lights - 1) * spec.lightIntervalSec + hold };
+  }
+  const { lights } = red;
+  while (lights.lit < spec.lights && sim.clock >= lights.first + lights.lit * spec.lightIntervalSec - 1e-9) {
+    lights.lit += 1;
+    pushEvent(state, sim.leaderLap, { type: "restartLight", n: lights.lit, of: spec.lights, t: Math.round(sim.clock * 1000) / 1000 });
+  }
+  return sim.clock >= lights.out - 1e-9;
+};
+
+/** The grid is formed and the lights are out: tyres by the rules and a standing start from the boxes, as the first one. */
 const finishRed = (state) => {
   const sim = state._sim;
   const { tables } = sim;
   const lap = sim.red.lineUpLap;
   const running = runningCars(state);
-  const wetGrid = Boolean(sim.red.wetStart);
   // SIM-C4 (GS-12): the grid after a wet start behind the SC keeps its tyres (no red flag was shown).
+  const wetGrid = Boolean(sim.red.wetStart);
   if (!wetGrid) redFlagTyres(state, running, wetnessAt(state, lap), lap);
-  // Anyone the wait ran out on takes its slot now (lineUpTimeoutLaps).
   for (let i = 0; i < sim.n; i += 1) {
+    if (!sim.active[i] || state.cars[i].status !== "running") continue;
     const slot = sim.red.slot[i];
-    if (!Number.isFinite(slot) || sim.P[i] >= slot || !sim.active[i]) continue;
-    sim.P[i] = slot;
-    sim.tau[i] = Math.min(0.9999, tauAtD(tables, slot - sim.laps[i]));
+    if (!Number.isFinite(slot)) continue;
+    // Anyone the wait ran out on takes its slot now (lineUpTimeoutLaps).
+    if (sim.P[i] < slot) {
+      sim.P[i] = slot;
+      sim.tau[i] = Math.min(0.9999, tauAtD(tables, slot - sim.laps[i]));
+    }
+    // FIA 2024 art. 51: every car launched from rest, DRS waiting after it.
+    sim.drive.launching[i] = 1;
+    sim.drive.vLaunch[i] = 0;
+    sim.drive.gear[i] = 1;
   }
   sim.red = null;
   state.safetyCar = null;
   if (wetGrid) {
-    // FIA 2024 art. 51: a standing start from the grid slots - every car launched from rest, DRS waiting after it.
     state.restartLap = lap;
-    for (let i = 0; i < sim.n; i += 1) {
-      if (!sim.active[i] || state.cars[i].status !== "running") continue;
-      sim.drive.launching[i] = 1;
-      sim.drive.vLaunch[i] = 0;
-      sim.drive.gear[i] = 1;
-    }
     return;
   }
   redFlagRestart(state, lap);
-  if (state.safetyCar) state.safetyCar.since = lap;
+};
+
+/**
+ * RF-SIM-10: the cars that have just stopped for good, answered by race control (race.js answerIncident) from where they
+ * lie and how hard they hit - not before minSec, at the latest after maxSec. Cars stopping together are one incident. An
+ * incident under a neutralisation that is already ending waits for the green.
+ */
+const answerRest = (state) => {
+  const sim = state._sim;
+  const cfg = raceBalance.raceControl.response;
+  if (!sim.rests.length || sim.red || neutralEnding(sim)) return;
+  const C = sim.crash;
+  const first = sim.rests[0];
+  const age = sim.clock - first.since;
+  const still = (row) => !OBSTACLE_MOTIONS.has(C.motion[row.i]) || C.vs[row.i] < cfg.stillMps;
+  if (age < cfg.minSec || (age < cfg.maxSec && !still(first))) return;
+  const near = (row) => row.since - first.since <= cfg.togetherSec && Math.abs(frac(row.m - first.m + 0.5) - 0.5) * sim.tables.length <= cfg.togetherM;
+  const group = sim.rests.filter(near);
+  sim.rests = sim.rests.filter((row) => !near(row));
+  const outside = ({ i }) => {
+    const P = C.P[i];
+    const lat = C.y[i] - crashLineAt(C, P);
+    return Math.max(lat - roomAt(sim.side, P, 1), roomAt(sim.side, P, -1) - lat);
+  };
+  const place = group.some((row) => placeFrom(outside(row)) === "road") ? "road" : "off";
+  const severity = Math.max(...group.map((row) => C.severity[row.i]));
+  // A crash decides over a failure in the same place.
+  const main = group.find((row) => isCrash(row.reason)) || first;
+  answerIncident(state, { car: state.cars[main.i], reason: main.reason, corner: main.corner, share: main.share, place, severity, cars: group.length, lap: main.lap, raceLap: sim.leaderLap, waved: true });
+  if (state.safetyCar && state.safetyCar.since === undefined) state.safetyCar.since = scSince(state);
+};
+
+/** RF-SIM-04: the cars whose tank has just run dry stop where they are, whatever lap it is - the last one too. */
+const dryStep = (state) => {
+  const sim = state._sim;
+  if (!sim.dry) return;
+  sim.dry = false;
+  for (let i = 0; i < sim.n; i += 1) {
+    if (sim.dryKg[i] < 0 || sim.en.lapFuel[i] < sim.dryKg[i] || !sim.active[i] || sim.inPit[i] !== 0 || state.cars[i].status !== "running") continue;
+    sim.dryKg[i] = -1;
+    retireCar(state, i, "fuel", null);
+  }
 };
 
 /** Race control's moves after a step: a red flag to show or to restart from, yellows to expire. */
 const raceControl = (state) => {
   const sim = state._sim;
+  dryStep(state);
+  answerRest(state);
   if (state.yellow) syncYellows(state);
   if (state.pendingRed && !sim.red) startRed(state);
-  if (sim.red && sim.red.lineUpLap !== null) {
-    if (!sim.red.slot) formGrid(state);
-    else if (gridFormed(state)) finishRed(state);
-  }
+  if (sim.red ? !sim.red.slot : gridDue(sim, state)) gridSoon(state);
+  else if (sim.red && gridFormed(state) && restartLights(state)) finishRed(state);
   if (sim.yellows.length) {
     let kept = 0;
     for (let k = 0; k < sim.yellows.length; k += 1) if (sim.yellows[k].until > sim.clock) sim.yellows[kept++] = sim.yellows[k];
@@ -3390,6 +3477,7 @@ const energyStepOf = (state, i, v, cell, inLane) => {
   const flow = fuelFlowOf(sim.fuelEra, pt, drive.load[i], drive.rpm[i], drive.powerShare[i]) * mix * sim.fuelGeo;
   en.flow[i] = flow;
   en.lapFuel[i] += flow * dt;
+  if (sim.dryKg[i] >= 0 && en.lapFuel[i] >= sim.dryKg[i] && sim.inPit[i] === 0) sim.dry = true;
   en.deployKw[i] = 0;
   en.storeKw[i] = 0;
   en.harvestKw[i] = 0;
@@ -4195,7 +4283,7 @@ export const weatherNow = (state) => {
  * same object without the simulator's internals.
  */
 export const toRaceState = (state) => {
-  const { _sim, _stream, _control, _neutral, ...rest } = state;
+  const { _sim, _stream, _control, _neutral, _calls, ...rest } = state;
   return rest;
 };
 

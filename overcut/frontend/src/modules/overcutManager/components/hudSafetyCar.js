@@ -24,12 +24,13 @@ import { t } from "./texts";
 
 export const SC_HUD = HUD.sc;
 
-export const SC_PHASES = ["DEPLOYED", "PICKUP", "TRAIN", "UNLAPPING", "IN_THIS_LAP", "RESTART"];
+export const SC_PHASES = ["START_BEHIND_SC", "DEPLOYED", "PICKUP", "TRAIN", "UNLAPPING", "IN_THIS_LAP", "RESTART"];
 
 const PHASE_WORDS = {
   DEPLOYED: () => t("en pista", "deployed"),
   PICKUP: () => t("busca al líder", "picking up the leader"),
   TRAIN: () => t("pelotón en fila", "field lined up"),
+  START_BEHIND_SC: () => t("salida tras el coche de seguridad", "start behind the safety car"),
   UNLAPPING: () => t("los doblados recuperan la vuelta", "lapped cars unlapping"),
   IN_THIS_LAP: () => t("entra esta vuelta", "in this lap"),
   RESTART: () => t("reanudación", "restart"),

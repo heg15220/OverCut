@@ -81,7 +81,8 @@ import {
 } from "./incidents";
 import simBalance from "../data/balance/race-sim.json";
 import physicsBalance from "../data/balance/race-physics.json";
-import { circuitScFactor, deployNeutralisation, pitClosedFor, wetReleaseEvent, wetReleaseOf, wetStartOf } from "./sim/safetyCar";
+import { callStream, incidentCallOf, placeOf, raceRiskOf, temperOf } from "./raceControl";
+import { circuitScFactor, deployNeutralisation, extendNeutralisation, pitClosedFor, wetReleaseEvent, wetReleaseOf, wetStartOf } from "./sim/safetyCar";
 import {
   TYRE_THERMAL, airOf, coldForPass, freshSet, gridSet, gripC, heatCost, heatInputs, hotForRadio, hotForSave, lapHeat, legacyIndexOf, windowFor,
 } from "./tyres/thermal";
@@ -113,6 +114,7 @@ export const compoundsFor = (eraOrYear) => [...rulesFor(eraOrYear).tyres.compoun
 
 /** Wear in seconds per lap of age, and how many laps before the cliff (race-eras.json `tyres.dry`). */
 const DRY_TYRES = BALANCE.tyres.dry;
+const WORN = BALANCE.tyres.worn;
 
 /**
  * Era softening: older dry tyres wore less but the difference between them was
@@ -125,6 +127,15 @@ export const tyreSpec = (compound, eraOrYear) => {
   if (compound === "dry" || (scale.offset === 1 && scale.wear === 1 && scale.life === 1)) return spec;
   return { offset: spec.offset * scale.offset, wear: spec.wear * scale.wear, life: Math.round(spec.life * scale.life) };
 };
+
+/** How far a set is into its last share of life (race-eras.json tyres.worn): 0 above fromLeft, 1 at the end of its life, more past it. */
+export const wornDepthOf = (used) => Math.max(0, (used - (1 - WORN.fromLeft)) / WORN.fromLeft);
+
+/** RF-SIM-03: the seconds a lap a worn-out set loses on top of its even wear - each point of life costs more than the last. */
+export const wornTimeOf = (used) => WORN.paceSec * wornDepthOf(used) ** 2;
+
+/** RF-SIM-09: the chance a lap that a worn-out set lets go, harder in a harder pace mode. */
+export const blowoutChanceOf = (used, mode = "normal") => Math.min(WORN.blowoutMax, WORN.blowoutChance * wornDepthOf(used) ** WORN.blowoutPower * (MODES[mode]?.wear ?? 1));
 
 export const isWetTyre = (compound) => compound === "inter" || compound === "wet";
 
@@ -139,11 +150,10 @@ export const isWetTyre = (compound) => compound === "inter" || compound === "wet
 export const tyreTime = ({ compound, age, wetness, year, era, wearFactor = 1, baseLap = WB.grip.fallbackBaseLap }) => {
   const h = depthOfWetness(wetness);
   const water = baseLap * (gripRatio(compound, h) - 1);
-  if (compound === "inter" || compound === "wet") return water + wetTyreAgeTime(compound, age, h);
+  if (compound === "inter" || compound === "wet") return water + wetTyreAgeTime(compound, age, h) + wornTimeOf(age / BALANCE.tyres.wetLifeLaps);
   const spec = tyreSpec(compound, era ?? year);
   const wear = spec.wear * wearFactor * age;
-  const cliff = age > spec.life ? (age - spec.life) * BALANCE.tyres.cliffPerLap * wearFactor : 0;
-  return spec.offset + wear + cliff + water;
+  return spec.offset + wear + wornTimeOf(age / spec.life) * wearFactor + water;
 };
 
 /** Which tyre a sensible team wants for this much water: the crossovers (engine/weather). */
@@ -267,8 +277,7 @@ const stintCoster = ({ rules, year, era, wearFactor, fuelSpec }) => {
     // The cliff as the race charges it (tyreTime on car.tyreWear): wear accrues at `wearFactor` a
     // lap, so a gentle circuit stretches the tyre's life in laps and a harsh one shortens it (WP11).
     for (let lap = 0; lap < length; lap += 1) {
-      const age = lap * wearFactor;
-      if (age > spec.life) cost += (age - spec.life) * BALANCE.tyres.cliffPerLap;
+      cost += wornTimeOf((lap * wearFactor) / spec.life);
     }
     // A plan never runs a set past its life (strategy.maxLifeShare, petición del usuario del 08/12/2026): the cliff's
     // cost alone made 21-24-lap stints on a 17-lap soft the cheapest. A steep penalty, not a ban, so a plan always exists.
@@ -723,6 +732,7 @@ const START = BALANCE.start;
 /** RNF-07: the fuel of the paces without their own burn, and behind the safety car (race-eras.json fuel). */
 const MODE_BURN = BALANCE.fuel.modeBurn;
 const SC_BURN = BALANCE.fuel.scBurn;
+const REFUEL_WARN_LAPS = BALANCE.fuel.refuelWarnLaps;
 /** RNF-07 (RF-SIM-07): the pass chance's terms, the same block the step simulator's duel reads (race-sim.json duel). */
 const PASS = simBalance.duel;
 
@@ -970,7 +980,7 @@ export const createRace = ({
     car.hazard = hazards[car.id];
   });
   // RF-SIM-09 / RF-SIM-10: the start and the first corner, on its own stream so both modes play the same one (SRS 4.2).
-  const turnOne = turnOnePlan({ cars, circuit, year: rules.year ?? year, wetness: startWet, grid: simBalance.grid, stream: createStream(`${seed}::start`) });
+  const turnOne = turnOnePlan({ cars, circuit, year: rules.year ?? year, wetness: startWet, grid: simBalance.grid, stream: createStream(`${seed}::start`), temper: temperOf(seed) });
 
   const state = {
     // RF-3D-03/04 RF-SIM-11. The worker's "created" reply and quick
@@ -1015,6 +1025,8 @@ export const createRace = ({
     restartLap: 0,
     yellow: null,
     redFlags: 0,
+    // RF-SIM-09: how lively this race is (raceControl.js temperOf).
+    temper: temperOf(seed),
     investigations: [],
     teamOrders: {},
     events: startEvents,
@@ -1546,7 +1558,7 @@ export const mistakeChanceOf = ({ driver = 1, mode = "normal", compound, wetness
  * against the field, unit wear and part damage, the driver's consistency, the circuit), the
  * pace mode, the safety car, a problem already on the car, the water and the wrong tyre.
  */
-export const incidentChanceOf = ({ hazard, wetness = 0, mode = "normal", sc = false, issue = 0, compound = "hard", gapAhead = null, boostRisk = 1 }) => {
+export const incidentChanceOf = ({ hazard, wetness = 0, mode = "normal", sc = false, issue = 0, compound = "hard", gapAhead = null, boostRisk = 1, temper = 1 }) => {
   const mech = REL.mechanical;
   const acc = REL.accident;
   const risk = modeEffect(mode).risk;
@@ -1555,7 +1567,7 @@ export const incidentChanceOf = ({ hazard, wetness = 0, mode = "normal", sc = fa
     // RF-SIM-09 (engine/turboBoost.js): more boost, more strain on the engine (1977-1988).
     mechanical: hazard.mech * risk * boostRisk * (sc ? mech.scFactor : 1) * (issue ? mech.issueFactor : 1),
     // RF-SIM-11: following in the spray raises the risk (race-weather.json spray).
-    accident: hazard.accident * risk * wetRiskOf(wetness) * mismatch * (sc ? acc.scFactor : 1) * (sc ? 1 : sprayRiskOf(depthOfWetness(wetness), gapAhead)),
+    accident: hazard.accident * temper * risk * wetRiskOf(wetness) * mismatch * (sc ? acc.scFactor : 1) * (sc ? 1 : sprayRiskOf(depthOfWetness(wetness), gapAhead)),
     issue: hazard.issue,
     mismatch,
   };
@@ -1852,12 +1864,12 @@ export const startTerm = (car, gridIndex, stream, scrumShare = 1) =>
  * `car.pendingMistake` (seconds) and returns its kind, or null. Where it happens is the
  * caller's (a corner of the circuit); a lock-up flat-spots the tyre (+0.8 laps of wear).
  */
-export const rollMistake = (car, { wetness, wing, cold, rubber = 0 }, stream) => {
+export const rollMistake = (car, { wetness, wing, cold, rubber = 0, risk = 1 }, stream) => {
   // SIM-7 tacticas: off the kerbs the driver makes fewer mistakes (race-sim.json tactics.avoidKerbs.mistakeFactor).
   const kerbs = kerbsOf(car);
   // INC-4: last laps' incident fades before this lap's roll (drivers/form.js; the same in both modes).
   fadeTilt(car);
-  const base = mistakeChanceOf({ driver: mistakeFactorOf(car, wetness), mode: car.mode, compound: car.compound, wetness, wing, cold, rubber });
+  const base = mistakeChanceOf({ driver: mistakeFactorOf(car, wetness) * risk, mode: car.mode, compound: car.compound, wetness, wing, cold, rubber });
   const mistakeChance = kerbs ? base * kerbs.mistakeFactor : base;
   car.pendingMistake = stream.chance(mistakeChance) ? stream.range(MISTAKE.costSec[0], MISTAKE.costSec[1]) : 0;
   if (!car.pendingMistake) return null;
@@ -1977,19 +1989,32 @@ export const debrisPass = (state, car, { raceLap = state.lap, stream = damageStr
   return null;
 };
 
-/** SIM-7: the puncture from debris - the car must stop (pitDecision), the seconds it loses now. */
+/** RF-SIM-09: does this worn-out set blow this lap? On its own stream per car and lap. Returns a hit as debrisPass or null. */
+export const wornPass = (state, car, { rules = stateRules(state), lap = state.lap } = {}) => {
+  if (car.status !== "running" || car.puncture) return null;
+  const chance = blowoutChanceOf(tyreLifeUsed(car, rules), car.mode);
+  if (!(chance > 0)) return null;
+  const stream = createStream(`${state.seed}::worn::${car.id}::${lap}`);
+  if (!stream.chance(chance)) return null;
+  return { corner: spotOn(state, stream, "mistake"), limp: stream.range(WORN.limpLoss[0], WORN.limpLoss[1]), worn: true };
+};
+
+/** SIM-7: the puncture from debris (or a worn-out set, `hit.worn`) - the car must stop (pitDecision), the seconds it loses now. */
 export const applyDebrisPuncture = (state, car, hit, lap = state.lap) => {
   car.puncture = true;
-  pushEvent(state, { type: "puncture", carId: car.id, corner: hit.corner, debris: true }, lap);
-  if (car.isUser) pushRadio(state, car, "puncture", {}, lap, DAMAGE.radioCooldownLaps);
+  pushEvent(state, { type: "puncture", carId: car.id, corner: hit.corner, ...(hit.worn ? { worn: true } : { debris: true }) }, lap);
+  if (car.isUser) pushRadio(state, car, "puncture", hit.worn ? { worn: true } : {}, lap, DAMAGE.radioCooldownLaps);
   return hit.limp * (state.race.baseLap || 90);
 };
 
 /** The end of a car's lap: tyre age, fuel burnt (or the stint's lap of it), the tyre's heat at the end of the lap (SIM-6). */
 export const endLapWear = (state, car, plan, { wetness, sc = state.safetyCar, rules = stateRules(state), lap = state.lap } = {}) => {
   car.tyreAge += 1;
-  if (rules.refuelling) car.fuel = Math.max(0, car.fuel - 1);
+  // The tank can run dry: a player's car that misses its fuel stop stops on the road (failureOf, dryShareOf).
+  const before = car.fuel;
+  if (rules.refuelling) car.fuel = car.isUser ? car.fuel - 1 : Math.max(0, car.fuel - 1);
   else car.fuel -= plan.mix.burn * boostOfCar(state, car, rules).burn * (MODES[car.mode]?.burn ?? MODE_BURN[car.mode] ?? 1) * (sc ? SC_BURN : 1);
+  car.fuelBurn = before - car.fuel;
 
   // SIM-6: the heat the lap left in the tyre (lapBudget's integration, or the same one now for a caller without it).
   const heat = plan.heat || heatLapOf(state, car, { lap, wetness, sc, rules, dirty: plan.dirty || 0 });
@@ -2017,7 +2042,7 @@ export const jumpStartChecks = (state, cars, lap = state.lap) => {
  */
 export const failureOf = (state, car, { lap = state.lap, wetness, sc = state.safetyCar, rules = stateRules(state), stream } = {}) => {
   if (!car.hazard) ensureHazards(state);
-  const risk = incidentChanceOf({ hazard: car.hazard, wetness, mode: car.mode, sc: Boolean(sc), issue: car.issue, compound: car.compound, gapAhead: lap > 1 ? car.gapAhead : null, boostRisk: boostOfCar(state, car, rules).risk });
+  const risk = incidentChanceOf({ hazard: car.hazard, wetness, mode: car.mode, sc: Boolean(sc), issue: car.issue, compound: car.compound, gapAhead: lap > 1 ? car.gapAhead : null, boostRisk: boostOfCar(state, car, rules).risk, temper: raceRiskOf(state, lap).accident });
   const roll = stream.next();
   if (roll < risk.mechanical) {
     // RF-SIM-14: which component broke, by the era's real split (and the car's worn units).
@@ -2035,9 +2060,12 @@ export const failureOf = (state, car, { lap = state.lap, wetness, sc = state.saf
     car.issue = Math.round(stream.range(0.5, 2.2) * 10) / 10;
     pushEvent(state, { type: "issue", carId: car.id, loss: car.issue }, lap);
   }
-  if (!rules.refuelling && car.fuel < 0) return { reason: "fuel", fromMistake: false };
+  if (car.fuel < 0) return { reason: "fuel", fromMistake: false };
   return null;
 };
+
+/** RF-SIM-04: the share of this lap a car that runs dry on it still covers. */
+export const dryShareOf = (car) => (car.fuelBurn > 0 ? clamp((car.fuel + car.fuelBurn) / car.fuelBurn, 0.001, 0.999) : 0.001);
 
 /** Hazards for a race state that lost them (an old save, a postMessage copy): computed again from its cars. */
 export const ensureHazards = (state) => {
@@ -2060,7 +2088,8 @@ export const pitStopTime = (car, decision, { rules, stream, crew = stream, kgPer
   // 2005: no tyre changes in the race - a planned stop is fuel only, unless the
   // weather changed (wet <-> dry) or the car is damaged.
   const weatherSwitch = isWetTyre(decision.compound) !== isWetTyre(car.compound) || (isWetTyre(decision.compound) && decision.compound !== car.compound);
-  const tyresChanged = rules.tyres.changesInRace || weatherSwitch || (decision.repair && (car.damage > 0 || Boolean(car.puncture)));
+  // A rain set worn out is changed in any year (2005 allowed it for safety).
+  const tyresChanged = rules.tyres.changesInRace || weatherSwitch || Boolean(decision.worn) || (decision.repair && (car.damage > 0 || Boolean(car.puncture)));
   const wing = decision.repair && car.damage > 0 ? "change" : null;
   const plan = planStop({ rules, crew: car.crew, tyres: tyresChanged, refuelLaps: refuelLoad, wing, stream: crew, kgPerLap });
   return { stationary: plan.stationary, slow: plan.slow, tyresChanged, refuelLoad, stages: plan.stages, mistake: plan.mistake };
@@ -2199,7 +2228,7 @@ export const stepLap = (state) => {
     if (lap === 1) time += startTerm(car, beforeIndex[car.id] ?? 0, stream);
 
     // A mistake: a lock-up, a trip wide, a spin - at a corner of this circuit.
-    const kind = rollMistake(car, plan, stream);
+    const kind = rollMistake(car, { ...plan, risk: raceRiskOf(state, lap).mistake }, stream);
     time += car.pendingMistake;
     if (kind) {
       const corner = spotOn(state, stream, "mistake");
@@ -2214,7 +2243,7 @@ export const stepLap = (state) => {
     const limits = rollTrackLimits(state, car, { rules, wetness, sc });
     if (limits !== undefined) judgeTrackLimits(state, car, limits, { lap, rules });
     rollFloorDamage(state, car, { lap, kind, rules, sc });
-    const debris = debrisPass(state, car, { raceLap: lap });
+    const debris = debrisPass(state, car, { raceLap: lap }) || wornPass(state, car, { rules, lap });
     if (debris) time += applyDebrisPuncture(state, car, debris, lap);
 
     // SIM-5 (RNF-07): the pace behind the safety car or on the VSC delta, measured in OpenF1 (race-sim.json safetyCar).
@@ -2235,7 +2264,7 @@ export const stepLap = (state) => {
   before.forEach((car) => {
     if (car.status !== "running") return;
     const failure = failureOf(state, car, { lap, wetness, sc, rules, stream });
-    if (failure) retire(state, car, failure.reason);
+    if (failure) retire(state, car, failure.reason, failure.reason === "fuel" ? { share: dryShareOf(car) } : undefined);
   });
   // ---- a suspension broken in a touch this lap: the car reaches the line and stops (RF-SIM-09)
   before.forEach((car) => {
@@ -2664,7 +2693,7 @@ export const duelContactFactor = (attacker, defender) =>
 const confidentSkills = (skills, confidence = 0.6) =>
   skills ? { ...skills, control: (skills.control ?? DRIVER_BALANCE.derivation.scale.centre) + ((confidence ?? 0.6) - 0.6) * DRIVER_BALANCE.effects.confidence.controlPerShare } : undefined;
 
-export const passContactChance = (state, wetness) => REL.contact.passContact * calibrationFor(stateRules(state).year ?? state.year).collision * (1 + wetness);
+export const passContactChance = (state, wetness) => REL.contact.passContact * calibrationFor(stateRules(state).year ?? state.year).collision * raceRiskOf(state).contact * (1 + wetness * REL.contact.wetGain);
 
 /**
  * RF-SIM-09 / RF-DEV-08: a touch that did not end the car's race on the spot
@@ -2738,22 +2767,63 @@ const applyTurnOne = (state, cars, stream) => {
     const otherId = contact ? contact.ids.find((id) => id !== car.id) : null;
     if (outcome.kind === "retire") {
       pushEvent(state, { type: "contact", carId: car.id, otherId, corner: plan.corner, outcome: "retire", turnOne: true });
-      retire(state, car, "collision", { corner: plan.corner, share: plan.share });
+      retire(state, car, "collision", { corner: plan.corner, share: plan.share, cars: contact ? contact.ids.length : 1 });
     } else {
       car.lapTime += applyContact(state, car, outcome, { otherId, corner: plan.corner, stream, turnOne: true });
     }
   });
 };
 
+/** A corner for the yellows of a car that stopped by itself, in the quick mode. */
+const postOf = (state, stream) => {
+  const corners = (state.track && state.track.corners) || [];
+  return corners.length ? corners[stream.int(0, corners.length - 1)].number : null;
+};
+
 /**
- * A car's race is over (RF-SIM-09), and race control answers (RF-SIM-10): a heavy
- * crash may stop the race (red flag, on the race-control stream), an accident brings
- * the safety car or the VSC as the era allows, otherwise yellows at the corner; a
- * failure may bring a VSC. The step simulator passes where it happened (`corner`,
- * `share` of the lap), the car's `lap`, the race's `raceLap` and its own `stream`; the
- * quick mode draws them.
+ * RF-SIM-10: race control answers an incident (raceControl.js incidentCallOf): the red flag, the safety car, the VSC or
+ * yellows at the corner. With a neutralisation already out a worse incident is not lost: a VSC becomes a safety car, and
+ * the marshals' new work keeps the field neutralised for longer. Returns the answer.
  */
-export const retire = (state, car, reason, { lap = state.lap, raceLap = lap, stream = state._stream, corner: at, share } = {}) => {
+export const answerIncident = (state, { car, reason, corner = null, share = null, place, severity = 0, cars = 1, lap = state.lap, raceLap = lap, waved = false }) => {
+  const rules = stateRules(state);
+  const call = incidentCallOf({ reason, place, severity, cars, rules, circuitFactor: circuitScFactor(state.race) }, callStream(state));
+  const sc = state.safetyCar;
+  if (sc && sc.red) return "red";
+  const time = raceLap < state.laps - 1;
+  if (call === "red" && time && !state.pendingRed && (state.redFlags || 0) < BALANCE.raceControl.redFlag.maxPerRace) {
+    state.pendingRed = "crash";
+    return "red";
+  }
+  // No second red flag (or none in time): the same crash still needs the marshals.
+  const answer = call === "red" ? (rules.raceControl.safetyCar ? "sc" : "yellow") : call;
+  if (sc) {
+    if (answer === "yellow" || !time) return "yellow";
+    if (sc.virtual && answer === "sc") {
+      const next = deployNeutralisation(state, { virtual: false, reason, share, corner, rules, lap: raceLap });
+      pushEvent(state, { type: "sc", upgraded: true, incident: next.incident, cleanupSec: next.cleanupSec }, raceLap);
+      return "sc";
+    }
+    extendNeutralisation(state, { virtual: Boolean(sc.virtual), reason, rules });
+    return sc.virtual ? "vsc" : "sc";
+  }
+  if (answer !== "yellow" && time) {
+    const virtual = answer === "vsc";
+    const next = deployNeutralisation(state, { virtual, reason, share, corner, rules, lap: raceLap });
+    pushEvent(state, { type: answer, incident: next.incident, cleanupSec: next.cleanupSec }, raceLap);
+    return answer;
+  }
+  // The step simulator's marshals already waved them when the car went off (`waved`).
+  if (corner !== null && !waved) waveYellow(state, corner, car.id, lap);
+  return "yellow";
+};
+
+/**
+ * A car's race is over (RF-SIM-09), and race control answers (RF-SIM-10, answerIncident). The step simulator passes
+ * where it happened (`corner`, `share` of the lap), the car's `lap`, the race's `raceLap` and its own `stream`, and
+ * `defer`: it answers once the car has come to rest. The quick mode draws them. `cars` = how many went out together.
+ */
+export const retire = (state, car, reason, { lap = state.lap, raceLap = lap, stream = state._stream, corner: at, share, defer = false, cars = 1 } = {}) => {
   car.status = "retired";
   car.retiredLap = lap;
   car.retireReason = reason;
@@ -2766,31 +2836,10 @@ export const retire = (state, car, reason, { lap = state.lap, raceLap = lap, str
   const failed = reason === "mechanical" && car.failure ? { failure: car.failure.component, mode: car.failure.mode, smoke: car.failure.smoke } : {};
   pushEvent(state, { type: "dnf", carId: car.id, reason, corner, ...(reason === "mechanical" && car.failedComponent ? { component: car.failedComponent } : {}), ...failed }, lap);
   if (car.isUser && failed.failure) pushRadio(state, car, "failure", { component: failed.failure, smoke: failed.smoke }, lap);
-  const crash = reason !== "mechanical" && reason !== "fuel";
-  // A heavy crash that leaves the barriers to repair stops the race (RF-SIM-10). RF-HIS-00: never a fatal one.
-  if (crash && !state.pendingRed && (state.redFlags || 0) < control.redFlag.maxPerRace && raceLap < state.laps - 1 && controlStream(state).chance(control.redFlag.crashChance)) {
-    state.pendingRed = "crash";
-    return;
-  }
-  // An accident in the safety-car era brings out the safety car most of the time.
-  if (crash && rules.raceControl.safetyCar && !state.safetyCar && raceLap < state.laps - 1) {
-    // Early safety-car years used it sparingly; modern race control is quicker to call one.
-    // SIM-5 duracion-neutralizacion (F1M24-GAMEPLAY §2.11): the car needs the marshals - more often where this circuit
-    // has measured more safety cars (pack calendar[].scRate) - stopped on the track (SC) or in the run-off (VSC, from
-    // 2015); the cleanup sets how long (safetyCar.js deployNeutralisation, its own seed::neutral stream).
-    if (stream.chance(rules.raceControl.scDeployChance * circuitScFactor(state.race))) {
-      const virtual = rules.raceControl.vsc && stream.chance(control.vscShare);
-      const sc = deployNeutralisation(state, { virtual, reason, share: car.retireShare, corner, rules, lap: raceLap });
-      pushEvent(state, { type: virtual ? "vsc" : "sc", incident: sc.incident, cleanupSec: sc.cleanupSec }, raceLap);
-      return;
-    }
-    if (!state.safetyCar) waveYellow(state, corner, car.id, lap);
-  } else if (!crash && rules.raceControl.vsc && !state.safetyCar && stream.chance(control.vscOnFailure)) {
-    const sc = deployNeutralisation(state, { virtual: true, reason, share: car.retireShare, corner, rules, lap: raceLap });
-    pushEvent(state, { type: "vsc", incident: sc.incident, cleanupSec: sc.cleanupSec }, raceLap);
-  } else if (crash && !state.safetyCar) {
-    waveYellow(state, corner, car.id, lap);
-  }
+  // The step simulator waits until the car has come to rest (stepRace.js answerRest); in the pit lane nobody is called.
+  if (defer) return;
+  const calls = callStream(state);
+  answerIncident(state, { car, reason, corner: corner ?? postOf(state, calls), share: car.retireShare, place: placeOf(reason, calls), severity: calls.next(), cars, lap, raceLap });
 };
 
 /**
@@ -2850,8 +2899,7 @@ export const replanFrom = (state, car, { lap = state.lap, rules = stateRules(sta
     const spec = tyreSpec(compound, rules);
     let cost = spec.offset * len + spec.wear * (age0 * len + (wf * len * (len - 1)) / 2);
     for (let k = 0; k < len; k += 1) {
-      const age = age0 + k * wf;
-      if (age > spec.life) cost += (age - spec.life) * BALANCE.tyres.cliffPerLap;
+      cost += wornTimeOf((age0 + k * wf) / spec.life);
     }
     const over = age0 + (len - 1) * wf - spec.life * BALANCE.strategy.maxLifeShare;
     if (over > 0) cost += over * BALANCE.strategy.overLifePenalty;
@@ -3013,7 +3061,8 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
   }
 
   // Out of fuel is not a strategy question.
-  if (refuel && car.fuel <= 0 && !(car.plan.weatherPlan && car.plan.stops.includes(lap))) {
+  // The player's car only stops by itself where its plan says so: past that it is the player's call, and it can run dry.
+  if (refuel && car.fuel <= 0 && (!car.isUser || car.plan.stops.includes(lap)) && !(car.plan.weatherPlan && car.plan.stops.includes(lap))) {
     return { compound: isWetTyre(car.compound) ? car.compound : nextPlannedCompound(car, rules), planned: true, fuel: fuelToNextStop(car, lap, state.laps) };
   }
 
@@ -3031,7 +3080,11 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
       // Do not spend a speculative stop on another slick during a shower.
       if (wanted) return null;
     }
-    if (isWetTyre(car.compound)) return null;
+    if (isWetTyre(car.compound)) {
+      // RF-SIM-03: rain tyres wear out too - a fresh set of the ones the track asks for before they let go.
+      if (tyreLifeUsed(car, rules) > WORN.changeAt && remaining > WORN.changeLapsLeft) return { ...unplannedStop(car, lap, wanted || car.compound), worn: true, fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
+      return null;
+    }
     // RF-SIM-09: a broken front wing costing more than contact.repairAbove s a lap is changed.
     if (car.damage >= REL.contact.repairAbove && remaining > 5) {
       return { ...unplannedStop(car, lap, nextPlannedCompound(car, rules)), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0, repair: true };
@@ -3070,7 +3123,7 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
   }
 
   // Tyres off the cliff with a long way to go: an unplanned stop (only where tyres may be changed).
-  if (tyreChanges && !car.isUser && !isWetTyre(car.compound) && tyreLifeUsed(car, rules) > 1.15 && remaining > 8) {
+  if (tyreChanges && !car.isUser && !isWetTyre(car.compound) && tyreLifeUsed(car, rules) > WORN.changeAt && remaining > WORN.changeLapsLeft) {
     return { ...unplannedStop(car, lap, dryCompoundFor(remaining, rules, stintWearOf(state, car))), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
   }
 
@@ -3096,9 +3149,7 @@ const PIT_CALLS = strategyBalance.pitCalls;
 /** A set's pace (s over the race's base) at wear `age` in life units, as the strategist charges it (planCost). Pure. */
 export const setPaceOf = (compound, age, rules) => {
   const spec = tyreSpec(compound, rules);
-  let t = spec.offset + spec.wear * age;
-  if (age > spec.life) t += (age - spec.life) * BALANCE.tyres.cliffPerLap;
-  return t;
+  return spec.offset + spec.wear * age + wornTimeOf(age / spec.life);
 };
 
 /**
@@ -3416,6 +3467,8 @@ export const radioFor = (state, car, wetness, lap = state.lap) => {
   if (!rules.refuelling && car.fuel < remaining * (MIXES[car.fuelMode]?.burn ?? 1) + 0.15 && remaining > 1) {
     pushRadio(state, car, "fuel", { short: Math.round((remaining - car.fuel) * 10) / 10 }, lap);
   }
+  // RF-SIM-04: refuelling years - the tank does not reach the next stop of the plan (or the flag).
+  if (rules.refuelling && car.fuel <= REFUEL_WARN_LAPS && lap + car.fuel < (car.plan.stops.find((stop) => stop > lap) ?? state.laps)) pushRadio(state, car, "fuel-dry", { laps: Math.max(0, Math.floor(car.fuel)) }, lap, 1);
   // A battery to run flat is a hybrid's (the KERS budget comes back every lap).
   if (rules.energy.ers && car.battery !== null && car.battery < 10 && (car.ersMode === "deploy" || car.ersMode === "overtake")) pushRadio(state, car, "battery", {}, lap);
   if (car.issue) pushRadio(state, car, "issue", { loss: car.issue }, lap);

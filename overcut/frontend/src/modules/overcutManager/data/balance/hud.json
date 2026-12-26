@@ -305,7 +305,7 @@
     "$comment": "HUD-5 (sc-pose-from-sim, el HUD; F1M24-GAMEPLAY §2.11, §1.5 «Coche de seguridad en la vista», §1.7 sc/vsc; RF-SIM-10, RF-3D-04, RNF-09, RNF-07): la vista solo lee el coche de seguridad del motor (snapshot.sc {phase, s, v, lap, lightsOn} y snapshot.vsc {deltaSec[i], ending}, SIM-5); si faltan, no dibuja ni avisa nada (no inventa: se borran los 90 m delante del líder que ponía LiveRace.js). Solo en las eras con SC (desde 1993) y VSC (desde 2015) según rules.raceControl (SRS §6.2). Decisiones de presentación de OverCut, sin fuente que medir; de F1 Manager 24 ningún valor ni texto. Lo comprueba components/hud5.test.js.",
     "status": "behaviour",
     "phaseLabels": {
-      "$comment": "La cabecera de bandera y la torre añaden a «Coche de seguridad» la fase que publica el motor (DEPLOYED, PICKUP, TRAIN, UNLAPPING, IN_THIS_LAP, RESTART), con texto propio de OverCut.",
+      "$comment": "La cabecera de bandera y la torre añaden a «Coche de seguridad» la fase que publica el motor (START_BEHIND_SC, DEPLOYED, PICKUP, TRAIN, UNLAPPING, IN_THIS_LAP, RESTART), con texto propio de OverCut.",
       "enabled": true
     },
     "inThisLap": {

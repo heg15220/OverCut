@@ -312,7 +312,7 @@ describe("HUD-PIT HP-0 §7 test 4: the new fields where they apply, null elsewhe
   });
 
   it("2024: drsEligible 0 before DRS opens; 1 for some car once racing; 0 on a wet track and after a restart", () => {
-    const { args } = sunday(2024, "hp0-drs");
+    const { args } = sunday(2024, "hp0-drs-3"); // a race with no safety car in its first laps
     const rules = rulesFor(2024);
     const session = createRaceSession();
     session.handle({ type: "create", args });

@@ -666,3 +666,39 @@ describe("PF-3 the safety car moves as its car (safety-car-dynamics.json; RF-SIM
     expect(held / steps).toBeLessThan(0.01);
   });
 });
+
+describe("a race that starts behind the safety car (RF-SIM-10, RF-3D-04; FIA 2024 art. 49)", () => {
+  it("it stands lit ahead of the pole under the lights, is drawn, and leaves with the field", async () => {
+    const context = await packContext();
+    let state = null;
+    for (let k = 0; k < 200 && !state; k += 1) {
+      const w = weekend({ year: 2024, circuit: ["interlagos", "spa"][k % 2], seed: `ws-${k}`, context });
+      const race = w.make();
+      if (race.wetStart) state = { sim: fromQuickRace(race, { race: w.race, preStart: { formation: "skip" } }), circuit: w.circuit };
+    }
+    expect(state).not.toBeNull();
+    const { sim: live } = state;
+    const sim = live._sim;
+    const track = sim.side.track;
+    let lastV = 0;
+    let seen = 0;
+    while (sim.clock < 40) {
+      const { sc } = snapshot(live);
+      expect(sc).toMatchObject({ phase: "START_BEHIND_SC", lightsOn: true, inPit: false });
+      expect(scPoseOf(sc, track, 2024)).not.toBeNull();
+      const lead = Math.max(...live.cars.map((car, i) => (car.status === "running" ? sim.P[i] : -Infinity)));
+      const gap = (sc.s - lead - Math.round(sc.s - lead)) * sim.tables.length;
+      expect(gap).toBeGreaterThan(10);
+      expect(gap).toBeLessThan(80);
+      if (!sim.started) {
+        expect(sc.v).toBe(0);
+        seen += 1;
+      }
+      // Never a jump to racing speed from the grid.
+      expect(sc.v - lastV).toBeLessThan(4);
+      lastV = sc.v;
+      stepOnce(live);
+    }
+    expect(seen).toBeGreaterThan(10);
+  });
+});

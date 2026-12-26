@@ -273,6 +273,11 @@ export const safetyCarWindows = (events, carsById, circuit, leaderId) => {
   const windows = [];
   let open = null;
   events.forEach((event) => {
+    // RF-SIM-10: a VSC that becomes a safety car ends there, and a red flag withdraws either.
+    if (open && ((event.type === "sc" && open.virtual) || event.type === "red")) {
+      windows.push({ ...open, to: eventTime(event, carsById, circuit, leaderId) });
+      open = null;
+    }
     if ((event.type === "sc" || event.type === "vsc") && !open) open = { from: eventTime(event, carsById, circuit, leaderId), virtual: event.type === "vsc" };
     if (event.type === "sc-in" && open) {
       const leader = carsById[leaderId];

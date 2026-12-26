@@ -92,7 +92,8 @@ test.each([[88,20],[98,30]])("last three laps convert %i km/h once without disqu
 const dt = () => ({ caseId: 99, type: "driveThrough", kind: "pit", seconds: 0, lap: 0, remaining: 3, served: false });
 
 test("quick service is a separate transit even with a tyre call", () => {
-  const state = weekend({ seed: "penalty-lane" }).make();
+  // A seed with no safety car on lap 1: nobody serves a penalty behind it.
+  const state = weekend({ seed: "penalty-lane-2" }).make();
   const car = state.cars.find(c => c.isUser);
   const p = dt();
   car.penalties.push(p);

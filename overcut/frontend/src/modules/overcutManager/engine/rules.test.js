@@ -423,14 +423,12 @@ describe("RF-SIM-10 · race control by era", () => {
       const restart = state.events.find((event) => event.type === "restart");
       return { state, restart, before, running };
     };
-    const old = procedureOf(1976);
-    expect(old.restart).toMatchObject({ procedure: "standing", aggregate: true });
-    expect(old.running.map((car) => car.time)).toEqual(old.before);
-    expect(old.state.safetyCar).toBeNull();
-
-    const v8 = procedureOf(2010);
-    expect(v8.restart.procedure).toBe("rolling");
-    expect(v8.state.safetyCar).toMatchObject({ virtual: false });
+    // Design decision of 2026-12-26: every season restarts from the grid, as at the start.
+    [1976, 2005, 2010].forEach((year) => {
+      const { restart, state } = procedureOf(year);
+      expect(restart).toMatchObject({ procedure: "standing", aggregate: false });
+      expect(state.safetyCar).toBeNull();
+    });
 
     const modern = procedureOf(2024);
     expect(modern.restart).toMatchObject({ procedure: "standing", aggregate: false });

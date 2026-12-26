@@ -117,6 +117,24 @@ export const deployNeutralisation = (state, { virtual, reason = null, share = nu
 };
 
 /**
+ * RF-SIM-10: a new incident while the field is already neutralised: the marshals need longer. The laps left (quick mode)
+ * and the end of the cleanup (step mode) never get shorter.
+ */
+export const extendNeutralisation = (state, { virtual, reason, rules }) => {
+  const sc = state.safetyCar;
+  const cleanupSec = cleanupOf(neutralStream(state), { virtual, severity: severityOf(reason) });
+  sc.laps = Math.max(sc.laps || 0, quickLapsOf({ cleanupSec, virtual, rules, baseLap: state.race.baseLap }));
+  const N = state._sim && state._sim.neutral;
+  if (N && N.ref === sc) N.cleanupUntil = Math.max(N.cleanupUntil, state._sim.clock + cleanupSec);
+};
+
+/** Is the neutralisation already ending (VSC ENDING, the safety car on its way in)? A new incident waits for the green. */
+export const neutralEnding = (sim) => {
+  const N = sim.neutral;
+  return Boolean(N && (N.virtual ? N.ending : N.phase === SC_PHASE.IN_THIS_LAP || N.phase === SC_PHASE.RESTART));
+};
+
+/**
  * RF-SIM-12 / SIM-5 (era-defaults.json scPitClosed, 2007-08 pending): is the pit lane closed to this car now? Only
  * under a real safety car in an era that closed it, until the train has formed (step mode) or on the lap the SC came
  * out (quick mode); a punctured car may always come in.
@@ -471,7 +489,8 @@ const spawn = (state) => {
   const Pl = leader >= 0 ? sim.P[leader] : 0;
   if (rolling) {
     N.P = Pl + SC_BALANCE.trainGapMetres / sim.tables.length;
-    N.v = speedAt(sim, profile, N.P);
+    // It leaves at the field's speed: still ahead of the pole at a wet start (gridSnapshot draws it there before).
+    N.v = Math.min(leader >= 0 ? sim.v[leader] : 0, speedAt(sim, profile, N.P));
   } else {
     // Out of the end of the limiter, where it waits (from rest, safety-car-dynamics.json drive.startFromRest).
     N.laneS = Math.max(0, Math.min(sim.lane.geo.limitToS, sim.lane.geo.total));
@@ -498,7 +517,7 @@ const endNeutral = (state, push) => {
   // SIM-C4 (GS-12, FIA 2024 art. 51.1): after a wet start behind the SC with a standing start, the field goes back to
   // its grid slots at this line - lined up as stepRace.js lines up a red flag (formGrid), without its tyres or restart.
   if (N.wetStart && state.wetStart && state.wetStart.release === "standing") {
-    sim.red = { reason: "wetStart", wetStart: true, lineUpLap: lap };
+    sim.red = { reason: "wetStart", wetStart: true, lineUpLap: null };
     state.safetyCar = { laps: 0, virtual: false, red: true, wetGrid: true, since: lap };
   }
 };
@@ -702,6 +721,16 @@ export const scRateCap = (state, i, rate) => {
   const gap = i === leader ? gapToSc(sim, N, i) : sim.ahead[i] >= 0 ? sim.gapM[i] : Infinity;
   if (gap > SC_BALANCE.trainGapMetres) return catchUp;
   return Math.min(rate, scRate);
+};
+
+/**
+ * RF-SIM-10: under the red flag the field slows down and follows as the train does (trainFollow, no safety car ahead);
+ * near its box on the grid the car only brakes for the box (stepRace.js boxLimit).
+ */
+export const redRateCap = (state, i, rate) => {
+  const { red, P, tables, balance: cfg } = state._sim;
+  if (red && red.slot && (red.slot[i] - P[i]) * tables.length < cfg.redFlag.closeMetres) return rate;
+  return trainFollow(state, i, rate, false);
 };
 
 // The F1's traction law (race-pit.json pitLane.accel, as pitLane.js rejoinAccel; not imported: pitLane.js imports this
@@ -946,6 +975,19 @@ const lightsOff = (state, N, push, extra) => {
   setPhase(state, N, SC_PHASE.IN_THIS_LAP, push, extra);
 };
 
+/** SIM-C4 (GS-12): a wet start about to be released from the grid - the safety car is in, the field on its way to the boxes. */
+export const gridDue = (sim, state) => {
+  const N = sim.neutral;
+  return Boolean(N && N.wetStart && !N.virtual && N.phase === SC_PHASE.RESTART && state.wetStart && state.wetStart.release === "standing");
+};
+
+/** Ends that safety car now, so the field forms the grid (endNeutral sets `sim.red`). */
+export const releaseToGrid = (state, push) => {
+  if (!gridDue(state._sim, state)) return false;
+  endNeutral(state, push);
+  return Boolean(state._sim.red);
+};
+
 /** The leader is at the control line (stepRace endLap): the restart is over there in the "control" eras. */
 export const neutralLine = (state, push) => {
   const N = state._sim.neutral;
@@ -957,6 +999,7 @@ export const neutralLine = (state, push) => {
 /** F1M24-GAMEPLAY §1.7 `snapshot.sc`: `{ phase, s, v, lap, lightsOn }` (plus `inPit`), null without a safety car. */
 export const scSnapshot = (state) => {
   const sim = state._sim;
+  if (sim && !sim.started && state.safetyCar && state.safetyCar.wetStart) return gridSnapshot(state);
   const live = sim && sim.neutral && !sim.neutral.virtual && state.safetyCar ? sim.neutral : null;
   // PF-3: after the green, the safety car still driving home through the pit lane (phase RESTART, in the pit).
   const N = live || (sim && sim.scHome && sim.scHome.home ? sim.scHome : null);
@@ -974,6 +1017,19 @@ export const scSnapshot = (state) => {
     else if (N.homing) out.join = "entry";
   }
   return out;
+};
+
+/**
+ * RF-SIM-10 (SIM-C4, GS-12; FIA 2024 art. 49): before the lights of a wet start the safety car is already there, its
+ * lights on, trainGapMetres ahead of the first car - still on the grid, leading on the formation lap. The view only.
+ */
+const gridSnapshot = (state) => {
+  const sim = state._sim;
+  let first = -1;
+  for (let i = 0; i < sim.n; i += 1) if (state.cars[i].status === "running" && (first < 0 || sim.P[i] > sim.P[first])) first = i;
+  if (first < 0) return null;
+  const P = sim.P[first] + SC_BALANCE.trainGapMetres / sim.tables.length;
+  return { phase: SC_PHASES[SC_PHASE.START_BEHIND_SC], s: round(frac(P), 7), v: round(sim.v[first], 2), lap: Math.floor(P) + 1, lightsOn: true, inPit: false, a: 0, lat: 0, latV: 0 };
 };
 
 /** F1M24-GAMEPLAY §1.7 `snapshot.vsc`: `{ deltaSec[i], ending }` (s over the minimum time, by car index), null without one. */

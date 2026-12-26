@@ -106,6 +106,7 @@ import { coldForPass, gripC, windowFor } from "../tyres/thermal";
 import { drsOpen } from "../rules";
 import { pushEvent, wetnessAt } from "./lapModel";
 import { LANE, LANE_NAMES, LATERAL, drawnPairDepth, fightRoomAt, fitsAbreast } from "./lateral";
+import { raceRiskOf } from "../raceControl";
 import { dAt } from "./trackTables";
 import physicsData from "../../data/balance/race-physics.json";
 import { DRIVER_BALANCE, contactFactorOf, coverChanceOf, lateBrakeMetresOf, passSkillTerm, skillZ, switchbackSkillTerm, triggerFactorOf } from "../drivers/skills";
@@ -1346,7 +1347,7 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   // (incidents.js crowdFactor, race-reliability.json contact.crowd): touches gather where three arrive together.
   const crowd = crowdOf(sim, i, ahead, third);
   let incidentChance =
-    d.incident.base * sim.collisionScale * (1 + wetnessAt(state, lap) * d.incident.wet) * riskOf(balance, attacker).incident * style.incident * contactFactorOf(attacker, defender) * crowdFactor(crowd);
+    d.incident.base * sim.collisionScale * (1 + wetnessAt(state, lap) * d.incident.wet) * raceRiskOf(state, lap).contact * riskOf(balance, attacker).incident * style.incident * contactFactorOf(attacker, defender) * crowdFactor(crowd);
   // OVT-2 (OVERTAKE-AI §5.3 steps 4-5): a move begun in the braking (tolerated before eras[].brakeMoveFrom) and a 1976-93
   // weave touch more.
   if (decision && sim.tac.brakeMove[ahead]) incidentChance *= tacticsSpec().defence.brakeMove.contact;

@@ -1099,7 +1099,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   const energy = energyEra(rulesOf(current.era, current.year));
   const userTeam = userCars[0]?.teamId;
   // HUD-4: the lights lit now, from the engine's start (startLights.js), not a timer of the view.
-  const lightsOn = startNow.phase === "out" ? 0 : startNow.lights;
+  // RF-SIM-10: the lights again for the restart after a red flag (the engine's restartLight events), out with the restart.
+  const redAt = visibleEvents.map((event) => event.type).lastIndexOf("red");
+  const restartLit = redAt >= 0 && !visibleEvents.slice(redAt).some((event) => event.type === "restart") ? visibleEvents.slice(redAt).filter((event) => event.type === "restartLight") : [];
+  const lightsOn = restartLit.length ? restartLit[restartLit.length - 1].n : startNow.phase === "out" ? 0 : startNow.lights;
   const lamps = startNow.lamps || 0;
   const teams = useMemo(() => {
     const seen = new Map();
@@ -1546,7 +1549,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
           />
         )}
         {(frameWeather ? frameWeather.rainRate > 0 : wetness > 0.2) && !in3D && <div className="lv-rain" style={{ opacity: Math.min(0.85, wetness + 0.15) }} aria-hidden="true" />}
-        {!introDone.current && !in3D && lamps > 0 && (
+        {(!introDone.current || restartLit.length > 0) && !in3D && lamps > 0 && (
           <div className="lv-lights" role="img" aria-label={t(`Semáforo de salida: ${lightsOn} de ${lamps} luces`, `Start lights: ${lightsOn} of ${lamps} lit`)} data-procedure={startNow.procedure || undefined}>
             {Array.from({ length: lamps }, (_, index) => (
               <span key={index} className={index < lightsOn ? "is-on" : ""} />

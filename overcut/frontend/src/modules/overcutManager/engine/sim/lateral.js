@@ -749,6 +749,10 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       // whole lane at the edge for the stricken car, even through the apex.
       target = bypass * Math.min(0, bypass * roomAt(G, d, bypass) - G.spec.separation - G.spec.clearance);
       sim.latState[i] = LANE.YIELD;
+    } else if (sim.red && sim.red.lat && Number.isFinite(sim.red.lat[i]) && (sim.red.slot[i] - sim.P[i]) * sim.tables.length < sim.balance.redFlag.columnMetres) {
+      // RF-SIM-10: on the way into its box on the grid after a red flag, over to the box's column.
+      target = sim.red.lat[i];
+      sim.latState[i] = LANE.YIELD;
     } else if (sim.blueDelay[i] > 0) {
       // WP4 (SIM-FISICA §3.1): a car being lapped moves over to the outside of the next corner.
       target = roomAt(G, d, -nextTurnSign(sim, sim.tau[i])) * yieldShare;

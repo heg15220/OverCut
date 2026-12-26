@@ -414,7 +414,7 @@
   "scView": {
     "status": "pending",
     "note": "CAM-5 (sc-pose-from-sim): el coche de seguridad en 3D sale de snapshot.sc (§1.7, SIM-5) y nunca de una distancia fija al líder (se borran los 90 m de three/Race3D.js). drawPhases: fases en que el SC está en pista y se dibuja (en RESTART ya ha entrado en boxes). lightsOffPhases: fases sin luces cuando el motor no manda lightsOn (FIA, artículo del SC: las luces naranjas se apagan cuando se anuncia 'safety car in this lap'; años anteriores a 2021 pending de leer cada reglamento). pitCamMaxM: si el SC está más lejos que esto de la cámara de boxes del plano de despliegue, el plano se hace con la cámara de persecución (un SC que el motor no saque por el pit lane no se filma desde la salida de boxes). model: colores del coche genérico (diseño propio, sin marca ni librea real; los modelos por era de race-sim.json safetyCar.cars[] son de SIM-5, pending).",
-    "drawPhases": ["DEPLOYED", "PICKUP", "TRAIN", "UNLAPPING", "IN_THIS_LAP"],
+    "drawPhases": ["START_BEHIND_SC", "DEPLOYED", "PICKUP", "TRAIN", "UNLAPPING", "IN_THIS_LAP"],
     "lightsOffPhases": ["IN_THIS_LAP", "RESTART"],
     "pitCamMaxM": 250,
     "model": {

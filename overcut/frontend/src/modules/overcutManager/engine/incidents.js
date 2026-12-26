@@ -375,7 +375,7 @@ export const firstBrakeOf = (circuit) => {
  * (positive = slower; launchToTime of it goes on lap 1), `outcomes` contactOutcome's for every
  * car caught in a first-corner touch, `bunching` the sum of the pairs' overlap.
  */
-export const turnOnePlan = ({ cars, circuit, year, wetness = 0, grid, stream }) => {
+export const turnOnePlan = ({ cars, circuit, year, wetness = 0, grid, stream, candidates = 1, temper = 1 }) => {
   const spec = REL.turnOne;
   const era = byYear(spec.launch, year);
   const cal = calibrationFor(year);
@@ -401,7 +401,7 @@ export const turnOnePlan = ({ cars, circuit, year, wetness = 0, grid, stream }) 
   for (let j = 1; j < arrivals.length; j += 1) {
     const a = arrivals[j - 1].k;
     const b = arrivals[j].k;
-    const p = cal.turnOne * overlap[j] * ((risk(cars[a]) + risk(cars[b])) / 2) * wet;
+    const p = Math.min(spec.maxChance, cal.turnOne * candidates * temper * overlap[j] * ((risk(cars[a]) + risk(cars[b])) / 2) * wet);
     if (involved.has(a) || involved.has(b) || !stream.chance(p)) continue;
     const ids = [a, b];
     for (let next = j + 1; next < arrivals.length; next += 1) {

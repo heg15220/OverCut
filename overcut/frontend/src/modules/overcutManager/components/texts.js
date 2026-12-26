@@ -824,6 +824,10 @@ export const radioText = (career, message, names) => {
       return t(`Ingeniero a ${who}: «Box la próxima vuelta, ${COMPOUND[message.compound]()}».`, `Engineer to ${who}: "Box next lap, ${COMPOUND[message.compound]()}."`);
     case "hot":
       return t(`Ingeniero a ${who}: «Temperaturas de neumáticos altas. Cuida las gomas en la salida de curva».`, `Engineer to ${who}: "Tyre temperatures are high. Look after them on corner exit."`);
+    case "fuel-dry":
+      return message.laps > 0
+        ? t(`Ingeniero a ${who}: «Combustible para ${message.laps} ${message.laps === 1 ? "vuelta" : "vueltas"} y no hay parada prevista. Hay que entrar».`, `Engineer to ${who}: "Fuel for ${message.laps} more ${message.laps === 1 ? "lap" : "laps"} and no stop planned. We have to box."`)
+        : t(`Ingeniero a ${who}: «¡Depósito vacío! Entra ya o nos quedamos tirados».`, `Engineer to ${who}: "Tank's empty! Box now or we'll stop on track."`);
     case "fuel":
       return t(`Ingeniero a ${who}: «Vamos justos de gasolina: modo pobre o no llegamos».`, `Engineer to ${who}: "We're marginal on fuel: lean mix or we won't make it."`);
     case "battery":
@@ -849,6 +853,7 @@ export const radioText = (career, message, names) => {
     case "floor-damage":
       return t(`Ingeniero a ${who}: «Tenemos daño en el suelo, ${message.loss.toFixed(1)}s por vuelta. No se puede cambiar en boxes».`, `Engineer to ${who}: "We have floor damage, ${message.loss.toFixed(1)}s a lap. It can't be changed at a stop."`);
     case "puncture":
+      if (message.worn) return t(`${who}: «¡Ha reventado la rueda! No quedaba goma». Ingeniero: «Box, box».`, `${who}: "The tyre's gone! There was nothing left on it." Engineer: "Box, box."`);
       return t(`${who}: «¡Pinchazo! He pasado por encima de restos». Ingeniero: «Box, box».`, `${who}: "Puncture! I ran over some debris." Engineer: "Box, box."`);
     case "track-limits":
       return t(`Ingeniero a ${who}: «Bandera blanca y negra por límites de pista. Una más y es sanción».`, `Engineer to ${who}: "Black and white flag for track limits. One more and it's a penalty."`);
@@ -1017,6 +1022,7 @@ export const commentary = (event, names, track) => {
     case "damage":
       return t(`${a} daña el ${DAMAGE_PART[event.part]?.() ?? event.part}: ${event.loss.toFixed(1)}s por vuelta`, `${a} damages the ${DAMAGE_PART[event.part]?.() ?? event.part}: ${event.loss.toFixed(1)}s a lap`);
     case "puncture":
+      if (event.worn) return t(`¡Revienta un neumático de ${a}${at}: estaba gastado!`, `A worn tyre blows on ${a}'s car${at}!`);
       return t(`¡Pinchazo de ${a}${at}${event.debris ? " por los restos" : ""}!`, `${a} has a puncture${at}${event.debris ? " from the debris" : ""}!`);
     case "lead":
       return t(`${a} toma el liderato`, `${a} takes the lead`);
@@ -1029,7 +1035,7 @@ export const commentary = (event, names, track) => {
       if (event.failure && FAILURE[event.failure]) return t(`${a} abandona: ${FAILURE[event.failure]()}${event.smoke ? " (humo)" : ""}`, `${a} is out: ${FAILURE[event.failure]()}${event.smoke ? " (smoke)" : ""}`);
       return t(`${a} abandona${at}: ${STATUS[event.reason] ? STATUS[event.reason]().toLowerCase() : ""}`, `${a} is out${at}: ${STATUS[event.reason] ? STATUS[event.reason]().toLowerCase() : ""}`);
     case "sc":
-      return t("¡Coche de seguridad en pista!", "Safety car deployed!");
+      return event.upgraded ? t("El VSC pasa a coche de seguridad", "The VSC becomes a safety car") : t("¡Coche de seguridad en pista!", "Safety car deployed!");
     case "vsc":
       return t("Coche de seguridad virtual", "Virtual safety car");
     case "sc-in":

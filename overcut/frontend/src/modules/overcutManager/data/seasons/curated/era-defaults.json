@@ -174,9 +174,9 @@
       { "from": 2014, "to": 2026, "value": ["time5", "time10", "driveThrough", "stopGo"], "status": "pending", "note": "Tarea fase 3: +5/+10 s desde 2014 (el +10 s podría ser de 2016; por verificar)." }
     ],
     "redFlag": [
-      { "from": 1950, "to": 2004, "value": { "restart": "standing", "aggregate": true, "tyreChanges": true }, "status": "pending", "note": "Carrera reanudada como segunda parte con tiempos agregados." },
-      { "from": 2005, "to": 2005, "value": { "restart": "rolling", "aggregate": false, "tyreChanges": false }, "status": "pending", "note": "Reanudación tras el coche de seguridad; 2005 prohibía cambiar neumáticos." },
-      { "from": 2006, "to": 2017, "value": { "restart": "rolling", "aggregate": false, "tyreChanges": true }, "status": "pending" },
+      { "from": 1950, "to": 2004, "value": { "restart": "standing", "aggregate": false, "tyreChanges": true }, "status": "derived", "note": "Decisión de diseño del 26/12/2026: tras bandera roja se sale siempre parado desde la parrilla, como al principio. En la realidad la segunda parte sumaba los tiempos de la primera; aquí no se suman." },
+      { "from": 2005, "to": 2005, "value": { "restart": "standing", "aggregate": false, "tyreChanges": false }, "status": "derived", "note": "Decisión de diseño del 26/12/2026 (parrilla siempre); en la realidad se reanudaba tras el coche de seguridad. 2005 prohibía cambiar neumáticos." },
+      { "from": 2006, "to": 2017, "value": { "restart": "standing", "aggregate": false, "tyreChanges": true }, "status": "derived", "note": "Decisión de diseño del 26/12/2026 (parrilla siempre); en la realidad se reanudaba tras el coche de seguridad." },
       { "from": 2018, "to": 2026, "value": { "restart": "standing", "aggregate": false, "tyreChanges": true }, "status": "pending", "note": "Salida parada tras bandera roja (año exacto del cambio por verificar)." }
     ],
     "startProcedure": [

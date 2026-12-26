@@ -46,7 +46,7 @@
     "uiTone": {"type": "object", "additionalProperties": false, "required": ["hz", "durationSec"], "properties": {"hz": {"$ref": "#/definitions/positive"}, "durationSec": {"$ref": "#/definitions/positive"}}},
     "rpm": {"type": "integer", "minimum": 1000, "maximum": 25000},
     "text": {"type": "string", "minLength": 1},
-    "scPhase": {"enum": ["DEPLOYED", "PICKUP", "TRAIN", "UNLAPPING", "IN_THIS_LAP", "RESTART"]},
+    "scPhase": {"enum": ["START_BEHIND_SC", "DEPLOYED", "PICKUP", "TRAIN", "UNLAPPING", "IN_THIS_LAP", "RESTART"]},
     "scCue": {"type": "object", "additionalProperties": false, "required": ["alert", "radio"], "properties": {"alert": {"type": ["string", "null"]}, "radio": {"type": "boolean"}}},
     "engine": {
       "type": "object",

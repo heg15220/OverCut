@@ -13,6 +13,7 @@
  *   - RF-SIM-15 / RNF-05: byte-identical with race control turned up.
  */
 
+import { gridSlotOf } from "../trackData";
 import { fallbackBootstrap } from "../../../overcutTrayectoria/data/fallbackBootstrap";
 import { eraProfileFor } from "../../../overcutTrayectoria/engine/eras";
 import { reference } from "../../data/reference";
@@ -253,29 +254,38 @@ describe("RF-SIM-10 · race control on the track", () => {
   });
 
   it.each([
-    [1976, "standing", true],
-    [2010, "rolling", false],
-    [2024, "standing", false],
-  ])("a red flag in %i restarts %s (aggregate %s) by the era's procedure", (year, procedure, aggregate) => {
+    [1976, 1],
+    [2010, 5],
+    [2024, 5],
+  ])("a red flag in %i restarts from the grid under the lights, as the race started", (year, lights) => {
     const state = startStep(year, `step-red-${year}`);
     stepFor(state, state.race.baseLap * 8);
     state.pendingRed = "crash";
     stepOnce(state);
     expect(state.events.some((event) => event.type === "red")).toBe(true);
     let guard = 0;
+    let slots = null;
     while (!state.events.some((event) => event.type === "restart") && guard < 4000) {
+      if (state._sim.red && state._sim.red.slot) slots = state._sim.red;
       stepOnce(state);
       guard += 1;
     }
     const restart = state.events.find((event) => event.type === "restart");
-    expect(restart).toMatchObject({ procedure, aggregate });
-    // A rolling restart is behind the safety car; a standing one restarts the DRS count.
-    expect(procedure === "rolling" ? Boolean(state.safetyCar && !state.safetyCar.virtual) : state.restartLap > 0).toBe(true);
-    // Lined up (not in aggregate eras): the first cars on the leader's lap a grid slot or so apart.
+    expect(restart).toMatchObject({ procedure: "standing", aggregate: false });
+    expect(state.safetyCar).toBeNull();
+    expect(state.restartLap).toBeGreaterThan(0);
+    expect(state.events.filter((event) => event.type === "restartLight").map((event) => event.n)).toEqual(Array.from({ length: lights }, (_, k) => k + 1));
+    // Still, in the painted boxes from the pole back, each in its column.
     const sim = state._sim;
-    const lead = state.cars.map((car, i) => i).filter((i) => sim.active[i] && !sim.inPit[i] && sim.laps[i] >= state.lap - 1).sort((x, y) => sim.P[y] - sim.P[x]);
-    const gaps = lead.slice(1, 6).map((i, k) => (sim.P[lead[k]] - sim.P[i]) * sim.tables.length);
-    expect(aggregate || gaps.every((gap) => gap < 60)).toBe(true);
+    const boxes = state.cars.map((car, i) => i).filter((i) => Number.isFinite(slots.slot[i]) && sim.active[i]).sort((x, y) => (sim.P[y] % 1) - (sim.P[x] % 1));
+    expect(boxes.length).toBeGreaterThan(8);
+    boxes.forEach((i) => {
+      expect(Math.abs(sim.P[i] - slots.slot[i]) * sim.tables.length).toBeLessThan(0.5);
+      expect(Math.abs(sim.lat[i] - slots.lat[i])).toBeLessThan(0.6);
+      expect(sim.drive.launching[i]).toBe(1);
+    });
+    const pole = gridSlotOf(sim.side.track, 0).P;
+    expect(Math.min(...boxes.map((i) => Math.abs((((sim.P[i] - pole) % 1) + 1.5) % 1 - 0.5) * sim.tables.length))).toBeLessThan(0.5);
     runStepToFinish(state);
     expect(state.finished).toBe(true);
     expect(illegalEvents(state)).toEqual([]);
