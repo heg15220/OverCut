@@ -413,7 +413,9 @@ def mugello(g,n):
     g.rail((60.17,-6.91),(124.3,-6.91),g.h,2.25)
     aerials(g,110.13,3.64,g.h)
     for x in (63.41,122.46):
-        g.box(x,-6.84,3.73,1.45,.03,g.h,SHADOW)
+        # The shafts project over the lane from the first floor up only.
+        g.box(x,-5.52,3.73,1.45,.03,4.44,SHADOW)
+        g.box(x,-6.84,3.73,1.45,4.44,g.h,SHADOW)
     g.box(92.46,-7.28,21.97,.41,18.81,g.h,WHITE)
 
 

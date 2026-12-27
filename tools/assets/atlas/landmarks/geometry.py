@@ -41,6 +41,12 @@ def frame(site,record):
     a = math.radians(record["headingDeg"])
     axis = np.array([math.sin(a),-math.cos(a)])
     side = np.array([-axis[1],axis[0]])
+    back = record.get("setbackM")
+    if back:
+        # Metres away from the pit road, to leave the crews their room.
+        route = shp.get_coordinates(site.pit.route)
+        toward = route[int(np.argmin(np.sum((route-center)**2,axis=1)))]-center
+        center = center-side*back*math.copysign(1.,toward@side)
     return center,axis,side
 
 

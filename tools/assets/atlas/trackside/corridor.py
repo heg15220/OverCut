@@ -88,6 +88,7 @@ class Corridor:
             fill(p)
         if site.pit:
             fill(site.pit.route.buffer(site.pit.guard+.25, quad_segs=3))
+            fill(site.pit.service)
         for t in trees:
             c = tuple(int(v) for v in ring([t[:2]])[0])
             cv.circle(self.solid, c, 1, 1, -1)

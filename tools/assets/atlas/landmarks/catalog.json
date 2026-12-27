@@ -383,7 +383,7 @@
   "24": [
     {
       "kind": "pitblock",
-      "name": "Mugello · Palazzina box",
+      "name": "Mugello · Palazzina box", "setbackM": 1.25,
       "lon": 11.3714118,
       "lat": 43.9968534,
       "headingDeg": 24.24,
@@ -847,7 +847,7 @@
   "66": [
     {
       "kind": "wing",
-      "name": "Silverstone Wing",
+      "name": "Silverstone Wing", "setbackM": 1.35,
       "lon": -1.021412,
       "lat": 52.0693297,
       "headingDeg": 35.27,
@@ -1763,7 +1763,7 @@
     },
     {
       "kind": "pitblock",
-      "name": "Pit Garages and Pit Roof Suites",
+      "name": "Pit Garages and Pit Roof Suites", "setbackM": 1.4,
       "lon": 145.2317136,
       "lat": -38.5010259,
       "headingDeg": 341.72,

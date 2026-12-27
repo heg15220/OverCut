@@ -383,7 +383,7 @@ def barriers(site,layer,stats):
     safe=site.lane(.32)
     pit=getattr(site,"pit",None)
     if pit:
-        safe=safe.union(pit.drive)
+        safe=safe.union(pit.drive).union(pit.service)
     dress=getattr(site,"dress",None)
     if dress:
         # The surveyed corridor owns its two walls. Keep what lies outside.
@@ -407,7 +407,7 @@ def barriers(site,layer,stats):
         shape=line.intersection(site.window)
         if oval and b in ("wall","guard_rail","retaining_wall","fence") and zone.intersects(shape):
             shape=shape.difference(zone)
-        if pit and pit.drive.intersects(shape):
+        if pit and (pit.drive.intersects(shape) or pit.service.intersects(shape)):
             shape=shp.union_all([pit.barriers(seg) for seg in lines(shape) if seg.length>.25])
         if safe.intersects(shape):
             shape=shape.difference(safe)

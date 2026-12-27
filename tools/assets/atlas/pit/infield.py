@@ -227,6 +227,7 @@ def build(site,layer,stats):
     used=[]
     def available(shape):
         return (not site.reserved.intersects(shape) and not lane.drive.intersects(shape)
+                and not lane.service.intersects(shape)
                 and len(excluded.query(shape,predicate="intersects"))==0
                 and all(not shape.intersects(other) for other in used))
     for p,h in sorted(poles(site),key=lambda pair:-pair[1]):
@@ -257,7 +258,7 @@ def build(site,layer,stats):
         p=interpolate(at,lane.s,lane.q)
         outward=unit(interpolate(at,lane.s,lane.n))*lane.side
         along=np.array([outward[1],-outward[0]])
-        center=p+outward*(lane.half+1.48)
+        center=p+outward*(lane.depth+.62)      # behind the crews, against the paddock
         pad=shp.Polygon([center+along*x+outward*z for x,z in [(-1.85,-.54),(1.85,-.54),(1.85,.54),(-1.85,.54)]])
         if not available(pad):
             continue

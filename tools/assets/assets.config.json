@@ -1769,6 +1769,16 @@
       }
     }
   },
+  "atlasService": {
+    "$comment": "Zona de trabajo de los mecánicos en los boxes del Atlas (RF-SIM-12, RF-3D-03, RNF-07). Metros desde el centro del coche parado: garageM hacia los garajes, aheadM y behindM a lo largo de la calle. bandM es la altura sobre el suelo del box en la que nada puede estorbar. marginM se añade en los generadores (atlas/pit/service.py). riseM es el escalón máximo del suelo bajo un mecánico. pit/crew-audit.mjs mide los puestos de todas las épocas (data/balance/pit-crew.json) y falla si no caben aquí. El radio libre de cada mecánico es pit-crew.json clearance.figureRadiusM.",
+    "garageM": 3.45,
+    "aheadM": 4.9,
+    "behindM": 4.2,
+    "bandM": [0.35, 1.8],
+    "marginM": 0.3,
+    "riseM": 0.25,
+    "minTeams": 2
+  },
   "safetyCar": {
     "$comment": "Coche de seguridad (RF-3D-02, RF-3D-04, SRS §7.3: sin marcas de terceros). Modelo 'Mercedes SLS Safety Car' de Dave Love (Sketchfab, CC BY 4.0, modificado). Original en <caché>/sources/safety-car/ (no versionado). La librea se pinta en 3D sobre la carrocería (blender/safety_car_texels.py + safety_car_livery.py) en el marco del modelo importado en Blender: metros, X a la izquierda del coche, Y hacia atrás (morro en -Y), Z arriba. Colores del logo de OverCut; textos en Archivo (OFL, <caché>/fonts).",
     "source": "sources/safety-car/mercedes_sls_safety_car.glb",

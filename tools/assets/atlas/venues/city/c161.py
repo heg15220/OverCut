@@ -396,7 +396,9 @@ def unit(g, item, word, index):
         f.side(-9.6, .1, u, 8.72, 9.9, "#4a555c", side=w)
         for v in (-5.8, -13, -20, -27):
             f.side(v-.04, v+.04, u+.03*w, 0, 9., "#6d7273", side=w)
-        f.box(u-.3, u+.3, -.3, .3, 0 if w > 0 else 3.9, 8.75, "#3c4a4b", "metal", skip="td")
+        # The upper floor flies over the crews: the ends rest at the doors.
+        f.box(u-.3, u+.3, -.3, .3, 3.9, 8.75, "#3c4a4b", "metal", skip="t")
+        f.box(u-.3, u+.3, door-.5, door, 0, 4.0, "#3c4a4b", "metal", skip="td")
     # Stair gap up to the next unit (towards Turn 1).
     g0, g1 = e0-3., e0
     f.wall(g0, g1, -4.6, -.6, 8.7, "#4c5557", "stone")
@@ -404,8 +406,8 @@ def unit(g, item, word, index):
     f.wall(g0, g1, -D+.2, -.6, 8.7, wall, "stone", -1)
     for k in range(4):
         lo, hi = k*2.2, (k+1)*2.2
-        v = -1.4-k % 2*1.6
-        f.beam((g0+.4 if k % 2 else g1-.4, v, lo), (g1-.4 if k % 2 else g0+.4, v, hi), 1.3, "#8b9294", "metal", .14)
+        v = -2.8-k % 2*1.2
+        f.beam((g0+.4 if k % 2 else g1-.4, v, lo), (g1-.4 if k % 2 else g0+.4, v, hi), 1.15, "#8b9294", "metal", .14)
     f.beam((g0, 0, 8.72), (g1, 0, 8.72), .3, "#3c4a4b")
     f.beam((g0, .1, 9.8), (g1, .1, 9.8), .06, STEEL)
     # Flags along the terrace rail.
@@ -426,12 +428,12 @@ def control(g, item):
     pale, fascia, frame = "#b9bcbc", "#c9cbc8", "#4a565c"
     teal = "#4f8486"
     f.flat(e0, e1, -2.4, 1.6, .055, "#9d9c97", "stone")
-    f.wall(e0+.4, e1-.4, -2.4, -.6, 3.8, "#a9acab", "stone")
-    f.wall(e0+.9, e1-.9, -2.36, 1.0, 3.2, teal, "glass")
-    f.mullions(e0+.9, e1-.9, -2.36, 1.0, 3.2, 2.9, frame, .05)
-    f.flat(e0, e1, -2.4, 0, 3.8, "#c4c6c2", up=-1)
+    f.wall(e0+.4, e1-.4, -3.2, -.6, 3.8, "#a9acab", "stone")
+    f.wall(e0+.9, e1-.9, -3.16, 1.0, 3.2, teal, "glass")
+    f.mullions(e0+.9, e1-.9, -3.16, 1.0, 3.2, 2.9, frame, .05)
+    f.flat(e0, e1, -3.2, 0, 3.8, "#c4c6c2", up=-1)
     for u in np.linspace(e0+.6, e1-.6, 10):
-        f.beam((u, -1.35, 0), (u, -.2, 3.8), .26, "#45525a", deep=.34)
+        f.beam((u, -2.9, 0), (u, -1.3, 3.8), .26, "#45525a", deep=.34)
     f.wall(e0, e1, 0, 3.8, 4.3, fascia)
     for lo, hi, v0, lean in ((4.3, 7.0, .05, .35), (8.0, 11.4, .3, .75)):
         ret = 6.
@@ -447,11 +449,12 @@ def control(g, item):
             f.side(-ret, v0, u+.04*w, (lo+hi)/2-.05, (lo+hi)/2+.05, "#33403f", "metal", w)
     f.wall(e0, e1, 0, 7.0, 8.0, fascia)
     for u, w in ((e0, -1), (e1, 1)):
-        f.side(-D, 0, u, -.6, 12.0, pale, "stone", w)
+        f.side(-D, -3.2, u, -.6, 12.0, pale, "stone", w)
+        f.side(-3.2, 0, u, 3.8, 12.0, pale, "stone", w)
         for v in np.arange(-D+4, -6, 4.):
             f.side(v-.03, v+.03, u+.03*w, 0, 12., "#949998", side=w)
         f.side(-20.4, -17.6, u+.04*w, 1.1, 3.1, teal, "glass", w)
-        f.box(u-.25, u+.25, -.5, .1, 0, 12., "#5a666a", "metal", skip="td")
+        f.box(u-.25, u+.25, -.5, .1, 3.8, 12., "#5a666a", "metal", skip="t")
     f.wall(e0, e1, -D, -.6, 12.0, pale, "stone", -1)
     f.wall(e0+2, e1-2, -D-.03, 5, 7, GLASS, "glass", -1)
     f.wall(e0+2, e1-2, -D-.03, 8.8, 10.6, GLASS, "glass", -1)

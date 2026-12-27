@@ -1559,6 +1559,9 @@ def promenade(g):
     """Restaurants under the pit promenade and the umbrella pines."""
     q = g.survey.points(g.find("Restaurants under")[0])
     face, back = q[:9], q[:8:-1]
+    # The promenade above them is the back of the boxes in the race data.
+    clear = g.site.pit.clear_of_crews(back)
+    face, back = face+clear-back, clear
     top_at = lambda p: max(-.4, g.ground(p)+.4)
     for i in range(8):
         a, b = face[i], face[i+1]

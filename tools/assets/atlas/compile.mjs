@@ -50,7 +50,7 @@ const pits=read(join(here,"pit/ways.json"));
 const infield=read(join(here,"pit/infield.json"));
 const pitDimensions=read(join(manager,"data/balance/atlas-pits.json"));
 const code={
-  survey:files(at(["survey.py","atlasgeo.py","measured.py","groundwork.py","pointheight.py","distance.py","context/district.py","orthos/canopy.py","paddock.py","trackside/palms.json"])),
+  survey:files(at(["survey.py","atlasgeo.py","measured.py","groundwork.py","pointheight.py","distance.py","context/district.py","orthos/canopy.py","paddock.py","trackside/palms.json","pit/service.py"]))+JSON.stringify(read(join(here,"../assets.config.json")).atlasService),
   base:files([join(atlas,"../../data/balance/atlas-kerbs.json"),...at(["glb.mjs","components.mjs","botany.mjs","sprayBake.mjs"]),
     ...["road.js","roadMaterials.js","roadTerrain.js","surroundingsFlora.js","surroundingsLayout.js"].map(s=>join(atlas,s)),
     join(manager, "data/balance/atlas-grid.json"), join(manager, "data/balance/atlas-verges.json")]),

@@ -12,6 +12,20 @@ La selección exige una fachada exterior larga orientada hacia el carril registr
 
 Ejecutar `pit/test_front.py` con el Python del Atlas tras compilar. El informe de Blender conserva las medidas por tramo en `stats.pitFront.runs`. El número de módulos estimado es solo visual y no determina las plazas para las paradas del motor.
 
+## Sitio para los mecánicos
+
+RF-SIM-12, RF-3D-02/03, RNF-07 y SRS §7.2. El motor reparte los equipos por todo el frente de garajes, con entre 2 y 21 equipos, así que cualquier punto del frente puede ser un box. `atlasService` de `tools/assets/assets.config.json` fija la franja que debe quedar libre: 3,45 m desde el centro del coche hacia los garajes, 4,9 m por delante y 4,2 m por detrás, entre 0,35 y 1,8 m de altura. `service.py` la reserva al construir. Los edificios, muros, vallas, árboles y puestos de asistencia que entran en ella se retranquean hasta su borde. La calle, los boxes y las cotas del carril no cambian. Si el terreno sube o baja más de `riseM`, la plataforma se prolonga hasta las puertas.
+
+`crew-audit.mjs` lo comprueba en 129 posiciones por circuito con los puestos de todas las épocas de `data/balance/pit-crew.json`, incluidos los de repostaje. Falla si algún mecánico queda a menos de `clearance.figureRadiusM` de una malla o sobre un escalón mayor que `riseM`. También falla si `atlasService` se queda corto para los puestos.
+
+```powershell
+node pit/crew-audit.mjs --strict                 # modelos instalados
+node pit/crew-audit.mjs --stage --strict 161 13  # antes de instalar
+node pit/crew-audit.mjs --layouts --strict       # versiones históricas de collect.py
+```
+
+Los edificios con módulo propio pueden necesitar un ajuste. `setbackM` en `landmarks/catalog.json` aleja un edificio de la calle y `venues/city/c<id>.py` coloca los pilares de cada urbano.
+
 ## Cobertura de este corte
 
 Se han registrado 154 vías de servicio para los recorridos cerrados. En 114 casos hay ejes cartográficos en `ways.json`, siete proceden de [ortofotografía](PHOTO.md), cinco de [accesos interiores documentados](PHOTO_EXTRA.md) y en Chicago se usa el [plano del evento de 2025](https://www.nascarchicago.com/wp-content/uploads/sites/1039/2025/06/05/CHI-25-1288109-2025-CSR-Course-Map-Clubs-1.pdf) y la ortofoto. Los otros 27 conservan la marca `apron`. Representan una vía provisional sobre una zona despejada cuando falta evidencia suficiente de la ruta exacta de competición. No mezclar revisiones del trazado y de los boxes.

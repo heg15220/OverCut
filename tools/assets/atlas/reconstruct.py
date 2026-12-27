@@ -205,6 +205,8 @@ def construct(number):
     import trackside
     from trackside import evidence
     laser = evidence.apply(site)
+    from pit import service
+    service.clear(site)
     # The graded platform reaches the wall, so survey the corridor first.
     site.dress = trackside.prepare(site,survey["trees"])
     site.ground=Ground(site)
@@ -342,6 +344,7 @@ def construct(number):
             meshes.extend(infield.build(site,collection("43 · Infield and pit stations"),stats))
     if number in (106,116) or site.site.get("crossing"):
         meshes.extend(bridges.build(site,collection("41 · Crossovers"),stats))
+    stats["boxSetback"] = site.setback
     stats["lidar"] = site.lidar.summary()
     stats["estimatedCanopyHeights"]=survey["estimatedCanopyHeights"]
     stats["photogrammetricTreeHeights"]=survey.get("photogrammetricTreeHeights",0)

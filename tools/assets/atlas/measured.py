@@ -126,12 +126,16 @@ class Corridor:
         self.walls = []
         cut = self.site.lane(.03)
         if self.site.pit:
-            cut = cut.union(self.site.pit.drive)
+            cut = cut.union(self.site.pit.drive).union(self.site.pit.service.buffer(.25))
         shp.prepare(cut)
         for item in s.data["walls"]:
             if item["kind"] in ("none", "building"):
                 continue
             line = shp.LineString(s.points(item))
+            if self.site.pit and self.site.pit.service.intersects(line):
+                # A wall along the boxes moves behind the crews. Only what
+                # crosses them, such as the end of a run, is left out.
+                line = shp.LineString(self.site.pit.clear_of_crews(shp.get_coordinates(line.segmentize(1.))))
             line = line.difference(cut) if cut.intersects(line) else line
             for part in getattr(line, "geoms", [line]):
                 if part.geom_type == "LineString" and part.length > .8:

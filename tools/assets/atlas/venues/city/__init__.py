@@ -20,7 +20,7 @@ class City:
                       lamp=Batch("city-lamps", roughness=.4))
         self.keep = site.lane(.6)
         if site.pit:
-            self.keep = self.keep.union(site.pit.drive.buffer(.3))
+            self.keep = self.keep.union(site.pit.drive.buffer(.3)).union(site.pit.service)
         shp.prepare(self.keep)
 
     def finish(self):

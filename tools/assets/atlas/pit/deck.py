@@ -7,6 +7,7 @@ paint remain independent. Untagged crossfalls and finishes are estimates.
 from atlasgeo import HERE, LineString, cv, load, math, np, save, shp
 from pit.registry import ease, length, normal, register, sample
 from pit.pack import compact
+from pit import service
 from scipy.ndimage import gaussian_filter1d, median_filter
 from scipy.spatial import cKDTree
 
@@ -33,6 +34,11 @@ class Lane:
         self.drive = self.route.buffer(self.guard,quad_segs=5)
         self.resited = self.removed = 0.
         shp.prepare(self.drive)
+        # Where the crews work, up to the doors of the garages.
+        self.depth = service.depth(row["kind"])
+        self.service = service.strip(row)
+        shp.prepare(self.service)
+        self.levelled = False
 
     def locate(self,points):
         """Close projection on a polyline with distinct start and end."""
@@ -50,7 +56,7 @@ class Lane:
         """Follow the surveyed wall with small corrections on straight
         reaches. Cut openings at crossing roads instead of bending the ends
         of a fence into the direction of traffic."""
-        if not self.drive.intersects(line):
+        if not self.drive.intersects(line) and not self.service.intersects(line):
             return line
         q = np.array(line.segmentize(1.7).coords)
         d,s,x,z = self.locate(q).T
@@ -58,15 +64,33 @@ class Lane:
         delta = np.column_stack([x,z])
         direction = delta/np.maximum(gap,.001)[:,None]
         alignment = np.abs((normal(q)*direction).sum(axis=1))
-        move = (gap>self.guard-1.82)&(gap<self.guard+.21)&(alignment>.90)
+        # Behind the boxes the wall stands clear of the crews, not of the road.
+        work = service.RULE
+        k = np.clip(np.searchsorted(self.s,s),0,len(self.s)-1)
+        boxes = ((s>self.a-work["behindM"]-.3)&(s<self.b+work["aheadM"]+.3)&
+                 ((delta*self.n[k]).sum(1)*self.side>0))
+        edge = np.where(boxes,self.depth+.09,self.guard)
+        move = (gap>edge-np.where(boxes,3.2,1.82))&(gap<edge+.21)&(alignment>.90)
         if move.any():
-            shift = direction*(self.guard+.21-gap)[:,None]
+            shift = direction*(edge+.21-gap)[:,None]
             q[move] += shift[move]
             self.resited += np.linalg.norm(np.diff(q,axis=0),axis=1)[move[1:]&move[:-1]].sum()
             line = LineString(q)
-        safe=line.difference(self.drive)
+        safe=line.difference(self.drive.union(self.service))
         self.removed += max(0,line.length-safe.length)
         return safe
+
+    def clear_of_crews(self,points):
+        """Points of a structure behind the boxes, moved out of the strip."""
+        q = np.asarray(points,float).copy()
+        d,s,x,z = self.locate(q).T
+        gap = np.sqrt(d)
+        delta = np.column_stack([x,z])
+        k = np.clip(np.searchsorted(self.s,s),0,len(self.s)-1)
+        a,b = self.a-service.RULE["behindM"]-1.,self.b+service.RULE["aheadM"]+1.
+        near = (gap>2.)&(s>a)&(s<b)&((delta*self.n[k]).sum(1)*self.side>0)
+        need = np.where(near,np.maximum(0,self.depth+.3-gap),0.)
+        return q+delta/np.maximum(gap,.001)[:,None]*need[:,None]
 
     def ramp(self,s):
         # The ground profiles from IGN LiDAR HD, Land Steiermark ALS and
@@ -109,7 +133,23 @@ class Lane:
         self.level = gaussian_filter1d(self.level,4,mode="nearest")
         steps = (0,self.half*.56,-self.half*.56,self.half,-self.half,
                  self.half+.9,-self.half-.9,self.half+4.5,-self.half-4.5)
-        return [(q+n*k)[::(3 if abs(k)>self.half else 2)] for k in steps]
+        lines = [(q+n*k)[::(3 if abs(k)>self.half else 2)] for k in steps]
+        # A bank or a kerbed step at the garages would bury the crews. Only
+        # there is the shelf of the lane carried as far as the doors.
+        at = self.boxes(self.s)>.99
+        if at.any():
+            outer = np.linspace(self.half,self.depth+.2,6)
+            step = np.array([ground.sample(q[at]+n[at]*self.side*k)-self.level[at] for k in outer])
+            self.levelled = bool(np.quantile(np.abs(step),.995)>.6*service.RULE["riseM"])
+        if self.levelled:
+            at = self.boxes(self.s)>0
+            lines += [(q[at]+n[at]*self.side*k)[::3] for k in (self.depth+.35,self.depth+2.4,self.depth+4.9)]
+        return lines
+
+    def boxes(self,s):
+        """1 along the row of garages, easing to 0 in 5 m at both ends."""
+        a,b = self.a-service.RULE["behindM"],self.b+service.RULE["aheadM"]
+        return ease((s-a+5.)/5.)*ease((b+5.-s)/5.)
 
     def heights(self,p,s):
         y,dist,edge,bridge = self.ground.cross_section(p)
@@ -135,12 +175,18 @@ class Lane:
         return level,margin,dist-edge,bridge
 
     def grade(self,p,h):
-        active=self.tree.query(p,distance_upper_bound=self.half+5.5)[0]<self.half+5.5
+        reach=(self.depth if self.levelled else self.half)+5.5
+        active=self.tree.query(p,distance_upper_bound=reach)[0]<reach
         points = p[active]
-        d,s,_,_ = self.locate(points).T
+        d,s,x,z = self.locate(points).T
         y,margin,verge,bridge = self.heights(points,s)
         # Do not let a service strip change the ground beneath a bridge.
-        factor = (1-ease((np.sqrt(d)-self.half-.55)/4.4))*ease(verge/.9)
+        flat = self.half+.55
+        if self.levelled:
+            k = np.clip(np.searchsorted(self.s,s),0,len(self.s)-1)
+            garage = (x*self.n[k,0]+z*self.n[k,1])*self.side>0
+            flat = flat+np.where(garage,self.boxes(s),0.)*(self.depth+.3-flat)
+        factor = (1-ease((np.sqrt(d)-flat)/4.4))*ease(verge/.9)
         factor[bridge]=0
         h[active]+=factor*(y-.084-h[active])
 

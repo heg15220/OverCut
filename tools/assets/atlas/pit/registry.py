@@ -417,7 +417,8 @@ def clear_service(site,trees):
     shp.prepare(corridor)
     x,z=np.array([t[:2] for t in trees]).T
     remove=shp.intersects_xy(corridor,x,z)
-    return [t for t,hit in zip(trees,remove) if not hit or t[7] not in ("grove","crown")]
+    from pit import service
+    return service.trees(row,[t for t,hit in zip(trees,remove) if not hit or t[7] not in ("grove","crown")])
 
 
 def batch(ids):

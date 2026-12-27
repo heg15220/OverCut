@@ -499,9 +499,10 @@ def _bend(site,b,parts):
                 p.face(prev,a,4.55,2.64,3.74,WOODLAND)
                 p.bar((prev,4.48,1.78),(a,4.48,1.78),.061,ALLOY)
                 for u in np.linspace(a-7.6,a-.72,5):
-                    p.bar((u,2.9,.05),(u,2.9,.99),.05)
-                    p.bar((u,2.9,.99),(u,4.17,.99),.05)
-                    p.bar((u,4.17,.99),(u,4.17,.05),.05)
+                    # Hoops along the wall, out of the way of the crews.
+                    p.bar((u-.6,4.42,.05),(u-.6,4.42,.99),.05)
+                    p.bar((u-.6,4.42,.99),(u+.6,4.42,.99),.05)
+                    p.bar((u+.6,4.42,.99),(u+.6,4.42,.05),.05)
             else:
                 p.panes(prev+.41,a-.39,4.51,.01,2.93,shade="#b6c4cf")
         for j in range(count):
