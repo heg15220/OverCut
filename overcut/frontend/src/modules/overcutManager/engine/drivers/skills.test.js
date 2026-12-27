@@ -152,7 +152,7 @@ describe("RNF-06 · save migration v4 -> v5", () => {
     Object.values(saved.world.drivers).forEach((driver) => delete driver.skills);
     const ratings = Object.fromEntries(Object.values(saved.world.drivers).map((driver) => [driver.id, driver.rating]));
     const loaded = validateCareer(saved);
-    expect(MANAGER_VERSION).toBe(9);
+    expect(MANAGER_VERSION).toBe(10);
     expect(loaded.v).toBe(MANAGER_VERSION);
     Object.values(loaded.world.drivers).forEach((driver) => {
       expect(Object.keys(driver.skills).sort()).toEqual([...SKILL_KEYS].sort());

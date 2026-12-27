@@ -101,7 +101,7 @@ describe("RF-CAR-05 · historical modes", () => {
     saved.v = 3;
     delete saved.mode;
     const loaded = validateCareer(saved);
-    expect(MANAGER_VERSION).toBe(9);
+    expect(MANAGER_VERSION).toBe(10);
     expect(loaded.v).toBe(MANAGER_VERSION);
     expect(loaded.mode).toBe(DEFAULT_MODE);
     // A saved world without anchors is simply not guided.

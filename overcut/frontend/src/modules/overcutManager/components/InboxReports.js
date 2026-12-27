@@ -112,7 +112,7 @@ export function RaceReport({ report: r }) {
       <Line name={t("Neto del GP", "GP net")} value={money(r.income - r.costs)} tone={r.income < r.costs ? "is-bad" : "is-good"} />
       <Line name={t("Caja al cierre", "Closing balance")} value={money(r.balance)} />
     </Block>
-    <Links links={[[ "standings", t("Mundial", "Standings") ], ["office", t("Oficina", "Office")]]} />
+    <Links links={[["championship", t("Mundial", "Standings")], ["budget", t("Presupuesto", "Budget")]]} />
   </>;
 }
 
@@ -164,7 +164,7 @@ function TrackBrief({ career }) {
       </Block>
     </>}
     <Objectives career={career} />
-    <Links links={[["calendar",t("Calendario","Calendar")],["standings",t("Mundial","Standings")]]} />
+    <Links links={[["agenda",t("Agenda","Agenda")],["championship",t("Mundial","Standings")]]} />
   </>;
 }
 
@@ -194,7 +194,7 @@ function Operations({ career }) {
         value={t(`Faltan ${j.roundsLeft} GP`, `${j.roundsLeft} GPs left`)} />)}
       {!jobs.length && <p>{t("No hay proyectos de diseño en curso.","No design projects are underway.")}</p>}
     </Block>
-    <Links links={[["car",t("Coche e I+D","Car and R&D")],["office",t("Oficina","Office")]]} />
+    <Links links={[["car",t("Coche","Car")],["budget",t("Presupuesto","Budget")]]} />
   </>;
 }
 
@@ -221,7 +221,7 @@ function Lineup({ career }) {
           value={r.complete ? t("Informe listo","Report ready") : t("En seguimiento","Scouting")} />)}
       <Line name={t("Academia","Academy")} detail={members.map(id => label(career,id)).join(" · ")} value={members.length} />
     </Block>}
-    <Links links={[["drivers",t("Pilotos","Drivers")],["market",t("Mercado","Market")],["paddock","Paddock"]]} />
+    <Links links={[["drivers",t("Pilotos","Drivers")],["market",t("Mercado","Market")],["paddock",t("Rumores","Rumours")]]} />
   </>;
 }
 

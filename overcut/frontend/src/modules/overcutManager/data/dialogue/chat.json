@@ -1,0 +1,862 @@
+{
+  "family": "chat",
+  "lines": {
+    "open": [
+      {"es": "Buenas. ¿Hablamos?", "en": "Hello. Shall we talk?"},
+      {"es": "Gracias por venir. Siéntate, por favor.", "en": "Thank you for coming. Please, take a seat."},
+      {"es": "Me pillas saliendo de una reunión, pero dime.", "en": "You have caught me coming out of a meeting, but go on."},
+      {"es": "Me alegra verte. ¿Empezamos?", "en": "Good to see you. Shall we begin?"},
+      {"es": "Tú dirás. He pedido que no nos molesten.", "en": "Go ahead. I have asked not to be disturbed."},
+      {"es": "Vaya, el jefe en persona. ¿Qué tienes en mente?", "en": "Well, the boss in person. What is on your mind?"},
+      {"es": "Vamos al asunto. No me sobra el tiempo.", "en": "Let us get on with it. I am short of time.", "when": ["broken", "tense"]}
+    ],
+    "counter": [
+      {"es": "No estamos lejos, pero falta algo.", "en": "We are not far apart, but something is missing."},
+      {"es": "Así no me sale la cuenta.", "en": "It does not add up for me like this."},
+      {"es": "Puedo moverme si tú también lo haces.", "en": "I can move if you move too."},
+      {"es": "Lo he pensado. Esta es mi respuesta.", "en": "I have thought about it. This is my answer."},
+      {"es": "Acércate un poco y lo hablamos.", "en": "Come a little closer and we can talk."},
+      {"es": "Es un comienzo. Me hace falta algo más.", "en": "It is a start. I need something more."}
+    ],
+    "accept": [
+      {"es": "Trato hecho.", "en": "We have a deal."},
+      {"es": "De acuerdo. Lo firmamos.", "en": "Agreed. Let us sign it."},
+      {"es": "Me parece bien. Adelante con ello.", "en": "That works for me. Let us go ahead."},
+      {"es": "Hecho. Me alegro de haberlo cerrado.", "en": "Done. I am glad we closed it."}
+    ],
+    "refuse": [
+      {"es": "No puedo aceptar eso.", "en": "I cannot accept that."},
+      {"es": "Así no. Lo siento.", "en": "Not like this. I am sorry."},
+      {"es": "Eso queda fuera de lo posible.", "en": "That is out of the question."},
+      {"es": "Tengo que decir que no.", "en": "I have to say no."},
+      {"es": "No es lo que necesito.", "en": "It is not what I need."},
+      {"es": "Por ahí no podemos ir.", "en": "We cannot go that way."}
+    ],
+    "evade": [
+      {"es": "Prefiero no entrar ahí.", "en": "I would rather not go there."},
+      {"es": "Ahora no te lo puedo decir.", "en": "I cannot tell you that now."},
+      {"es": "Pregúntame otra cosa.", "en": "Ask me something else."},
+      {"es": "De eso, hoy, ni palabra.", "en": "Not a word about that today."}
+    ],
+    "inform": [
+      {"es": "Te lo digo como es.", "en": "I will tell you how it is."},
+      {"es": "Pues mira, te cuento.", "en": "Well, let me tell you."},
+      {"es": "Buena pregunta. A ver.", "en": "Good question. Let me see."},
+      {"es": "No es ningún secreto.", "en": "It is no secret."},
+      {"es": "Esto que quede entre nosotros.", "en": "Let us keep this between us."}
+    ],
+    "warn": [
+      {"es": "Ten cuidado con eso.", "en": "Be careful with that."},
+      {"es": "Esto no me gusta.", "en": "I do not like this."},
+      {"es": "Así vamos mal.", "en": "We are heading the wrong way."},
+      {"es": "Te aviso para que lo tengas en cuenta.", "en": "I am warning you so that you keep it in mind."}
+    ],
+    "leave": [
+      {"es": "No hay nada más que hablar.", "en": "There is nothing more to talk about."},
+      {"es": "Hasta aquí hemos llegado.", "en": "This is as far as we go."},
+      {"es": "Lo dejamos. Quizá más adelante.", "en": "We leave it here. Perhaps later on."},
+      {"es": "Me levanto de la mesa.", "en": "I am leaving the table."}
+    ],
+    "thank": [
+      {"es": "A ti.", "en": "Thank you."},
+      {"es": "Se agradece, de verdad.", "en": "I appreciate it, really."},
+      {"es": "No todos lo dicen. Gracias.", "en": "Not everyone says it. Thanks."},
+      {"es": "Me lo apunto. Gracias.", "en": "I will remember that. Thanks."},
+      {"es": "Venga, que me vas a sacar los colores.", "en": "Come on, you will make me blush."}
+    ],
+    "ask_back": [
+      {"es": "¿Y tú qué propones?", "en": "And what do you suggest?"},
+      {"es": "¿Qué tienes pensado hacer?", "en": "What do you have in mind?"},
+      {"es": "Antes dime una cosa. ¿Hasta dónde puedes llegar?", "en": "Tell me one thing first. How far can you go?"},
+      {"es": "¿Tú cómo lo ves?", "en": "How do you see it?"}
+    ],
+    "clarify": [
+      {"es": "Perdona, me he perdido. ¿Me lo repites?", "en": "Sorry, you have lost me. Can you say that again?"},
+      {"es": "¿Qué quieres decir exactamente?", "en": "What do you mean, exactly?"},
+      {"es": "Dímelo en una frase, corta.", "en": "Say it in one short sentence."},
+      {"es": "No me queda claro qué me estás pidiendo.", "en": "I am not sure what you are asking me for."}
+    ],
+    "redirect": [
+      {"es": "De eso mejor no opino. ¿Volvemos a lo nuestro?", "en": "I would rather not comment on that. Shall we get back to our business?"},
+      {"es": "Eso no va a hacer más rápido el coche. Sigamos.", "en": "That will not make the car any faster. Let us go on."},
+      {"es": "Otro día, con una cerveza. Ahora, a lo que íbamos.", "en": "Another day, over a beer. Now, where were we."},
+      {"es": "Ahí no entro. ¿Seguimos?", "en": "I will stay out of that. Shall we go on?"}
+    ],
+    "wait": [
+      {"es": "Tómate tu tiempo. No me voy a ninguna parte.", "en": "Take your time. I am not going anywhere."},
+      {"es": "Vale, lo dejamos en el aire.", "en": "All right, let us leave it open."},
+      {"es": "Sin prisa. Ya sabes dónde encontrarme.", "en": "No rush. You know where to find me."},
+      {"es": "Piénsalo y me dices.", "en": "Think about it and let me know."},
+      {"es": "Consúltalo con la almohada.", "en": "Sleep on it."}
+    ],
+    "warn.insult": [
+      {"es": "Esa oferta es una falta de respeto.", "en": "That offer is disrespectful."},
+      {"es": "No me hagas perder el tiempo con eso.", "en": "Do not waste my time with that."},
+      {"es": "Si eso es lo que valgo para ti, vamos mal.", "en": "If that is what I am worth to you, we have a problem."},
+      {"es": "Voy a hacer como que no lo he oído.", "en": "I will pretend I did not hear that."}
+    ],
+    "warn.bluff": [
+      {"es": "He preguntado, y nadie me habla de ese interés.", "en": "I asked around, and nobody knows of that interest."},
+      {"es": "No me vengas con rivales que no existen.", "en": "Do not bring me rivals who do not exist."},
+      {"es": "Eso no es verdad, y lo sabes.", "en": "That is not true, and you know it."},
+      {"es": "Te he pillado. No lo repitas.", "en": "I caught you out. Do not do it again."}
+    ],
+    "counter.rivals": [
+      {"es": "Si hay otros, tendremos que ir más deprisa.", "en": "If there are others, we will have to move faster."},
+      {"es": "Entiendo. Puedo ceder un poco.", "en": "I see. I can give a little."},
+      {"es": "Eso cambia el ritmo de la conversación.", "en": "That changes the pace of this conversation."},
+      {"es": "Tomo nota. Mejora un poco lo tuyo y lo vemos.", "en": "Noted. Improve yours a little and we will see."},
+      {"es": "Ya veo que no soy el único.", "en": "I see I am not the only one."},
+      {"es": "De acuerdo, no voy a apretar más.", "en": "All right, I will not push any further."}
+    ],
+    "refuse.money": [
+      {"es": "No hay dinero para cerrarlo.", "en": "There is no money to close it."},
+      {"es": "No puedes pagar lo que hemos hablado.", "en": "You cannot pay what we discussed."},
+      {"es": "Sin fondos no hay firma.", "en": "No funds, no signature."},
+      {"es": "Primero arregla la caja y luego hablamos.", "en": "Sort out your cash first and then we talk."},
+      {"es": "El presupuesto no llega.", "en": "The budget does not stretch."},
+      {"es": "Con esa caja no puedo firmar.", "en": "I cannot sign with those funds."}
+    ],
+    "leave.insult": [
+      {"es": "No voy a seguir después de esa oferta.", "en": "I will not go on after that offer."},
+      {"es": "Me has faltado al respeto. Adiós.", "en": "You have been disrespectful. Goodbye."},
+      {"es": "Con ofertas así no hay conversación.", "en": "With offers like that there is no conversation."},
+      {"es": "Se acabó. Sabes por qué.", "en": "It is over. You know why."}
+    ],
+    "inform.chat": [
+      {"es": "Ya que estamos, te cuento.", "en": "Since we are here, let me tell you."},
+      {"es": "Uf, por dónde empiezo.", "en": "Phew, where do I start."},
+      {"es": "Pues mira, dándole vueltas a lo de siempre.", "en": "Well, turning over the usual things."},
+      {"es": "Hoy me pillas hablador.", "en": "You have caught me in a talkative mood."},
+      {"es": "Bah, lo normal: aviones, hoteles y gomas.", "en": "Oh, the usual: planes, hotels and tyres."},
+      {"es": "Tirando. ¿Y tú, que tienes peor cara que yo?", "en": "Getting by. And you? You look worse than I do."}
+    ],
+    "moved.salary": [
+      {"es": "Necesito {salary} al año.", "en": "I need {salary} a year."},
+      {"es": "El sueldo tendría que ser de {salary}.", "en": "The salary would have to be {salary}."},
+      {"es": "Con {salary} al año nos entendemos.", "en": "With {salary} a year we understand each other."},
+      {"es": "Lo dejo en {salary} por temporada.", "en": "I will settle for {salary} a season."}
+    ],
+    "moved.bonus": [
+      {"es": "La prima, en {bonus}.", "en": "The bonus, at {bonus}."},
+      {"es": "Quiero una prima de {bonus}.", "en": "I want a bonus of {bonus}."},
+      {"es": "Con una prima de {bonus} me vale.", "en": "A bonus of {bonus} works for me."},
+      {"es": "Sumaría {bonus} de prima.", "en": "I would add a bonus of {bonus}."}
+    ],
+    "moved.years": [
+      {"es": "Por {years}.", "en": "For {years}."},
+      {"es": "La duración, {years}.", "en": "The length, {years}."},
+      {"es": "Me interesa firmar por {years}.", "en": "I would like to sign for {years}."},
+      {"es": "Prefiero {years}.", "en": "I prefer {years}."}
+    ],
+    "moved.role": [
+      {"es": "El papel, {role}.", "en": "The role, {role}."},
+      {"es": "Pido {role}.", "en": "I ask for {role}."},
+      {"es": "Mi condición es {role}.", "en": "My condition is {role}."},
+      {"es": "Lo que busco es {role}.", "en": "What I want is {role}."}
+    ],
+    "moved.seat": [
+      {"es": "Y hablamos de {seat}.", "en": "And we are talking about {seat}."},
+      {"es": "Quiero {seat}.", "en": "I want {seat}."},
+      {"es": "Lo mío es {seat}.", "en": "What I am after is {seat}."},
+      {"es": "Solo firmo por {seat}.", "en": "I only sign for {seat}."}
+    ],
+    "moved.start": [
+      {"es": "Contaría {start}.", "en": "It would run {start}."},
+      {"es": "Empezamos {start}.", "en": "We begin {start}."},
+      {"es": "Lo quiero {start}.", "en": "I want it {start}."},
+      {"es": "Tendría que ser {start}.", "en": "It would have to be {start}."}
+    ],
+    "moved.replace": [
+      {"es": "El sitio sería el de {replace}.", "en": "The place would be that of {replace}."},
+      {"es": "Ocuparía el lugar de {replace}.", "en": "I would take the place of {replace}."},
+      {"es": "Eso deja fuera a {replace}.", "en": "That leaves out {replace}."},
+      {"es": "El cambio sería por {replace}.", "en": "The change would be for {replace}."}
+    ],
+    "moved.amount": [
+      {"es": "La cifra es {amount}.", "en": "The figure is {amount}."},
+      {"es": "Hablamos de {amount}.", "en": "We are talking about {amount}."},
+      {"es": "Con {amount} lo cerramos.", "en": "With {amount} we can close it."},
+      {"es": "Pido {amount}.", "en": "I ask for {amount}."}
+    ],
+    "moved.position": [
+      {"es": "La meta, acabar {position}.", "en": "The target, finishing {position}."},
+      {"es": "Queremos ver al equipo {position}.", "en": "We want to see the team {position}."},
+      {"es": "Pedimos terminar {position}.", "en": "We ask for a {position} finish."},
+      {"es": "El objetivo sería {position}.", "en": "The goal would be {position}."}
+    ],
+    "moved.days": [
+      {"es": "Y {days} de promoción.", "en": "And {days} of promotion."},
+      {"es": "Necesitamos {days} con el equipo.", "en": "We need {days} with the team."},
+      {"es": "Contamos con {days} de actos.", "en": "We count on {days} of events."},
+      {"es": "Lo dejamos en {days}.", "en": "We settle on {days}."}
+    ],
+    "moved.notice": [
+      {"es": "El preaviso, {notice}.", "en": "The notice, {notice}."},
+      {"es": "Necesito {notice} antes de llegar.", "en": "I need {notice} before I join."},
+      {"es": "Podría incorporarme en {notice}.", "en": "I could join in {notice}."},
+      {"es": "Mi equipo exige {notice}.", "en": "My team demands {notice}."}
+    ],
+    "moved.space": [
+      {"es": "El espacio, {space}.", "en": "The space, {space}."},
+      {"es": "Queremos nuestro nombre en {space}.", "en": "We want our name on {space}."},
+      {"es": "Nos interesa {space}.", "en": "We are interested in {space}."},
+      {"es": "La marca iría en {space}.", "en": "The brand would go on {space}."}
+    ],
+    "moved.share": [
+      {"es": "La parte, {share}.", "en": "The share, {share}."},
+      {"es": "Hablamos de {share} del equipo.", "en": "We are talking about {share} of the team."},
+      {"es": "Querría {share}.", "en": "I would want {share}."},
+      {"es": "Me quedaría con {share}.", "en": "I would take {share}."}
+    ],
+    "fact.contract_end": [
+      {"es": "Mi firma llega hasta {year}.", "en": "I am signed until {year}."},
+      {"es": "Tengo papeles hasta {year}.", "en": "I have a contract until {year}."},
+      {"es": "El contrato acaba en {year}, eso ya lo sabes.", "en": "The contract ends in {year}, you know that."},
+      {"es": "Hasta {year} soy vuestro.", "en": "I am yours until {year}."}
+    ],
+    "fact.current_terms": [
+      {"es": "Hoy son {salary} al año, con {role}.", "en": "Today it is {salary} a year, with {role}."},
+      {"es": "Ahora mismo cobra {salary} y su papel es {role}.", "en": "Right now the pay is {salary} and the role is {role}."},
+      {"es": "Lo firmado dice {salary} y {role}.", "en": "The contract says {salary} and {role}."},
+      {"es": "El acuerdo actual son {salary}, y de papel, {role}.", "en": "The current terms are {salary}, and as for the role, {role}."}
+    ],
+    "fact.asked_terms": [
+      {"es": "Se piden {salary}, {years} y {role}.", "en": "The request is {salary}, {years} and {role}."},
+      {"es": "La petición son {salary} por {years}, con {role}.", "en": "They ask for {salary} for {years}, with {role}."},
+      {"es": "Sobre la mesa: {salary}, {years}, {role}.", "en": "On the table: {salary}, {years}, {role}."},
+      {"es": "Lo que se busca es {salary}, {years} y {role}.", "en": "What is wanted is {salary}, {years} and {role}."}
+    ],
+    "fact.clause_state": [
+      {"es": "A {clause} le quedan {races_left}.", "en": "There are {races_left} left on {clause}."},
+      {"es": "Sigue viva {clause}, con {races_left} por delante.", "en": "Still alive: {clause}, with {races_left} to go."},
+      {"es": "Quedan {races_left} para que se decida {clause}.", "en": "It is {races_left} until this is settled: {clause}."},
+      {"es": "Ojo con {clause}: faltan {races_left}.", "en": "Watch {clause}: {races_left} to go."}
+    ],
+    "fact.notice_period": [
+      {"es": "El preaviso es de {weeks}.", "en": "The notice period is {weeks}."},
+      {"es": "Hay que esperar {weeks} antes de llegar.", "en": "There is a wait of {weeks} before joining."},
+      {"es": "Por contrato son {weeks} de preaviso.", "en": "By contract it is {weeks} of notice."},
+      {"es": "No podría empezar hasta pasadas {weeks}.", "en": "It would not be possible to start for {weeks}."}
+    ],
+    "fact.seat_open": [
+      {"es": "Está libre {seat}.", "en": "There is an opening: {seat}."},
+      {"es": "Falta por cubrir {seat}.", "en": "Still to be filled: {seat}."},
+      {"es": "Nadie ocupa {seat}.", "en": "Nobody holds {seat}."},
+      {"es": "Se busca a alguien para {seat}.", "en": "They are looking for someone for {seat}."}
+    ],
+    "fact.rivals_interested": [
+      {"es": "Hay más interesados: {count}.", "en": "There are others interested: {count}.", "when": ["good"]},
+      {"es": "No estás solo. Equipos preguntando: {count}.", "en": "You are not alone. Teams asking: {count}.", "when": ["good"]},
+      {"es": "Sí, ha llamado más gente. En total, {count}.", "en": "Yes, others have called. In total, {count}.", "when": ["good"]},
+      {"es": "Tengo otras conversaciones abiertas: {count}.", "en": "I have other conversations open: {count}.", "when": ["good"]},
+      {"es": "Ahora mismo, otros interesados: {count}.", "en": "Right now, others interested: {count}.", "when": ["flat", "bad"]},
+      {"es": "Llamadas de otros equipos: {count}.", "en": "Calls from other teams: {count}.", "when": ["flat", "bad"]},
+      {"es": "No te voy a engañar. Ofertas de fuera: {count}.", "en": "I will not lie to you. Offers from outside: {count}.", "when": ["flat", "bad"]},
+      {"es": "Fuera de aquí, las propuestas son {count}.", "en": "Outside this room, the proposals number {count}.", "when": ["flat", "bad"]}
+    ],
+    "fact.rival_bid": [
+      {"es": "Ha llegado una oferta de {team}.", "en": "An offer has come from {team}."},
+      {"es": "En {team} han puesto algo sobre la mesa.", "en": "They have put something on the table at {team}."},
+      {"es": "El interés de {team} ya es una oferta.", "en": "The interest from {team} is now an offer."},
+      {"es": "Quien aprieta es {team}.", "en": "The one pushing is {team}."}
+    ],
+    "fact.deadline_near": [
+      {"es": "El plazo: {races_left}.", "en": "The deadline: {races_left}."},
+      {"es": "Se puede esperar {races_left}, no más.", "en": "It can wait {races_left}, no more."},
+      {"es": "Quedan {races_left} para decidir.", "en": "There are {races_left} left to decide."},
+      {"es": "Hace falta una respuesta en {races_left}.", "en": "An answer is needed within {races_left}."}
+    ],
+    "fact.alternative": [
+      {"es": "La alternativa es {kind}.", "en": "The alternative is {kind}."},
+      {"es": "Si esto no sale, queda {kind}.", "en": "If this fails, there is {kind}."},
+      {"es": "Hay otra vía: {kind}.", "en": "There is another way: {kind}."},
+      {"es": "El plan de reserva es {kind}.", "en": "The fallback is {kind}."}
+    ],
+    "fact.last_result": [
+      {"es": "Lo del {race} me supo a gloria: {position}.", "en": "The {race} tasted like glory: {position}.", "when": ["good"]},
+      {"es": "Del {race} salí con una sonrisa. Acabamos {position}.", "en": "I left the {race} smiling. We finished {position}.", "when": ["good"]},
+      {"es": "El {race} se me atragantó: {position}.", "en": "The {race} stuck in my throat: {position}.", "when": ["bad"]},
+      {"es": "En el {race} acabamos {position}. Para olvidar.", "en": "We finished {position} at the {race}. One to forget.", "when": ["bad"]},
+      {"es": "El {race} acabó {position}, ni más ni menos.", "en": "The {race} ended {position}, no more, no less."},
+      {"es": "Vengo de acabar {position} en el {race}.", "en": "I have just finished {position} at the {race}."}
+    ],
+    "fact.season_form": [
+      {"es": "Llevo {points} y voy {position} en el Mundial.", "en": "I have {points} and I am {position} in the championship."},
+      {"es": "{points} en el bolsillo. En la tabla, {position}.", "en": "{points} in the bag. In the table, {position}."},
+      {"es": "Hago cuentas y salen {points}: {position}.", "en": "I do the sums and it comes to {points}: {position}."},
+      {"es": "La tabla dice {position}, con {points}.", "en": "The table says {position}, with {points}."}
+    ],
+    "fact.team_form": [
+      {"es": "Entre los equipos vamos {position}.", "en": "Among the teams we are {position}."},
+      {"es": "Vamos {position} en constructores, y se nota en el garaje.", "en": "We are {position} in the constructors' table, and you can feel it in the garage.", "when": ["good"]},
+      {"es": "Estamos {position} en constructores, y eso escuece.", "en": "We are {position} in the constructors' table, and that stings.", "when": ["bad"]},
+      {"es": "En constructores, {position}. Ahí estamos.", "en": "In the constructors' table, {position}. That is where we are."}
+    ],
+    "fact.teammate_gap": [
+      {"es": "Le saco {points} a mi compañero. No voy a fingir que me da igual.", "en": "I am {points} ahead of my team mate. I will not pretend I do not care.", "when": ["good"]},
+      {"es": "De momento le gano por {points}.", "en": "For now I am beating him by {points}.", "when": ["good"]},
+      {"es": "Mi compañero me saca {points}. Lo miro cada noche.", "en": "My team mate is {points} ahead of me. I look at it every night.", "when": ["bad"]},
+      {"es": "Me faltan {points} para alcanzar a mi compañero.", "en": "I need {points} to catch my team mate.", "when": ["bad"]}
+    ],
+    "fact.car_rank": [
+      {"es": "Por ritmo somos el {position} coche de la parrilla. Con eso se puede pelear.", "en": "On pace we have the {position} car on the grid. We can fight with that.", "when": ["good"]},
+      {"es": "Hoy por hoy, el {position} coche. Y se disfruta.", "en": "Right now, the {position} car. And I enjoy it.", "when": ["good"]},
+      {"es": "Somos el {position} coche. En la recta se nota demasiado.", "en": "We have the {position} car. On the straight you can tell too well.", "when": ["bad"]},
+      {"es": "El {position} coche de la parrilla. No da para soñar.", "en": "The {position} car on the grid. Not much to dream about.", "when": ["bad"]},
+      {"es": "Yo diría que tenemos el {position} coche.", "en": "I would say we have the {position} car.", "when": ["flat"]}
+    ],
+    "fact.reliability": [
+      {"es": "Averías este año: {count}. Así no hay quien sume.", "en": "Breakdowns this year: {count}. You cannot score like that."},
+      {"es": "Me he quedado mirando el humo demasiado. Van {count}.", "en": "I have stood watching the smoke too often. It is {count} so far."},
+      {"es": "Lo que más duele son las averías: {count}.", "en": "What hurts most is the breakdowns: {count}."},
+      {"es": "Cruzo los dedos en cada vuelta. Abandonos por avería: {count}.", "en": "I keep my fingers crossed every lap. Retirements from breakdowns: {count}."}
+    ],
+    "fact.upgrade_due": [
+      {"es": "Llega {part}, y solo faltan {races_left}. No veo la hora.", "en": "Here comes {part}, with only {races_left} to go. I cannot wait."},
+      {"es": "Estamos con {part}. Quedan {races_left}.", "en": "We are working on {part}. Time left: {races_left}."},
+      {"es": "En {races_left} montamos {part}.", "en": "In {races_left} we fit {part}."},
+      {"es": "Lo próximo es {part}, dentro de {races_left}.", "en": "Next comes {part}, in {races_left}."}
+    ],
+    "fact.upgrade_fitted": [
+      {"es": "Ya llevamos la mejora: {part}.", "en": "We already have the upgrade on: {part}."},
+      {"es": "Acaban de darnos {part}, todavía huele a nuevo.", "en": "They have just given us {part}, and it still smells new."},
+      {"es": "Lo último que ha salido de fábrica es {part}.", "en": "The latest out of the factory is {part}."},
+      {"es": "Hemos estrenado {part}.", "en": "We have something new on the car: {part}."}
+    ],
+    "fact.promise_active": [
+      {"es": "Me diste tu palabra: {promise}. Quedan {races_left}.", "en": "You gave me your word: {promise}. Time left: {races_left}."},
+      {"es": "Lo tuyo conmigo es {promise}. Tienes {races_left}.", "en": "What you owe me is {promise}. You have {races_left}."},
+      {"es": "Yo tengo apuntado {promise}, y faltan {races_left}.", "en": "I have {promise} written down, with {races_left} to go."},
+      {"es": "Prometido está: {promise}. El reloj dice {races_left}.", "en": "It is promised: {promise}. The clock says {races_left}."}
+    ],
+    "fact.promise_kept": [
+      {"es": "Me prometiste {promise} y cumpliste. Eso no se ve mucho por aquí.", "en": "You promised me {promise} and you delivered. You do not see that much around here."},
+      {"es": "Con {promise} no me fallaste.", "en": "You did not let me down on {promise}."},
+      {"es": "Dijiste {promise} y fue verdad.", "en": "You said {promise} and it was true."},
+      {"es": "De {promise} me acuerdo, y para bien.", "en": "I remember {promise}, and fondly."}
+    ],
+    "fact.promise_broken": [
+      {"es": "En {year} me prometiste {promise}. Todavía espero.", "en": "In {year} you promised me {promise}. I am still waiting."},
+      {"es": "Lo de {year} no se me ha pasado: {promise}.", "en": "I am not over {year} yet: {promise}."},
+      {"es": "Me fallaste con {promise} en {year}. Así de simple.", "en": "You let me down on {promise} in {year}. It is that simple."},
+      {"es": "¿Te acuerdas de {year}? Me prometiste {promise}. Yo me acuerdo.", "en": "Do you remember {year}? You promised me {promise}. I remember."}
+    ],
+    "fact.paid_on_time": [
+      {"es": "Los pagos han llegado siempre a tiempo.", "en": "The payments have always come on time."},
+      {"es": "Has pagado cuando tocaba.", "en": "You have paid when it was due."},
+      {"es": "Con los pagos no hay queja.", "en": "There are no complaints about the payments."},
+      {"es": "En lo económico has cumplido.", "en": "On the money side you have delivered."}
+    ],
+    "fact.paid_late": [
+      {"es": "Ha habido pagos tarde: {count}.", "en": "There have been late payments: {count}."},
+      {"es": "Los retrasos en el pago ya son {count}.", "en": "Late payments now number {count}."},
+      {"es": "Llevamos retrasos de pago. En total, {count}.", "en": "We have seen late payments. In total, {count}."},
+      {"es": "Me preocupan los pagos atrasados: {count}.", "en": "The overdue payments worry me: {count}."}
+    ],
+    "fact.past_talk": [
+      {"es": "La última vez, antes del {race}, hablamos de {topic}.", "en": "Last time, before the {race}, we talked about {topic}."},
+      {"es": "No nos sentábamos desde antes del {race}. Aquel día tocó {topic}.", "en": "We had not sat down since before the {race}. That day it was {topic}."},
+      {"es": "Aún me acuerdo de la charla de antes del {race}: {topic}.", "en": "I still remember our talk before the {race}: {topic}."},
+      {"es": "Antes del {race} me sacaste {topic}, ¿te acuerdas?", "en": "Before the {race} you brought up {topic}, remember?"}
+    ],
+    "fact.budget_left": [
+      {"es": "Quedan {amount} en la caja.", "en": "There is {amount} left in the bank."},
+      {"es": "El margen es de {amount}.", "en": "The margin is {amount}."},
+      {"es": "Disponemos de {amount}.", "en": "We have {amount} available."},
+      {"es": "En caja hay {amount}.", "en": "There is {amount} in hand."}
+    ],
+    "fact.forecast": [
+      {"es": "La previsión de cierre es de {amount}.", "en": "The closing forecast is {amount}."},
+      {"es": "Si nada cambia, acabamos el año con {amount}.", "en": "If nothing changes, we end the year with {amount}."},
+      {"es": "Las cuentas apuntan a {amount} al final.", "en": "The accounts point to {amount} at the end."},
+      {"es": "Calculamos terminar en {amount}.", "en": "We expect to finish at {amount}."}
+    ],
+    "fact.cap_left": [
+      {"es": "Bajo el techo de gasto quedan {amount}.", "en": "Under the cost cap there is {amount} left."},
+      {"es": "El techo de gasto deja {amount}.", "en": "The cost cap leaves {amount}."},
+      {"es": "Hasta el límite de gasto hay {amount}.", "en": "There is {amount} before the spending limit."},
+      {"es": "De techo de gasto nos sobran {amount}.", "en": "We have {amount} to spare under the cost cap."}
+    ],
+    "fact.sponsor_goal": [
+      {"es": "El objetivo es {goal}, y vamos por {progress}.", "en": "The goal is {goal}, and we are at {progress}."},
+      {"es": "Pedimos {goal}. Avance: {progress}.", "en": "We ask for {goal}. Progress: {progress}."},
+      {"es": "Lo pactado fue {goal}. Llevamos {progress}.", "en": "What we agreed was {goal}. We are at {progress}."},
+      {"es": "Nos importa {goal}. De momento, {progress}.", "en": "We care about {goal}. So far, {progress}."}
+    ],
+    "fact.sponsor_quality": [
+      {"es": "La relación con la marca es {word}.", "en": "The relationship with the brand is {word}."},
+      {"es": "Nuestra satisfacción es {word}.", "en": "Our satisfaction is {word}."},
+      {"es": "La valoración que hacemos es {word}.", "en": "Our assessment is {word}."},
+      {"es": "El acuerdo, para nosotros, tiene una salud {word}.", "en": "The deal, for us, is in {word} shape."}
+    ],
+    "fact.activation_days": [
+      {"es": "Días de promoción hechos: {done}. Pactados: {due}.", "en": "Promotion days done: {done}. Agreed: {due}."},
+      {"es": "De {due} acordados, se han hecho {done}.", "en": "Out of {due} agreed, {done} have been done."},
+      {"es": "Los actos van por {done}, y el acuerdo dice {due}.", "en": "The events stand at {done}, and the deal says {due}."},
+      {"es": "Llevamos {done} jornadas con el equipo. El contrato pide {due}.", "en": "We have had {done} days with the team. The contract asks for {due}."}
+    ],
+    "fact.solvency": [
+      {"es": "Nuestra situación económica es {word}.", "en": "Our financial position is {word}."},
+      {"es": "Las cuentas de la empresa: {word}.", "en": "The company accounts: {word}."},
+      {"es": "De solvencia andamos así: {word}.", "en": "On solvency we stand like this: {word}."},
+      {"es": "La salud financiera es {word}.", "en": "The financial health is {word}."}
+    ],
+    "fact.mandate_target": [
+      {"es": "La meta firmada es {position}.", "en": "The signed target is {position}."},
+      {"es": "Nos comprometimos a acabar {position}.", "en": "We committed to finishing {position}."},
+      {"es": "El mandato pide {position}.", "en": "The mandate asks for {position}."},
+      {"es": "Lo que se espera es {position}.", "en": "What is expected is {position}."}
+    ],
+    "fact.reserve": [
+      {"es": "La reserva es de {amount}.", "en": "The reserve is {amount}."},
+      {"es": "Tenemos apartados {amount}.", "en": "We have {amount} set aside."},
+      {"es": "En reserva quedan {amount}.", "en": "There is {amount} in reserve."},
+      {"es": "El colchón es de {amount}.", "en": "The cushion is {amount}."}
+    ],
+    "fact.equity_share": [
+      {"es": "La participación es del {share}.", "en": "The stake is {share}."},
+      {"es": "Hablamos del {share} del equipo.", "en": "We are talking about {share} of the team."},
+      {"es": "En juego está el {share}.", "en": "At stake is {share}."},
+      {"es": "Sería el {share} de la propiedad.", "en": "It would be {share} of the ownership."}
+    ],
+    "fact.project_status": [
+      {"es": "A {project} le faltan {races_left}.", "en": "There are {races_left} to go on {project}."},
+      {"es": "Estamos con {project}. Quedan {races_left}.", "en": "We are on {project}. It is {races_left} away."},
+      {"es": "El plazo de {project} son {races_left}.", "en": "The term for {project} is {races_left}."},
+      {"es": "Tendremos {project} en {races_left}.", "en": "We will have {project} in {races_left}."}
+    ],
+    "fact.rumour_seen": [
+      {"es": "Se comenta algo sobre {subject}, y lo veo {word}.", "en": "There is talk about {subject}, and I see it as {word}."},
+      {"es": "Corre un rumor de {subject}. Mi lectura: {word}.", "en": "There is a rumour about {subject}. My reading: {word}."},
+      {"es": "He oído lo de {subject}. Diría que {word}.", "en": "I have heard about {subject}. I would say {word}."},
+      {"es": "Lo de {subject} suena {word}.", "en": "The story about {subject} sounds {word}."}
+    ],
+    "fact.rumour_source": [
+      {"es": "Viene de {source}.", "en": "It comes from {source}."},
+      {"es": "Quien lo cuenta es {source}.", "en": "The one telling it is {source}."},
+      {"es": "El origen es {source}.", "en": "The origin is {source}."},
+      {"es": "Lo he sabido por {source}.", "en": "I learned it from {source}."}
+    ],
+    "fact.arc_state": [
+      {"es": "Lo de {arc} sigue abierto.", "en": "The matter of {arc} is still open."},
+      {"es": "Queda por resolver {arc}.", "en": "Still to be settled: {arc}."},
+      {"es": "Tenemos pendiente {arc}.", "en": "We still have {arc} pending."},
+      {"es": "No hemos cerrado {arc}.", "en": "We have not closed {arc}."}
+    ],
+    "fact.next_race": [
+      {"es": "Ya tengo la cabeza en el {race}.", "en": "My head is already at the {race}."},
+      {"es": "Llevo toda la semana dándole vueltas al {race}.", "en": "I have been thinking about the {race} all week."},
+      {"es": "Lo siguiente es el {race}, y me gusta.", "en": "Next is the {race}, and I like it."},
+      {"es": "A ver qué nos espera en el {race}.", "en": "Let us see what the {race} has in store."}
+    ],
+    "fact.standings": [
+      {"es": "Tengo a {driver} a tiro, {position}.", "en": "I have {driver} within reach, {position}."},
+      {"es": "El siguiente que quiero cazar es {driver}, que va {position}.", "en": "The next one I want to catch is {driver}, who is {position}."},
+      {"es": "Miro la tabla y el que me sale delante es {driver}, {position}.", "en": "I look at the table and the one ahead is {driver}, {position}."},
+      {"es": "{driver} va {position}. A por él.", "en": "{driver} is {position}. Let us get him."}
+    ],
+    "fact.season_story": [
+      {"es": "Del Mundial te digo una cosa: {word}.", "en": "I will say one thing about the championship: {word}."},
+      {"es": "La temporada, vista desde aquí: {word}.", "en": "The season, as seen from here: {word}."},
+      {"es": "El campeonato lo resumo así: {word}.", "en": "This is how I sum up the championship: {word}."},
+      {"es": "Así está el campeonato: {word}.", "en": "Here is where the championship stands: {word}."}
+    ],
+    "fact.history_note": [
+      {"es": "Estos días todos comentan lo mismo: {event}.", "en": "These days everyone is talking about the same thing: {event}."},
+      {"es": "En el paddock se habla de esto: {event}.", "en": "In the paddock they talk about this: {event}."},
+      {"es": "Supongo que lo has leído: {event}.", "en": "I suppose you have read it: {event}."},
+      {"es": "La noticia del momento es otra: {event}.", "en": "The news of the moment is something else: {event}."}
+    ],
+    "me.propose": [
+      {"es": "Esta es mi oferta.", "en": "This is my offer."}
+    ],
+    "me.ask": [
+      {"es": "Quiero hacerte una pregunta.", "en": "I want to ask you something."}
+    ],
+    "me.accept": [
+      {"es": "Acepto lo que hay sobre la mesa.", "en": "I accept what is on the table."}
+    ],
+    "me.reject": [
+      {"es": "No me convence.", "en": "I am not convinced."}
+    ],
+    "me.choose": [
+      {"es": "Esta es mi decisión.", "en": "This is my decision."}
+    ],
+    "me.promise": [
+      {"es": "Te doy mi palabra.", "en": "You have my word."}
+    ],
+    "me.ultimatum": [
+      {"es": "Es mi última oferta.", "en": "This is my final offer."}
+    ],
+    "me.cite_rival": [
+      {"es": "No eres el único con quien hablo.", "en": "You are not the only one I am talking to."}
+    ],
+    "me.apologise": [
+      {"es": "Me equivoqué. Lo siento.", "en": "I was wrong. I am sorry."}
+    ],
+    "me.remind": [
+      {"es": "No olvides lo que pactamos.", "en": "Do not forget what we agreed."}
+    ],
+    "me.thank": [
+      {"es": "Gracias, de verdad.", "en": "Thank you, really."}
+    ],
+    "me.pause": [
+      {"es": "Déjame pensarlo.", "en": "Let me think about it."}
+    ],
+    "me.walk": [
+      {"es": "Lo dejamos aquí.", "en": "We leave it here."}
+    ],
+    "me.small_talk": [
+      {"es": "¿Qué te cuentas?", "en": "What is new with you?"}
+    ],
+    "me.unclear": [
+      {"es": "Quería comentarte algo.", "en": "I wanted to mention something."}
+    ],
+    "me.off_topic": [
+      {"es": "Cambiando de tema.", "en": "Changing the subject."}
+    ],
+    "me.ask.terms": [
+      {"es": "¿Qué pides exactamente?", "en": "What exactly are you asking for?"}
+    ],
+    "me.ask.priorities": [
+      {"es": "¿Qué es lo que más valoras?", "en": "What matters most to you?"}
+    ],
+    "me.ask.rivals": [
+      {"es": "¿Hay más gente interesada?", "en": "Is anyone else interested?"}
+    ],
+    "me.ask.deadline": [
+      {"es": "¿Hasta cuándo puedes esperar?", "en": "How long can you wait?"}
+    ],
+    "me.ask.reason": [
+      {"es": "¿Por qué?", "en": "Why?"}
+    ],
+    "me.ask.mood": [
+      {"es": "¿Cómo estás tú?", "en": "How are you doing?"}
+    ],
+    "me.ask.car": [
+      {"es": "¿Cómo ves el coche?", "en": "How do you find the car?"}
+    ],
+    "me.ask.teammate": [
+      {"es": "¿Qué tal con tu compañero?", "en": "How is it going with your team mate?"}
+    ],
+    "me.ask.promise": [
+      {"es": "¿Te debo algo?", "en": "Do I owe you anything?"}
+    ],
+    "me.ask.future": [
+      {"es": "¿Dónde te ves el año que viene?", "en": "Where do you see yourself next year?"}
+    ],
+    "me.ask.notice": [
+      {"es": "¿Cuándo podrías empezar?", "en": "When could you start?"}
+    ],
+    "me.ask.part": [
+      {"es": "¿Cómo va la próxima pieza?", "en": "How is the next part coming along?"}
+    ],
+    "me.ask.risk": [
+      {"es": "¿Qué puede salir mal?", "en": "What could go wrong?"}
+    ],
+    "me.ask.factory": [
+      {"es": "¿Qué necesita la fábrica?", "en": "What does the factory need?"}
+    ],
+    "me.ask.rival_car": [
+      {"es": "¿Qué están haciendo los rivales?", "en": "What are the rivals doing?"}
+    ],
+    "me.ask.goals": [
+      {"es": "¿Qué objetivos tenéis?", "en": "What are your goals?"}
+    ],
+    "me.ask.renewal": [
+      {"es": "¿Pensáis renovar?", "en": "Are you thinking of renewing?"}
+    ],
+    "me.ask.spec": [
+      {"es": "¿Qué especificación recibimos?", "en": "Which specification do we get?"}
+    ],
+    "me.ask.delivery": [
+      {"es": "¿Cuándo llega?", "en": "When does it arrive?"}
+    ],
+    "me.ask.target": [
+      {"es": "¿Qué puesto esperáis?", "en": "What position do you expect?"}
+    ],
+    "me.ask.money": [
+      {"es": "¿Con cuánto dinero contamos?", "en": "How much money do we have?"}
+    ],
+    "me.ask.patience": [
+      {"es": "¿Cuánto margen tengo?", "en": "How much time do I have?"}
+    ],
+    "me.ask.vote": [
+      {"es": "¿Qué voto querrías?", "en": "What vote would you want?"}
+    ],
+    "me.ask.buyback": [
+      {"es": "¿Podría recomprar esa parte?", "en": "Could I buy that share back?"}
+    ],
+    "me.ask.price": [
+      {"es": "¿Qué precio ponéis?", "en": "What is your price?"}
+    ],
+    "me.ask.staff": [
+      {"es": "¿Dejaríais salir a un técnico?", "en": "Would you release an engineer?"}
+    ],
+    "me.ask.driver": [
+      {"es": "¿Dejaríais salir al piloto?", "en": "Would you release the driver?"}
+    ],
+    "me.ask.rumour": [
+      {"es": "¿Qué se oye por ahí?", "en": "What are people saying?"}
+    ],
+    "me.ask.result": [
+      {"es": "¿Cómo valoras el resultado?", "en": "How do you rate the result?"}
+    ],
+    "me.ask.plans": [
+      {"es": "¿Qué quieres saber de nuestros planes?", "en": "What would you like to know about our plans?"}
+    ],
+    "term.salary": [
+      {"es": "Sueldo: {salary} al año.", "en": "Salary: {salary} a year."}
+    ],
+    "term.bonus": [
+      {"es": "Prima: {bonus}.", "en": "Bonus: {bonus}."}
+    ],
+    "term.years": [
+      {"es": "Duración: {years}.", "en": "Length: {years}."}
+    ],
+    "term.role": [
+      {"es": "Papel: {role}.", "en": "Role: {role}."}
+    ],
+    "term.seat": [
+      {"es": "Puesto: {seat}.", "en": "Seat: {seat}."}
+    ],
+    "term.start": [
+      {"es": "Comienzo: {start}.", "en": "Start: {start}."}
+    ],
+    "term.replace": [
+      {"es": "En lugar de {replace}.", "en": "In place of {replace}."}
+    ],
+    "term.amount": [
+      {"es": "Importe: {amount}.", "en": "Amount: {amount}."}
+    ],
+    "term.position": [
+      {"es": "Meta: {position}.", "en": "Target: {position}."}
+    ],
+    "term.days": [
+      {"es": "Promoción: {days}.", "en": "Promotion: {days}."}
+    ],
+    "term.notice": [
+      {"es": "Preaviso: {notice}.", "en": "Notice: {notice}."}
+    ],
+    "term.space": [
+      {"es": "Espacio: {space}.", "en": "Space: {space}."}
+    ],
+    "term.share": [
+      {"es": "Participación: {share}.", "en": "Stake: {share}."}
+    ],
+    "term.clause": [
+      {"es": "Con {clause}.", "en": "With {clause}."}
+    ],
+    "matter.talk": [
+      {"es": "Hablar con {person}", "en": "Talk to {person}"}
+    ],
+    "matter.talk.why": [
+      {"es": "No está a gusto.", "en": "He is not happy."}
+    ],
+    "matter.deal": [
+      {"es": "Trato abierto con {person}", "en": "Open deal with {person}"}
+    ],
+    "matter.deal.why": [
+      {"es": "La oferta tiene fecha de caducidad.", "en": "The offer has an expiry date."}
+    ],
+    "matter.story": [
+      {"es": "Una decisión te espera", "en": "A decision is waiting for you"}
+    ],
+    "matter.story.why": [
+      {"es": "El calendario se detiene hasta que respondas.", "en": "The calendar stops until you answer."}
+    ],
+    "matter.press": [
+      {"es": "La prensa espera", "en": "The press is waiting"}
+    ],
+    "matter.press.why": [
+      {"es": "Quieren conocer tu postura.", "en": "They want to know your position."}
+    ],
+    "matter.promise_due": [
+      {"es": "Tu palabra a {person}: {promise}", "en": "Your word to {person}: {promise}"}
+    ],
+    "matter.promise_due.why": [
+      {"es": "Se acaba el plazo para cumplirla.", "en": "The time to keep it is running out."}
+    ],
+    "matter.contract_expiring": [
+      {"es": "{person} acaba contrato en {year}", "en": "The contract of {person} ends in {year}"}
+    ],
+    "matter.contract_expiring.why": [
+      {"es": "Si no renueva, queda libre.", "en": "Unless renewed, he becomes a free agent."}
+    ],
+    "matter.vacancy": [
+      {"es": "Un puesto sin cubrir", "en": "A post to fill"}
+    ],
+    "matter.vacancy.why": [
+      {"es": "Nadie hace ese trabajo todavía.", "en": "Nobody is doing that job yet."}
+    ],
+    "matter.arrival": [
+      {"es": "Llega alguien nuevo", "en": "Someone new is joining"}
+    ],
+    "matter.arrival.why": [
+      {"es": "Termina su preaviso.", "en": "The notice period is ending."}
+    ],
+    "matter.budget_alert": [
+      {"es": "La caja necesita atención", "en": "The cash needs attention"}
+    ],
+    "matter.budget_alert.why": [
+      {"es": "La previsión no aguanta el plan.", "en": "The forecast does not support the plan."}
+    ],
+    "matter.mandate": [
+      {"es": "El mandato de la junta", "en": "The board's mandate"}
+    ],
+    "matter.mandate.why": [
+      {"es": "La junta espera tu respuesta.", "en": "The board is waiting for your answer."}
+    ],
+    "matter.sponsor_quality": [
+      {"es": "Un patrocinador descontento", "en": "An unhappy sponsor"}
+    ],
+    "matter.sponsor_quality.why": [
+      {"es": "No recibe lo que pactó.", "en": "It is not getting what was agreed."}
+    ],
+    "matter.part_choice": [
+      {"es": "Una pieza que decidir", "en": "A part to decide on"}
+    ],
+    "matter.part_choice.why": [
+      {"es": "La fábrica espera instrucciones.", "en": "The factory is waiting for instructions."}
+    ],
+    "matter.rumour": [
+      {"es": "Un rumor sobre el equipo", "en": "A rumour about the team"}
+    ],
+    "matter.rumour.why": [
+      {"es": "Puedes responder antes de que crezca.", "en": "You can answer before it grows."}
+    ]
+  },
+  "words": {
+    "role": {
+      "first": {"es": "número uno", "en": "number one"},
+      "equal": {"es": "igualdad de trato", "en": "equal treatment"},
+      "second": {"es": "segundo piloto", "en": "second driver"},
+      "reserve": {"es": "piloto reserva", "en": "reserve driver"},
+      "none": {"es": "sin papel fijo", "en": "no set role"}
+    },
+    "seat": {
+      "race": {"es": "un asiento de carrera", "en": "a race seat"},
+      "reserve": {"es": "un puesto de reserva", "en": "a reserve seat"},
+      "technical": {"es": "la dirección técnica", "en": "the technical director's post"},
+      "aero": {"es": "la jefatura de aerodinámica", "en": "the head of aerodynamics post"},
+      "engineering": {"es": "la jefatura de ingeniería", "en": "the head of engineering post"},
+      "operations": {"es": "la dirección deportiva", "en": "the sporting director's post"},
+      "commercial": {"es": "la dirección comercial", "en": "the commercial director's post"}
+    },
+    "start": {
+      "now": {"es": "desde ya", "en": "from now on"},
+      "next": {"es": "desde la próxima temporada", "en": "from next season"}
+    },
+    "space": {
+      "sidepod": {"es": "el pontón", "en": "the sidepod"},
+      "nose": {"es": "el morro", "en": "the nose"},
+      "rearWing": {"es": "el alerón trasero", "en": "the rear wing"},
+      "frontWing": {"es": "el alerón delantero", "en": "the front wing"},
+      "engineCover": {"es": "la cubierta del motor", "en": "the engine cover"},
+      "helmet": {"es": "el casco", "en": "the helmet"}
+    },
+    "part": {
+      "frontWing": {"es": "el alerón delantero", "en": "the front wing"},
+      "rearWing": {"es": "el alerón trasero", "en": "the rear wing"},
+      "chassis": {"es": "el chasis", "en": "the chassis"},
+      "sidepods": {"es": "los pontones", "en": "the sidepods"},
+      "floor": {"es": "el suelo", "en": "the floor"},
+      "suspension": {"es": "la suspensión", "en": "the suspension"},
+      "engine": {"es": "el motor", "en": "the engine"},
+      "gearbox": {"es": "la caja de cambios", "en": "the gearbox"},
+      "ers": {"es": "el sistema híbrido", "en": "the hybrid system"},
+      "kers": {"es": "el sistema de recuperación", "en": "the recovery system"}
+    },
+    "promise": {
+      "roleEqual": {"es": "el trato de igual a igual", "en": "equal treatment"},
+      "roleFirst": {"es": "el puesto de número uno", "en": "the number one role"},
+      "seatNext": {"es": "el asiento del año que viene", "en": "next year's seat"},
+      "nextUpgrade": {"es": "la próxima mejora", "en": "the next upgrade"},
+      "upgradeBy": {"es": "una mejora antes de la fecha", "en": "an upgrade by the agreed date"},
+      "freeToTalk": {"es": "la libertad para escuchar ofertas", "en": "the freedom to hear offers"},
+      "staffResources": {"es": "los medios para trabajar", "en": "the means to work"},
+      "autonomy": {"es": "la autonomía", "en": "the autonomy"},
+      "notSoldTo": {"es": "no negociar con un rival", "en": "not dealing with a rival"},
+      "activationDays": {"es": "los días de promoción", "en": "the promotion days"},
+      "payOnTime": {"es": "el pago puntual", "en": "payment on time"},
+      "reserveMin": {"es": "la reserva mínima", "en": "the minimum reserve"}
+    },
+    "clause": {
+      "performance_exit": {"es": "la salida por resultados", "en": "the performance exit"},
+      "option": {"es": "el año opcional", "en": "the optional year"},
+      "equal_role": {"es": "la igualdad de trato", "en": "equal treatment"},
+      "next_upgrade": {"es": "la próxima mejora", "en": "the next upgrade"},
+      "per_result": {"es": "la prima por resultado", "en": "the bonus per result"},
+      "upgrade_by": {"es": "una mejora con fecha fija", "en": "an upgrade with a fixed date"},
+      "free_to_talk": {"es": "la libertad para negociar", "en": "the freedom to talk to others"},
+      "autonomy": {"es": "la autonomía", "en": "autonomy"},
+      "resources": {"es": "los medios garantizados", "en": "guaranteed resources"},
+      "exclusive": {"es": "la exclusividad", "en": "exclusivity"},
+      "image_exit": {"es": "la salida por imagen", "en": "the image exit"},
+      "results_bonus": {"es": "la prima por resultados", "en": "the results bonus"},
+      "late_payment": {"es": "el pago aplazado", "en": "deferred payment"},
+      "reserve": {"es": "la reserva de caja", "en": "the cash reserve"},
+      "review": {"es": "la revisión a mitad de año", "en": "the mid-year review"},
+      "board_vote": {"es": "el voto en la junta", "en": "a vote on the board"},
+      "buyback_right": {"es": "el derecho de recompra", "en": "the buyback right"},
+      "loan": {"es": "la cesión", "en": "the loan"},
+      "early_release": {"es": "la salida anticipada", "en": "the early release"}
+    },
+    "kind": {
+      "stay": {"es": "seguir donde está", "en": "staying where he is"},
+      "contract": {"es": "un contrato en vigor", "en": "a running contract"},
+      "offer": {"es": "otra oferta sobre la mesa", "en": "another offer on the table"},
+      "none": {"es": "ninguna alternativa clara", "en": "no clear alternative"}
+    },
+    "topic": {
+      "driver_deal": {"es": "un contrato", "en": "a contract"},
+      "driver_talk": {"es": "cómo iban las cosas", "en": "how things were going"},
+      "staff_deal": {"es": "un fichaje técnico", "en": "a technical signing"},
+      "staff_talk": {"es": "el trabajo de la fábrica", "en": "the work at the factory"},
+      "sponsor_deal": {"es": "un patrocinio", "en": "a sponsorship"},
+      "supplier_deal": {"es": "el motor", "en": "the engine"},
+      "board_mandate": {"es": "el mandato de la junta", "en": "the board's mandate"},
+      "investor_deal": {"es": "la inversión", "en": "the investment"},
+      "rival_deal": {"es": "un traspaso", "en": "a transfer"},
+      "media": {"es": "una entrevista", "en": "an interview"}
+    },
+    "goal": {
+      "points": {"es": "sumar puntos", "en": "scoring points"},
+      "podium": {"es": "subir al podio", "en": "reaching the podium"},
+      "win": {"es": "ganar una carrera", "en": "winning a race"},
+      "topTenGrid": {"es": "salir entre los mejores", "en": "starting among the best"},
+      "beatTeam": {"es": "quedar por delante de un rival", "en": "finishing ahead of a rival"},
+      "bothFinish": {"es": "terminar con los dos coches", "en": "finishing with both cars"},
+      "constructors": {"es": "el puesto en el Mundial", "en": "the championship place"}
+    },
+    "project": {
+      "engine": {"es": "el motor", "en": "the engine"},
+      "upgrade": {"es": "la próxima evolución", "en": "the next specification"},
+      "factory": {"es": "la obra de la fábrica", "en": "the factory works"}
+    },
+    "source": {
+      "agent": {"es": "un agente", "en": "an agent"},
+      "specialist": {"es": "la prensa especializada", "en": "the specialist press"},
+      "tabloid": {"es": "la prensa sensacionalista", "en": "the tabloids"},
+      "crew": {"es": "alguien del garaje", "en": "someone in the garage"},
+      "rival": {"es": "un directivo rival", "en": "a rival director"},
+      "forum": {"es": "los foros", "en": "the forums"}
+    },
+    "word": {
+      "opening": {"es": "aún es pronto para sacar conclusiones", "en": "it is too early to draw conclusions"},
+      "one_team": {"es": "un equipo lo gana casi todo", "en": "one team is winning almost everything"},
+      "close_title": {"es": "el título está muy apretado", "en": "the title fight is very tight"},
+      "open_season": {"es": "está todo muy abierto", "en": "it is wide open"},
+      "two_speeds": {"es": "vamos a dos velocidades", "en": "the grid runs at two speeds"},
+      "excellent": {"es": "excelente", "en": "excellent"},
+      "good": {"es": "buena", "en": "good"},
+      "fair": {"es": "correcta", "en": "fair"},
+      "poor": {"es": "floja", "en": "poor"},
+      "critical": {"es": "crítica", "en": "critical"},
+      "unconfirmed": {"es": "sin confirmar", "en": "unconfirmed"},
+      "probable": {"es": "probable", "en": "likely"},
+      "very_probable": {"es": "muy probable", "en": "very likely"}
+    }
+  }
+}

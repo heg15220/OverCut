@@ -44,22 +44,22 @@
   color: var(--mn-text);
 }
 .mn-root :is(.mn-su,.mn-shell,.mn-sheet,.mn-mo,.wk[data-desk],.mn-dock,.oc-cover,.at-root) .mn-btn {
-  border-radius: 100px;
+  border-radius: 8px;
   clip-path: none;
   padding-inline: 1.15em;
-  font-weight: 700;
-  transition: background .2s, color .2s, transform .2s;
+  font-weight: 650;
+  transition: background .12s, color .12s, border-color .12s;
 }
 .mn-root :is(.mn-su,.mn-shell,.mn-sheet,.mn-mo,.wk[data-desk],.mn-dock,.oc-cover) .mn-btn--primary {
   background: var(--oc-gold);
   color: var(--oc-deep);
   border-color: transparent;
-  box-shadow: inset 0 1px 0 #fff6;
+  border-radius: 8px 8px 0 8px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
 }
 .mn-root :is(.mn-su,.mn-shell,.mn-sheet,.mn-mo,.wk[data-desk],.mn-dock,.oc-cover) .mn-btn:enabled:hover {
   background: var(--oc-paper);
   color: var(--oc-deep);
-  transform: translateY(-2px);
 }
 .mn-root :is(.mn-su,.mn-shell,.mn-sheet,.mn-mo,.wk[data-desk],.oc-cover,.at-root) :focus-visible {
   outline: 3px solid var(--oc-paper);

@@ -1,0 +1,617 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "gestion-effect",
+  "title": "The closed list of effects (GESTION-VIVA 6.2). A $name stands for someone of the cast",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "share",
+        "category"
+      ],
+      "properties": {
+        "type": {
+          "const": "cash"
+        },
+        "share": {
+          "type": "number",
+          "minimum": -0.1,
+          "maximum": 0.1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "to",
+        "delta"
+      ],
+      "properties": {
+        "type": {
+          "const": "trust"
+        },
+        "to": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 96
+        },
+        "delta": {
+          "type": "number",
+          "minimum": -25,
+          "maximum": 15
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "driver",
+        "delta"
+      ],
+      "properties": {
+        "type": {
+          "const": "morale"
+        },
+        "driver": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "delta": {
+          "type": "number",
+          "minimum": -12,
+          "maximum": 12
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "delta"
+      ],
+      "properties": {
+        "type": {
+          "const": "confidence"
+        },
+        "delta": {
+          "type": "number",
+          "minimum": -12,
+          "maximum": 8
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "delta"
+      ],
+      "properties": {
+        "type": {
+          "const": "reputation"
+        },
+        "delta": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "share"
+      ],
+      "properties": {
+        "type": {
+          "const": "fans"
+        },
+        "share": {
+          "type": "number",
+          "minimum": -0.1,
+          "maximum": 0.1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "kind",
+        "to",
+        "ticks"
+      ],
+      "properties": {
+        "type": {
+          "const": "obligation"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "roleEqual",
+                "roleFirst",
+                "seatNext",
+                "nextUpgrade",
+                "upgradeBy",
+                "freeToTalk",
+                "staffResources",
+                "autonomy",
+                "notSoldTo",
+                "activationDays",
+                "payOnTime",
+                "reserveMin"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$"
+            }
+          ]
+        },
+        "to": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 96
+        },
+        "cond": {
+          "$ref": "gestion-condition"
+        },
+        "ticks": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "dealType",
+        "actor",
+        "subject"
+      ],
+      "properties": {
+        "type": {
+          "const": "deal"
+        },
+        "dealType": {
+          "anyOf": [
+            {
+              "enum": [
+                "driver_deal",
+                "driver_talk",
+                "staff_deal",
+                "staff_talk",
+                "sponsor_deal",
+                "supplier_deal",
+                "board_mandate",
+                "investor_deal",
+                "rival_deal",
+                "media"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$"
+            }
+          ]
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 96
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "designId",
+        "param",
+        "delta"
+      ],
+      "properties": {
+        "type": {
+          "const": "design"
+        },
+        "designId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "param": {
+          "anyOf": [
+            {
+              "enum": [
+                "cost",
+                "rounds",
+                "quality",
+                "risk",
+                "units"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$"
+            }
+          ]
+        },
+        "delta": {
+          "type": "number",
+          "minimum": -2,
+          "maximum": 2
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "area",
+        "points"
+      ],
+      "properties": {
+        "type": {
+          "const": "areaGain"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "enum": [
+                "aero",
+                "power",
+                "chassis",
+                "reliability"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$"
+            }
+          ]
+        },
+        "points": {
+          "type": "number",
+          "minimum": -3,
+          "maximum": 0.6
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "claim",
+        "source",
+        "truth"
+      ],
+      "properties": {
+        "type": {
+          "const": "rumour"
+        },
+        "claim": {
+          "type": "object"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "truth": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "person",
+        "post",
+        "ticks"
+      ],
+      "properties": {
+        "type": {
+          "const": "staffMove"
+        },
+        "person": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "post": {
+          "anyOf": [
+            {
+              "enum": [
+                "technical",
+                "aero",
+                "engineering",
+                "operations",
+                "commercial"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$"
+            }
+          ]
+        },
+        "ticks": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "to",
+        "cond",
+        "amount"
+      ],
+      "properties": {
+        "type": {
+          "const": "clause"
+        },
+        "to": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 96
+        },
+        "cond": {
+          "$ref": "gestion-condition"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "building",
+        "share"
+      ],
+      "properties": {
+        "type": {
+          "const": "hqDiscount"
+        },
+        "building": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "building",
+        "ticks"
+      ],
+      "properties": {
+        "type": {
+          "const": "hqDelay"
+        },
+        "building": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "ticks": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "dealId",
+        "days"
+      ],
+      "properties": {
+        "type": {
+          "const": "activation"
+        },
+        "dealId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "days": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "driver"
+      ],
+      "properties": {
+        "type": {
+          "const": "academyDay"
+        },
+        "driver": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "dealId",
+        "slot",
+        "on"
+      ],
+      "properties": {
+        "type": {
+          "const": "carSponsor"
+        },
+        "dealId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "slot": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "on": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "investor",
+        "share",
+        "kind"
+      ],
+      "properties": {
+        "type": {
+          "const": "equity"
+        },
+        "investor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "sell",
+                "buyback"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "key",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "const": "flag"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "value": {}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "arc",
+        "delay"
+      ],
+      "properties": {
+        "type": {
+          "const": "arc"
+        },
+        "arc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "delay": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 40
+        }
+      }
+    }
+  ]
+}

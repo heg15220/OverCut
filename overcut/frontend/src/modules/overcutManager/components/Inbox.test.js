@@ -87,8 +87,8 @@ test("RF-INB-01 · search, operations and scouting use the current save", () => 
   const go = view(c);
   fireEvent.click(screen.getByRole("button", { name: /Presupuesto y desarrollo|Budget and development/ }));
   expect(article().getByText(money(c.finances.balance))).toBeVisible();
-  fireEvent.click(article().getByRole("button", { name: /Oficina|Office/ }));
-  expect(go).toHaveBeenCalledWith("office");
+  fireEvent.click(article().getByRole("button", { name: /^(Presupuesto|Budget)$/ }));
+  expect(go).toHaveBeenCalledWith("budget");
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "hulkenberg" } });
   expect(article().getByText(/Hülkenberg/)).toBeVisible();
 });

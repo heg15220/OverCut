@@ -1,7 +1,8 @@
 // RF-CAR-01/03/06, RF-STF-04, RF-FIN-01/03, RNF-08/09. Read-only until the principal confirms.
 import React, { useLayoutEffect, useRef, useState } from "react";
-import { Layer, TeamBadge, useLayerHost } from "./atoms";
+import { Layer, TeamBadge, useLayerHost, useDialog } from "./atoms";
 import { IconBriefcase, IconFlagWave, IconHeadset, IconHelmet, IconLock, IconWallet } from "./icons";
+import { showSignature } from "./signature";
 import { locale, t } from "./texts";
 import "./styles/contract.css";
 
@@ -24,9 +25,9 @@ export function Pen() {
   </svg>;
 }
 
-export function ContractPaper({ kind, team, manager, year, title, party, terms }) {
+export function ContractPaper({ kind, team, manager, year, title, party, terms, signed = false }) {
   const [Icon, category, code] = categories[kind];
-  return <article className="oc-paper" aria-label={title} style={{ "--club": team.color }}>
+  return <article className={`oc-paper${signed ? " is-signed" : ""}`} aria-label={title} style={{ "--club": team.color }}>
     <div className="oc-paper__head">
       <b>OVER<span>CUT</span></b>
       <span><Icon size={16} />{category}</span>
@@ -47,12 +48,13 @@ export function ContractPaper({ kind, team, manager, year, title, party, terms }
       <div className="oc-paper__endorse">
         <div className="oc-paper__signature">
           <strong>{manager?.trim() || <Pen />}</strong>
+          {signed && <svg className="oc-paper__stroke" viewBox="0 0 220 34" aria-hidden="true"><path pathLength="1" d="M4 22c22-14 30-14 26-2s18 4 34-6 26-6 18 4 24 2 44-6 30-4 24 4 20 4 62-10" /></svg>}
           <small>{t("Firma del mánager", "Manager’s signature")}</small>
         </div>
         <div className="oc-paper__seal" aria-hidden="true"><span>OVERCUT</span><IconFlagWave size={23}/>{year}</div>
       </div>
     </div>
-    <div className="oc-paper__foot"><IconLock size={14}/>{t("Confidencial", "Confidential")}<i/>{t("Pendiente de firma", "Awaiting signature")}</div>
+    <div className="oc-paper__foot"><IconLock size={14}/>{t("Confidencial", "Confidential")}<i/>{signed ? t("Firmado", "Signed") : t("Pendiente de firma", "Awaiting signature")}</div>
   </article>;
 }
 
@@ -68,6 +70,7 @@ function Review({ paper, dismiss, sign, action }) {
     dialog.showModal();
     return () => dialog.close();
   }, []);
+  useDialog(ref, { open: true, onClose: dismiss, focus: (node) => node.querySelector("button") });
   return <dialog ref={ref} aria-modal="true" className="oc-signing" aria-label={paper.title}
     onCancel={dismiss} onKeyDown={e => {
       if (e.key === "Escape") {
@@ -98,7 +101,7 @@ export function ContractButton({ children, className = "mn-btn mn-btn--sm", disa
       <Pen />{children || t("Ver contrato", "Review contract")}
     </button>
     {open && <Layer host={host}>
-      <Review paper={paper} dismiss={dismiss} action={action} sign={() => { dismiss(); onSign(); }} />
+      <Review paper={paper} dismiss={dismiss} action={action} sign={() => { dismiss(); onSign(); showSignature(paper); }} />
     </Layer>}
   </>;
 }

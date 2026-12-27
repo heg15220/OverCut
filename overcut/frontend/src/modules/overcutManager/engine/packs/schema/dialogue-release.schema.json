@@ -1,0 +1,390 @@
+{
+  "$id": "dialogue-release",
+  "description": "What is published of the dialogue model and with which gates (GESTION-VIVA 8.8 and 12.3). preview needs every safety gate passed; released needs every gate, human messages included.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "state",
+    "version",
+    "date",
+    "promptVersion",
+    "model",
+    "adapter",
+    "light",
+    "gates"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "understand",
+        "speak"
+      ],
+      "properties": {
+        "understand": {
+          "enum": [
+            "off",
+            "preview",
+            "released"
+          ]
+        },
+        "speak": {
+          "enum": [
+            "off",
+            "preview",
+            "released"
+          ]
+        }
+      }
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        }
+      ]
+    },
+    "date": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "promptVersion": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ]
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "file",
+            "bytes",
+            "sha256",
+            "blocks",
+            "scale"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "file": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]+\\.gguf$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "blocks": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 2
+            }
+          }
+        }
+      ]
+    },
+    "light": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "adapter"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "off",
+            "preview",
+            "released"
+          ]
+        },
+        "adapter": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "file",
+                "bytes",
+                "sha256",
+                "blocks",
+                "scale"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "file": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._-]+\\.gguf$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "blocks": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "scale": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "safety",
+          "n",
+          "value",
+          "limit",
+          "passed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "safety": {
+            "type": "boolean"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passed": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "state": {
+                "properties": {
+                  "understand": {
+                    "enum": [
+                      "preview",
+                      "released"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "state": {
+                "properties": {
+                  "speak": {
+                    "enum": [
+                      "preview",
+                      "released"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "adapter",
+          "version",
+          "date",
+          "promptVersion"
+        ],
+        "properties": {
+          "adapter": {
+            "type": "object"
+          },
+          "version": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "promptVersion": {
+            "type": "integer"
+          },
+          "gates": {
+            "minItems": 1,
+            "items": {
+              "if": {
+                "properties": {
+                  "safety": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "passed": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "state": {
+                "properties": {
+                  "understand": {
+                    "enum": [
+                      "released"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "state": {
+                "properties": {
+                  "speak": {
+                    "enum": [
+                      "released"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "gates": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "passed": {
+                  "const": true
+                }
+              }
+            },
+            "contains": {
+              "properties": {
+                "id": {
+                  "const": "human-messages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "light": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "preview",
+                  "released"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "light": {
+            "properties": {
+              "adapter": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

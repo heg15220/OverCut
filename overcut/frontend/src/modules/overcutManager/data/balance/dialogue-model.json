@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "runtime": {
+    "package": "@wllama/wllama",
+    "version": "4.1.0",
+    "license": "MIT",
+    "contextTokens": 4096,
+    "gpuLayers": 999,
+    "slots": 1
+  },
+  "models": {
+    "full": {
+      "id": "qwen3.5-2b-q4_0",
+      "name": "Qwen3.5-2B",
+      "file": "Qwen3.5-2B-Q4_0.gguf",
+      "bytes": 1214873856,
+      "sha256": "cd70221bebaee0503e0f6717e174250cd7825aa88438b3aabec9ad55731d9bb1",
+      "blocks": "a31a83790bc5adc965672334f22c2dee9144f1b02ea2b93832e871c71e830bf6",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/f6d5376be1edb4d416d56da11e5397a961aca8ae"
+    },
+    "light": {
+      "id": "qwen3.5-0.8b-q4_0",
+      "name": "Qwen3.5-0.8B",
+      "file": "Qwen3.5-0.8B-Q4_0.gguf",
+      "bytes": 563036064,
+      "sha256": "57d1997790d1744fba5b40a7317df71ea5e2acee28c47e78f0cce39c0703f8cf",
+      "blocks": "4aa143514dcc840a5c1ec6f228755550a6eed01e42f5b42079f7870b6a91e6b1",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/tree/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0"
+    }
+  },
+  "devAdapter": {
+    "id": "trial-20261227",
+    "file": "trial-lora.gguf",
+    "bytes": 57821344,
+    "sha256": "4bd4141f79b1da77ed596e975f6e3f65db95fe624ce99c7ed33591325e84768e",
+    "blocks": "9451c40d7cf2b2544a2a55ddd26e789c49c29fcf051d9d7a54f5a20abae9547c",
+    "scale": 1
+  },
+  "download": {
+    "path": "/manager-llm/",
+    "blockBytes": 33554432,
+    "saveEveryBytes": 33554432,
+    "connections": 2,
+    "retries": 5,
+    "busyRetries": 6,
+    "busyWaitMs": 2000, "stallMs": 60000,
+    "runtimeBytes": 10126184
+  },
+  "device": {
+    "freeBytes": 3000000000,
+    "lightFreeBytes": 1500000000
+  },
+  "budgets": {
+    "requestTokens": 1024,
+    "messageChars": 400,
+    "messageTokens": 140,
+    "understand": { "input": 824, "output": 160, "rules": 390, "packet": 270, "message": 140, "template": 24 },
+    "speak": { "input": 864, "output": 130, "rules": 180, "packet": 330, "memory": 90, "recent": 110, "reaction": 130, "template": 24 }
+  },
+  "sampling": {
+    "understand": { "temperature": 0 },
+    "speak": { "temperature": 0.7, "topP": 0.9 }
+  },
+  "probe": { "understandTokens": 60, "speakTokens": 40 },
+  "tiers": {
+    "full": { "turnMs": 5000 },
+    "understand": { "turnMs": 10000, "understandMs": 3000 },
+    "light": { "understandMs": 3000 }
+  },
+  "slowTurns": { "turnMs": 6000, "inRow": 3 },
+  "timeouts": { "loadMs": 180000, "understandMs": 12000, "speakMs": 15000, "cancelMs": 3000, "failuresInRow": 2 }
+}

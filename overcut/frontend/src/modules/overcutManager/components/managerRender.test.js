@@ -45,6 +45,27 @@ const startWizard = async () => {
   fireEvent.click(screen.getByRole("button", { name: /next/i }));
 };
 
+const goTo = (label) => fireEvent.click(within(screen.getByRole("navigation", { name: /^sections/i })).getByRole("button", { name: label }));
+
+/** RF-CAR-03: the weeks before the race pass day by day; every stop is answered, as the player would. */
+const reachTheRace = () => {
+  for (let step = 0; step < 60; step += 1) {
+    const moment = screen.queryByRole("dialog");
+    if (moment) {
+      const skip = within(moment).queryByRole("button", { name: /^(skip|got it|continue)$/i });
+      fireEvent.click(skip || within(within(moment).getByRole("group", { name: "Options" })).getAllByRole("button")[0]);
+    } else {
+      const race = screen.queryAllByRole("button", { name: /^go to the .*(grand prix|gp)/i })[0];
+      if (race) {
+        fireEvent.click(race);
+        return;
+      }
+      fireEvent.click(screen.getAllByRole("button", { name: /advance calendar|resolve decision/i })[0]);
+    }
+  }
+  throw new Error("The calendar never reached the race");
+};
+
 describe("OvercutManager", () => {
   it("is offered from the Career Mode door", () => {
     render(
@@ -98,19 +119,23 @@ describe("OvercutManager", () => {
     fireEvent.click(screen.getByRole("button", { name: /let's get to work/i }));
     expect(screen.getByTestId("manager-root")).toHaveTextContent("Ferrari");
 
-    // Every section mounts.
-    ["Inbox", "Drivers", "Car & R&D", "Market", "Staff", "Standings", "Calendar", "Office", "Home"].forEach((label) => {
-      fireEvent.click(within(screen.getByRole("navigation", { name: /sections/i })).getByRole("button", { name: new RegExp(label.replace(/[&]/g, "\\&"), "i") }));
+    // Every section mounts under its own title, which takes the focus (GESTION-VIVA §9.1, RNF-09).
+    ["Messages", "Agenda", "Drivers", "Engineers", "Market", "Car", "Factory & R&D", "Facilities", "Budget", "Sponsorship", "Board", "Championship", "Today"].forEach((label) => {
+      goTo((name) => name.split(",")[0].trim() === label);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(label);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
+      // The text of the sponsorship desk belongs to Office.js.
+      if (label !== "Sponsorship") expect(document.body).not.toHaveTextContent(/RF-[A-Z]{3}/);
     });
 
     // Commission a part.
-    fireEvent.click(within(screen.getByRole("navigation", { name: /sections/i })).getByRole("button", { name: /car & r&d/i }));
+    goTo("Car");
     fireEvent.click(screen.getByRole("button", { name: /commission/i }));
     expect(screen.getByText(/in the factory/i)).toBeInTheDocument();
 
     // The weekend: practice, qualifying, a simulated race, the result.
-    fireEvent.click(within(screen.getByRole("navigation", { name: /sections/i })).getByRole("button", { name: /home/i }));
-    fireEvent.click(screen.getAllByRole("button", { name: /go to the/i })[0]);
+    goTo(/^today/i);
+    reachTheRace();
     // WKD-1 (RF-WKD-02): each session opens at its gate - manage it, simulate it or go up to the race.
     expect(await screen.findByRole("radio", { name: /simulate up to the race/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^confirm$/i }));
@@ -135,7 +160,8 @@ describe("OvercutManager", () => {
     expect(screen.getByText(/chequered flag/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^continue$/i }));
     expect(screen.queryByText(/chequered flag/i)).not.toBeInTheDocument();
-    // RF-INB-01/02, RF-CAR-03. Both daily and automatic progression live on the desk.
+    // RF-INB-01/02, RF-CAR-03. Both daily and automatic progression live in the agenda.
+    goTo("Agenda");
     const diary = screen.getByRole("region", { name: "Season diary" });
     expect(diary).toHaveTextContent("Until next update");
     const today = within(diary).getByRole("listitem", { current: "date" });
@@ -157,7 +183,7 @@ describe("OvercutManager", () => {
     fireEvent.change(screen.getByPlaceholderText(/your name/i), { target: { value: "Zak" } });
     fireEvent.click(screen.getByRole("button", { name: /sign the contract/i }));
     fireEvent.click(await screen.findByRole("button", { name: /let's get to work/i }));
-    fireEvent.click(screen.getAllByRole("button", { name: /go to the/i })[0]);
+    reachTheRace();
     // WKD-1: simulate everything up to Sunday's strategy from the first gate.
     fireEvent.click(await screen.findByRole("radio", { name: /simulate up to the race/i }));
     fireEvent.click(screen.getByRole("button", { name: /^confirm$/i }));
@@ -187,7 +213,7 @@ describe("OvercutManager", () => {
     fireEvent.click(screen.getByRole("button", { name: /enter the team/i }));
     expect(await screen.findByRole("dialog", { name: "Seam Racing" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /let's get to work/i }));
-    fireEvent.click(within(screen.getByRole("navigation", { name: /sections/i })).getByRole("button", { name: /standings/i }));
+    goTo("Championship");
     fireEvent.click(screen.getByRole("tab", { name: /constructors/i }));
     expect(screen.getAllByText("Seam Racing").length).toBeGreaterThan(0);
     await waitFor(() => expect(JSON.parse(window.localStorage.getItem("overcutManagerSave.v1") || "null")).toBeTruthy());

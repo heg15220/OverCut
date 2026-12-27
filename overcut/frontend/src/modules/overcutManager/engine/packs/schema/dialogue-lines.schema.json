@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "dialogue-lines",
+  "title": "Written lines of a family of conversations (GESTION-VIVA 8.6, RNF-08)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "family",
+    "lines"
+  ],
+  "properties": {
+    "family": {
+      "enum": [
+        "driver-talk",
+        "chat",
+        "driver",
+        "staff",
+        "sponsor",
+        "board",
+        "supplier",
+        "investor",
+        "rival",
+        "media",
+        "story"
+      ]
+    },
+    "lines": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z_]+(\\.[a-z0-9_:-]+){0,3}$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 24,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "es",
+            "en"
+          ],
+          "properties": {
+            "es": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 420
+            },
+            "en": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 420
+            },
+            "when": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "broken",
+                  "tense",
+                  "neutral",
+                  "cordial",
+                  "trusted",
+                  "good",
+                  "flat",
+                  "bad"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "words": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "es",
+            "en"
+          ],
+          "properties": {
+            "es": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

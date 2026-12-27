@@ -1,0 +1,13 @@
+OverCut Manager - optional dialogue model
+
+Nothing in this folder is downloaded unless the player asks for the dialogue model.
+
+Base model: Qwen3.5-2B, by the Qwen team (Alibaba Cloud). https://huggingface.co/Qwen/Qwen3.5-2B
+  Licence: Apache License 2.0, in LICENSE-Qwen3.5.txt.
+  Modified: converted to GGUF, text part only, and quantised to Q4_0. The weights were not trained further in that file.
+Adapter: a LoRA trained for OverCut Manager on that model, in a separate file. It is a derived work under the same
+  licence. It is not made or endorsed by the authors of the base model.
+Engine: wllama 4.1.0, by Xuan Son Nguyen (LICENSE-wllama.txt), with llama.cpp, by the ggml authors
+  (LICENSE-llama.cpp.txt). Both MIT.
+
+The model writes fictional dialogue. It is not a source of facts about any person.

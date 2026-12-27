@@ -50,6 +50,11 @@ tools/assets/atlas/**/node_modules/
 /tools/assets/formula/optix7cache.db
 # GLB/KTX2 generados, servidos por nginx; manager-assets.json y splines.json en src/ sí se versionan
 overcut/frontend/public/manager-assets/
+# Modelo de diálogo opcional: pesos y motor, servidos por nginx (GESTION-VIVA 8.8). Las licencias sí se versionan
+overcut/frontend/public/manager-llm/*/
+overcut/frontend/public/manager-llm/**/*.gguf
+overcut/frontend/public/manager-llm/**/*.wasm
+tools/manager-llm/**/__pycache__/
 # Bytecode de los scripts de Blender
 tools/assets/**/__pycache__/
 tools/radio/__pycache__/

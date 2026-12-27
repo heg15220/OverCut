@@ -216,7 +216,7 @@ describe("saves", () => {
     const career = createCareer(context, { year: 2024, teamId: "haas-f1-team", seed: "t10" });
     playSeason(career);
     const json = JSON.stringify(career);
-    expect(json.length).toBeLessThan(240 * 1024);
+    expect(json.length).toBeLessThan(304 * 1024);
     const back = validateCareer(JSON.parse(json));
     expect(back.teamId).toBe("haas-f1-team");
     expect(carRatingOf(back.world.teams["haas-f1-team"].car)).toBeGreaterThan(0);

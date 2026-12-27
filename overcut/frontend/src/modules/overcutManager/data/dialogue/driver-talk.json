@@ -1,0 +1,164 @@
+{
+  "family": "driver-talk",
+  "lines": {
+    "open.greeting": [
+      {"es": "Pasa, pasa. Estaba repasando la salida, otra vez.", "en": "Come in, come in. I was going over the start, again."},
+      {"es": "Hombre, jefe. ¿Bajas a verme o vienes a reñirme?", "en": "Well, boss. Have you come to see me or to tell me off?"},
+      {"es": "Me pillas con el café. Siéntate y cuéntame.", "en": "You have caught me with a coffee. Sit down and tell me."},
+      {"es": "Dame un segundo, que acabo con los ingenieros. Ya. Dime.", "en": "Give me a second to finish with the engineers. There. Go on."},
+      {"es": "Justo iba a buscarte. ¿Qué hay?", "en": "I was just going to look for you. What is up?"},
+      {"es": "Aquí me tienes, recién salido del gimnasio.", "en": "Here I am, fresh out of the gym."},
+      {"es": "¿Buenas noticias o de las otras?", "en": "Good news, or the other kind?"},
+      {"es": "Menos mal, alguien que no viene a tomarme medidas del mono.", "en": "At last, someone who is not here to measure my overalls."},
+      {"es": "Para ti siempre tengo un rato. Y si hace falta, la tarde entera.", "en": "I always have a while for you. The whole afternoon, if you need it.", "when": ["trusted"]},
+      {"es": "Qué bien que vienes tú y no me mandas a nadie.", "en": "I like that you come yourself instead of sending someone.", "when": ["cordial", "trusted"]},
+      {"es": "Te escucho. Vamos al grano, si no te importa.", "en": "I am listening. Straight to the point, if you do not mind.", "when": ["broken", "tense"]},
+      {"es": "Vale. Tú has querido vernos, tú dirás.", "en": "Fine. You wanted to meet, so you start.", "when": ["broken", "tense"]}
+    ],
+    "open.trust": [
+      {"es": "Antes de nada, tenemos algo pendiente tú y yo.", "en": "Before anything else, you and I have unfinished business."},
+      {"es": "No se me ha olvidado lo que me dijiste, ¿sabes?", "en": "I have not forgotten what you told me, you know."},
+      {"es": "Hoy no quiero hablar del coche. Quiero hablar de tu palabra.", "en": "Today I do not want to talk about the car. I want to talk about your word."},
+      {"es": "Me cuesta sentarme aquí como si no hubiera pasado nada.", "en": "I find it hard to sit here as if nothing had happened."},
+      {"es": "Te escucho, pero hoy no me traigas frases bonitas.", "en": "I am listening, but do not bring me nice words today."},
+      {"es": "Vamos a aclarar una cosa y luego hablamos de lo que quieras.", "en": "Let us clear one thing up, and then we talk about whatever you like."}
+    ],
+    "open.role": [
+      {"es": "Llevo días dándole vueltas a mi sitio aquí.", "en": "I have spent days thinking about my place here."},
+      {"es": "Hay algo de mi papel que no me cuadra, y prefiero decírtelo a ti.", "en": "Something about my role does not add up, and I would rather tell you."},
+      {"es": "¿Hablamos de quién va delante en este garaje?", "en": "Shall we talk about who goes first in this garage?"},
+      {"es": "Lo que dice mi contrato y lo que pasa los domingos ya no se parecen.", "en": "What my contract says and what happens in the races no longer look alike."},
+      {"es": "Creo que me he ganado esta charla.", "en": "I think I have earned this talk."},
+      {"es": "No vengo a quejarme de mi compañero. Vengo a hablar de mí.", "en": "I am not here to complain about my team mate. I am here to talk about me."}
+    ],
+    "open.car": [
+      {"es": "Tenemos que hablar del coche. En serio.", "en": "We have to talk about the car. Seriously."},
+      {"es": "Me bajo del coche agotado y miro la tabla, y no lo entiendo.", "en": "I climb out of the car exhausted, I look at the times and I do not get it."},
+      {"es": "Yo le saco lo que tiene. El problema es lo que tiene.", "en": "I get everything out of it. The problem is how much there is."},
+      {"es": "¿Tienes un rato? Quiero contarte lo que hace el coche en curva.", "en": "Do you have a while? I want to tell you what the car does in the corners."},
+      {"es": "Con este coche cada domingo es remar contra corriente.", "en": "With this car, every race is rowing upstream."},
+      {"es": "Dime que viene algo nuevo para el coche. Lo que sea.", "en": "Tell me something new is coming for the car. Anything."}
+    ],
+    "open.performance": [
+      {"es": "No estoy contento conmigo, para qué te voy a mentir.", "en": "I am not happy with myself, why would I lie to you."},
+      {"es": "Sé que me esperabas más arriba. Yo también.", "en": "I know you expected me higher up. So did I."},
+      {"es": "Llevo unas carreras durmiendo regular.", "en": "I have not been sleeping well for a few races."},
+      {"es": "Me sale una vuelta buena y a la siguiente la tiro.", "en": "I put in a good lap and throw away the next one."},
+      {"es": "Prefiero hablarlo contigo antes de leerlo por ahí.", "en": "I would rather talk about it with you than read it somewhere."},
+      {"es": "Necesito parar un momento y ver qué estoy haciendo mal.", "en": "I need to stop for a moment and see what I am doing wrong."}
+    ],
+    "inform.satisfied": [
+      {"es": "Bien, muy bien. Tengo ganas de que llegue el viernes.", "en": "Good, very good. I cannot wait to be back in the car."},
+      {"es": "A gusto. Los mecánicos ya se ríen de mis manías, así que soy de la casa.", "en": "At home. The mechanics already laugh at my habits, so I am one of them."},
+      {"es": "Con la cabeza limpia. Y eso, en pista, se nota.", "en": "With a clear head. And on track, that shows."},
+      {"es": "Fuerte. He entrenado como nunca este invierno.", "en": "Strong. I trained harder than ever this winter."},
+      {"es": "No me quejo. Y mira que me gusta quejarme.", "en": "I cannot complain. And you know I like complaining."},
+      {"es": "Tranquilo, con hambre. Es buena mezcla.", "en": "Calm, and hungry. It is a good mix."},
+      {"es": "Bien, y parte es por cómo llevas esto.", "en": "Good, and part of it is how you run this place.", "when": ["trusted"]}
+    ],
+    "inform.trust": [
+      {"es": "Lo tengo grabado, no hace falta que me lo recuerdes.", "en": "It is burned into my mind, no need to remind me."},
+      {"es": "Pues mira, hago memoria.", "en": "Well, let me think back."},
+      {"es": "Lo que hablamos, hablado está.", "en": "What we said, we said."},
+      {"es": "Yo cuento con ello, que lo sepas.", "en": "I am counting on it, just so you know."},
+      {"es": "Aquí no hay sorpresas: es lo que acordamos.", "en": "No surprises here: it is what we agreed."},
+      {"es": "Me acuerdo, y espero que tú también.", "en": "I remember, and I hope you do too.", "when": ["broken", "tense"]}
+    ],
+    "inform.role": [
+      {"es": "Con él, bien. Nos saludamos, comparamos datos y a correr.", "en": "Fine with him. We say hello, compare data and go racing."},
+      {"es": "Es bueno, y me obliga a ser mejor. No se lo digas.", "en": "He is good, and he makes me better. Do not tell him."},
+      {"es": "Los sábados no somos amigos. El resto de la semana, sí.", "en": "In qualifying we are not friends. The rest of the week, we are."},
+      {"es": "Miro sus datos cada noche. Seguro que él mira los míos.", "en": "I look at his data every night. I am sure he looks at mine."},
+      {"es": "Nos respetamos. Y ninguno quiere perder, claro.", "en": "We respect each other. And neither of us wants to lose, of course."}
+    ],
+    "inform.car": [
+      {"es": "A ver, sin rodeos.", "en": "Right, no beating about the bush."},
+      {"es": "Te digo lo que noto yo; los números que los cuenten ellos.", "en": "I will tell you what I feel; they can explain the numbers."},
+      {"es": "De delante entra bien. Lo de atrás ya es otra historia.", "en": "The front bites well. The rear is another story."},
+      {"es": "En las lentas me fío. En las rápidas, rezo un poco.", "en": "I trust it in the slow corners. In the fast ones I pray a little."},
+      {"es": "Si le das gomas frías, se enfada. Con temperatura es otro.", "en": "Give it cold tyres and it sulks. Up to temperature it is a different car."},
+      {"es": "Es honesto: avisa antes de irse. Algo es algo.", "en": "It is honest: it warns you before it goes. That is something."},
+      {"es": "Pregúntame después de una tanda larga y te cuento de verdad.", "en": "Ask me after a long run and I will really tell you."}
+    ],
+    "inform.delivery": [
+      {"es": "La versión de la fábrica es menos poética: horas, tornillos y café.", "en": "The factory's version is less poetic: long hours, bolts and coffee."},
+      {"es": "En la fábrica vamos según el plan, y ya es mucho decir.", "en": "At the factory we are on plan, and that is saying something."},
+      {"es": "Desde mi mesa se ve trabajo, y todavía queda.", "en": "From my desk I see work, and there is still some to do."},
+      {"es": "Yo hablo menos y apunto más, ya me conocéis.", "en": "I talk less and write more down, you know me."},
+      {"es": "Los datos le dan la razón en parte.", "en": "The data partly proves him right."},
+      {"es": "Estamos en ello. Nadie se ha ido pronto a casa esta semana.", "en": "We are on it. Nobody has gone home early this week."}
+    ],
+    "inform.performance": [
+      {"es": "Ni para tirar cohetes ni para llorar.", "en": "Nothing to celebrate, nothing to cry about."},
+      {"es": "Un domingo bien y otro regular. Y eso me pone nervioso.", "en": "One good race, one so-so. And that makes me nervous."},
+      {"es": "Ritmo tengo. Me falta juntarlo todo el mismo día.", "en": "I have the pace. I need to put it all together on the same day."},
+      {"es": "Estoy en ello. Me quedo hasta tarde con los ingenieros.", "en": "I am on it. I stay late with the engineers."},
+      {"es": "Ahí vamos, peleando cada curva.", "en": "Getting there, fighting for every corner."}
+    ],
+    "inform.years": [
+      {"es": "De momento tengo mi taquilla aquí y no pienso vaciarla.", "en": "For now I have my locker here and I do not plan to empty it."},
+      {"es": "Tengo contrato y la cabeza en este garaje.", "en": "I have a contract, and my head is in this garage."},
+      {"es": "El año que viene queda lejos. Pregúntame por el viernes.", "en": "Next year is far away. Ask me about the next race."},
+      {"es": "No tengo prisa. Cuando toque, hablamos tú y yo.", "en": "I am in no hurry. When it is time, you and I will talk."},
+      {"es": "Mi representante sueña con eso. Yo, con el próximo podio.", "en": "My agent dreams about that. I dream about the next podium."}
+    ],
+    "warn.trust": [
+      {"es": "Me miraste a los ojos y luego no se hizo.", "en": "You looked me in the eye, and then it was not done."},
+      {"es": "Promesas ya me han hecho muchas. Esta quiero verla.", "en": "I have been promised plenty before. This one I want to see."},
+      {"es": "Lo apunto a lápiz. Cuando lo vea, lo paso a tinta.", "en": "I will note it in pencil. When I see it, I will go over it in ink."},
+      {"es": "Esas cosas no se olvidan con una palmada en la espalda.", "en": "You do not forget those things with a pat on the back."}
+    ],
+    "warn.role": [
+      {"es": "Voy por delante y me tratáis como si fuera detrás.", "en": "I am ahead and you treat me as if I were behind."},
+      {"es": "Si tengo que dejarle pasar otra vez, no respondo.", "en": "If I have to let him past again, I will not answer for myself."},
+      {"es": "Correr con el freno de mano puesto no es lo mío.", "en": "Racing with the handbrake on is not my thing."},
+      {"es": "Que decida la pista, no una reunión.", "en": "Let the track decide, not a meeting."}
+    ],
+    "warn.car": [
+      {"es": "Los veo irse en la recta y no puedo hacer nada.", "en": "I watch them pull away on the straight and there is nothing I can do."},
+      {"es": "Me preocupa, y no es una rabieta.", "en": "It worries me, and I am not having a tantrum."},
+      {"es": "Un par de carreras más así y se nos va el año.", "en": "A couple more races like this and the year is gone."},
+      {"es": "Defenderme lo llevo bien. Defenderme siempre, no.", "en": "I do not mind defending. Defending all the time, I do."}
+    ],
+    "warn.performance": [
+      {"es": "Estoy tocado, no te voy a engañar.", "en": "I am hurting, I will not lie to you."},
+      {"es": "Me bajo del coche y no quiero hablar con nadie.", "en": "I climb out of the car and I do not want to talk to anyone."},
+      {"es": "Necesito un domingo bueno. Uno, y me cambia la cara.", "en": "I need one good race. Just one, and my face will change."},
+      {"es": "Así no puedo seguir, y tú tampoco querrás que siga así.", "en": "I cannot go on like this, and you would not want me to."}
+    ],
+    "ask_back.role": [
+      {"es": "¿Sigo siendo el segundo por algo que nadie me ha contado?", "en": "Am I still the second driver for some reason nobody has told me?"},
+      {"es": "Dime qué más tengo que hacer. ¿Ganar marcha atrás?", "en": "Tell me what else I have to do. Win in reverse?"},
+      {"es": "¿Tú qué harías en mi sitio?", "en": "What would you do in my place?"},
+      {"es": "¿Se puede cambiar o me estoy cansando para nada?", "en": "Can it change, or am I tiring myself out for nothing?"}
+    ],
+    "ask_back.years": [
+      {"es": "¿Cuentas conmigo para el año que viene, sí o no?", "en": "Are you counting on me for next year, yes or no?"},
+      {"es": "¿Mi asiento es mío o lo estás enseñando por ahí?", "en": "Is my seat mine, or are you showing it around?"},
+      {"es": "Me llaman, no te lo voy a ocultar. ¿Qué les digo?", "en": "People are calling me, I will not hide it. What do I tell them?"},
+      {"es": "¿Seguimos juntos? Prefiero saberlo por ti.", "en": "Do we go on together? I would rather hear it from you."}
+    ],
+    "evade.trust": [
+      {"es": "¿Pendiente? Nada, que yo sepa. Estamos en paz.", "en": "Pending? Nothing that I know of. We are even."},
+      {"es": "No me debes nada. Bueno, un café.", "en": "You owe me nothing. Well, a coffee."},
+      {"es": "No recuerdo que me prometieras nada. ¿Debería?", "en": "I do not remember you promising me anything. Should I?"},
+      {"es": "Tú y yo no tenemos cuentas abiertas.", "en": "You and I have no open accounts."}
+    ],
+    "thank.trust": [
+      {"es": "Gracias. De verdad, me quito un peso de encima.", "en": "Thank you. Really, that is a weight off my shoulders."},
+      {"es": "Eso quería oír. Me quedo con tu palabra.", "en": "That is what I wanted to hear. I will hold on to your word."},
+      {"es": "Bien. Ahora me toca a mí responder en la pista.", "en": "Good. Now it is my turn to answer on track."},
+      {"es": "Gracias por decírmelo a la cara.", "en": "Thank you for saying it to my face."},
+      {"es": "Me gusta. Así da ganas de apretar.", "en": "I like that. It makes me want to push."},
+      {"es": "Lo valoro. Pero ya sabes que ahora miro los hechos.", "en": "I appreciate it. But you know I look at actions now.", "when": ["broken", "tense"]}
+    ],
+    "refuse.trust": [
+      {"es": "Eso no me lo puedes prometer, y los dos lo sabemos.", "en": "You cannot promise me that, and we both know it."},
+      {"es": "No me digas eso si no depende de ti.", "en": "Do not tell me that if it is not up to you."},
+      {"es": "Prefiero un no de verdad a un sí de pasillo.", "en": "I would rather have a real no than a corridor yes."},
+      {"es": "Vas repartiendo palabras muy deprisa. Para un poco.", "en": "You are giving your word away very fast. Slow down."},
+      {"es": "Eso mismo se lo has dicho a otro. Las paredes son finas.", "en": "You have told someone else the very same thing. The walls are thin."},
+      {"es": "Déjalo. No lo veo.", "en": "Leave it. I do not see it."}
+    ]
+  }
+}

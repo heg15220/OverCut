@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "state": { "understand": "off", "speak": "off" },
+  "version": null,
+  "date": null,
+  "promptVersion": null,
+  "model": "qwen3.5-2b-q4_0",
+  "adapter": null,
+  "light": { "state": "off", "adapter": null },
+  "gates": []
+}

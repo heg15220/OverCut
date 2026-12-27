@@ -36,6 +36,8 @@ import { deliverHistoryEvents } from "./history";
 import { addInventedJuniors, fillEmptySeats, prestigeFor, refreshRating, teamsByPace } from "./world";
 import { MARKET, beatsMateOf, desirabilityOf, fillRivalSeats, protectedDrivers } from "./marketAI";
 import { initPaddock } from "./paddock";
+import { gestionNewSeason, gestionSwitchTeam } from "./gestion";
+import { beginPreseason, finishWinter } from "./interval";
 import { PHASES, seasonMixOf } from "./career";
 import { pullSkills } from "./drivers/skills";
 import { ownTeamNewSeason } from "./ownTeam";
@@ -92,7 +94,9 @@ const pullTowards = (driver, rating, pull) => {
  * Build next season and move the career into its preseason. `teamId` switches
  * the principal to another team (a job offer accepted).
  */
-export const startNextSeason = (context, career, { teamId = career.teamId } = {}) => {
+export const startNextSeason = (context, career, { teamId = career.teamId, interactive = false } = {}) => {
+  // RF-CAR-03: whatever is left of the winter happens before the year turns.
+  finishWinter(career);
   archiveRaceReports(career);
   const year = career.year + 1;
   const stream = substream(career.seed, "turnover", year);
@@ -375,6 +379,7 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
     const target = switching ? teamId : teamsByPace(world)[Math.floor(Object.keys(world.teams).length / 2)].id;
     const team = world.teams[target];
     career.teamId = target;
+    gestionSwitchTeam(career, previousTeamId); // DF-7
     career.owner = false;
     career.staff = startingStaff({ prestige: team.prestige, year, seed: `${career.seed}-${target}`, headquarters: 0 });
     career.rd.projects = [];
@@ -405,6 +410,8 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
   // RF-FIN-01..05, RF-HQ-01: new books, finished deals dropped, new offers, HQ into the new season.
   financeNewSeason(career);
   initPaddock(career);
+  gestionNewSeason(career, context);
+  beginPreseason(career, { interactive });
   return career;
 };
 

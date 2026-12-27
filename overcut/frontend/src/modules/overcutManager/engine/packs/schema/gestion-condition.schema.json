@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "gestion-condition",
+  "title": "One form for goals, clauses, bonuses, promises and the mandate (GESTION-VIVA §6)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "measure",
+    "op",
+    "value",
+    "window"
+  ],
+  "properties": {
+    "measure": {
+      "enum": [
+        "constructorsPosition",
+        "driverPosition",
+        "points",
+        "wins",
+        "podiums",
+        "beatsTeammate",
+        "beatsTeam",
+        "topTenGrid",
+        "bothFinish",
+        "mechanicalDnfs",
+        "upgradeFitted",
+        "roleHeld",
+        "seatHeld",
+        "nextUpgradeTo",
+        "activationDays",
+        "paidOnTime",
+        "cashAbove",
+        "notSoldTo",
+        "staffInPost",
+        "freeToTalk"
+      ]
+    },
+    "op": {
+      "enum": [
+        "<=",
+        ">=",
+        "=",
+        "!="
+      ]
+    },
+    "value": {
+      "type": [
+        "number",
+        "boolean",
+        "string"
+      ]
+    },
+    "subject": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "race",
+            "until",
+            "share",
+            "season-end"
+          ]
+        },
+        "ticks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "then": {
+      "type": "array",
+      "items": {
+        "$ref": "gestion-effect"
+      }
+    }
+  }
+}

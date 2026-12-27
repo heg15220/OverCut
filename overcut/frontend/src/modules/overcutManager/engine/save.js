@@ -23,6 +23,7 @@ import { rescaleSkills } from "./drivers/skills";
 import { ensureForm } from "./drivers/form";
 import { initPaddock } from "./paddock";
 import { migrateOwnTeam } from "./ownTeam";
+import { ensureGestion, sanitizeGestion } from "./gestion/state";
 
 const LOCAL_KEY = "overcutManagerSave.v1";
 const CLOUD_KEY = "overcutManagerCloudCode";
@@ -80,6 +81,12 @@ export const MIGRATIONS = {
   },
   // v8 -> v9 (RF-CAR-06, RNF-06): the own team's brand, from its two colours, and its record, from the career's own history.
   8: migrateOwnTeam,
+  // v9 -> v10 (RF-INB-04, RNF-06): the management layer. It draws nothing and moves neither money nor confidence: what the
+  // paddock remembered becomes the relations, a role promise an obligation, and open talks keep the time they had.
+  9: (career) => {
+    ensureGestion(career, { from: 9 });
+    return career;
+  },
 };
 
 export const migrateCareer = (career) => {
@@ -98,6 +105,7 @@ export const validateCareer = (career) => {
   if (!career.world?.teams || !career.season || !career.teamId) throw new Error("invalid_save");
   career.flags = career.flags || { stops: [] };
   migrateCareer(career);
+  sanitizeGestion(career); // a save may come from anywhere
   closeUnavailable(career); // RF-HIS-00: a save from before that rule
   if (career.setupMode !== "fixed") career.setupMode = "open";
   return career;

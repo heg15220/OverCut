@@ -344,3 +344,32 @@
     grid-auto-columns: 60px;
   }
 }
+
+/* The long stretches of the agenda, and what has a date. */
+.oc-weeks { display: grid; gap: 14px; }
+.oc-weeks__line { position: relative; height: 46px; margin: 0 8px; }
+.oc-weeks__line::before, .oc-weeks__line i { content: ""; position: absolute; inset: 14px 0 auto; height: 4px; border-radius: 2px; background: var(--mn-surface-3); }
+.oc-weeks__line i { background: var(--mn-text); transform-origin: left; transition: transform .28s cubic-bezier(.2,.7,.2,1); }
+.oc-weeks__line span { position: absolute; top: 25px; font-size: 13px; color: var(--mn-text-2); }
+.oc-weeks__line b { position: absolute; top: 8px; width: 16px; height: 16px; margin-left: -8px; border-radius: 3px; background: var(--mn-text); transform: rotate(45deg); transition: left .28s cubic-bezier(.2,.7,.2,1); }
+.oc-weeks__line button { position: absolute; top: -6px; width: 44px; height: 44px; margin-left: -22px; border: 0; background: none; cursor: pointer; }
+.oc-weeks__line button::after { content: ""; position: absolute; inset: 16px; border-radius: 50%; background: var(--mn-info); box-shadow: 0 0 0 3px var(--mn-surface-1); }
+.oc-weeks__line button:hover::after { background: var(--mn-text); }
+.oc-dated { margin: 0; padding: 0; list-style: none; }
+.oc-dated li + li { border-top: 1px solid var(--mn-hairline); }
+.oc-dated button { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; gap: 16px; align-items: center; width: 100%; min-height: 48px; padding: 8px 16px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.oc-dated button:hover { background: var(--mn-surface-2); }
+.oc-dated time { font-size: 14px; color: var(--mn-text-2); font-variant-numeric: tabular-nums; }
+.oc-dated time.is-soon { color: var(--mn-warn); }
+.oc-dated em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-size: 14px; font-weight: 600; color: var(--mn-text-2); }
+@media (max-width: 780px) {
+  .oc-dated button { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+  .oc-dated time { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .oc-weeks__line :is(i, b) { transition: none; } }
+.mn-root .oc-diary { border: 0; border-radius: 12px; background: var(--mn-surface-1); }
+.mn-root .oc-diary .mn-btn--primary { background: var(--mn-surface-3); color: var(--mn-text); clip-path: none; border-radius: 8px; }
+.mn-root .oc-diary__days li[aria-current] button { background: var(--oc-paper); color: var(--oc-deep); }
+.mn-root .oc-diary__days button { font: 600 14px var(--mn-font); font-variant-numeric: tabular-nums; }
+.mn-root .oc-diary__days span { font: 500 12.5px/1.2 var(--mn-font); text-transform: none; opacity: 1; }
+.mn-root .oc-diary .mn-btn { min-height: 40px; }

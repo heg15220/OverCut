@@ -1,5 +1,8 @@
 /* Manager desks. Live sessions never inherit a desk's palette. */
-.mn-root .mn-hub { background:var(--oc-deep); }
+.mn-root .mn-hub { --rail:var(--mn-rail-w); background:linear-gradient(90deg,#061120 calc(var(--rail) - 1px),var(--mn-hairline) 0 var(--rail),transparent 0),var(--oc-deep); }
+/* The rail is as tall as the window: on a longer page its column goes on in the same colour. */
+@media (max-width:1279px) { .mn-root .mn-hub { --rail:var(--mn-rail-w-min); } }
+@media (max-width:760px) { .mn-root .mn-hub { background:var(--oc-deep); } }
 .mn-root .mn-shell {
   background:radial-gradient(ellipse at 80% 6%, #153563 0%, transparent 42%),var(--oc-deep);
 }
@@ -8,13 +11,15 @@
   gap:clamp(10px,2vh,28px);
 }
 .mn-rail .mn-rail__brand strong {font:400 24px/1 var(--oc-heading); text-transform:uppercase; }
-.mn-rail .mn-rail__brand small { font-size:11px; font-weight:800; letter-spacing:.18em; color:var(--oc-gold); text-transform:uppercase; }
-.mn-rail .mn-rail__label { color:var(--mn-text-3); font:700 10px var(--mn-font); text-transform:uppercase; letter-spacing:.2em; }
-.mn-rail .mn-rail__item { border-radius: 12px; font-weight:600; transition:background .18s, color .18s; }
-.mn-rail .mn-rail__item.is-active { color:var(--oc-deep); background:var(--oc-gold); font-weight:800; }
-.mn-rail .mn-rail__item.is-active::before { display:none; }
-.mn-rail .mn-rail__item.is-active .mn-ico { color:inherit; }
-.mn-rail .mn-rail__item.is-active .mn-count { background:var(--oc-deep); color:var(--oc-gold); }
+.mn-rail .mn-rail__brand small { font-size:11px; font-weight:800; letter-spacing:.02em; color:var(--oc-gold); }
+.mn-rail .mn-rail__label { color:var(--mn-text-3); font:650 12px/1.2 var(--mn-font); letter-spacing:0; text-transform:none; }
+.mn-rail .mn-rail__item { position:relative; border-radius: 8px; font-weight:600; min-height:40px; transition:background .12s, color .12s; }
+/* Where you are: ivory words and a gold edge. The gold fill of a view belongs to its one main action (DESIGN.md §2.2). */
+.mn-rail .mn-rail__item.is-active { color:var(--oc-paper); background:#ffffff12; font-weight:700; }
+.mn-rail .mn-rail__item.is-active::before { display:block; content:""; position:absolute; inset:6px auto 6px 0; width:3px; border-radius:2px; background:var(--oc-gold); }
+.mn-rail .mn-rail__item.is-active .mn-ico { color:var(--oc-gold); }
+.mn-root .mn-count { min-width:20px; height:20px; padding-inline:6px; border-radius:6px; background:#ffffff1f; color:var(--oc-paper); font:700 12px/20px var(--mn-font); text-align:center; }
+.mn-root .mn-count.is-main { background:var(--oc-paper); color:var(--oc-deep); }
 .mn-rail .mn-rail__item:not(.is-active):hover .mn-ico { color:var(--oc-gold); }
 .mn-hub .mn-context {background:#061225f5; box-shadow:0 6px 26px #0003; backdrop-filter:blur(16px);}
 .mn-context .mn-context__item small { display:flex; align-items:center; gap:5px; }
@@ -22,14 +27,13 @@
 .mn-root .mn-bottom {background:#07162cf7; backdrop-filter:blur(16px); border-color:var(--oc-rule);}
 .mn-root .mn-bottom button.is-active .mn-ico { color:var(--oc-gold); }
 .mn-root .mn-dock {background:linear-gradient(transparent,var(--oc-deep));}
-.mn-root .mn-main { animation:oc-reveal .27s both; }
-.mn-main[data-department="calendar"], .mn-main[data-department="standings"] { --oc-art:url("./finish.webp"); }
-.mn-main[data-department="car"], .mn-main[data-department="drivers"] { --oc-art:url("./keyart.webp"); }
-.mn-main .mn-page-head, .mn-root .at-root .at-head, .mn-root .mn-custom > header {
+.mn-root .mn-main { animation:oc-section .2s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes oc-section { from { opacity:0; transform:translateY(8px); } }
+.mn-root .at-root .at-head, .mn-root .mn-custom > header {
   position:relative;
   isolation:isolate;
   padding:clamp(17px,2.1vw,36px);
-  border-radius: 20px;
+  border-radius: 12px;
   border:1px solid var(--oc-rule);
   background:linear-gradient(94deg,#051326 4%,#06142be8 27%,#06142b26 77%),var(--oc-art) right 48% / 78% auto no-repeat, var(--oc-blue);
   align-items:center;
@@ -37,7 +41,10 @@
   flex-wrap:wrap;
   overflow-wrap:anywhere;
 }
-.mn-main .mn-page-head__text { gap:8px; max-width:100%; text-shadow:0 2px 6px #0008; }
+/* A section opens with its name, one live datum and its action: 64 px, no picture (GESTION-VIVA §10). */
+.mn-main .mn-page-head { min-height:48px; padding:0; align-items:center; gap:8px 24px; flex-wrap:wrap; }
+.mn-main .mn-page-head__text { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 16px; min-width:0; max-width:100%; }
+.mn-main .mn-page-head + .mn-tabs { justify-self:start; }
 .mn-root .mn-page-head h1,.mn-root .mn-su-step__head h2,.mn-root .mn-custom h1,
 .mn-root .at-root h1,.mn-root .mn-mo__head h2,.mn-root .mn-sheet__head h2,.mn-root .mn-home-next__head h2 {
   font:400 clamp(36px,4vw,70px)/1.12 var(--oc-heading);
@@ -46,15 +53,15 @@
   text-wrap:balance;
   overflow-wrap:anywhere;
 }
-.mn-main .mn-page-head p { color:var(--oc-paper); font-size:14px; font-weight:600; }
-.mn-main .oc-eyebrow {font-size:11px; letter-spacing:.2em;}
-.mn-main .mn-page-head__actions { min-width:0; max-width:100%; padding:6px; border-radius:14px; background:#05152dec; }
+.mn-main .mn-page-head h1 { font-size:32px; line-height:1.15; text-transform:none; letter-spacing:.004em; }
+.mn-main .mn-page-head p { color:var(--mn-text-2); font-size:14px; font-weight:500; }
+.mn-main .mn-page-head__actions { min-width:0; max-width:100%; }
 .mn-main .mn-panel, .wk[data-desk] .mn-panel, .mn-main .mn-pd-grid section,
 .mn-root .mn-su-era, .mn-root .mn-su-preview {
-  background:linear-gradient(145deg,#102948,#091a32 70%);
+  background:var(--mn-surface-1);
   border:1px solid var(--oc-rule);
-  border-radius:16px;
-  box-shadow:0 10px 24px #02091633;
+  border-radius:12px;
+  box-shadow:none;
 }
 .mn-root :is(.mn-main,.wk[data-desk]) .mn-panel__head {align-items:center;}
 .mn-root :is(.mn-main,.wk[data-desk]) .mn-panel__head h3 {
@@ -62,13 +69,10 @@
   align-items:center;
   gap:9px;
   font-size:clamp(16px,1.3vw,21px);
-  font-weight:800;
-  letter-spacing:-.02em;
+  font-weight:700;
+  letter-spacing:-.01em;
 }
-.mn-root :is(.mn-main,.wk[data-desk]) .mn-panel__head h3 .mn-ico { flex:none; color:var(--oc-gold); }
-.mn-root :is(.mn-main,.wk[data-desk]) .mn-panel__head h3:not(:has(svg))::before {
-  content:""; display:block; flex:none; width:6px; height:15px; transform:skewX(-12deg); background:var(--oc-gold);
-}
+.mn-root :is(.mn-main,.wk[data-desk]) .mn-panel__head h3 .mn-ico { flex:none; color:var(--mn-text-3); }
 .mn-main .mn-home-next {background:linear-gradient(130deg,#102e54,#091a30 80%);}
 .mn-main .mn-home-next::before { height:0; }
 .mn-main .mn-home-next__eyebrow,.mn-main .mn-home-label {
@@ -113,26 +117,26 @@
 .mn-main .mn-carx-stage__head h2 { font:400 36px/1.1 var(--oc-heading); }
 .mn-main .mn-carx-stage__head {padding-top:14px;}
 .mn-root :is(.mn-main,.mn-su,.mn-sheet,.wk[data-desk]) .mn-tabs,
-.mn-main .mn-pd-tabs { border:0; background:#061426b8; padding:5px; border-radius:16px; gap:5px; }
+.mn-main .mn-pd-tabs { border:0; background:#061426b8; padding:4px; border-radius:10px; gap:4px; }
 .mn-root :is(.mn-main,.mn-su,.mn-sheet,.wk[data-desk]) .mn-tabs button, .mn-main .mn-pd-tabs button {
-  border-radius:12px; font-weight:700; padding-inline:15px; border-bottom:none; min-height:40px;
+  position:relative; border-radius:7px; font-weight:600; padding-inline:15px; border-bottom:none; min-height:40px;
 }
 .mn-root :is(.mn-main,.mn-su,.mn-sheet,.wk[data-desk]) .mn-tabs button.is-active,
 .mn-main .mn-pd-tabs button[aria-pressed=true],.mn-root .mn-custom nav [aria-current=step] {
-  background:var(--oc-gold); color:var(--oc-deep); box-shadow:none;
+  background:var(--mn-surface-3); color:var(--oc-paper); box-shadow:inset 0 -3px var(--oc-gold);
 }
 .mn-root :is(.mn-main,.mn-su,.mn-sheet,.wk[data-desk]) :is(input:not([type]),input[type=text],select,textarea) {
   border-radius:10px; background-color:#061426; color:var(--oc-paper); border:1px solid #aacbf357;
 }
 .mn-root :is(.mn-main,.mn-sheet,.wk[data-desk]) .mn-dt th {
-  text-transform:uppercase; font-weight:700; letter-spacing:.06em; font-size:11px;
+  text-transform:none; font-weight:650; letter-spacing:0; font-size:12px;
   color:#b8cae3; background:#07182c;
 }
 .mn-root :is(.mn-main,.mn-sheet,.wk[data-desk]) .mn-dt td { border-color:#cfe3ff14; }
 .mn-root :is(.mn-main,.mn-sheet,.wk[data-desk]) .mn-dt tr:not(.is-own):nth-child(even) td {background-color:#b3d5ff06;}
 .mn-root :is(.mn-main,.mn-sheet,.wk[data-desk]) .mn-dt tr:hover td {background-color:#214063;}
 .mn-root :is(.mn-main,.mn-sheet,.wk[data-desk]) .mn-dt tr.is-own td {background-color:#f2b70517;}
-.mn-root :is([data-department=standings],.oc-race-results) .mn-dt tbody tr:first-child td:first-child {
+.mn-root .oc-race-results .mn-dt tbody tr:first-child td:first-child {
   color:var(--oc-deep); background:var(--oc-gold); font-weight:900;
 }
 .mn-root .mn-su-wizard { padding-top:clamp(24px,4vh,58px); }
@@ -156,15 +160,37 @@
 .wk[data-desk] .wk-gate__choice {border-radius:16px;}
 .wk[data-desk] :is(.wk-gate,.wk-res__leader) .mn-panel__head h3 { font:400 clamp(24px,2.5vw,39px)/1.15 var(--oc-heading); text-transform:uppercase; }
 @media (max-width:780px) {
-  .mn-main .mn-home .mn-page-head { display:flex; }
-  .mn-main .mn-page-head,.mn-root .mn-custom > header, .mn-root .at-root .at-head {
+  .mn-root .mn-custom > header, .mn-root .at-root .at-head {
     border-radius:14px;
     background-size:cover;
     background-position:65% center;
     background-image:linear-gradient(90deg,#041224f5,#04122466),var(--oc-art);
   }
-  .mn-main .mn-page-head__actions {width:100%; justify-content:flex-start;}
-  .mn-main .mn-page-head h1 { font-size:clamp(32px,10vw,46px); }
+  .mn-main .mn-page-head { min-height:56px; }
+  .mn-main .mn-page-head h1 { font-size:28px; }
   .mn-root .mn-su-step__head h2 {font-size:32px;}
   .mn-context .mn-context__item small .mn-ico {display:none;}
 }
+
+@media (max-width:780px) and (pointer:coarse) { .mn-root .mn-main :is(.mn-btn,.mn-link,.mn-tabs button) { min-height:44px; } }
+@media (prefers-reduced-motion:reduce) { .mn-root .mn-main { animation:none; } }
+.mn-main .mn-loading { padding:48px 0; }
+.mn-continue.is-quiet { background:transparent; color:var(--oc-paper); box-shadow:inset 0 0 0 1px var(--mn-hairline-strong); }
+.mn-more-group h3 { margin:0 0 8px; font:650 13px/1.3 var(--mn-font); color:var(--mn-text-2); }
+.mn-more-group + .mn-more-group, .mn-more-grid--foot { margin-top:20px; }
+.mn-more-grid--foot { padding-top:20px; border-top:1px solid var(--mn-hairline-strong); }
+/* A cut corner would cut the focus ring too. */
+.mn-root .mn-btn--primary:focus-visible { clip-path:none; }
+/* The sections scroll between the brand and the foot, which never leave the screen. */
+.mn-root .mn-rail { gap:14px; overflow:hidden; }
+.mn-root .mn-rail__groups { flex:1 1 auto; min-height:0; gap:12px; overflow-y:auto; scrollbar-width:thin; }
+.mn-root .mn-rail__foot { flex:none; margin-top:0; padding-top:8px; }
+@media (hover:hover) and (min-width:781px) { .mn-rail .mn-rail__item { min-height:32px; } }
+.mn-main .mn-page-head__text { flex-direction:row; }
+.mn-root .mn-main .mn-page-head h1:focus-visible { outline:none; }
+.mn-root .mn-main { padding-top:12px; }
+.oc-credits { font-size:12px; line-height:1.45; color:var(--mn-text-2); }
+.oc-credits summary { width:max-content; max-width:100%; min-height:32px; padding:7px 16px; cursor:pointer; font-weight:600; }
+.oc-credits summary:hover { color:var(--mn-text); }
+.oc-credits[open] { background:#061426e8; }
+.mn-dock .mn-continue.is-quiet { background:var(--mn-surface-2); }

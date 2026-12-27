@@ -1,0 +1,557 @@
+{
+  "$id": "dialogue-model",
+  "description": "Opt-in dialogue model: files, download, budgets and tiers (GESTION-VIVA 8.4 and 8.8, RF-INB-04, RNF-03, RNF-07)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "runtime",
+    "models",
+    "devAdapter",
+    "download",
+    "device",
+    "budgets",
+    "sampling",
+    "probe",
+    "tiers",
+    "slowTurns",
+    "timeouts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "version",
+        "license",
+        "contextTokens",
+        "gpuLayers",
+        "slots"
+      ],
+      "properties": {
+        "package": {
+          "const": "@wllama/wllama"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "license": {
+          "type": "string"
+        },
+        "contextTokens": {
+          "type": "integer",
+          "minimum": 1024
+        },
+        "gpuLayers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "slots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      }
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full",
+        "light"
+      ],
+      "properties": {
+        "full": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "file",
+            "bytes",
+            "sha256",
+            "blocks",
+            "license",
+            "source"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "file": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]+\\.gguf$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "blocks": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "license": {
+              "enum": [
+                "Apache-2.0"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          }
+        },
+        "light": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "file",
+            "bytes",
+            "sha256",
+            "blocks",
+            "license",
+            "source"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "file": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]+\\.gguf$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "blocks": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "license": {
+              "enum": [
+                "Apache-2.0"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          }
+        }
+      }
+    },
+    "devAdapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "file",
+        "bytes",
+        "sha256",
+        "blocks",
+        "scale"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+\\.gguf$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "blocks": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2
+        }
+      }
+    },
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "blockBytes",
+        "saveEveryBytes",
+        "connections",
+        "retries",
+        "busyRetries",
+        "busyWaitMs",
+        "stallMs",
+        "runtimeBytes"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/[a-z0-9/-]+/$"
+        },
+        "blockBytes": {
+          "type": "integer",
+          "minimum": 1048576
+        },
+        "saveEveryBytes": {
+          "type": "integer",
+          "minimum": 1048576
+        },
+        "connections": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "busyRetries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "busyWaitMs": {
+          "type": "integer",
+          "minimum": 0
+        }, "stallMs": { "type": "integer", "minimum": 5000, "description": "A download without a byte for this long is dropped and continued" },
+        "runtimeBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "freeBytes",
+        "lightFreeBytes"
+      ],
+      "properties": {
+        "freeBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lightFreeBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestTokens",
+        "messageChars",
+        "messageTokens",
+        "understand",
+        "speak"
+      ],
+      "properties": {
+        "requestTokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "messageChars": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "messageTokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "understand": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "input",
+            "output",
+            "rules",
+            "packet",
+            "message",
+            "template"
+          ],
+          "properties": {
+            "input": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "output": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rules": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "packet": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "message": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "template": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "speak": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "input",
+            "output",
+            "rules",
+            "packet",
+            "memory",
+            "recent",
+            "reaction",
+            "template"
+          ],
+          "properties": {
+            "input": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "output": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rules": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "packet": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "memory": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "recent": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "reaction": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "template": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "understand",
+        "speak"
+      ],
+      "properties": {
+        "understand": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "temperature"
+          ],
+          "properties": {
+            "temperature": {
+              "const": 0
+            }
+          }
+        },
+        "speak": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "temperature",
+            "topP"
+          ],
+          "properties": {
+            "temperature": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1.5
+            },
+            "topP": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "understandTokens",
+        "speakTokens"
+      ],
+      "properties": {
+        "understandTokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "speakTokens": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "tiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full",
+        "understand",
+        "light"
+      ],
+      "properties": {
+        "full": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "turnMs"
+          ],
+          "properties": {
+            "turnMs": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "understand": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "turnMs",
+            "understandMs"
+          ],
+          "properties": {
+            "turnMs": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "understandMs": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "light": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "understandMs"
+          ],
+          "properties": {
+            "understandMs": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "slowTurns": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "turnMs",
+        "inRow"
+      ],
+      "properties": {
+        "turnMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "inRow": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
+    },
+    "timeouts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "loadMs",
+        "understandMs",
+        "speakMs",
+        "cancelMs",
+        "failuresInRow"
+      ],
+      "properties": {
+        "loadMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "understandMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "speakMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cancelMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "failuresInRow": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

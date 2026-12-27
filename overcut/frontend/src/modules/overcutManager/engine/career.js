@@ -24,11 +24,10 @@ import { HEADQUARTERS } from "./identity";
 import {
   brandOf, buildCustomTeam, createOwnTeam, foundingCash, foundingConfidence, foundingReputation, foundingSalary, ownTeamAfterRace, ownTeamSeasonEnd, ownTeamSkills,
 } from "./ownTeam";
-import { addInbox, addNews } from "./inbox";
+import { addInbox, addNews, isPendingDecision } from "./inbox";
 import { fileRaceReport, fileWelcome } from "./teamReports";
 import { ledger, startingStaff, userTeam } from "./market";
 import { boardAfterRace, checkJobSecurity, generateJobOffers, seasonReview, setObjectives } from "./board";
-import { maybeEvent, settlePromises } from "./events";
 import { constructorStandings, driverStandings, emptySeason, recordRace, scoreRace } from "./standings";
 import { driversOf, fillEmptySeats, prepareReference, signForTeam, teamsByPace } from "./world";
 import { eraWithRegulations, roundLineup, worldForSeason } from "./packs/packWorld";
@@ -53,7 +52,8 @@ import tuning from "../data/balance/setup.json";
 import anchorBalance from "../data/balance/historical-anchors.json";
 import { raceSkillsOf } from "./drivers/skills";
 import { advancePaddock, initPaddock } from "./paddock";
-import { beginInterval, needsAdvance } from "./interval";
+import { beginInterval, beginPreseason, beginWinter, needsAdvance } from "./interval";
+import { gestionAfterMarket, gestionAfterRace, gestionBeat, gestionNewSeason, gestionSeasonEnd } from "./gestion";
 import { MARKET } from "./marketAI";
 import { openSeasonMarket } from "./seasonMarket";
 
@@ -61,9 +61,10 @@ export const MANAGER_GAME = "overcut-manager";
 /**
  * Save schema version (RNF-06). v2: parts, designs, expertise and units (RF-DEV-01..08, RF-SIM-14);
  * v3: books, sponsors, HQ (RF-FIN, RF-HQ); v4: historical mode (RF-CAR-05); v5: the twelve driver attributes
- * (RF-STF-02); v6: driver form (INC-4, RF-STF-05); v9: the own team's brand and record (RF-CAR-06). save.js migrates older saves.
+ * (RF-STF-02); v6: driver form (INC-4, RF-STF-05); v9: the own team's brand and record (RF-CAR-06); v10: the management layer
+ * (RF-INB-04, GESTION-VIVA §5): relations, promises, conversations, tables and its clock. save.js migrates older saves.
  */
-export const MANAGER_VERSION = 9; // v8: driver attributes on the overall rating's scale; v7: constructor policies, conversations, scouts and academy.
+export const MANAGER_VERSION = 10; // v8: driver attributes on the overall rating's scale; v7: constructor policies, conversations, scouts and academy.
 
 /**
  * RF-CAR-05: Histórico estricto or Libre. Strict (the default, data/balance/historical-anchors.json):
@@ -116,9 +117,10 @@ export { buildCustomTeam };
 /**
  * `mode` is RF-CAR-05's historical mode (default DEFAULT_MODE). `spectator` (validation, criterio
  * 7.2) runs the season with no principal at all: the nominal team races, develops and is guided as
- * a rival, and no board, books, events or mail are processed.
+ * a rival, and no board, books, events or mail are processed. `interactive` opens the preseason
+ * diary (RF-CAR-03); without it its two steps run at once.
  */
-export const createCareer = (context, { year, teamId = null, custom = null, personalized = null, managerName = "", seed = null, mode = DEFAULT_MODE, setupMode = "open", spectator = false }) => {
+export const createCareer = (context, { year, teamId = null, custom = null, personalized = null, managerName = "", seed = null, mode = DEFAULT_MODE, setupMode = "open", spectator = false, interactive = false }) => {
   const careerSeed = seed || `M${year}-${teamId || "custom"}-${Date.now().toString(36)}`;
   const world = seasonWorld(context, year, careerSeed);
   if (personalized) {
@@ -236,6 +238,9 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
   // RF-INB-02: historical events already due at the start of the career.
   deliverHistoryEvents(career);
   initPaddock(career);
+  // RF-INB-04: relations, promises and tables, and the two steps before the first race.
+  gestionNewSeason(career, context);
+  beginPreseason(career, { interactive });
   return career;
 };
 
@@ -1299,6 +1304,10 @@ export const closeWeekend = (career, context = null, { interactive = false } = {
   // RF-CAR-06: merchandising, the following, the team's firsts and the owner's ambitions.
   settlement.income += ownTeamAfterRace(career, summary);
   boardAfterRace(career, summary);
+  // RF-INB-04, RF-STF-05: the clock of the management layer, clauses, promises and relations.
+  const agreed = gestionAfterRace(career, summary);
+  settlement.income += agreed.income;
+  settlement.costs += agreed.costs;
   fileRaceReport(career, settlement, confidence);
   if (career.ended && !career.jobOffers.length) career.jobOffers = generateJobOffers(career, "sacked");
 
@@ -1312,13 +1321,14 @@ export const closeWeekend = (career, context = null, { interactive = false } = {
   career.weekend = null;
   career.round += 1;
   career.globalRound += 1;
-  if (!interactive || !beginInterval(career)) {
-    if (!career.ended) maybeEvent(career);
-    deliverHistoryEvents(career);
-  }
+  const diary = interactive && beginInterval(career);
+  if (!diary) deliverHistoryEvents(career);
   closeUnavailable(career); // RF-HIS-00
   advancePaddock(career, summary);
   if (context && !career.ended) openSeasonMarket(context, career);
+  gestionAfterMarket(career, context);
+  // One milestone per step, after the market in both paths: here at once, or on its day in the diary (interval.js).
+  if (!diary && !career.ended) gestionBeat(career);
 
   if (career.round >= raceCount) endSeason(career);
   return { stops: career.flags.stops, summary };
@@ -1422,7 +1432,7 @@ const endSeason = (career) => {
   const review = seasonReview(career);
   // RF-FIN-02: the cost cap is assessed (fine and next-year aero penalty on a breach).
   financeSeasonEnd(career);
-  settlePromises(career);
+  gestionSeasonEnd(career);
   const drivers = driverStandings(career);
   const constructors = constructorStandings(career);
   const own = constructors.find((row) => row.teamId === career.teamId);
@@ -1463,8 +1473,12 @@ const endSeason = (career) => {
   checkJobSecurity(career);
 };
 
-export const openOffseason = (career) => {
-  if (!career.customSeason && career.phase === PHASES.REVIEW) career.phase = PHASES.OFFSEASON;
+/** `interactive` opens the winter diary; without it its three steps run when the next season starts. */
+export const openOffseason = (career, { interactive = false } = {}) => {
+  if (!career.customSeason && career.phase === PHASES.REVIEW) {
+    career.phase = PHASES.OFFSEASON;
+    if (interactive) beginWinter(career);
+  }
   return career;
 };
 
@@ -1472,13 +1486,14 @@ export const openOffseason = (career) => {
 export const nextAction = (career) => {
   if (career.ended) return { kind: "ended" };
   if (career.phase === PHASES.REVIEW) return { kind: "review" };
+  if (career.phase === PHASES.OFFSEASON && needsAdvance(career)) return { kind: "calendar", race: null, interval: "winter" };
   if (career.phase === PHASES.OFFSEASON) return { kind: "new-season", year: career.year + 1 };
   const race = currentRace(career);
   if (!race) return { kind: "review" };
-  if (needsAdvance(career)) return { kind: "calendar", race };
+  if (needsAdvance(career)) return { kind: "calendar", race, interval: career.interval.kind || "race" };
   return { kind: "race", race, stage: career.weekend?.round === career.round ? career.weekend.stage : "preview" };
 };
 
-export const unresolvedEvents = (career) => career.inbox.filter((item) => item.kind === "event" && !item.event.resolved);
+export const unresolvedEvents = (career) => career.inbox.filter(isPendingDecision);
 
 export { constructorStandings, driverStandings };

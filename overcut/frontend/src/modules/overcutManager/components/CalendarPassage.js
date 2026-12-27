@@ -17,7 +17,9 @@ export default function CalendarPassage({ from, to, race, onFinish }) {
   const days = daysBetween(from, to);
   const duration = Math.min(3200, 240 + 270 * days);
   const date = shiftDay(from, index);
-  const remaining = daysBetween(date, race.date);
+  // In the winter there is no race ahead: the days run to the end of the year.
+  const goal = race?.date || `${to.slice(0, 4)}-12-31`;
+  const remaining = daysBetween(date, goal);
 
   useLayoutEffect(() => {
     if (!host) return;
@@ -73,7 +75,7 @@ export default function CalendarPassage({ from, to, race, onFinish }) {
           <div className="oc-passage__footer">
             <IconFlagWave size={27}/>
             <div><small>{t(`En ${remaining} días`, `In ${remaining} days`)}</small>
-              <strong>{raceName(race.name)}</strong></div>
+              <strong>{race ? raceName(race.name) : t("Fin de año", "End of the year")}</strong></div>
             <button type="button" ref={skip} className="mn-btn mn-btn--sm" onClick={onFinish}>
               {t("Omitir", "Skip")}<IconFastForward size={15}/>
             </button>

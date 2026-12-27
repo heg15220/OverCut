@@ -4,6 +4,12 @@
  * writes them in the player's language.
  */
 
+/**
+ * DF-15: does this message wait for an answer? An old event or a milestone of a story, while nobody has answered it. The one
+ * test for the engine (it is never dropped, it holds the calendar, it counts as pending) and for the screens.
+ */
+export const isPendingDecision = (item) => (item?.kind === "event" && Boolean(item.event) && !item.event.resolved) || (item?.kind === "story" && Boolean(item.story) && !item.story.resolved);
+
 export const addInbox = (career, item) => {
   career.serial.inbox += 1;
   const id = `msg-${career.serial.inbox}`;
@@ -11,8 +17,7 @@ export const addInbox = (career, item) => {
   // A pending decision must remain reachable even after a long season of reports.
   if (career.inbox.length > 120) {
     for (let i = career.inbox.length - 1; i >= 0; i -= 1) {
-      const message = career.inbox[i];
-      if (message.kind === "event" && !message.event.resolved) continue;
+      if (isPendingDecision(career.inbox[i])) continue;
       career.inbox.splice(i, 1);
       break;
     }

@@ -1,0 +1,1378 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "gestion.schema.json",
+  "title": "GESTION-VIVA · balance of the management layer (RF-INB-04, RNF-07)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$comment",
+    "schemaVersion",
+    "clock",
+    "limits",
+    "turn",
+    "relations",
+    "obligations",
+    "deal",
+    "clauses",
+    "eraFrom",
+    "measureYears",
+    "matters",
+    "talk",
+    "sponsors",
+    "chat"
+  ],
+  "properties": {
+    "$comment": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "winterTicks",
+        "preseasonTicks",
+        "shortPreseasonDays"
+      ],
+      "properties": {
+        "winterTicks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "preseasonTicks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shortPreseasonDays": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relations",
+        "memories",
+        "memoriesTotal",
+        "convsClosed",
+        "convsOpen",
+        "deals",
+        "dealLog",
+        "scars",
+        "obligations",
+        "obligationsPerPerson",
+        "obligationsClosed",
+        "clauses",
+        "clauseHolders",
+        "candidates",
+        "staffMoves",
+        "staffAway",
+        "rivalPosts",
+        "sponsors",
+        "intentsPerTeam",
+        "rumours",
+        "rumourCopies",
+        "sources",
+        "parts",
+        "pressTopics",
+        "arcsOpen",
+        "arcsDone",
+        "arcCooldowns",
+        "log",
+        "talkBytes",
+        "talkLines",
+        "lineChars",
+        "engineBytes",
+        "clausesTotal"
+      ],
+      "properties": {
+        "relations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "convsClosed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "convsOpen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dealLog": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligationsPerPerson": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligationsClosed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clauses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clauseHolders": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "staffMoves": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "staffAway": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rivalPosts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sponsors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "intentsPerTeam": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rumours": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rumourCopies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pressTopics": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "arcsOpen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "arcsDone": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "arcCooldowns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "log": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "talkBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "talkLines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lineChars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "engineBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memoriesTotal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clausesTotal": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "turn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "messageChars",
+        "actsPerMessage",
+        "castMax",
+        "chatFacts",
+        "chatPerTurn",
+        "avoidLines",
+        "recentLines",
+        "words"
+      ],
+      "properties": {
+        "messageChars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actsPerMessage": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "castMax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chatFacts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chatPerTurn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "avoidLines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recentLines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "words": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        }
+      }
+    },
+    "relations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spread",
+        "decay",
+        "respectNeutral",
+        "respectDecay",
+        "agentShare",
+        "teamShare",
+        "projection",
+        "words",
+        "events",
+        "apologyEvery",
+        "remindEvery"
+      ],
+      "properties": {
+        "spread": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "decay": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "respectNeutral": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "respectDecay": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "agentShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "teamShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "projection": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "words": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "broken",
+            "tense",
+            "cordial",
+            "trusted"
+          ],
+          "properties": {
+            "broken": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "tense": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "cordial": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "trusted": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          }
+        },
+        "events": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kept",
+            "broken",
+            "renegotiated",
+            "paid_late",
+            "renewed",
+            "insult",
+            "insult_offer",
+            "bluff",
+            "defended",
+            "walked",
+            "walked_again",
+            "apology",
+            "reminded",
+            "promised",
+            "agreed"
+          ],
+          "properties": {
+            "kept": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "broken": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect",
+                "grave"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "grave": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "renegotiated": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "paid_late": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "renewed": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "insult": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "insult_offer": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "bluff": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "defended": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "walked": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "walked_again": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "apology": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "reminded": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "promised": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            },
+            "agreed": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trust",
+                "respect"
+              ],
+              "properties": {
+                "trust": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "respect": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              }
+            }
+          }
+        },
+        "apologyEvery": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remindEvery": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "obligations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "share",
+        "warnTicks",
+        "driverMorale",
+        "credibility",
+        "believed",
+        "reserve",
+        "resources",
+        "ticks",
+        "exclusive",
+        "warnSeen"
+      ],
+      "properties": {
+        "share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "warnTicks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "driverMorale": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "credibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base",
+            "span"
+          ],
+          "properties": {
+            "base": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "span": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "believed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "reserve": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "resources": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "ticks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "roleEqual",
+            "roleFirst",
+            "seatNext",
+            "nextUpgrade",
+            "upgradeBy",
+            "freeToTalk",
+            "staffResources",
+            "autonomy",
+            "notSoldTo",
+            "activationDays",
+            "payOnTime",
+            "reserveMin"
+          ],
+          "properties": {
+            "roleEqual": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "roleFirst": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "seatNext": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "nextUpgrade": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "upgradeBy": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "freeToTalk": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "staffResources": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "autonomy": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "notSoldTo": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "activationDays": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "payOnTime": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reserveMin": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "exclusive": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "warnSeen": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "deal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "baseSd",
+        "seasonSd",
+        "alternative",
+        "trust",
+        "need",
+        "gap",
+        "bold",
+        "ceiling",
+        "floor",
+        "insult",
+        "insultPatience",
+        "repeatPatience",
+        "beta",
+        "patience",
+        "patienceMin",
+        "weightSpread",
+        "validTicks",
+        "cooldownTicks",
+        "scar",
+        "counterIssues",
+        "gapWords",
+        "ultimatum",
+        "truth",
+        "promiseCap",
+        "clauseCap",
+        "estimate",
+        "known",
+        "bluff",
+        "agreedTicks",
+        "counterShare"
+      ],
+      "properties": {
+        "base": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "baseSd": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "seasonSd": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "alternative": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "trust": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "need": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "bold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "ceiling": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "floor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "insult": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "insultPatience": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "repeatPatience": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "beta": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "patience": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "patienceMin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "weightSpread": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "validTicks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cooldownTicks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "patience",
+            "aspiration",
+            "max"
+          ],
+          "properties": {
+            "patience": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "aspiration": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "counterIssues": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gapWords": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "ultimatum": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "truth": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base",
+            "trust"
+          ],
+          "properties": {
+            "base": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "trust": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "promiseCap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "clauseCap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "estimate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "known": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "bluff": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "aspiration",
+            "base",
+            "network"
+          ],
+          "properties": {
+            "aspiration": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "base": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "network": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "agreedTicks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "counterShare": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "clauses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "performance_exit",
+        "option",
+        "image_exit"
+      ],
+      "properties": {
+        "performance_exit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "option": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "image_exit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "eraFrom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "halo",
+        "sprint",
+        "wind_tunnel_limits"
+      ],
+      "properties": {
+        "halo": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sprint": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wind_tunnel_limits": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "measureYears": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activationDays"
+      ],
+      "properties": {
+        "activationDays": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "matters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max",
+        "expiringShare",
+        "unhappyMorale",
+        "calmTicks"
+      ],
+      "properties": {
+        "max": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expiringShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "unhappyMorale": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "calmTicks": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "talk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "moodGood",
+        "moodBad",
+        "promiseEvery",
+        "reliabilityBad",
+        "carTop",
+        "expectedPosition",
+        "carsPerTeam",
+        "carMargin",
+        "young",
+        "veteran"
+      ],
+      "properties": {
+        "moodGood": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "moodBad": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "promiseEvery": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reliabilityBad": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "carTop": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expectedPosition": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "carsPerTeam": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "carMargin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "young": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "veteran": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "sponsors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quality",
+        "solvency"
+      ],
+      "properties": {
+        "quality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "solvency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "chat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$comment",
+        "result",
+        "season",
+        "historyDays",
+        "history"
+      ],
+      "properties": {
+        "$comment": {
+          "type": "string"
+        },
+        "result": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "podium",
+            "unknown",
+            "better",
+            "worse"
+          ],
+          "properties": {
+            "podium": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unknown": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "better": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "worse": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "season": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "races",
+            "dominance",
+            "closeTitle",
+            "winners"
+          ],
+          "properties": {
+            "races": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dominance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "closeTitle": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "winners": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "historyDays": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "history": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{4}-[a-z0-9-]+$"
+          }
+        }
+      }
+    }
+  }
+}

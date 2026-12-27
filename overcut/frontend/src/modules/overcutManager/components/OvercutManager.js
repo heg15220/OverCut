@@ -13,17 +13,23 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { config } from "../../../config/constants";
 import { prepareBootstrap } from "../../overcutTrayectoria/engine/world";
 import { closeWeekend, createCareer, createContext, nextAction, openOffseason, simulateWeekend, startWeekend } from "../engine/career";
 import { acceptJob, openSeasonMarket, startNextSeason } from "../engine/offseason";
 import { ensureSeasonPack, ensureSeasonPacks, loadSeasonPack, seasonPackYears } from "../engine/packs/seasonPacks";
-import { unreadCount } from "../engine/inbox";
+import { isPendingDecision, unreadCount } from "../engine/inbox";
 import { advanceInterval, needsAdvance } from "../engine/interval";
 import CalendarPassage from "./CalendarPassage";
+import { HOME, resolveSection, searchOf, sectionFrom } from "./desk/route";
 import { deleteLocal, loadLocal, loadLocalSummary, saveLocal } from "../engine/save";
 import { ManagerContext } from "./context";
 import Setup from "./Setup";
+import { beginTalk } from "./talk/open";
+import { restModel } from "./talk/model";
+import { problemText } from "./talk/texts";
+import { locale } from "./locale";
 import { t } from "./texts";
 import "./OvercutManager.css";
 import "./styles/presentation.css";
@@ -83,7 +89,7 @@ export const momentsFromStops = (career, stops = []) => {
     }
     const item = career.inbox.find((entry) => entry.id === stop.id);
     if (!item) return;
-    if (item.kind === "event") list.push({ type: "event", inboxId: item.id });
+    if (isPendingDecision(item)) list.push({ type: "event", inboxId: item.id });
     else list.push({ type: "notice", inboxId: item.id });
   });
   if (career.ended) list.push({ type: "ended" });
@@ -136,13 +142,35 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [screen]);
   const [summary, setSummary] = useState(() => loadLocalSummary());
-  const [section, setSection] = useState({ id: "central", params: {} });
+  // The section lives in the address (GESTION-VIVA §9.1): "back" returns to it, and to where the player was reading.
+  const location = useLocation();
+  const how = useNavigationType();
+  const navigateTo = useNavigate();
+  const navigate = useRef(navigateTo);
+  navigate.current = navigateTo;
+  const section = useMemo(() => sectionFrom(location.search, location.state), [location.search, location.state]);
+  const scrolls = useRef(new Map());
+  React.useLayoutEffect(() => {
+    if (screen !== "hub") return undefined;
+    const places = scrolls.current;
+    const top = how === "POP" ? places.get(location.key) || 0 : 0;
+    window.scrollTo({ top, behavior: "instant" });
+    let y = top;
+    const watch = () => { y = window.scrollY; };
+    window.addEventListener("scroll", watch, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", watch);
+      places.set(location.key, y);
+    };
+  }, [location.key, how, screen]);
   const [sheet, setSheet] = useState(null);
   const [moments, setMoments] = useState([]);
   const [passage, setPassage] = useState(null);
   const [weekendOpen, setWeekendOpen] = useState(false);
   const [saveState, setSaveState] = useState("idle");
   const [error, setError] = useState(null);
+  const [talk, setTalk] = useState(null);
+  const [note, setNote] = useState(null);
   const saveTimer = useRef(null);
 
   useEffect(() => {
@@ -187,6 +215,8 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     return () => {
       document.removeEventListener("visibilitychange", flush);
       clearTimeout(saveTimer.current);
+      // "Back" can leave the manager within the half second a save waits.
+      if (careerRef.current) saveLocal(careerRef.current);
     };
   }, []);
 
@@ -204,10 +234,38 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     [bump, persist],
   );
 
+  /** Sit down with somebody (RF-INB-04): the one conversation of the game, over whatever section is on. */
+  const openTalk = useCallback((ask) => {
+    const answer = act((c) => beginTalk(c, ask, locale));
+    if (answer?.ok) setTalk(answer.convId);
+    else setNote(problemText(answer?.error));
+    return answer;
+  }, [act]);
+  const closeTalk = useCallback(() => setTalk(null), []);
+  useEffect(() => {
+    if (!note) return undefined;
+    const timer = window.setTimeout(() => setNote(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [note]);
+  // The race and the model would share one graphics card (GESTION-VIVA §8.8).
+  useEffect(() => {
+    if (!weekendOpen) return;
+    setTalk(null);
+    restModel();
+  }, [weekendOpen]);
+
+  const here = useRef("");
+  here.current = location.search;
   const go = useCallback((id, params = {}) => {
-    setSection({ id, params });
-    if (typeof window !== "undefined" && window.scrollTo) window.scrollTo({ top: 0, behavior: "auto" });
-  }, []);
+    if (id === "talk") {
+      openTalk(params);
+      return;
+    }
+    const target = resolveSection(id, params);
+    const search = searchOf(target);
+    setTalk(null);
+    navigate.current({ search }, { state: { params: target.params }, replace: search === here.current });
+  }, [openTalk]);
 
   const pushMoments = useCallback((list) => {
     if (list.length) setMoments((current) => [...current, ...list]);
@@ -228,8 +286,9 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
       }
       careerRef.current = career;
       setScreen("hub");
-      setSection({ id: "central", params: {} });
+      if (welcome) navigate.current({ search: searchOf({ id: HOME, params: {} }) }, { replace: true });
       setSheet(null);
+      setTalk(null);
       setWeekendOpen(false);
       setMoments(welcome ? [{ type: "welcome" }] : career.ended ? [{ type: "ended" }] : []);
       bump();
@@ -243,7 +302,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
       // Setup has already loaded the season's pack; this is a no-op then, and the safety net otherwise.
       ensureSeasonPack(contextRef.current, options.year).then(() => {
         try {
-          const career = createCareer(contextRef.current, options);
+          const career = createCareer(contextRef.current, { ...options, interactive: true });
           enterCareer(career);
           ensureSeasonPack(contextRef.current, career.year + 1);
         } catch (failure) {
@@ -278,7 +337,9 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     if (careerRef.current) saveLocal(careerRef.current);
     careerRef.current = null;
     setScreen("setup");
+    navigate.current({ search: "" }, { replace: true });
     setPassage(null);
+    setTalk(null);
     setMoments([]);
     setWeekendOpen(false);
     setSummary(loadLocalSummary());
@@ -300,7 +361,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
       if (!career) return;
       const { stops } = closeWeekend(career, contextRef.current, { interactive: true });
       setWeekendOpen(false);
-      if (needsAdvance(career)) go("central");
+      if (needsAdvance(career)) go("today");
       const index = career.season.results.length - 1;
       const result = options?.showResult === true && index >= 0 ? [{ type: "race", index }] : [];
       pushMoments([...result, ...momentsFromStops(career, stops)]);
@@ -334,7 +395,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
       const from = career.interval.today;
       const stops = act(c => advanceInterval(c, step));
       const to = career.interval.today;
-      if (section.id !== "calendar" && section.id !== "central") go("calendar");
+      if (section.id !== "agenda" && section.id !== "today") go("agenda");
       const notices = momentsFromStops(career, stops);
       if (from === to || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) pushMoments(notices);
       else setPassage({ from, to, notices, race: action.race });
@@ -347,9 +408,9 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
       // startNextSeason is sync and reads context.packs[year + 1]: load that pack first (it is usually
       // preloaded already). Without it, the next season falls back to the bootstrap world.
       ensureSeasonPack(contextRef.current, career.year + 1).then(() => {
-        act((c) => startNextSeason(contextRef.current, c));
+        act((c) => startNextSeason(contextRef.current, c, { interactive: true }));
         pushMoments([{ type: "new-season" }]);
-        go("central");
+        go("today");
         if (careerRef.current) ensureSeasonPack(contextRef.current, careerRef.current.year + 1);
       });
     } else if (action.kind === "ended") {
@@ -358,7 +419,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
   }, [act, go, pushMoments, section.id, passage]);
 
   const toOffseason = useCallback(() => {
-    const result = act((c) => openOffseason(c));
+    const result = act((c) => openOffseason(c, { interactive: true }));
     // Warm the next season's pack while the player is in the off-season screens.
     if (careerRef.current) ensureSeasonPack(contextRef.current, careerRef.current.year + 1);
     return result;
@@ -369,9 +430,9 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
       const career = careerRef.current;
       if (!career) return;
       ensureSeasonPack(contextRef.current, career.year + 1).then(() => {
-        act((c) => (c.ended ? acceptJob(contextRef.current, c, teamId, { simulateWeekend, closeWeekend }) : startNextSeason(contextRef.current, c, { teamId })));
+        act((c) => (c.ended ? acceptJob(contextRef.current, c, teamId, { simulateWeekend, closeWeekend }) : startNextSeason(contextRef.current, c, { teamId, interactive: true })));
         setMoments([{ type: "new-season" }]);
-        go("central");
+        go("today");
         if (careerRef.current) ensureSeasonPack(contextRef.current, careerRef.current.year + 1);
       });
     },
@@ -405,8 +466,12 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
       saveState,
       unread: career ? unreadCount(career) : 0,
       enterCareer,
+      talk,
+      openTalk,
+      closeTalk,
+      backTo,
     }),
-    [career, version, act, bump, persist, go, section, sheet, moments, pushMoments, weekendOpen, finishWeekend, quickWeekend, advance, toOffseason, takeJob, leave, saveState, enterCareer],
+    [backTo, career, version, act, bump, persist, go, section, sheet, moments, pushMoments, weekendOpen, finishWeekend, quickWeekend, advance, toOffseason, takeJob, leave, saveState, enterCareer, talk, openTalk, closeTalk],
   );
 
   if (!ready) {
@@ -440,6 +505,12 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
           </React.Suspense>
         )}
         {passage && <CalendarPassage {...passage} onFinish={finishPassage} />}
+        {note && (
+          <div className="mn-toast" role="status">
+            <span>{note}</span>
+            <button type="button" onClick={() => setNote(null)}>{t("Entendido", "Got it")}</button>
+          </div>
+        )}
         {error && (
           <div className="mn-toast mn-toast--bad" role="alert">
             <span>{error === "load" ? t("No se pudo cargar la partida guardada.", "The saved career could not be loaded.") : t("Algo ha fallado al crear la partida.", "Something went wrong creating the career.")}</span>

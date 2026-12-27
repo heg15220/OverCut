@@ -5,8 +5,10 @@
  * Data screen (DESIGN.md §6.3).
  */
 
-import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { eraOf } from "../engine/career";
+import { currentInterval, daysBetween, needsAdvance, pendingDecision, shiftDay } from "../engine/interval";
+import { mattersOf } from "../engine/gestion/matters";
 import { rulesFor } from "../engine/rules";
 import { circuitFor } from "../engine/venue";
 import { pathOf, poseAt } from "../engine/trackGeometry";
@@ -14,8 +16,10 @@ import { useManager } from "./context";
 import SeasonDiary from "./SeasonDiary";
 import { Badge, DataTable, EmptyState, Flag, PageHeader, Panel, Sheet, TeamStripe } from "./atoms";
 import { Facts, revealOnPhone } from "./dataScreen";
-import { IconRain, IconBook, IconCalendar, IconFlagWave } from "./icons";
-import { TYRE_SUPPLIER, gapText, ordinal, raceName, shortDate, t } from "./texts";
+import { matterTitle } from "./desk/parts";
+import { dueText, openLabel } from "./desk/texts";
+import { IconRain, IconBook, IconCalendar, IconChevronRight, IconFastForward, IconFlagWave } from "./icons";
+import { TYRE_SUPPLIER, gapText, inboxTitle, locale, ordinal, raceName, shortDate, t } from "./texts";
 import "./styles/season.css";
 
 /** A race's classification; also shown on the weekend's result screen. */
@@ -228,11 +232,77 @@ function RoundDetail({ career, index, circuit, onOpen }) {
   );
 }
 
+const monthName = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+
+/** RF-CAR-03: the long quiet stretches, before the first race and after the last one: one line of weeks with what fell on them. */
+function LongStretch({ cursor }) {
+  const { career, advance, go } = useManager();
+  const length = daysBetween(cursor.from, cursor.until);
+  const at = (date) => (daysBetween(cursor.from, date) / length) * 100;
+  const winter = cursor.kind === "winter";
+  const waiting = pendingDecision(career);
+  const race = career.world.races[career.round];
+  const months = [];
+  for (let date = cursor.from; date < cursor.until; date = shiftDay(date, 1)) if (date === cursor.from || date.endsWith("-01")) months.push(date);
+  const mail = career.inbox.filter((item) => item.date > cursor.from && item.date <= cursor.today && item.round === career.round && item.year === career.year);
+  const left = daysBetween(cursor.today, winter ? cursor.until : race.date);
+  return (
+    <section className="oc-diary oc-weeks" aria-label={t("Agenda de temporada", "Season diary")}>
+      <div className="oc-diary__top">
+        <div aria-live="polite">
+          <IconCalendar size={20} /><strong>{shortDate(cursor.today)} {career.year}</strong>
+          <span>{winter ? t(`${left} días para fin de año`, `${left} days to the end of the year`) : t(`${left} días para el ${raceName(race.name)}`, `${left} days to the ${raceName(race.name)}`)}</span>
+        </div>
+        {needsAdvance(career) && (
+          <div>
+            {!waiting && <button type="button" className="mn-btn mn-btn--sm" onClick={() => advance(shiftDay(cursor.today, 7))}>{t("Una semana", "One week")}<IconChevronRight size={14} /></button>}
+            <button type="button" className="mn-btn mn-btn--sm" onClick={() => advance()}><IconFastForward size={15} />{waiting ? t("Resolver decisión", "Resolve decision") : t("Hasta la próxima novedad", "Until next update")}</button>
+          </div>
+        )}
+      </div>
+      <div className="oc-weeks__line">
+        <i style={{ transform: `scaleX(${at(cursor.today) / 100})` }} aria-hidden="true" />
+        {months.map((date) => <span key={date} style={{ left: `${at(date)}%` }} aria-hidden="true">{monthName.format(new Date(date))}</span>)}
+        {mail.map((item) => <button key={item.id} type="button" style={{ left: `${at(item.date)}%` }} title={inboxTitle(career, item)} aria-label={`${shortDate(item.date)} · ${inboxTitle(career, item)}`} onClick={() => go("messages", { id: item.id })} />)}
+        <b style={{ left: `${at(cursor.today)}%` }} aria-hidden="true" />
+      </div>
+    </section>
+  );
+}
+
+/** What has a date, in order: the agenda is not only races (GESTION-VIVA §9.2). */
+function Dated() {
+  const { career, go } = useManager();
+  const list = mattersOf(career).filter((entry) => dueText(entry.due));
+  if (!list.length) return null;
+  return (
+    <Panel flush title={t("Con fecha", "With a date")}>
+      <ul className="oc-dated">
+        {list.map((entry) => (
+          <li key={entry.id}>
+            <button type="button" onClick={() => go(entry.open.section, entry.open.params)}>
+              <time className={entry.due.ticks <= 1 ? "is-soon" : ""}>{dueText(entry.due)}</time>
+              <strong>{matterTitle(career, entry)}</strong>
+              <em>{openLabel(entry)}<IconChevronRight size={16} /></em>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </Panel>
+  );
+}
+
 export default function Calendar() {
-  const { career } = useManager();
+  const { career, section } = useManager();
+  const asked = section?.params?.race;
+  const cursor = currentInterval(career);
   const races = career.world.races;
   const results = career.season.results;
   const [selected, setSelected] = useState(() => Math.min(career.round, races.length - 1));
+  useEffect(() => {
+    const index = Number(asked);
+    if (asked !== undefined && races[index]) setSelected(index);
+  }, [asked, races]);
   const [open, setOpen] = useState(false);
   const circuits = useMemo(() => races.map((race) => circuitOf(race, career.year)), [races, career.year]);
   const winnerOf = (result) => result?.rows.find((row) => row.status === "finished" && row.position === 1);
@@ -252,14 +322,15 @@ export default function Calendar() {
   return (
     <div className="mn-ds mn-calendar2">
       <PageHeader
-        title={t("Calendario", "Calendar")}
+        title={t("Agenda", "Agenda")}
         meta={t(
           `Temporada ${career.year} · ${races.length} Grandes Premios${sprints ? ` · ${sprints} sprints` : ""} · ${results.length} disputados`,
           `${career.year} season · ${races.length} Grands Prix${sprints ? ` · ${sprints} sprints` : ""} · ${results.length} run`,
         )}
       />
 
-      <SeasonDiary />
+      {cursor?.kind ? <LongStretch cursor={cursor} /> : <SeasonDiary />}
+      <Dated />
       <ol className="mn-se-timeline" aria-label={t("Temporada", "Season")} ref={strip}>
         {rows.map(({ race, index, result }) => {
           const own = ownResult(career, result);

@@ -29,7 +29,8 @@ import { scInEra } from "./safetyCarView";
 // Mounted turntables, oldest first. Only the newest one on screen draws (RNF-02): a moment's showroom over
 // Central's car card, or a card scrolled out of view, keeps its last frame and costs no GPU time.
 const stages = [];
-const drawing = () => [...stages].reverse().find((stage) => stage.onScreen);
+// A conversation over the desk (html.oc-still, components/talk) stops them all: the model of the dialogue may need the card.
+const drawing = () => (document.documentElement.classList.contains("oc-still") ? undefined : [...stages].reverse().find((stage) => stage.onScreen));
 
 const FOV = 24;
 const HERO_MIN_PX = 700;
@@ -68,7 +69,7 @@ const measure = (turntable, car) => {
  * `brand` (RF-CAR-06, engine/ownTeam/brand.js) shows the player's own car in place of a team's; with `short` and
  * `number`. A new brand repaints the car on the turntable, so a slider can be dragged; the model stays.
  */
-export default function Showroom({ year = 2024, color = "#c8102e", color2, name = "", number = null, height = 220, className = "", label, teamRef = null, margin = 0.06, drivers = null, formulaId = null, brand = null, short = "" }) {
+export default function Showroom({ year = 2024, color = "#c8102e", color2, name = "", number = null, height = 220, className = "", label, teamRef = null, margin = 0.06, drivers = null, formulaId = null, brand = null, short = "", credits = "folded" }) {
   // RF-3D-06: the team's drivers of the season - the first one sits in the car with his helmet, and every
   // helmet is credited with its sources and confidence (three/assets/helmetPick.js helmetCredits).
   const seated = Array.isArray(drivers) && drivers.length ? drivers[0] : null;
@@ -270,8 +271,10 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
   return (
     <figure className={`mn-showroom-frame ${className}`}>
       <div ref={mount} className="mn-showroom" style={{ height }} role="img" aria-label={label || name} />
+      <details className="oc-credits" open={credits === "open"}>
+        <summary>{t("Créditos del modelo", "Model credits")}</summary>
       {asset && !own && (
-        <figcaption className="mn-showroom__credit">
+        <p className="mn-showroom__credit">
           {chassis ? `${chassis} · ` : ""}
           {asset.source ? (
             <a href={asset.source} target="_blank" rel="noopener noreferrer">
@@ -285,10 +288,11 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
           {/* HUD-PIT HP-3 (RF-3D-06): the pipeline split the CC-BY model into flap nodes. */}
           {modifiedOf(asset) && <span data-testid="showroom-modified">{` · ${t("modificado (alerones móviles separados)", "modified (moving flaps split out)")}`}</span>}
           {asset.status === "review" ? " · por revisar" : ""}
-        </figcaption>
+        </p>
       )}
       {Array.isArray(drivers) && drivers.length > 0 && <HelmetCredits year={year} drivers={drivers.map((driver) => ({ ...driver, team: { id: teamRef, color, color2, ...(own ? { brand, short, name } : {}) } }))} />}
       <SafetyCarCredit year={year} />
+      </details>
     </figure>
   );
 }

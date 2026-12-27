@@ -656,3 +656,87 @@ export const IconRaceControl = make("RaceControl", (
 
 /** Every broadcast icon, for the DESIGN.md inventory. */
 export const ICONS_BROADCAST = { IconDrs, IconBolt, IconBattle, IconGapClosing, IconGapOpening, IconPitBoard, IconSafetyCar, IconRaceControl };
+
+/** Two voices: a speech mark answered by another. */
+export const IconTalk = make("Talk", (
+  <>
+    <path d="M4 5h11v7.5H9L5.5 15.5v-3H4z" />
+    <path d="M18 9.5h2.5V17H19v3l-3.5-3H11v-1.5" />
+  </>
+));
+
+/** A person at the table: head and shoulders. */
+export const IconPerson = make("Person", (
+  <>
+    <circle cx="12" cy="8" r="3.6" />
+    <path d="M4.5 19.5c.6-4 3.4-6 7.5-6s6.9 2 7.5 6" />
+  </>
+));
+
+/** A nib over the line it signs. */
+export const IconSign = make("Sign", (
+  <>
+    <path d="m5 15 2-5.5 8.5-6 3 4L10 14z" />
+    <path d="M5 15 9.5 10.500M4 20h16" />
+  </>
+));
+
+/** The sealed envelope of a rumour: heard, not read. */
+export const IconWhisper = make("Whisper", (
+  <>
+    <path d="M4 12c0-4.5 3-7 7-7 3.5 0 6 2.3 6 5.5 0 4-3.5 4-3.5 7 0 1.5-1 2.5-2.5 2.5" />
+    <path d="M8 11.500c0-2 1.2-3.2 3-3.200s2.8 1 2.8 2.500M20 7c.7 1.2 1 2.5 1 4s-.3 2.8-1 4" />
+  </>
+));
+
+/** The factory: saw-tooth roof. */
+export const IconFactory = make("Factory", (
+  <>
+    <path d="M3.5 19.500V11l5-3.500V11l5-3.500V11l5-3.500h2v12z" />
+    <path d="M7.5 15.500h2M12 15.500h2M16.5 15.500h2" />
+  </>
+));
+
+/** A building of the headquarters. */
+export const IconBuilding = make("Building", (
+  <>
+    <path d="M4 19.500V7l8-3v15.500M12 9.500l8 2v8M3 19.500h18" />
+    <path d="M7 10h2M7 14h2M15 14.500h2" />
+  </>
+));
+
+/** The marque on the bodywork: a tag on a string of cash. */
+export const IconSponsor = make("Sponsor", (
+  <>
+    <path d="M4 7.500h16v9H4z" />
+    <path d="M7.5 14 9 10l1.5 4M13.5 12h3M4 20h16" />
+  </>
+));
+
+/** The boardroom: a table seen from your chair. */
+export const IconBoard = make("Board", (
+  <>
+    <path d="M3.5 19.5 7 11h10l3.5 8.500z" />
+    <circle cx="8" cy="6.5" r="1.9" />
+    <circle cx="16" cy="6.5" r="1.9" />
+  </>
+));
+
+export const IconSettings = make("Settings", (
+  <>
+    <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h7M15 17h5" />
+    <circle cx="15" cy="7" r="2" />
+    <circle cx="9" cy="12" r="2" />
+    <circle cx="13" cy="17" r="2" />
+  </>
+));
+
+/** The chronicle: a line with its marks. */
+export const IconTimeline = make("Timeline", (
+  <>
+    <path d="M6 3.500v17" />
+    <circle cx="6" cy="7" r="1.9" />
+    <circle cx="6" cy="13" r="1.9" />
+    <path d="M11 7h9M11 13h6M11 18.500h8" />
+  </>
+));

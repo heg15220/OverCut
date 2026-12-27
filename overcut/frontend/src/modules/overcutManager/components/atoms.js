@@ -3,7 +3,7 @@
  * career; they draw what they are handed.
  */
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { CarSide } from "./carShapes";
 import { canRender3D } from "../three/support";
@@ -201,31 +201,31 @@ const tabStops = (node) => [...node.querySelectorAll(FOCUSABLE)].filter((item) =
   if (item.type !== "radio" || !item.name || item.checked) return true;
   return ![...node.querySelectorAll('input[type="radio"]')].some((other) => other.name === item.name && other.checked);
 });
-/** Open sheets, the last on top: only that one answers the keyboard. */
-const sheets = [];
+/** Open dialogs, the last on top: only that one answers the keyboard. */
+const dialogs = [];
 
 /**
- * A modal sheet: a bottom sheet on phones, a centred card elsewhere. While it is open Tab goes round inside it and
- * Escape closes it; the focus then goes back to whatever opened it (RNF-09).
+ * The keyboard of anything modal (RNF-09): Tab goes round inside, Escape closes without accepting anything and the focus
+ * goes back to whatever opened it. `ready` is true once the node is in the page; `focus` picks what gets the focus first.
  */
-export const Sheet = ({ open, onClose, title, children, wide = false }) => {
-  const ref = useRef(null);
-  const [anchor, host] = useLayerHost(open);
+export const useDialog = (ref, { open, ready = open, onClose, focus = null }) => {
   const close = useRef(onClose);
   close.current = onClose;
-  // Read while rendering: once the sheet is in the page, a field with autoFocus may already have taken the focus.
+  const pick = useRef(focus);
+  pick.current = focus;
+  // Read while rendering: once the dialog is in the page, a field with autoFocus may already have taken the focus.
   const opener = useRef(null);
   const wasOpen = useRef(false);
   if (open && !wasOpen.current) opener.current = document.activeElement;
   wasOpen.current = open;
   useEffect(() => {
-    if (!open || !host) return undefined;
+    if (!open || !ready) return undefined;
     const node = ref.current;
     const from = opener.current;
     const me = {};
-    sheets.push(me);
+    dialogs.push(me);
     const onKey = (event) => {
-      if (sheets[sheets.length - 1] !== me) return;
+      if (dialogs[dialogs.length - 1] !== me) return;
       if (event.key === "Escape") { close.current?.(); return; }
       if (event.key !== "Tab" || !node) return;
       const stops = tabStops(node);
@@ -238,15 +238,25 @@ export const Sheet = ({ open, onClose, title, children, wide = false }) => {
       }
     };
     window.addEventListener("keydown", onKey);
-    if (!node?.contains(document.activeElement)) node?.focus?.({ preventScroll: true });
+    if (!node?.contains(document.activeElement)) (pick.current?.(node) || node)?.focus?.({ preventScroll: true });
     return () => {
       window.removeEventListener("keydown", onKey);
-      sheets.splice(sheets.indexOf(me), 1);
-      // Back to the opener, unless the action that closed the sheet has already moved the focus elsewhere.
+      dialogs.splice(dialogs.indexOf(me), 1);
+      // Back to the opener, unless the action that closed the dialog has already moved the focus elsewhere.
       const at = document.activeElement;
       if (from?.isConnected && from !== document.body && (!at || at === document.body || node?.contains(at))) from.focus({ preventScroll: true });
     };
-  }, [open, host]);
+  }, [open, ready, ref]);
+};
+
+/**
+ * A modal sheet: a bottom sheet on phones, a centred card elsewhere. While it is open Tab goes round inside it and
+ * Escape closes it; the focus then goes back to whatever opened it (RNF-09).
+ */
+export const Sheet = ({ open, onClose, title, children, wide = false }) => {
+  const ref = useRef(null);
+  const [anchor, host] = useLayerHost(open);
+  useDialog(ref, { open, ready: Boolean(host), onClose });
   if (!open) return null;
   const layer = (
     <div className="mn-sheet-layer" style={layerStyle} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose?.()}>
@@ -345,17 +355,22 @@ export const OwnTeamMark = React.memo(({ team, size = 16, className = "" }) => (
 
 /** The title row of a screen: what it is, a quiet line of context, the screen's actions. */
 export const SectionContext = React.createContext(null);
-export const PageHeader = ({ title, meta, actions, children }) => (
-  <header className="mn-page-head">
-    <div className="mn-page-head__text">
-      <SectionContext.Consumer>{info => info && <div className="oc-eyebrow"><info.icon size={18}/>{info.label}<i />{info.number}</div>}</SectionContext.Consumer>
-      <h1>{title}</h1>
-      {meta && <p>{meta}</p>}
-    </div>
-    {actions && <div className="mn-page-head__actions">{actions}</div>}
-    {children}
-  </header>
-);
+export const PageHeader = ({ title, meta, actions, children }) => {
+  const info = useContext(SectionContext);
+  return (
+    <>
+      <header className="mn-page-head">
+        <div className="mn-page-head__text">
+          <h1 tabIndex={-1}>{info?.title || title}</h1>
+          {(info?.meta || meta) && <p>{info?.meta || meta}</p>}
+        </div>
+        {actions && <div className="mn-page-head__actions">{actions}</div>}
+        {children}
+      </header>
+      {info?.local}
+    </>
+  );
+};
 
 /**
  * A number that matters: label, figure, and what it is compared with.
@@ -440,16 +455,40 @@ export const DataTable = ({ columns, rows, rowKey = (row, index) => row.id ?? in
 };
 
 /** Tabs that switch a view in place. options: [{ value, label, count }] */
-export const Tabs = ({ options, value, onChange, label }) => (
-  <div className="mn-tabs" role="tablist" aria-label={label}>
-    {options.map((option) => (
-      <button type="button" key={option.value} role="tab" aria-selected={value === option.value} className={value === option.value ? "is-active" : ""} onClick={() => onChange(option.value)} disabled={option.disabled}>
-        {option.label}
-        {option.count !== undefined && <span className="mn-tabs__count">{option.count}</span>}
-      </button>
-    ))}
-  </div>
-);
+export const Tabs = ({ options, value, onChange, label }) => {
+  // A screen that used to do several jobs is asked for one of them (desk/sections.js): it keeps only those tabs.
+  const only = useContext(SectionContext)?.only;
+  const narrowed = Boolean(only) && only.every((id) => options.some((option) => option.value === id));
+  const list = narrowed ? only.map((id) => options.find((option) => option.value === id)) : options;
+  const outside = narrowed && !only.includes(value);
+  useLayoutEffect(() => {
+    if (outside) onChange(only[0]);
+    // Once per section: what the player picks afterwards is his.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [outside]);
+  if (narrowed && list.length < 2) return null;
+  const keys = (event) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    const open = list.filter((option) => !option.disabled);
+    const at = open.findIndex((option) => option.value === value);
+    const next = step ? open[(at + step + open.length) % open.length] : event.key === "Home" ? open[0] : event.key === "End" ? open[open.length - 1] : null;
+    if (!next) return;
+    event.preventDefault();
+    const row = event.currentTarget;
+    onChange(next.value);
+    window.requestAnimationFrame(() => row.querySelector('[aria-selected="true"]')?.focus());
+  };
+  return (
+    <div className="mn-tabs" role="tablist" aria-label={label} onKeyDown={keys}>
+      {list.map((option) => (
+        <button type="button" key={option.value} role="tab" aria-selected={value === option.value} tabIndex={value === option.value || !list.some((item) => item.value === value) ? 0 : -1} className={value === option.value ? "is-active" : ""} onClick={() => onChange(option.value)} disabled={option.disabled}>
+          {option.label}
+          {option.count !== undefined && <span className="mn-tabs__count">{option.count}</span>}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 /** A square button holding one icon; `label` is required, it is the accessible name. */
 export const IconButton = ({ icon: Icon, label, onClick, active = false, className = "", size = 18, ...rest }) => (

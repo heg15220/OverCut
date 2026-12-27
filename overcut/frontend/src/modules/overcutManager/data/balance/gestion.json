@@ -1,0 +1,78 @@
+{
+  "$comment": "GESTION-VIVA (RF-INB-04, RF-STF-04, RF-FIN-04, RNF-07): limits, clock, table, relations and obligations. Every number is a design value (NV), to be calibrated by gestionStudy.",
+  "schemaVersion": 1,
+  "clock": { "winterTicks": 3, "preseasonTicks": 2, "shortPreseasonDays": 10 },
+  "limits": {
+    "relations": 80, "memories": 6, "memoriesTotal": 100, "convsClosed": 24, "convsOpen": 12, "deals": 12, "dealLog": 24, "scars": 20,
+    "obligations": 8, "obligationsPerPerson": 3, "obligationsClosed": 24,
+    "clauses": 5, "clauseHolders": 12, "clausesTotal": 30, "candidates": 5, "staffMoves": 6, "staffAway": 12, "rivalPosts": 20,
+    "sponsors": 6, "intentsPerTeam": 2, "rumours": 24, "rumourCopies": 4, "sources": 12, "parts": 8, "pressTopics": 12,
+    "arcsOpen": 3, "arcsDone": 60, "arcCooldowns": 40,
+    "log": 120, "talkBytes": 49152, "talkLines": 24, "lineChars": 420, "engineBytes": 65536
+  },
+  "turn": { "messageChars": 400, "actsPerMessage": 3, "castMax": 3, "chatFacts": 6, "chatPerTurn": 2, "avoidLines": 8, "recentLines": 2, "words": 75 },
+  "relations": {
+    "spread": 140, "decay": 0.985, "respectNeutral": 50, "respectDecay": 0.99, "agentShare": 0.25, "teamShare": 0.1, "projection": 25,
+    "words": { "broken": -50, "tense": -15, "cordial": 15, "trusted": 50 },
+    "events": {
+      "kept": { "trust": 10, "respect": 4 },
+      "broken": { "trust": -22, "respect": -8, "grave": true },
+      "renegotiated": { "trust": -8, "respect": 0 },
+      "paid_late": { "trust": -10, "respect": -6 },
+      "renewed": { "trust": 8, "respect": 2 },
+      "insult": { "trust": -8, "respect": -4 },
+      "insult_offer": { "trust": -5, "respect": -2 },
+      "bluff": { "trust": -12, "respect": -6 },
+      "defended": { "trust": 6, "respect": 0 },
+      "walked": { "trust": -2, "respect": 0 },
+      "walked_again": { "trust": -4, "respect": -1 },
+      "apology": { "trust": 4, "respect": 1 },
+      "reminded": { "trust": 2, "respect": 1 },
+      "promised": { "trust": 3, "respect": 0 },
+      "agreed": { "trust": 4, "respect": 2 }
+    },
+    "apologyEvery": 4,
+    "remindEvery": 3
+  },
+  "obligations": {
+    "share": 0.8, "warnTicks": 2, "driverMorale": -15, "credibility": { "base": 0.3, "span": 0.7 }, "believed": 0.45, "warnSeen": 3, "reserve": 0.1, "resources": 0.05,
+    "ticks": { "roleEqual": 40, "roleFirst": 40, "seatNext": 40, "nextUpgrade": 4, "upgradeBy": 6, "freeToTalk": 6, "staffResources": 8, "autonomy": 20, "notSoldTo": 20, "activationDays": 12, "payOnTime": 20, "reserveMin": 20 },
+    "exclusive": ["roleFirst", "nextUpgrade"]
+  },
+  "deal": {
+    "base": 0.5, "baseSd": 0.03, "seasonSd": 0.04, "alternative": 0.1, "trust": 0.06, "need": 0.08,
+    "gap": 0.18, "bold": 0.1, "ceiling": 0.95, "floor": 0.15, "insult": 0.12, "insultPatience": 2, "repeatPatience": 1,
+    "beta": [0.35, 1.75], "patience": [3, 6], "patienceMin": 1, "weightSpread": [0.4, 1.6],
+    "validTicks": 3, "cooldownTicks": 2, "agreedTicks": 2, "scar": { "patience": 1, "aspiration": 0.05, "max": 2 },
+    "counterIssues": 2, "counterShare": 0.75, "gapWords": [0.03, 0.25], "ultimatum": 0.5, "truth": { "base": 0.55, "trust": 0.35 }, "promiseCap": 0.08, "clauseCap": 0.08, "estimate": 0.25, "known": 0.08,
+    "bluff": { "aspiration": 0.03, "base": 0.25, "network": 0.35 }
+  },
+  "clauses": {
+    "performance_exit": { "from": 1990 }, "option": { "from": 1980 }, "image_exit": { "from": 1995 }
+  },
+  "eraFrom": { "halo": 2018, "sprint": 2021, "wind_tunnel_limits": 2021 },
+  "measureYears": { "activationDays": 1980 },
+  "matters": { "max": 24, "expiringShare": 0.5, "unhappyMorale": 45, "calmTicks": 3 },
+  "talk": {
+    "moodGood": 65, "moodBad": 45, "promiseEvery": 3, "reliabilityBad": 2, "carTop": 4, "expectedPosition": 5, "carsPerTeam": 2, "carMargin": 1, "young": 23, "veteran": 34
+  },
+  "sponsors": { "quality": 60, "solvency": 1 },
+  "chat": {
+    "$comment": "RF-HIS-00: `history` is the closed list of events small talk may mention: new venues and new rules, with nobody's name. An event that is not here is never mentioned.",
+    "result": { "podium": 3, "unknown": 10, "better": 1, "worse": 3 },
+    "season": { "races": 3, "dominance": 0.75, "closeTitle": 0.08, "winners": 4 },
+    "historyDays": 31,
+    "history": [
+      "1986-turbo-only", "1986-hungary-first", "1990-adelaide-500th", "1993-brazil-safety-car",
+      "1995-argentina-returns", "1995-adelaide-last", "1996-melbourne-debut", "1997-bridgestone-arrives",
+      "1997-austria-returns", "1998-narrow-grooved", "2000-indianapolis-debut", "2001-electronic-aids-return",
+      "2003-new-points-qualifying", "2004-one-engine-weekend", "2004-bahrain-first", "2004-china-first",
+      "2005-tyres-for-the-race", "2005-qualifying-one-lap", "2005-turkey-first", "2006-v8-knockout",
+      "2008-no-traction-control", "2008-singapore-night-race", "2009-abu-dhabi-first", "2010-no-refuelling",
+      "2010-korea-first", "2011-pirelli-drs-kers", "2011-india-first", "2012-austin-debut",
+      "2014-hybrid-era", "2014-russia-first", "2016-baku-debut", "2018-france-returns",
+      "2020-mugello", "2021-cost-cap", "2021-saudi-first", "2022-ground-effect",
+      "2022-miami-first", "2023-las-vegas-first", "2026-new-era", "2026-madrid-debut"
+    ]
+  }
+}

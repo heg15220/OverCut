@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "gestion-intent",
+  "title": "What the model understood, with the long keys (GESTION-VIVA 8.3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acts"
+  ],
+  "properties": {
+    "acts": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "act",
+          "quote"
+        ],
+        "properties": {
+          "act": {
+            "enum": [
+              "propose",
+              "ask",
+              "accept",
+              "reject",
+              "choose",
+              "promise",
+              "ultimatum",
+              "cite_rival",
+              "apologise",
+              "remind",
+              "thank",
+              "pause",
+              "walk",
+              "small_talk",
+              "unclear",
+              "off_topic"
+            ]
+          },
+          "topic": {
+            "enum": [
+              "terms",
+              "priorities",
+              "rivals",
+              "deadline",
+              "reason",
+              "mood",
+              "car",
+              "teammate",
+              "promise",
+              "future",
+              "notice",
+              "part",
+              "risk",
+              "factory",
+              "rival_car",
+              "goals",
+              "renewal",
+              "spec",
+              "delivery",
+              "target",
+              "money",
+              "patience",
+              "vote",
+              "buyback",
+              "price",
+              "staff",
+              "driver",
+              "rumour",
+              "result",
+              "plans"
+            ]
+          },
+          "option": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}(:[a-z0-9][a-z0-9_-]{0,47})?$"
+          },
+          "role": {
+            "enum": [
+              "first",
+              "equal",
+              "second"
+            ]
+          },
+          "clauses": {
+            "type": "array",
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "performance_exit",
+                "option",
+                "equal_role",
+                "next_upgrade",
+                "per_result",
+                "upgrade_by",
+                "free_to_talk",
+                "autonomy",
+                "resources",
+                "exclusive",
+                "image_exit",
+                "results_bonus",
+                "late_payment",
+                "reserve",
+                "review",
+                "board_vote",
+                "buyback_right",
+                "loan",
+                "early_release"
+              ]
+            }
+          },
+          "fragments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "salary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "bonus": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "amount": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "years": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "notice": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "position": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "days": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "share": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            }
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        }
+      }
+    }
+  }
+}

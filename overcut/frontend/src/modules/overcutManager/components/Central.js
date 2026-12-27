@@ -14,6 +14,7 @@ import { carRatingOf } from "../engine/car";
 import { designOpen, ownTeamOf } from "../engine/ownTeam";
 import { driversOf } from "../engine/world";
 import { circuitFor } from "../engine/venue";
+import { defaultRegulationsFor } from "../engine/rules";
 import { raceRainChance } from "../engine/weather";
 import { pathOf, poseAt } from "../engine/trackGeometry";
 import { useManager } from "./context";
@@ -70,6 +71,7 @@ function SeasonDesign() {
 /* ------------------------------------------------------------ next race */
 
 function TrackMap({ race, year }) {
+  const { drs } = defaultRegulationsFor(year);
   const circuit = useMemo(() => {
     try {
       return circuitFor(race, year);
@@ -89,7 +91,7 @@ function TrackMap({ race, year }) {
       <svg viewBox={`${box.minX - pad} ${box.minY - pad} ${box.maxX - box.minX + pad * 2} ${box.maxY - box.minY + pad * 2}`} role="img" aria-label={t(`Trazado de ${raceName(race.name)}`, `${raceName(race.name)} layout`)}>
         <path d={pathOf(circuit.points)} className="mn-home-track__edge" strokeWidth={width * 2.6} />
         <path d={pathOf(circuit.points)} className="mn-home-track__road" strokeWidth={width} />
-        {year >= 2011 &&
+        {drs &&
           circuit.drsZones.map((zone, index) => {
             const from = Math.floor(zone.from * n);
             const to = Math.ceil((zone.to < zone.from ? zone.to + 1 : zone.to) * n);
@@ -111,7 +113,7 @@ function TrackMap({ race, year }) {
         <span>
           {circuit.corners.length} {t("curvas", "corners")}
         </span>
-        {year >= 2011 && circuit.drsZones.length > 0 && <span className="is-drs">DRS × {circuit.drsZones.length}</span>}
+        {drs && circuit.drsZones.length > 0 && <span className="is-drs">DRS × {circuit.drsZones.length}</span>}
       </figcaption>
     </figure>
   );
@@ -174,7 +176,7 @@ function NextRace() {
 /* ------------------------------------------------------------------ car */
 
 function CarCard() {
-  const { career, go } = useManager();
+  const { career, go, openTalk } = useManager();
   const team = career.world.teams[career.teamId];
   const rank = carRankOf(career, team.id);
   const total = Object.keys(career.world.teams).length;
@@ -207,6 +209,7 @@ function CarCard() {
               <span>{driver.name}</span>
               <Rating value={driver.rating} size="sm" />
             </button>
+            {career.gestion && <button type="button" className="mn-link" onClick={() => openTalk({ type: "driver_talk", actor: `driver:${driver.id}` })}>{t(`Hablar con ${driver.name.split(" ").pop()}`, `Talk to ${driver.name.split(" ").pop()}`)}</button>}
           </li>
         ))}
       </ul>

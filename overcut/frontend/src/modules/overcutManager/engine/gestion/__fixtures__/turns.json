@@ -1,0 +1,66 @@
+{
+  "$comment": "GESTION-VIVA §6.2: one confirmed act and its reaction for each type of conversation. The values are examples, not balance.",
+  "driver_deal": {
+    "text": "Cuatro millones y medio por dos años, sería el número uno, con salida si no ganamos. ¿Y quién más le quiere?",
+    "raw": { "acts": [{ "a": "propose", "s": "Cuatro millones y medio", "y": "dos años", "r": "first", "c": ["performance_exit"], "q": "Cuatro millones y medio por dos años" }, { "a": "ask", "t": "rivals", "q": "¿Y quién más le quiere?" }] },
+    "acts": [{ "act": "propose", "terms": { "salary": 4500000, "years": 2, "role": "first", "clauses": [{ "id": "performance_exit", "params": {} }] } }, { "act": "ask", "topic": "rivals" }],
+    "reactions": [{ "act": "counter", "reason": "salary", "speaker": "driver:x", "stance": 0, "facts": [{ "id": "rivals_interested", "kind": "rivals_interested", "polarity": 1, "slots": { "count": 1 } }], "required": ["salary", "count"], "answers": ["rivals_interested"], "moved": [{ "issue": "salary", "from": 5500000, "to": 5200000 }], "outcome": "open" }]
+  },
+  "driver_talk": {
+    "text": "Acuérdate de lo que pactamos en verano.",
+    "raw": { "acts": [{ "a": "remind", "q": "Acuérdate de lo que pactamos" }] },
+    "acts": [{ "act": "remind", "topic": "promise" }],
+    "reactions": [{ "act": "inform", "reason": "trust", "speaker": "driver:x", "stance": 0, "facts": [{ "id": "promise_active", "kind": "promise_active", "polarity": 0, "slots": { "promise": "nextUpgrade", "races_left": 2 } }], "required": ["promise", "races_left"], "answers": ["promise_active"], "moved": [] }]
+  },
+  "staff_deal": {
+    "text": "Te ofrezco 700.000 dólares, tres años, cuatro semanas de preaviso y mano libre.",
+    "raw": { "acts": [{ "a": "propose", "s": "700.000 dólares", "y": "tres años", "n": "cuatro semanas", "c": ["autonomy"], "q": "Te ofrezco 700.000 dólares, tres años" }] },
+    "acts": [{ "act": "propose", "terms": { "salary": 700000, "years": 3, "notice": 4, "clauses": [{ "id": "autonomy", "params": {} }] } }],
+    "reactions": [{ "act": "counter", "reason": "notice", "speaker": "staff:x", "stance": 0, "facts": [{ "id": "notice_period", "kind": "notice_period", "polarity": 0, "slots": { "weeks": 12 } }], "required": ["weeks"], "answers": ["notice_period"], "moved": [], "outcome": "open" }]
+  },
+  "staff_talk": {
+    "text": "¿Qué puede salir mal con el suelo?",
+    "raw": { "acts": [{ "a": "ask", "t": "risk", "q": "¿Qué puede salir mal con el suelo?" }] },
+    "acts": [{ "act": "ask", "topic": "risk" }],
+    "reactions": [{ "act": "inform", "reason": "car", "speaker": "staff:x", "stance": 0, "facts": [{ "id": "upgrade_due", "kind": "upgrade_due", "polarity": 1, "slots": { "part": "floor", "races_left": 2 } }], "required": ["part", "races_left"], "answers": ["upgrade_due"], "moved": [] }]
+  },
+  "sponsor_deal": {
+    "text": "Aceptamos seis millones por dos años y cuatro días de promoción en el pontón.",
+    "raw": { "acts": [{ "a": "propose", "s": "seis millones", "y": "dos años", "d": "cuatro días", "q": "seis millones por dos años" }] },
+    "acts": [{ "act": "propose", "terms": { "years": 2, "amount": 6000000, "days": 4 } }],
+    "reactions": [{ "act": "accept", "reason": "satisfied", "speaker": "sponsor:x", "stance": 2, "facts": [], "required": [], "moved": [], "outcome": "agreed" }]
+  },
+  "supplier_deal": {
+    "text": "¿Qué especificación vamos a recibir?",
+    "raw": { "acts": [{ "a": "ask", "t": "spec", "q": "¿Qué especificación vamos a recibir?" }] },
+    "acts": [{ "act": "ask", "topic": "spec" }],
+    "reactions": [{ "act": "inform", "reason": "delivery", "speaker": "supplier:x", "stance": 0, "facts": [{ "id": "project_status", "kind": "project_status", "polarity": 0, "slots": { "project": "engine", "races_left": 3 } }], "required": ["project", "races_left"], "answers": ["project_status"], "moved": [] }]
+  },
+  "board_mandate": {
+    "text": "Acabaremos sextos si nos dais doce millones.",
+    "raw": { "acts": [{ "a": "propose", "p": "sextos", "s": "doce millones", "q": "Acabaremos sextos si nos dais doce millones" }] },
+    "acts": [{ "act": "propose", "terms": { "amount": 12000000, "position": 6 } }],
+    "reactions": [
+      { "act": "counter", "reason": "target", "speaker": "board:1", "stance": 0, "facts": [], "required": ["position"], "moved": [{ "issue": "position", "from": 6, "to": 5 }], "outcome": "open" },
+      { "act": "warn", "reason": "reserve", "speaker": "board:2", "stance": -1, "facts": [{ "id": "reserve", "kind": "reserve", "polarity": 0, "slots": { "amount": 8000000 } }], "required": ["amount"], "answers": ["reserve"], "moved": [] }
+    ]
+  },
+  "investor_deal": {
+    "text": "I can sell ten per cent for forty million.",
+    "raw": { "acts": [{ "a": "propose", "h": "ten per cent", "s": "forty million", "q": "ten per cent for forty million" }] },
+    "acts": [{ "act": "propose", "terms": { "amount": 40000000, "share": 10 } }],
+    "reactions": [{ "act": "counter", "reason": "vote", "speaker": "investor:1", "stance": 0, "facts": [{ "id": "equity_share", "kind": "equity_share", "polarity": 0, "slots": { "share": 10 } }], "required": ["share"], "answers": ["equity_share"], "moved": [], "outcome": "open" }]
+  },
+  "rival_deal": {
+    "text": "We will pay $2.5M if you release him early.",
+    "raw": { "acts": [{ "a": "propose", "s": "$2.5M", "c": ["early_release"], "q": "We will pay $2.5M if you release him early" }] },
+    "acts": [{ "act": "propose", "terms": { "amount": 2500000, "clauses": [{ "id": "early_release", "params": {} }] } }],
+    "reactions": [{ "act": "refuse", "reason": "timing", "speaker": "team:x", "stance": 0, "facts": [{ "id": "deadline_near", "kind": "deadline_near", "polarity": -1, "slots": { "races_left": 3 } }], "required": ["races_left"], "answers": ["deadline_near"], "moved": [], "outcome": "open" }]
+  },
+  "media": {
+    "text": "Ese rumor es falso.",
+    "raw": { "acts": [{ "a": "choose", "o": "rumour:deny", "q": "Ese rumor es falso" }] },
+    "acts": [{ "act": "choose", "option": "rumour:deny" }],
+    "reactions": [{ "act": "thank", "reason": "news", "speaker": "media:x", "stance": 0, "facts": [{ "id": "rumour_seen", "kind": "rumour_seen", "polarity": 0, "slots": { "subject": "Hülkenberg", "word": "probable" } }], "required": ["subject", "word"], "answers": ["rumour_seen"], "moved": [] }]
+  }
+}

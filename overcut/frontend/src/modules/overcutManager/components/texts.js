@@ -27,13 +27,16 @@ const raceAdjectives = {
   "South Africa":"South African", Spain:"Spanish", Styria:"Styrian", Sweden:"Swedish",
   Switzerland:"Swiss", Turkey:"Turkish", Tuscany:"Tuscan",
 };
-export const raceName = (name) => {
-  if (name === "Barcelona-Catalunya Grand Prix") return t("GP de Barcelona-Catalunya", "Barcelona-Catalunya GP");
-  if (name === "United States West Grand Prix") return localizeRaceName("United States Grand Prix West", locale);
+const raceNameIn = (name, language) => {
+  if (name === "Barcelona-Catalunya Grand Prix") return language === "es" ? "GP de Barcelona-Catalunya" : "Barcelona-Catalunya GP";
+  if (name === "United States West Grand Prix") return localizeRaceName("United States Grand Prix West", language);
   const country = /^(.+) Grand Prix$/.exec(name)?.[1];
   const adjective = raceAdjectives[country];
-  return localizeRaceName(typeof adjective === "string" ? `${adjective} Grand Prix` : name, locale);
+  return localizeRaceName(typeof adjective === "string" ? `${adjective} Grand Prix` : name, language);
 };
+export const raceName = (name) => raceNameIn(name, locale);
+/** Both languages, for what is written once and read in either. */
+export const raceNames = (name) => ({ es: raceNameIn(name, "es"), en: raceNameIn(name, "en") });
 
 const MONTHS = {
   es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],

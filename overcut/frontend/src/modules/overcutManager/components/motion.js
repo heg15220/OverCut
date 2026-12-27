@@ -93,3 +93,31 @@ export const TweenNumber = ({ value, className = undefined, ...rest }) => {
   // React renders no text child: the effect owns the figure (it sets it on the first layout, before paint).
   return <span ref={ref} className={className} {...rest} />;
 };
+
+/**
+ * Rows that change place (GESTION-VIVA §10.1, gesture 8): each child with `data-flip` slides from where it was to where it
+ * is, and a new one fades in. For short lists only (five rows at most); transform and opacity, never the layout. `key` is
+ * what changes when the list does.
+ */
+export const useFlip = (ref, key) => {
+  const places = useRef(new Map());
+  useLayoutEffect(() => {
+    const host = ref.current;
+    if (!host) return;
+    const before = places.current;
+    const top = host.getBoundingClientRect().top;
+    const now = new Map();
+    const still = reducedMotion();
+    [...host.querySelectorAll("[data-flip]")].forEach((node) => {
+      const id = node.dataset.flip;
+      const y = node.getBoundingClientRect().top - top;
+      now.set(id, y);
+      if (still || !before.size || !node.animate) return;
+      const from = before.get(id);
+      if (from === undefined) node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR[2], easing: EASE });
+      else if (Math.abs(from - y) > 1) node.animate([{ transform: `translateY(${from - y}px)` }, { transform: "none" }], { duration: DUR[2], easing: EASE });
+    });
+    places.current = now;
+  }, [ref, key]);
+};
+export const EASE = "cubic-bezier(0.2,0.7,0.2,1)";

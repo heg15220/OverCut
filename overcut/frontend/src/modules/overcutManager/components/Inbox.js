@@ -5,10 +5,13 @@
  */
 
 import React, { useEffect, useRef, useState } from "react";
-import { markAllRead, markRead } from "../engine/inbox";
+import { isPendingDecision, markAllRead, markRead } from "../engine/inbox";
 import { resolveEvent } from "../engine/events";
 import { raceReportOf } from "../engine/teamReports";
 import { ContractButton, contractAmount } from "./Contract";
+import { PersonMark } from "./talk/PersonHeader";
+import Thread, { threadsOf, whenText } from "./talk/Thread";
+import { lineText, personName } from "./talk/words";
 import { useManager } from "./context";
 import { Badge, EmptyState, PageHeader, Panel, Tabs } from "./atoms";
 import { IconAlert, IconArrowDown, IconArrowUp, IconCheck, IconInbox, IconTyre, IconWallet } from "./icons";
@@ -203,7 +206,7 @@ function Message({ career, item, onBack }) {
     <article className={`mn-ib-message is-${category}`}>
       <button type="button" className="mn-ib-message__back mn-btn mn-btn--ghost mn-btn--sm" onClick={onBack}>
         <IconArrowLeft size={16} />
-        {t("Bandeja", "Inbox")}
+        {t("Mensajes", "Messages")}
       </button>
       <header className="mn-ib-message__head">
         <div className="mn-ib-message__tags">
@@ -219,8 +222,8 @@ function Message({ career, item, onBack }) {
       {item.kind === "history-event" && !item.sensitive &&
         <aside className="mn-ib-note">{t("Esta nota describe la temporada real. Consulta los informes de carrera para ver los resultados de tu partida.",
           "This note describes the real season. Race reports show the results of your save.")}</aside>}
-      {CAR.has(item.kind) && <Links links={[["car",t("Coche e I+D","Car and R&D")]]} />}
-      {FINANCE.has(item.kind) && <Links links={[["office",t("Oficina","Office")]]} />}
+      {CAR.has(item.kind) && <Links links={[["car",t("Coche","Car")]]} />}
+      {FINANCE.has(item.kind) && <Links links={[["budget",t("Presupuesto","Budget")]]} />}
       {["market-open","expiring","talks-closed"].includes(item.kind) && <Links links={[["market",t("Mercado","Market")]]} />}
       {item.kind === "event" && <EventChoices item={item} />}
       {source && (
@@ -236,12 +239,12 @@ function Message({ career, item, onBack }) {
 }
 
 const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const waitingForReply = item => item.kind === "event" && !item.event.resolved;
+const waitingForReply = isPendingDecision;
 const previewOf = (career, item) => item.preview || inboxBody(career, item);
 
 export default function Inbox() {
   const { career, act, section } = useManager();
-  const linkedId = section?.params?.inboxId;
+  const linkedId = section?.params?.inboxId ?? section?.params?.id;
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState(linkedId);
@@ -278,6 +281,7 @@ export default function Inbox() {
   ].join(" ")).includes(term)) : ordered;
   const tabs = [
     ["all", t("Todo", "All")],
+    ["people", t("Personas", "People")],
     ["report", t("Informes", "Reports")],
     ["decision", t("Decisiones", "Decisions")],
     ["team", t("Equipo", "Team")],
@@ -285,12 +289,22 @@ export default function Inbox() {
   ];
   const byCategory = category => category === "all" ? matches : matches.filter(item =>
     inboxCategory(item) === category || (category === "team" && inboxCategory(item) === "alert"));
-  const list = byCategory(filter);
-  const open = list.find(item => item.id === openId) || list[0];
+  // People first: what somebody said to you is not one more report (GESTION-VIVA §9.2).
+  const threads = threadsOf(career).filter(({ person, parts }) => !term || normalize([personName(career, person), ...parts.flatMap(part => part.lines.map(line => lineText(career, line).text))].join(" ")).includes(term));
+  const talks = ["all", "people"].includes(filter) ? threads : [];
+  const list = filter === "people" ? [] : byCategory(filter);
+  const waitingNow = list.filter(waitingForReply);
+  const groups = [
+    { id: "waiting", name: t("Por resolver", "To decide"), items: waitingNow },
+    { id: "people", name: t("Personas", "People"), items: talks },
+    { id: "mail", name: t("Informes y avisos", "Reports and notices"), items: list.filter(item => !waitingNow.includes(item)) },
+  ].filter(group => group.items.length);
+  const all = groups.flatMap(group => group.items);
+  const open = all.find(item => item.id === openId) || all[0];
   const choose = item => {
     setOpenId(item.id);
     setReading(true);
-    if (!item.read) act(c => markRead(c, item.id));
+    if (!item.read && !item.person) act(c => markRead(c, item.id));
   };
   const unread = mail.filter(item => !item.read).length;
   const pending = mail.filter(waitingForReply).length;
@@ -301,7 +315,7 @@ export default function Inbox() {
 
   return (
     <div className="mn-ib" data-view={reading && open ? "message" : "list"}>
-      <PageHeader title={t("Bandeja", "Inbox")} meta={meta} actions={
+      <PageHeader title={t("Mensajes", "Messages")} meta={meta} actions={
         <button type="button" className="mn-btn mn-btn--ghost mn-btn--sm" onClick={() => act(c => markAllRead(c))} disabled={!unread}>
           <IconCheck size={16} />{t("Marcar todo como leído", "Mark all as read")}
         </button>
@@ -309,16 +323,34 @@ export default function Inbox() {
       <div className="mn-ib__grid" ref={grid}>
         <Panel flush className="mn-ib__list">
           <div className="mn-ib__tabs">
-            <input type="search" value={query} aria-label={t("Buscar en la bandeja","Search inbox")}
+            <input type="search" value={query} aria-label={t("Buscar en los mensajes","Search messages")}
               placeholder={t("Buscar por piloto, GP o asunto…","Search driver, GP or subject…")}
               onChange={event => { setQuery(event.target.value); setOpenId(null); setReading(false); }} />
             <Tabs label={t("Filtrar", "Filter")} value={filter}
               onChange={value => { setFilter(value); setOpenId(null); setReading(false); }}
-              options={tabs.map(([value, name]) => ({ value, label: name, count: byCategory(value).length }))} />
+              options={tabs.map(([value, name]) => ({ value, label: name, count: value === "people" ? threads.length : byCategory(value).length + (value === "all" ? threads.length : 0) }))} />
           </div>
-          {list.length ? (
-            <ul className="mn-ib-rows" key={filter}>
-              {list.map(item => {
+          {all.length ? (
+            <div className="mn-ib-rows" key={filter}>
+            {groups.map(group => <section key={group.id} aria-label={group.name}>
+            {groups.length > 1 && <h2>{group.name}</h2>}
+            <ul>
+              {group.items.map(item => {
+                if (item.person) {
+                  const said = lineText(career, item.last).text;
+                  return (
+                    <li key={item.id}>
+                      <button type="button" className={`mn-ib-row is-person${open?.id === item.id ? " is-open" : ""}`} onClick={() => choose(item)} aria-current={open?.id === item.id ? "true" : undefined}>
+                        <PersonMark career={career} person={item.person} size={44} />
+                        <span className="mn-ib-row__copy">
+                          <span className="mn-ib-row__title">{personName(career, item.person)}</span>
+                          <span className="mn-ib-row__preview">{item.last.who === "me" ? `${t("Tú", "You")}: ${said}` : said}</span>
+                        </span>
+                        <span className="mn-ib-row__meta">{whenText(career, item.at)}</span>
+                      </button>
+                    </li>
+                  );
+                }
                 const Icon = iconFor(item);
                 const category = inboxCategory(item);
                 const waiting = waitingForReply(item);
@@ -335,7 +367,7 @@ export default function Inbox() {
                         <span className="mn-ib-row__preview">{previewOf(career, item)}</span>
                       </span>
                       <span className="mn-ib-row__meta">
-                        {item.live ? <b>{t("Ahora", "Live")}</b> : item.date ? shortDate(item.date) : `R${item.round + 1}`}
+                        {item.live ? null : item.date ? shortDate(item.date) : `R${item.round + 1}`}
                         {!item.live && item.year !== career.year && <small>{item.year}</small>}
                       </span>
                     </button>
@@ -343,12 +375,17 @@ export default function Inbox() {
                 );
               })}
             </ul>
+            </section>)}
+            </div>
           ) : (
             <EmptyState compact title={t("Sin mensajes", "No messages")} body={term ? t("Prueba con otro término o filtro.", "Try another search or filter.") : t("Los mensajes llegan a medida que avanza la temporada.", "Messages arrive as the season progresses.")} />
           )}
         </Panel>
         <Panel className="mn-ib__reader">
-          {open ? <Message key={open.id} career={career} item={open} onBack={() => setReading(false)} /> : <EmptyState title={t("Elige un mensaje", "Pick a message")} />}
+          {open?.person ? <>
+            <button type="button" className="mn-ib-message__back mn-btn mn-btn--ghost mn-btn--sm" onClick={() => setReading(false)}><IconArrowLeft size={16} />{t("Mensajes", "Messages")}</button>
+            <Thread key={open.id} thread={open} />
+          </> : open ? <Message key={open.id} career={career} item={open} onBack={() => setReading(false)} /> : <EmptyState title={t("Elige un mensaje", "Pick a message")} />}
         </Panel>
       </div>
     </div>
