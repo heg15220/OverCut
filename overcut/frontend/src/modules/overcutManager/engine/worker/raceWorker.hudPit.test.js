@@ -113,18 +113,20 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // and updating separation, yielding and the crash handover (RF-SIM-07/09).
   // 2026-12-24 · RF-SIM-07/09. Replayed both climate modes on the base engine before the strategy changes.
   // RF-SIM-03/11. Only 2026 starts on intermediates and now uses effective thermal wear in both modes.
+  // 26/12/2026: all six re-recorded after 553b01b67 (RF-SIM-03/04/09/10: race control by incident, worn tyres, empty
+  // tank; deliberate). The own-team mode (RF-CAR-06) gives the same six as that commit's engine.
   const RECORDED = {
-    2024: "73114a7ad6ad649147b182c1615a2429a4c6d15c9d16c4a995d3bba2a299d622",
-    2012: "b5d5e68c3680c5552a087e92882d7bfbb75f50bf4bd49c302985c97846ad02cd",
-    2026: "5bc7c1b9be7dd1ec4b7480832468cc2ab7c4c313a78624393e06385a8b8d8157",
+    2024: "d48e35e280d43369f63a58505316fcb449801dbeac4199f97f1cc8ad941126d7",
+    2012: "44c885dac2d92a2707e537242e617f8efa44969a48e13aa0d1b9e2e2f5e69903",
+    2026: "1836dd66cf9610ecc98a043d5113f5201268e8ac69af3276b4bba05da8d5bf67",
   };
   // RF-SIM-11 (12/12/2026). The new _sim.field and per-car fieldGrip
   // are part of the engine state, even in a dry race. Keep the legacy hashes
   // above and test both modes with the exact same sequence of commands.
   const LIVE = {
-    2024: "bb5f51ea9389494a2d47342456123c1c90a043e16ef69d94ffbe567628142673",
-    2012: "3653e6585709990f0fdc4539f84e73100415522e049720b0fdf2dec59928882c",
-    2026: "d948d3fa48c7f3b4d01b894aea566b17a69e993357b584b3b5e96a2200ffc4f1",
+    2024: "010016de7b74810f10f0e7f4394c0b3a48ca78bb81eded49826c10e226c32a28",
+    2012: "5f6561698294249ef5619ca01bc147539bbc37fc9250e2c776b7a523e25dd228",
+    2026: "ff07be06c148257ed4fe2b2d973ab0e3d10f03dc2f3204c5000cf13ba3f6dca1",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {

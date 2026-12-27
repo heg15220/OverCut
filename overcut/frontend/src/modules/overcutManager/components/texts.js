@@ -10,15 +10,10 @@ import { localizeRaceName } from "../../overcutTrayectoria/engine/circuits";
 import { formatMoney } from "../engine/economy";
 import { findHistoryEvent } from "../engine/history";
 import { raceReportOf } from "../engine/teamReports";
+import { locale, t } from "./locale";
+import { ownTeamNews } from "./ownTeam/news";
 
-const detectLocale = () => {
-  if (typeof navigator === "undefined") return "es";
-  const lang = (navigator.language || navigator.userLanguage || "es").toLowerCase();
-  return lang.startsWith("es") ? "es" : "en";
-};
-
-export const locale = detectLocale();
-export const t = (es, en) => (locale === "es" ? es : en);
+export { locale, t };
 
 export const money = (value) => formatMoney(value, locale);
 // RF-CAR-02. Packs without a matching bootstrap date use the country as the
@@ -1137,6 +1132,10 @@ export const TX_KIND = {
   rebuild: () => t("Reconstrucción", "Rebuild"),
   "transfer-fee": () => t("Traspaso", "Transfer fee"),
   investment: () => t("Inversión", "Investment"),
+  // RF-CAR-06, RF-FIN-01: an own team's shop, rewards and changes of image.
+  merchandising: () => t("Tienda del equipo", "Team shop"),
+  "ambition-reward": () => t("Premio por ambición", "Ambition reward"),
+  rebrand: () => t("Cambio de imagen", "Rebrand"),
 };
 
 export const SPONSOR_BONUS = {
@@ -1163,6 +1162,7 @@ export const CONFIDENCE_REASON = {
   "mid-season": () => t("Revisión de mitad de temporada", "Mid-season review"),
   season: () => t("Balance de la temporada", "Season review"),
   "cost-cap": () => t("Techo de gasto", "Cost cap"),
+  ambition: () => t("Ambición del dueño", "Owner's ambition"),
 };
 
 /** Inbox items added with the finance and board modules. */
@@ -1217,12 +1217,16 @@ FINANCE_INBOX["history-event"] = {
 
 /** News kinds added after the switch above. */
 const NEWS_EXTRA = {
+  // RF-CAR-06: the player's own team.
+  ...Object.fromEntries(Object.keys(ownTeamNews).map((kind) => [kind, (career, item) => ownTeamNews[kind](teamName(career, item.teamId), item, item.race ? raceName(item.race) : "")])),
   "history-event": (career, item) => `${historyLabel(item)}: ${historyText(item).title || item.eventId}`,
 };
 
 // ------------------------------------------------ game mode (RF-CAR-05, append-only)
 
 /** The two historical modes of a career, as the wizard and the desk name them. */
+/** Can the cars be tuned (RF-WKD-04)? Of "los reglajes": libres or fijos. */
+export const SETUP_MODE = { open: () => t("Libres", "Open"), fixed: () => t("Fijos", "Fixed") };
 export const GAME_MODE = {
   strict: {
     name: () => t("Histórico estricto", "Strict history"),

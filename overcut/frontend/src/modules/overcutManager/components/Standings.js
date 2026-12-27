@@ -78,7 +78,7 @@ export default function Standings() {
       label: t("Piloto", "Driver"),
       render: (row) => (
         <span className="mn-dt__team">
-          <TeamStripe color={teamOf(row.teamId)?.color} />
+          <TeamStripe color={teamOf(row.teamId)?.color} team={teamOf(row.teamId)} />
           {row.name}
         </span>
       ),
@@ -107,7 +107,7 @@ export default function Standings() {
       label: t("Equipo", "Team"),
       render: (row) => (
         <span className="mn-dt__team">
-          <TeamStripe color={teamOf(row.teamId)?.color} />
+          <TeamStripe color={teamOf(row.teamId)?.color} team={teamOf(row.teamId)} />
           {teamOf(row.teamId)?.name}
           {teamOf(row.teamId)?.custom && <span className="mn-ds-muted">{t("tuyo", "yours")}</span>}
         </span>
@@ -234,7 +234,7 @@ export default function Standings() {
                       <tr key={isDrivers ? row.driverId : row.teamId} className={row.teamId === career.teamId ? "is-own" : undefined}>
                         <th scope="row" className="is-left mn-se-matrix__name">
                           <span className="mn-dt__team">
-                            <TeamStripe color={teamOf(row.teamId)?.color} />
+                            <TeamStripe color={teamOf(row.teamId)?.color} team={teamOf(row.teamId)} />
                             {isDrivers ? row.name : teamOf(row.teamId)?.name}
                           </span>
                         </th>

@@ -19,7 +19,7 @@
  */
 
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { readableOn } from "./atoms";
+import { OwnTeamMark, readableOn } from "./atoms";
 import { cardWord, t } from "./texts";
 import { bt } from "./broadcastTexts";
 import { BROADCAST, arcPath, arcPoint, deltaText, lapToneOf, rpmTicksOf, runningText, speakingOf, waveOf } from "./broadcastModel";
@@ -367,7 +367,7 @@ const SpeedReadout = ({ bus, frame }) => {
 const TONE_WORD = { best: () => t("Mejor vuelta", "Fastest"), pb: () => t("Mejor propia", "Personal best"), slow: () => "" };
 
 /**
- * The lower third. `who` { position, name, number, team, color }; `clock` a lapClockOf result;
+ * The lower third. `who` { position, name, number, team, color, ownTeam? (a team you built, for its badge) }; `clock` a lapClockOf result;
  * `reference` { label, code, time } (the race's fastest lap, or the session's P1) or null; `ownBest`
  * the car's own best; `speed` { bus, frame } for the live readout, or null in eras / views without it.
  */
@@ -378,6 +378,7 @@ export const LowerThird = ({ who, clock, reference = null, ownBest = null, speed
     <section className="bc-lower" data-leader={who.position === 1 ? "" : undefined} data-testid="lower-third" aria-label={t("Coche en pantalla", "Car on air")} style={{ "--rail": readableOn(who.color || "#808080", "#0e1520") }}>
       <span className="bc-lower__pos">{who.position}</span>
       <i className="bc-lower__rail" aria-hidden="true" />
+      <OwnTeamMark team={who.ownTeam} size={32} className="bc-lower__own" />
       <span className="bc-lower__who">
         <b>{who.name}</b>
         <small>{[who.number ? `#${who.number}` : null, who.team].filter(Boolean).join(" · ")}</small>

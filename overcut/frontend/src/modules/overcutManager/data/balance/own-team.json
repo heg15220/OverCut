@@ -1,0 +1,95 @@
+{
+  "$comment": "RF-CAR-06, RNF-07: equilibrio de Mi equipo (docs/manager/MI-EQUIPO.md). Diseño propio de OverCut; cifras NV (de diseño), ajustadas con scripts/ownTeamStudy.js (docs/manager/validation/own-team-balance.md). Importes en USD de 2024, escalados por economy.moneyScale. Los textos ES/EN van en components/ownTeam/texts.js (RNF-08). Esquema: engine/packs/schema/own-team.schema.json.",
+  "version": 1,
+  "founders": {
+    "$comment": "Perfil del fundador: una ventaja y un coste. staff = puntos de rating del cargo; driverSalary = factor sobre el sueldo de los dos primeros pilotos; cash = parte de los ingresos de temporada en la caja inicial; confidence y reputation = puntos; fans = factor sobre la afición inicial.",
+    "driver": { "advantage": { "driverSalary": 0.75 }, "cost": { "staff": { "commercial": -8 } } },
+    "engineer": { "advantage": { "staff": { "technical": 7 } }, "cost": { "cash": -0.05 } },
+    "business": { "advantage": { "staff": { "commercial": 10 } }, "cost": { "staff": { "technical": -5 } } },
+    "heir": { "advantage": { "cash": 0.09 }, "cost": { "confidence": -14 } },
+    "mechanic": { "advantage": { "staff": { "operations": 10 } }, "cost": { "reputation": -10 } },
+    "promoter": { "advantage": { "fans": 1.8 }, "cost": { "staff": { "engineering": -6 } } }
+  },
+  "philosophies": {
+    "$comment": "Filosofía del primer coche a igual valoración global (RF-DEV-01). areas = reparto entre aero, power y chassis, que se recentra para no mover la media; reliability = puntos de fiabilidad; smoothness = puntos de suavidad con el neumático (RF-SIM-03). Lo que reliability y smoothness valen (worth) se paga en ritmo. stats = estadísticas de pieza que destacan dentro de su área, recentradas. Se diluye cada año como la ventaja del coche (development.json nextYear.carry).",
+    "worth": { "reliability": 0.25, "smoothness": 0.035 },
+    "list": {
+      "balanced": { "areas": {}, "reliability": 0, "smoothness": 0, "stats": {} },
+      "lowDrag": { "areas": { "power": 6, "aero": -4 }, "reliability": 0, "smoothness": 0, "stats": { "dragEfficiency": 5 } },
+      "downforce": { "areas": { "aero": 5, "power": -5 }, "reliability": 0, "smoothness": 0, "stats": { "highSpeedDownforce": 3, "mediumSpeedDownforce": 3 } },
+      "mechanical": { "areas": { "chassis": 6, "aero": -4 }, "reliability": 0, "smoothness": 0, "stats": { "mechanicalGrip": 4, "kerbRide": 4 } },
+      "reliability": { "areas": {}, "reliability": 8, "smoothness": 0, "stats": { "cooling": 4, "gearboxDurability": 3 } },
+      "tyreCare": { "areas": { "chassis": 2 }, "reliability": 0, "smoothness": 14, "stats": { "tyreCare": 5 } }
+    }
+  },
+  "budget": {
+    "$comment": "Puntos de presupuesto entre seis partidas. Con 2 en cada una sale el equipo de siempre. car.spreadPerPoint = parte de la distancia entre el mejor y el peor coche de la parrilla por punto; behindTop = el coche nuevo queda siempre por detrás de los n mejores. levels = niveles de edificio (hq.json) que suma cada cantidad de puntos (índice 0..max); margin = puntos de valoración por debajo del último de ellos; un nivel que no existe para quitar se alquila a rentShare del coste de construirlo. staff y crew = puntos de rating por punto, y staff.min y staff.max, los límites de un jefe de departamento; cash.perPoint = parte de los ingresos de temporada por punto y cash.floor = la caja mínima con la que se empieza (sin contar fichajes).",
+    "total": 12, "min": 0, "max": 5, "neutral": 2,
+    "car": { "spreadPerPoint": 0.03, "behindTop": 3, "margin": 0.5 },
+    "factory": { "levels": { "factory": [-1, -1, 0, 1, 1, 2], "reliabilityLab": [-1, 0, 0, 0, 1, 1] } },
+    "design": { "levels": { "designCentre": [-1, -1, 0, 1, 1, 2], "windTunnel": [-1, 0, 0, 0, 1, 1], "cfd": [-1, 0, 0, 0, 1, 1] } },
+    "rentShare": 0.6,
+    "staff": { "perPoint": { "technical": 3, "engineering": 3, "commercial": 2 }, "min": 35, "max": 92 },
+    "crew": { "perPoint": { "operations": 5 } },
+    "cash": { "perPoint": 0.06, "floor": 0.06 }
+  },
+  "investors": {
+    "$comment": "RF-FIN-04: lo que esperan los inversores de un equipo recién fundado. patience = parte de los puestos que hay entre el que marca el coche y el último que se perdonan en cada temporada del equipo (índice 0 = la primera); después, ninguno. Medido con scripts/ownTeamStudy.js.",
+    "patience": [0.1, 0.45, 0.25, 0.1]
+  },
+  "limits": {
+    "$comment": "nameMin = letras mínimas del nombre.",
+    "nameMin": 3
+  },
+  "ambitions": {
+    "$comment": "Objetivos del propietario: se eligen pick. seasons = temporadas de plazo y target = meta, por inversor (garagiste, corporate, manufacturer). perPoint: la meta son puntos del campeonato y se escala con los que da una victoria en la época (25 = la cifra tal cual). reward: cash = parte de los ingresos de temporada, confidence y reputation en puntos, fans = miles de aficionados. penalty = confianza al fallar. repeatReward = parte del premio que queda cada vez que se repite un objetivo ya cumplido.",
+    "pick": 3,
+    "penalty": -6,
+    "repeatReward": 0.5,
+    "list": {
+      "finish": { "seasons": [1, 1, 1], "target": [10, 14, 18], "reward": { "cash": 0.01, "confidence": 4, "reputation": 1, "fans": 6 } },
+      "points": { "seasons": [2, 2, 2], "target": [6, 25, 60], "perPoint": true, "reward": { "cash": 0.02, "confidence": 6, "reputation": 2, "fans": 12 } },
+      "podium": { "seasons": [4, 3, 3], "target": [1, 1, 3], "reward": { "cash": 0.03, "confidence": 8, "reputation": 4, "fans": 25 } },
+      "win": { "seasons": [6, 5, 4], "target": [1, 1, 2], "reward": { "cash": 0.05, "confidence": 12, "reputation": 7, "fans": 50 } },
+      "title": { "seasons": [10, 8, 6], "target": [1, 1, 1], "reward": { "cash": 0.09, "confidence": 20, "reputation": 14, "fans": 120 } },
+      "home": { "seasons": [3, 3, 3], "target": [1, 1, 2], "reward": { "cash": 0.02, "confidence": 6, "reputation": 2, "fans": 40 } },
+      "profit": { "seasons": [3, 3, 3], "target": [2, 2, 2], "reward": { "cash": 0.02, "confidence": 8, "reputation": 2, "fans": 0 } },
+      "youngster": { "seasons": [3, 3, 3], "target": [4, 15, 40], "perPoint": true, "maxAge": 23, "reward": { "cash": 0.02, "confidence": 5, "reputation": 4, "fans": 15 } },
+      "topfive": { "seasons": [5, 4, 3], "target": [1, 1, 1], "position": 5, "reward": { "cash": 0.04, "confidence": 10, "reputation": 5, "fans": 25 } }
+    }
+  },
+  "fans": {
+    "$comment": "Afición propia, en miles. Crece con cada resultado (gain, en miles) menos la saturación hacia cap y pierde decay por carrera; en casa todo se multiplica por home. spendPerFan = USD de 2024 por aficionado y temporada en productos del equipo; la carrera de casa vende homeSales veces más. mood = la simpatía general (career.fans, 0..100) modula las ventas entre 1 − mood y 1 + mood.",
+    "start": { "garagiste": 45, "corporate": 90, "manufacturer": 200 },
+    "cap": 1500,
+    "decay": 0.004,
+    "gain": { "finished": 0.6, "points": 2.5, "podium": 7, "win": 14, "pole": 3 },
+    "title": 90,
+    "home": 2.5,
+    "spendPerFan": 11,
+    "homeSales": 3,
+    "mood": 0.25,
+    "anniversary": 0.02
+  },
+  "rebrand": {
+    "$comment": "Cambio de imagen: coste por grupo. Entre temporadas y hasta la primera carrera de cada año se puede cambiar todo, y los grupos de seasonDesign no cuestan dinero ni afición. Con la temporada en marcha solo la librea, hasta midSeasonLimit veces. Antes del primer Gran Premio de la historia del equipo todo es gratis. fans = parte de la afición que se pierde.",
+    "seasonDesign": ["colors", "logo", "parts", "livery", "kit", "details"],
+    "midSeasonGroups": ["livery"],
+    "midSeasonLimit": 3,
+    "groups": {
+      "name": { "cost": 3500000, "fans": 0.1 },
+      "nationality": { "cost": 2000000, "fans": 0.12 },
+      "colors": { "cost": 1500000, "fans": 0.03 },
+      "logo": { "cost": 900000, "fans": 0.02 },
+      "parts": { "cost": 600000, "fans": 0 },
+      "livery": { "cost": 350000, "fans": 0 },
+      "kit": { "cost": 250000, "fans": 0 },
+      "details": { "cost": 0, "fans": 0 }
+    }
+  },
+  "history": {
+    "$comment": "Aniversarios: años desde la fundación y Grandes Premios disputados.",
+    "years": [5, 10, 20, 25, 30, 40, 50, 60, 75, 100, 125],
+    "races": [50, 100, 200, 300, 400, 500, 600, 800, 1000]
+  }
+}

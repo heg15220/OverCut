@@ -1,0 +1,12 @@
+{
+ "$comment": "Mi equipo, coches por formas (RF-CAR-06, docs/manager/MI-EQUIPO.md, ../OWN-FORMS.md). Bloques, zonas y piezas del generador nuevo. Pasa a data/own-team.json al instalar.",
+ "eras": [
+  {"id": "e1976", "from": 1976, "to": 1977}, {"id": "e1978", "from": 1978, "to": 1982}, {"id": "e1983", "from": 1983, "to": 1988},
+  {"id": "e1989", "from": 1989, "to": 1993}, {"id": "e1994", "from": 1994, "to": 1997}, {"id": "e1998", "from": 1998, "to": 2004},
+  {"id": "e2005", "from": 2005, "to": 2008}, {"id": "e2009", "from": 2009, "to": 2011}, {"id": "e2012", "from": 2012, "to": 2013},
+  {"id": "e2014", "from": 2014, "to": 2014}, {"id": "e2015", "from": 2015, "to": 2016}, {"id": "e2017", "from": 2017, "to": 2018},
+  {"id": "e2019", "from": 2019, "to": 2021}, {"id": "e2022", "from": 2022, "to": 2025}, {"id": "e2026", "from": 2026, "to": 2026}
+ ],
+ "parts": {"nose": ["a", "b", "c"], "frontWing": ["a", "b", "c"], "bargeboards": ["a", "b", "c"], "sidepods": ["a", "b", "c"],
+           "cover": ["a", "b", "c"], "floor": ["a", "b", "c"], "diffuser": ["a", "b", "c"], "rearWing": ["a", "b", "c"]}
+}

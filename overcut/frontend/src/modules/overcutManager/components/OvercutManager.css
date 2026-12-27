@@ -1090,6 +1090,13 @@
   vertical-align: middle;
 }
 
+/* The logo of a team you built, in the place of the stripe (RF-CAR-06). */
+.mn-team-mark {
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+}
+
 .mn-empty-state {
   display: flex;
   flex-direction: column;
@@ -1924,6 +1931,23 @@ a.mn-rail__item,
   display: flex;
   flex-direction: column;
   gap: var(--mn-s-5);
+}
+
+.mn-home-design {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mn-s-4);
+  margin-bottom: var(--mn-s-4);
+}
+
+.mn-home-design > div {
+  flex: 1 1 260px;
+}
+
+.mn-home-design h2,
+.mn-home-design p {
+  margin: 0;
 }
 
 .mn-home__grid {
@@ -2910,3 +2934,16 @@ a.mn-rail__item,
  * so no control is ever cut off. */
 
 /* ------------------------------------------- car: parts and R&D (RF-DEV-01..08, RF-SIM-14) */
+
+/* The badge of a team you built in the live timing (RF-CAR-06): the timing towers, the plates. Always in the row, so nothing moves. */
+.lv-own-mark { display: inline-flex; flex: none; width: 16px; height: 16px; }
+.lv-row.is-out .lv-own-mark { opacity: .5; }
+.qh-row__code .lv-own-mark { margin-left: 6px; vertical-align: -3px; }
+.qh-row__code { white-space: nowrap; }
+.qh-plate__own { display: inline-flex; margin-left: 8px; vertical-align: -3px; }
+.bc-lower__own { display: grid; place-items: center; flex: 0 0 32px; margin-left: 10px; }
+@container plate (max-width: 440px) {
+  .lv--race .bc-zone > .bc-lower:has(.bc-lower__own) { grid-template-columns: 32px 4px 32px minmax(0, 1fr) auto; }
+  .lv--race .bc-zone > .bc-lower .bc-lower__own { grid-row: span 2; margin-left: 6px; }
+  .lv--race .bc-zone > .bc-lower:has(.bc-lower__own) .bc-lower__who { grid-column: 4 / -1; }
+}

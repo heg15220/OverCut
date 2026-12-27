@@ -48,13 +48,13 @@ const draw = (g, design) => {
 
 export default function HelmetProfile({ id, driver, year, grandPrixId, round, calendar }) {
   const ref = useRef(null);
-  const { driverId, teamId, color, color2 } = driver || {};
+  const { driverId, teamId, color, color2, brand, teamShort } = driver || {};
   useEffect(() => {
     if (typeof Path2D === "undefined") return;
     const g = ref.current?.getContext("2d");
     if (!g) return;
-    const { design } = pickDesign({ driverId: driverId ?? id, year, grandPrixId, round, calendar, team: { id: teamId, color, color2 } });
+    const { design } = pickDesign({ driverId: driverId ?? id, year, grandPrixId, round, calendar, team: { id: teamId, color, color2, brand, short: teamShort } });
     draw(g, design);
-  }, [id, driverId, teamId, color, color2, year, grandPrixId, round, calendar]);
+  }, [id, driverId, teamId, color, color2, brand, teamShort, year, grandPrixId, round, calendar]);
   return <canvas className="mn-replay__helmet" data-testid="replay-helmet" ref={ref} width={336} height={252} aria-hidden="true" />;
 }

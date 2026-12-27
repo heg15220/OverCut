@@ -1,0 +1,156 @@
+{
+ "scores": [
+  {
+   "era": "e2026",
+   "part": "overall",
+   "score": 6.3,
+   "why": "The proportions read as 2026: 1.897 m wide, 3.37 m wheelbase, 1350 mm of front wing between the plates, no beam wing. It is blocked by left front flaps built upside down in every variant and LOD, and by covers, rear wings and floors whose a/b/c are too alike."
+  },
+  {
+   "era": "e2026",
+   "part": "nose",
+   "score": 7.5,
+   "why": "Clean loft that joins the tub well, with the tip at y 4.588/4.505/4.572. The low, set-back and wide schools can be told apart. The b tip and its pylons are blunt and simple next to photographs of the real cars."
+  },
+  {
+   "era": "e2026",
+   "part": "frontWing",
+   "score": 4,
+   "why": "The right half is good: three elements, scallop, slots and stops at 0.672 m. The left flaps have inverted pitch and camber. Their top is at z 0.280/0.288/0.260 against 0.348/0.345/0.330 on the right. The asymmetry is obvious from the front and is in the exported GLBs. The foot is boxy."
+  },
+  {
+   "era": "e2026",
+   "part": "bargeboards",
+   "score": 6.5,
+   "why": "This part has the three most distinct variants, in the right place with a stay to the tub. School a is one smooth wall with drawn slits rather than staggered slats. The upper sail of b is a cropped stub with a loose-looking disc on top. The comb on c is crude."
+  },
+  {
+   "era": "e2026",
+   "part": "sidepods",
+   "score": 7,
+   "why": "Convincing inlets and surfaces. School c is clearly different, and half-widths follow the sheet within about 40 mm. The undercut fades by mid-pod into a round belly, where a and b need a channel running to the waist. From the rear quarter a and b look alike."
+  },
+  {
+   "era": "e2026",
+   "part": "cover",
+   "score": 5.5,
+   "why": "Smooth surface, and b has a different airbox and fin tail. From the side and rear quarter the three are still one body. Half-widths at y 0.60 are 0.204/0.201/0.238 m, while the sheet asks 0.285 for c. The louvres on c are eight isolated nicks."
+  },
+  {
+   "era": "e2026",
+   "part": "floor",
+   "score": 6,
+   "why": "Correct flat tray with a stepped plank and a corner ahead of the rear tyre, 0.773 m half-width. The variants differ only in small edge pieces that cannot be read from the hero or back views."
+  },
+  {
+   "era": "e2026",
+   "part": "diffuser",
+   "score": 6.5,
+   "why": "Low, short and with side walls, right for the block, and b and c differ from behind. There is a black void between the ramp and the gearbox, the mousehole is hard to read, and the roof is a flat board."
+  },
+  {
+   "era": "e2026",
+   "part": "rearWing",
+   "score": 6.5,
+   "why": "Three elements, no beam wing, and plausible swan neck, twin pylon and actuator. The plates bulge out and tuck in like a 2022 wing instead of standing upright. The a/b/c elements look the same from the front, and the teeth on c look torn."
+  },
+  {
+   "era": "e2026",
+   "part": "wheels, suspension, halo and cockpit (fixed parts)",
+   "score": 7.5,
+   "why": "Solid tyres, arms, halo and mirrors of the right size. The small deep-spoked rim centre looks older than the nearly closed 18-inch discs in 2026 photographs."
+  }
+ ],
+ "faults": [
+  {
+   "era": "e2026",
+   "severity": "high",
+   "where": "frontWing a, b and c: p_frontWing_*_flap_l, both left flaps, in level0, level1 and level2.glb. On variant a the local vertical extent is -0.079..0.106 on the left and -0.028..0.173 on the right. The left flaps look flat and dark in front.png and clay-front.png.",
+   "fix": "In wings_front (own_forms/e2026.py, about line 517) `g.R[:,0]*=s` reverses the span order on the left. Foil.frame then flips its tangent and normal, which inverts pitch and camber. After mirroring with s<0, also reverse the rows: `g.R=g.R[::-1].copy()`. Then check that the gurney, end caps and separators sit on the blade, re-measure the left slot, assert that the left and right extents mirror within 1 mm in all variants and LODs, and export again. The lower stay in the rear wing (w.R[:,0]*=s) uses the same pattern and should be corrected too."
+  },
+  {
+   "era": "e2026",
+   "severity": "high",
+   "where": "cover a, b and c: shoulders between y 0.4 and 1.1, seen from the side and rear quarter. Overall half-width at y 0.60 is 0.204/0.201/0.238 m, and at y 0.85 it is 0.243/0.248/0.270 m.",
+   "fix": "Separate the silhouettes by at least 40 mm in three or more stations, as section 6 of the sheet asks. For a, use the minimum column (0.200 at y 0.60, 0.215 at 0.85), a knife spine and a low crest. For b, carry the wide airbox back as a full round spine before it drops. For c, use 0.285 at y 0.60 and 0.290 at 0.85, with a visible flat shoulder shelf and a sharp step to the pod. Vary the crest height too, not only the fin."
+  },
+  {
+   "era": "e2026",
+   "severity": "high",
+   "where": "rearWing a, b and c: endplates from z 0.35 to 0.90. They swell outwards at mid-height and curl inwards below, so from behind they look like the rolled 2022 wing.",
+   "fix": "Hold the plate nearly vertical at x 0.555 from z 0.88 down to about 0.70, with a 40-60 mm radius only at the top corner. Then draw it in with one even taper to x 0.36 at z 0.25-0.43. In loft_plate, straighten the outer and trailing edge between the rows at z 0.735 and 0.515 and reduce the fore-aft swelling of the trailing edge."
+  },
+  {
+   "era": "e2026",
+   "severity": "medium",
+   "where": "sidepods a and b: lower flank from y 1.6 back to y 0.7. The undercut under the inlet closes into a round belly and the floor channel disappears.",
+   "fix": "Keep the foot well inside the shoulder along the pod, using the sheet's foot widths. For a: 495 at y 1600, 480 at 1300, 425 at 1000. For b: 565, 565, 515. Raise the point of maximum width and make the lower flank concave (radius at least 100 mm) so the channel reaches the waist, as on the full-length undercuts seen in 2026 photographs."
+  },
+  {
+   "era": "e2026",
+   "severity": "medium",
+   "where": "rearWing a, b and c: elements seen from the front and hero views. Schools a and c share the same two-flap node dimensions, and b looks the same apart from its two pylons.",
+   "fix": "Make the mainplane shapes readable: a with a full 40 mm spoon, b straight with the fixed 45 mm corner extension clearly stepped, c with the 25 mm W. Give c a different flap split and a larger actuator."
+  },
+  {
+   "era": "e2026",
+   "severity": "medium",
+   "where": "bargeboards b: upper sail at y 2.4-2.7, top z about 0.45. It is a short cropped trapezium with a flat round-ended winglet floating on top.",
+   "fix": "Build a tall triangular blade about 330 long and 190 high. It should be full height at the front post and slope back in one straight line to the lower slats, as on the real triangular-board school. Remove the disc, or turn it into a thin lip joined along the whole upper edge."
+  },
+  {
+   "era": "e2026",
+   "severity": "medium",
+   "where": "bargeboards a: the three slats form one continuous smooth skin, separated only by thin lines (step of 14 mm).",
+   "fix": "Stagger the slats in plan by 30-40 mm and give each one its own camber, thickness and rounded leading edge. Open the slots to a real 12 mm with visible overlap, and add a vertical leading post with a foot on the floor."
+  },
+  {
+   "era": "e2026",
+   "severity": "medium",
+   "where": "frontWing a, b and c: foot outside the endplate, x 0.68-0.90. It reads as a box with a small pyramid in front, and the fins make square hoops.",
+   "fix": "Replace the pyramid with a smooth arched tunnel that rises from the front edge and flows into the outer foot at z 0.075-0.17. Blend the foot into the plate with a 25-40 mm radius and give the fins a curved, tapering plan. The plate's front edge should be a generous arc."
+  },
+  {
+   "era": "e2026",
+   "severity": "medium",
+   "where": "floor a, b and c: outer edge and corner ahead of the rear tyre, y 0.33-1.6. The differences vanish in hero, back and side views.",
+   "fix": "Enlarge what defines each school. For b, a fan of four corner blades from 5 to 25 degrees and a clear side opening. For c, the 90 mm vertical fin and an extended edge with a visible cut-out. For a, keep it clean with two 220 mm blades. Change the plan outline of the edge, not only small pieces laid on it."
+  },
+  {
+   "era": "e2026",
+   "severity": "medium",
+   "where": "diffuser a, b and c: black void between the diffuser roof and the crash structure, seen from low behind at y -0.1 to 0.1. It is most visible with b.",
+   "fix": "Close it with the gearbox underside and a carbon fairing from the diffuser roof to the crash structure, and check it with the --faces view. On b and c, frame the mousehole (120 x 60 and 80 x 50) with a rounded lip so it is legible."
+  },
+  {
+   "era": "e2026",
+   "severity": "medium",
+   "where": "LOD budgets with the heaviest set: 221k / 75k / 22k triangles against 220k / 60k / 15k (modeller's count). level0.glb is 12.0 MB raw.",
+   "fix": "Lower the spans and chords of the elements, separators and louvres in LOD1 and LOD2, and simplify the pod interiors. The shared wheels, tyres and halo need the lead to lighten them. Run the final KTX2/meshopt pack on the corrected export before accepting the 8 MB limit."
+  },
+  {
+   "era": "e2026",
+   "severity": "low",
+   "where": "rearWing c: five saw teeth on the trailing edge of the plate, z 0.56-0.80. They look like broken plastic from behind.",
+   "fix": "Use smaller, regular teeth of 12-15 mm that follow the plate's surface, with the same thickness and rounded tips. Alternatively, use two or three clean notches."
+  },
+  {
+   "era": "e2026",
+   "severity": "low",
+   "where": "cover c: louvre row on the shoulder, eight short isolated nicks between y 0.8 and 1.35.",
+   "fix": "Make one recessed panel from x 0.13 to 0.30 with eight inclined slats across its full width and raised lips. It should be visibly larger than the pod louvres."
+  },
+  {
+   "era": "e2026",
+   "severity": "low",
+   "where": "bargeboards c: comb of eight triangular teeth stuck on the lower face of the wall.",
+   "fix": "Turn them into thin vertical blades that rise from the 600 x 60 foot at z 0.06-0.10, with even spacing and swept leading edges, joined to the floor edge."
+  },
+  {
+   "era": "e2026",
+   "severity": "low",
+   "where": "wheels, all four: small rim centre with deep dark spokes inside a wide plain ring.",
+   "fix": "Use a nearly closed 18-inch disc, 496 mm outside diameter, with a shallow dish and small central openings. This is a shared part, so report it to the lead."
+  }
+ ]
+}

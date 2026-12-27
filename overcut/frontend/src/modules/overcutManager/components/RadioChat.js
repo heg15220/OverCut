@@ -5,10 +5,13 @@ import { BOOST, COMPOUND, DEFENCE, ERS, MIX, MODE, RISK, cardWord, t } from "./t
 import { IconClose, IconRadio } from "./icons";
 import { helmetFor } from "../three/assets/helmetPick";
 import HelmetProfile from "./replay/HelmetProfile";
+import { useManager } from "./context";
+import { ownTeamOf } from "../three/ownCar/ownTeams";
 import "./styles/radioChat.css";
 
 export function useRadioDetails(source) {
   const [calendar, setCalendar] = useState(null);
+  const teams = useManager()?.career?.world?.teams;
   const { year } = source.current;
   useEffect(() => {
     let active = true;
@@ -21,8 +24,9 @@ export function useRadioDetails(source) {
     const { cars, race } = source.current;
     return { year, round: race?.round, grandPrixId: race?.grandPrixId, calendar: calendar?.year === year ? calendar.ids : null,
       names: Object.fromEntries(cars.map((car) => [car.id, car.name])),
-      drivers: Object.fromEntries(cars.map((car) => [car.id, car])) };
-  }, [source, calendar, year]);
+      // RF-CAR-06: a driver of the player's own team may wear its helmet, which needs the brand.
+      drivers: Object.fromEntries(cars.map((car) => { const own = ownTeamOf(teams, car.teamId); return [car.id, own ? { ...car, brand: own.brand, teamShort: own.short } : car]; })) };
+  }, [source, calendar, year, teams]);
 }
 
 const Engineer = () => (
@@ -40,11 +44,11 @@ const Engineer = () => (
 function Helmet({ id, details }) {
   const { year, round, grandPrixId, calendar } = details;
   const driver = details.drivers[id];
-  const { driverId = id, teamId, color, color2 } = driver || {};
+  const { driverId = id, teamId, color, color2, brand, teamShort } = driver || {};
   const [image, setImage] = useState(null);
   useEffect(() => {
     if (!year || typeof WebGL2RenderingContext === "undefined") return undefined;
-    const pick = helmetFor({ driverId, year, round, grandPrixId, calendar, team: { id: teamId, color, color2 } });
+    const pick = helmetFor({ driverId, year, round, grandPrixId, calendar, team: { id: teamId, color, color2, brand, short: teamShort } });
     if (!pick.asset?.lods?.length) return undefined;
     let live = true;
     import("../three/assets/radioPortrait")
@@ -52,7 +56,7 @@ function Helmet({ id, details }) {
       .then((src) => { if (live && src) setImage(src); })
       .catch(() => {}); // The painted profile remains if WebGL or the asset is unavailable.
     return () => { live = false; };
-  }, [driverId, teamId, color, color2, year, round, grandPrixId, calendar]);
+  }, [driverId, teamId, color, color2, brand, teamShort, year, round, grandPrixId, calendar]);
   return image ? <img src={image} alt="" data-helmet-glb={driverId} />
     : <HelmetProfile {...{ id, driver, year, round, grandPrixId, calendar }} />;
 }

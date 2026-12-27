@@ -12,12 +12,11 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SetupModeChoice from "./SetupModeChoice";
-import { NATIONALITIES } from "../../overcutTrayectoria/components/atoms";
 import { eraFeaturesFor, pointsTableFor } from "../../overcutTrayectoria/engine/eras";
 import { driversOf, teamsByPace } from "../engine/world";
 import { AREAS, carRatingOf, fieldBestOf } from "../engine/car";
-import { driverSalary, moneyScale } from "../engine/economy";
-import { BACKERS, CUSTOM_COLORS, HEADQUARTERS, enginesFor, shortCode } from "../engine/identity";
+import { enginesFor } from "../engine/identity";
+import { foundingSalary, buildCustomTeam, nameTaken } from "../engine/ownTeam";
 import { DEFAULT_MODE, MODES, seasonWorld, startableYears } from "../engine/career";
 import { ensureSeasonPack, hasSeasonPack, seasonPackYears } from "../engine/packs/seasonPacks";
 import { importCareer, importFile } from "../engine/save";
@@ -25,10 +24,13 @@ import { Bar, Flag, Livery, Rating, Sheet, Tabs, TeamBadge, readableOn, seatedDr
 import { IconCheck, IconFlag, IconPlay, IconTyre, IconSave, IconCalendar } from "./icons";
 import { IconArrowLeft, IconArrowRight, IconBranch, IconLock, IconPlus, IconShuffle, IconTrash, IconUpload, IconWrench,
   IconFlagWave, IconGauge, IconTrophy, IconHelmet, IconBolt, IconFuel, IconSafetyCar, IconTimer, IconRearWing, IconWallet, IconBook, IconGearbox } from "./icons";
-import { AREA, BACKER, GAME_MODE, TIER, locale, money, ordinal, raceName, shortDate, t } from "./texts";
+import { AREA, BACKER, GAME_MODE, SETUP_MODE, locale, money, ordinal, raceName, shortDate, t } from "./texts";
 import "./styles/setup.css";
 import "./styles/wizard.css";
 import { ContractPaper, Pen } from "./Contract";
+import Studio, { STUDIO_SECTIONS } from "./ownTeam/Studio";
+import { clearDraft, loadDraft, newDesign, saveDraft, shortOf } from "./ownTeam/design";
+import { SECTION } from "./ownTeam/texts";
 
 const Atlas = React.lazy(() => import("./atlas/Atlas"));
 const CustomSetup = React.lazy(() => import("./custom/CustomSetup"));
@@ -94,7 +96,14 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
   const [importText, setImportText] = useState("");
   const [importError, setImportError] = useState(null);
   const fileRef = useRef(null);
-  const [custom, setCustom] = useState({ name: "", short: "", color: CUSTOM_COLORS[0], color2: CUSTOM_COLORS[1], country: locale === "es" ? "es" : "gb", hq: "oxon", engineId: null, backer: "corporate", driverIds: [] });
+  // RF-CAR-06: the own team starts from the draft of the last visit, or from a complete design to edit.
+  const [custom, setCustom] = useState(() => loadDraft() || newDesign());
+  const [studio, setStudio] = useState(STUDIO_SECTIONS.create[0]);
+  useEffect(() => {
+    if (mode !== "wizard" || kind !== "custom") return undefined;
+    const timer = setTimeout(() => saveDraft(custom), 400);
+    return () => clearTimeout(timer);
+  }, [mode, kind, custom]);
 
   // RF-CAR-02: a season with a pack is built from it, so the wizard waits for the pack instead of showing
   // the bootstrap world first. A pack that fails to load falls back to the bootstrap world when it has that season.
@@ -137,7 +146,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
   const canNext = (() => {
     if (step === 0) return Boolean(world);
     if (step === 1) return !!seed.trim();
-    if (step === 2) return kind === "real" ? Boolean(teamId && world?.teams[teamId]) : customName.length >= 3;
+    if (step === 2) return kind === "real" ? Boolean(teamId && world?.teams[teamId]) : customName.length >= 3 && Boolean(world) && !nameTaken(world, customName);
     if (step === 3 && kind === "custom") return custom.driverIds.length === 2;
     return name.trim().length >= 2;
   })();
@@ -145,7 +154,10 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
   const begin = () => {
     const common = { year, managerName: name.trim(), seed, mode: gameMode, setupMode };
     if (kind === "real") onStart({ ...common, teamId });
-    else onStart({ ...common, custom: { ...custom, name: customName, short: custom.short || shortCode(customName), engineId } });
+    else {
+      saveDraft(custom); // the design stays for the next career, and is not lost if this one cannot start
+      onStart({ ...common, custom: { ...custom, name: customName, short: shortOf(custom), engineId } });
+    }
   };
 
   const runImport = async (source) => {
@@ -200,7 +212,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
 
             {summary && (
               <div className="mn-su-resume" style={{ "--stripe": readableOn(summary.color) }}>
-                <TeamBadge team={{ name: summary.teamName, short: summary.short, color: summary.color, color2: summary.color2, custom: summary.custom }} size={48} />
+                <TeamBadge team={{ name: summary.teamName, short: summary.short, color: summary.color, color2: summary.color2, custom: summary.custom, brand: summary.brand }} size={48} />
                 <div className="mn-su-resume__text">
                   <small>{summary.championship || t("Partida guardada", "Saved career")}</small>
                   <strong>{summary.teamName}</strong>
@@ -294,13 +306,23 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
     );
   }
 
+  // In the studio, Back and Next walk its sections first: one decision at a time.
+  const inStudio = step === 2 && kind === "custom";
+  const parts = STUDIO_SECTIONS.create;
+  const part = parts.indexOf(studio);
+  const nextPart = inStudio ? parts[part + 1] : null;
+  const back = () => {
+    if (step === 0) setMode("home");
+    else if (inStudio && part > 0) setStudio(parts[part - 1]);
+    else setStep(step - 1);
+  };
   const chosenTeam = kind === "real" ? (teamId && world?.teams[teamId]?.name) : customName;
-  const trail = [year, GAME_MODE[gameMode].name(), step > 0 && (setupMode === "fixed" ? "Fixed" : "Open"), chosenTeam].filter(Boolean).join(" · ");
+  const trail = [year, GAME_MODE[gameMode].name(), step > 0 && t(`Reglajes ${SETUP_MODE[setupMode]().toLowerCase()}`, `${SETUP_MODE[setupMode]()} setups`), chosenTeam].filter(Boolean).join(" · ");
 
   return (
-    <div className="mn-su mn-su-wizard">
+    <div className={`mn-su mn-su-wizard${inStudio ? " mn-su-wizard--studio" : ""}`}>
       <header className="mn-su-wizard__head">
-        <button type="button" className="mn-icon-btn" onClick={() => (step === 0 ? setMode("home") : setStep(step - 1))} aria-label={t("Atrás", "Back")}>
+        <button type="button" className="mn-icon-btn" onClick={back} aria-label={t("Atrás", "Back")}>
           <IconArrowLeft size={18} />
         </button>
         <Steps steps={steps} current={step} />
@@ -325,7 +347,10 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
           }}><IconShuffle size={17} />{t("Generar otra semilla", "Generate another seed")}</button>
         </div>}
         {step === 2 && kind === "real" && world && <TeamStep world={world} ranked={ranked} teamId={teamId} onTeam={setTeamId} year={year} />}
-        {step === 2 && kind === "custom" && world && <BuilderStep custom={custom} setCustom={setCustom} engines={engines} engineId={engineId} year={year} ranked={ranked} />}
+        {step === 2 && kind === "custom" && world && (
+          <Studio value={custom} onChange={setCustom} engines={engines} engineId={engineId} year={year} world={world} section={studio} onSection={setStudio}
+            onReset={() => { clearDraft(); setCustom(newDesign()); setStudio(STUDIO_SECTIONS.create[0]); }} />
+        )}
         {step === 3 && kind === "custom" && world && <DriversStep world={world} custom={custom} setCustom={setCustom} year={year} />}
         {step === last && world && (
           <section className="mn-su-step mn-su-you">
@@ -337,7 +362,12 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
       <footer className="mn-su-wizard__foot">
         <span className="mn-su-trail"><IconFlagWave size={16}/> {trail}</span>
         {step < last && <span className="oc-trail-phone"><b>{year}</b>{chosenTeam || GAME_MODE[gameMode].name()}</span>}
-        {step < last ? (
+        {nextPart ? (
+          <span className="mt-walk">
+            <button type="button" className="mn-btn mn-btn--ghost" disabled={!canNext} onClick={() => setStep(step + 1)}>{t("Ir a los pilotos", "Go to the drivers")}</button>
+            <button type="button" className="mn-btn mn-btn--primary mn-btn--xl" onClick={() => setStudio(nextPart)}>{SECTION[nextPart].name()}<IconArrowRight size={16} /></button>
+          </span>
+        ) : step < last ? (
           <button type="button" className="mn-btn mn-btn--primary mn-btn--xl" disabled={!canNext} onClick={() => setStep(step + 1)}>
             {t("Siguiente", "Next")}
             <IconArrowRight size={16} />
@@ -685,137 +715,14 @@ function TeamPreview({ world, team, rank, total, year, selected }) {
   );
 }
 
-const Swatches = ({ value, field, label, other, set }) => (
-  <div className="mn-su-swatches" role="radiogroup" aria-label={label}>
-    {CUSTOM_COLORS.map((color) => (
-      <button type="button" key={`${field}-${color}`} role="radio" aria-checked={value === color} className={value === color ? "is-active" : ""} style={{ "--swatch": color }} onClick={() => set({ [field]: color })} aria-label={color} />
-    ))}
-    <input type="color" value={value} onChange={(event) => set({ [field]: event.target.value })} aria-label={other} />
-  </div>
-);
-
-function BuilderStep({ custom, setCustom, engines, engineId, year, ranked }) {
-  const set = (patch) => setCustom((current) => ({ ...current, ...patch }));
-  const preview = { name: custom.name || "OverCut Racing", short: custom.short || shortCode(custom.name || "OverCut Racing"), color: custom.color, color2: custom.color2, custom: true };
-  const randomise = () => {
-    const pickColour = () => CUSTOM_COLORS[Math.floor(Math.random() * CUSTOM_COLORS.length)];
-    const a = pickColour();
-    let b = pickColour();
-    while (b === a) b = pickColour();
-    set({ color: a, color2: b });
-  };
-  const slowest = ranked.length ? carRatingOf(ranked[ranked.length - 1].car) : 60;
-  return (
-    <section className="mn-su-step mn-su-builder">
-      <header className="mn-su-step__head">
-        <h2>{t("Crea tu equipo", "Build your team")}</h2>
-        <p>{t(`Se inscribe en ${year} junto a los equipos que corrieron aquel año.`, `It enters ${year} next to the teams that raced that year.`)}</p>
-      </header>
-      <div className="mn-su-builder__layout">
-        <div className="mn-su-builder__form">
-          <div className="mn-su-row">
-            <label className="mn-su-field">
-              <span>{t("Nombre del equipo", "Team name")}</span>
-              <input className="mn-su-input" value={custom.name} maxLength={28} onChange={(event) => set({ name: event.target.value })} placeholder="OverCut Racing" />
-            </label>
-            <label className="mn-su-field mn-su-field--short">
-              <span>{t("Siglas", "Short code")}</span>
-              <input className="mn-su-input" value={custom.short} maxLength={3} onChange={(event) => set({ short: event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "") })} placeholder={shortCode(custom.name || "OverCut Racing")} />
-            </label>
-          </div>
-          <fieldset className="mn-su-field">
-            <legend>{t("Colores", "Colours")}</legend>
-            <Swatches value={custom.color} field="color" label={t("Color principal", "Main colour")} other={t("Otro color principal", "Other main colour")} set={set} />
-            <div className="mn-su-swatches-row">
-              <Swatches value={custom.color2} field="color2" label={t("Color secundario", "Second colour")} other={t("Otro color secundario", "Other second colour")} set={set} />
-              <button type="button" className="mn-btn mn-btn--ghost mn-btn--sm" onClick={randomise}>
-                <IconShuffle size={16} />
-                {t("Al azar", "Random")}
-              </button>
-            </div>
-          </fieldset>
-          <div className="mn-su-row">
-            <label className="mn-su-field">
-              <span>{t("Nacionalidad", "Nationality")}</span>
-              <select className="mn-su-input" value={custom.country} onChange={(event) => set({ country: event.target.value })}>
-                {NATIONALITIES.map((nation) => (
-                  <option key={nation.code} value={nation.code}>
-                    {nation[locale] || nation.en}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="mn-su-field">
-              <span>{t("Sede", "Headquarters")}</span>
-              <select className="mn-su-input" value={custom.hq} onChange={(event) => set({ hq: event.target.value })}>
-                {HEADQUARTERS.map((hq) => (
-                  <option key={hq.id} value={hq.id}>
-                    {hq[locale] || hq.en}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <fieldset className="mn-su-field">
-            <legend>{t("Financiación", "Funding")}</legend>
-            <div className="mn-su-options mn-su-options--3">
-              {Object.values(BACKERS).map((backer) => (
-                <button type="button" key={backer.id} className={`mn-su-option${custom.backer === backer.id ? " is-active" : ""}`} onClick={() => set({ backer: backer.id })} aria-pressed={custom.backer === backer.id}>
-                  <strong>{BACKER[backer.id].name()}</strong>
-                  <span>{BACKER[backer.id].copy()}</span>
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="mn-su-field">
-            <legend>{t(`Motor (${year})`, `Engine (${year})`)}</legend>
-            <div className="mn-su-options mn-su-options--2">
-              {engines.map((entry) => (
-                <button type="button" key={entry.id} className={`mn-su-option mn-su-engine${engineId === entry.id ? " is-active" : ""}`} onClick={() => set({ engineId: entry.id })} aria-pressed={engineId === entry.id}>
-                  <Flag code={entry.country} width={16} />
-                  <strong>{entry.name}</strong>
-                  <span className={`mn-su-tier is-${entry.tier}`}>{TIER[entry.tier]()}</span>
-                  <em>
-                    {money(entry.price * moneyScale(year))}/{t("año", "yr")}
-                  </em>
-                </button>
-              ))}
-            </div>
-            <p className="mn-su-hint">{t("El nivel de cada motor por época es una aproximación al historial, no una medición.", "Each engine's level by era is an approximation from the record books, not a measurement.")}</p>
-          </fieldset>
-        </div>
-        <aside className="mn-su-preview mn-su-builder__preview" style={{ "--stripe": readableOn(custom.color) }}>
-          <header className="mn-su-preview__head">
-            <TeamBadge team={preview} size={48} />
-            <div>
-              <h3>{preview.name}</h3>
-              <span>
-                <Flag code={custom.country} width={16} />
-                {preview.short} · {t("Equipo nuevo", "New team")}
-              </span>
-            </div>
-          </header>
-          <div className="mn-su-stage">
-            <Livery color={custom.color} color2={custom.color2} width={420} height={210} year={year} name={custom.name} />
-          </div>
-          <p className="mn-su-hint">
-            {custom.backer === "garagiste"
-              ? t(`Tu primer coche será el más lento de la parrilla (el último real va a ${slowest.toFixed(0)}).`, `Your first car will be the slowest on the grid (the real last is at ${slowest.toFixed(0)}).`)
-              : t("Un equipo nuevo empieza por detrás de los grandes. El resto depende de ti.", "A new team starts behind the big names. The rest is up to you.")}
-          </p>
-        </aside>
-      </div>
-    </section>
-  );
-}
-
 function DriversStep({ world, custom, setCustom, year }) {
   const [filter, setFilter] = useState("market");
   const pool = Object.values(world.drivers)
     .filter((driver) => (filter === "market" ? driver.status === "free" || driver.status === "junior" || driver.status === "reserve" : driver.status === "grid"))
     .filter((driver) => driver.age >= 17)
     .sort((a, b) => b.rating - a.rating);
-  const prestige = BACKERS[custom.backer]?.prestige ?? 0.4;
+  // What the founder's name saves on wages is already in the figure (RF-CAR-06).
+  const team = useMemo(() => buildCustomTeam({ world, custom, year }), [world, custom, year]);
   const toggle = (id) =>
     setCustom((current) => {
       const has = current.driverIds.includes(id);
@@ -846,7 +753,7 @@ function DriversStep({ world, custom, setCustom, year }) {
       <ul className="mn-su-list">
         {pool.map((driver) => {
           const isPicked = custom.driverIds.includes(driver.id);
-          const team = driver.teamId ? world.teams[driver.teamId] : null;
+          const from = driver.teamId ? world.teams[driver.teamId] : null;
           return (
             <li key={driver.id}>
               <button type="button" className={`mn-su-driver${isPicked ? " is-active" : ""}`} onClick={() => toggle(driver.id)} aria-pressed={isPicked}>
@@ -855,12 +762,12 @@ function DriversStep({ world, custom, setCustom, year }) {
                 <span className="mn-su-driver__name">
                   <strong>{driver.name}</strong>
                   <small>
-                    {driver.status === "junior" ? t("Promesa", "Prospect") : driver.status === "reserve" ? t("Reserva", "Reserve") : team ? team.name : t("Libre", "Free agent")} · {driver.age} {t("años", "yrs")}
+                    {driver.status === "junior" ? t("Promesa", "Prospect") : driver.status === "reserve" ? t("Reserva", "Reserve") : from ? from.name : t("Libre", "Free agent")} · {driver.age} {t("años", "yrs")}
                   </small>
                 </span>
                 <span className="mn-su-driver__money">
-                  {money(driverSalary(driver.rating, prestige, year))}
-                  {team && <small>+{money(driver.contract.salary * 0.8)}</small>}
+                  {money(foundingSalary(team, driver, year))}
+                  {from && <small>+{money(driver.contract.salary * 0.8)}</small>}
                 </span>
                 <i className="mn-su-choice__mark" aria-hidden="true">
                   {isPicked && <IconCheck size={12} />}
@@ -875,13 +782,13 @@ function DriversStep({ world, custom, setCustom, year }) {
 }
 
 function ContractCard({ world, kind, teamId, custom, customName, year, name, setName, engines, engineId, gameMode, setupMode }) {
-  const team = kind === "real" ? world.teams[teamId] : { name: customName, short: custom.short || shortCode(customName), color: custom.color, color2: custom.color2, custom: true };
+  const team = kind === "real" ? world.teams[teamId] : { name: customName, short: shortOf(custom), color: custom.color, color2: custom.color2, country: custom.country, brand: custom.brand, custom: true };
   if (!team) return null;
   const engine = engines.find((entry) => entry.id === engineId);
   const rows = [
     [t("Temporada", "Season"), year],
     [t("Modo", "Mode"), GAME_MODE[gameMode].name()],
-    [t("Reglajes", "Setups"), setupMode === "fixed" ? "Fixed" : "Open"],
+    [t("Reglajes", "Setups"), SETUP_MODE[setupMode]()],
     kind === "custom" && engine && [t("Motor", "Engine"), engine.name],
     kind === "custom" && [t("Financiación", "Funding"), BACKER[custom.backer].name()],
     [t("Pilotos", "Drivers"), (kind === "custom" ? custom.driverIds.map((id) => world.drivers[id]) : driversOf(world, team.id)).filter(Boolean).map((driver) => driver.name).join(" · ")],
@@ -901,7 +808,7 @@ function ContractCard({ world, kind, teamId, custom, customName, year, name, set
           <small>{t("Aparecerá en la firma, en la prensa y en el palmarés.", "Shown on the signature line, in the press and in the record books.")}</small>
         </label>
         <div className="mn-su-stage mn-su-contract__car">
-          <Livery color={team.color} color2={team.color2} width={480} height={240} year={year} name={team.name} teamRef={team.custom ? null : team.id} drivers={seatedDrivers(world, team)} />
+          <Livery color={team.color} color2={team.color2} width={480} height={240} year={year} name={team.name} teamRef={team.custom ? null : team.id} brand={team.brand || null} drivers={seatedDrivers(world, team)} />
         </div>
       </div>
     </div>

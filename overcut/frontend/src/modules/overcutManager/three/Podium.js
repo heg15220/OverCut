@@ -14,6 +14,9 @@ import { buildCar } from "./carModel";
 import { createRenderer, studioEnvironmentFor } from "./studio";
 import { carAssetFor } from "./assets/manifest";
 import { createAssetCar } from "./assets/assetCar";
+import { createOwnCar } from "./ownCar/ownCar";
+import { ownNumberOf, ownTeamLike } from "./ownCar/ownTeams";
+import { useManager } from "../components/context";
 
 const STEP = [
   { place: 1, x: 0, height: 0.9, colour: "#d4af37" },
@@ -40,6 +43,7 @@ const numberTexture = (place, colour) => {
 };
 
 export default function Podium({ year = 2024, cars = [], height = 260, label }) {
+  const teams = useManager()?.career?.world?.teams;
   const mount = useRef(null);
   useEffect(() => {
     const host = mount.current;
@@ -68,6 +72,7 @@ export default function Podium({ year = 2024, cars = [], height = 260, label }) 
     scene.add(floor);
 
     const disposables = [floor.geometry, floor.material];
+    let ownSeat = 0;
     STEP.forEach((step, index) => {
       const entry = cars[index];
       const block = new THREE.Mesh(new THREE.BoxGeometry(5.2, step.height, 3.2), [
@@ -84,9 +89,14 @@ export default function Podium({ year = 2024, cars = [], height = 260, label }) 
       scene.add(block);
       disposables.push(block.geometry, block.material[4].map, ...block.material);
       if (!entry) return;
-      const procedural = buildCar({ year, color: entry.color, color2: entry.color2, name: entry.name, compound: year >= 2007 ? "soft" : null });
+      // RF-CAR-06: the player's own car in its livery; both share their sheets, at the race's size.
+      const own = entry.brand ? { brand: entry.brand, name: entry.name, short: entry.short || "" } : ownTeamLike(teams, entry);
+      const procedural = own ? null : buildCar({ year, color: entry.color, color2: entry.color2, name: entry.name, compound: year >= 2007 ? "soft" : null });
       const asset = entry.teamRef ? carAssetFor(year, entry.teamRef) : null;
-      const car = asset ? createAssetCar({ asset, placeholder: procedural, renderer, year, closeUp: true, hero: false }) : procedural;
+      const car = own
+        ? createOwnCar({ ...own, year, number: entry.number ?? ownNumberOf(own.team, ownSeat++), compound: year >= 2007 ? "soft" : null, renderer, closeUp: true, hero: false, sheets: "race" })
+        : asset ? createAssetCar({ asset, placeholder: procedural, renderer, year, closeUp: true, hero: false }) : procedural;
+      if (car.userData.own) disposables.push(car.userData.own);
       car.position.set(step.x, step.height, 0);
       car.rotation.y = -Math.PI / 2 + (index === 0 ? 0 : index === 1 ? 0.25 : -0.25);
       car.scale.setScalar(0.92);

@@ -10,11 +10,12 @@ import { render, screen } from "@testing-library/react";
 import DATA from "../../data/safety-car.json";
 import schema from "../../engine/packs/schema/safety-car.schema.json";
 import broadcast from "../../data/balance/broadcast.json";
-import { paintLights, poseLevel, safetyCarAsset, safetyCarLevel, safetyCarUrl, wheelTurnOf, createSafetyCarAsset } from "./safetyCarAsset";
+import { paintLights, poseLevel, safetyCarAsset, safetyCarLevel, safetyCarUrl, wheelTurnOf, createSafetyCarAsset, primeSafetyCar } from "./safetyCarAsset";
 import { easeAttitude, scAttitudeOf } from "../safetyCarView";
 import { circuitFor } from "../../engine/venue";
 import dynamics from "../../data/balance/safety-car-dynamics.json";
 import { SafetyCarCredit } from "../Showroom";
+import { buildSafetyCar } from "../safetyCarModel";
 
 jest.mock("./loader", () => ({ loadGltfUrl: jest.fn(), __pending: [] }));
 
@@ -127,6 +128,35 @@ describe("the safety car's GLB in the view", () => {
     loader.__pending.forEach((p) => p.reject(new Error("offline")));
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(lonely.visible).toBe(true);
+  });
+});
+
+describe("the car of public builds and the opening shot (RF-3D-02, SRS §7.3)", () => {
+  test("asks for the lightest level ahead of the grid, and for nothing where the model may not be shown", () => {
+    holdLoads();
+    primeSafetyCar(null, null);
+    expect(loader.__pending).toHaveLength(0);
+    primeSafetyCar(null, DATA);
+    expect(loader.__pending.map((p) => p.url)).toEqual([safetyCarUrl(DATA.lods[DATA.lods.length - 1].file)]);
+    loader.__pending[0].reject(new Error("offline"));
+  });
+  test("the car in code stands on the ground, the size of a real one, and answers to the same three calls", () => {
+    const car = buildSafetyCar();
+    const size = new THREE.Box3().setFromObject(car, true);
+    expect(size.min.y).toBeGreaterThan(-0.01);
+    expect(size.min.y).toBeLessThan(0.02);
+    const [length, height, width] = [size.max.x - size.min.x, size.max.y - size.min.y, size.max.z - size.min.z];
+    expect(length).toBeGreaterThan(4.3);
+    expect(length).toBeLessThan(4.9);
+    expect(width).toBeLessThan(2.2);
+    expect(height).toBeLessThan(1.5);
+    car.userData.setLights([1, 0]);
+    const lights = [];
+    car.traverse((node) => node.material?.emissive?.getHexString() === new THREE.Color(broadcast.scView.model.lightOn).getHexString() && lights.push(node.material.emissiveIntensity));
+    expect(lights.sort()).toEqual([0, broadcast.scView.model.emissiveOn]);
+    car.userData.roll(2);
+    car.userData.setAttitude({ pitch: 0.05, roll: 0, steer: 0.1 });
+    expect(car.children[0].rotation.z).toBeCloseTo(0.05, 9);
   });
 });
 

@@ -16,11 +16,13 @@
 import { config } from "../../../config/constants";
 import { DEFAULT_MODE, MANAGER_GAME, MANAGER_VERSION, MODES } from "./career";
 import { ensureDevelopment } from "./development";
+import { closeUnavailable } from "./availability";
 import { ensureFinance } from "./finance";
 import { ensureHq } from "./hq";
 import { rescaleSkills } from "./drivers/skills";
 import { ensureForm } from "./drivers/form";
 import { initPaddock } from "./paddock";
+import { migrateOwnTeam } from "./ownTeam";
 
 const LOCAL_KEY = "overcutManagerSave.v1";
 const CLOUD_KEY = "overcutManagerCloudCode";
@@ -76,6 +78,8 @@ export const MIGRATIONS = {
     Object.values(career.world?.drivers || {}).forEach((driver) => rescaleSkills(driver));
     return career;
   },
+  // v8 -> v9 (RF-CAR-06, RNF-06): the own team's brand, from its two colours, and its record, from the career's own history.
+  8: migrateOwnTeam,
 };
 
 export const migrateCareer = (career) => {
@@ -94,6 +98,7 @@ export const validateCareer = (career) => {
   if (!career.world?.teams || !career.season || !career.teamId) throw new Error("invalid_save");
   career.flags = career.flags || { stops: [] };
   migrateCareer(career);
+  closeUnavailable(career); // RF-HIS-00: a save from before that rule
   if (career.setupMode !== "fixed") career.setupMode = "open";
   return career;
 };
@@ -115,6 +120,8 @@ export const summarize = (career) => {
     color2: team?.color2,
     short: team?.short,
     custom: Boolean(team?.custom),
+    // RF-CAR-06: the badge of a team you built, on the menu's card.
+    ...(team?.brand ? { brand: team.brand } : {}),
     ...(career.customSeason ? { championship:career.customSeason.name } : {}),
     year: career.year,
     round: career.round,

@@ -7,12 +7,16 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { CarSide } from "./carShapes";
 import { canRender3D } from "../three/support";
+import { ownNumberOf, ownTeamLike } from "../three/ownCar/ownTeams";
+import { useManager } from "./context";
 
 import { Link } from "react-router-dom";
 import { sourceTictactoeImages } from "../../../helpers/sourceTictactoeImages";
 import { inkOn } from "../engine/identity";
 import { COMPOUND, COMPOUND_LETTER, t } from "./texts";
 import { IconClose } from "./icons";
+import { brandOf } from "../engine/ownTeam/brand";
+import { TeamLogo } from "./ownTeam/logo/TeamLogo";
 
 // The 3D showroom brings three.js with it, so it is fetched only where it is shown.
 const Showroom = React.lazy(() => import("../three/Showroom"));
@@ -31,11 +35,14 @@ const logoFor = (name) => {
 
 /**
  * A team's badge: the real logo when OverCut has one, otherwise the team's
- * colours and its three letters - which is also what a team you built wears.
+ * colours and its three letters. A team you built wears the badge you drew (RF-CAR-06),
+ * without its name and, in a table, without its fine detail; a save from before the
+ * logo editor has no brand and keeps the letters.
  */
 export const TeamBadge = ({ team, size = 32 }) => {
   const logo = useMemo(() => (team?.custom ? null : logoFor(team?.name)), [team?.name, team?.custom]);
   if (!team) return <span className="mn-badge" style={{ width: size, height: size }} />;
+  if (team.custom && team.brand) return <TeamLogo brand={brandOf(team)} short={team.short} layout="symbol" size={size} compact={size < 32} on={SURFACE} style={{ flex: "none", verticalAlign: "middle" }} />;
   if (logo) {
     return (
       <span className="mn-badge mn-badge--logo" style={{ width: size, height: size, "--team": team.color }}>
@@ -69,12 +76,18 @@ export const Flag = ({ code, width = 18, title }) =>
 export const seatedDrivers = (world, team) =>
   team && !team.custom ? (team.drivers || []).map((id) => ({ driverId: id, name: world?.drivers?.[id]?.name || id })) : null;
 
-export const Livery = ({ color = "#f2b705", color2 = "#10294f", width = 120, year = 2024, name = "", height, teamRef = null, drivers = null, formulaId = null }) => {
+/**
+ * `brand` (with `short` and `number`) shows a car being designed (RF-CAR-06). Without it, the player's own team of the
+ * career is recognised by its name and colour, so every screen that shows the team's car shows its real one.
+ */
+export const Livery = ({ color = "#f2b705", color2 = "#10294f", width = 120, year = 2024, name = "", height, teamRef = null, drivers = null, formulaId = null, brand = null, short = "", number = null }) => {
+  const teams = useManager()?.career?.world?.teams;
+  const own = brand ? { brand, short, team: { custom: true, brand } } : ownTeamLike(teams, { teamRef, name, color });
   const side = <CarSide year={year} color={color} color2={color2} width={width} />;
   if (!canRender3D()) return side;
   return (
     <React.Suspense fallback={side}>
-      <Showroom year={year} color={color} color2={color2} name={name} height={height || Math.round(width * 0.62)} label={name} teamRef={teamRef} drivers={drivers} formulaId={formulaId} />
+      <Showroom year={year} color={color} color2={color2} name={name} height={height || Math.round(width * 0.62)} label={name} teamRef={teamRef} drivers={drivers} formulaId={formulaId} brand={own?.brand || null} short={own?.short || ""} number={own ? number ?? ownNumberOf(own.team) : number} />
     </React.Suspense>
   );
 };
@@ -177,19 +190,63 @@ export const Layer = ({ host, children }) => {
   );
 };
 
-/** A modal sheet: a bottom sheet on phones, a centred card elsewhere. */
+const FOCUSABLE = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, iframe, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+/** What Tab visits inside a dialog, in order; one stop for each group of native radios, as the browser does. */
+const tabStops = (node) => [...node.querySelectorAll(FOCUSABLE)].filter((item) => {
+  if (item.tabIndex < 0 || item.closest("[inert]") || item.closest("fieldset[disabled]")) return false;
+  const folded = item.closest("details:not([open])");
+  if (folded && !(item.tagName === "SUMMARY" && item.parentElement === folded)) return false;
+  const style = window.getComputedStyle(item);
+  if (style.display === "none" || style.visibility === "hidden" || item.closest("[hidden]")) return false;
+  if (item.type !== "radio" || !item.name || item.checked) return true;
+  return ![...node.querySelectorAll('input[type="radio"]')].some((other) => other.name === item.name && other.checked);
+});
+/** Open sheets, the last on top: only that one answers the keyboard. */
+const sheets = [];
+
+/**
+ * A modal sheet: a bottom sheet on phones, a centred card elsewhere. While it is open Tab goes round inside it and
+ * Escape closes it; the focus then goes back to whatever opened it (RNF-09).
+ */
 export const Sheet = ({ open, onClose, title, children, wide = false }) => {
   const ref = useRef(null);
   const [anchor, host] = useLayerHost(open);
+  const close = useRef(onClose);
+  close.current = onClose;
+  // Read while rendering: once the sheet is in the page, a field with autoFocus may already have taken the focus.
+  const opener = useRef(null);
+  const wasOpen = useRef(false);
+  if (open && !wasOpen.current) opener.current = document.activeElement;
+  wasOpen.current = open;
   useEffect(() => {
     if (!open || !host) return undefined;
+    const node = ref.current;
+    const from = opener.current;
+    const me = {};
+    sheets.push(me);
     const onKey = (event) => {
-      if (event.key === "Escape") onClose?.();
+      if (sheets[sheets.length - 1] !== me) return;
+      if (event.key === "Escape") { close.current?.(); return; }
+      if (event.key !== "Tab" || !node) return;
+      const stops = tabStops(node);
+      const at = document.activeElement;
+      const [first, last] = [stops[0] || node, stops[stops.length - 1] || node];
+      const outside = !node.contains(at);
+      if (outside || !stops.length || (event.shiftKey ? at === first || at === node : at === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    ref.current?.focus?.();
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose, host]);
+    if (!node?.contains(document.activeElement)) node?.focus?.({ preventScroll: true });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      sheets.splice(sheets.indexOf(me), 1);
+      // Back to the opener, unless the action that closed the sheet has already moved the focus elsewhere.
+      const at = document.activeElement;
+      if (from?.isConnected && from !== document.body && (!at || at === document.body || node?.contains(at))) from.focus({ preventScroll: true });
+    };
+  }, [open, host]);
   if (!open) return null;
   const layer = (
     <div className="mn-sheet-layer" style={layerStyle} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose?.()}>
@@ -277,9 +334,14 @@ export const readableOn = (hex, background = SURFACE, min = 3) => {
 };
 
 /** The team's colour as a thin vertical stripe, the mark of a team in every table. */
-export const TeamStripe = ({ color, height = 16 }) => (
-  <span className="mn-team-stripe" style={{ "--stripe": readableOn(color), height }} aria-hidden="true" />
+/** The team's colour before its name; with `team`, a team you built shows its logo there (RF-CAR-06). */
+export const TeamStripe = ({ color, height = 16, team = null }) => (team?.custom && team.brand
+  ? <span className="mn-team-mark" aria-hidden="true"><TeamBadge team={team} size={Math.max(18, height)} /></span>
+  : <span className="mn-team-stripe" style={{ "--stripe": readableOn(color), height }} aria-hidden="true" />
 );
+
+/** The badge of a team you built next to its cars in the live timing; nothing for a real team. Drawn once per team, not per tick. */
+export const OwnTeamMark = React.memo(({ team, size = 16, className = "" }) => (team?.custom && team.brand ? <span className={className} aria-hidden="true"><TeamBadge team={team} size={size} /></span> : null));
 
 /** The title row of a screen: what it is, a quiet line of context, the screen's actions. */
 export const SectionContext = React.createContext(null);

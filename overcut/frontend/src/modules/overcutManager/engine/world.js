@@ -24,6 +24,7 @@ import { buildSeasonWorld, seasonDriverRating, slug } from "../../overcutTrayect
 import { eraProfileFor } from "../../overcutTrayectoria/engine/eras";
 import { circuitProfile } from "../../overcutTrayectoria/engine/circuits";
 import { deriveAttributes, overallOf } from "../../overcutTrayectoria/engine/attributes";
+import { availableOn, openingOf } from "./availability";
 import { carFromRating, carRatingOf } from "./car";
 import { driverSalary } from "./economy";
 import { shortCode, teamIdentity } from "./identity";
@@ -312,13 +313,15 @@ export const buildManagerWorld = ({ bootstrap, reference: rawReference, year, se
 
 /**
  * Drivers without a race seat: those who raced recently and are still young
- * enough, and the real names who are about to arrive.
+ * enough, and the real names who are about to arrive. RF-HIS-00: only those the
+ * market can still offer when the season opens (availability.js).
  */
 export const addMarketPool = ({ world, bootstrap, reference, year, seed }) => {
   // The bootstrap may omit a pack's Jr. suffix. Never offer the same driver
   // to a scout as a free agent when he is already on the grid.
   const taken = new Set(Object.values(world.drivers).flatMap(d => [d.name, d.name.replace(/ Jr\.?$/, "")]));
-  const profiles = Object.values(bootstrap.driverProfiles || {});
+  const opening = openingOf(year, world.races);
+  const profiles = Object.values(bootstrap.driverProfiles || {}).filter((profile) => availableOn(profile, opening));
 
   const veterans = profiles
     .filter((profile) => profile.firstYear < year && profile.lastYear >= year - 3 && !taken.has(profile.name))

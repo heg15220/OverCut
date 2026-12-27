@@ -30,6 +30,7 @@ import { DEV, isBodyPart } from "../engine/development/parts";
 import { partOfComponent } from "../engine/development/units";
 import { testingBanned } from "../engine/development/aero";
 import { carAssetFor, carChoicesFor } from "../three/assets/manifest";
+import { ownCarAssetFor } from "../three/ownCar/ownCarAsset";
 import { useManager } from "./context";
 import { Badge, Bar, EmptyState, Livery, Meter, PageHeader, Panel, Rating, Segmented, TeamBadge, TeamStripe } from "./atoms";
 import { AREA, AREA_HINT, CONDITION, PACE, PART, SIZE, STAT, UNIT_COMPONENT, money, ordinal, raceName, t } from "./texts";
@@ -122,7 +123,7 @@ function Stage({ team, chassis, rank, count }) {
   const [picked, setPicked] = useState(null);
   const choice = choices.find((entry) => entry.id === picked) || choices[0];
   const formulaId = choice?.id || null;
-  const asset = team.custom ? null : carAssetFor(career.year, team.id, { formulaId });
+  const asset = team.custom ? ownCarAssetFor(career.year) : carAssetFor(career.year, team.id, { formulaId });
   const { powerBias } = biasesOf(team.car);
   const character =
     powerBias > 0.62
@@ -161,7 +162,7 @@ function Stage({ team, chassis, rank, count }) {
       )}
       <SeasonHelmets />
       {!asset && (
-        <p className="mn-carx-stage__note">{t(`Modelo procedural de la era ${career.year}: no hay modelo 3D de este equipo`, `Procedural model of the ${career.year} era: there is no 3D model of this team`)}</p>
+        <p className="mn-carx-stage__note">{team.custom ? t(`Modelo procedural de la era ${career.year}, con tu librea`, `Procedural model of the ${career.year} era, in your livery`) : t(`Modelo procedural de la era ${career.year}: no hay modelo 3D de este equipo`, `Procedural model of the ${career.year} era: there is no 3D model of this team`)}</p>
       )}
     </section>
   );

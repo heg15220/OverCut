@@ -2,7 +2,7 @@
  "$comment": "GENERADO por tools/assets/pit_exit_audit.mjs --mesh … --fixture (PISTA-FLUIDA PF-1): cruces con la malla del GLB (tools/assets/blender/audit_pit_paths.py) de los caminos dibujados de salida y entrada de boxes, por circuito y tipo de camino, y la huella de esos caminos (suma de coordenadas) con la que se midieron. Si el test three/pitPathAudit.test.js ve otra huella, hay que volver a pasar la auditoría de malla.",
  "circuits": {
   "monza-7": {
-   "print": 1687852.7,
+   "print": 1688079.3,
    "session-exit": {
     "crossings": 16,
     "brushes": 13,
@@ -43,65 +43,65 @@
    }
   },
   "spa-francorchamps-4": {
-   "print": -9406814.1,
+   "print": -9281844.1,
    "session-exit": {
-    "crossings": 48,
-    "brushes": 51,
+    "crossings": 23,
+    "brushes": 38,
     "byPhase": {
-     "lane": 44,
+     "lane": 19,
      "blend": 3,
      "rollout": 1
     }
    },
    "race-exit": {
-    "crossings": 48,
-    "brushes": 48,
+    "crossings": 19,
+    "brushes": 33,
     "byPhase": {
-     "lane": 45,
+     "lane": 16,
      "blend": 3
     }
    },
    "race-entry": {
     "crossings": 4,
-    "brushes": 15,
+    "brushes": 9,
     "byPhase": {
      "lane": 4
     }
    },
    "session-entry": {
     "crossings": 4,
-    "brushes": 15,
+    "brushes": 9,
     "byPhase": {
      "lane": 4
     }
    },
    "lane-raw": {
-    "crossings": 23,
-    "brushes": 38,
+    "crossings": 11,
+    "brushes": 22,
     "byPhase": {
-     "lane": 23
+     "lane": 11
     }
    }
   },
   "silverstone-7": {
-   "print": 210592,
+   "print": 210434.2,
    "session-exit": {
-    "crossings": 26,
-    "brushes": 30,
+    "crossings": 22,
+    "brushes": 32,
     "byPhase": {
      "lane": 9,
      "blend": 6,
-     "merge": 6,
-     "rollout": 5
+     "merge": 3,
+     "rollout": 4
     }
    },
    "race-exit": {
-    "crossings": 22,
-    "brushes": 52,
+    "crossings": 27,
+    "brushes": 48,
     "byPhase": {
      "lane": 9,
      "blend": 6,
-     "exitLine": 7
+     "exitLine": 12
     }
    },
    "race-entry": {
@@ -127,7 +127,7 @@
    }
   },
   "shanghai-1": {
-   "print": 6308697.9,
+   "print": 6302013.4,
    "session-exit": {
     "crossings": 2,
     "brushes": 0,
@@ -163,13 +163,13 @@
    }
   },
   "hungaroring-3": {
-   "print": 1914249.4,
+   "print": 1914688.3,
    "session-exit": {
-    "crossings": 10,
-    "brushes": 18,
+    "crossings": 11,
+    "brushes": 17,
     "byPhase": {
      "rollout": 3,
-     "lane": 7
+     "lane": 8
     }
    },
    "race-exit": {
@@ -204,7 +204,7 @@
    }
   },
   "interlagos-2": {
-   "print": -2205123.1,
+   "print": -2205127.3,
    "session-exit": {
     "crossings": 4,
     "brushes": 8,
@@ -243,7 +243,7 @@
    }
   },
   "montreal-6": {
-   "print": 8989742.5,
+   "print": 8990870.6,
    "session-exit": {
     "crossings": 18,
     "brushes": 54,
@@ -262,14 +262,14 @@
    },
    "race-entry": {
     "crossings": 3,
-    "brushes": 24,
+    "brushes": 25,
     "byPhase": {
      "lane": 3
     }
    },
    "session-entry": {
     "crossings": 3,
-    "brushes": 24,
+    "brushes": 25,
     "byPhase": {
      "lane": 3
     }
@@ -283,7 +283,7 @@
    }
   },
   "bahrain-1": {
-   "print": 3738794,
+   "print": 3730319,
    "session-exit": {
     "crossings": 17,
     "brushes": 22,
@@ -322,10 +322,10 @@
    }
   },
   "monaco-6": {
-   "print": -484663.5,
+   "print": -484579.5,
    "session-exit": {
     "crossings": 64,
-    "brushes": 52,
+    "brushes": 50,
     "byPhase": {
      "lane": 63,
      "rollout": 1
@@ -363,22 +363,20 @@
    }
   },
   "suzuka-2": {
-   "print": 7048024.4,
+   "print": 6590287.2,
    "session-exit": {
     "crossings": 8,
-    "brushes": 9,
+    "brushes": 7,
     "byPhase": {
      "rollout": 2,
-     "lane": 3,
-     "blend": 3
+     "lane": 6
     }
    },
    "race-exit": {
     "crossings": 6,
-    "brushes": 7,
+    "brushes": 6,
     "byPhase": {
-     "lane": 3,
-     "blend": 3
+     "lane": 6
     }
    },
    "race-entry": {
@@ -396,15 +394,15 @@
     }
    },
    "lane-raw": {
-    "crossings": 6,
-    "brushes": 8,
+    "crossings": 4,
+    "brushes": 7,
     "byPhase": {
-     "lane": 6
+     "lane": 4
     }
    }
   },
   "nurburgring-4": {
-   "print": -6545919.3,
+   "print": -6545894.3,
    "session-exit": {
     "crossings": 0,
     "brushes": 0,
@@ -438,10 +436,10 @@
    }
   },
   "silverstone-8": {
-   "print": -7407616.2,
+   "print": -7418089.1,
    "session-exit": {
     "crossings": 13,
-    "brushes": 18,
+    "brushes": 19,
     "byPhase": {
      "lane": 11,
      "rollout": 2
@@ -477,10 +475,10 @@
    }
   },
   "catalunya-4": {
-   "print": 1391644.2,
+   "print": 1403357.8,
    "session-exit": {
     "crossings": 1,
-    "brushes": 4,
+    "brushes": 5,
     "byPhase": {
      "rollout": 1
     }
@@ -513,13 +511,13 @@
    }
   },
   "catalunya-6": {
-   "print": 1452916.5,
+   "print": 1453674.9,
    "session-exit": {
-    "crossings": 18,
-    "brushes": 24,
+    "crossings": 19,
+    "brushes": 23,
     "byPhase": {
-     "lane": 15,
-     "blend": 2,
+     "lane": 17,
+     "blend": 1,
      "rollout": 1
     }
    },
@@ -556,7 +554,7 @@
    }
   },
   "melbourne-1": {
-   "print": 9068334.1,
+   "print": 9068724.8,
    "session-exit": {
     "crossings": 1,
     "brushes": 0,
@@ -586,17 +584,17 @@
    }
   },
   "austin-1": {
-   "print": 2695579.7,
+   "print": 2700669.9,
    "session-exit": {
     "crossings": 3,
-    "brushes": 13,
+    "brushes": 14,
     "byPhase": {
      "rollout": 3
     }
    },
    "race-exit": {
     "crossings": 6,
-    "brushes": 8,
+    "brushes": 7,
     "byPhase": {
      "exitLine": 6
     }
@@ -624,7 +622,7 @@
    }
   },
   "sepang-1": {
-   "print": -253539.5,
+   "print": -255980.6,
    "session-exit": {
     "crossings": 7,
     "brushes": 7,
@@ -663,7 +661,7 @@
    }
   },
   "yas-marina-1": {
-   "print": 26908.6,
+   "print": 32451,
    "session-exit": {
     "crossings": 47,
     "brushes": 54,
@@ -703,10 +701,10 @@
    }
   },
   "yas-marina-2": {
-   "print": -7133539.4,
+   "print": -7135600.9,
    "session-exit": {
     "crossings": 10,
-    "brushes": 23,
+    "brushes": 26,
     "byPhase": {
      "rollout": 1,
      "lane": 3,
@@ -715,7 +713,7 @@
    },
    "race-exit": {
     "crossings": 9,
-    "brushes": 21,
+    "brushes": 20,
     "byPhase": {
      "lane": 3,
      "exitLine": 6
@@ -723,7 +721,7 @@
    },
    "race-entry": {
     "crossings": 57,
-    "brushes": 67,
+    "brushes": 70,
     "byPhase": {
      "approach": 51,
      "blend": 6
@@ -731,7 +729,7 @@
    },
    "session-entry": {
     "crossings": 57,
-    "brushes": 67,
+    "brushes": 70,
     "byPhase": {
      "approach": 51,
      "blend": 6
@@ -746,19 +744,19 @@
    }
   },
   "marina-bay-1": {
-   "print": 5582650.3,
+   "print": 5585103.4,
    "session-exit": {
-    "crossings": 3,
-    "brushes": 7,
+    "crossings": 2,
+    "brushes": 2,
     "byPhase": {
-     "rollout": 3
+     "rollout": 2
     }
    },
    "race-exit": {
-    "crossings": 21,
-    "brushes": 19,
+    "crossings": 22,
+    "brushes": 14,
     "byPhase": {
-     "exitLine": 21
+     "exitLine": 22
     }
    },
    "race-entry": {
@@ -778,48 +776,43 @@
    }
   },
   "istanbul-1": {
-   "print": 2978995.3,
+   "print": 1554224.6,
    "session-exit": {
-    "crossings": 17,
-    "brushes": 33,
-    "byPhase": {
-     "lane": 9,
-     "rollout": 8
-    }
+    "crossings": 0,
+    "brushes": 3,
+    "byPhase": {}
    },
    "race-exit": {
-    "crossings": 9,
-    "brushes": 20,
-    "byPhase": {
-     "lane": 9
-    }
+    "crossings": 0,
+    "brushes": 2,
+    "byPhase": {}
    },
    "race-entry": {
-    "crossings": 10,
-    "brushes": 16,
+    "crossings": 11,
+    "brushes": 24,
     "byPhase": {
-     "blend": 8,
-     "lane": 2
+     "blend": 6,
+     "lane": 5
     }
    },
    "session-entry": {
-    "crossings": 10,
-    "brushes": 16,
+    "crossings": 11,
+    "brushes": 24,
     "byPhase": {
-     "blend": 8,
-     "lane": 2
+     "blend": 6,
+     "lane": 5
     }
    },
    "lane-raw": {
-    "crossings": 10,
-    "brushes": 12,
+    "crossings": 7,
+    "brushes": 8,
     "byPhase": {
-     "lane": 10
+     "lane": 7
     }
    }
   },
   "yeongam-1": {
-   "print": 8186549.3,
+   "print": 8197308.9,
    "session-exit": {
     "crossings": 0,
     "brushes": 0,
@@ -834,7 +827,7 @@
    },
    "race-entry": {
     "crossings": 18,
-    "brushes": 12,
+    "brushes": 9,
     "byPhase": {
      "approach": 9,
      "blend": 3,
@@ -843,7 +836,7 @@
    },
    "session-entry": {
     "crossings": 18,
-    "brushes": 12,
+    "brushes": 9,
     "byPhase": {
      "approach": 9,
      "blend": 3,
@@ -859,10 +852,10 @@
    }
   },
   "valencia-1": {
-   "print": -1828675.8,
+   "print": -1828383.2,
    "session-exit": {
     "crossings": 66,
-    "brushes": 78,
+    "brushes": 79,
     "byPhase": {
      "lane": 60,
      "blend": 3,
@@ -870,12 +863,12 @@
     }
    },
    "race-exit": {
-    "crossings": 67,
+    "crossings": 66,
     "brushes": 80,
     "byPhase": {
      "lane": 60,
      "blend": 3,
-     "exitLine": 4
+     "exitLine": 3
     }
    },
    "race-entry": {
@@ -903,7 +896,7 @@
    }
   },
   "spielberg-3": {
-   "print": -5939147.7,
+   "print": -5939218.8,
    "session-exit": {
     "crossings": 6,
     "brushes": 21,
@@ -945,12 +938,12 @@
    }
   },
   "hockenheimring-4": {
-   "print": -6561566.1,
+   "print": -6561972,
    "session-exit": {
-    "crossings": 48,
-    "brushes": 59,
+    "crossings": 47,
+    "brushes": 60,
     "byPhase": {
-     "rollout": 5,
+     "rollout": 4,
      "lane": 37,
      "blend": 6
     }
@@ -986,7 +979,7 @@
    }
   },
   "hockenheimring-2": {
-   "print": 6585481.1,
+   "print": 6585577.1,
    "session-exit": {
     "crossings": 200,
     "brushes": 241,
@@ -1027,36 +1020,36 @@
    }
   },
   "monza-6": {
-   "print": 6987788.6,
+   "print": 7131904.2,
    "session-exit": {
-    "crossings": 10,
-    "brushes": 13,
+    "crossings": 18,
+    "brushes": 25,
     "byPhase": {
-     "lane": 5,
+     "lane": 13,
      "merge": 3,
      "rollout": 2
     }
    },
    "race-exit": {
-    "crossings": 8,
-    "brushes": 10,
+    "crossings": 16,
+    "brushes": 18,
     "byPhase": {
-     "lane": 5,
+     "lane": 13,
      "merge": 3
     }
    },
    "race-entry": {
-    "crossings": 11,
-    "brushes": 22,
+    "crossings": 21,
+    "brushes": 30,
     "byPhase": {
-     "lane": 11
+     "lane": 21
     }
    },
    "session-entry": {
-    "crossings": 11,
-    "brushes": 22,
+    "crossings": 21,
+    "brushes": 30,
     "byPhase": {
-     "lane": 11
+     "lane": 21
     }
    },
    "lane-raw": {
@@ -1068,7 +1061,7 @@
    }
   },
   "spa-francorchamps-2": {
-   "print": -2973025.2,
+   "print": -2973259.6,
    "session-exit": {
     "crossings": 99,
     "brushes": 94,
@@ -1112,7 +1105,7 @@
    }
   },
   "suzuka-1": {
-   "print": 8604084.7,
+   "print": 8605879.9,
    "session-exit": {
     "crossings": 12,
     "brushes": 24,
@@ -1151,91 +1144,91 @@
    }
   },
   "imola-3": {
-   "print": -4886148.4,
+   "print": -4892541.7,
    "session-exit": {
-    "crossings": 143,
-    "brushes": 120,
+    "crossings": 117,
+    "brushes": 140,
     "byPhase": {
-     "lane": 137,
-     "blend": 6
+     "lane": 107,
+     "blend": 6,
+     "rollout": 4
     }
    },
    "race-exit": {
-    "crossings": 145,
-    "brushes": 120,
+    "crossings": 115,
+    "brushes": 144,
     "byPhase": {
-     "lane": 139,
+     "lane": 109,
      "blend": 6
     }
    },
    "race-entry": {
-    "crossings": 49,
-    "brushes": 30,
+    "crossings": 32,
+    "brushes": 39,
     "byPhase": {
-     "lane": 49
+     "lane": 32
     }
    },
    "session-entry": {
-    "crossings": 49,
-    "brushes": 30,
+    "crossings": 32,
+    "brushes": 39,
     "byPhase": {
-     "lane": 49
+     "lane": 32
     }
    },
    "lane-raw": {
-    "crossings": 89,
-    "brushes": 58,
+    "crossings": 85,
+    "brushes": 65,
     "byPhase": {
-     "lane": 89
+     "lane": 85
     }
    }
   },
   "magny-cours-3": {
-   "print": -280043.7,
+   "print": 582068.5,
    "session-exit": {
-    "crossings": 88,
-    "brushes": 112,
+    "crossings": 59,
+    "brushes": 76,
     "byPhase": {
-     "rollout": 1,
-     "lane": 87
+     "rollout": 6,
+     "lane": 53
     }
    },
    "race-exit": {
-    "crossings": 87,
-    "brushes": 111,
+    "crossings": 52,
+    "brushes": 76,
     "byPhase": {
-     "lane": 84,
-     "exitLine": 3
+     "lane": 52
     }
    },
    "race-entry": {
-    "crossings": 80,
-    "brushes": 114,
+    "crossings": 100,
+    "brushes": 110,
     "byPhase": {
-     "approach": 18,
-     "blend": 18,
-     "lane": 44
+     "approach": 6,
+     "blend": 21,
+     "lane": 73
     }
    },
    "session-entry": {
-    "crossings": 80,
-    "brushes": 114,
+    "crossings": 100,
+    "brushes": 110,
     "byPhase": {
-     "approach": 18,
-     "blend": 18,
-     "lane": 44
+     "approach": 6,
+     "blend": 21,
+     "lane": 73
     }
    },
    "lane-raw": {
-    "crossings": 59,
-    "brushes": 87,
+    "crossings": 50,
+    "brushes": 66,
     "byPhase": {
-     "lane": 59
+     "lane": 50
     }
    }
   },
   "jeddah-1": {
-   "print": -6131466.9,
+   "print": -6132832.6,
    "session-exit": {
     "crossings": 0,
     "brushes": 0,
@@ -1269,94 +1262,89 @@
    }
   },
   "indianapolis-2": {
-   "print": 4048635.5,
+   "print": 4154847.8,
    "session-exit": {
-    "crossings": 12,
-    "brushes": 39,
+    "crossings": 23,
+    "brushes": 44,
     "byPhase": {
-     "rollout": 3,
-     "lane": 6,
+     "rollout": 4,
+     "lane": 16,
      "blend": 3
     }
    },
    "race-exit": {
-    "crossings": 10,
-    "brushes": 37,
+    "crossings": 19,
+    "brushes": 41,
     "byPhase": {
-     "lane": 7,
+     "lane": 16,
      "blend": 3
     }
    },
    "race-entry": {
-    "crossings": 34,
-    "brushes": 31,
+    "crossings": 15,
+    "brushes": 17,
     "byPhase": {
-     "approach": 9,
-     "blend": 6,
-     "lane": 19
+     "blend": 9,
+     "lane": 6
     }
    },
    "session-entry": {
-    "crossings": 34,
-    "brushes": 31,
+    "crossings": 15,
+    "brushes": 17,
     "byPhase": {
-     "approach": 9,
-     "blend": 6,
-     "lane": 19
+     "blend": 9,
+     "lane": 6
     }
    },
    "lane-raw": {
-    "crossings": 10,
-    "brushes": 9,
+    "crossings": 9,
+    "brushes": 21,
     "byPhase": {
-     "lane": 10
+     "lane": 9
     }
    }
   },
   "nurburgring-3": {
-   "print": -838390.8,
+   "print": -770459.5,
    "session-exit": {
-    "crossings": 6,
-    "brushes": 12,
+    "crossings": 34,
+    "brushes": 72,
     "byPhase": {
-     "lane": 3,
-     "blend": 3
+     "rollout": 1,
+     "lane": 33
     }
    },
    "race-exit": {
-    "crossings": 6,
-    "brushes": 12,
+    "crossings": 33,
+    "brushes": 72,
     "byPhase": {
-     "lane": 3,
-     "blend": 3
+     "lane": 33
     }
    },
    "race-entry": {
-    "crossings": 15,
-    "brushes": 15,
+    "crossings": 14,
+    "brushes": 64,
     "byPhase": {
-     "approach": 9,
-     "blend": 6
+     "lane": 14
     }
    },
    "session-entry": {
-    "crossings": 15,
-    "brushes": 15,
+    "crossings": 14,
+    "brushes": 64,
     "byPhase": {
-     "approach": 9,
-     "blend": 6
+     "lane": 14
     }
    },
    "lane-raw": {
-    "crossings": 3,
-    "brushes": 11,
+    "crossings": 2,
+    "brushes": 4,
     "byPhase": {
-     "lane": 3
+     "lane": 2
     }
    }
   },
   "jerez-2": {
-   "print": -2788428.3,
+   "print": -2788507.1,
    "session-exit": {
     "crossings": 0,
     "brushes": 0,

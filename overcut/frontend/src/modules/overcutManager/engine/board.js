@@ -11,6 +11,7 @@
 import { clamp, substream } from "../../overcutTrayectoria/engine/rng";
 import { eraProfileFor } from "../../overcutTrayectoria/engine/eras";
 import boardData from "../data/balance/board.json";
+import ownTeamData from "../data/balance/own-team.json";
 import { addInbox, addNews } from "./inbox";
 import { constructorStandings, driverStandings } from "./standings";
 import { expectedRankOf, teamsByPace } from "./world";
@@ -22,10 +23,9 @@ import { expectedRankOf, teamsByPace } from "./world";
  * of its name (board.json `rating`). Bands: champion 600–1000, podium 450–599,
  * points 0–449 (SRS 2.2).
  */
-export const teamRating = (career, teamId = career.teamId) => {
+export const teamRating = (career, teamId = career.teamId, expected = expectedRankOf(career.world, teamId)) => {
   const world = career.world;
   const teams = Object.keys(world.teams).length;
-  const expected = expectedRankOf(world, teamId);
   const pace = teams > 1 ? 1 - (expected - 1) / (teams - 1) : 1;
   const prestige = world.teams[teamId]?.prestige ?? 0.4;
   const w = boardData.rating;
@@ -56,13 +56,25 @@ export const adjustConfidence = (career, delta, reason) => {
   return board.confidence;
 };
 
+/**
+ * The place the board asks for: the one the car's pace says. RF-CAR-06: the investors of a team the player founded give
+ * back part of the places behind it in its first seasons (own-team.json `investors`), because a new team has neither the
+ * drivers nor the form of the rivals its car is level with on paper.
+ */
+export const boardPlaceOf = (career) => {
+  const expected = expectedRankOf(career.world, career.teamId);
+  if (!career.owner || career.ownTeam?.teamId !== career.teamId) return expected;
+  const patience = ownTeamData.investors.patience[career.year - career.ownTeam.entered] || 0;
+  return expected + Math.round(patience * (Object.keys(career.world.teams).length - expected));
+};
+
 /** Objectives by the team's rating band (RF-FIN-04, board.json `bands`). */
 export const setObjectives = (career) => {
   const world = career.world;
   const teams = Object.keys(world.teams).length;
-  const expected = expectedRankOf(world, career.teamId);
-  const ranked = teamsByPace(world);
-  const rating = teamRating(career);
+  const expected = boardPlaceOf(career);
+  const others = teamsByPace(world).filter((team) => team.id !== career.teamId);
+  const rating = teamRating(career, career.teamId, expected);
   const band = ratingBand(rating);
   const objectives = [];
 
@@ -71,7 +83,7 @@ export const setObjectives = (career) => {
     else if (spec.type === "wins") objectives.push({ id: "wins", type: "wins", target: expected === 1 ? spec.targetIfLeader ?? spec.target : spec.target, weight: spec.weight });
     else if (spec.type === "podium" || spec.type === "points") objectives.push({ id: spec.type, type: spec.type, target: spec.target, weight: spec.weight });
     else if (spec.type === "rival") {
-      const rival = expected > 1 ? ranked[expected - 2] : ranked[1];
+      const rival = others[Math.max(0, expected - 2)];
       if (rival) objectives.push({ id: "rival", type: "rival", teamId: rival.id, ahead: expected > 1, weight: spec.weight });
     } else if (spec.type === "budget") objectives.push({ id: "budget", type: "budget", weight: spec.weight });
   });

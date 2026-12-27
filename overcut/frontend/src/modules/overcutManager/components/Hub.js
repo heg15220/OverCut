@@ -18,7 +18,7 @@ import { useManager } from "./context";
 import { Flag, Meter, SectionContext, Sheet, TeamBadge } from "./atoms";
 import {
   IconBriefcase, IconCalendar, IconDownload, IconExit, IconHeadset, IconHelmet, IconHome, IconInbox, IconMore,
-  IconSave, IconTransfer, IconTrophy, IconTyre, IconRadio, IconWallet, IconGauge, IconFlag,
+  IconSave, IconTransfer, IconTrophy, IconTyre, IconRadio, IconWallet, IconGauge, IconFlag, IconStar,
 } from "./icons";
 import { money, raceName, shortDate, t } from "./texts";
 import logo from "../../app/components/Resources/LogoOverCut.png";
@@ -32,6 +32,8 @@ import Staff from "./Staff";
 import Standings from "./Standings";
 import Calendar from "./Calendar";
 import Office from "./Office";
+import MyTeam from "./ownTeam/MyTeam";
+import { ownTeamOf } from "../engine/ownTeam";
 import Moments from "./Moments";
 import SaveSheet from "./SaveSheet";
 
@@ -43,6 +45,7 @@ export const SECTIONS = [
   { id: "central", group: "desk", icon: IconHome, label: () => t("Central", "Home") },
   { id: "inbox", group: "desk", icon: IconInbox, label: () => t("Bandeja", "Inbox") },
   { id: "paddock", group: "desk", icon: IconRadio, label: () => "Paddock" },
+  { id: "myteam", group: "team", icon: IconStar, own: true, label: () => t("Mi equipo", "My team") },
   { id: "drivers", group: "team", icon: IconHelmet, label: () => t("Pilotos", "Drivers") },
   { id: "car", group: "team", icon: IconTyre, label: () => t("Coche e I+D", "Car & R&D") },
   { id: "staff", group: "team", icon: IconHeadset, label: () => t("Personal", "Staff") },
@@ -52,13 +55,16 @@ export const SECTIONS = [
   { id: "calendar", group: "season", icon: IconCalendar, label: () => t("Calendario", "Calendar") },
 ];
 
+/** RF-CAR-06: "Mi equipo" is only there for the owner of the team he founded. */
+export const sectionsFor = (career) => SECTIONS.filter((entry) => !entry.own || (career?.owner && ownTeamOf(career)));
+
 const GROUPS = [
   { id: "desk", label: () => t("Despacho", "Desk") },
   { id: "team", label: () => t("Equipo", "Team") },
   { id: "season", label: () => t("Temporada", "Season") },
 ];
 
-const BODIES = { central: Central, inbox: Inbox, paddock: Paddock, drivers: Drivers, car: Car, market: Market, staff: Staff, standings: Standings, calendar: Calendar, office: Office };
+const BODIES = { central: Central, inbox: Inbox, paddock: Paddock, drivers: Drivers, car: Car, market: Market, staff: Staff, standings: Standings, calendar: Calendar, office: Office, myteam: MyTeam };
 const PHONE_NAV = ["central", "inbox", "car", "standings"];
 
 /**
@@ -113,7 +119,8 @@ function SeasonStrip() {
 }
 
 function Rail({ onSave, saveState, backTo, fallbackMode }) {
-  const { section, go, unread, leave } = useManager();
+  const { career, section, go, unread, leave } = useManager();
+  const sections = sectionsFor(career);
   return (
     <aside className="mn-rail">
       <button type="button" className="mn-rail__brand" onClick={() => go("central")} aria-label={t("Ir a la central", "Go home")}>
@@ -127,7 +134,7 @@ function Rail({ onSave, saveState, backTo, fallbackMode }) {
         {GROUPS.map((group) => (
           <div className="mn-rail__group" key={group.id}>
             <p className="mn-rail__label">{group.label()}</p>
-            {SECTIONS.filter((entry) => entry.group === group.id).map((entry) => (
+            {sections.filter((entry) => entry.group === group.id).map((entry) => (
               <button
                 type="button"
                 key={entry.id}
@@ -291,10 +298,11 @@ export default function Hub({ backTo, fallbackMode }) {
   const [saving, setSaving] = useState(false);
   const host = useRef(null);
   useSiteHeader(host);
-  const Body = BODIES[section.id] || Central;
-  const active = SECTIONS.find(item => item.id === section.id) || SECTIONS[0];
+  const sections = sectionsFor(career);
+  const active = sections.find(item => item.id === section.id) || sections[0];
+  const Body = BODIES[active.id] || Central;
   const identity = { icon: active.icon, label: GROUPS.find(group => group.id === active.group).label(),
-    number: String(SECTIONS.indexOf(active) + 1).padStart(2, "0") };
+    number: String(sections.indexOf(active) + 1).padStart(2, "0") };
 
   return (
     <div className="mn-hub" ref={host}>
@@ -335,7 +343,7 @@ export default function Hub({ backTo, fallbackMode }) {
 
       <Sheet open={more} onClose={() => setMore(false)} title={t("Más secciones", "More sections")}>
         <div className="mn-more-grid">
-          {SECTIONS.filter((entry) => !PHONE_NAV.includes(entry.id)).map((entry) => (
+          {sections.filter((entry) => !PHONE_NAV.includes(entry.id)).map((entry) => (
             <button type="button" key={entry.id} onClick={() => { setMore(false); go(entry.id); }} className={section.id === entry.id ? "is-active" : ""}>
               <entry.icon size={20} />
               <span>{entry.label()}</span>

@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Esquema de data/balance/own-kit.json (RF-CAR-06, RF-3D-05, RNF-02, RNF-07). Lo comprueba three/ownKit/ownKit.test.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "status", "textures", "suit", "helmet", "crew", "garage", "preview"],
+  "definitions": {
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "metres": { "type": "number", "minimum": 0, "maximum": 10 },
+    "offset": { "type": "number", "minimum": -5, "maximum": 5 },
+    "column": { "type": "array", "items": { "$ref": "#/definitions/share" }, "minItems": 2, "maxItems": 2 },
+    "size": { "type": "array", "items": { "$ref": "#/definitions/metres" }, "minItems": 2, "maxItems": 3 },
+    "role": { "enum": ["primary", "secondary", "accent", "carbon"] },
+    "patterns": { "type": "array", "items": { "enum": ["plain", "shoulders", "sash", "sides", "halves", "hoops"] } },
+    "loft": {
+      "type": "object", "additionalProperties": false, "required": ["around", "levels", "sole"],
+      "properties": {
+        "around": { "type": "array", "items": { "type": "integer", "minimum": 6, "maximum": 64 }, "minItems": 2, "maxItems": 2 },
+        "levels": { "type": "array", "minItems": 3, "items": { "type": "array", "items": { "$ref": "#/definitions/offset" }, "minItems": 3, "maxItems": 3 } },
+        "sole": { "type": "boolean" }
+      }
+    },
+    "place": { "type": "object", "additionalProperties": false, "required": ["sizeM", "yM"], "properties": { "sizeM": { "$ref": "#/definitions/metres" }, "xM": { "$ref": "#/definitions/offset" }, "yM": { "$ref": "#/definitions/metres" } } }
+  },
+  "properties": {
+    "$comment": { "type": "string" },
+    "version": { "const": 1 },
+    "status": { "enum": ["behaviour"] },
+    "textures": {
+      "type": "object", "additionalProperties": false, "required": ["$comment", "raceSize", "previewSize", "cacheMax", "anisotropy"],
+      "properties": { "$comment": { "type": "string" }, "raceSize": { "type": "integer", "minimum": 128, "maximum": 512 }, "previewSize": { "type": "integer", "minimum": 512, "maximum": 2048 }, "cacheMax": { "type": "integer", "minimum": 8, "maximum": 64 }, "anisotropy": { "type": "integer", "minimum": 1, "maximum": 16 } }
+    },
+    "suit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["$comment", "halfWidthM", "fromM", "toM", "hipM", "shoulderM", "columns", "armBlend", "roughness", "seamShade", "patterns", "eras", "sponsorHeightM", "sponsorPitchM", "sponsorFromM"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "halfWidthM": { "$ref": "#/definitions/metres" }, "fromM": { "$ref": "#/definitions/metres" }, "toM": { "$ref": "#/definitions/metres" }, "hipM": { "$ref": "#/definitions/metres" }, "shoulderM": { "$ref": "#/definitions/metres" },
+        "columns": { "type": "object", "additionalProperties": false, "required": ["front", "back", "sleeveLeft", "sleeveRight"], "properties": { "front": { "$ref": "#/definitions/column" }, "back": { "$ref": "#/definitions/column" }, "sleeveLeft": { "$ref": "#/definitions/column" }, "sleeveRight": { "$ref": "#/definitions/column" } } },
+        "sleeveM": { "type": "array", "items": { "$ref": "#/definitions/metres" }, "minItems": 3, "maxItems": 3 }, "armBlend": { "$ref": "#/definitions/column" }, "roughness": { "$ref": "#/definitions/share" }, "seamShade": { "$ref": "#/definitions/share" },
+        "patterns": {
+          "type": "object", "additionalProperties": false,
+          "required": ["yokeM", "yokeDropM", "yokeSleeve", "pipingM", "sashWidthM", "sideFromM", "sideWaistM", "hoopM", "hoopGapM", "hoopFromM", "hoopToM", "cuff", "patched"],
+          "properties": {
+            "yokeM": { "$ref": "#/definitions/metres" }, "yokeDropM": { "$ref": "#/definitions/metres" }, "yokeSleeve": { "$ref": "#/definitions/share" }, "pipingM": { "$ref": "#/definitions/metres" }, "sashWidthM": { "$ref": "#/definitions/metres" },
+            "sideFromM": { "$ref": "#/definitions/metres" }, "sideWaistM": { "$ref": "#/definitions/metres" }, "hoopM": { "type": "number", "exclusiveMinimum": 0 }, "hoopGapM": { "type": "number", "exclusiveMinimum": 0 }, "hoopFromM": { "$ref": "#/definitions/metres" },
+            "hoopToM": { "$ref": "#/definitions/metres" }, "cuff": { "$ref": "#/definitions/share" },
+            "patched": { "type": "object", "additionalProperties": false, "required": ["front", "back"], "properties": { "front": { "$ref": "#/definitions/patterns" }, "back": { "$ref": "#/definitions/patterns" } } }
+          }
+        },
+        "eras": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "object", "additionalProperties": false, "required": ["from", "to", "chest", "back", "sponsors", "collar"], "properties": { "from": { "type": "integer" }, "to": { "type": "integer" }, "chest": { "$ref": "#/definitions/place" }, "back": { "$ref": "#/definitions/place" }, "sponsors": { "type": "integer", "minimum": 0, "maximum": 6 }, "collar": { "type": "boolean" } } }
+        },
+        "sponsorHeightM": { "$ref": "#/definitions/metres" }, "sponsorPitchM": { "$ref": "#/definitions/metres" }, "sponsorFromM": { "$ref": "#/definitions/metres" }
+      }
+    },
+    "helmet": {
+      "type": "object", "additionalProperties": false,
+      "required": ["$comment", "donorShellYear", "stripeWidth", "edgeWidth", "crownV", "visorBand", "visorTaper", "rays", "rayFromV", "logo", "napeText", "finish", "visorTint"],
+      "properties": {
+        "$comment": { "type": "string" }, "donorShellYear": { "type": "integer" }, "stripeWidth": { "$ref": "#/definitions/share" }, "edgeWidth": { "$ref": "#/definitions/share" }, "crownV": { "$ref": "#/definitions/share" }, "visorBand": { "$ref": "#/definitions/column" }, "visorTaper": { "$ref": "#/definitions/share" },
+        "rays": { "type": "integer", "minimum": 3, "maximum": 24 }, "rayFromV": { "$ref": "#/definitions/share" },
+        "logo": { "type": "object", "additionalProperties": false, "required": ["u", "v", "size"], "properties": { "u": { "$ref": "#/definitions/share" }, "v": { "$ref": "#/definitions/share" }, "size": { "$ref": "#/definitions/share" } } },
+        "napeText": { "type": "object", "additionalProperties": false, "required": ["v", "size"], "properties": { "v": { "$ref": "#/definitions/share" }, "size": { "$ref": "#/definitions/share" } } },
+        "finish": { "enum": ["gloss", "matte", "metallic", "chrome", "fluo"] }, "visorTint": { "enum": ["clear", "smoke", "iridium", "gold"] }
+      }
+    },
+    "crew": {
+      "type": "object", "additionalProperties": false, "required": ["$comment", "slots", "figure", "tools"],
+      "properties": { "$comment": { "type": "string" },
+        "figure": { "type": "object", "additionalProperties": false, "required": ["$comment", "nearTriangles", "gloveFrom", "neckFromM", "boot", "balaclava"], "properties": { "$comment": { "type": "string" }, "nearTriangles": { "type": "integer", "minimum": 1 }, "gloveFrom": { "$ref": "#/definitions/share" }, "neckFromM": { "$ref": "#/definitions/metres" }, "boot": { "$ref": "#/definitions/loft" }, "balaclava": { "$ref": "#/definitions/loft" } } }, "slots": { "type": "object", "additionalProperties": { "enum": ["suit", "trim"] } }, "tools": { "type": "object", "additionalProperties": { "$ref": "#/definitions/role" } } }
+    },
+    "garage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["$comment", "nearM", "reachM", "levelsM", "rayHeightsM", "sideRayM", "fallbackFacadeM", "minFacadeM", "maxFacadeM", "frontRays", "frontShare", "frontLevelM", "postClearM", "equipmentFacadeM", "openDepthM", "maxDepthM", "sinkM", "widthM", "wall", "fascia", "blade", "cabinet", "tyres", "bottles", "stand"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "nearM": { "type": "number", "minimum": 50 }, "reachM": { "type": "number", "minimum": 5, "maximum": 60 }, "rayHeightsM": { "$ref": "#/definitions/size" }, "sideRayM": { "$ref": "#/definitions/metres" }, "fallbackFacadeM": { "$ref": "#/definitions/metres" }, "minFacadeM": { "$ref": "#/definitions/metres" }, "maxFacadeM": { "$ref": "#/definitions/metres" }, "frontRays": { "type": "integer", "minimum": 3, "maximum": 61, "not": { "multipleOf": 2 } }, "frontShare": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }, "levelsM": { "type": "number", "minimum": 2, "maximum": 30 }, "frontLevelM": { "$ref": "#/definitions/metres" }, "postClearM": { "$ref": "#/definitions/metres" }, "equipmentFacadeM": { "$ref": "#/definitions/metres" }, "openDepthM": { "$ref": "#/definitions/metres" }, "maxDepthM": { "$ref": "#/definitions/metres" }, "sinkM": { "$ref": "#/definitions/metres" }, "widthM": { "$ref": "#/definitions/metres" },
+        "wall": { "type": "object", "additionalProperties": false, "required": ["heightM", "thickM", "skirtM", "lineM", "logoM", "bannerM"], "properties": { "heightM": { "$ref": "#/definitions/metres" }, "thickM": { "$ref": "#/definitions/metres" }, "skirtM": { "$ref": "#/definitions/metres" }, "lineM": { "$ref": "#/definitions/metres" }, "logoM": { "$ref": "#/definitions/metres" }, "bannerM": { "$ref": "#/definitions/size" } } },
+        "fascia": { "type": "object", "additionalProperties": false, "required": ["fromM", "heightM", "thickM", "postM"], "properties": { "fromM": { "$ref": "#/definitions/metres" }, "heightM": { "$ref": "#/definitions/metres" }, "thickM": { "$ref": "#/definitions/metres" }, "postM": { "$ref": "#/definitions/metres" } } },
+        "blade": { "type": "object", "additionalProperties": false, "required": ["sizeM", "thickM", "fromM", "outM"], "properties": { "sizeM": { "$ref": "#/definitions/metres" }, "thickM": { "$ref": "#/definitions/metres" }, "fromM": { "$ref": "#/definitions/metres" }, "outM": { "$ref": "#/definitions/metres" } } },
+        "cabinet": { "type": "object", "additionalProperties": false, "required": ["x", "sizeM", "drawers"], "properties": { "x": { "$ref": "#/definitions/offset" }, "sizeM": { "$ref": "#/definitions/size" }, "drawers": { "type": "integer", "minimum": 1, "maximum": 8 } } },
+        "tyres": { "type": "object", "additionalProperties": false, "required": ["x", "radiusM", "widthM", "count", "segments"], "properties": { "x": { "type": "array", "items": { "$ref": "#/definitions/offset" } }, "radiusM": { "$ref": "#/definitions/metres" }, "widthM": { "$ref": "#/definitions/metres" }, "count": { "type": "integer", "minimum": 1, "maximum": 5 }, "segments": { "type": "integer", "minimum": 8, "maximum": 32 } } },
+        "bottles": { "type": "object", "additionalProperties": false, "required": ["x", "radiusM", "heightM", "count"], "properties": { "x": { "$ref": "#/definitions/offset" }, "radiusM": { "$ref": "#/definitions/metres" }, "heightM": { "$ref": "#/definitions/metres" }, "count": { "type": "integer", "minimum": 0, "maximum": 6 } } },
+        "stand": { "type": "object", "additionalProperties": false, "required": ["$comment", "laneClearM", "maxWallM", "wallRaysM", "alongM", "levelM", "widthM", "depthM", "heightM", "deskM", "screens", "boardM", "colour"], "properties": { "$comment": { "type": "string" }, "laneClearM": { "$ref": "#/definitions/metres" }, "levelM": { "$ref": "#/definitions/metres" }, "alongM": { "type": "array", "items": { "type": "number", "minimum": -20, "maximum": 20 }, "minItems": 1 }, "maxWallM": { "type": "number", "minimum": 3, "maximum": 30 }, "wallRaysM": { "$ref": "#/definitions/size" }, "widthM": { "$ref": "#/definitions/metres" }, "depthM": { "$ref": "#/definitions/metres" }, "heightM": { "$ref": "#/definitions/metres" }, "deskM": { "$ref": "#/definitions/metres" }, "screens": { "type": "integer", "minimum": 1, "maximum": 8 }, "boardM": { "$ref": "#/definitions/metres" }, "colour": { "type": "string", "pattern": "^#[0-9a-f]{6}$" } } }
+      }
+    },
+    "preview": {
+      "type": "object", "additionalProperties": false, "required": ["$comment", "figureGapM", "turnRadPerSec", "startAngle", "fov", "heightM", "margin", "armsInDeg"],
+      "properties": { "$comment": { "type": "string" }, "figureGapM": { "$ref": "#/definitions/metres" }, "turnRadPerSec": { "$ref": "#/definitions/metres" }, "startAngle": { "$ref": "#/definitions/offset" }, "fov": { "type": "number", "minimum": 10, "maximum": 60 }, "heightM": { "$ref": "#/definitions/metres" }, "margin": { "type": "number", "minimum": 1, "maximum": 2 }, "armsInDeg": { "type": "number", "minimum": -30, "maximum": 30 } }
+    }
+  }
+}

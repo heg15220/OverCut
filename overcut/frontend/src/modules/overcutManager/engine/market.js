@@ -23,6 +23,7 @@
  */
 
 import { clamp, substream } from "../../overcutTrayectoria/engine/rng";
+import { availableNextSeason, closeUnavailable } from "./availability";
 import { carRatingOf } from "./car";
 import { driverSalary, moneyScale, roundMoney, staffSalary } from "./economy";
 import { legacyLedger } from "./finance/ledger";
@@ -116,7 +117,8 @@ export const askingTerms = (career, driver) => {
   let reason = null;
   if (status === "precontract") reason = "precontract";
   else if (top && (status === "contracted" || desirability < MARKET.protected.minDesirability)) reason = "protected";
-  else if (!own && interest < A.minInterest) reason = "interest";
+  // RF-HIS-00: nobody opens talks for a season he will not race.
+  else if ((!own && interest < A.minInterest) || !availableNextSeason(career, driver)) reason = "interest";
   return { salary, role, years, interest, desirability, patience, willing: !reason, reason, protected: top, premium };
 };
 
@@ -321,6 +323,7 @@ export const signDriver = (career, driverId, { start = "next", seat = "race", re
       driver.contract = { teamId: team.id, until: career.year + terms.years - 1, salary: terms.salary, role: "second" };
       team.reserve = driver.id;
     }
+    closeUnavailable(career); // the one who left is on the market now
     driver.morale = 75;
     delete career.market.talks[driverId];
     recordSigning(career, driverId, seat, driver.contract.until);
@@ -364,6 +367,7 @@ export const releaseOwnDriver = (career, driverId, { now = false } = {}) => {
   ledger(career, -compensation, "release");
   const wasRacing = team.drivers.includes(driverId);
   releaseDriver(career.world, driver);
+  closeUnavailable(career);
   if (wasRacing) promoteReserve(career);
   return { ok: true, compensation };
 };
@@ -424,12 +428,15 @@ export const setRole = (career, driverId, role) => {
 export const STAFF_ROLES = ["technical", "engineering", "operations", "commercial"];
 
 /** The people the team starts with: as good as the team's money could buy. */
+/** The middle rating of the people a team of this prestige starts with. */
+export const startingStaffRating = ({ prestige, headquarters = 0 }) => 48 + prestige * 34 + headquarters;
+
 export const startingStaff = ({ prestige, year, seed, headquarters = 0 }) => {
   const stream = substream(seed, "staff", year);
   const staff = {};
   STAFF_ROLES.forEach((role) => {
     const person = inventPerson(stream);
-    const rating = clamp(Math.round(48 + prestige * 34 + headquarters + stream.normal(0, 5)), 35, 92);
+    const rating = clamp(Math.round(startingStaffRating({ prestige, headquarters }) + stream.normal(0, 5)), 35, 92);
     staff[role] = { id: `${role}-${year}-0`, role, ...person, rating, age: stream.int(34, 58), salary: staffSalary(rating, year) };
   });
   return staff;

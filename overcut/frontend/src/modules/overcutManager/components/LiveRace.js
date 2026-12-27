@@ -496,6 +496,7 @@ function LiveStepRace({ args, onFinished, title }) {
 
 function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) {
   const { career } = useManager();
+  const teamOfCar = (car) => career?.world?.teams?.[car.teamId]; // a team you built shows its badge (RF-CAR-06)
   // HUD-R: window.__ocHud for the browser checks of the incident states (development only; hudPreview.js).
   useEffect(() => installHudPreview(), []);
   // PF-3: development only, the race's orders from the browser (window.__ocRaceCommand("devSafetyCar") brings out a
@@ -1222,6 +1223,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
       position: index + 1,
       code: code(car.name),
       color: car.color,
+      team: teamOfCar(car),
       value,
       gapSec: Number.isFinite(gapSec) ? Math.max(0, gapSec) : null,
       tyre: towerMode === "tyres" || towerMode === "tyresPct" || out ? null : { compound: tyre.compound, age: Math.floor(tyre.age) },
@@ -1600,13 +1602,13 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
             // INC-6 (HUD-R2 open item): on an onboard the lower third names the driver over the band (hud.json plate.views).
             <div className={`bc-stack${showPlate ? " has-plate" : ""}`} style={{ "--bc-plate-h": `${BROADCAST.plate.heightPx}px`, "--bc-plate-w": `${BROADCAST.plate.widthPx}px` }}>
               {showPlate && (
-                <LowerThird who={{ position: airRow.position, name: airRow.car.name, team: airRow.car.teamName, color: airRow.car.color }} clock={airClock} reference={fastestNow} ownBest={Number.isFinite(airBest) ? airBest : null} speed={null} />
+                <LowerThird who={{ position: airRow.position, name: airRow.car.name, team: airRow.car.teamName, ownTeam: teamOfCar(airRow.car), color: airRow.car.color }} clock={airClock} reference={fastestNow} ownBest={Number.isFinite(airBest) ? airBest : null} speed={null} />
               )}
               <TelemetryBand bus={telemetryBus} scale={rpmScale} who={{ position: airRow.position, code: code(airRow.car.name), color: airRow.car.color }} />
             </div>
           ) : (
             <LowerThird
-              who={{ position: airRow.position, name: airRow.car.name, team: airRow.car.teamName, color: airRow.car.color }}
+              who={{ position: airRow.position, name: airRow.car.name, team: airRow.car.teamName, ownTeam: teamOfCar(airRow.car), color: airRow.car.color }}
               clock={airClock}
               reference={fastestNow}
               ownBest={Number.isFinite(airBest) ? airBest : null}

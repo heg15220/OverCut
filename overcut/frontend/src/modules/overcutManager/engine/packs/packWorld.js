@@ -510,7 +510,7 @@ export const roundLineup = ({ world, team, race, isUser, userTeamId = null }) =>
     lineup.push(driver);
   });
   regulars.forEach((driver) => {
-    if (lineup.length < entered.length && !lineup.includes(driver)) lineup.push(driver);
+    if (lineup.length < entered.length && !lineup.includes(driver) && driver.status !== "retired") lineup.push(driver);
   });
   return lineup.slice(0, entered.length);
 };

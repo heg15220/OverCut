@@ -13,14 +13,17 @@
  */
 
 import { clamp, substream } from "../../overcutTrayectoria/engine/rng";
-import { eraProfileFor } from "../../overcutTrayectoria/engine/eras";
 import { prepareBootstrap } from "../../overcutTrayectoria/engine/world";
 import {
-  biasesOf, carFromRating, carRatingOf, expectedGain, failureChance, fieldBestOf, progressProjects,
+  biasesOf, carRatingOf, expectedGain, failureChance, fieldBestOf, progressProjects,
   aiDevelopmentStep, projectCost, reliabilityOf, slotsFor, isRegulationReset, PROJECT_SIZES, AREAS,
 } from "./car";
+import { closeUnavailable } from "./availability";
 import { driverSalary, prizeMoney, roundMoney, sponsorIncome } from "./economy";
-import { BACKERS, HEADQUARTERS, enginesFor, shortCode } from "./identity";
+import { HEADQUARTERS } from "./identity";
+import {
+  brandOf, buildCustomTeam, createOwnTeam, foundingCash, foundingConfidence, foundingReputation, foundingSalary, ownTeamAfterRace, ownTeamSeasonEnd, ownTeamSkills,
+} from "./ownTeam";
 import { addInbox, addNews } from "./inbox";
 import { fileRaceReport, fileWelcome } from "./teamReports";
 import { ledger, startingStaff, userTeam } from "./market";
@@ -58,9 +61,9 @@ export const MANAGER_GAME = "overcut-manager";
 /**
  * Save schema version (RNF-06). v2: parts, designs, expertise and units (RF-DEV-01..08, RF-SIM-14);
  * v3: books, sponsors, HQ (RF-FIN, RF-HQ); v4: historical mode (RF-CAR-05); v5: the twelve driver attributes
- * (RF-STF-02); v6: driver form (INC-4, RF-STF-05). save.js migrates older saves.
+ * (RF-STF-02); v6: driver form (INC-4, RF-STF-05); v9: the own team's brand and record (RF-CAR-06). save.js migrates older saves.
  */
-export const MANAGER_VERSION = 8; // v8: driver attributes on the overall rating's scale; v7: constructor policies, conversations, scouts and academy.
+export const MANAGER_VERSION = 9; // v8: driver attributes on the overall rating's scale; v7: constructor policies, conversations, scouts and academy.
 
 /**
  * RF-CAR-05: Histórico estricto or Libre. Strict (the default, data/balance/historical-anchors.json):
@@ -107,46 +110,8 @@ export const seasonWorld = (context, year, seed) =>
 
 // ------------------------------------------------------------ creation
 
-/**
- * A team built from nothing. Its first car is placed in the field by how it was
- * funded; the engine it buys moves its power up or down; the drivers the player
- * picks are signed, and any taken from a real team leaves a seat the real team
- * fills from the market.
- */
-export const buildCustomTeam = ({ world, custom, year }) => {
-  const era = eraProfileFor(year);
-  const backer = BACKERS[custom.backer] || BACKERS.corporate;
-  const ratings = Object.values(world.teams).map((team) => carRatingOf(team.car)).sort((a, b) => a - b);
-  const quantile = (q) => ratings[Math.round(clamp(q, 0, 1) * (ratings.length - 1))];
-  const carRating = backer.carPercentile < 0 ? (ratings[0] ?? 60) - 1.5 : quantile(backer.carPercentile);
-  const engines = enginesFor(year);
-  const engine = engines.find((entry) => entry.id === custom.engineId) || engines[Math.floor(engines.length / 2)];
-  const car = carFromRating({ carRating, reliability: era.finishRate, era, teamName: custom.name, year });
-  car.power = clamp(car.power + engine.power, 20, 100);
-  car.reliability = clamp(backer.reliability + engine.reliability, 5, 99);
-  const name = String(custom.name || "OverCut Racing").trim().slice(0, 28) || "OverCut Racing";
-  const hq = HEADQUARTERS.find((entry) => entry.id === custom.hq) || HEADQUARTERS[0];
-  return {
-    id: `custom-${shortCode(name).toLowerCase()}-${year}`,
-    name,
-    short: (custom.short || shortCode(name)).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 3) || shortCode(name),
-    color: custom.color || "#f2b705",
-    color2: custom.color2 || "#10294f",
-    country: custom.country || hq.country,
-    hq: hq.id,
-    real: false,
-    custom: true,
-    car,
-    devSlope: 0,
-    prestige: backer.prestige,
-    drivers: [],
-    reserve: null,
-    realPosition: null,
-    engine: { id: engine.id, name: engine.name, price: engine.price, tier: engine.tier },
-    backer: backer.id,
-    facility: backer.facility,
-  };
-};
+// RF-CAR-06: a team built from nothing (engine/ownTeam/build.js).
+export { buildCustomTeam };
 
 /**
  * `mode` is RF-CAR-05's historical mode (default DEFAULT_MODE). `spectator` (validation, criterio
@@ -193,7 +158,7 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
     (custom.driverIds || []).slice(0, 2).forEach((driverId) => {
       const driver = world.drivers[driverId];
       if (!driver) return;
-      const salary = driverSalary(driver.rating, team.prestige, year);
+      const salary = foundingSalary(team, driver, year);
       // Taking a driver off a real team costs that team's release fee.
       if (driver.status === "grid" && driver.contract) signingCosts += roundMoney(driver.contract.salary * 0.8);
       signForTeam(world, driver, team, { year, until: year + 1, salary, role: "equal" });
@@ -206,7 +171,6 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
   const expected = teamsByPace(world).findIndex((entry) => entry.id === team.id) + 1;
   const lastPosition = owner ? teamCount : team.realPosition ?? expected;
   const seasonIncome = sponsorIncome(team.prestige, year) + prizeMoney(lastPosition, teamCount, year);
-  const backer = BACKERS[team.backer];
   const hq = HEADQUARTERS.find((entry) => entry.id === team.hq);
 
   const career = {
@@ -232,15 +196,15 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
     staff: startingStaff({ prestige: team.prestige, year, seed: careerSeed, headquarters: hq?.staff ?? 0 }),
     rd: { projects: [], done: [], nextGains: {}, seasonGain: {}, spend: 0 },
     finances: {
-      balance: roundMoney(seasonIncome * (owner ? backer?.balance ?? 0.5 : 0.4) - signingCosts),
+      balance: roundMoney((owner ? foundingCash(team, seasonIncome, year) : seasonIncome * 0.4) - signingCosts),
       seasonIncome,
       lastPosition,
       sponsors: [],
       ledger: [],
       season: { income: 0, spend: 0 },
     },
-    board: { objectives: [], confidence: owner ? 70 : 62, warned: false, expected },
-    reputation: owner ? 22 : clamp(25 + team.prestige * 35, 10, 80),
+    board: { objectives: [], confidence: owner ? 70 + foundingConfidence(team) : 62, warned: false, expected },
+    reputation: owner ? 22 + foundingReputation(team) : clamp(25 + team.prestige * 35, 10, 80),
     fans: 60,
     market: { talks: {}, signed: {}, leaving: [], shortlist: [], poached: {}, staffRefresh: 0 },
     inbox: [],
@@ -261,6 +225,8 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
   initDevelopment(career);
   // RF-HQ-01..03, RF-FIN-01..05: buildings by real size, books, sponsor offers and the board.
   createFinance(career);
+  // RF-CAR-06: the founder, the philosophy, the budget and the ambitions of an own team.
+  if (owner) createOwnTeam(career, custom.ambitions);
 
   setObjectives(career);
   fileWelcome(career);
@@ -298,7 +264,6 @@ const decisionsOf = state => (state.events || [])
       line: cause.line, wet: cause.wet, opening: cause.opening, crowd: cause.crowd } } : {}),
   }));
 
-/** Every car on the grid as the race engine wants it. */
 /** Is this team run by the player (a spectator career has no player)? */
 const playerRuns = (career, teamId) => !career.spectator && teamId === career.teamId;
 
@@ -350,6 +315,7 @@ export const guidanceFor = (career) => {
   );
 };
 
+/** Every car on the grid as the race engine wants it. */
 export const entrantsFor = (career) => {
   const era = eraOf(career);
   const race = currentRace(career);
@@ -408,7 +374,7 @@ export const entrantsFor = (career) => {
         wet: driver.attributes.wet,
         technical: driver.attributes.technical,
         // RF-STF-02: the twelve attributes' race part (engine/drivers/skills.js).
-        skills: raceSkillsOf(driver),
+        skills: ownTeamSkills(team, career.year, raceSkillsOf(driver)),
         ...(unitWear ? { unitWear } : {}),
         ...(bodyDamage ? { bodyDamage } : {}),
         ...(immaturity ? { immaturity } : {}),
@@ -786,7 +752,7 @@ export const sessionOptions = (career, kind) => {
   const ranked = [...previous.filter((id) => byPace.includes(id)), ...byPace.filter((id) => !previous.includes(id))];
   return {
     kind,
-    entrants,
+    entrants: branded(career, entrants),
     race,
     era,
     seed: `${seed}::${kind}`,
@@ -934,7 +900,7 @@ export const sprintRaceArgs = (career) => {
   entrants.forEach((entrant) => {
     if (!order.includes(entrant.id)) order.push(entrant.id);
   });
-  return { race, era, year: career.year, entrants, grid: order, plans, practice: weekend.practice, seed: `${weekendSeed(career)}::sprint`, crews, strategists, gridPenalties: {}, sprint: true, liveClimate: true, forecastAccuracy: forecastAccuracyOf(career) };
+  return { race, era, year: career.year, entrants: branded(career, entrants), grid: order, plans, practice: weekend.practice, seed: `${weekendSeed(career)}::sprint`, crews, strategists, gridPenalties: {}, sprint: true, liveClimate: true, forecastAccuracy: forecastAccuracyOf(career) };
 };
 
 /** The sprint quick: to the flag at once (RF-WKD-02). */
@@ -1014,6 +980,15 @@ export const sundayGrid = (career) => {
 };
 
 /**
+ * RF-CAR-06: the own team's entrants with its brand, for the live view (args.entrants[].brand). Only on what a race or a
+ * session is created with: the engine does not copy it to its cars, so it crosses to the worker once and no tick has it.
+ */
+const branded = (career, entrants) => {
+  const brands = Object.fromEntries(Object.values(career.world.teams).filter((team) => team.custom).map((team) => [team.id, brandOf(team)]));
+  return entrants.map((entrant) => (brands[entrant.teamId] ? { ...entrant, brand: brands[entrant.teamId] } : entrant));
+};
+
+/**
  * Sunday's race arguments (race.js createRace / sim createStepRace take the same):
  * the grid, every car's plan, crews and strategists, the weekend seed. Plain data
  * that survives postMessage, so the live race can be built inside the race worker
@@ -1056,7 +1031,7 @@ export const weekendRaceArgs = (career) => {
     race,
     era: eraOf(career),
     year: career.year,
-    entrants,
+    entrants: branded(career, entrants),
     grid,
     plans,
     practice: weekend.practice,
@@ -1321,6 +1296,8 @@ export const closeWeekend = (career, context = null, { interactive = false } = {
   // RF-FIN-01/03: sponsorship, prize instalment, bonuses, hospitality, engine sales, fixed costs and damage.
   const confidence = career.board.confidence;
   const settlement = financeAfterRace(career, summary);
+  // RF-CAR-06: merchandising, the following, the team's firsts and the owner's ambitions.
+  settlement.income += ownTeamAfterRace(career, summary);
   boardAfterRace(career, summary);
   fileRaceReport(career, settlement, confidence);
   if (career.ended && !career.jobOffers.length) career.jobOffers = generateJobOffers(career, "sacked");
@@ -1339,6 +1316,7 @@ export const closeWeekend = (career, context = null, { interactive = false } = {
     if (!career.ended) maybeEvent(career);
     deliverHistoryEvents(career);
   }
+  closeUnavailable(career); // RF-HIS-00
   advancePaddock(career, summary);
   if (context && !career.ended) openSeasonMarket(context, career);
 
@@ -1452,6 +1430,11 @@ const endSeason = (career) => {
   const team = userTeam(career);
   const championDriver = drivers[0] || null;
   const championTeam = constructors[0] || null;
+  ownTeamSeasonEnd(career, {
+    row: own,
+    drivers: ownDrivers.map((row) => ({ name: row.name, position: row.position, points: row.total })),
+    titles: [championTeam?.teamId === career.teamId && "constructors", championDriver?.teamId === career.teamId && "drivers"].filter(Boolean),
+  });
 
   career.history.push({
     year: career.year,

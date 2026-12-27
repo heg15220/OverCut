@@ -55,6 +55,7 @@ import { QualiBanner, QualiPlate, QualiTower, SectorLights, TyreSets } from "./Q
 import { QUALI, flyingLapOf, lapLightsOf, qualiBannerOf, qualiBoardOf, qualiClockOf, qualiClockWords, qualiFoldOf, qualiVariantOf, referenceSectors, runStateOf, runStateText, tyreSetsOf, usesQualiHud, visibleSectorBests } from "./qualiModel";
 import { timeShareAtDistance } from "../engine/trackGeometry";
 import { LowerThird } from "./BroadcastHud";
+import { useManager } from "./context";
 import { BROADCAST, broadcastViewOf, lapClockOf, showsIn } from "./broadcastModel";
 import { sessionConditionsOf } from "./hudConditions";
 import { garageWorkOf, localClockOf } from "../engine/sessionSim/session";
@@ -296,6 +297,8 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   const repaint = () => setFrame((value) => (value + 1) % 1e9);
   const byId = useMemo(() => Object.fromEntries(entrants.map((entry) => [entry.id, entry])), [entrants]);
   const names = useMemo(() => Object.fromEntries(entrants.map((entry) => [entry.id, entry.name])), [entrants]);
+  const worldTeams = useManager()?.career?.world?.teams;
+  const teamOfCar = (id) => worldTeams?.[byId[id]?.teamId]; // a team you built shows its badge (RF-CAR-06)
   const teamOrder = useMemo(() => [...new Set(entrants.map((entry) => entry.teamId))], [entrants]);
   const teams = useMemo(() => teamOrder.map((teamId, index) => ({ id: teamId, color: entrants.find((entry) => entry.teamId === teamId)?.color, slot: index / Math.max(1, teamOrder.length - 1) })), [teamOrder, entrants]);
   const segment = engine.segments[engine.segment];
@@ -459,6 +462,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
         position: index + 1,
         code: code(byId[car.id]?.name),
         color: byId[car.id]?.color,
+        team: teamOfCar(car.id),
         value: towerValue(car, st, index),
         flags: {
           user: byId[car.id]?.isUser,
@@ -476,6 +480,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       position: ordered.length + index + 1,
       code: code(byId[car.id]?.name),
       color: byId[car.id]?.color,
+      team: teamOfCar(car.id),
       value: t(`Fuera ${engine.segments[car.out]?.name ?? ""}`, `Out ${engine.segments[car.out]?.name ?? ""}`),
       flags: { user: byId[car.id]?.isUser, eliminated: true, focus: car.id === focusId },
     })),
@@ -613,7 +618,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   // session engine's snapshot through components/qualiModel.js (read-only, RNF-05); hud.json quali (RNF-07).
   const qualiHud = usesQualiHud(kind);
   const variant = qualiVariantOf({ kind, segment, format: engine.format });
-  const who = Object.fromEntries(engine.cars.map((car) => [car.id, { code: code(byId[car.id]?.name), name: byId[car.id]?.name, team: byId[car.id]?.teamName, color: byId[car.id]?.color }]));
+  const who = Object.fromEntries(engine.cars.map((car) => [car.id, { code: code(byId[car.id]?.name), name: byId[car.id]?.name, team: byId[car.id]?.teamName, ownTeam: teamOfCar(car.id), color: byId[car.id]?.color }]));
   const board = qualiHud
     ? qualiBoardOf({
         entries: alive.map((car) => ({ id: car.id, index: car.index, best: statuses[car.id].best, status: statuses[car.id], user: byId[car.id]?.isUser })),
@@ -796,7 +801,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
         <div className="bc-zone" data-zone="centre">
           <QualiPlate
             key={`${airCar.id}-${airLap ? "lap" : airResult ? "result" : "state"}`}
-            who={{ position: positionOf[airCar.id] ?? "–", code: who[airCar.id]?.code, name: who[airCar.id]?.name, team: byId[airCar.id]?.teamName, color: airCar.color || byId[airCar.id]?.color }}
+            who={{ position: positionOf[airCar.id] ?? "–", code: who[airCar.id]?.code, name: who[airCar.id]?.name, team: byId[airCar.id]?.teamName, ownTeam: teamOfCar(airCar.id), color: airCar.color || byId[airCar.id]?.color }}
             lap={airLap}
             cutTime={board.cutTime}
             result={airLap ? null : airResult}
@@ -811,7 +816,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       {!qualiHud && zones.rects?.centre && showPlate && (
         <div className="bc-zone" data-zone="centre">
           <LowerThird
-            who={{ position: positionOf[airCar.id] ?? "–", name: airCar.name, team: byId[airCar.id]?.teamName, color: airCar.color || byId[airCar.id]?.color }}
+            who={{ position: positionOf[airCar.id] ?? "–", name: airCar.name, team: byId[airCar.id]?.teamName, ownTeam: teamOfCar(airCar.id), color: airCar.color || byId[airCar.id]?.color }}
             clock={lapClockOf(airCar.history || [], now, BROADCAST.plate.lastLapHoldSec)}
             reference={airReference && airReference.time !== null ? airReference : null}
             ownBest={airStatus.best}

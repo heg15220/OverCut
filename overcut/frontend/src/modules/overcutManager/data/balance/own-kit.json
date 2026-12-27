@@ -1,0 +1,135 @@
+{
+  "$comment": "Mi equipo, ME-6 (docs/manager/MI-EQUIPO.md; RF-CAR-06, RF-3D-02, RF-3D-05, RF-SIM-12, RNF-02, RNF-07, SRS §6): cómo viste la marca del equipo propio a su gente y su garaje en la vista 3D. Lo lee three/ownKit/. Diseño propio (status behaviour), sin medida externa. Colores: papeles de la marca (engine/ownTeam/brand.js colorOf). Metros en el marco del cuerpo de pie (altura desde el suelo) o del garaje. Esquema: engine/packs/schema/own-kit.schema.json.",
+  "version": 1,
+  "status": "behaviour",
+  "textures": {
+    "$comment": "raceSize: lado máximo de toda textura en carrera (RNF-02); previewSize: vista previa y primeros planos. cacheMax: texturas guardadas a la vez, la más antigua se libera.",
+    "raceSize": 512,
+    "previewSize": 1024,
+    "cacheMax": 24,
+    "anisotropy": 4
+  },
+  "suit": {
+    "$comment": "Lámina del mono: delante, espalda y las dos mangas. halfWidthM y fromM..toM: la parte del cuerpo que cubre (por debajo y a los lados se repite el borde: las perneras siguen la última fila). sleeveM: altura del hombro, el codo y la muñeca con el brazo caído; los aros del cuerpo siguen por la manga a la misma altura. columns: tramos de la lámina en u. Un equipo de mecánicos y un piloto llevan el mismo mono.",
+    "halfWidthM": 0.24,
+    "fromM": 0.8,
+    "toM": 1.54,
+    "hipM": 0.94,
+    "shoulderM": 1.393,
+    "columns": { "front": [0, 0.45], "back": [0.46, 0.91], "sleeveLeft": [0.92, 0.955], "sleeveRight": [0.965, 1] },
+    "sleeveM": [1.393, 1.144, 0.884],
+    "armBlend": [0.42, 0.58],
+    "roughness": 0.82,
+    "seamShade": 0.16,
+    "patterns": {
+      "yokeM": 1.33,
+      "yokeDropM": 0.05,
+      "yokeSleeve": 0.3,
+      "pipingM": 0.012,
+      "sashWidthM": 0.13,
+      "sideFromM": 0.125,
+      "sideWaistM": 0.03,
+      "hoopM": 0.055,
+      "hoopGapM": 0.075,
+      "hoopFromM": 1.0,
+      "hoopToM": 1.385,
+      "cuff": 0.885,
+      "patched": { "front": ["hoops"], "back": ["sash", "halves", "hoops"] }
+    },
+    "eras": [
+      { "from": 1900, "to": 1985, "chest": { "sizeM": 0.085, "xM": 0.085, "yM": 1.29 }, "back": { "sizeM": 0.17, "yM": 1.27 }, "sponsors": 0, "collar": false },
+      { "from": 1986, "to": 2005, "chest": { "sizeM": 0.11, "xM": 0.08, "yM": 1.28 }, "back": { "sizeM": 0.22, "yM": 1.24 }, "sponsors": 2, "collar": true },
+      { "from": 2006, "to": 2100, "chest": { "sizeM": 0.12, "xM": 0.085, "yM": 1.27 }, "back": { "sizeM": 0.24, "yM": 1.25 }, "sponsors": 3, "collar": true }
+    ],
+    "sponsorHeightM": 0.034,
+    "sponsorPitchM": 0.05,
+    "sponsorFromM": 1.13
+  },
+  "helmet": {
+    "$comment": "Casco de los pilotos sin diseño propio, en las coordenadas nominales de docs/manager/helmets/DESIGN-SCHEMA.md (u alrededor, v del borde inferior al cénit). donorShellYear: hasta ese año se usa la carcasa más antigua disponible.",
+    "donorShellYear": 1980,
+    "stripeWidth": 0.2,
+    "edgeWidth": 0.035,
+    "crownV": 0.7,
+    "visorBand": [0.28, 0.68],
+    "visorTaper": 0.5,
+    "rays": 9,
+    "rayFromV": 0.42,
+    "logo": { "u": 0.29, "v": 0.5, "size": 0.24 },
+    "napeText": { "v": 0.24, "size": 0.09 },
+    "finish": "gloss",
+    "visorTint": "smoke"
+  },
+  "crew": {
+    "$comment": "Ranuras del mono de la figura (data/pit-crew-assets.json): suit lleva la lámina, trim el color del ribete; las perneras (suit_secondary) siguen la lámina para que el dibujo no se corte en la rodilla. Herramientas por ranura de material del GLB y color de la marca.",
+    "slots": { "suit_primary": "suit", "suit_secondary": "suit" },
+    "figure": {
+      "$comment": "Botas y sotocasco de la figura (three/ownKit/figureTrim.js). levels: [altura del anillo, altura del corte del cuerpo que envuelve, holgura], en metros de pie; around: puntos por anillo cerca y lejos; nearTriangles: triángulos de las botas de origen que separan los dos niveles de detalle. gloveFrom: parte de la manga (0 hombro, 1 muñeca) desde la que el mono da paso al guante; neckFromM: altura del cuello desde la que se ve el sotocasco.",
+      "nearTriangles": 700,
+      "gloveFrom": 0.93,
+      "neckFromM": 1.512,
+      "boot": {
+        "around": [28, 16],
+        "levels": [[0.0, 0.016, 0.006], [0.018, 0.016, 0.009], [0.022, 0.03, 0.005], [0.045, 0.045, 0.006], [0.065, 0.065, 0.007], [0.09, 0.085, 0.008], [0.12, 0.115, 0.009], [0.16, 0.16, 0.009], [0.2, 0.2, 0.009], [0.236, 0.236, 0.011], [0.236, 0.236, -0.006]],
+        "sole": true
+      },
+      "balaclava": {
+        "around": [24, 14],
+        "levels": [[1.5, 1.5, -0.012], [1.52, 1.52, -0.001], [1.535, 1.525, 0.003], [1.56, 1.525, 0.003], [1.6, 1.525, 0], [1.64, 1.525, -0.004]],
+        "sole": false
+      }
+    },
+    "tools": { "tool_gold": "accent", "blanket": "primary", "lollipop_ring": "primary", "lollipop_face": "accent" }
+  },
+  "garage": {
+    "$comment": "Garaje del equipo propio frente a su puesto de boxes: cartel, pared, banderola, equipo y puesto del muro. Las distancias a la fachada y al muro se miden con rayos sobre el circuito cargado. fallbackFacadeM: sin nada a menos de maxFacadeM, una estructura propia a esa distancia del puesto. reachM: alcance de los rayos; levelsM: desnivel que se mira por encima y por debajo de la calle. frontRays (impar): rayos a lo ancho de la fachada; frontShare: parte que tiene que coincidir, con una diferencia menor que frontLevelM, para ser una fachada y no postes. postClearM: hueco entre la estructura propia y un poste suelto. minFacadeM: más cerca no cabe el equipo de mecánicos y no se monta. equipmentFacadeM: mínimo para dejar carros y neumáticos.",
+    "nearM": 400,
+    "reachM": 17,
+    "levelsM": 12,
+    "rayHeightsM": [1.5, 2.3, 3.2],
+    "sideRayM": 2.4,
+    "fallbackFacadeM": 5.2,
+    "minFacadeM": 2.6,
+    "maxFacadeM": 9,
+    "frontRays": 61,
+    "frontShare": 0.34,
+    "frontLevelM": 0.6,
+    "postClearM": 0.3,
+    "equipmentFacadeM": 3.7,
+    "openDepthM": 2.5,
+    "maxDepthM": 7,
+    "sinkM": 0.5,
+    "widthM": 6,
+    "wall": { "heightM": 2.5, "thickM": 0.06, "skirtM": 0.45, "lineM": 0.05, "logoM": 1.5, "bannerM": [2.9, 0.72] },
+    "fascia": { "fromM": 2.62, "heightM": 0.72, "thickM": 0.16, "postM": 0.12 },
+    "blade": { "sizeM": 0.86, "thickM": 0.07, "fromM": 2.62, "outM": 0.16 },
+    "cabinet": { "x": -2.25, "sizeM": [1.1, 0.95, 0.5], "drawers": 4 },
+    "tyres": { "x": [-0.4, 0.3], "radiusM": 0.33, "widthM": 0.3, "count": 3, "segments": 20 },
+    "bottles": { "x": -1.4, "radiusM": 0.1, "heightM": 1.25, "count": 3 },
+    "stand": {
+      "$comment": "Puesto del muro: de espaldas al muro, del lado de la calle, solo si queda laneClearM desde el eje del carril rápido (medio coche y margen). alongM: sitios que prueba a lo largo de la calle; levelM: cuánto puede variar el muro en el ancho del puesto.",
+      "laneClearM": 1.3,
+      "maxWallM": 16,
+      "wallRaysM": [0.55, 1.5],
+      "alongM": [0, 4, -4, 8, -8],
+      "levelM": 0.35,
+      "widthM": 2.8,
+      "depthM": 0.9,
+      "heightM": 2.25,
+      "deskM": 1.15,
+      "screens": 4,
+      "boardM": 0.42,
+      "colour": "#14171d"
+    }
+  },
+  "preview": {
+    "$comment": "KitPreview: piloto y mecánico de pie. figureGapM: separación; turnRadPerSec: giro lento, parado con prefers-reduced-motion.",
+    "figureGapM": 0.5,
+    "turnRadPerSec": 0.35,
+    "startAngle": -0.75,
+    "fov": 24,
+    "heightM": 1.86,
+    "margin": 1.1,
+    "armsInDeg": 7
+  }
+}

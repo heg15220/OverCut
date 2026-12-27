@@ -38,7 +38,7 @@ export default function SaveSheet({ open, onClose }) {
     setCopied(null);
     saveToCloud(career)
       .then((code) => active && setCloud({ state: "saved", code }))
-      .catch(() => active && setCloud({ state: "failed" }));
+      .catch((error) => active && setCloud({ state: error?.status === 413 ? "too-large" : "failed" }));
     exportLongCode(career).then((code) => active && setLong(code));
     persist();
     return () => {
@@ -69,6 +69,11 @@ export default function SaveSheet({ open, onClose }) {
           {cloud.state === "failed" && (
             <p className="mn-sv__error" role="alert">
               {t("Sin conexión con el servidor. Usa el código largo o el archivo.", "No connection to the server. Use the long code or the file.")}
+            </p>
+          )}
+          {cloud.state === "too-large" && (
+            <p className="mn-sv__error" role="alert">
+              {t("La partida ocupa demasiado para guardarla en el servidor. Usa el código largo o el archivo.", "This career is too large to store on the server. Use the long code or the file.")}
             </p>
           )}
           {cloud.state === "saved" && (

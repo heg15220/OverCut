@@ -14,6 +14,7 @@
 
 import manifest from "../../data/manager-assets.json";
 import { allFormulaCars, formulaChoices, formulaFor, formulaHash, legacyLabel, replacesLegacy } from "./formulaCars";
+import { ownCarAssetFor, ownCarHash } from "../ownCar/ownCarAsset";
 
 const publicBuild = () => process.env.REACT_APP_PUBLIC_BUILD === "true";
 
@@ -26,10 +27,11 @@ const base = (data = manifest) => `${process.env.PUBLIC_URL || ""}${data.baseUrl
 /** Absolute URL of a manifest path, versioned by the manifest hash so a new build never reads a stale file. */
 export const assetUrl = (path, data = manifest) => {
   const formula = data === manifest && /^(cars|thumbs)\/formula\//.test(path);
-  return `${base(data)}${path}?v=${(formula && formulaHash) || data.hash || "0"}`;
+  const own = data === manifest && path.startsWith("cars/own/");
+  return `${base(data)}${path}?v=${(formula && formulaHash) || (own && ownCarHash) || data.hash || "0"}`;
 };
 
-export const manifestHash = () => [manifest.hash, formulaHash].filter(Boolean).join("-") || "0";
+export const manifestHash = () => [manifest.hash, formulaHash, ownCarHash].filter(Boolean).join("-") || "0";
 
 // Keep the source manifest intact. Retire only explicit replacements across race, showroom and credits.
 const activeCars = manifest.cars.filter((car) => !replacesLegacy(car.season, car.teamRef));
@@ -37,6 +39,8 @@ const carsIn = (data) => data === manifest ? activeCars : data.cars || [];
 
 /** The processed car of one team in one season, or null. */
 export const carAssetFor = (season, teamRef, options = {}, data = manifest) => {
+  // RF-CAR-06: a team the player built (career.js buildCustomTeam) has the original car of its era.
+  if (data === manifest && String(teamRef).startsWith("custom-")) return ownCarAssetFor(season);
   const installed = carsIn(data).find((car) => car.season === Number(season) && car.teamRef === teamRef);
   const entry = data !== manifest ? installed : options.formulaId
     ? formulaFor(season, teamRef, options.formulaId)

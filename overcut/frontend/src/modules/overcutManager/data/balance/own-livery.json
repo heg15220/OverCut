@@ -1,0 +1,36 @@
+{
+  "$comment": "RF-CAR-06, RF-3D-02, RNF-02, RNF-07. La pintura del coche de Mi equipo (docs/manager/MI-EQUIPO.md). Medidas en metros del coche; cifras de diseño propio (NV). sheet: láminas en píxeles por lado, de cerca y en carrera. numbers: dorsales por asiento si el equipo no trae los suyos. minContrast: contraste mínimo de un rótulo con su fondo (WCAG, texto grande). numberContrast: el del dorsal, que es mayor. patternReach: tramo de la carrocería donde debe quedar el dibujo al moverlo (partes del largo del coche), metros que deben verse y largo habitual cuando no hay coche medido. finishes: material de cada acabado. decals: altura máxima de cada rótulo y sus sitios por orden de preferencia. twoLines: alto de un nombre en dos líneas y cuánto deben crecer sus letras para partirlo. squeeze: tamaños del logotipo y del dorsal que se prueban hasta que cada patrocinador cabe en su pieza. depthM: holgura de la superficie de cada rótulo. Esquema: engine/packs/schema/own-livery.schema.json.",
+  "version": 1,
+  "sheet": { "closeUp": 2048, "race": 1024, "anisotropy": 8, "liveMs": 60 },
+  "numbers": [50, 51],
+  "haloFrom": 2018,
+  "minContrast": 3,
+  "numberContrast": 2.4,
+  "finishes": {
+    "gloss": { "roughness": 0.26, "metalness": 0.0, "clearcoat": 1, "clearcoatRoughness": 0.07 },
+    "satin": { "roughness": 0.44, "metalness": 0.0, "clearcoat": 0.35, "clearcoatRoughness": 0.38 },
+    "matte": { "roughness": 0.68, "metalness": 0.0, "clearcoat": 0.02, "clearcoatRoughness": 0.6 },
+    "metallic": { "roughness": 0.3, "metalness": 0.62, "clearcoat": 1, "clearcoatRoughness": 0.08 }
+  },
+  "patternZones": ["nose", "tub", "sidepods", "cover"],
+  "patternReach": { "body": [0.24, 0.82], "flank": [0.24, 0.7], "edgeM": 0.9, "shapeM": 1.1, "usual": [-0.7, 4.6] },
+  "decals": {
+    "minHeight": 0.05,
+    "margin": 0.025,
+    "fill": 0.97,
+    "depthM": 0.03,
+    "twoLines": { "block": 1.5, "gain": 1.15 },
+    "squeeze": [1, 0.85, 0.7, 0.55, 0.4, 0.3],
+    "logo": { "height": 0.3, "zones": ["cover", "rearWing", "sidepods", "tub"] },
+    "logoTop": { "height": 0.2, "zones": ["nose", "tub"] },
+    "number": { "height": 0.2, "zones": ["cover", "rearWing", "sidepods", "nose", "tub"] },
+    "numberTop": { "height": 0.24, "zones": ["nose", "tub"] },
+    "sidepod": { "height": 0.2, "zones": ["sidepods", "cover", "tub"] },
+    "cover": { "height": 0.13, "zones": ["cover", "rearWing"] },
+    "nose": { "height": 0.11, "minHeight": 0.04, "zones": ["nose", "tub"] },
+    "tub": { "height": 0.13, "zones": ["tub", "nose"] },
+    "rearWing": { "height": 0.17, "zones": ["rearWing"] },
+    "rearWingSide": { "height": 0.13, "zones": ["rearWing"] },
+    "frontWing": { "height": 0.13, "zones": ["frontWing"] }
+  }
+}

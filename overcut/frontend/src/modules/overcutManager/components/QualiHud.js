@@ -15,7 +15,7 @@
  */
 
 import React, { useState } from "react";
-import { Tyre, readableOn } from "./atoms";
+import { OwnTeamMark, Tyre, readableOn } from "./atoms";
 import { useSlidingRows } from "./Broadcast";
 import { IconAlert, IconArrowUp, IconExit, IconFlag } from "./icons";
 import { deltaText, hasCut, runStateText, timedAttemptsOf } from "./qualiModel";
@@ -167,7 +167,7 @@ export const QualiTower = ({ board, who = {}, lights = {}, clock, words, segment
               >
                 <span className="qh-row__pos">{row.position}</span>
                 <i className="qh-row__stripe" aria-hidden="true" />
-                <span className="qh-row__code">{meta.code}</span>
+                <span className="qh-row__code">{meta.code}<OwnTeamMark team={meta.ownTeam} className="lv-own-mark" /></span>
                 <span className="qh-row__state">
                   {row.knocked !== null ? (
                     <span className="qh-row__word">{row.knocked}</span>
@@ -221,7 +221,7 @@ export const QualiPlate = ({ who, lap = null, result = null, state, best = null,
       </span>
       <i className="qh-plate__rail" aria-hidden="true" />
       <span className="qh-plate__who">
-        <b>{who.name}</b>
+        <b>{who.name}<OwnTeamMark team={who.ownTeam} size={20} className="qh-plate__own" /></b>
         <small>{mode === "flying" ? runStateText("flying") : mode === "result" ? (result.deleted ? t("Vuelta anulada", "Lap deleted") : result.pole ? t("Pole provisional", "Provisional pole") : result.improved ? t(`Mejora a P${result.position}`, `Improves to P${result.position}`) : t("No mejora", "No improvement")) : [runStateText(state), who.team].filter(Boolean).join(" · ")}</small>
       </span>
       <span className="qh-plate__clock">

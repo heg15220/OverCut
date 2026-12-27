@@ -1,6 +1,7 @@
 // RF-CAR-03/05, RF-STF-04/08, RF-DEV-01..06. Only the market can confirm a deal.
 import { substream } from "../../overcutTrayectoria/engine/rng";
 import balance from "../data/balance/paddock.json";
+import { availableNextSeason } from "./availability";
 import { advanceAcademy, newAcademy, eligibleYear } from "./academy";
 import { teamPolicy, chooseFocus, observeDevelopment } from "./paddockPolicy";
 import { logPaddock, promiseRole } from "./paddockLog";
@@ -18,7 +19,7 @@ const marketRound = c => Math.ceil(c.world.races.length * MARKET.openShare);
 const nextSeason = c => !c.customSeason && !c.ended;
 const rnd = x => Math.round(x * 10) / 10;
 const moving = (c, d) => d && !c.market.signed[d.id] && !c.market.poached?.[d.id] && !c.market.precontracts?.[d.id]
-  && d.status !== "retired" && !(d.contract?.until > c.year) && eligibleYear(c, d) <= c.year + 1;
+  && d.status !== "retired" && availableNextSeason(c, d) && !(d.contract?.until > c.year) && eligibleYear(c, d) <= c.year + 1;
 
 function updateLeads(c) {
   const p = c.paddock;

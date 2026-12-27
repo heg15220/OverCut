@@ -39,6 +39,7 @@ import { clamp, substream } from "../../overcutTrayectoria/engine/rng";
 import { slug } from "../../overcutTrayectoria/engine/world";
 import balance from "../data/balance/market.json";
 import paddock from "../data/balance/paddock.json";
+import { availableOn, openingOf } from "./availability";
 import { carRatingOf } from "./car";
 import { driverSalary, prizeMoney, sponsorIncome } from "./economy";
 import { inventPerson } from "./names";
@@ -204,7 +205,8 @@ export const fillRivalSeats = ({ world, previous, userId, locked = new Set(), fi
     }
     taken.add(driver.id);
   };
-  const free = (id) => drivers[id] && !taken.has(id) && drivers[id].status !== "retired";
+  const opening = openingOf(year, real?.races);
+  const free = (id) => drivers[id] && !taken.has(id) && drivers[id].status !== "retired" && availableOn(drivers[id], opening);
   const eligible = (driver) => eligibleIn(driver, year, profiles, { strictReal: strict && Boolean(real) });
 
   // 1. Seats agreed beforehand.

@@ -57,7 +57,7 @@ const qualifyingFormat = (career) => {
 
 /** RF-WKD-01: the weekend as this era runs it. */
 const sessionPlan = (rules, race, career) => ({
-  practice: [t("Libres", "Practice"), setupModeOf(career) === "fixed" ? "Fixed" : t("Open · Reglajes", "Open · Setup")],
+  practice: [t("Libres", "Practice"), setupModeOf(career) === "fixed" ? t("Reglajes fijos", "Fixed setups") : t("Reglajes libres", "Open setups")],
   qualifying: [t("Clasificación", "Qualifying"), qualifyingFormat(career)],
   sprint: [t("Sprint", "Sprint"), sprintHasShootout(career) ? t("Shootout y sprint", "Shootout and sprint") : t("Decide la parrilla", "Sets the grid")],
   strategy: [t("Estrategia", "Strategy"), rules.refuelling ? t("Con repostaje", "Refuelling") : rules.tyres.mandatoryDryCompounds >= 2 ? t("Dos compuestos", "Two compounds") : t("Paradas", "Pit stops")],
@@ -248,7 +248,7 @@ const gateDetails = (career, kind) => {
   const start = scheduleText(career, kind);
   if (start) details.push([t("Hora local", "Local time"), start]);
   if (kind === "qualifying") details.push([t("Formato", "Format"), qualifyingFormat(career)]);
-  if (kind === "practice") details.push([t("Reglajes", "Car setup"), setupModeOf(career) === "fixed" ? t("Fixed · Iguales para todos", "Fixed · Same for all") : t("Open · Ajuste por piloto", "Open · Per driver")]);
+  if (kind === "practice") details.push([t("Reglajes", "Car setup"), setupModeOf(career) === "fixed" ? t("Fijos · Iguales para todos", "Fixed · Same for all") : t("Libres · Ajuste por piloto", "Open · Per driver")]);
   if (kind === "practice" || kind === "shootout") {
     const format = weekendSessionFormat(career, kind);
     const minutes = format.segments.map((segment) => Math.round(segment.duration / 60));
@@ -274,7 +274,7 @@ function WeekendResults({ kind, onContinue }) {
   // practice-goals-summary (WKD-2, RF-WKD-03): what practice left the player's drivers.
   const summary = kind === "practice" && setupModeOf(career) === "open" ? practiceSummaryOf({ weekend: career.weekend, drivers: driversOf(career.world, career.teamId) }) : undefined;
   return <SessionResults table={table} teams={career.world.teams} meta={raceName(currentRace(career).name)} summary={summary} onContinue={onContinue}>
-    {kind === "practice" && setupModeOf(career) === "fixed" && <Panel title="Fixed">{t("Toda la parrilla conserva el mismo reglaje para el resto del fin de semana.", "The entire field keeps the same setup for the rest of the weekend.")}</Panel>}
+    {kind === "practice" && setupModeOf(career) === "fixed" && <Panel title={t("Reglajes fijos", "Fixed setups")}>{t("Toda la parrilla conserva el mismo reglaje para el resto del fin de semana.", "The entire field keeps the same setup for the rest of the weekend.")}</Panel>}
     {table.decisions?.length > 0 && <TiaDecisions summary={table} />}
   </SessionResults>;
 }
@@ -364,8 +364,8 @@ function Practice({ rules }) {
     <>
       <div className="oc-lab-wrap" ref={bar}>
         <div className="oc-lab-bar">
-          {fixed ? <><IconLock size={19}/><b>Fixed</b>{t("Mismo reglaje para toda la parrilla", "Identical setup across the grid")}</> : <>
-            <b>Open · {t("Reglajes", "Setup")}</b>
+          {fixed ? <><IconLock size={19}/><b>{t("Reglajes fijos", "Fixed setups")}</b>{t("Mismo reglaje para toda la parrilla", "Identical setup across the grid")}</> : <>
+            <b>{t("Reglajes libres", "Open setups")}</b>
             {drivers.map(d => <button key={d.id} type="button" aria-pressed={selected === d.id} onClick={() => show(d.id)}>
               {d.name} {career.weekend.runs?.[d.id]?.last && <span>{Math.round(career.weekend.runs[d.id].last.score * 100)}%</span>}
             </button>)}
@@ -484,7 +484,7 @@ function Qualifying({ rules, onLive }) {
                     ))}
                   </div>
                 ) : (
-                  !entry && <p className="wk-note">{setupModeOf(career) === "fixed" ? t("Fixed · Reglaje común para toda la parrilla", "Fixed · Shared grid setup") : t("Sin datos de libres.", "No practice data.")}</p>
+                  !entry && <p className="wk-note">{setupModeOf(career) === "fixed" ? t("Reglajes fijos: el mismo para toda la parrilla", "Fixed setups: the same for the whole grid") : t("Sin datos de libres.", "No practice data.")}</p>
                 )}
               </section>
             );

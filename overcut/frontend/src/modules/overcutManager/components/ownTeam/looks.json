@@ -1,0 +1,1114 @@
+{
+  "$comment": "RF-CAR-06, RF-FIN-05. Estilos de partida del estudio de Mi equipo: identidades y patrocinadores inventados por OverCut. Los valores siguen data/own-team.json y pasan por normalizeBrand.",
+  "looks": [
+    {
+      "id": "boreal",
+      "name": "Boreal Racing",
+      "short": "BOR",
+      "country": "fi",
+      "hq": "oxon",
+      "brand": {
+        "city": "Rovaniemi",
+        "colors": {
+          "primary": "#0fb5a6",
+          "secondary": "#0b1c33",
+          "accent": "#dff7f2"
+        },
+        "logo": {
+          "shape": "hexagon",
+          "field": "diagonal",
+          "symbol": "mountain",
+          "layout": "stacked",
+          "font": "condensed",
+          "colors": {
+            "field": "secondary",
+            "field2": "primary",
+            "symbol": "accent",
+            "border": "primary",
+            "text": "accent"
+          }
+        },
+        "parts": {
+          "nose": "a",
+          "sidepods": "b",
+          "cover": "a",
+          "frontWing": "a",
+          "rearWing": "b"
+        },
+        "livery": {
+          "pattern": "sweep",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "metallic",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "secondary",
+            "floor": "carbon",
+            "frontWing": "secondary",
+            "rearWing": "secondary",
+            "mirrors": "accent",
+            "halo": "secondary"
+          },
+          "number": "italic",
+          "numberColor": "secondary",
+          "rim": "#0b1c33"
+        },
+        "sponsors": [
+          {
+            "slot": "sidepod",
+            "name": "Kuvanta",
+            "color": "accent"
+          },
+          {
+            "slot": "rearWing",
+            "name": "Ondaria",
+            "color": "accent"
+          }
+        ],
+        "suit": {
+          "style": "shoulders",
+          "base": "secondary",
+          "trim": "primary"
+        },
+        "helmet": {
+          "style": "rays",
+          "base": "secondary",
+          "trim": "primary"
+        }
+      },
+      "motto": {
+        "es": "El frío también corre",
+        "en": "The cold races too"
+      }
+    },
+    {
+      "id": "lince",
+      "name": "Lince Motorsport",
+      "short": "LIN",
+      "country": "es",
+      "hq": "barcelona",
+      "brand": {
+        "city": "Jaén",
+        "colors": {
+          "primary": "#e4571f",
+          "secondary": "#241612",
+          "accent": "#f6e7cf"
+        },
+        "logo": {
+          "shape": "shield",
+          "field": "halves",
+          "symbol": "wolf",
+          "layout": "stacked",
+          "font": "archivo",
+          "colors": {
+            "field": "primary",
+            "field2": "secondary",
+            "symbol": "accent",
+            "border": "accent",
+            "text": "accent"
+          }
+        },
+        "parts": {
+          "nose": "b",
+          "sidepods": "a",
+          "cover": "c",
+          "frontWing": "b",
+          "rearWing": "a"
+        },
+        "livery": {
+          "pattern": "chevron",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "satin",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "secondary",
+            "floor": "carbon",
+            "frontWing": "secondary",
+            "rearWing": "primary",
+            "mirrors": "secondary",
+            "halo": "secondary"
+          },
+          "number": "block",
+          "numberColor": "accent",
+          "rim": "#241612"
+        },
+        "sponsors": [
+          {
+            "slot": "sidepod",
+            "name": "Zafral",
+            "color": "accent"
+          },
+          {
+            "slot": "nose",
+            "name": "Olmeda",
+            "color": "accent"
+          }
+        ],
+        "suit": {
+          "style": "sash",
+          "base": "primary",
+          "trim": "secondary"
+        },
+        "helmet": {
+          "style": "halves",
+          "base": "primary",
+          "trim": "secondary"
+        }
+      },
+      "motto": {
+        "es": "Ver antes que nadie",
+        "en": "See it first"
+      }
+    },
+    {
+      "id": "vulcano",
+      "name": "Corse Vulcano",
+      "short": "VUL",
+      "country": "it",
+      "hq": "maranello",
+      "brand": {
+        "city": "Catania",
+        "colors": {
+          "primary": "#9d1424",
+          "secondary": "#1c0d12",
+          "accent": "#f0c14b"
+        },
+        "logo": {
+          "shape": "crest",
+          "field": "solid",
+          "symbol": "flame",
+          "layout": "stacked",
+          "font": "serif",
+          "colors": {
+            "field": "primary",
+            "field2": "secondary",
+            "symbol": "accent",
+            "border": "accent",
+            "text": "accent"
+          }
+        },
+        "parts": {
+          "nose": "c",
+          "sidepods": "a",
+          "cover": "b",
+          "frontWing": "b",
+          "rearWing": "c"
+        },
+        "livery": {
+          "pattern": "retro",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "gloss",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "primary",
+            "floor": "carbon",
+            "frontWing": "primary",
+            "rearWing": "primary",
+            "mirrors": "accent",
+            "halo": "secondary"
+          },
+          "number": "plate",
+          "numberColor": "secondary",
+          "rim": "#c79a35"
+        },
+        "sponsors": [
+          {
+            "slot": "cover",
+            "name": "Brumaria",
+            "color": "accent"
+          },
+          {
+            "slot": "rearWing",
+            "name": "Zafral",
+            "color": "accent"
+          }
+        ],
+        "suit": {
+          "style": "sides",
+          "base": "primary",
+          "trim": "accent"
+        },
+        "helmet": {
+          "style": "stripe",
+          "base": "primary",
+          "trim": "accent"
+        }
+      },
+      "motto": {
+        "es": "Nacidos del fuego",
+        "en": "Born of fire"
+      }
+    },
+    {
+      "id": "kitsune",
+      "name": "Kitsune Works",
+      "short": "KIT",
+      "country": "jp",
+      "hq": "tokyo",
+      "brand": {
+        "city": "Nagano",
+        "colors": {
+          "primary": "#f4f3ef",
+          "secondary": "#d6264b",
+          "accent": "#1b1e2b"
+        },
+        "logo": {
+          "shape": "circle",
+          "field": "sunburst",
+          "symbol": "wave",
+          "layout": "symbol",
+          "font": "condensed",
+          "colors": {
+            "field": "primary",
+            "field2": "accent",
+            "symbol": "secondary",
+            "border": "secondary",
+            "text": "accent"
+          }
+        },
+        "parts": {
+          "nose": "b",
+          "sidepods": "c",
+          "cover": "a",
+          "frontWing": "a",
+          "rearWing": "b"
+        },
+        "livery": {
+          "pattern": "ribbon",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "gloss",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "primary",
+            "floor": "carbon",
+            "frontWing": "secondary",
+            "rearWing": "secondary",
+            "mirrors": "accent",
+            "halo": "accent"
+          },
+          "number": "outline",
+          "numberColor": "secondary",
+          "rim": "#f4f3ef"
+        },
+        "sponsors": [
+          {
+            "slot": "sidepod",
+            "name": "Sollune",
+            "color": "accent"
+          },
+          {
+            "slot": "nose",
+            "name": "Tindrel",
+            "color": "accent"
+          }
+        ],
+        "suit": {
+          "style": "hoops",
+          "base": "primary",
+          "trim": "secondary"
+        },
+        "helmet": {
+          "style": "crown",
+          "base": "primary",
+          "trim": "secondary"
+        }
+      },
+      "motto": {
+        "es": "Un paso, mil trazadas",
+        "en": "One step, a thousand lines"
+      }
+    },
+    {
+      "id": "garua",
+      "name": "Garúa Racing",
+      "short": "GAR",
+      "country": "ar",
+      "hq": "sao-paulo",
+      "brand": {
+        "city": "Mar del Plata",
+        "colors": {
+          "primary": "#5fa8dc",
+          "secondary": "#f5f7fa",
+          "accent": "#14233f"
+        },
+        "logo": {
+          "shape": "badge",
+          "field": "stripes",
+          "symbol": "wave",
+          "layout": "inline",
+          "font": "archivo",
+          "colors": {
+            "field": "primary",
+            "field2": "secondary",
+            "symbol": "accent",
+            "border": "accent",
+            "text": "secondary"
+          }
+        },
+        "parts": {
+          "nose": "a",
+          "sidepods": "a",
+          "cover": "b",
+          "frontWing": "c",
+          "rearWing": "a"
+        },
+        "livery": {
+          "pattern": "twin",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "gloss",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "primary",
+            "floor": "carbon",
+            "frontWing": "accent",
+            "rearWing": "accent",
+            "mirrors": "secondary",
+            "halo": "accent"
+          },
+          "number": "italic",
+          "numberColor": "accent",
+          "rim": "#14233f"
+        },
+        "sponsors": [
+          {
+            "slot": "sidepod",
+            "name": "Marnika",
+            "color": "accent"
+          },
+          {
+            "slot": "tub",
+            "name": "Quarvo",
+            "color": "accent"
+          }
+        ],
+        "suit": {
+          "style": "halves",
+          "base": "primary",
+          "trim": "secondary"
+        },
+        "helmet": {
+          "style": "stripe",
+          "base": "secondary",
+          "trim": "primary"
+        }
+      },
+      "motto": {
+        "es": "Bajo el agua somos más",
+        "en": "Stronger in the rain"
+      }
+    },
+    {
+      "id": "nocturna",
+      "name": "Nocturna GP",
+      "short": "NOC",
+      "country": "pt",
+      "hq": "barcelona",
+      "brand": {
+        "city": "Oporto",
+        "colors": {
+          "primary": "#191a2b",
+          "secondary": "#6d3df0",
+          "accent": "#c9ff3d"
+        },
+        "logo": {
+          "shape": "diamond",
+          "field": "solid",
+          "symbol": "comet",
+          "layout": "stacked",
+          "font": "mono",
+          "colors": {
+            "field": "primary",
+            "field2": "secondary",
+            "symbol": "accent",
+            "border": "secondary",
+            "text": "accent"
+          }
+        },
+        "parts": {
+          "nose": "c",
+          "sidepods": "b",
+          "cover": "c",
+          "frontWing": "a",
+          "rearWing": "b"
+        },
+        "livery": {
+          "pattern": "facet",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "matte",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "secondary",
+            "floor": "carbon",
+            "frontWing": "primary",
+            "rearWing": "secondary",
+            "mirrors": "accent",
+            "halo": "primary"
+          },
+          "number": "stencil",
+          "numberColor": "accent",
+          "rim": "#c9ff3d"
+        },
+        "sponsors": [
+          {
+            "slot": "sidepod",
+            "name": "Vextral",
+            "color": "accent"
+          },
+          {
+            "slot": "rearWing",
+            "name": "Quarvo",
+            "color": "accent"
+          }
+        ],
+        "suit": {
+          "style": "sash",
+          "base": "primary",
+          "trim": "accent"
+        },
+        "helmet": {
+          "style": "visor",
+          "base": "primary",
+          "trim": "accent"
+        }
+      },
+      "motto": {
+        "es": "La noche es nuestra",
+        "en": "The night is ours"
+      }
+    },
+    {
+      "id": "papagayo",
+      "name": "Papagaio Racing",
+      "short": "PAP",
+      "country": "br",
+      "hq": "sao-paulo",
+      "brand": {
+        "city": "Recife",
+        "colors": {
+          "primary": "#ffc21a",
+          "secondary": "#0a6b4f",
+          "accent": "#123a8a"
+        },
+        "logo": {
+          "shape": "circle",
+          "field": "quarters",
+          "symbol": "eagle",
+          "layout": "stacked",
+          "font": "condensed",
+          "colors": {
+            "field": "secondary",
+            "field2": "accent",
+            "symbol": "primary",
+            "border": "primary",
+            "text": "primary"
+          }
+        },
+        "parts": {
+          "nose": "a",
+          "sidepods": "b",
+          "cover": "c",
+          "frontWing": "b",
+          "rearWing": "a"
+        },
+        "livery": {
+          "pattern": "blocks",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "gloss",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "secondary",
+            "floor": "carbon",
+            "frontWing": "secondary",
+            "rearWing": "accent",
+            "mirrors": "accent",
+            "halo": "secondary"
+          },
+          "number": "block",
+          "numberColor": "accent",
+          "rim": "#ffc21a"
+        },
+        "sponsors": [
+          {
+            "slot": "sidepod",
+            "name": "Sollune",
+            "color": "accent"
+          },
+          {
+            "slot": "cover",
+            "name": "Pelikor",
+            "color": "primary"
+          }
+        ],
+        "suit": {
+          "style": "shoulders",
+          "base": "primary",
+          "trim": "secondary"
+        },
+        "helmet": {
+          "style": "rays",
+          "base": "primary",
+          "trim": "secondary"
+        }
+      },
+      "motto": {
+        "es": "Color a trescientos",
+        "en": "Colour at full speed"
+      }
+    },
+    {
+      "id": "rotwald",
+      "name": "Rotwald Rennsport",
+      "short": "ROT",
+      "country": "de",
+      "hq": "cologne",
+      "brand": {
+        "city": "Freiburg",
+        "colors": {
+          "primary": "#c3c8cf",
+          "secondary": "#b3121d",
+          "accent": "#17191d"
+        },
+        "logo": {
+          "shape": "wing",
+          "field": "solid",
+          "symbol": "gear",
+          "layout": "symbol",
+          "font": "archivo",
+          "colors": {
+            "field": "accent",
+            "field2": "secondary",
+            "symbol": "primary",
+            "border": "primary",
+            "text": "primary"
+          }
+        },
+        "parts": {
+          "nose": "b",
+          "sidepods": "a",
+          "cover": "a",
+          "frontWing": "b",
+          "rearWing": "c"
+        },
+        "livery": {
+          "pattern": "stripe",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "metallic",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "primary",
+            "floor": "carbon",
+            "frontWing": "accent",
+            "rearWing": "accent",
+            "mirrors": "secondary",
+            "halo": "accent"
+          },
+          "number": "block",
+          "numberColor": "accent",
+          "rim": "#b3121d"
+        },
+        "sponsors": [
+          {
+            "slot": "sidepod",
+            "name": "Hexalor",
+            "color": "accent"
+          },
+          {
+            "slot": "nose",
+            "name": "Tindrel",
+            "color": "accent"
+          }
+        ],
+        "suit": {
+          "style": "sides",
+          "base": "primary",
+          "trim": "secondary"
+        },
+        "helmet": {
+          "style": "stripe",
+          "base": "primary",
+          "trim": "secondary"
+        }
+      },
+      "motto": {
+        "es": "Precisión con carácter",
+        "en": "Precision with character"
+      }
+    },
+    {
+      "id": "alize",
+      "name": "Alizé Course",
+      "short": "ALI",
+      "country": "fr",
+      "hq": "viry",
+      "brand": {
+        "city": "La Rochelle",
+        "colors": {
+          "primary": "#1840b8",
+          "secondary": "#ff8fae",
+          "accent": "#ffffff"
+        },
+        "logo": {
+          "shape": "pentagon",
+          "field": "diagonal",
+          "symbol": "wings",
+          "layout": "stacked",
+          "font": "serif",
+          "colors": {
+            "field": "primary",
+            "field2": "secondary",
+            "symbol": "accent",
+            "border": "accent",
+            "text": "accent"
+          }
+        },
+        "parts": {
+          "nose": "c",
+          "sidepods": "b",
+          "cover": "a",
+          "frontWing": "b",
+          "rearWing": "a"
+        },
+        "livery": {
+          "pattern": "fade",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "satin",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "secondary",
+            "floor": "carbon",
+            "frontWing": "primary",
+            "rearWing": "secondary",
+            "mirrors": "accent",
+            "halo": "primary"
+          },
+          "number": "italic",
+          "numberColor": "accent",
+          "rim": "#ff8fae"
+        },
+        "sponsors": [
+          {
+            "slot": "sidepod",
+            "name": "Ondaria",
+            "color": "accent"
+          },
+          {
+            "slot": "rearWing",
+            "name": "Marnika",
+            "color": "primary"
+          }
+        ],
+        "suit": {
+          "style": "halves",
+          "base": "primary",
+          "trim": "secondary"
+        },
+        "helmet": {
+          "style": "halves",
+          "base": "primary",
+          "trim": "secondary"
+        }
+      },
+      "motto": {
+        "es": "Con el viento a favor",
+        "en": "With the wind behind us"
+      }
+    },
+    {
+      "id": "prairie",
+      "name": "Prairie Speed",
+      "short": "PRA",
+      "country": "us",
+      "hq": "charlotte",
+      "brand": {
+        "city": "Tulsa",
+        "colors": {
+          "primary": "#f3ead7",
+          "secondary": "#1f5a4a",
+          "accent": "#d98a1f"
+        },
+        "logo": {
+          "shape": "shield",
+          "field": "stripes",
+          "symbol": "horse",
+          "layout": "stacked",
+          "font": "serif",
+          "colors": {
+            "field": "secondary",
+            "field2": "#184638",
+            "symbol": "primary",
+            "border": "accent",
+            "text": "primary"
+          }
+        },
+        "parts": {
+          "nose": "a",
+          "sidepods": "c",
+          "cover": "b",
+          "frontWing": "c",
+          "rearWing": "a"
+        },
+        "livery": {
+          "pattern": "split",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "satin",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "secondary",
+            "floor": "carbon",
+            "frontWing": "secondary",
+            "rearWing": "secondary",
+            "mirrors": "accent",
+            "halo": "secondary"
+          },
+          "number": "plate",
+          "numberColor": "secondary",
+          "rim": "#1f5a4a"
+        },
+        "sponsors": [
+          {
+            "slot": "sidepod",
+            "name": "Olmeda",
+            "color": "secondary"
+          },
+          {
+            "slot": "cover",
+            "name": "Pelikor",
+            "color": "primary"
+          }
+        ],
+        "suit": {
+          "style": "hoops",
+          "base": "primary",
+          "trim": "secondary"
+        },
+        "helmet": {
+          "style": "crown",
+          "base": "secondary",
+          "trim": "primary"
+        }
+      },
+      "motto": {
+        "es": "Siempre un poco más lejos",
+        "en": "Always a little further"
+      }
+    },
+    {
+      "id": "kestrel",
+      "name": "Highland Falcon",
+      "short": "HIF",
+      "country": "gb",
+      "hq": "oxon",
+      "brand": {
+        "city": "Inverness",
+        "colors": {
+          "primary": "#16523a",
+          "secondary": "#e9d9a6",
+          "accent": "#0c1f18"
+        },
+        "logo": {
+          "shape": "crest",
+          "field": "chevron",
+          "symbol": "eagle",
+          "layout": "stacked",
+          "font": "serif",
+          "colors": {
+            "field": "primary",
+            "field2": "accent",
+            "symbol": "secondary",
+            "border": "secondary",
+            "text": "secondary"
+          }
+        },
+        "parts": {
+          "nose": "c",
+          "sidepods": "a",
+          "cover": "c",
+          "frontWing": "a",
+          "rearWing": "a"
+        },
+        "livery": {
+          "pattern": "solid",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "gloss",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "primary",
+            "floor": "carbon",
+            "frontWing": "primary",
+            "rearWing": "primary",
+            "mirrors": "secondary",
+            "halo": "secondary"
+          },
+          "number": "plate",
+          "numberColor": "accent",
+          "rim": "#d6c48c"
+        },
+        "sponsors": [
+          {
+            "slot": "cover",
+            "name": "Brumaria",
+            "color": "secondary"
+          },
+          {
+            "slot": "nose",
+            "name": "Hexalor",
+            "color": "secondary"
+          }
+        ],
+        "suit": {
+          "style": "plain",
+          "base": "primary",
+          "trim": "secondary"
+        },
+        "helmet": {
+          "style": "stripe",
+          "base": "primary",
+          "trim": "secondary"
+        }
+      },
+      "motto": {
+        "es": "Desde arriba se ve mejor",
+        "en": "The view is better from above"
+      }
+    },
+    {
+      "id": "neon",
+      "name": "Pulso 9",
+      "short": "PU9",
+      "country": "nl",
+      "hq": "cologne",
+      "brand": {
+        "city": "Eindhoven",
+        "colors": {
+          "primary": "#ff3d7f",
+          "secondary": "#10132b",
+          "accent": "#28e0ff"
+        },
+        "logo": {
+          "shape": "square",
+          "field": "checker",
+          "symbol": "bolt",
+          "layout": "inline",
+          "font": "mono",
+          "colors": {
+            "field": "secondary",
+            "field2": "accent",
+            "symbol": "accent",
+            "border": "primary",
+            "text": "accent"
+          }
+        },
+        "parts": {
+          "nose": "b",
+          "sidepods": "b",
+          "cover": "c",
+          "frontWing": "c",
+          "rearWing": "a"
+        },
+        "livery": {
+          "pattern": "halftone",
+          "angle": 0,
+          "scale": 1,
+          "offset": 0,
+          "finish": "gloss",
+          "zones": {
+            "nose": "primary",
+            "tub": "primary",
+            "sidepods": "primary",
+            "cover": "secondary",
+            "floor": "carbon",
+            "frontWing": "secondary",
+            "rearWing": "primary",
+            "mirrors": "accent",
+            "halo": "secondary"
+          },
+          "number": "stencil",
+          "numberColor": "secondary",
+          "rim": "#28e0ff"
+        },
+        "sponsors": [
+          {
+            "slot": "sidepod",
+            "name": "Kuvanta",
+            "color": "accent"
+          },
+          {
+            "slot": "rearWing",
+            "name": "Vextral",
+            "color": "accent"
+          }
+        ],
+        "suit": {
+          "style": "sash",
+          "base": "secondary",
+          "trim": "primary"
+        },
+        "helmet": {
+          "style": "visor",
+          "base": "secondary",
+          "trim": "primary"
+        }
+      },
+      "motto": {
+        "es": "Nunca en silencio",
+        "en": "Never silent"
+      }
+    }
+  ],
+  "palettes": [
+    [
+      "#f2b705",
+      "#10294f",
+      "#f3f1e9"
+    ],
+    [
+      "#c8102e",
+      "#14151a",
+      "#f3f1e9"
+    ],
+    [
+      "#0fb5a6",
+      "#0b1c33",
+      "#dff7f2"
+    ],
+    [
+      "#e4571f",
+      "#241612",
+      "#f6e7cf"
+    ],
+    [
+      "#1840b8",
+      "#ff8fae",
+      "#ffffff"
+    ],
+    [
+      "#16523a",
+      "#e9d9a6",
+      "#0c1f18"
+    ],
+    [
+      "#191a2b",
+      "#6d3df0",
+      "#c9ff3d"
+    ],
+    [
+      "#f4f3ef",
+      "#d6264b",
+      "#1b1e2b"
+    ],
+    [
+      "#5fa8dc",
+      "#f5f7fa",
+      "#14233f"
+    ],
+    [
+      "#c3c8cf",
+      "#b3121d",
+      "#17191d"
+    ],
+    [
+      "#ffc21a",
+      "#0a6b4f",
+      "#123a8a"
+    ],
+    [
+      "#ff3d7f",
+      "#10132b",
+      "#28e0ff"
+    ],
+    [
+      "#5b2a86",
+      "#f29f05",
+      "#f7efe5"
+    ],
+    [
+      "#7a1b2e",
+      "#d9c3a0",
+      "#22252b"
+    ]
+  ],
+  "swatches": [
+    "#c8102e",
+    "#e4571f",
+    "#ff8a1f",
+    "#f2b705",
+    "#ffe14d",
+    "#a8d600",
+    "#16a05d",
+    "#16523a",
+    "#0fb5a6",
+    "#28c4e8",
+    "#5fa8dc",
+    "#1840b8",
+    "#10294f",
+    "#6d3df0",
+    "#8e2f8f",
+    "#ff3d7f",
+    "#ff8fae",
+    "#7a1b2e",
+    "#5c3a21",
+    "#d9c3a0",
+    "#f3f1e9",
+    "#c3c8cf",
+    "#6f7782",
+    "#14151a"
+  ],
+  "sponsors": [
+    "Kuvanta",
+    "Ondaria",
+    "Zafral",
+    "Olmeda",
+    "Brumaria",
+    "Sollune",
+    "Tindrel",
+    "Marnika",
+    "Quarvo",
+    "Vextral",
+    "Pelikor",
+    "Hexalor"
+  ],
+  "codeLimit": 6000
+}

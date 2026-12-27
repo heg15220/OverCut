@@ -11,6 +11,7 @@ import { PHASES, constructorStandings, currentRace, driverStandings, nextAction,
 import { objectiveStatus } from "../engine/board";
 import { carRankOf, seatsFor } from "../engine/market";
 import { carRatingOf } from "../engine/car";
+import { designOpen, ownTeamOf } from "../engine/ownTeam";
 import { driversOf } from "../engine/world";
 import { circuitFor } from "../engine/venue";
 import { raceRainChance } from "../engine/weather";
@@ -35,6 +36,7 @@ export default function Central() {
           t(`Temporada ${career.year} · ${races} Grandes Premios`, `${career.year} season · ${races} Grands Prix`)}
       />
       {!winter && <SeasonDiary />}
+      {!winter && <SeasonDesign />}
       <div className="mn-home__grid">
         {winter ? <WinterDesk /> : <NextRace />}
         <CarCard />
@@ -46,6 +48,22 @@ export default function Central() {
         <News />
       </div>
     </div>
+  );
+}
+
+/** RF-CAR-06: until the first race, the owner always has the way back to the drawing board. */
+function SeasonDesign() {
+  const { career, go } = useManager();
+  if (!ownTeamOf(career) || !designOpen(career)) return null;
+  return (
+    <section className="mn-panel mn-home-design">
+      <TeamBadge team={career.world.teams[career.teamId]} size={44} />
+      <div>
+        <h2>{t(`El coche de ${career.year}`, `The ${career.year} car`)}</h2>
+        <p>{t("Hasta la primera carrera puedes rediseñar gratis las piezas, los colores, el logotipo y la equipación.", "Until the first race you can redesign the parts, colours, logo and kit for free.")}</p>
+      </div>
+      <button type="button" className="mn-btn" onClick={() => go("myteam", { design: true })}><IconTyre size={16} />{t("Diseñar", "Design")}</button>
+    </section>
   );
 }
 
@@ -266,7 +284,7 @@ function MiniStandings() {
       label: t("Equipo", "Team"),
       render: (row) => (
         <span className="mn-dt__team">
-          <TeamStripe color={teamOf(row.teamId)?.color} />
+          <TeamStripe color={teamOf(row.teamId)?.color} team={teamOf(row.teamId)} />
           {teamOf(row.teamId)?.name}
         </span>
       ),
@@ -281,7 +299,7 @@ function MiniStandings() {
       label: t("Piloto", "Driver"),
       render: (row) => (
         <span className="mn-dt__team">
-          <TeamStripe color={teamOf(row.teamId)?.color} />
+          <TeamStripe color={teamOf(row.teamId)?.color} team={teamOf(row.teamId)} />
           {row.name}
         </span>
       ),
@@ -352,7 +370,7 @@ function LastRace() {
         {podium.map((row) => (
           <li key={row.driverId} className={row.teamId === career.teamId ? "is-own" : ""}>
             <b>{row.position}</b>
-            <TeamStripe color={career.world.teams[row.teamId]?.color} />
+            <TeamStripe color={career.world.teams[row.teamId]?.color} team={career.world.teams[row.teamId]} />
             <span>{row.name}</span>
             <em>{gapText(row)}</em>
           </li>

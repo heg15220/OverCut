@@ -21,8 +21,10 @@ import java.util.zip.GZIPOutputStream;
 @Transactional
 public class CareerModeSaveService {
 
-    private static final int MAX_JSON_BYTES = 256 * 1024;
-    private static final int MAX_COMPRESSED_BYTES = 96 * 1024;
+    // RNF-06. The largest OverCut Manager career measured (5 seasons, mid-weekend) takes 515 KiB of JSON and
+    // 96 KiB compressed. With its envelope, the JSON stays under the 1 MiB body Nginx accepts by default.
+    private static final int MAX_JSON_BYTES = 960 * 1024;
+    private static final int MAX_COMPRESSED_BYTES = 256 * 1024;
     private static final String CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
     private static final int CODE_LENGTH = 12;
 

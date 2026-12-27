@@ -33,7 +33,7 @@ export function Classification({ career, summary }) {
           label: t("Piloto", "Driver"),
           render: (row) => (
             <span className="mn-dt__team">
-              <TeamStripe color={teamOf(row.teamId)?.color} />
+              <TeamStripe color={teamOf(row.teamId)?.color} team={teamOf(row.teamId)} />
               {row.name}
               {row.driverId === summary.fastestLap && <span className="mn-se-fl">{t("VR", "FL")}</span>}
             </span>
@@ -200,7 +200,7 @@ function RoundDetail({ career, index, circuit, onOpen }) {
             {result.rows.slice(0, 3).map((row) => (
               <li key={row.driverId} className={row.teamId === career.teamId ? "is-own" : ""}>
                 <b>{row.position}</b>
-                <TeamStripe color={career.world.teams[row.teamId]?.color} />
+                <TeamStripe color={career.world.teams[row.teamId]?.color} team={career.world.teams[row.teamId]} />
                 <span>{row.name}</span>
                 <em>{row.position === 1 ? (result.weather !== "dry" ? <IconRain size={14} title={t("Lluvia", "Rain")} /> : null) : gapText(row)}</em>
               </li>
@@ -320,7 +320,7 @@ export default function Calendar() {
                     if (!winner) return <span className="mn-ds-muted">{row.index === career.round ? t("Siguiente", "Next") : ""}</span>;
                     return (
                       <span className="mn-dt__team">
-                        <TeamStripe color={career.world.teams[winner.teamId]?.color} />
+                        <TeamStripe color={career.world.teams[winner.teamId]?.color} team={career.world.teams[winner.teamId]} />
                         {winner.name}
                         {row.result.weather !== "dry" && <IconRain size={14} title={t("Lluvia", "Rain")} />}
                       </span>

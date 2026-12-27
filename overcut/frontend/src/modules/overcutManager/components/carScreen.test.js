@@ -53,11 +53,11 @@ describe("Car screen", () => {
     expect(career.rd.designs[0]).toMatchObject({ part: "frontWing", pace: "intense" });
   });
 
-  it("RF-3D-06, RNF-09 identifies the fallback for a custom entry without a GLB", () => {
+  it("RF-CAR-06, RF-3D-02 gives a custom entry the own car of its era, not the procedural fallback", () => {
     const career = createCareer(context, { year: 2016, teamId: "williams", seed: "ui-custom" });
     career.world.teams[career.teamId].custom = true;
     render(<Harness career={career} />);
-    expect(screen.getByText(/procedural model of the 2016 era/i)).toBeInTheDocument();
+    expect(screen.queryByText(/procedural model of the 2016 era/i)).toBeNull();
   });
 
   it("builds two units of a design and fits them, and shows aero allocation from 2021", () => {

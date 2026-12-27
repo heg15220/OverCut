@@ -90,12 +90,16 @@ import { boxPointOf, etaToBox, stepSequence } from "../components/director/pitSe
 import { isTopCut, paceCut } from "./cutPacing";
 import { recordReplay, replayFrameAt, replayPoseAt, tracksideFor } from "../components/replay/replayBuffer";
 import broadcast from "../data/balance/broadcast.json";
-import scDynamics from "../data/balance/safety-car-dynamics.json";
-import { easeAttitude, isScSnapshot, scAttitudeOf, scLightLevels, scLightsOn, scPoseOf } from "./safetyCarView";
-import { createSafetyCarAsset, safetyCarAsset } from "./assets/safetyCarAsset";
+import { easeAttitude, isScSnapshot, scInEra, scAttitudeOf, scLightLevels, scLightsOn, scPoseOf } from "./safetyCarView";
+import { createSafetyCarAsset, primeSafetyCar, safetyCarAsset } from "./assets/safetyCarAsset";
+import { buildSafetyCar } from "./safetyCarModel";
 import { createRenderer, environmentFor } from "./studio";
 import { carAssetFor, circuitAssetFor } from "./assets/manifest";
 import { createAssetCar } from "./assets/assetCar";
+import { createOwnCar } from "./ownCar/ownCar";
+import { ownNumberOf, ownTeamOf } from "./ownCar/ownTeams";
+import { disposeOwnKit } from "./ownKit/textures";
+import { useManager } from "../components/context";
 import { dressDriver, setOwnHeadHidden } from "./assets/helmets";
 import { hidesOwnHead } from "./assets/helmetPick";
 import { hasSeasonPack, loadSeasonPack } from "../engine/packs/seasonPacks";
@@ -212,81 +216,7 @@ const unwrap = (from, to) => {
   return target;
 };
 
-/**
- * A generic safety car: a low coupÃ© with a light bar in two halves that flash in turn (CAM-5,
- * broadcast.json scView.model and scLights; no make or livery of a real one). `setLights([l, r])`
- * sets each half's brightness (0..1), `roll(metres)` turns the wheels; PF-3: `setAttitude({ pitch, roll, steer })`
- * pitches (+ nose up) and rolls (+ right side down) the body on a pivot (safety-car-dynamics.json view.pivotHeightM)
- * and steers the front wheels (+ right), as the GLB does (three/assets/safetyCarAsset.js poseLevel).
- */
-const buildSafetyCar = () => {
-  const look = SC_VIEW.model;
-  const group = new THREE.Group();
-  const paint = new THREE.MeshPhysicalMaterial({ color: look.paint, metalness: 0.7, roughness: 0.25, clearcoat: 1 });
-  const dark = new THREE.MeshStandardMaterial({ color: look.dark, roughness: 0.3, metalness: 0.4 });
-  const pivotY = SC_BODY.pivotHeightM;
-  const chassis = new THREE.Group();
-  chassis.position.y = pivotY;
-  chassis.rotation.order = "YZX";
-  group.add(chassis);
-  const body = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.7, 1.95), paint);
-  body.position.y = 0.55 - pivotY;
-  const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.5, 1.6), dark);
-  cabin.position.set(-0.3, 1.1 - pivotY, 0);
-  chassis.add(body, cabin);
-  // The light bar: one half on each side of the roof.
-  const halves = [0.3, -0.3].map((z) => {
-    const material = new THREE.MeshStandardMaterial({ color: look.lightBase, emissive: look.lightOn, emissiveIntensity: look.emissiveOn });
-    const half = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.58), material);
-    half.position.set(-0.3, 1.42 - pivotY, z);
-    chassis.add(half);
-    return material;
-  });
-  const lit = new THREE.Color(look.lightBase);
-  const off = new THREE.Color(look.lightOff);
-  const wheels = [];
-  const steering = [];
-  [[1.45, 0.88], [1.45, -0.88], [-1.45, 0.88], [-1.45, -0.88]].forEach(([x, z]) => {
-    const hub = new THREE.Group();
-    hub.position.set(x, 0.33, z);
-    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.28, 20), dark);
-    wheel.rotation.x = Math.PI / 2;
-    hub.add(wheel);
-    group.add(hub);
-    wheels.push(wheel);
-    if (x > 0) steering.push(hub);
-  });
-  group.traverse((node) => {
-    node.castShadow = true;
-  });
-  own(group, "safetyCar");
-  let spun = 0;
-  group.userData.setLights = (levels) => {
-    halves.forEach((material, index) => {
-      const level = levels[index] ?? 0;
-      material.emissiveIntensity = look.emissiveOn * level;
-      material.color.copy(off).lerp(lit, level);
-    });
-  };
-  group.userData.roll = (metres) => {
-    spun += metres;
-    wheels.forEach((wheel) => {
-      wheel.rotation.y = -spun / 0.33;
-    });
-  };
-  // Here +X is forward and +Z the right: nose up = +Z rotation, right side down = +X rotation, steer right = −Y.
-  group.userData.setAttitude = ({ pitch = 0, roll = 0, steer = 0 } = {}) => {
-    chassis.rotation.z = pitch;
-    chassis.rotation.x = roll;
-    steering.forEach((hub) => {
-      hub.rotation.y = -steer;
-    });
-  };
-  return group;
-};
-
 const SC_VIEW = broadcast.scView;
-const SC_BODY = scDynamics.view;
 
 /**
  * INCIDENTS INC-5: a car's axles and half tracks in its own frame (+x forward from the middle of the wheelbase), for the
@@ -321,6 +251,7 @@ const partCopyOf = (state, id, part) => {
 };
 
 export default function Race3D({ active = true, onPhase, onFailure, circuit, year, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null, incidents = null }) {
+  const ownTeams = useManager()?.career?.world?.teams;
   const mount = useRef(null);
   const props = useRef({});
   props.current = { active, onPhase, onFailure, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd, incidents };
@@ -415,6 +346,8 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     };
     world.current = state;
     let disposed = false;
+    // The safety car waits behind the grid in the opening shot: asked for before the grid, it is there in time.
+    if (scInEra(year)) primeSafetyCar(renderer);
     const skyReady = createSkyDome()
       .then((dome) => {
         if (disposed) return;
@@ -531,6 +464,10 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
       state.envBaker.dispose();
       // Every paint material the view made wet (shared liveries, GLB materials, old LODs) back to dry.
       state.wetPaint.restore();
+      // RF-CAR-06: the own team's painted sheets, garage and kit textures belong to this renderer.
+      state.carObjects.forEach((entry) => entry.object.userData.own?.dispose());
+      state.pitCrew?.garages.dispose();
+      disposeOwnKit();
       state.post?.dispose();
       if (state.mask) {
         state.mask.target.dispose();
@@ -777,14 +714,18 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
       if (state.carObjects.has(car.id)) return;
       const mate = seenTeams.get(car.teamId) || 0;
       seenTeams.set(car.teamId, mate + 1);
-      const procedural = buildCar({ year, color: car.color, color2: car.color2, name: car.teamName || car.short || "", number: index + 1, compound: car.compound, tcam: mate ? "#f5e400" : "#111318" });
+      // RF-CAR-06: the player's own team wears its brand; everyone else's car is built as always.
+      const own3D = ownTeamOf(ownTeams, car.teamId);
+      const procedural = own3D ? null : buildCar({ year, color: car.color, color2: car.color2, name: car.teamName || car.short || "", number: index + 1, compound: car.compound, tcam: mate ? "#f5e400" : "#111318" });
       // The team's real car when the manifest has one for this season (RF-3D-01); its era's procedural car otherwise.
       const asset = carAssetFor(year, car.teamId);
-      const object = asset ? createAssetCar({ asset, placeholder: procedural, renderer: state.renderer, year }) : procedural;
+      const object = own3D
+        ? createOwnCar({ ...own3D, year, number: ownNumberOf(own3D.team, mate), compound: car.compound, tcam: mate ? "#f5e400" : "#111318", renderer: state.renderer })
+        : asset ? createAssetCar({ asset, placeholder: procedural, renderer: state.renderer, year }) : procedural;
       object.userData.carId = car.id;
       if (object.userData.firstLevel) firstLevels.push(object.userData.firstLevel);
       // The driver in his helmet of this season and the team's suit (three/assets/helmets.js; RF-3D-02, RF-3D-05).
-      dressDriver(object, { driverId: car.driverId ?? car.id, year, grandPrixId, round, calendar: state.calendar || null, team: { id: car.teamId, color: car.color, color2: car.color2 }, renderer: state.renderer });
+      dressDriver(object, { driverId: car.driverId ?? car.id, year, grandPrixId, round, calendar: state.calendar || null, team: { id: car.teamId, color: car.color, color2: car.color2, ...(own3D ? { brand: own3D.brand, short: own3D.short, name: own3D.name } : {}) }, renderer: state.renderer });
       own(object, "car");
       state.scene.add(object);
       // F1-game name tag: position on the team colour, flag, surname, gap.
@@ -830,6 +771,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
         if (entry) {
           state.scene.remove(entry.object);
           entry.rainLights?.dispose();
+          entry.object.userData.own?.dispose();
           // The wet paint stays tracked by the view (shared materials other cars may still wear): all of it,
           // old LODs included, goes back to dry when the view closes (state.wetPaint.restore).
         }
@@ -1198,7 +1140,7 @@ function step(state, props, dt) {
     if (!state.safetyCar) {
       // The safety car's GLB (data/safety-car.json) over the procedural one while it loads or if it cannot (RF-3D-02).
       const scAsset = safetyCarAsset();
-      state.safetyCar = scAsset ? own(createSafetyCarAsset({ asset: scAsset, placeholder: buildSafetyCar(), renderer: state.renderer }), "safetyCar") : buildSafetyCar();
+      state.safetyCar = scAsset ? own(createSafetyCarAsset({ asset: scAsset, placeholder: buildSafetyCar(), renderer: state.renderer }), "safetyCar") : own(buildSafetyCar(), "safetyCar");
       state.scene.add(state.safetyCar);
     }
     const object = state.safetyCar;

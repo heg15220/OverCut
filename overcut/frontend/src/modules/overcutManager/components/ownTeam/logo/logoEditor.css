@@ -1,0 +1,80 @@
+/* The logo editor of Mi equipo (RF-CAR-06, RNF-09). Tokens from OvercutManager.css, docs/manager/DESIGN.md §2. */
+.lg { container-type: inline-size; min-width: 0; color: var(--mn-text); font-size: var(--mn-fs-14); }
+.lg-cols { display: grid; gap: var(--mn-s-4); min-width: 0; }
+.lg-view { position: relative; display: grid; gap: var(--mn-s-3); min-width: 0; align-content: start; }
+.lg-stage { height: 200px; padding: var(--mn-s-5); border-radius: var(--mn-r-3); }
+.lg-stage svg, .lg-proofs svg { display: block; }
+.lg-proofs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mn-s-2); }
+.lg-proofs > span { height: 64px; padding: var(--mn-s-2); border-radius: var(--mn-r-2); }
+.lg-proofs__row { display: flex; align-items: center; justify-content: center; gap: var(--mn-s-2); background: var(--mn-surface-2); }
+.lg-proofs__row b { font-size: var(--mn-fs-13); font-weight: 600; }
+.lg-tools { display: grid; }
+.lg-tools .mn-btn { min-height: 44px; }
+
+.lg-issues { display: grid; gap: var(--mn-s-2); margin: 0; padding: 0; list-style: none; }
+.lg-issues li { display: flex; align-items: center; gap: var(--mn-s-2); padding: var(--mn-s-2) var(--mn-s-3); border-radius: var(--mn-r-2); background: var(--mn-warn-soft); font-size: var(--mn-fs-13); }
+.lg-issues li > svg { flex: none; color: var(--mn-warn); }
+.lg-issues li > span { flex: 1; min-width: 0; }
+.lg-issues .mn-btn { min-height: 32px; }
+.lg-message:empty { position: absolute; }
+.lg-message { margin: 0; color: var(--mn-text-2); font-size: var(--mn-fs-13); line-height: 1.4; }
+.lg-message.is-error { color: var(--mn-neg); }
+
+.lg-controls { min-width: 0; }
+.lg-controls .mn-tabs { display: flex; flex-wrap: wrap; }
+@container (max-width: 420px) { .lg-controls .mn-tabs { flex-wrap: nowrap; justify-content: space-between; } .lg-controls .mn-tabs button { padding-inline: 10px; } }
+.lg-panel { display: grid; gap: var(--mn-s-5); padding-top: var(--mn-s-4); min-width: 0; }
+.lg-ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--mn-s-2); }
+.lg-ideas button {
+  display: grid; gap: var(--mn-s-2); min-width: 0; padding: var(--mn-s-3); border: 1px solid transparent; border-radius: var(--mn-r-2);
+  background: var(--mn-surface-1); color: var(--mn-text-2); font: inherit; font-size: var(--mn-fs-12); cursor: pointer;
+  transition: background-color var(--mn-dur-1) var(--mn-ease), border-color var(--mn-dur-1) var(--mn-ease);
+}
+.lg-ideas button:hover { background: var(--mn-surface-2); border-color: var(--mn-hairline-strong); color: var(--mn-text); }
+
+.lg-group, .lg-ink { min-width: 0; margin: 0; padding: 0; border: 0; }
+.lg-group > legend, .lg-group > h4, .lg-ink > legend, .lg-text > span, .lg-slider > span {
+  float: none; width: auto; margin: 0 0 var(--mn-s-2); padding: 0; color: var(--mn-text-2); font-family: var(--mn-font); font-size: var(--mn-fs-13); font-weight: 600; line-height: 1.4;
+}
+.lg-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: var(--mn-s-2); }
+.lg-tiles--wide { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+.lg-tile {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: var(--mn-s-1); min-width: 0; min-height: 76px; margin: 0; padding: var(--mn-s-2) var(--mn-s-1);
+  border: 1px solid transparent; border-radius: var(--mn-r-2); background: var(--mn-surface-1); color: var(--mn-text-2); cursor: pointer;
+  transition: background-color var(--mn-dur-1) var(--mn-ease), border-color var(--mn-dur-1) var(--mn-ease), color var(--mn-dur-1) var(--mn-ease);
+}
+.lg-tile:hover { background: var(--mn-surface-2); color: var(--mn-text); }
+.lg-tile.is-on { border-color: var(--mn-accent); background: var(--mn-accent-soft); color: var(--mn-text); }
+.lg-tile input, .lg-swatch input[type="radio"] { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.lg-tile:focus-within:has(:focus-visible), .lg-swatch:has(:focus-visible) { outline: 2px solid var(--mn-accent); outline-offset: 2px; }
+.lg-tile__art { display: grid; place-items: center; width: 40px; height: 40px; }
+.lg-tile__art svg { display: block; width: 100%; height: 100%; }
+.lg-tile__art b { font-size: var(--mn-fs-14); font-weight: 700; }
+.lg-tiles--wide .lg-tile { gap: var(--mn-s-2); padding-bottom: 10px; }
+.lg-tiles--wide .lg-tile__art { width: 100%; height: 56px; padding: 0 var(--mn-s-2); }
+.lg-tile__name { max-width: 100%; font-size: var(--mn-fs-12); line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+
+.lg-slider { display: grid; grid-template-columns: 1fr auto; margin: 0; }
+.lg-slider output { color: var(--mn-text); font-size: var(--mn-fs-13); font-variant-numeric: tabular-nums; }
+.lg-slider input { grid-column: 1 / -1; width: 100%; height: 28px; margin: 0; accent-color: var(--mn-accent); cursor: pointer; }
+
+.lg-ink__row { display: flex; flex-wrap: wrap; gap: var(--mn-s-2); }
+.lg-swatch { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 4px; border: 2px solid transparent; border-radius: var(--mn-r-2); cursor: pointer; }
+.lg-swatch i { width: 100%; height: 100%; border-radius: var(--mn-r-1); box-shadow: inset 0 0 0 1px var(--mn-hairline-strong); }
+.lg-swatch.is-on { border-color: var(--mn-accent); }
+.lg-swatch--own { display: inline-flex; align-items: center; gap: var(--mn-s-2); width: auto; padding-right: var(--mn-s-3); color: var(--mn-text-2); font-size: var(--mn-fs-13); }
+.lg-swatch--own input { width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--mn-r-1); background: none; cursor: pointer; }
+
+.lg-upload { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mn-s-2); }
+.lg-upload img { border-radius: var(--mn-r-2); background: var(--mn-surface-3); object-fit: contain; }
+.lg-upload .mn-btn { min-height: 44px; }
+.lg .lg-note { margin: var(--mn-s-2) 0 0; color: var(--mn-text-3); font-size: var(--mn-fs-12); line-height: 1.45; }
+.lg-text { display: grid; margin: 0; }
+.lg-text input { width: 100%; min-height: 44px; padding: 0 var(--mn-s-3); border: 1px solid var(--mn-hairline-strong); border-radius: var(--mn-r-2); background: var(--mn-surface-0); color: var(--mn-text); font: inherit; font-size: 16px; }
+.lg-text small { margin-top: var(--mn-s-2); color: var(--mn-text-3); font-size: var(--mn-fs-12); }
+
+@container (min-width: 720px) {
+  .lg-cols { grid-template-columns: minmax(260px, 5fr) minmax(0, 8fr); gap: var(--mn-s-6); }
+  .lg-view { position: sticky; top: calc(var(--mn-site-top, 0px) + var(--mn-s-4)); align-self: start; }
+  .lg-stage { height: 280px; }
+}

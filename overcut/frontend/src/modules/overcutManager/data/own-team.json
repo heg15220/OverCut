@@ -1,0 +1,40 @@
+{
+  "$comment": "RF-CAR-06, RNF-07. Catálogo de Mi equipo (docs/manager/MI-EQUIPO.md). Diseño propio de OverCut: sin marcas ni recursos ajenos. Los textos ES/EN van en components/ownTeam/texts.js (RNF-08).",
+  "version": 1,
+  "eras": [
+    { "id": "e1976", "from": 1976, "to": 1982 },
+    { "id": "e1983", "from": 1983, "to": 1988 },
+    { "id": "e1989", "from": 1989, "to": 1993 },
+    { "id": "e1994", "from": 1994, "to": 1997 },
+    { "id": "e1998", "from": 1998, "to": 2008 },
+    { "id": "e2009", "from": 2009, "to": 2013 },
+    { "id": "e2014", "from": 2014, "to": 2016 },
+    { "id": "e2017", "from": 2017, "to": 2021 },
+    { "id": "e2022", "from": 2022, "to": 2025 },
+    { "id": "e2026", "from": 2026, "to": 2026 }
+  ],
+  "zones": ["nose", "tub", "sidepods", "cover", "floor", "frontWing", "rearWing", "mirrors", "halo"],
+  "parts": { "nose": ["a", "b", "c"], "sidepods": ["a", "b", "c"], "cover": ["a", "b", "c"], "frontWing": ["a", "b", "c"], "rearWing": ["a", "b", "c"] },
+  "roles": ["primary", "secondary", "accent", "carbon"],
+  "finishes": ["gloss", "satin", "matte", "metallic"],
+  "patterns": ["solid", "split", "stripe", "twin", "chevron", "sweep", "blocks", "fade", "halftone", "facet", "ribbon", "retro"],
+  "numberStyles": ["block", "italic", "outline", "stencil", "plate"],
+  "logo": {
+    "shapes": ["none", "shield", "circle", "hexagon", "diamond", "crest", "badge", "wing", "square", "pentagon"],
+    "fields": ["solid", "halves", "quarters", "diagonal", "stripes", "chevron", "sunburst", "checker"],
+    "symbols": ["none", "bolt", "bull", "horse", "eagle", "lion", "wolf", "shark", "phoenix", "crown", "star", "helmet", "piston", "gear", "wheel", "flag", "wings", "arrow", "mountain", "wave", "flame", "comet", "monogram"],
+    "layouts": ["stacked", "inline", "symbol", "wordmark"],
+    "fonts": ["archivo", "condensed", "serif", "mono"]
+  },
+  "suitStyles": ["plain", "shoulders", "sash", "sides", "halves", "hoops"],
+  "helmetStyles": ["plain", "stripe", "halves", "crown", "visor", "rays"],
+  "limits": { "name": 28, "fullName": 48, "short": 3, "motto": 48, "city": 32, "image": 20000, "sponsors": 6, "number": 99 },
+  "sponsorSlots": ["sidepod", "cover", "nose", "rearWing", "frontWing", "tub"],
+  "defaults": {
+    "primary": "#f2b705", "secondary": "#10294f", "accent": "#f3f1e9",
+    "logo": { "shape": "shield", "field": "diagonal", "symbol": "monogram", "layout": "stacked", "font": "archivo", "symbolScale": 1, "symbolY": 0, "border": 0.06, "text": "", "colors": { "field": "primary", "field2": "secondary", "symbol": "accent", "border": "secondary", "text": "accent" } },
+    "livery": { "pattern": "sweep", "angle": 0, "scale": 1, "offset": 0, "finish": "gloss", "zones": { "nose": "primary", "tub": "primary", "sidepods": "primary", "cover": "secondary", "floor": "carbon", "frontWing": "secondary", "rearWing": "secondary", "mirrors": "accent", "halo": "secondary" }, "number": "italic", "numberColor": "accent", "rim": "#17191d", "logoSize": 1 },
+    "suit": { "style": "shoulders", "base": "primary", "trim": "secondary" },
+    "helmet": { "style": "stripe", "base": "secondary", "trim": "primary" }
+  }
+}

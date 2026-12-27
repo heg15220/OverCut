@@ -37,7 +37,7 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { offsetSpan, pathOf } from "../engine/trackGeometry";
 import HUD_DATA from "../data/balance/hud.json";
-import { Flag, Segmented, Tabs, Tyre, readableOn } from "./atoms";
+import { Flag, OwnTeamMark, Segmented, Tabs, Tyre, readableOn } from "./atoms";
 import { IconAlert, IconArrowDown, IconArrowRight, IconArrowUp, IconChevronLeft, IconChevronRight, IconFlag, IconPlay, IconRadio } from "./icons";
 import { MARK_ICON, bannerIconOf, bannerToneOf } from "./incidentIcons";
 import "./styles/tia.css";
@@ -252,7 +252,7 @@ const RowTyre = ({ tyre }) =>
   );
 
 /**
- * The tower. `rows` are { id, position, code, color, value, gapSec, tyre: { compound, age }, flags: { user, out, pit,
+ * The tower. `rows` are { id, position, code, color, team? (for the badge of a team you built), value, gapSec, tyre: { compound, age }, flags: { user, out, pit,
  * eliminated, fastest, focus, battle, danger, incident, outLap, inLap, finished, drs } }; `modes` is
  * { options, value, onChange } or null; `flag` the flag state { kind, label } (HUD-2: the header is tinted, with the
  * words, for the kinds of hud.json tower.header). VIEW-01 (HUD-C1): `fold` { open, onToggle, rows } - over the
@@ -369,6 +369,7 @@ export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag 
               <i className="lv-row__stripe" aria-hidden="true" />
               <span className="lv-row__code">
                 {row.code}
+                <OwnTeamMark team={row.team} className="lv-own-mark" />
                 {move ? (
                   <span className={`lv-row__move ${move > 0 ? "is-up" : "is-down"}`} title={move > 0 ? t("Gana un puesto", "Gained a place") : t("Pierde un puesto", "Lost a place")}>
                     {move > 0 ? <IconArrowUp size={16} /> : <IconArrowDown size={16} />}

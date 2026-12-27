@@ -23,6 +23,8 @@ beforeEach(() => {
   global.fetch = jest.fn(() => Promise.reject(new Error("offline")));
   window.localStorage.clear();
   window.scrollTo = jest.fn();
+  // The wall of a desktop: jsdom's 1024 x 768 gets the phone's HUD (HudZones.js), which has no timing tower.
+  Object.assign(window, { innerWidth: 1600, innerHeight: 900 });
 });
 
 afterEach(() => {
@@ -112,6 +114,8 @@ describe("OvercutManager", () => {
     // WKD-1 (RF-WKD-02): each session opens at its gate - manage it, simulate it or go up to the race.
     expect(await screen.findByRole("radio", { name: /simulate up to the race/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^confirm$/i }));
+    // RF-WKD-03/04: practice opens on the first driver's set-up bench; the wall is one click away.
+    fireEvent.click(await screen.findByRole("button", { name: /^go to track$/i }));
     // RF-WKD-03: practice is played - every driver of yours has a run plan and "Go out".
     expect(await screen.findAllByRole("button", { name: /^go out$/i })).toHaveLength(2);
     fireEvent.click(screen.getByRole("button", { name: /skip practice/i }));
@@ -169,9 +173,12 @@ describe("OvercutManager", () => {
     await startWizard();
     fireEvent.click(screen.getByRole("button", { name: /create my own team/i }));
     fireEvent.click(screen.getByRole("button", { name: /next/i }));
-    fireEvent.change(screen.getByPlaceholderText("OverCut Racing"), { target: { value: "Seam Racing" } });
-    fireEvent.click(screen.getByRole("button", { name: /garagiste/i }));
-    fireEvent.click(screen.getByRole("button", { name: /next/i }));
+    // RF-CAR-06: the studio (docs/manager/MI-EQUIPO.md); everything but the name has a default.
+    fireEvent.click(screen.getByRole("tab", { name: "Identity" }));
+    fireEvent.change(screen.getByLabelText("Team name"), { target: { value: "Seam Racing" } });
+    fireEvent.click(screen.getByRole("tab", { name: "Project" }));
+    fireEvent.click(screen.getByText(/garagiste/i));
+    fireEvent.click(screen.getByRole("button", { name: /go to the drivers/i }));
     const rows = screen.getAllByRole("button").filter((element) => element.classList.contains("mn-su-driver"));
     fireEvent.click(rows[0]);
     fireEvent.click(rows[1]);

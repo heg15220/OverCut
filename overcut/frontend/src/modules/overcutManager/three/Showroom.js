@@ -16,6 +16,8 @@ import { createRenderer, studioEnvironmentFor } from "./studio";
 import { createContactShadow } from "./contactShadow";
 import { carAssetFor, carChoicesFor } from "./assets/manifest";
 import { createAssetCar } from "./assets/assetCar";
+import { createOwnCar } from "./ownCar/ownCar";
+import { ownCarAssetFor } from "./ownCar/ownCarAsset";
 import { frameTurntable } from "./showroomFraming";
 import { dressDriver } from "./assets/helmets";
 import { HelmetCredits } from "./HelmetCredits";
@@ -62,13 +64,22 @@ const measure = (turntable, car) => {
   return { radius: Math.hypot(size.x, size.z) / 2, minY: box.min.y, maxY: box.max.y };
 };
 
-export default function Showroom({ year = 2024, color = "#c8102e", color2, name = "", number = null, height = 220, className = "", label, teamRef = null, margin = 0.06, drivers = null, formulaId = null }) {
+/**
+ * `brand` (RF-CAR-06, engine/ownTeam/brand.js) shows the player's own car in place of a team's; with `short` and
+ * `number`. A new brand repaints the car on the turntable, so a slider can be dragged; the model stays.
+ */
+export default function Showroom({ year = 2024, color = "#c8102e", color2, name = "", number = null, height = 220, className = "", label, teamRef = null, margin = 0.06, drivers = null, formulaId = null, brand = null, short = "" }) {
   // RF-3D-06: the team's drivers of the season - the first one sits in the car with his helmet, and every
   // helmet is credited with its sources and confidence (three/assets/helmetPick.js helmetCredits).
   const seated = Array.isArray(drivers) && drivers.length ? drivers[0] : null;
   const seatedId = seated?.driverId || null;
   // The team's real car of that season when the manifest has it (RF-3D-01), with its author and licence (RF-3D-06).
-  const asset = teamRef ? carAssetFor(year, teamRef, { formulaId }) : null;
+  const own = Boolean(brand);
+  const asset = own ? ownCarAssetFor(year) : teamRef ? carAssetFor(year, teamRef, { formulaId }) : null;
+  const paint = useRef(null);
+  paint.current = { brand, short, name, number, color, color2 };
+  // The own car's colours arrive through its paint: they never rebuild it.
+  const [bodyColor, bodyColor2, bodyName, bodyNumber] = own ? [null, null, null, null] : [color, color2, name, number];
   const chassis = asset && !asset.formulaId ? carChoicesFor(year, teamRef)[0]?.label || asset.chassis : asset?.chassis;
   const mount = useRef(null);
   const state = useRef({});
@@ -213,6 +224,8 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
       floor.material.dispose();
       contact.dispose();
       renderer.dispose();
+      // The GLBs stay cached and hold on to the buffers they had here: only losing the context frees it (RNF-02).
+      renderer.forceContextLoss();
       host.removeChild(canvas);
     };
   }, [height]);
@@ -226,12 +239,14 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
   useEffect(() => {
     const s = state.current;
     if (!s.turntable) return undefined;
-    const procedural = buildCar({ year, color, color2, name, number, compound: year >= 2007 ? "soft" : null });
+    const compound = year >= 2007 ? "soft" : null;
     // The hero level (2048 px textures) only where it shows: a canvas at least ~700 device pixels wide (Car
     // screen, phone at 2x). Small cards (Central at 1x) get LOD0, which the race needs anyway.
     const devicePixels = (mount.current?.clientWidth || 0) * (window.devicePixelRatio || 1);
-    const car = asset ? createAssetCar({ asset, placeholder: procedural, renderer: s.renderer, year, closeUp: true, hero: devicePixels >= HERO_MIN_PX }) : procedural;
-    dressDriver(car, { driverId: seatedId, year, team: { id: teamRef, color, color2 }, renderer: s.renderer, closeUp: true });
+    const close = devicePixels >= HERO_MIN_PX;
+    const procedural = own ? null : buildCar({ year, color: bodyColor, color2: bodyColor2, name: bodyName, number: bodyNumber, compound });
+    const car = own ? createOwnCar({ ...paint.current, year, compound, renderer: s.renderer, closeUp: true, hero: close }) : asset ? createAssetCar({ asset, placeholder: procedural, renderer: s.renderer, year, closeUp: true, hero: close }) : procedural;
+    dressDriver(car, { driverId: seatedId, year, team: { id: teamRef, color: paint.current.color, color2: paint.current.color2, ...(own ? { brand: paint.current.brand, short: paint.current.short, name: paint.current.name } : {}) }, renderer: s.renderer, closeUp: true });
     s.turntable.add(car);
     s.car = car;
     s.fit = measure(s.turntable, car);
@@ -240,13 +255,22 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
     return () => {
       s.turntable.remove(car);
       if (s.car === car) s.car = null;
+      car.userData.own?.dispose();
     };
-  }, [year, color, color2, name, number, asset, height, seatedId, teamRef]);
+  }, [year, own, bodyColor, bodyColor2, bodyName, bodyNumber, asset, height, seatedId, teamRef]);
+
+  // The brand on the car already there: colours and parts at once, drawings a moment later (own-livery.json liveMs).
+  useEffect(() => {
+    const car = state.current.car;
+    if (!brand || !car?.userData.own) return;
+    car.userData.own.set({ brand, short, name, number });
+    car.userData.driver?.update({ team: { id: teamRef, color, color2, brand, short, name } });
+  }, [brand, short, name, number, color, color2, teamRef]);
 
   return (
     <figure className={`mn-showroom-frame ${className}`}>
       <div ref={mount} className="mn-showroom" style={{ height }} role="img" aria-label={label || name} />
-      {asset && (
+      {asset && !own && (
         <figcaption className="mn-showroom__credit">
           {chassis ? `${chassis} · ` : ""}
           {asset.source ? (
@@ -263,7 +287,7 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
           {asset.status === "review" ? " · por revisar" : ""}
         </figcaption>
       )}
-      {Array.isArray(drivers) && drivers.length > 0 && <HelmetCredits year={year} drivers={drivers.map((driver) => ({ ...driver, team: { id: teamRef, color, color2 } }))} />}
+      {Array.isArray(drivers) && drivers.length > 0 && <HelmetCredits year={year} drivers={drivers.map((driver) => ({ ...driver, team: { id: teamRef, color, color2, ...(own ? { brand, short, name } : {}) } }))} />}
       <SafetyCarCredit year={year} />
     </figure>
   );

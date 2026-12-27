@@ -31,6 +31,9 @@ import { FIGURE, baseMaterialName, bodyFor, glbDriverOf, helmetCacheFamily, helm
 import cockpitData from "../../data/car-cockpit.json";
 import cameraData from "../../data/balance/cameras.json";
 import { racewearLevels } from "./racewear";
+import { kitBrandOf, suitOf } from "../ownKit/kit";
+import { ownHelmetSlot, ownPrimitiveMaterial } from "../ownKit/helmetPaint";
+import { suitMaterialFor } from "../ownKit/suitMaterial";
 
 export { paintDesign, painterFrame, zoneOf } from "./helmetPainter";
 
@@ -66,6 +69,7 @@ export const helmetTexture = (design) => {
 const materialCache = new Map();
 /** The shell material of a design: its painted texture (or its base colour) with its finish. Shared. */
 export const helmetMaterialFor = (design) => {
+  if (design.own) return ownPrimitiveMaterial(design);
   const key = `${design.id}|${design.base}|${design.finish || "gloss"}`;
   if (materialCache.has(key)) return materialCache.get(key);
   const finish = P.finishes[design.finish || "gloss"] || P.finishes.gloss;
@@ -87,8 +91,11 @@ export const visorMaterialFor = (tint = "smoke") => {
 };
 
 const suitCache = new Map();
-/** The suit of a team in a season: its first colour (neutral before team colours, suit.eraNeutralTo). */
-export const suitColorOf = (year, team = {}) => (year <= FIGURE.suit.eraNeutralTo || !team.color ? FIGURE.suit.neutralColor : team.color);
+/**
+ * The suit of a team in a season: its first colour (neutral before team colours, suit.eraNeutralTo); an own team's, the
+ * base of the overalls it designed (RF-CAR-06).
+ */
+export const suitColorOf = (year, team = {}) => (kitBrandOf(team) ? suitOf(kitBrandOf(team), year).base : year <= FIGURE.suit.eraNeutralTo || !team.color ? FIGURE.suit.neutralColor : team.color);
 const suitMaterial = (color) => {
   if (!suitCache.has(color)) {
     const material = new THREE.MeshStandardMaterial({ color, roughness: FIGURE.suit.roughness });
@@ -252,7 +259,7 @@ export const buildArms = (seat, suitColor) => {
 
 /** Our own primitive helmet (the same shape as three/carModel.js's), centred on the origin. */
 let primitiveGeometry = null;
-const helmetPrimitive = () => {
+export const helmetPrimitive = () => {
   if (!primitiveGeometry) {
     const shell = new THREE.SphereGeometry(PROC.helmetRadiusM, 28, 20, Math.PI);
     shell.scale(...PROC.helmetScale);
@@ -286,9 +293,10 @@ const materialsOf = (node) => (Array.isArray(node.material) ? node.material : no
  *   - the visor strip shows only with the design's strip colour or in the Zylon era;
  *   - the livery texture wraps (its UVs leave [0,1] at the nape);
  *   - the see-through parts (visor, strip, tear-off) draw after the shell and cast no shadow.
+ *   - an own team's design (`design.own`, RF-CAR-06) is painted on the shell another design lends.
  * Older GLBs with other node names are left as they are. Returns what it changed, for the tests.
  */
-export const prepareHelmetScene = (scene, { design = null, shell = null } = {}, config = FIGURE.helmetGlb) => {
+export const prepareHelmetScene = (scene, { design = null, shell = null, closeUp = false } = {}, config = FIGURE.helmetGlb) => {
   const features = shell?.features || {};
   const slotOf = Object.fromEntries(Object.entries(config.materials).map(([slot, name]) => [name, slot]));
   const see = new Set(config.transparentMaterials);
@@ -309,6 +317,11 @@ export const prepareHelmetScene = (scene, { design = null, shell = null } = {}, 
     const clear = slots.some((slot) => see.has(slot));
     node.castShadow = !clear;
     if (clear) node.renderOrder = config.transparentRenderOrder;
+    if (design?.own) {
+      const next = materialsOf(node).map((material, k) => ownHelmetSlot(design, slots[k], material, closeUp));
+      node.material = Array.isArray(node.material) ? next : next[0];
+      return;
+    }
     materialsOf(node).forEach((material, k) => {
       if (slots[k] === "livery" && material.map && material.map.wrapS !== THREE.RepeatWrapping) {
         material.map.wrapS = THREE.RepeatWrapping;
@@ -350,7 +363,7 @@ export const createHelmetLod = ({ asset, design = null, shell = null, manifest =
     load(helmetUrl(entry.file, manifest), renderer, { family, label: entry.file })
       .then((gltf) => {
         if (lod.userData.disposed) return;
-        lod.addLevel(glbLevel(gltf, { design, shell }), closeUp ? 0 : distanceOf(level));
+        lod.addLevel(glbLevel(gltf, { design, shell, closeUp }), closeUp ? 0 : distanceOf(level));
         if (!lod.visible) {
           lod.visible = true;
           onShow();
@@ -388,8 +401,9 @@ export const createHelmetLod = ({ asset, design = null, shell = null, manifest =
  * Tint a body GLB's suit materials with the team's colours, and its gloves and boots with suit.glovesColor /
  * suit.bootsColor (driver-figure.json glbFrame). The skinned body includes a second head.
  * Give its materials private copies so the visor never hides another driver's face or changes the cache.
+ * `own` ({ brand, year, short, name, closeUp }): the overalls an own team designed (RF-CAR-06, three/ownKit).
  */
-export const tintSuit = (root, color, color2 = null) => {
+export const tintSuit = (root, color, color2 = null, own = null) => {
   const suit = new Set(FIGURE.glbFrame.suitMaterials);
   const accent = new Set(FIGURE.glbFrame.suitAccentMaterials);
   const glove = new Set(FIGURE.glbFrame.glovesMaterials || []);
@@ -405,6 +419,7 @@ export const tintSuit = (root, color, color2 = null) => {
         headMaterials.push(copy);
         return copy;
       }
+      if (own && (suit.has(name) || accent.has(name))) return suitMaterialFor({ mesh: node, frame: root.children.length === 1 ? root.children[0] : root, material, slot: suit.has(name) ? "suit" : "trim", ...own });
       const tint = suit.has(name) ? color : accent.has(name) && color2 ? color2 : glove.has(name) ? FIGURE.suit.glovesColor : boot.has(name) ? FIGURE.suit.bootsColor : null;
       if (!tint) return material;
       const copy = material.clone();
@@ -470,7 +485,7 @@ const dressHead = (slot, pick, { at, renderer, closeUp, manifest, load }) => {
 };
 
 // Swap only the suit and arms. Retain the car's head group across body changes.
-const mountBody = ({ rig, figure, head, fallback, body, suit, team, renderer, closeUp, manifest, load }) => {
+const mountBody = ({ rig, figure, head, fallback, body, suit, team, year, renderer, closeUp, manifest, load }) => {
   const { arms, seat } = rig;
   rig.setBodyDistance = racewearLevels({
     body, closeUp,
@@ -478,7 +493,8 @@ const mountBody = ({ rig, figure, head, fallback, body, suit, team, renderer, cl
     original: entry => load(helmetUrl(entry.file, manifest), renderer, { family: helmetCacheFamily(manifest), label: entry.file }),
     install(gltf) {
       const level = glbLevel(gltf, null, true);
-      const headMaterials = tintSuit(level, suit, team.color2 || null);
+      const brand = kitBrandOf(team);
+      const headMaterials = tintSuit(level, suit, team.color2 || null, brand && { brand, year, short: team.short, name: team.name, closeUp });
       level.updateMatrixWorld(true);
       const socket = level.getObjectByName(FIGURE.glbFrame.headSocketNode);
       // Without a socket node, the entry's headSocketM (GLB frame: -Z ahead) turned like the level.
@@ -552,7 +568,7 @@ const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load, 
   };
   const fallback = placeTorso();
   if (body?.lods?.length) {
-    mountBody({ rig, figure, head, fallback, body, suit, team, renderer, closeUp, manifest, load });
+    mountBody({ rig, figure, head, fallback, body, suit, team, year, renderer, closeUp, manifest, load });
   }
   return { figure, slot: { group: head, helmet, lod: null }, seat, rig };
 };
@@ -579,7 +595,7 @@ const poseRig = (rig, angle) => {
 /**
  * Put the driver into a car built by three/carModel.js buildCar or three/assets/assetCar.js
  * createAssetCar. `context`: { driverId, year, grandPrixId?, round?, calendar?, team: { id, color,
- * color2 }, renderer?, closeUp? }. Returns the controller kept in `car.userData.driver`:
+ * color2, and for an own team brand, short, name }, renderer?, closeUp? }. Returns the controller kept in `car.userData.driver`:
  * { pick, key, heads, update(patch) } - `update` re-picks (e.g. once the season's calendar is known) and
  * redraws only when the helmet changed.
  */
@@ -630,6 +646,8 @@ export const dressDriver = (car, context, { index, manifest = HELMET_MANIFEST, l
     if (!rig.restFrame) rig.restFrame = rig.frame || wheelFrameOf(rig.seat.wheel);
   });
   const controller = {
+    // The pit crew and the garage of an own team dress as its drivers do (three/pitCrewRig.js; RF-CAR-06).
+    team: ctx.team,
     pick: null,
     key: null,
     heads,

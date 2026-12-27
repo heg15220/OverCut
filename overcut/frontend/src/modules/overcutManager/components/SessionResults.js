@@ -245,7 +245,7 @@ const columnsFor = (table, teams) => {
     label: t("Piloto", "Driver"),
     render: (row) => (
       <span className="wk-driver">
-        <TeamStripe color={teams[row.teamId]?.color} />
+        <TeamStripe color={teams[row.teamId]?.color} team={teams[row.teamId]} />
         <span>{row.name}</span>
         {row.fastest && <span className="wk-best" title={t("Vuelta rápida", "Fastest lap")}>{t("VR", "FL")}</span>}
         {row.out !== null && row.out !== undefined && <span className="wk-res__out">{t(`fuera en ${table.segments[row.out]}`, `out in ${table.segments[row.out]}`)}</span>}

@@ -27,6 +27,7 @@ import driverAliases from "../../data/helmets/driver-aliases.json";
 import rawManifest from "../../data/manager-helmets.json";
 import shellEras from "../../data/helmet-shells.json";
 import { designFor } from "../../engine/packs/helmetDesigns";
+import { KIT, kitBrandOf, ownHelmetDesign } from "../ownKit/kit";
 import { allowed } from "./manifest";
 
 export const FIGURE = figure;
@@ -130,17 +131,22 @@ export const fallbackDesign = ({ driverId = null, teamId = null, year, color, co
 
 /**
  * The design a driver wears: { design, match } with match "race" (one-off of that GP), "season",
- * "earlier" (nearest earlier design of that driver) or "fallback" (team colours).
+ * "earlier" (nearest earlier design of that driver) or "fallback" (team colours). In an own team (RF-CAR-06) a driver
+ * without a documented design of his own wears the brand's helmet ("own"); a real design always stays.
  */
 export const pickDesign = ({ driverId, year, grandPrixId = null, round = null, calendar = null, team = {} }, index = defaultDesignIndex()) => {
   const driver = driverId ? index.get(driverId) : null;
+  const brand = kitBrandOf(team);
+  const own = brand && { design: ownHelmetDesign(brand, { driverId, year, short: team.short || "" }), match: "own" };
   if (driver) {
     const gp = gpOf({ grandPrixId, round, calendar });
     const live = designFor(driver, year, gp, roundOfFor({ grandPrixId: gp, round, calendar }));
+    if (own && (live || earlierDesign(driver, year))?.fallback) return own;
     if (live) return { design: live, match: live.race ? "race" : "season" };
     const earlier = earlierDesign(driver, year);
     if (earlier) return { design: earlier, match: "earlier" };
   }
+  if (own) return own;
   return { design: fallbackDesign({ driverId, teamId: team.id, year, color: team.color, color2: team.color2 }), match: "fallback" };
 };
 
@@ -240,6 +246,15 @@ export const helmetAssetFor = (designId, year, manifest = HELMET_MANIFEST, optio
   return allowed(entry, options) ? entry : null;
 };
 
+/**
+ * RF-CAR-06, RF-3D-02: the helmet GLB that lends its shell to an own team's design - any of the year's shell, as they
+ * differ only in their livery, which three/ownKit/helmetPaint.js repaints. Before the first shell (1980), the oldest.
+ */
+const lenderFor = (year, manifest, options) => {
+  const shell = shellFor(Math.max(year, KIT.helmet.donorShellYear), manifest);
+  return { shell, asset: (shell && manifest.helmets.find((helmet) => helmet.shell === shell.id && helmet.lods?.length && allowed(helmet, options))) || null };
+};
+
 /** The key a driver's helmet is cached and compared by: design, shell and file version. */
 export const helmetKeyOf = ({ design, shell, asset }, manifest = HELMET_MANIFEST) =>
   `${design.id}|${shell?.id || "procedural"}|${asset ? manifest.hash : "painted"}`;
@@ -251,6 +266,10 @@ export const helmetKeyOf = ({ design, shell, asset }, manifest = HELMET_MANIFEST
 export const helmetFor = (context, { index = defaultDesignIndex(), manifest = HELMET_MANIFEST, isPublic } = {}) => {
   const { design, match } = pickDesign(context, index);
   const options = isPublic === undefined ? {} : { isPublic };
+  if (match === "own") {
+    const lent = lenderFor(context.year, manifest, options);
+    return { design, match, ...lent, key: helmetKeyOf({ design, ...lent }, manifest) };
+  }
   const shell = shellFor(context.year, manifest);
   // A data design marked fallback (flag colours, no source) has its own GLB; only the team-colour pick has none.
   const asset = match === "fallback" ? null : helmetAssetFor(design.id, context.year, manifest, options);

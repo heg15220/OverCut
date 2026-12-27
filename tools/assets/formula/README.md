@@ -116,3 +116,21 @@ Para preparar la distribución de Studio 6 usa la instalación completa del Mana
 ```
 
 [installed_release.py](installed_release.py) prepara 29 ZIP y los índices de una reconstrucción completa en `../.cache/formula/release-studio-6/`. Agrupa los primeros doce años en cuatro bloques de tres años. La release ampliada conserva la partición de los seis paquetes Web anteriores y añade cuatro para evitar descargar de nuevo las temporadas ya instaladas. Para instalar una edición usa la partición indicada en su propio inventario. La preparación local de los paquetes no publica la release.
+
+## Coches de «Mi equipo»
+
+`ownteam.py` (con `ownteam_body.py` y `ownteam_wings.py`) construye un monoplaza neutro por cada una de las diez épocas de `own-team.json`. Reutiliza las piezas mecánicas de este generador y tiene perfiles propios en [ownteam_eras.json](ownteam_eras.json). No reproduce ningún chasis real. Cada GLB lleva las variantes a, b y c de morro, pontones, cubierta motor y alerones. El contrato de nodos y materiales está en [MI-EQUIPO.md](../../../docs/manager/MI-EQUIPO.md).
+
+Ejecuta desde `tools/assets`:
+
+```powershell
+$blender = 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe'
+& $blender --background --factory-startup --python-exit-code 2 --python formula/ownteam.py -- e2022 --ao 36 --levels 0 1 2 --glb --blend --views hero side front top back --sheet
+node own_car_pack.mjs e2022             # comprime en .cache/formula/own/<época>/web
+node own_car_check.mjs --built e2022    # nombres, presupuestos, cajas, ruedas, juntas y piezas sueltas
+node own_car_pack.mjs e2022 --install   # copia a public/manager-assets/cars/own y actualiza data/own-car.json
+node own_car_check.mjs all              # lo instalado contra el índice
+node own_car_view.mjs all --pick bcabc  # Chrome con el cargador y la pintura del juego
+```
+
+`--pick` elige las variantes en el orden morro, pontones, cubierta motor, alerón delantero y alerón trasero. Las vistas y la hoja de variantes quedan en `.cache/formula/own/<época>/`.

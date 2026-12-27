@@ -39,6 +39,9 @@ import { COMPOUND_COLORS } from "./carModel";
 import { crewLayoutFor, crewPoseInto, crewStateFor, genericStopPlan, PIT_CREW } from "./pitCrew";
 import { WHEELS } from "../engine/sim/pitStop";
 import { loadGltfUrl } from "./assets/loader";
+import { kitBrandOf, suitOf } from "./ownKit/kit";
+import { crewMaterialFor, crewToolColour } from "./ownKit/crewKit";
+import { createOwnGarages } from "./ownKit/garageKit";
 
 const CREW_LEAD_SEC = broadcast.sequences.pitStop.crewLeadSec;
 const BOX_DECEL = pitBalance.pitLane.boxDecel;
@@ -90,13 +93,18 @@ const geometries = () => {
 
 // ------------------------------------------------------------------ the GLB of the figure and the tools
 
-/** Tint a cloned figure for a team: suit slots in the team colours, gloves and boots dark (pit-crew.json tint). */
-const tintFigure = (root, color, color2) => {
+/**
+ * Tint a cloned figure for a team: suit slots in the team colours, gloves and boots dark (pit-crew.json tint). `own`
+ * ({ brand, year, short, name }): an own team's overalls and helmet instead (RF-CAR-06, three/ownKit).
+ */
+const tintFigure = (root, color, color2, own = null) => {
   const tint = PIT_CREW.tint;
   root.traverse((node) => {
     if (!node.isMesh) return;
     const swap = (material) => {
       const name = material.name || "";
+      const kit = own && crewMaterialFor({ mesh: node, frame: root, material, ...own });
+      if (kit) return kit;
       const colour =
         name === "suit_primary" || name === "crew_helmet" ? color : name === "suit_secondary" ? (tint.secondaryFromColor2 && color2) || color : name === "gloves" ? tint.gloves : name === "boots" ? tint.boots : name === "visor" ? tint.visor : null;
       if (!colour) return material;
@@ -257,6 +265,8 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
   const wheelToolRadius = (wheelTool && wheelTool.nominalRadiusM) || PIT_CREW.defaultGeometry.wheelRadius;
   const camera = new THREE.Vector3();
   let cameraSeen = false;
+  // The own teams' garages (RF-CAR-06): nothing is built for a grid of real teams.
+  const garages = createOwnGarages(scene);
   let assets = { figure: {}, tools: {} };
   let ready = null;
   const hasFiles = Boolean(manifest && ((manifest.figure && manifest.figure.lod && manifest.figure.lod.length) || (manifest.tools && manifest.tools.length)));
@@ -295,15 +305,29 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     return d > LOD.fullCrewM / 2 ? "full1" : "full0";
   };
 
-  const toolObject = (id) => {
+  const toolObject = (id, brand = null) => {
     const source = assets.tools[id];
-    return source ? source.clone(true) : null;
+    if (!source) return null;
+    const tool = source.clone(true);
+    if (brand) {
+      tool.traverse((node) => {
+        const colour = node.isMesh ? crewToolColour(brand, node.material.name) : null;
+        if (!colour) return;
+        const { material } = node;
+        node.material = sharedMaterial(`own-tool|${material.name}|${colour}`, () => {
+          const copy = material.clone();
+          copy.color.set(colour);
+          return copy;
+        });
+      });
+    }
+    return tool;
   };
 
-  const attachTool = (member, kind, figureBones) => {
+  const attachTool = (member, kind, figureBones, brand) => {
     const spec = PIT_CREW.tools[kind];
     if (!spec) return;
-    const tool = toolObject(spec.tool);
+    const tool = toolObject(spec.tool, brand);
     if (!tool) return;
     tool.position.fromArray(spec.offset);
     tool.rotation.set(spec.rotDeg[0] * DEG, spec.rotDeg[1] * DEG, spec.rotDeg[2] * DEG);
@@ -317,7 +341,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
   };
 
   /** Build the members of `record` for its layout and LOD tier (figures or capsules), the spares and the gantry. */
-  const build = (record, car) => {
+  const build = (record, car, year, brand) => {
     record.group.clear();
     record.members = [];
     const geo = geometries();
@@ -334,18 +358,18 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
       const member = { root, bones: null, kind: m.kind, tool: null };
       if (figureSource) {
         const figure = cloneSkinned(figureSource);
-        tintFigure(figure, car.color, car.color2);
+        tintFigure(figure, car.color, car.color2, brand && { brand, year, short: car.teamShort || car.short, name: car.teamName });
         const bones = BONES.map((bone) => figure.getObjectByName(boneNodeName(bone)) || null);
         member.bones = bones.every(Boolean) ? bones : null;
         root.add(figure);
       } else {
-        const body = new THREE.Mesh(geo.capsule, capsuleMaterial(car.color));
+        const body = new THREE.Mesh(geo.capsule, capsuleMaterial(brand ? suitOf(brand, year).base : car.color));
         body.position.y = CAPSULE.centreM;
         const head = new THREE.Mesh(geo.head, helmetMaterial());
         head.position.y = CAPSULE.headHeightM;
         root.add(body, head);
       }
-      attachTool(member, m.kind, member.bones);
+      attachTool(member, m.kind, member.bones, brand);
       record.group.add(root);
       record.members.push(member);
     });
@@ -362,7 +386,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
         const radius = small ? g.tandem.radius : g.wheelRadius;
         const halfTrack = small ? g.tandem.trackHalf : g.trackHalf;
         const make = (compound) => {
-          const tool = toolObject("wheel");
+          const tool = toolObject("wheel", brand);
           if (tool) {
             tool.traverse((node) => {
               if (node.isMesh && node.material && node.material.name === "tyre_band") node.material = bandMaterial(compound);
@@ -528,6 +552,8 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
   const update = (entry, pose, stopPlan, { car, x, z, ground, circuit = null }) => {
     let record = records.get(car.id);
     const object = entry ? entry.object : null;
+    const brand = kitBrandOf(car) || kitBrandOf(object?.userData?.driver?.team);
+    if (brand) garages.sync(brand, car, circuit, x, z, ground, object?.userData?.spec?.year);
     const stopped = Boolean(pose.stopped || pose.pitPhase === "STATIONARY") && !pose.garage;
     // Every team's crew is in its box before its car arrives (not only the car on air's): crewLeadSec before it stops
     // while it brakes for the box, and - once the view knows where the team's box is (a stop of either of its cars) -
@@ -617,7 +643,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
       record.tier = tier;
       record.built = null;
     }
-    if (record.built !== record.tier) build(record, car);
+    if (record.built !== record.tier) build(record, car, year, brand);
     crewPoseInto(record.state, record.layout, stopT);
     // HP-5 (07/12/2026): once the car is released the crew goes back to the garage - walking towards it
     // (pit-crew.json retreat.walkM) as the car pulls away, gone when it is lod.lingerM off - instead of standing in
@@ -628,7 +654,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     syncCompound(entry, object, car, pose, record);
     return group;
   };
-  return { update, crews, get ready() { return ensureAssets(); } };
+  return { update, crews, garages, get ready() { return ensureAssets(); } };
 };
 
 export default createPitCrewRig;

@@ -24,6 +24,7 @@ import { growAttributes } from "../../overcutTrayectoria/engine/attributes";
 import { AREAS, PACE_AREAS, carRatingOf, fieldMeanOf, nextYearCar, roundCar } from "./car";
 import { driverSalary, prizeMoney, sponsorIncome } from "./economy";
 import { addInbox, addNews } from "./inbox";
+import { availableOn, openingOf } from "./availability";
 import { archiveRaceReports, fileWelcome } from "./teamReports";
 import { setObjectives } from "./board";
 import { startingStaff } from "./market";
@@ -37,6 +38,7 @@ import { MARKET, beatsMateOf, desirabilityOf, fillRivalSeats, protectedDrivers }
 import { initPaddock } from "./paddock";
 import { PHASES, seasonMixOf } from "./career";
 import { pullSkills } from "./drivers/skills";
+import { ownTeamNewSeason } from "./ownTeam";
 
 export { openSeasonMarket } from "./seasonMarket";
 
@@ -197,6 +199,12 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
     });
   }
 
+  // RF-HIS-00: nobody the market can no longer offer starts the new season, whoever had him.
+  const opening = openingOf(year, real?.races);
+  Object.values(drivers).forEach((driver) => {
+    if (!availableOn(driver, opening)) Object.assign(driver, { status: "retired", teamId: null, contract: null });
+  });
+
   // Everyone off the grid first; seats are handed out below.
   Object.values(drivers).forEach((driver) => {
     if (driver.status === "grid" || driver.status === "reserve") {
@@ -210,7 +218,9 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
   Object.values(drivers).forEach((driver) => {
     if (driver.contract?.teamId === userId && contracted(driver) && !leaving.has(driver.id)) userNext.add(driver.id);
   });
-  Object.values(signed).forEach((deal) => userNext.add(deal.driverId));
+  Object.values(signed).forEach((deal) => {
+    if (drivers[deal.driverId] && availableOn(drivers[deal.driverId], opening)) userNext.add(deal.driverId);
+  });
 
   // The new year's fixed rules and guided anchors come with history (RF-CAR-02, RF-CAR-05).
   const world = { year, races: [], teams, order: [], drivers, generated: !real, ...(real?.regulations ? { regulations: real.regulations, pack: real.pack } : {}), ...(real?.anchors ? { anchors: real.anchors } : {}) };
@@ -378,6 +388,8 @@ export const startNextSeason = (context, career, { teamId = career.teamId } = {}
 
   // RF-DEV-01..08, RF-SIM-14: new parts for every team, the player's expertise, units and the ATR order.
   developmentNewSeason(career, { previousTeamId, previousParts, lastStandings });
+  // RF-CAR-06: what is left of the own car's philosophy, and the team's anniversaries.
+  ownTeamNewSeason(career);
 
   const team = world.teams[career.teamId];
   const teamCount = Object.keys(world.teams).length;

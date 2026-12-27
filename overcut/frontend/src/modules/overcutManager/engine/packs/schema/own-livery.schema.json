@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Esquema de data/balance/own-livery.json (RNF-07; docs/manager/MI-EQUIPO.md, ME-2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "sheet", "numbers", "haloFrom", "minContrast", "numberContrast", "finishes", "patternZones", "patternReach", "decals"],
+  "properties": {
+    "$comment": { "type": "string" },
+    "version": { "type": "integer", "minimum": 1 },
+    "sheet": {
+      "type": "object", "additionalProperties": false, "required": ["closeUp", "race", "anisotropy", "liveMs"],
+      "properties": {
+        "closeUp": { "enum": [512, 1024, 2048] },
+        "race": { "enum": [512, 1024] },
+        "anisotropy": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "liveMs": { "type": "number", "minimum": 0, "maximum": 500 }
+      }
+    },
+    "numbers": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 99 } },
+    "haloFrom": { "const": 2018 },
+    "finishes": {
+      "type": "object", "additionalProperties": false, "required": ["gloss", "satin", "matte", "metallic"],
+      "patternProperties": { "^(gloss|satin|matte|metallic)$": {
+        "type": "object", "additionalProperties": false, "required": ["roughness", "metalness", "clearcoat", "clearcoatRoughness"],
+        "properties": {
+          "roughness": { "type": "number", "minimum": 0.05, "exclusiveMaximum": 0.85 },
+          "metalness": { "type": "number", "minimum": 0, "maximum": 1 },
+          "clearcoat": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+          "clearcoatRoughness": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      } }
+    },
+    "patternZones": { "type": "array", "items": { "$ref": "#/definitions/zone" } },
+    "minContrast": { "type": "number", "minimum": 1, "maximum": 7 },
+    "numberContrast": { "type": "number", "minimum": 1, "maximum": 7 },
+    "patternReach": {
+      "type": "object", "additionalProperties": false, "required": ["body", "flank", "edgeM", "shapeM", "usual"],
+      "properties": {
+        "body": { "$ref": "#/definitions/shares" },
+        "flank": { "$ref": "#/definitions/shares" },
+        "edgeM": { "type": "number", "exclusiveMinimum": 0, "maximum": 1.5 },
+        "shapeM": { "type": "number", "exclusiveMinimum": 0, "maximum": 1.5 },
+        "usual": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+      }
+    },
+    "decals": {
+      "type": "object",
+      "required": ["minHeight", "margin", "fill", "depthM", "twoLines", "squeeze", "logo", "logoTop", "number", "numberTop", "sidepod", "cover", "nose", "tub", "rearWing", "rearWingSide", "frontWing"],
+      "properties": {
+        "minHeight": { "type": "number", "exclusiveMinimum": 0 },
+        "margin": { "type": "number", "minimum": 0 },
+        "fill": { "type": "number", "minimum": 0.5, "maximum": 1 },
+        "depthM": { "type": "number", "minimum": 0, "maximum": 0.1 },
+        "twoLines": {
+          "type": "object", "additionalProperties": false, "required": ["block", "gain"],
+          "properties": { "block": { "type": "number", "minimum": 1, "maximum": 2 }, "gain": { "type": "number", "minimum": 1 } }
+        },
+        "squeeze": { "type": "array", "minItems": 1, "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 } }
+      },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["height", "zones"],
+        "properties": { "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.6 }, "minHeight": { "type": "number", "minimum": 0.02 }, "zones": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/zone" } } }
+      }
+    }
+  },
+  "definitions": { "shares": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 } }, "zone": { "enum": ["nose", "tub", "sidepods", "cover", "floor", "frontWing", "rearWing", "mirrors", "halo"] } }
+}

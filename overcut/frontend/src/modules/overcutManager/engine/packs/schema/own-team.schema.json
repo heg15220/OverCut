@@ -1,0 +1,1567 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$comment": "Esquema de data/balance/own-team.json (RF-CAR-06, RNF-07).",
+ "type": "object",
+ "required": [
+  "version",
+  "founders",
+  "philosophies",
+  "budget",
+  "investors",
+  "limits",
+  "ambitions",
+  "fans",
+  "rebrand",
+  "history"
+ ],
+ "properties": {
+  "$comment": {
+   "type": "string"
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "founders": {
+   "type": "object",
+   "minProperties": 6,
+   "properties": {
+    "$comment": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "advantage",
+     "cost"
+    ],
+    "properties": {
+     "advantage": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+       "staff": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": {
+         "enum": [
+          "technical",
+          "engineering",
+          "operations",
+          "commercial"
+         ]
+        },
+        "additionalProperties": {
+         "type": "number",
+         "minimum": -15,
+         "maximum": 15
+        }
+       },
+       "driverSalary": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 2
+       },
+       "cash": {
+        "type": "number",
+        "minimum": -0.3,
+        "maximum": 0.3
+       },
+       "confidence": {
+        "type": "number"
+       },
+       "reputation": {
+        "type": "number"
+       },
+       "fans": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      },
+      "additionalProperties": false
+     },
+     "cost": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+       "staff": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": {
+         "enum": [
+          "technical",
+          "engineering",
+          "operations",
+          "commercial"
+         ]
+        },
+        "additionalProperties": {
+         "type": "number",
+         "minimum": -15,
+         "maximum": 15
+        }
+       },
+       "driverSalary": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 2
+       },
+       "cash": {
+        "type": "number",
+        "minimum": -0.3,
+        "maximum": 0.3
+       },
+       "confidence": {
+        "type": "number"
+       },
+       "reputation": {
+        "type": "number"
+       },
+       "fans": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "philosophies": {
+   "type": "object",
+   "required": [
+    "worth",
+    "list"
+   ],
+   "properties": {
+    "$comment": {
+     "type": "string"
+    },
+    "worth": {
+     "type": "object",
+     "required": [
+      "reliability",
+      "smoothness"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "reliability": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smoothness": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "list": {
+     "type": "object",
+     "required": [
+      "balanced"
+     ],
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "areas",
+       "reliability",
+       "smoothness",
+       "stats"
+      ],
+      "properties": {
+       "$comment": {
+        "type": "string"
+       },
+       "areas": {
+        "type": "object",
+        "propertyNames": {
+         "enum": [
+          "aero",
+          "power",
+          "chassis"
+         ]
+        },
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "reliability": {
+        "type": "number"
+       },
+       "smoothness": {
+        "type": "number"
+       },
+       "stats": {
+        "type": "object",
+        "propertyNames": {
+         "enum": [
+          "lowSpeedDownforce",
+          "mediumSpeedDownforce",
+          "highSpeedDownforce",
+          "dirtyAir",
+          "enginePower",
+          "dragEfficiency",
+          "energyDeploy",
+          "shiftQuality",
+          "mechanicalGrip",
+          "braking",
+          "kerbRide",
+          "tyreCare",
+          "balance",
+          "engineDurability",
+          "gearboxDurability",
+          "energyDurability",
+          "cooling",
+          "structure"
+         ]
+        },
+        "additionalProperties": {
+         "type": "number"
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "budget": {
+   "type": "object",
+   "required": [
+    "total",
+    "min",
+    "max",
+    "neutral",
+    "car",
+    "factory",
+    "design",
+    "rentShare",
+    "staff",
+    "crew",
+    "cash"
+   ],
+   "properties": {
+    "$comment": {
+     "type": "string"
+    },
+    "total": {
+     "type": "integer"
+    },
+    "min": {
+     "type": "integer"
+    },
+    "max": {
+     "type": "integer"
+    },
+    "neutral": {
+     "type": "integer"
+    },
+    "car": {
+     "type": "object",
+     "required": [
+      "spreadPerPoint",
+      "behindTop",
+      "margin"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "spreadPerPoint": {
+       "type": "number",
+       "minimum": 0
+      },
+      "behindTop": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "margin": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "factory": {
+     "type": "object",
+     "required": [
+      "levels"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "levels": {
+       "type": "object",
+       "minProperties": 1,
+       "additionalProperties": {
+        "type": "array",
+        "minItems": 6,
+        "maxItems": 6,
+        "items": {
+         "type": "integer",
+         "minimum": -4,
+         "maximum": 4
+        }
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "design": {
+     "type": "object",
+     "required": [
+      "levels"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "levels": {
+       "type": "object",
+       "minProperties": 1,
+       "additionalProperties": {
+        "type": "array",
+        "minItems": 6,
+        "maxItems": 6,
+        "items": {
+         "type": "integer",
+         "minimum": -4,
+         "maximum": 4
+        }
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "rentShare": {
+     "type": "number",
+     "minimum": 0
+    },
+    "staff": {
+     "type": "object",
+     "required": [
+      "perPoint",
+      "min",
+      "max"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "perPoint": {
+       "type": "object",
+       "minProperties": 1,
+       "propertyNames": {
+        "enum": [
+         "technical",
+         "engineering",
+         "operations",
+         "commercial"
+        ]
+       },
+       "additionalProperties": {
+        "type": "number"
+       }
+      },
+      "min": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "max": {
+       "type": "integer",
+       "maximum": 99
+      }
+     },
+     "additionalProperties": false
+    },
+    "crew": {
+     "type": "object",
+     "required": [
+      "perPoint"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "perPoint": {
+       "type": "object",
+       "minProperties": 1,
+       "propertyNames": {
+        "enum": [
+         "technical",
+         "engineering",
+         "operations",
+         "commercial"
+        ]
+       },
+       "additionalProperties": {
+        "type": "number"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "cash": {
+     "type": "object",
+     "required": [
+      "perPoint",
+      "floor"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "perPoint": {
+       "type": "number",
+       "minimum": 0
+      },
+      "floor": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "additionalProperties": false
+  },
+  "limits": {
+   "type": "object",
+   "required": [
+    "nameMin"
+   ],
+   "properties": {
+    "$comment": {
+     "type": "string"
+    },
+    "nameMin": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "ambitions": {
+   "type": "object",
+   "required": [
+    "pick",
+    "penalty",
+    "list",
+    "repeatReward"
+   ],
+   "properties": {
+    "$comment": {
+     "type": "string"
+    },
+    "pick": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "penalty": {
+     "type": "number",
+     "maximum": 0
+    },
+    "list": {
+     "type": "object",
+     "required": [
+      "finish",
+      "points",
+      "podium",
+      "win",
+      "title",
+      "home",
+      "profit",
+      "youngster",
+      "topfive"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "finish": {
+       "type": "object",
+       "required": [
+        "seasons",
+        "target",
+        "reward"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "seasons": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "target": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "perPoint": {
+         "type": "boolean"
+        },
+        "maxAge": {
+         "type": "integer"
+        },
+        "position": {
+         "type": "integer"
+        },
+        "reward": {
+         "type": "object",
+         "required": [
+          "cash",
+          "confidence",
+          "reputation",
+          "fans"
+         ],
+         "properties": {
+          "$comment": {
+           "type": "string"
+          },
+          "cash": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 0.2
+          },
+          "confidence": {
+           "type": "number",
+           "minimum": 0
+          },
+          "reputation": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fans": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      },
+      "points": {
+       "type": "object",
+       "required": [
+        "seasons",
+        "target",
+        "reward"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "seasons": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "target": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "perPoint": {
+         "type": "boolean"
+        },
+        "maxAge": {
+         "type": "integer"
+        },
+        "position": {
+         "type": "integer"
+        },
+        "reward": {
+         "type": "object",
+         "required": [
+          "cash",
+          "confidence",
+          "reputation",
+          "fans"
+         ],
+         "properties": {
+          "$comment": {
+           "type": "string"
+          },
+          "cash": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 0.2
+          },
+          "confidence": {
+           "type": "number",
+           "minimum": 0
+          },
+          "reputation": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fans": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      },
+      "podium": {
+       "type": "object",
+       "required": [
+        "seasons",
+        "target",
+        "reward"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "seasons": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "target": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "perPoint": {
+         "type": "boolean"
+        },
+        "maxAge": {
+         "type": "integer"
+        },
+        "position": {
+         "type": "integer"
+        },
+        "reward": {
+         "type": "object",
+         "required": [
+          "cash",
+          "confidence",
+          "reputation",
+          "fans"
+         ],
+         "properties": {
+          "$comment": {
+           "type": "string"
+          },
+          "cash": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 0.2
+          },
+          "confidence": {
+           "type": "number",
+           "minimum": 0
+          },
+          "reputation": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fans": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      },
+      "win": {
+       "type": "object",
+       "required": [
+        "seasons",
+        "target",
+        "reward"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "seasons": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "target": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "perPoint": {
+         "type": "boolean"
+        },
+        "maxAge": {
+         "type": "integer"
+        },
+        "position": {
+         "type": "integer"
+        },
+        "reward": {
+         "type": "object",
+         "required": [
+          "cash",
+          "confidence",
+          "reputation",
+          "fans"
+         ],
+         "properties": {
+          "$comment": {
+           "type": "string"
+          },
+          "cash": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 0.2
+          },
+          "confidence": {
+           "type": "number",
+           "minimum": 0
+          },
+          "reputation": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fans": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      },
+      "title": {
+       "type": "object",
+       "required": [
+        "seasons",
+        "target",
+        "reward"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "seasons": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "target": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "perPoint": {
+         "type": "boolean"
+        },
+        "maxAge": {
+         "type": "integer"
+        },
+        "position": {
+         "type": "integer"
+        },
+        "reward": {
+         "type": "object",
+         "required": [
+          "cash",
+          "confidence",
+          "reputation",
+          "fans"
+         ],
+         "properties": {
+          "$comment": {
+           "type": "string"
+          },
+          "cash": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 0.2
+          },
+          "confidence": {
+           "type": "number",
+           "minimum": 0
+          },
+          "reputation": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fans": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      },
+      "home": {
+       "type": "object",
+       "required": [
+        "seasons",
+        "target",
+        "reward"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "seasons": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "target": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "perPoint": {
+         "type": "boolean"
+        },
+        "maxAge": {
+         "type": "integer"
+        },
+        "position": {
+         "type": "integer"
+        },
+        "reward": {
+         "type": "object",
+         "required": [
+          "cash",
+          "confidence",
+          "reputation",
+          "fans"
+         ],
+         "properties": {
+          "$comment": {
+           "type": "string"
+          },
+          "cash": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 0.2
+          },
+          "confidence": {
+           "type": "number",
+           "minimum": 0
+          },
+          "reputation": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fans": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      },
+      "profit": {
+       "type": "object",
+       "required": [
+        "seasons",
+        "target",
+        "reward"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "seasons": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "target": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "perPoint": {
+         "type": "boolean"
+        },
+        "maxAge": {
+         "type": "integer"
+        },
+        "position": {
+         "type": "integer"
+        },
+        "reward": {
+         "type": "object",
+         "required": [
+          "cash",
+          "confidence",
+          "reputation",
+          "fans"
+         ],
+         "properties": {
+          "$comment": {
+           "type": "string"
+          },
+          "cash": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 0.2
+          },
+          "confidence": {
+           "type": "number",
+           "minimum": 0
+          },
+          "reputation": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fans": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      },
+      "youngster": {
+       "type": "object",
+       "required": [
+        "seasons",
+        "target",
+        "reward"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "seasons": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "target": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "perPoint": {
+         "type": "boolean"
+        },
+        "maxAge": {
+         "type": "integer"
+        },
+        "position": {
+         "type": "integer"
+        },
+        "reward": {
+         "type": "object",
+         "required": [
+          "cash",
+          "confidence",
+          "reputation",
+          "fans"
+         ],
+         "properties": {
+          "$comment": {
+           "type": "string"
+          },
+          "cash": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 0.2
+          },
+          "confidence": {
+           "type": "number",
+           "minimum": 0
+          },
+          "reputation": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fans": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      },
+      "topfive": {
+       "type": "object",
+       "required": [
+        "seasons",
+        "target",
+        "reward"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "seasons": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "target": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "perPoint": {
+         "type": "boolean"
+        },
+        "maxAge": {
+         "type": "integer"
+        },
+        "position": {
+         "type": "integer"
+        },
+        "reward": {
+         "type": "object",
+         "required": [
+          "cash",
+          "confidence",
+          "reputation",
+          "fans"
+         ],
+         "properties": {
+          "$comment": {
+           "type": "string"
+          },
+          "cash": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 0.2
+          },
+          "confidence": {
+           "type": "number",
+           "minimum": 0
+          },
+          "reputation": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fans": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "additionalProperties": false
+    },
+    "repeatReward": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "fans": {
+   "type": "object",
+   "required": [
+    "start",
+    "cap",
+    "decay",
+    "gain",
+    "title",
+    "home",
+    "spendPerFan",
+    "homeSales",
+    "mood",
+    "anniversary"
+   ],
+   "properties": {
+    "$comment": {
+     "type": "string"
+    },
+    "start": {
+     "type": "object",
+     "required": [
+      "garagiste",
+      "corporate",
+      "manufacturer"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "garagiste": {
+       "type": "number",
+       "minimum": 0
+      },
+      "corporate": {
+       "type": "number",
+       "minimum": 0
+      },
+      "manufacturer": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "cap": {
+     "type": "number",
+     "minimum": 0
+    },
+    "decay": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.1
+    },
+    "gain": {
+     "type": "object",
+     "required": [
+      "finished",
+      "points",
+      "podium",
+      "win",
+      "pole"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "finished": {
+       "type": "number",
+       "minimum": 0
+      },
+      "points": {
+       "type": "number",
+       "minimum": 0
+      },
+      "podium": {
+       "type": "number",
+       "minimum": 0
+      },
+      "win": {
+       "type": "number",
+       "minimum": 0
+      },
+      "pole": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "title": {
+     "type": "number",
+     "minimum": 0
+    },
+    "home": {
+     "type": "number",
+     "minimum": 1
+    },
+    "spendPerFan": {
+     "type": "number",
+     "minimum": 0
+    },
+    "homeSales": {
+     "type": "number",
+     "minimum": 1
+    },
+    "mood": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "anniversary": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "additionalProperties": false
+  },
+  "rebrand": {
+   "type": "object",
+   "required": [
+    "seasonDesign",
+    "midSeasonGroups",
+    "midSeasonLimit",
+    "groups"
+   ],
+   "properties": {
+    "$comment": {
+     "type": "string"
+    },
+    "seasonDesign": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "name",
+       "nationality",
+       "colors",
+       "logo",
+       "parts",
+       "livery",
+       "kit",
+       "details"
+      ]
+     }
+    },
+    "midSeasonGroups": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "name",
+       "nationality",
+       "colors",
+       "logo",
+       "parts",
+       "livery",
+       "kit",
+       "details"
+      ]
+     }
+    },
+    "midSeasonLimit": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "groups": {
+     "type": "object",
+     "required": [
+      "name",
+      "nationality",
+      "colors",
+      "logo",
+      "parts",
+      "livery",
+      "kit",
+      "details"
+     ],
+     "properties": {
+      "$comment": {
+       "type": "string"
+      },
+      "name": {
+       "type": "object",
+       "required": [
+        "cost",
+        "fans"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fans": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 0.5
+        }
+       },
+       "additionalProperties": false
+      },
+      "nationality": {
+       "type": "object",
+       "required": [
+        "cost",
+        "fans"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fans": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 0.5
+        }
+       },
+       "additionalProperties": false
+      },
+      "colors": {
+       "type": "object",
+       "required": [
+        "cost",
+        "fans"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fans": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 0.5
+        }
+       },
+       "additionalProperties": false
+      },
+      "logo": {
+       "type": "object",
+       "required": [
+        "cost",
+        "fans"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fans": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 0.5
+        }
+       },
+       "additionalProperties": false
+      },
+      "parts": {
+       "type": "object",
+       "required": [
+        "cost",
+        "fans"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fans": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 0.5
+        }
+       },
+       "additionalProperties": false
+      },
+      "livery": {
+       "type": "object",
+       "required": [
+        "cost",
+        "fans"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fans": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 0.5
+        }
+       },
+       "additionalProperties": false
+      },
+      "kit": {
+       "type": "object",
+       "required": [
+        "cost",
+        "fans"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fans": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 0.5
+        }
+       },
+       "additionalProperties": false
+      },
+      "details": {
+       "type": "object",
+       "required": [
+        "cost",
+        "fans"
+       ],
+       "properties": {
+        "$comment": {
+         "type": "string"
+        },
+        "cost": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fans": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 0.5
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "additionalProperties": false
+  },
+  "history": {
+   "type": "object",
+   "required": [
+    "years",
+    "races"
+   ],
+   "properties": {
+    "$comment": {
+     "type": "string"
+    },
+    "years": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "races": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "investors": {
+   "type": "object",
+   "required": [
+    "patience"
+   ],
+   "properties": {
+    "$comment": {
+     "type": "string"
+    },
+    "patience": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "additionalProperties": false
+}

@@ -374,9 +374,9 @@ export function fitLevelCompound(level, asset, year, compound) {
 /**
  * A car object that shows `placeholder` (the procedural car) until the GLB
  * arrives. Resolves nothing and never throws: if loading fails the
- * placeholder simply stays.
+ * placeholder simply stays. `dress(level)` runs on each level as it arrives, still at rest (three/ownCar/ownCar.js).
  */
-export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = false, hero = closeUp }) => {
+export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = false, hero = closeUp, dress = null }) => {
   const car = new THREE.Group();
   car.name = "asset-car";
   car.add(placeholder);
@@ -536,6 +536,7 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
     return loadGltf(entry.file, renderer)
       .then((gltf) => {
         const object = levelFrom(gltf, asset, renderer);
+        dress?.(object);
         paintLevel(object);
         if (damageLook) applyDamage(object.userData.damageNodes, damageLook);
         levels.push(object);

@@ -7,7 +7,7 @@
  * level, wheel_fl/fr/rl/rr nodes), plus the light bar's two halves in the materials sc_light_l and
  * sc_light_r.
  *
- * `createSafetyCarAsset` wraps the procedural safety car (Race3D buildSafetyCar) the way
+ * `createSafetyCarAsset` wraps the procedural safety car (three/safetyCarModel.js) the way
  * createAssetCar wraps a procedural F1 car: the placeholder shows until the GLB arrives, the same
  * `setLights([left, right])` and `roll(metres)` drive both, and if loading fails the placeholder
  * stays. A build that may not show the model (public builds: riskRipped) never asks for it.
@@ -108,6 +108,12 @@ export const paintLights = (level, levels, look = LOOK) => {
     if (material.emissive) material.emissive.copy(glow);
     material.emissiveIntensity = look.emissiveOn * value;
   });
+};
+
+/** Ask for its lightest level now, before the grid's cars: createSafetyCarAsset finds it already loading (RNF-02). */
+export const primeSafetyCar = (renderer, asset = safetyCarAsset()) => {
+  const level = asset ? asset.lods.length - 1 : -1;
+  if (level >= 0) loadGltfUrl(safetyCarUrl(asset.lods[level].file, asset), renderer, { label: `safety-car lod${level}` }).catch(() => {});
 };
 
 export const createSafetyCarAsset = ({ asset, placeholder, renderer }) => {
