@@ -170,6 +170,8 @@ export const createRaceSession = () => {
     const aero = state._sim.aero;
     if (aero && aero.active) out.aeroAvailable = cars.map((car) => car.aeroAvailable);
     else if (aero && aero.drs) out.drsEligible = cars.map((car) => car.drsEligible);
+    // RF-SIM-10: who is shown the blue flag (snapshot blueFlag), only while somebody is.
+    if (cars.some((car) => car.blueFlag)) out.bf = cars.map((car) => (car.blueFlag ? 1 : 0));
     // INC-1 (INCIDENTS §3.1): the incident keys, only while some car has one (INC_TRAIL_KEYS).
     if (state._sim.crash && cars.some((car) => car.motion || car.surface || (car.smoke && car.smoke.kind) || (car.damage && car.damage.states) || car.limp < 1)) {
       out.yw = cars.map((car) => Math.round((car.yaw || 0) * 100));

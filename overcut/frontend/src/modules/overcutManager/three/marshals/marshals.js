@@ -60,6 +60,16 @@ export const postsAt = (events, tau, cfg = MARSHALS) => {
 };
 
 /**
+ * RF-SIM-10: the posts showing a blue flag (pure): fixed places every bluePostEveryM along the lap, the first one ahead
+ * of each car the engine shows it to. `shares` = those cars' lap shares, `length` the lap (m). One post per place.
+ */
+export const bluePostsAt = (shares, length, cfg = MARSHALS) => {
+  const count = Math.max(1, Math.round(length / cfg.bluePostEveryM));
+  const places = new Set((shares || []).filter(Number.isFinite).map((share) => (Math.floor((((share % 1) + 1) % 1) * count) + 1) % count));
+  return [...places].sort((a, b) => a - b).map((k) => ({ key: `blue-${k}`, s: k / count, side: k % 2 ? 1 : -1, flag: "blue" }));
+};
+
+/**
  * Where the figures of a post stand (pure): [{ role: "flag" | "push" | "extinguisher", x, z, face }] in the world
  * (`face` = the angle in the xz plane they look along). `place` = { x, z, heading } of the post's lap point on the
  * centreline, `edge` the road's edge on the post's side (m from the centreline, signed), `car` the stopped car
@@ -208,15 +218,16 @@ export const createMarshals = ({ quality = "medium", renderer = null, manifest =
     cloth.attributes.position.needsUpdate = true;
   };
 
-  const update = ({ tau, events = [], circuit = null, poseAt = null, roomAt = null, groundAt = null, carAt = null, camera = null } = {}) => {
+  const update = ({ tau, events = [], circuit = null, poseAt = null, roomAt = null, groundAt = null, carAt = null, camera = null, blue = [] } = {}) => {
     if (!Number.isFinite(tau) || !circuit || !poseAt) {
       pool.forEach((m) => {
         m.root.visible = false;
       });
       return;
     }
-    const posts = postsAt(events, tau);
-    stats.posts = posts.size;
+    // The incidents' posts first: with the figures pool full, a yellow is never lost to a blue.
+    const posts = [...postsAt(events, tau).values(), ...bluePostsAt(blue, circuit.length)];
+    stats.posts = posts.length;
     if (camera) camPos.setFromMatrixPosition(camera.matrixWorld);
     let used = 0;
     let rippled = false;

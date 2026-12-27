@@ -108,6 +108,14 @@
   color: var(--mn-text);
 }
 
+/* RF-SIM-10: the blue flag, on the tower row and on your driver's card. */
+.lv .lv-row__tag[data-tag="blue"],
+.lv-flagword.lv-blue-tag {
+  border-color: #1f63d6;
+  background: #1f63d6;
+  color: #fff;
+}
+
 .lv-bars {
   display: inline-grid;
   grid-template-columns: repeat(3, auto);

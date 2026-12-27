@@ -87,7 +87,7 @@ export const watchOrder = ({ seed, year = 2024, teamId = "ferrari", circuit = nu
     for (let i = 0; i < n; i += 1) {
       run0[i] = sim.active[i] && state.cars[i].status === "running" && !sim.cool[i] ? 1 : 0;
       hurt0[i] = hurt(sim, i) ? 1 : 0;
-      blue0[i] = sim.blueDelay[i] > 0 ? 1 : 0;
+      blue0[i] = sim.blueFor[i] >= 0 ? 1 : 0;
     }
     linksOf(sim, links0);
     const neutral0 = Boolean(state.safetyCar) || Boolean(sim.red);
@@ -150,7 +150,7 @@ export const watchOrder = ({ seed, year = 2024, teamId = "ferrari", circuit = nu
         if (links0.has(k) || links1.has(k) || pairHit.has(k)) cause = "duel";
         else if (pit0[i] || pit0[j] || sim.inPit[i] || sim.inPit[j]) cause = "pit";
         else if (hurt0[i] || hurt0[j] || hurt(sim, i) || hurt(sim, j) || carHit[i] || carHit[j]) cause = "incident";
-        else if (blue0[i] || blue0[j] || sim.blueDelay[i] > 0 || sim.blueDelay[j] > 0) cause = "blue";
+        else if (blue0[i] || blue0[j] || sim.blueFor[i] >= 0 || sim.blueFor[j] >= 0) cause = "blue";
         else if (start) cause = "start";
         else if (neutral) cause = "neutral";
         seen[cause] += 1;

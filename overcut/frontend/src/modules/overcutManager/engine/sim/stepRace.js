@@ -348,9 +348,12 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     switchTau: new Float64Array(n),
     switchCorner: new Int32Array(n),
     drsOpen: new Int8Array(n),
-    blueUntil: new Float64Array(n),
-    blueBy: new Int32Array(n).fill(-1),
-    blueDelay: new Float64Array(n),
+    // Blue flags (blueFlagStep): shown to the car now, the car it lets by (-1: none), the side it moved to (0: to be
+    // chosen, lateral.js) and whether it lifts (until the other car is past).
+    blueShown: new Int8Array(n),
+    blueFor: new Int32Array(n).fill(-1),
+    blueSide: new Int8Array(n),
+    blueLift: new Int8Array(n),
     ahead: new Int32Array(n).fill(-1),
     behind: new Int32Array(n).fill(-1),
     gapM: new Float64Array(n),
@@ -1591,6 +1594,46 @@ const measureGaps = (sim) => {
 };
 
 /**
+ * Blue flags (RF-SIM-01, RF-SIM-10; race-sim.json blueFlags): the flag is shown to a car when the one about to lap it
+ * is within showSec and stays until it is past or falls beyond releaseSec. Within yieldSec the lapped car moves over
+ * and lifts, and holds it until the other car is wholly past; it keeps its side until that car is clearMetres ahead.
+ * In a session it is how a car on its out- or in-lap lets a flying one by (setSessionYield).
+ */
+const blueFlagStep = (state) => {
+  const sim = state._sim;
+  const B = sim.balance.blueFlags;
+  const neutral = Boolean(state.safetyCar) || Boolean(sim.red);
+  const onRoad = (i) => sim.active[i] === 1 && sim.inPit[i] === 0 && !(sim.crash && sim.crash.off[i]);
+  for (let a = 0; a < sim.n; a += 1) {
+    let by = sim.blueFor[a];
+    sim.blueLift[a] = 0;
+    if (neutral || !onRoad(a)) {
+      sim.blueShown[a] = 0;
+      sim.blueFor[a] = -1;
+      sim.blueSide[a] = 0;
+      continue;
+    }
+    const b = sim.behind[a];
+    const gap = b >= 0 && b !== a && sim.ahead[b] === a && sim.lapDiff[b] < 0 && onRoad(b) ? sim.gapS[b] : Infinity;
+    let past = false;
+    if (by >= 0) {
+      const along = (frac(sim.P[by] - sim.P[a] + 0.5) - 0.5) * sim.tables.length;
+      past = along >= sim.side.spec.carLength;
+      if (!onRoad(by) || along > B.clearMetres || (along <= 0 && (b !== by || gap > B.releaseSec))) by = -1;
+    }
+    // The next car of a train lapping it: let by at once, from the side it is already on.
+    if ((by < 0 || past) && gap <= B.yieldSec) {
+      by = b;
+      past = false;
+    }
+    if (by < 0) sim.blueSide[a] = 0;
+    sim.blueFor[a] = by;
+    sim.blueLift[a] = by >= 0 && !past ? 1 : 0;
+    sim.blueShown[a] = gap <= (sim.blueShown[a] ? B.releaseSec : B.showSec) ? 1 : 0;
+  }
+};
+
+/**
  * RF-SIM-06: the change in speed (a fraction) for a car `gapSec` behind another, in a
  * corner (dirty air: the era's loss per lap, spent in the corners) or on a straight (the
  * tow: the era's gain per lap, spent on the straights). Zero outside the windows.
@@ -1748,14 +1791,6 @@ const advance = (state, i) => {
         sim.liftBy[i] |= LIFT_BY.CLEAN_AIR;
       }
     }
-    // Blue flags: a car about to be lapped moves over, once per car lapping it; both
-    // lose the quick mode's time for it (race.js blueFlags).
-    if (sim.lapDiff[i] < 0 && gapM < balance.blueFlags.windowMetres && !(sim.blueBy[a] === i && sim.blueUntil[a] > sim.clock)) {
-      sim.blueBy[a] = i;
-      sim.blueUntil[a] = sim.clock + balance.blueFlags.cooldownSec;
-      sim.blueDelay[a] += balance.blueFlags.lappedDelay;
-      sim.blueDelay[i] += balance.blueFlags.lapperDelay;
-    }
   }
   // SIM-2: a pass keeps its edge until it is made (settleDuels), not only through the corner.
   if (sim.duelUntil[i] > sim.clock || sim.duelRole[i] === ROLE.PASSING || sim.duelRole[i] === ROLE.YIELDING) {
@@ -1799,11 +1834,10 @@ const advance = (state, i) => {
       sim.incident[i] = null;
     }
     sim.lapFlags[i] |= 16;
-  } else if (sim.blueDelay[i] > 0) {
-    const slow = balance.blueFlags.slowFactor;
-    mult *= slow;
+  } else if (sim.blueLift[i]) {
+    // Blue flags: off the line and lifting until the car lapping it is past (blueFlagStep).
+    mult *= balance.blueFlags.slowFactor;
     sim.liftBy[i] |= LIFT_BY.BLUE;
-    sim.blueDelay[i] = Math.max(0, sim.blueDelay[i] - dt * (1 - slow));
     sim.lapFlags[i] |= 16;
   } else if (sim.squeezeDelay[i] > 0) {
     // SIM-8: squeezed on an exit - a lift (race-physics.json duel.geometry.squeeze.liftFactor), not an error's crawl.
@@ -3659,6 +3693,7 @@ export const stepOnce = (state) => {
   routeAroundFailures(sim);
   hazardStep(sim);
   neutralLeader(state);
+  blueFlagStep(state);
   // RF-SIM-10. Preserve velocities before the following and spacing solvers
   // slow or separate the pair. P0 and side.prev hold the matching positions.
   sim.approachV.set(sim.v);
@@ -3883,6 +3918,7 @@ export const advanceField = (state) => {
   sim.steps += 1;
   buildRing(sim);
   const first = measureGaps(sim);
+  blueFlagStep(state);
   for (let i = 0; i < sim.n; i += 1) {
     sim.P0[i] = sim.P[i];
     sim.tau0[i] = sim.tau[i];
@@ -4086,6 +4122,8 @@ export const snapshot = (state) => {
     status: car.status,
     position: car.position,
     duel: sim.duelRole[i],
+    // RF-SIM-10: 1 while the blue flag is shown to this car (blueFlagStep).
+    blueFlag: sim.blueShown[i] && sim.inPit[i] === 0 ? 1 : 0,
     // SIM-4 (F1M24-GAMEPLAY §1.7 `battle[i]`): "RUNNING" | "FOLLOWING" | "ATTACKING" | "DEFENDING" | "TRAIN".
     battle: battleOf(sim, i),
     // SIM-8 (SIM-FISICA §3.5): the car's fight - "CLAIM" | "SWITCHBACK" | "SQUEEZED", null out of one.

@@ -22,7 +22,7 @@
       "modes": ["best", "lastLap", "sectors", "tyres"]
     },
     "flags": {
-      "$comment": "Etiquetas de fila (con texto o icono con nombre, RNF-09): incidente (rombo) mientras el coche está bajo investigación sin decisión o durante holdSec segundos de carrera tras un evento de events en el que está, o mientras paga un error (pose.incident); vuelta de salida tras una parada o al salir del garaje; vuelta de entrada con la parada pedida o en la vuelta de entrada de una sesión; cuadros al terminar. holdSec es decisión de diseño de OverCut.",
+      "$comment": "Etiquetas de fila (con texto o icono con nombre, RNF-09): incidente (rombo) mientras el coche está bajo investigación sin decisión o durante holdSec segundos de carrera tras un evento de events en el que está, o mientras paga un error (pose.incident); vuelta de salida tras una parada o al salir del garaje; vuelta de entrada con la parada pedida o en la vuelta de entrada de una sesión; cuadros al terminar; azul mientras el motor enseña la bandera azul al coche (pose.blueFlag, RF-SIM-10). holdSec es decisión de diseño de OverCut.",
       "status": "behaviour",
       "incident": {
         "events": ["contact", "mistake"],
@@ -31,7 +31,8 @@
       },
       "outLap": true,
       "inLap": true,
-      "finished": true
+      "finished": true,
+      "blue": true
     },
     "header": {
       "$comment": "Cabecera de la torre teñida por la bandera, siempre con su texto (DESIGN §6.5, RNF-09). kinds: qué estados la tiñen (la verde no). sectorLabel: la amarilla dice su sector (de yellow.sector del motor, §1.7, o de la curva y circuit.sectors) además de la curva.",

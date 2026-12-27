@@ -115,8 +115,9 @@
         "flags": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["$comment", "status", "incident", "outLap", "inLap", "finished"],
+          "required": ["$comment", "status", "incident", "outLap", "inLap", "finished", "blue"],
           "properties": {
+            "blue": { "type": "boolean" },
             "$comment": { "type": "string" },
             "status": { "$ref": "#/definitions/status" },
             "incident": {

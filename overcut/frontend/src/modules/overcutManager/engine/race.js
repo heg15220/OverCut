@@ -3447,8 +3447,8 @@ const blueFlags = (state, running, baseLap) => {
       if (laps < 1) return;
       const residual = behind - laps * baseLap;
       if (residual > -1.6 && residual < 0.3) {
-        slow.time += 0.35;
-        fast.time += 0.12;
+        slow.time += simBalance.blueFlags.lappedDelay;
+        fast.time += simBalance.blueFlags.lapperDelay;
       }
     });
   });

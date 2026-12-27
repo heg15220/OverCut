@@ -1873,7 +1873,7 @@ function step(state, props, dt) {
       });
     }
     if (state.marshals) {
-      state.marshals.update({ tau, events: incidentEvents, circuit, poseAt: (share) => poseAt(circuit, share), roomAt: (share) => roadRoomAt(circuit, share), groundAt, carAt, camera });
+      state.marshals.update({ tau, events: incidentEvents, circuit, poseAt: (share) => poseAt(circuit, share), roomAt: (share) => roadRoomAt(circuit, share), groundAt, carAt, camera, blue: items.filter((item) => item.pose.blueFlag && !item.pose.gone && !item.pose.inPit).map((item) => item.pose.progress) });
     }
     if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") {
       window.__ocFx = { smoke: state.smoke?.stats, debris: state.debris?.stats, marshals: state.marshals?.stats, sparks: state.sparks?.stats };

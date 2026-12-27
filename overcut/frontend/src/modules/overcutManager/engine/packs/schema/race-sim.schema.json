@@ -815,18 +815,33 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "windowMetres",
+        "source",
+        "showSec",
+        "yieldSec",
+        "releaseSec",
+        "clearMetres",
         "lappedDelay",
         "yieldShare",
         "lapperDelay",
-        "slowFactor",
-        "cooldownSec"
+        "slowFactor"
       ],
       "properties": {
         "$comment": {
           "type": "string"
         },
-        "windowMetres": {
+        "source": {
+          "type": "string"
+        },
+        "showSec": {
+          "$ref": "#/definitions/nonNegative"
+        },
+        "yieldSec": {
+          "$ref": "#/definitions/nonNegative"
+        },
+        "releaseSec": {
+          "$ref": "#/definitions/nonNegative"
+        },
+        "clearMetres": {
           "$ref": "#/definitions/nonNegative"
         },
         "lappedDelay": {
@@ -839,9 +854,6 @@
           "$ref": "#/definitions/nonNegative"
         },
         "slowFactor": {
-          "$ref": "#/definitions/nonNegative"
-        },
-        "cooldownSec": {
           "$ref": "#/definitions/nonNegative"
         }
       }

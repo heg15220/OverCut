@@ -155,6 +155,11 @@ const RowTags = ({ flags }) => (
         {t("ENT", "IN")}
       </span>
     )}
+    {flags.blue && (
+      <span className="lv-row__tag" data-tag="blue" title={t("Bandera azul: deja pasar al que le dobla", "Blue flag: letting a car lap it")}>
+        {t("AZUL", "BLUE")}
+      </span>
+    )}
     {flags.finished && (
       <span className="lv-row__tag" data-tag="finished" title={t("Terminado", "Finished")}>
         <IconFlag size={16} />

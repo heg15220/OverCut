@@ -673,6 +673,11 @@ export default function DriverCard({
           <CarDamageMap map={damageMap || CLEAN_MAP} size={14} mini />
           <span className="lv-card__name">
             {car.name}
+            {running && row?.pose?.blueFlag && !row.pose.inPit && (
+              <span className="lv-flagword lv-blue-tag" data-testid="blue-flag-tag" title={t("Bandera azul: deja pasar al que le dobla", "Blue flag: letting a car lap it")}>
+                {t("Bandera azul", "Blue flag")}
+              </span>
+            )}
             {running && damage && (
               <span className={`lv-flagword lv-damage-tag is-${damageCall.tone}`} data-testid="damage-tag" title={damageLines(damage).map((line) => line.text).join(" · ")}>
                 {damage.puncture ? <IconPuncture size={16} /> : <IconFrontWing size={16} />}

@@ -490,7 +490,7 @@
       "puncture": { "dropM": 0.05, "squash": 0.85, "rimSparksPerSec": 9, "minSpeedKmh": 35 }
     },
     "marshals": {
-      "$comment": "INCIDENTS INC-5 §5 (RF-3D-04, RF-SIM-10, RNF-02, RNF-05, RNF-07): comisarios de three/marshals/marshals.js con la figura del mecánico (data/pit-crew-assets.json, mono suit), en el puesto de un evento marshals (s, side) detrás del borde de la pista a postBehindEdgeM (sin anchura medida, roomM de media pista), perPost por puesto; la bandera (flagColours, flagSizeM) se agita a waveHz; con un coche (carId) parado o estrellado, pushers lo empujan desde el lado de la pista y, si hay fuego, uno con el extintor a extinguisherM. lingerSec: el puesto se queda sin un evento de cierre (flag none). maxFigures: figuras por calidad; lodM: más lejos no se dibujan. Diseño propio (NV).",
+      "$comment": "INCIDENTS INC-5 §5 (RF-3D-04, RF-SIM-10, RNF-02, RNF-05, RNF-07): comisarios de three/marshals/marshals.js con la figura del mecánico (data/pit-crew-assets.json, mono suit), en el puesto de un evento marshals (s, side) detrás del borde de la pista a postBehindEdgeM (sin anchura medida, roomM de media pista), perPost por puesto; la bandera (flagColours, flagSizeM) se agita a waveHz; con un coche (carId) parado o estrellado, pushers lo empujan desde el lado de la pista y, si hay fuego, uno con el extintor a extinguisherM. lingerSec: el puesto se queda sin un evento de cierre (flag none). bluePostEveryM: puestos fijos de bandera azul a lo largo de la vuelta; la enseña el primero por delante del doblado (pose.blueFlag). maxFigures: figuras por calidad; lodM: más lejos no se dibujan. Diseño propio (NV).",
       "status": "design",
       "source": "NV: valor de diseño sin medir (INCIDENTS §5), ajustado a ojo contra las referencias de F1M24 (trompo de OCO en Baréin, toque GAS-Sauber, choque múltiple de China) y la F1 real (vapor, aceite, fuego); verificar en la app",
       "suit": "#ff6d12",
@@ -501,6 +501,7 @@
       "waveHz": 1.3,
       "waveDeg": 38,
       "flagSizeM": [0.95, 0.65],
+      "bluePostEveryM": 250,
       "flagColours": { "yellow": "#f5cc05", "double": "#f5cc05", "blue": "#1f63d6", "white": "#f4f4f0" },
       "pushers": 2,
       "extinguisherM": 1.6,

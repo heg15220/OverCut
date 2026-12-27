@@ -4,7 +4,7 @@
  */
 
 import LOOK from "../../data/balance/view-look.json";
-import { createMarshals, postLayout, postsAt, waveAngle } from "./marshals";
+import { createMarshals, postLayout, postsAt, bluePostsAt, waveAngle } from "./marshals";
 
 const M = LOOK.fx.marshals;
 const circuit = { length: 5000 };
@@ -53,5 +53,14 @@ describe("comisarios (INC-5)", () => {
     expect(rig.stats.figures).toBe(M.maxFigures.low);
     rig.update({ tau: 2, events: [], circuit, poseAt });
     expect(rig.stats.figures).toBe(0);
+  });
+});
+
+describe("the blue flag's posts (RF-SIM-10)", () => {
+  it("shows it at the first fixed place ahead of each lapped car, round the line, one post per place", () => {
+    const cfg = { bluePostEveryM: 250 };
+    expect(bluePostsAt([], 5000, cfg)).toEqual([]);
+    expect(bluePostsAt([3.01, 0.02], 5000, cfg)).toMatchObject([{ s: 0.05, flag: "blue" }]);
+    expect(bluePostsAt([0.97], 5000, cfg)).toMatchObject([{ s: 0 }]);
   });
 });

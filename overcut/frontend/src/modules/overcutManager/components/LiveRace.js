@@ -1243,6 +1243,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
         outLap: !out && raceOutLap(car, tau.current, pose),
         inLap: !out && raceInLap(car, pose),
         finished: HUD.tower.flags.finished && flagged(car),
+        blue: HUD.tower.flags.blue && !out && !pose.inPit && Boolean(pose.blueFlag),
       },
     };
   });

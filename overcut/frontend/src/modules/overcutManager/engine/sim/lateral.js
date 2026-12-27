@@ -753,9 +753,11 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       // RF-SIM-10: on the way into its box on the grid after a red flag, over to the box's column.
       target = sim.red.lat[i];
       sim.latState[i] = LANE.YIELD;
-    } else if (sim.blueDelay[i] > 0) {
-      // WP4 (SIM-FISICA §3.1): a car being lapped moves over to the outside of the next corner.
-      target = roomAt(G, d, -nextTurnSign(sim, sim.tau[i])) * yieldShare;
+    } else if (sim.blueFor[i] >= 0) {
+      // WP4 (SIM-FISICA §3.1): a car being lapped moves over to the outside of the next corner, and stays on that side
+      // until the other car is by - changing sides at every corner took it across the car lapping it.
+      if (!sim.blueSide[i]) sim.blueSide[i] = -nextTurnSign(sim, sim.tau[i]) || 1;
+      target = roomAt(G, d, sim.blueSide[i]) * yieldShare;
       sim.latState[i] = LANE.YIELD;
     } else if (sim.unlapSide && sim.unlapSide[i] !== 0) {
       // SIM-5 (FIA art. 55.13): a lapped car let through behind the safety car goes by off the line; the cars on the

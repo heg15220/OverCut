@@ -664,6 +664,8 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   const sim = { v, pitPhase: near.ph ? near.ph[index] : null, pitStage: near.st ? near.st[index] : null, incident: near.inc ? near.inc[index] : null, ...driveAt(a, b, f, index, near), ...wingsAt(a, b, f, index), ...steerAt(a, b, f, index) };
   // VIEW-19: the engine's instantaneous harvest (trail `hv`, raceSession.js) for the rain light; absent in older trails.
   if (near.hv) sim.harvesting = near.hv[index] === 1;
+  // RF-SIM-10: the blue flag shown to this car (trail `bf`, sent only while somebody has one).
+  sim.blueFlag = Boolean(near.bf && near.bf[index] === 1);
   // HUD-PIT HP-0 (§7): battery, wing flags, pit-lane metres and the stop's clock (contractAt).
   Object.assign(sim, contractAt(a, b, f, index, near));
   if (inPit) {

@@ -1077,8 +1077,9 @@
         "marshals": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["$comment", "status", "source", "suit", "helmet", "perPost", "postBehindEdgeM", "roomM", "waveHz", "waveDeg", "flagSizeM", "flagColours", "pushers", "extinguisherM", "carGapM", "lingerSec", "maxFigures", "lodM"],
+          "required": ["$comment", "status", "source", "suit", "helmet", "perPost", "postBehindEdgeM", "roomM", "waveHz", "waveDeg", "flagSizeM", "flagColours", "pushers", "extinguisherM", "carGapM", "lingerSec", "maxFigures", "lodM", "bluePostEveryM"],
           "properties": {
+            "bluePostEveryM": { "$ref": "#/definitions/positive" },
             "$comment": { "type": "string" },
             "status": { "$ref": "#/definitions/status" },
             "source": { "type": "string" },
