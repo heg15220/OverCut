@@ -133,6 +133,7 @@ def hood(d,v):
             # Slot in the crest that feeds the blown wing.
             airbox_slot(p)
         for s in SIDES:
+            strut(p,'burnt',(s*.090,.590,.200),(s*.222,.590,.185),.050,.5)
             R=[oval((s*.215,.62,.185),.030,.034,lod(p,20,12,7),.8),oval((s*.285,.40,.180),.052,.050,lod(p,20,12,7),.8),oval((s*.325,.24,.172),.046,.044,lod(p,20,12,7),1.)]
             shroud(p,'carbon',R,.0335,lod(p,12,7,4))
             tailpipe(p,'burnt',None,None,.034,bend_=[(s*.290,.36,.178),(s*.324,.23,.170),(s*.334,.155,.162)],wall=.003,steps=lod(p,22,14,8))
@@ -141,7 +142,8 @@ def hood(d,v):
         # Flat nozzles over the edge of the floor, in front of the rear tyre.
         for s in SIDES:
             n=lod(p,24,14,8)
-            R=[oval((s*.24,.66,.180),.034,.036,n,.8),oval((s*.31,.46,.165),.050,.036,n,.75),oval((s*.385,.27,.146),.070,.026,n,.60),oval((s*.425,.14,.137),.076,.021,n,.5)]
+            strut(p,'burnt',(s*.090,.620,.200),(s*.250,.620,.178),.050,.5)
+            R=[oval((s*.24,.66,.180),.034,.036,n,.8),oval((s*.31,.46,.165),.050,.036,n,.75),oval((s*.355,.27,.146),.064,.026,n,.60),oval((s*.380,.14,.137),.066,.022,n,.5)]
             G=tube(p,'burnt',R,lod(p,14,8,4),both=False)
             mouth(p,'burnt',G[-1,:-1],(s*.25,-1,0),lip=.002,depth=.08,shrink=.9,core='shadow',both=False,tone='shadow')
 

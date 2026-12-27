@@ -31,6 +31,7 @@ from own_forms.kit import FormPart
 CATALOG=load(HERE/'own_forms/catalog.json')
 VARIANTS=CATALOG['parts']
 ownteam.VARIANTS=VARIANTS
+RULES=load(HERE/'envelopes.json')
 WORK=CACHE/'own2'
 PARTS=list(VARIANTS)
 
@@ -67,6 +68,36 @@ class FormCar(OwnCar):
             q=q[np.append(True,np.linalg.norm(np.diff(q,axis=0),axis=1)>1e-5)]
             face(p,'carbon',q,(0,-1,0))
 
+    def comply(self):
+        """Wings and diffuser inside the box of their rules (envelopes.json). The excess is taken from the outer part of
+        the span and the upper part of the height, so roots, joints and pylons stay where the module put them."""
+        rows=RULES['rows']; q=dict(zip(RULES['columns'],next(r for r in rows if r[0]<=self.spec['year']<=r[1])))
+        top=q['topR']/1000+(.055 if q['datum']=='ref' else .005)
+        wide={'frontWing':q['wingF']/2000,'rearWing':q['wingR']/2000,'diffuser':.610 if self.spec['year']<1998 else .540}
+        for zone,half in wide.items():
+            for v in 'abc':
+                parts=[p for n,p in self.parts.items() if (n+'_').startswith(f'p_{zone}_{v}_') and p.pts]
+                if not parts: continue
+                P=np.concatenate([np.asarray(p.pts,float) for p in parts])
+                reach,crown,tail=np.abs(P[:,0]).max(),P[:,2].max(),P[:,1].min()
+                for p in parts:
+                    a=np.asarray(p.pts,float)
+                    if reach>half:
+                        x=np.abs(a[:,0]); k=.30*half
+                        a[:,0]=np.sign(a[:,0])*np.where(x>k,k+(x-k)*(half-k)/(reach-k),x)
+                    if zone=='rearWing' and crown>top:
+                        k=.62*top; a[:,2]=np.where(a[:,2]>k,k+(a[:,2]-k)*(top-k)/(crown-k),a[:,2])
+                    if zone=='rearWing' and tail<-q['rear']/1000:
+                        k=-.25; a[:,1]=np.where(a[:,1]<k,k+(a[:,1]-k)*(-q['rear']/1000-k)/(tail-k),a[:,1])
+                    p.pts=list(map(tuple,a.tolist()))
+
+        for v in 'abc':                                # nothing of ours under 20 mm: the plank keeps its section, thinner
+            p=self.parts.get('p_floor_'+v)
+            if p is None or not p.pts: continue
+            a=np.asarray(p.pts,float); low=a[:,2].min(); k=.045
+            if low<.0205:
+                a[:,2]=np.where(a[:,2]<k,k+(a[:,2]-k)*(.0205-k)/(low-k),a[:,2]); p.pts=list(map(tuple,a.tolist()))
+
     def assemble(self,lod,only=None):
         from pit import bucket, wheel
         from rolling import rolling
@@ -89,6 +120,7 @@ class FormCar(OwnCar):
         self.close_ducts()
         if hasattr(self.module,'finish'):
             self.module.finish(self)
+        self.comply()
         if lod==0:
             self.pivots={k:tuple(p.centre) for k,p in self.parts.items()}
         objects={}

@@ -395,7 +395,7 @@ def diffuser(d,v,h,ribs,start=.0,end=-.35,w=.498,corner=2.2,side_h=None,bend_=0.
     for i,x in enumerate(ribs):
         L=(lengths[i] if lengths else 1.)*(start-.02-end-.01)
         y=np.linspace(end+L,end+.004,5); xx=x+bend_*np.linspace(0,1,5)**1.5*(x/.3)
-        vane(p,'carbon',np.stack((xx,y,np.full(5,REF+.005)),-1),np.stack((xx,y,roof(xx,y)-.001),-1),thick=.005,step=.09)
+        vane(p,'carbon',np.stack((xx,y,hem_up(REF+.005,roof(xx,y)-.001,np.linspace(0,1,5))),-1),np.stack((xx,y,roof(xx,y)-.001),-1),thick=.005,step=.09)
     e=O[-1]; d.__dict__.setdefault('diff_',{})[v]=(S,O)
     if lip and d.lod<2:
         run=e[e[:,2]>REF+.03]; c=A((0,end,REF+.05)); n=unit((run-c)*A((.35,0,1)))

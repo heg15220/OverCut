@@ -90,7 +90,7 @@ export const shuffleDesign = (custom, random = Math.random) => {
     parts: Object.fromEntries(Object.entries(catalog.parts).map(([key, list]) => [key, pick(list)])),
     livery: {
       ...base.livery, pattern: pick(catalog.patterns), finish: pick(catalog.finishes), number: pick(catalog.numberStyles), angle: 0, offset: 0, scale: 1,
-      zones: { nose: "primary", tub: "primary", sidepods: "primary", cover, floor: "carbon", frontWing: wing, rearWing: wing, mirrors: "accent", halo: cover },
+      zones: { nose: "primary", tub: "primary", sidepods: "primary", cover, floor: "carbon", frontWing: wing, rearWing: wing, mirrors: "accent", halo: cover, bargeboards: "carbon", diffuser: "carbon" },
       numberColor: readable(primary, ["secondary", "accent"]), rim: pick(["#17191d", primary, accent, secondary]),
     },
     suit: { style: pick(catalog.suitStyles), base: "primary", trim: "secondary" },

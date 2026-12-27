@@ -268,7 +268,7 @@ def wings_front(d):
 
 # --- rear wing -----------------------------------------------------------------------------------------------------
 
-def monkey(d,p,y=-.455,z=.565,span=.075,stay=(-.36,.440)):
+def monkey(d,p,y=-.455,z=.565,span=.075,stay=(-.33,.345)):
     """Winglet over the crash structure."""
     F=Foil([(0,y,z,.062,26,.10,.09),(span,y,z,.062,26,.10,.09)],sym=True,n=lod(p,12,8,5)); F.emit(p,'carbon'); F.gurney(p,.006)
     f,g=sheet(upright(span),.004); panel(p,'carbon',rounded([(y+.010,z-.018,.01),(y-.075,z-.012,.01),(y-.080,z+.052,.015),(y+.005,z+.020,.015)],p),f,g,step=.2)

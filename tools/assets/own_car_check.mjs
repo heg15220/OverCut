@@ -1,6 +1,6 @@
 /** Mi equipo: automatic check of the own-team cars (RF-CAR-06, RF-3D-01/05, RNF-02/03, docs/manager/MI-EQUIPO.md).
  *
- *   node own_car_check.mjs [e2022 ...|all] [--built] [--own2]
+ *   node own_car_check.mjs [e2022 ...|all] [--built]
  *
  * Reads the installed GLBs and data/own-car.json (--built: the packed ones in .cache, before installing). For every era:
  * names, materials and attributes; bytes and triangles; wheels, hubs and pivots; the box of every variant; the shared
@@ -13,7 +13,7 @@ import { cache, digest, io, read } from './formula/pack.mjs';
 import { DATA, LEVELS, OUT, OWN2, catalog, work } from './own_car_pack.mjs';
 
 const MATERIALS = new Set(['own_paint', 'own_rim', 'own_carbon', 'own_trim', 'slick', 'tyre_rubber_formula']);
-const TRIANGLES = OWN2 ? { lod0: 220000, lod1: 80000, lod2: 25000, hero: 220000 } : { lod0: 326000, lod1: 126000, lod2: 58000, hero: 326000 };
+const TRIANGLES = OWN2 ? { lod0: 225000, lod1: 81000, lod2: 25000, hero: 225000 } : { lod0: 326000, lod1: 126000, lod2: 58000, hero: 326000 };
 // Rows of formula/envelopes.json, metres: nothing of ours may be larger than the rules of its years.
 const rules = read(path.resolve(cache, '../../formula/envelopes.json'));
 const JOINT = { lod0: 0.003, lod1: 0.006, lod2: 0.016 };

@@ -143,6 +143,8 @@
 .mt-thumbs__art svg { max-width: 100%; }
 .mt-thumbs__name { font-size: 12px; font-weight: 550; line-height: 1.25; overflow-wrap: anywhere; }
 .mt-part { width: 100%; height: auto; }
+.mt-part--render { display: block; aspect-ratio: 25 / 17; overflow: hidden; border-radius: 5px; background: #7a7e84; }
+.mt-part--render img { display: block; width: 300%; max-width: none; height: 100%; }
 .mt-part path[fill]:not([fill="none"]):not([stroke]) { stroke: #ffffff4d; stroke-width: .8; }
 .mt-parts { display: grid; gap: 16px; }
 .mt-parts section { display: grid; gap: 8px; }

@@ -1,23 +1,30 @@
 /**
- * A clear silhouette of each design of each part, with the proportions of its era (RF-CAR-06, RF-DEV-01): noses from
- * above, wings from the front, sidepods and engine cover from the side. They follow the shapes of the car itself
- * (tools/assets/formula/ownteam_eras.json). The names live in texts.js.
+ * Each design of each part (RF-CAR-06, RF-DEV-01): a render of the era's own model, three in a strip per part, made by
+ * the asset pipeline (tools/assets/own_car_pack.mjs). Without the pictures, a plain silhouette with the proportions of
+ * the era: noses, floors and bargeboards from above, wings and diffuser from behind, sidepods and cover from the side.
  */
-import React from "react";
+import React, { useState } from "react";
+import own from "../../data/own-car.json";
 import { eraIdFor } from "../../engine/ownTeam/brand";
+import { assetUrl } from "../../three/assets/manifest";
 
 const INK = "#0c1017";
 
 /** Wing spans, heights and noses that changed with the rules (SRS §6.2). */
 const ERA = {
   e1976: { front: 62, frontY: 40, rear: 34, rearH: 12, rearY: 22, old: true },
+  e1978: { front: 62, frontY: 42, rear: 34, rearH: 14, rearY: 18, old: true },
   e1983: { front: 60, frontY: 42, rear: 32, rearH: 20, rearY: 14, old: true },
   e1989: { front: 56, frontY: 42, rear: 32, rearH: 20, rearY: 14 },
   e1994: { front: 54, frontY: 42, rear: 32, rearH: 20, rearY: 14 },
   e1998: { front: 52, frontY: 42, rear: 32, rearH: 22, rearY: 12 },
+  e2005: { front: 52, frontY: 42, rear: 32, rearH: 22, rearY: 14 },
   e2009: { front: 66, frontY: 42, rear: 25, rearH: 24, rearY: 8 },
+  e2012: { front: 66, frontY: 42, rear: 25, rearH: 24, rearY: 8 },
   e2014: { front: 60, frontY: 42, rear: 25, rearH: 20, rearY: 10 },
+  e2015: { front: 60, frontY: 42, rear: 25, rearH: 20, rearY: 10 },
   e2017: { front: 70, frontY: 42, rear: 34, rearH: 18, rearY: 16 },
+  e2019: { front: 72, frontY: 42, rear: 34, rearH: 18, rearY: 14 },
   e2022: { front: 72, frontY: 42, rear: 34, rearH: 18, rearY: 14 },
   e2026: { front: 66, frontY: 42, rear: 32, rearH: 18, rearY: 14 },
 };
@@ -38,6 +45,18 @@ const COVERS = {
   b: { d: "M12 50L20 43Q52 38 80 28L98 15Q108 10 114 16L122 34L146 38V50Z", fin: "M20 46L23 17Q60 13 98 13L82 30Q52 40 20 46Z" },
   c: { d: "M12 50L18 36Q44 26 72 16L94 9Q110 7 116 14L124 34L146 38V50Z" },
 };
+
+const FLOORS = {
+  a: "M150 26H112L92 10H30L18 18V42L30 50H92L112 34H150Z",
+  b: "M150 24H118L104 8H34L16 20V40L34 52H104L118 36H150Z",
+  c: "M150 26H116L98 8H60L52 13L44 8H28L16 20V40L28 52H44L52 47L60 52H98L116 34H150Z",
+};
+const VANES = {
+  a: ["M44 18L104 10V14L46 23Z"],
+  b: ["M40 20L78 12V16L42 25Z", "M84 14L122 6V10L86 19Z"],
+  c: ["M36 22L60 17V21L38 27Z", "M66 17L90 12V16L68 22Z", "M96 12L120 7V11L98 17Z"],
+};
+const STRAKES = { a: [54, 106], b: [44, 62, 98, 116], c: [38, 52, 66, 94, 108, 122] };
 
 const frontWing = (variant, era, color, trim) => {
   const { front: w, frontY: y, old } = era;
@@ -78,15 +97,31 @@ const rearWing = (variant, era, color, trim) => {
   );
 };
 
-export const PartShape = ({ part, variant, year, color, trim }) => {
+const Silhouette = ({ part, variant, year, color, trim }) => {
   const era = ERA[eraIdFor(year)];
   return (
     <svg viewBox="0 0 160 60" className="mt-part" aria-hidden="true">
       {part === "nose" && <><path d={NOSES[variant].d} fill={color} /><path d={NOSES[variant].line} stroke={trim} strokeWidth="2.5" fill="none" /></>}
       {part === "sidepods" && <><path d="M12 50V44L40 34L92 12L112 8L152 26V50Z" fill={INK} stroke="#4b5a70" /><path d="M8 47H150V51H8Z" fill={trim} /><path d={PODS[variant]} fill={color} /><path d="M121 18L127 17V29L121 31Z" fill={INK} /></>}
       {part === "cover" && <>{COVERS[variant].fin && <path d={COVERS[variant].fin} fill={trim} />}<path d={COVERS[variant].d} fill={color} /><path d="M109 15L114 15L120 28H115Z" fill={INK} /><path d="M126 36Q134 26 146 38Z" fill={INK} /></>}
+      {part === "floor" && <><path d={FLOORS[variant]} fill={color} stroke="#4b5a70" /><path d="M36 30H142" stroke={trim} strokeWidth="2.5" /></>}
+      {part === "bargeboards" && <><path d="M8 26H152V34H8Z" fill={INK} stroke="#4b5a70" />{VANES[variant].map((d) => <g key={d} fill={color}><path d={d} /><path d={d} transform="matrix(1 0 0 -1 0 60)" /></g>)}</>}
+      {part === "diffuser" && <><path d="M22 50L28 18Q80 8 132 18L138 50H130L125 24Q80 15 35 24L30 50Z" fill={color} stroke="#4b5a70" />{STRAKES[variant].map((x) => <path key={x} d={`M${x} 18V44`} stroke={trim} strokeWidth="3" />)}</>}
       {part === "frontWing" && frontWing(variant, era, color, trim)}
       {part === "rearWing" && rearWing(variant, era, color, trim)}
     </svg>
+  );
+};
+
+export const PartShape = (props) => {
+  const { part, variant, year } = props;
+  const era = eraIdFor(year);
+  const [missing, setMissing] = useState(null);
+  const strip = own.cars[era]?.pictures;
+  if (!strip || missing === era) return <Silhouette {...props} />;
+  return (
+    <span className="mt-part mt-part--render" aria-hidden="true">
+      <img src={assetUrl(`cars/own/${era}.${part}.webp`)} alt="" loading="lazy" style={{ transform: `translateX(${-100 / 3 * "abc".indexOf(variant)}%)` }} onError={() => setMissing(era)} />
+    </span>
   );
 };

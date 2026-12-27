@@ -33,7 +33,10 @@
           "sidepods": "b",
           "cover": "a",
           "frontWing": "a",
-          "rearWing": "b"
+          "rearWing": "b",
+          "bargeboards": "b",
+          "floor": "a",
+          "diffuser": "c"
         },
         "livery": {
           "pattern": "sweep",
@@ -116,7 +119,10 @@
           "sidepods": "a",
           "cover": "c",
           "frontWing": "b",
-          "rearWing": "a"
+          "rearWing": "a",
+          "bargeboards": "c",
+          "floor": "c",
+          "diffuser": "a"
         },
         "livery": {
           "pattern": "chevron",
@@ -199,7 +205,10 @@
           "sidepods": "a",
           "cover": "b",
           "frontWing": "b",
-          "rearWing": "c"
+          "rearWing": "c",
+          "bargeboards": "a",
+          "floor": "b",
+          "diffuser": "b"
         },
         "livery": {
           "pattern": "retro",
@@ -282,7 +291,10 @@
           "sidepods": "c",
           "cover": "a",
           "frontWing": "a",
-          "rearWing": "b"
+          "rearWing": "b",
+          "bargeboards": "b",
+          "floor": "a",
+          "diffuser": "c"
         },
         "livery": {
           "pattern": "ribbon",
@@ -365,7 +377,10 @@
           "sidepods": "a",
           "cover": "b",
           "frontWing": "c",
-          "rearWing": "a"
+          "rearWing": "a",
+          "bargeboards": "c",
+          "floor": "c",
+          "diffuser": "a"
         },
         "livery": {
           "pattern": "twin",
@@ -448,7 +463,10 @@
           "sidepods": "b",
           "cover": "c",
           "frontWing": "a",
-          "rearWing": "b"
+          "rearWing": "b",
+          "bargeboards": "a",
+          "floor": "b",
+          "diffuser": "b"
         },
         "livery": {
           "pattern": "facet",
@@ -531,7 +549,10 @@
           "sidepods": "b",
           "cover": "c",
           "frontWing": "b",
-          "rearWing": "a"
+          "rearWing": "a",
+          "bargeboards": "b",
+          "floor": "a",
+          "diffuser": "c"
         },
         "livery": {
           "pattern": "blocks",
@@ -614,7 +635,10 @@
           "sidepods": "a",
           "cover": "a",
           "frontWing": "b",
-          "rearWing": "c"
+          "rearWing": "c",
+          "bargeboards": "c",
+          "floor": "c",
+          "diffuser": "a"
         },
         "livery": {
           "pattern": "stripe",
@@ -697,7 +721,10 @@
           "sidepods": "b",
           "cover": "a",
           "frontWing": "b",
-          "rearWing": "a"
+          "rearWing": "a",
+          "bargeboards": "a",
+          "floor": "b",
+          "diffuser": "b"
         },
         "livery": {
           "pattern": "fade",
@@ -780,7 +807,10 @@
           "sidepods": "c",
           "cover": "b",
           "frontWing": "c",
-          "rearWing": "a"
+          "rearWing": "a",
+          "bargeboards": "b",
+          "floor": "a",
+          "diffuser": "c"
         },
         "livery": {
           "pattern": "split",
@@ -863,7 +893,10 @@
           "sidepods": "a",
           "cover": "c",
           "frontWing": "a",
-          "rearWing": "a"
+          "rearWing": "a",
+          "bargeboards": "c",
+          "floor": "c",
+          "diffuser": "a"
         },
         "livery": {
           "pattern": "solid",
@@ -946,7 +979,10 @@
           "sidepods": "b",
           "cover": "c",
           "frontWing": "c",
-          "rearWing": "a"
+          "rearWing": "a",
+          "bargeboards": "a",
+          "floor": "b",
+          "diffuser": "b"
         },
         "livery": {
           "pattern": "halftone",

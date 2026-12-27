@@ -1,10 +1,10 @@
 /** Mi equipo: the own-team cars in the game's own loader and paint, in Chrome (RF-CAR-06, RF-3D-01/05/06).
  *
- *   node own_car_view.mjs e2022 [...|all] [--pick abcab] [--level race] [--views hero,back,eye]
+ *   node own_car_view.mjs e2022 [...|all] [--pick abcabcab] [--level race] [--views hero,back,eye]
  *
  * Serves public/manager-assets and calls three/ownCar/ownCar.js createOwnCar with a test livery. Checks that the GLB
  * arrived with its pivots, that one variant of each part shows and that the flaps are calibrated. Pictures go to
- * .cache/formula/own/<era>/webgl-*.png. --level race draws it as on track (lod0 first) instead of the hero file.
+ * .cache/formula/own2/<era>/webgl-*.png. --level race draws it as on track (lod0 first) instead of the hero file.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +18,7 @@ const front = path.resolve(cache, '../../../../overcut/frontend');
 const args = process.argv.slice(2);
 const option = (flag, otherwise) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : otherwise);
 const ids = args.includes('all') ? catalog.eras.map((e) => e.id) : args.filter((a) => /^e\d{4}$/.test(a));
-const pick = option('--pick', 'aaaaa');
+const pick = option('--pick', 'aaaaaaaa');
 const views = option('--views', 'hero,back').split(',');
 const level = option('--level', 'hero');
 const folder = path.join(cache, 'own', 'view');

@@ -48,8 +48,9 @@ pasa por `brandOf(team)`: devuelve la marca normalizada, o `null` si no es un eq
   siglas, nacionalidad, sede, lema, logotipo, piezas, pintura por zonas, patrocinadores ficticios, dorsales, mono, casco
   y proyecto (fundador, filosofía, reparto del presupuesto y ambiciones). Hay deshacer, diseño al azar, código para
   copiar un diseño y borrador local.
-- **Coche.** Diez modelos propios, uno por época de 1976 a 2026, con tres variantes de morro, pontones, tapa motor y
-  alerones. Se pintan en el juego y se ven en el estudio, en `Coche e I+D`, en pista y en el podio. Si falta el GLB sale
+- **Coche.** Quince modelos propios, uno por normativa de 1976 a 2026, con tres diseños de ocho piezas: morro, alerón
+  delantero, deflectores, pontones, tapa motor, suelo, difusor y alerón trasero. El estudio enseña cada diseño con un
+  render del propio modelo (`cars/own/<era>.<pieza>.webp`). Se pintan en el juego y se ven en el estudio, en `Coche e I+D`, en pista y en el podio. Si falta el GLB sale
   el coche procedural con la misma librea.
 - **Dorsales.** `brand.livery.numbers` guarda uno por coche, de 1 a `limits.number`. Un `null` usa los de
   `data/own-livery.json`.
@@ -65,13 +66,13 @@ pasa por `brandOf(team)`: devuelve la marca normalizada, o `null` si no es un eq
 
 ## Regenerar el coche
 
-Los pasos de Blender están en la [guía de fórmula](../../tools/assets/formula/README.md), apartado de `ownteam.py`. Después,
+Los pasos de Blender están en la [guía de las formas](../../tools/assets/formula/OWN-FORMS.md). Después,
 desde `tools/assets`:
 
 ```text
 node own_car_pack.mjs all --install    comprime, copia a public/manager-assets/cars/own y escribe data/own-car.json
 node own_car_check.mjs all             comprueba lo instalado contra el índice
-node own_car_view.mjs all --pick bcabc capturas con el cargador y la pintura del juego
+node own_car_view.mjs all --pick bcabcabc capturas con el cargador y la pintura del juego
 ```
 
 ## Comprobado en el juego
@@ -94,25 +95,20 @@ node own_car_view.mjs all --pick bcabc capturas con el cargador y la pintura del
 
 ## Dónde retomar (27/12/2026)
 
-El juego usa todavía los diez coches antiguos (`data/own-car.json`). El usuario los rechazó por parecidos entre sí. Se
-sustituyen por quince, uno por normativa, con ocho piezas y tres variantes por pieza (se añaden `bargeboards`, `floor` y
-`diffuser`). El trabajo se paró a medias y **nada de lo nuevo está instalado**.
+Los quince coches nuevos están **instalados** y sustituyen a los diez antiguos, que siguen en la release privada
+`own-car-20261227` (`own-cars-installed.zip`). Se generan con `tools/assets/formula/ownform.py` y `own_forms/`. Las partidas
+y los códigos de diseño con cinco piezas se completan solos con el primer diseño de las tres nuevas (RNF-06).
 
-- **Fichas con medidas y escuelas:** `docs/manager/own-car/e1976-e1994.md`, `e1998-e2014.md` y `e2015-e2026.md`.
-- **Generador nuevo:** `tools/assets/formula/ownform.py` y `own_forms/` (`kit.py`, `chassis.py` y un módulo por normativa).
-  Falta la guía `OWN-FORMS.md`. Los renders y GLB salen en `tools/assets/.cache/formula/own2/` (copia en la release
-  privada `own-car-20261227`, `own-cars-new-forms-wip.zip`).
-- **Estado:** 14 de 15 con forma completa (`own-car/avance-20261227.jpg`). Falta e1983. Hay GLB de e1976, e1978, e1989,
-  e2022 y e2026, y alguno de e2009. Los módulos se pararon en mitad de la edición: volver a generar antes de fiarse.
-- **Crítica independiente:** solo la de e2026, 6,3 de 10 (`own-car/critica-e2026.json`). Su corrección quedó a medias. El
-  fallo grave son los flaps delanteros izquierdos montados al revés. La meta es un 8 por pieza.
-- **Fallos vistos en la lámina:** las láminas del difusor cuelgan como un peine de e1989 a e2019; los deflectores de e1998
-  y e2005 son placas lisas; la zaga se repite de e2009 a e2014; las tapas motor a/b/c se parecen demasiado; los niveles
-  lejanos pasan del presupuesto (75.000 y 22.000 triángulos frente a 60.000 y 15.000).
-
-Pasos: terminar e1983, detallar, criticar y corregir cada grupo; empaquetar e instalar; pasar `own-team.json`, el estudio y
-`own-car.json` a quince normativas y ocho piezas, con las partidas guardadas; repetir las pruebas de nombres y patrocinadores
-sobre las formas nuevas; y probarlo en el navegador.
+- **Hecho al integrar:** e1983 modelado; perfiles del lado izquierdo de 2022 y 2026 que estaban invertidos; láminas del
+  difusor recogidas hacia la salida; alas y difusores llevados a la cota de su reglamento (`FormCar.comply`); soportes que
+  no llegaban a su pieza.
+- **Presupuesto por coche con las piezas más pesadas:** 225.000, 81.000 y 25.000 triángulos por nivel (los antiguos llegaban
+  a 326.000, 126.000 y 58.000).
+- **Crítica independiente sin hacer.** La única es la de e2026 (`own-car/critica-e2026.json`, 6,3 de 10) y solo se han
+  corregido los flaps. La meta sigue siendo un 8 por pieza.
+- **Lo más flojo a la vista:** tapas motor de 2009 a 2026, con siluetas parecidas entre diseños; zagas de 2009, 2012 y 2014
+  casi iguales; deflectores de 1998 y 2005, todavía lisos; suelos, cuyas diferencias apenas se ven; cabina de e1983,
+  heredada de e1989.
 
 Pendiente aparte:
 

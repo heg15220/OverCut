@@ -606,11 +606,11 @@ def wings_rear(d):
         beam=[]
         for sgn in SIDES:
             r=[(x,y,z,c,t,k,h) for x,y,z,c,t,k,h in [(.066,-.362,.408,.150,9,.08,.10),(.20,-.358,.412,.150,12,.09,.10),(.38,-.352,.404,.145,14,.09,.10),(.483,-.345,.396,.140,13,.09,.10)]]
-            f=Foil(r,n=lod(p,18,10,5)); f.R[:,0]*=sgn
+            f=Foil(r,n=lod(p,18,10,5)); to_side(f,sgn)
             f.emit(p,'carbon')
             if q['beam']==2:
                 r2=[(x,y-c*np.cos(np.radians(t))+.014,z+c*np.sin(np.radians(t))+.012,c*.86,t+16,k,h) for x,y,z,c,t,k,h in r[:-1]+[(.499,*r[-1][1:])]]
-                g=Foil(r2,n=lod(p,18,10,5)); g.R[:,0]*=sgn; g.emit(p,'carbon')
+                g=Foil(r2,n=lod(p,18,10,5)); to_side(g,sgn); g.emit(p,'carbon')
         # Swan-neck stay from the gearbox over the leading edge.
         zt=main.at_x(0.,.30,1)
         neck=[(-.10,.40),(-.150,.560),(-.185,.720),(-.235,.835),(-.300,.872),(zt[1]-.010,zt[2]+.020)]

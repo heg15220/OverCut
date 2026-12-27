@@ -375,7 +375,7 @@ def diffuser(d,v):
     for x in q['strakes']:
         y=np.linspace(.20,end+.012,5); xx=x+(0 if v=='a' else .030)*ease(-y,-.2,-end)
         top=side(xx,y)-.001
-        vane(p,'carbon',np.stack((xx,y,np.full(5,.046)),-1),np.stack((xx,y,top),-1),thick=.005)
+        vane(p,'carbon',np.stack((xx,y,hem_up(.046,top,(.20-y)/(.20-end))),-1),np.stack((xx,y,top),-1),thick=.005)
     # Exhausts: over the ramp in a, out through the ends of it in b, blown into the roof in c.
     burnt=lambda P,r=.0425:[tailpipe(p,'burnt',None,None,r,bend_=[(s*x,y,z) for x,y,z in P],wall=.003,steps=lod(p,20,13,8)) for s in SIDES]
     if v=='a': burnt([(.115,.33,.215),(.165,.22,.217),(.200,.12,.227),(.226,-.04,.246),(.232,-.17,.262)])

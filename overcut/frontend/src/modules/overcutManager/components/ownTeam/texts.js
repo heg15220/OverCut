@@ -7,7 +7,7 @@ export const SECTION = {
   look: { name: () => t("Estilo", "Style"), title: () => t("Elige un punto de partida", "Pick a starting point"), copy: () => t("Todo se puede cambiar después.", "You can change everything later.") },
   identity: { name: () => t("Identidad", "Identity"), title: () => t("Quiénes sois", "Who you are"), copy: () => t("Solo el nombre es obligatorio.", "Only the name is required.") },
   logo: { name: () => t("Logotipo", "Logo"), title: () => t("El escudo del equipo", "The team’s badge"), copy: () => t("Irá en el coche, en el muro y en las tablas.", "It goes on the car, the pit wall and the tables.") },
-  car: { name: () => t("Coche", "Car"), title: () => t("La forma del coche", "The shape of the car"), copy: () => t("Cinco piezas con tres diseños. Cambian el aspecto, no el tiempo por vuelta.", "Five parts with three designs each. They change the look, not the lap time.") },
+  car: { name: () => t("Coche", "Car"), title: () => t("La forma del coche", "The shape of the car"), copy: () => t("Ocho piezas con tres diseños. Cambian el aspecto, no el tiempo por vuelta.", "Eight parts with three designs each. They change the look, not the lap time.") },
   livery: { name: () => t("Pintura", "Livery"), title: () => t("Colores y pintura", "Colours and livery"), copy: () => t("Elige tres colores. Se aplican al coche, al logotipo y a los monos.", "Choose three colours. They paint the car, the logo and the suits.") },
   kit: { name: () => t("Equipación", "Kit"), title: () => t("Mono y casco", "Suit and helmet"), copy: () => t("Los llevan tus pilotos y los mecánicos en cada parada.", "Worn by your drivers, and by the crew at every stop.") },
   project: { name: () => t("Proyecto", "Project"), title: () => t("Cómo vas a competir", "How you will compete"), copy: () => t("Estas decisiones sí cambian la partida.", "These choices do change your career.") },
@@ -17,6 +17,7 @@ export const SECTION = {
 export const ZONE = {
   nose: () => t("Morro", "Nose"), tub: () => t("Habitáculo", "Cockpit"), sidepods: () => t("Pontones", "Sidepods"), cover: () => t("Tapa motor", "Engine cover"), floor: () => t("Suelo", "Floor"),
   frontWing: () => t("Alerón delantero", "Front wing"), rearWing: () => t("Alerón trasero", "Rear wing"), mirrors: () => t("Retrovisores", "Mirrors"), halo: () => "Halo",
+  bargeboards: () => t("Deflectores", "Bargeboards"), diffuser: () => t("Difusor", "Diffuser"),
 };
 export const ROLE = { primary: () => t("Principal", "Main"), secondary: () => t("Secundario", "Second"), accent: () => t("Acento", "Accent"), carbon: () => t("Carbono", "Carbon") };
 export const PATTERN = {
@@ -109,7 +110,7 @@ export const REBRAND = {
   parts: () => t("Forma del coche", "Shape of the car"), livery: () => t("Pintura y patrocinadores", "Livery and sponsors"), kit: () => t("Mono y casco", "Suit and helmet"), details: () => t("Ciudad, lema y fundación", "City, motto and founding year"),
 };
 
-export const PART = { nose: () => t("Morro", "Nose"), frontWing: () => t("Alerón delantero", "Front wing"), sidepods: () => t("Pontones", "Sidepods"), cover: () => t("Tapa motor", "Engine cover"), rearWing: () => t("Alerón trasero", "Rear wing") };
+export const PART = { nose: () => t("Morro", "Nose"), frontWing: () => t("Alerón delantero", "Front wing"), sidepods: () => t("Pontones", "Sidepods"), cover: () => t("Tapa motor", "Engine cover"), rearWing: () => t("Alerón trasero", "Rear wing"), bargeboards: () => t("Deflectores", "Bargeboards"), floor: () => t("Suelo", "Floor"), diffuser: () => t("Difusor", "Diffuser") };
 
 export const MILESTONE = {
   start: () => t("Primera carrera", "First race"), finish: () => t("Primera meta", "First finish"), points: () => t("Primeros puntos", "First points"), podium: () => t("Primer podio", "First podium"),
@@ -130,12 +131,8 @@ export const REBRAND_ERROR = {
 };
 /** Followers come in thousands. */
 export const fansText = (thousands) => (thousands >= 1000 ? `${(thousands / 1000).toLocaleString(locale, { maximumFractionDigits: 2 })} M` : `${Math.round(thousands).toLocaleString(locale)} ${t("mil", "k")}`);
-/** Names of the designs of each part: what the eye sees, by part. */
-const PARTS = {
-  nose: { a: () => t("Redondeado", "Rounded"), b: () => t("Ancho", "Broad"), c: () => t("Afilado", "Slim") },
-  frontWing: { a: () => t("Equilibrado", "Even"), b: () => t("Alto por fuera", "High tips"), c: () => t("Bajo por fuera", "Low tips") },
-  sidepods: { a: () => t("En rampa", "Ramped"), b: () => t("Recogidos abajo", "Undercut"), c: () => t("Largos", "Long") },
-  cover: { a: () => t("Estrecha", "Narrow"), b: () => t("Con aleta", "With a fin"), c: () => t("Ancha", "Broad") },
-  rearWing: { a: () => t("Recto", "Straight"), b: () => t("Cóncavo", "Scooped"), c: () => t("Fino", "Slender") },
-};
-export const partName = (part, variant) => PARTS[part][variant]();
+/**
+ * The three designs of a part change shape with every regulation, so a fixed adjective would be wrong in most years: the
+ * picture tells them apart (PartShape.js) and the name only numbers them.
+ */
+export const partName = (part, variant) => `${t("Diseño", "Design")} ${"abc".indexOf(variant) + 1}`;

@@ -122,6 +122,8 @@ const SHAPES = {
   tub: "M164 98L246 88L302 98V142L246 152L164 142Z",
   cover: "M302 98Q390 102 472 113V127Q390 138 302 142Z",
   rearWing: "M486 56H530V184H486Z",
+  bargeboards: "M168 66L206 58V74L176 86ZM168 174L206 182V166L176 154Z",
+  diffuser: "M442 82H483V158H442Z",
   mirrors: "M224 66H238V80H224ZM224 160H238V174H224Z",
 };
 
@@ -138,7 +140,7 @@ export const ZoneDiagram = ({ brand, year, value, onChange }) => {
     onChange(next);
     event.currentTarget.closest("svg").querySelector(`[data-zone="${next}"]`)?.focus?.();
   };
-  const order = ["floor", "sidepods", "frontWing", "nose", "tub", "cover", "rearWing", "mirrors", "halo"].filter((zone) => zones.includes(zone));
+  const order = ["floor", "bargeboards", "diffuser", "sidepods", "frontWing", "nose", "tub", "cover", "rearWing", "mirrors", "halo"].filter((zone) => zones.includes(zone));
   return (
     <svg viewBox="0 0 548 240" className="mt-zones" role="radiogroup" aria-label={t("Zonas del coche", "Zones of the car")}>
       <g stroke="#5d6b80" strokeWidth="4"><path d="M140 104L120 44M140 136L120 196M430 108L452 44M430 132L452 196" /></g>

@@ -119,7 +119,7 @@ Para preparar la distribución de Studio 6 usa la instalación completa del Mana
 
 ## Coches de «Mi equipo»
 
-`ownteam.py` (con `ownteam_body.py` y `ownteam_wings.py`) construye un monoplaza neutro por cada una de las diez épocas de `own-team.json`. Reutiliza las piezas mecánicas de este generador y tiene perfiles propios en [ownteam_eras.json](ownteam_eras.json). No reproduce ningún chasis real. Cada GLB lleva las variantes a, b y c de morro, pontones, cubierta motor y alerones. El contrato de nodos y materiales está en [MI-EQUIPO.md](../../../docs/manager/MI-EQUIPO.md).
+**Sustituido el 27/12/2026 por `ownform.py` ([guía](OWN-FORMS.md)).** Se conserva porque el generador nuevo usa sus materiales y su informe. `ownteam.py` (con `ownteam_body.py` y `ownteam_wings.py`) construye un monoplaza neutro por cada una de las diez épocas de `own-team.json`. Reutiliza las piezas mecánicas de este generador y tiene perfiles propios en [ownteam_eras.json](ownteam_eras.json). No reproduce ningún chasis real. Cada GLB lleva las variantes a, b y c de morro, pontones, cubierta motor y alerones. El contrato de nodos y materiales está en [MI-EQUIPO.md](../../../docs/manager/MI-EQUIPO.md).
 
 Ejecuta desde `tools/assets`:
 

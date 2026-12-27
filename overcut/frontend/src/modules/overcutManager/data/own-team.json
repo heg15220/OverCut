@@ -2,19 +2,27 @@
   "$comment": "RF-CAR-06, RNF-07. Catálogo de Mi equipo (docs/manager/MI-EQUIPO.md). Diseño propio de OverCut: sin marcas ni recursos ajenos. Los textos ES/EN van en components/ownTeam/texts.js (RNF-08).",
   "version": 1,
   "eras": [
-    { "id": "e1976", "from": 1976, "to": 1982 },
+    { "id": "e1976", "from": 1976, "to": 1977 },
+    { "id": "e1978", "from": 1978, "to": 1982 },
     { "id": "e1983", "from": 1983, "to": 1988 },
     { "id": "e1989", "from": 1989, "to": 1993 },
     { "id": "e1994", "from": 1994, "to": 1997 },
-    { "id": "e1998", "from": 1998, "to": 2008 },
-    { "id": "e2009", "from": 2009, "to": 2013 },
-    { "id": "e2014", "from": 2014, "to": 2016 },
-    { "id": "e2017", "from": 2017, "to": 2021 },
+    { "id": "e1998", "from": 1998, "to": 2004 },
+    { "id": "e2005", "from": 2005, "to": 2008 },
+    { "id": "e2009", "from": 2009, "to": 2011 },
+    { "id": "e2012", "from": 2012, "to": 2013 },
+    { "id": "e2014", "from": 2014, "to": 2014 },
+    { "id": "e2015", "from": 2015, "to": 2016 },
+    { "id": "e2017", "from": 2017, "to": 2018 },
+    { "id": "e2019", "from": 2019, "to": 2021 },
     { "id": "e2022", "from": 2022, "to": 2025 },
     { "id": "e2026", "from": 2026, "to": 2026 }
   ],
-  "zones": ["nose", "tub", "sidepods", "cover", "floor", "frontWing", "rearWing", "mirrors", "halo"],
-  "parts": { "nose": ["a", "b", "c"], "sidepods": ["a", "b", "c"], "cover": ["a", "b", "c"], "frontWing": ["a", "b", "c"], "rearWing": ["a", "b", "c"] },
+  "zones": ["nose", "tub", "sidepods", "cover", "floor", "frontWing", "rearWing", "mirrors", "halo", "bargeboards", "diffuser"],
+  "parts": {
+    "nose": ["a", "b", "c"], "frontWing": ["a", "b", "c"], "bargeboards": ["a", "b", "c"], "sidepods": ["a", "b", "c"],
+    "cover": ["a", "b", "c"], "floor": ["a", "b", "c"], "diffuser": ["a", "b", "c"], "rearWing": ["a", "b", "c"]
+  },
   "roles": ["primary", "secondary", "accent", "carbon"],
   "finishes": ["gloss", "satin", "matte", "metallic"],
   "patterns": ["solid", "split", "stripe", "twin", "chevron", "sweep", "blocks", "fade", "halftone", "facet", "ribbon", "retro"],
@@ -33,7 +41,7 @@
   "defaults": {
     "primary": "#f2b705", "secondary": "#10294f", "accent": "#f3f1e9",
     "logo": { "shape": "shield", "field": "diagonal", "symbol": "monogram", "layout": "stacked", "font": "archivo", "symbolScale": 1, "symbolY": 0, "border": 0.06, "text": "", "colors": { "field": "primary", "field2": "secondary", "symbol": "accent", "border": "secondary", "text": "accent" } },
-    "livery": { "pattern": "sweep", "angle": 0, "scale": 1, "offset": 0, "finish": "gloss", "zones": { "nose": "primary", "tub": "primary", "sidepods": "primary", "cover": "secondary", "floor": "carbon", "frontWing": "secondary", "rearWing": "secondary", "mirrors": "accent", "halo": "secondary" }, "number": "italic", "numberColor": "accent", "rim": "#17191d", "logoSize": 1 },
+    "livery": { "pattern": "sweep", "angle": 0, "scale": 1, "offset": 0, "finish": "gloss", "zones": { "nose": "primary", "tub": "primary", "sidepods": "primary", "cover": "secondary", "floor": "carbon", "frontWing": "secondary", "rearWing": "secondary", "mirrors": "accent", "halo": "secondary", "bargeboards": "carbon", "diffuser": "carbon" }, "number": "italic", "numberColor": "accent", "rim": "#17191d", "logoSize": 1 },
     "suit": { "style": "shoulders", "base": "primary", "trim": "secondary" },
     "helmet": { "style": "stripe", "base": "secondary", "trim": "primary" }
   }

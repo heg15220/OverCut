@@ -371,7 +371,7 @@ def floor(d,C,v,q,extra=None):
     f,g=lying(lambda x,y:ZR+.0005+0*x),lying(lambda x,y:ZR-.010+.008*ease(y,y0-.03,y0))
     panel(p,'plank',[(0,0.),(.150,0.),(.150,y0-.02),(.130,y0),(0,y0)],f,g,rim='plank',step=.6,round_=0)
     if d.lod<2:
-        rivets(p,[(x,y,ZF) for x,y in ((.30,y1-.10),(.52,y1-.22),(.62,.70),(.56,.46))],(0,0,1))
+        rivets(p,[(x,y,ZF) for x,y in ((.30,y1-.10),(.52,y1-.22),(.62,.70))],(0,0,1))
         for x,a,b in q.get('stay',((.0,(C.F-.42),(C.F-.52)),)):
             z=float(d.cell.row(min(b,C.BULK-.02),[.98])[0,2])
             strut(p,'carbon',(x,a,ZR+.010),(x,b,z+.012),.075,.18)
@@ -409,7 +409,7 @@ def diffuser(d,C,v,q,extra=None):
                 for o in (-1,1): emit(p,'raw',np.stack((g,t))*A((s,1,1)),out=(0,o,0))
     for x in q['strakes']:
         y=np.linspace(YK*.62,es+.012,5); xx=x+q.get('bend',0.)*ease(-y,-YK*.6,-es)
-        vane(p,'carbon',np.stack((xx,y,np.full(5,foot-.002)),-1),np.stack((xx,y,side(xx,y)-.001),-1),thick=.005)
+        vane(p,'carbon',np.stack((xx,y,hem_up(foot-.002,side(xx,y)-.001,(YK*.62-y)/(YK*.62-es))),-1),np.stack((xx,y,side(xx,y)-.001),-1),thick=.005)
     for x in q.get('inner',()):
         y=np.linspace(0,ec+.02,5)
         vane(p,'carbon',np.stack((np.full(5,x),y,np.full(5,C.ZR+.004)+.04*ease(-y,0,-ec)),-1),np.stack((np.full(5,x),y,Cz(y)-.001),-1),thick=.005)

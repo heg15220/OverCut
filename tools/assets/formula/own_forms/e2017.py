@@ -214,9 +214,9 @@ def boards(d,v):
     else:
         # Three short boards in echelon over a toothed foot.
         for i,(k,h) in enumerate((((0,1,2),(.170,.270,.345)),((1,2,3),(.250,.345,.400)),((2,3,4),(.330,.405,.440)))):
-            o=.062-.040*i
+            o=.030-.030*i
             vane(p,'carbon',[(PATH[j][0]+o+.012*n,PATH[j][1]+.01-.04*i,G(PATH[j][1])+.013) for n,j in enumerate(k)],[(PATH[j][0]+o+.034+.014*n,PATH[j][1]-.012-.04*i,G(PATH[j][1])+q) for n,(j,q) in enumerate(zip(k,h))],thick=.007,other='paint',bow=.020)
-        fingers(p,g,[(mix(.345,.650,i/7)+.050,mix(2.90,2.48,i/7),.060,.052,.036) for i in range(8)])
+        fingers(p,g,[(mix(.340,.640,i/7)+.006,mix(2.93,2.50,i/7),.060,.052,.036) for i in range(8)])
         vane(p,'carbon',[(.772,2.268,.110),(.783,2.19,.110),(.785,2.10,.111)],[(.768,2.262,.650),(.782,2.19,.690),(.786,2.12,.676)],thick=.007,other='paint',holes=[slot(.46,.50,.05,.70,0)] if d.lod<2 else ())
         w=Foil([(.300,2.300,.672,.070,4,.04,.10),(.560,2.270,.672,.070,4,.04,.10),(.776,2.215,.664,.065,3,.04,.10)],n=lod(p,12,7,4)); w.emit(p,'paint',under='carbon',both=True)
 

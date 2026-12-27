@@ -453,13 +453,15 @@ def mouth(p,mat,ring,axis,lip=.012,depth=.25,shrink=.75,core='mesh',tone='carbon
         if fins and p.build.lod<2:
             up=A((0,0,1.)); sd=unit(np.cross(up,ax))
             w=((end-ce)@sd); h=((end-ce)@up)
+            rake=np.linalg.lstsq(np.stack((w,h),-1),(end-ce)@ax,rcond=None)[0]     # the core leans with the mouth
+            on=lambda q,z:q+up*z+ax*(((q-ce)@sd)*rake[0]+z*rake[1])
             for i in range(fins):
                 x=mix(w.min(),w.max(),(i+1)/(fins+1))
                 near=h[np.argsort(abs(w-x))[:4]]
                 a,b=min(near.min(),0),max(near.max(),0)
                 if b-a<.03: continue
                 q=ce+sd*x+ax*.004
-                emit(p,'graphite',A([[q+up*a-sd*.0012,q+up*a+sd*.0012],[q+up*b-sd*.0012,q+up*b+sd*.0012]])*K,out=ax*K,ao=.4)
+                emit(p,'graphite',A([[on(q,a)-sd*.0012,on(q,a)+sd*.0012],[on(q,b)-sd*.0012,on(q,b)+sd*.0012]])*K,out=ax*K,ao=.4)
     return end
 
 
@@ -735,6 +737,19 @@ class Foil:
             emit(p,mat,np.stack((a,b)),out=-c[None,:-1]*K)
             emit(p,mat,np.stack((a+c*.0016*K,b+c*.0016*K)),out=c[None,:-1]*K)
             emit(p,mat,np.stack((b,b+c*.0016*K)),out=n[None,:-1]*K)
+
+
+def to_side(f,s):
+    """Moves a right-hand Foil to side s. The span runs from left to right on both, or pitch and camber would turn over."""
+    if s<0:
+        f.R=f.R[::-1].copy(); f.R[:,0]*=-1
+    return f
+
+
+def hem_up(foot,top,t,share=.58):
+    """Lower edge of a diffuser strake: on the floor under the ramp, climbing towards the roof at the exit (t from 0 to 1),
+    so that from behind the strakes hang inside the channel and not as a row of teeth down to the ground."""
+    return foot+(top-foot)*share*ease(t,.30,1.)
 
 
 def bracket(p,front,rear,x,s=1,f0=.86,f1=.22,thick=.0032,rise=.012,mat='carbon'):

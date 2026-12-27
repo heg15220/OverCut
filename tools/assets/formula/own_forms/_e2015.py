@@ -267,6 +267,10 @@ def cape(p,M,yt,rows):
         y=yt-s/1000; G=float(M.g(y))
         N.append([(x0,y,z0+G),(mix(x0,x1,.35),y,mix(z0,z1,.30)-h+G),(mix(x0,x1,.72),y,mix(z0,z1,.70)-h+G),(x1,y,z1+G)])
     S=Surf(N); shell(p,S,.005,lod(p,12,7,4),lod(p,18,10,5),mat='paint',under='carbon',out=1. if S.normals([.5],[.5])[0,0,2]>0 else -1.)
+    # Two hangers a side from the belly of the nose.
+    for s,x0,z0,*_ in rows[1:3]:
+        y=yt-s/1000; z=z0+float(M.g(y))
+        for k in SIDES: strut(p,'carbon',(k*(x0+.004),y,z-.003),(k*x0*.62,y,z+.115),.045,.12)
 
 
 # --- front wing ----------------------------------------------------------------------------------------------------
@@ -529,11 +533,11 @@ def diffuser(d,v):
     n=lod(p,8,4,2)
     for x0,x1,ya,yb,cut in q['strakes']:
         y=np.linspace(ya,yb,n+1); t=(ya-y)/(ya-yb); x=x0+(x1-x0)*t**1.4
-        foot=np.stack((x,y,g(y)+.012+cut),-1); top=np.stack((x,y,[under(a,b)-.001 for a,b in zip(x,y)]),-1)
+        top=np.stack((x,y,[under(a,b)-.001 for a,b in zip(x,y)]),-1); foot=np.stack((x,y,hem_up(g(y)+.012+cut,top[:,2],t)),-1)
         vane(p,'carbon',foot,top,thick=.0055,step=.09)
         if q.get('teeth') and d.lod<2:
             for i in range(4):
-                a=foot[-1]+A((0,.035*i+.008,0)); vane(p,'carbon',[(a[0],a[1]+.020,a[2]+.001),(a[0],a[1],a[2]+.001)],[(a[0]+.030,a[1]+.010,a[2]+.004),(a[0]+.030,a[1]-.010,a[2]+.004)],thick=.0025)
+                yy=yb+.035*i+.008; a=A([np.interp(yy,y[::-1],foot[::-1,k]) for k in range(3)]); vane(p,'carbon',[(a[0],a[1]+.020,a[2]+.001),(a[0],a[1],a[2]+.001)],[(a[0]+.030,a[1]+.010,a[2]+.004),(a[0]+.030,a[1]-.010,a[2]+.004)],thick=.0025)
     e=O[-1]
     if q.get('gurney') and d.lod<2:
         # Lip round the whole exit, following its corner.
@@ -614,7 +618,7 @@ def cooling_fins(d,key,rows):
     at,w,r=d.wheels[key]; s=-1. if at[0]<0 else 1.; p=d.part('carrier_'+key[-2:]); e=abs(at[0])-w/2; y0=at[1]
     for y,z,L,reach,t in rows:
         f=Foil([(e+.012,y0+y,at[2]+z,L,t,.10,.05),(e-reach*.55,y0+y-.004,at[2]+z+.006,L*.96,t,.10,.05),(e-reach*.92,y0+y-.010,at[2]+z+.014,L*.86,t,.08,.05),(e-reach,y0+y-.014,at[2]+z+.030,L*.78,t*.5,.03,.05)],n=lod(p,7,3,3))
-        f.R[:,0]*=s; f.emit(p,'carbon',chord=lod(p,6,3,2))
+        to_side(f,s); f.emit(p,'carbon',chord=lod(p,6,3,2))
     ys=[q[0] for q in rows]; zs=[q[1] for q in rows]
     f,g=sheet(upright(s*(e+.006)),.005)
     panel(p,'carbon',rounded([(y0+max(ys)+.012,at[2]+min(zs)-.02,.02),(y0+max(ys)+.012,at[2]+max(zs)+.02,.03),(y0+min(ys)-.11,at[2]+max(zs)+.05,.03),(y0+min(ys)-.11,at[2]+min(zs)-.02,.02)],p),f,g,both=False,rim='raw',step=.1)

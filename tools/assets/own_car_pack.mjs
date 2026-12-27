@@ -1,9 +1,9 @@
 /** Mi equipo (RF-CAR-06, RF-3D-01/05, RNF-02/03/04, docs/manager/MI-EQUIPO.md): the own-team cars, Blender level -> web GLB.
  *
  *   node own_car_pack.mjs e2022 [e2026 ...|all] [--install]
- *   node own_car_pack.mjs e2022 --own2          the generator by form modules (formula/ownform.py, formula/OWN-FORMS.md)
+ *   node own_car_pack.mjs e2022 --five          the first generator (formula/ownteam.py), five parts; cannot be installed any more
  *
- * Reads .cache/formula/own/<era>/ (formula/ownteam.py) and writes web/ there; --install copies the four levels and the
+ * Reads .cache/formula/own2/<era>/ (formula/ownform.py) and writes web/ there; --install copies the four levels and the
  * thumbnail to public/manager-assets/cars/own/ and the rows to data/own-car.json. The node layout a view relies on:
  *   p_<zone>[_<a|b|c>][_ep_l|_ep_r|_flap|_flap_l|_flap_r]   group of a paintable piece, hide it to take the piece off
  *     └ <that name>_paint   mesh, material own_paint (white, baked occlusion in COLOR_0, no UV)
@@ -27,8 +27,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, '../../overcut/frontend');
 export const DATA = path.join(app, 'src/modules/overcutManager/data');
 export const OUT = path.join(app, 'public/manager-assets/cars/own');
-/** --own2: blocks and parts of the form modules, in their own folder until the game's catalog has the same ones. */
-export const OWN2 = process.argv.includes('--own2');
+/** The form modules (formula/ownform.py, own_forms/) are the source of the cars of the game; --five reads the first generator. */
+export const OWN2 = !process.argv.includes('--five');
 export const work = (era) => path.join(cache, OWN2 ? 'own2' : 'own', era);
 export const catalog = read(OWN2 ? path.join(here, 'formula/own_forms/catalog.json') : path.join(DATA, 'own-team.json'));
 const sidewall = read(path.join(DATA, 'balance/tyre-markings.json')).sidewall;
@@ -246,13 +246,18 @@ export async function pack(era) {
   }
   const thumb = path.join(base, 'thumb.png');
   if (fs.existsSync(thumb)) write(path.join(base, 'web', `${era}.png`), await sharp(thumb).resize(720, 405, { fit: 'contain', background: '#00000000' }).png({ compressionLevel: 9 }).toBuffer());
+  // The studio shows each part by its own render: one strip per part with the designs a, b and c (PartShape.js).
+  const strips = Object.keys(catalog.parts).map((zone) => [zone, path.join(base, `clay-sheet-${zone}.jpg`)]);
+  const pictures = strips.every(([, file]) => fs.existsSync(file));
+  if (pictures) for (const [zone, file] of strips) write(path.join(base, 'web', `${era}.${zone}.webp`), await sharp(file).resize({ width: 960 }).webp({ quality: 82 }).toBuffer());
   const out = { era, ...row(era, report, files, variants, stats) };
+  out.car.pictures = pictures;
   write(path.join(base, 'row.json'), Buffer.from(JSON.stringify(out)));
   return out;
 }
 
 function install(rows) {
-  if (OWN2) assert.deepEqual(Object.keys(read(path.join(DATA, 'own-team.json')).parts).sort(), Object.keys(catalog.parts).sort(), 'data/own-team.json does not have the new parts yet');
+  if (OWN2) assert.deepEqual(Object.keys(read(path.join(DATA, 'own-team.json')).parts).sort(), Object.keys(catalog.parts).sort(), 'data/own-team.json has other parts');
   const file = path.join(DATA, 'own-car.json');
   const old = fs.existsSync(file) ? read(file) : {};
   const all = Object.fromEntries(Object.entries(old.cars || {}).map(([era, car]) => [era, { tyrePair: old.profiles[car.tyres], control: old.controls[car.controls], car }]));

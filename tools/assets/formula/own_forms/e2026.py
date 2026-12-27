@@ -104,7 +104,7 @@ def mirrors(d):
     y,z=d.headY+.42,.815
     for s in SIDES:
         housing(p,q,(s*.530,y,z),.200,.060,.085,skew=-s*.03)
-        strut(p,'carbon',(s*.292,y+.03,.742),(s*.448,y+.045,z-.012),.050,.12,taper=.7)
+        strut(p,'carbon',(s*.235,y+.03,.725),(s*.448,y+.045,z-.012),.050,.12,taper=.7)
         strut(p,'carbon',(s*.545,y+.030,z-.018),(s*.560,y-.05,.575),.05,.12,taper=.9)
         if d.lod<2: p.box('amber',(s*.633,y+.035,z),(.004,.038,.011),.002)
 
@@ -199,7 +199,7 @@ def sidepod(d,v):
     if v=='a': panels=[dict(u=(.20,.36),v=(vy(1.50),vy(1.06)),n=8,slot=.5,rise=.006,taper1=.03)]
     elif v=='b': panels=[dict(u=(.10,.30),v=(vy(1.10),vy(.66)),n=6,slot=.46,rise=.009)]
     else: panels=[dict(u=(.40,.52),v=(vy(1.42,.45),vy(1.02,.45)),n=7,slot=.5,rise=.006)]
-    us,vs,G=gills(p,'paint',S,lod(p,30,18,10),lod(p,33,19,10),panels,snap=snap)
+    us,vs,G=gills(p,'paint',S,lod(p,30,18,10),lod(p,33,25,10),panels,snap=snap)
     front=G[0]
     a,b=front[-1],front[0]
     m=lod(p,9,5,3)
@@ -413,7 +413,7 @@ def boards(d,v):
     for i in range(2 if v=='b' else 3):
         y=2.300+.040*i; z=.118+.020*i
         Foil([(.300,y,z,.060,10+6*i,.08,.09),(.45,y+.004,z,.060,10+6*i,.08,.09),(.600,y-.006,z-.004,.050,8+5*i,.08,.09)],n=n).emit(p,'carbon',both=True,chord=lod(p,7,3,2))
-    if not d.lod:
+    if d.lod<2:
         for x in (.302,.452,.598):
             f,g=sheet(upright(x),.004)
             panel(p,'carbon',rounded([(2.225,.103),(2.262,.103),(2.392,.150,.01),(2.392,.182,.01),(2.33,.176,.02)],p),f,g,step=.5)
@@ -514,7 +514,7 @@ def wings_front(d):
         for s in SIDES:
             fl=front_hinge(d,v,s,wing,leaves,half,F[1])
             for f in F[1:]:
-                g=Foil(f.R.tolist(),n=lod(p,20,11,5)); g.R=f.R.copy(); g.R[:,0]*=s
+                g=Foil(f.R.tolist(),n=lod(p,20,11,5)); g.R=f.R.copy(); to_side(g,s)
                 g.emit(fl,'paint',under='carbon',chord=lod(p,9,4,2))
                 if f is F[2]: g.gurney(fl,.006,trim=1)
             for x in q['brackets']:
@@ -583,7 +583,7 @@ def endplate(d,v,s,q,pivot):
         zb=float(zf(A(.890),A(y0-.030-c*.3)))+.004; r=min(.050,(zt-zb)*.6)
         w=Foil([(x0,y0,z0,c,14,.07,.08),(mix(x0,.89-r,.55),y0-.012,z0+drop*.45,c*.95,14,.07,.08),(.890-r,y0-.022,zt,c*.88,12,.07,.08),(.890-r*.28,y0-.026,zt-r*.30,c*.82,8,.05,.08),
                 (.890,y0-.028,zt-r,c*.78,3,.02,.08),(.890,y0-.030,zb-.006,c*.72,1,.0,.08)],n=lod(e,16,8,4))
-        w.R[:,0]*=s; w.emit(e,'paint' if v!='a' else 'carbon',under='carbon',chord=lod(e,8,4,2))
+        to_side(w,s); w.emit(e,'paint' if v!='a' else 'carbon',under='carbon',chord=lod(e,8,4,2))
 
 
 # --- rear wing -----------------------------------------------------------------------------------------------------
@@ -629,7 +629,7 @@ def wings_rear(d):
         loft_plate(d,p,prof,XJ,XR,v)
         # The only lower link the rules leave: a flat stay between the feet of the plates.
         for s in SIDES:
-            w=Foil([(.045,-.470,.375,.100,2,.0,.30),(.20,-.470,.378,.100,2,.0,.26),(.366,-.470,.382,.100,2,.0,.26)],n=lod(p,8,5,3)); w.R[:,0]*=s; w.emit(p,'carbon')
+            w=Foil([(.045,-.470,.375,.100,2,.0,.30),(.20,-.470,.378,.100,2,.0,.26),(.366,-.470,.382,.100,2,.0,.26)],n=lod(p,8,5,3)); to_side(w,s); w.emit(p,'carbon')
         pylons(d,p,main,q,v,pivot,G)
     return one
 
@@ -649,7 +649,7 @@ def pylons(d,p,main,q,v,pivot,G):
         # The single neck straddles the tailpipe on an arch.
         for s in SIDES:
             w=Foil([(0,-.126,.612,.092,0,0,.16),(.030,-.126,.588,.090,0,0,.14),(.060,-.126,.538,.088,0,0,.13),(.071,-.126,.470,.088,0,0,.13),(.071,-.126,.375,.090,0,0,.13)],n=lod(p,16,9,5))
-            w.R[:,0]*=s; w.emit(p,'carbon')
+            to_side(w,s); w.emit(p,'carbon')
     m=main.at_x(0.,.60,1)
     if v=='a':
         p.bulb('carbon',(0,-.335,.872),(.0225,.095,.026),steps=lod(p,18,11,6))

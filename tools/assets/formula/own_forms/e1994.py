@@ -126,7 +126,7 @@ def cover_extras(d,v,p,S,o,vy):
     if v=='c':
         # Winglet on the intake.
         w=Foil([(0,1.40,1.026,.125,6,.07,.10),(.195,1.385,1.026,.115,6,.07,.10)],sym=True,n=lod(p,14,9,5)); w.emit(p,'cover',under='cover')
-        for s in SIDES: strut(p,'cover',(s*.030,1.345,.960),(s*.030,1.340,1.024),.075,.09)
+        for s in SIDES: strut(p,'cover',(s*.030,1.345,.880),(s*.030,1.340,1.024),.075,.09)
         f,g=sheet(upright(.198),.004); panel(p,'cover',rounded([(1.41,1.005,.01),(1.40,1.045,.02),(1.26,1.055,.01),(1.26,1.010,.02)],p),f,g,step=.2,rim='raw')
 
 

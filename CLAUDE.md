@@ -117,7 +117,7 @@ Reglas:
 
 - Dirección de carrera, neumático gastado y depósito vacío (2026-12-26): `engine/raceControl.js`, valores en `race-eras.json` (`raceControl.response`, `tyres.worn`). Tras bandera roja se sale siempre desde la parrilla. Estado, enmienda y pruebas pendientes en [DIRECCION-CARRERA](docs/manager/DIRECCION-CARRERA.md).
 
-- Mi equipo (2026-12-27, RF-CAR-06): equipo propio con estudio, logotipo, librea, piezas y rediseño gratis cada temporada (`engine/ownTeam/`, `components/ownTeam/`, `three/ownCar/`). Los quince coches nuevos por normativa están a medias y sin instalar. Retomar en [MI-EQUIPO, «Dónde retomar»](docs/manager/MI-EQUIPO.md).
+- Mi equipo (2026-12-27, RF-CAR-06): equipo propio con estudio, logotipo, librea, piezas y rediseño gratis cada temporada (`engine/ownTeam/`, `components/ownTeam/`, `three/ownCar/`). Quince coches propios, uno por normativa, con ocho piezas y tres diseños cada una, instalados; falta la crítica por pieza. Retomar en [MI-EQUIPO, «Dónde retomar»](docs/manager/MI-EQUIPO.md).
 
 - Cámaras de TV sin obstáculos (2026-12-26): el director lee qué tramo ve cada cámara (`three/cameras.js viewOf`) y hay torres de apoyo (`reliefTowers`), con valores en `broadcast.json zonesPolicy.view` y `relief`. Medición en [TV-DIRECTOR §9](docs/manager/TV-DIRECTOR.md).
 
