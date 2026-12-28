@@ -251,7 +251,7 @@ export const startNextSeason = (context, career, { teamId = career.teamId, inter
       return;
     }
     if (deal) {
-      driver.contract = { teamId: userId, until: year + deal.years - 1, salary: deal.salary, role: deal.role };
+      driver.contract = { teamId: userId, until: year + deal.years - 1, salary: deal.salary, role: deal.role, ...(deal.clauses?.length ? { clauses: deal.clauses } : {}) };
       if (deal.seat === "reserve") {
         driver.status = "reserve";
         driver.teamId = userId;

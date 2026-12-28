@@ -46,7 +46,7 @@ export function TermField({ career, id, field, value, onChange }) {
   const kind = field.kind || TERM_KINDS[id];
   const min = field.min ?? 0;
   const max = field.max ?? Math.max(min + 10, (value || 0) * 3);
-  return <Stepper label={label} value={value} min={min} max={max} step={kind === "money" ? niceStep(min, max) : 1} format={(amount) => (kind === "money" ? money(amount) : termText(career, id, amount))} onChange={onChange} />;
+  return <Stepper label={label} value={value} min={min} max={max} step={field.step || (kind === "money" ? niceStep(min, max) : 1)} format={(amount) => (kind === "money" ? money(amount) : termText(career, id, amount))} onChange={onChange} />;
 }
 
 /** The first valid value of a clause's parameters: what the card proposes until the player changes it. */
@@ -62,14 +62,14 @@ export const defaultParams = (career, id) => Object.fromEntries(Object.entries(C
   return [key, null];
 }).filter(([, value]) => value !== null));
 
-const ParamField = ({ career, id, rule, value, onChange }) => {
+const ParamField = ({ career, id, rule, value, field = {}, onChange }) => {
   const label = PARAM[id]?.() || id;
   if (Array.isArray(rule)) return <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)}>{rule.map((option) => <option key={option} value={option}>{PARAM_VALUE[option]?.() || option}</option>)}</select>;
   if (rule === "round") {
-    const rounds = career.world.races.map((race, index) => index + 1).filter((round) => round > roundsRun(career));
+    const rounds = career.world.races.map((race, index) => index + 1).filter((round) => field.all || round > roundsRun(career));
     return <select aria-label={label} value={value} onChange={(event) => onChange(Number(event.target.value))}>{rounds.map((round) => <option key={round} value={round}>{roundName(career, round)}</option>)}</select>;
   }
-  if (rule === "money") return <Stepper label={label} value={value} min={50000} max={5000000} step={50000} format={money} onChange={onChange} />;
+  if (rule === "money") return <Stepper label={label} value={value} min={field.min ?? 50000} max={field.max ?? 5000000} step={field.step ?? 50000} format={money} onChange={onChange} />;
   if (rule === "ratio") return <Stepper label={label} value={value} min={0.05} max={0.5} step={0.05} format={(share) => `${Math.round(share * 100)} %`} onChange={(share) => onChange(Math.round(share * 100) / 100)} />;
   if (rule === "year") return <Stepper label={label} value={value} min={career.year + 1} max={career.year + 4} format={String} onChange={onChange} />;
   if (rule === "position") return <Stepper label={label} value={value} min={1} max={Object.keys(career.world.teams).length} format={(position) => termText(career, "position", position)} onChange={onChange} />;
@@ -77,10 +77,10 @@ const ParamField = ({ career, id, rule, value, onChange }) => {
   return null;
 };
 
-/** The clauses, each one a line that is taken or left, with what it asks of the player. */
-export function ClauseList({ career, ids, value = [], onChange, legend, limit = 5 }) {
+/** The clauses, each one a line that is taken or left, with what it asks of the player. `fields`: the limits the engine gives. */
+export function ClauseList({ career, ids, value = [], onChange, legend, limit = 5, fields = {} }) {
   const has = (id) => value.find((clause) => clause.id === id);
-  const toggle = (id) => onChange(has(id) ? value.filter((clause) => clause.id !== id) : [...value, { id, params: defaultParams(career, id) }]);
+  const toggle = (id) => onChange(has(id) ? value.filter((clause) => clause.id !== id) : [...value, { id, params: { ...defaultParams(career, id), ...Object.fromEntries(Object.entries(fields[id] || {}).map(([key, field]) => [key, field.value])) } }]);
   return (
     <fieldset className="oc-clauses">
       <legend className={legend ? undefined : "mn-sr"}>{legend || t("Qué prometes", "What you promise")}</legend>
@@ -97,7 +97,7 @@ export function ClauseList({ career, ids, value = [], onChange, legend, limit = 
               <div className="oc-clause__params">
                 {Object.entries(CLAUSE_PARAMS[id]).map(([key, rule]) => (
                   <span key={key}><small>{PARAM[key]?.() || key}</small>
-                    <ParamField career={career} id={key} rule={rule} value={on.params[key]} onChange={(next) => onChange(value.map((clause) => (clause.id === id ? { ...clause, params: { ...clause.params, [key]: next } } : clause)))} />
+                    <ParamField career={career} id={key} rule={rule} field={fields[id]?.[key]} value={on.params[key]} onChange={(next) => onChange(value.map((clause) => (clause.id === id ? { ...clause, params: { ...clause.params, [key]: next } } : clause)))} />
                   </span>
                 ))}
               </div>

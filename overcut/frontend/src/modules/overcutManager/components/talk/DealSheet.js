@@ -10,6 +10,7 @@ import { roundsRun } from "../../engine/gestion/clock";
 import { ContractButton } from "../Contract";
 import { money, t } from "../texts";
 import { ClauseList, TermField, tidyTerms, termText } from "./TermsEditor";
+import { clauseText } from "./IntentCard";
 import { CLAUSE, JOB, TERM } from "./texts";
 
 /** Who pays whom: +1, the money comes in. */
@@ -37,22 +38,27 @@ export const costsOf = (career, view, terms) => {
   ].filter(Boolean);
 };
 
-const clauseRows = (terms) => (terms.clauses || []).map((clause) => [CLAUSE[clause.id]?.[0]() || clause.id, t("Incluida", "Included")]);
+const clauseRows = (career, terms) => (terms.clauses || []).map((clause) => [CLAUSE[clause.id]?.[0]() || clause.id, clauseText(career, clause) || t("Incluida", "Included")]);
+const termRows = (career, terms) => [...Object.entries(terms).filter(([key]) => key !== "clauses").map(([key, value]) => [TERM[key]?.() || key, termText(career, key, value)]), ...clauseRows(career, terms)];
 
 /** The paper to sign: the other side's last terms, or the player's when they are the ones agreed. */
 export const paperOf = (career, view, terms, name) => ({
   kind: PAPER_KIND[view.type] || "entry", team: career.world.teams[career.teamId], manager: career.managerName, year: career.year,
   title: { driver_deal: t("Contrato de piloto", "Driver contract"), staff_deal: t("Contrato de técnico", "Engineer contract"), sponsor_deal: t("Contrato de patrocinio", "Sponsorship agreement"), supplier_deal: t("Contrato de motor", "Engine contract"), board_mandate: t("Mandato de la temporada", "Season mandate"), investor_deal: t("Acuerdo de participación", "Stake agreement"), rival_deal: t("Acuerdo entre equipos", "Agreement between teams") }[view.type],
   party: t(`${career.world.teams[career.teamId].name} y ${name} acuerdan lo siguiente.`, `${career.world.teams[career.teamId].name} and ${name} agree the following.`),
-  terms: [...Object.entries(terms).filter(([key]) => key !== "clauses").map(([key, value]) => [TERM[key]?.() || key, termText(career, key, value)]), ...clauseRows(terms)],
+  terms: termRows(career, terms),
 });
 
 export default function DealSheet({ career, view, legal, name, draft, onDraft, onAct, busy }) {
   const offer = legal.find((entry) => entry.act === "propose");
   const accept = legal.find((entry) => entry.act === "accept");
   const last = legal.find((entry) => entry.act === "ultimatum");
-  const terms = tidyTerms(draft);
   const fields = offer?.terms || {};
+  // Nobody is replaced by somebody who comes next year or sits on the bench.
+  const shown = Object.entries(fields).filter(([key]) => key !== "clauses" && (key !== "replace" || (draft.start === "now" && draft.seat !== "reserve")));
+  // Agreed by word of mouth: there is nothing left to move, only to sign.
+  const agreed = !offer && accept && view.theirs;
+  const terms = agreed ? view.theirs : tidyTerms(Object.fromEntries(Object.entries(draft).filter(([key]) => key !== "replace" || shown.some(([id]) => id === key))));
   const same = view.theirs && Object.keys(fields).filter((key) => key !== "clauses").every((key) => terms[key] === undefined || JSON.stringify(terms[key]) === JSON.stringify(view.theirs[key])) && JSON.stringify(terms.clauses || []) === JSON.stringify(view.theirs.clauses || []);
   const costs = costsOf(career, view, terms);
   return (
@@ -62,7 +68,8 @@ export default function DealSheet({ career, view, legal, name, draft, onDraft, o
         {view.theirs && !same && <button type="button" className="oc-sheet__link" onClick={() => onDraft({ ...view.theirs })}>{t("Partir de lo suyo", "Start from theirs")}</button>}
       </header>
       <dl className="oc-sheet__terms">
-        {Object.entries(fields).filter(([key]) => key !== "clauses").map(([key, field]) => {
+        {agreed && termRows(career, view.theirs).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        {shown.map(([key, field]) => {
           const theirs = view.theirs?.[key];
           return (
             <div key={key}>
@@ -72,7 +79,7 @@ export default function DealSheet({ career, view, legal, name, draft, onDraft, o
           );
         })}
       </dl>
-      {fields.clauses?.length > 0 && <ClauseList career={career} ids={fields.clauses} value={draft.clauses} onChange={(clauses) => onDraft({ ...draft, clauses })} legend={t("Cláusulas", "Clauses")} />}
+      {fields.clauses?.length > 0 && <ClauseList career={career} ids={fields.clauses} value={draft.clauses} onChange={(clauses) => onDraft({ ...draft, clauses })} legend={t("Cláusulas", "Clauses")} fields={partyOf(view.type)?.clauseFields?.(career, terms)} />}
       {costs.length > 0 && (
         <dl className="oc-sheet__costs">
           {costs.map((entry) => <div key={entry.id} className={entry.tone ? `is-${entry.tone}` : ""}><dt>{t(entry.label.es, entry.label.en)}</dt><dd>{money(entry.value)}</dd></div>)}
@@ -82,7 +89,7 @@ export default function DealSheet({ career, view, legal, name, draft, onDraft, o
         {offer && !same && <button type="button" className="mn-btn mn-btn--primary" disabled={busy || !Object.keys(terms).length} onClick={() => onAct({ act: "propose", terms })}>{t("Presentar oferta", "Make the offer")}</button>}
         {accept && view.theirs && (
           <ContractButton {...paperOf(career, view, view.theirs, name)} className={`mn-btn${same ? " mn-btn--primary" : ""}`} disabled={busy} onSign={() => onAct({ act: "accept" })}>
-            {t("Firmar lo que pide", "Sign what they ask")}
+            {agreed ? t("Firmar el contrato", "Sign the contract") : t("Firmar lo que pide", "Sign what they ask")}
           </ContractButton>
         )}
         {last && !same && <button type="button" className="mn-btn mn-btn--ghost" disabled={busy || !Object.keys(terms).length} onClick={() => onAct({ act: "ultimatum", terms })}>{t("Es mi última oferta", "This is my final offer")}</button>}

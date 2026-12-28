@@ -14,7 +14,10 @@ import { driversOf } from "../engine/world";
 import { useManager } from "./context";
 import { Badge, Bar, EmptyState, Flag, Meter, PageHeader, Panel, Rating, Segmented } from "./atoms";
 import { ROLE, money, t } from "./texts";
-import Negotiation from "./Negotiation";
+import { optionError } from "../engine/gestion/clauses";
+import useNegotiation from "./talk/useNegotiation";
+import { clauseText } from "./talk/IntentCard";
+import { CLAUSE } from "./talk/texts";
 import DriverModelPanel from "./DriverModelPanel";
 import "./styles/people.css";
 
@@ -139,7 +142,7 @@ export function DriverCard({ driver, stats, children, compact = false, best }) {
 
 export default function Drivers() {
   const { career, act } = useManager();
-  const [renewing, setRenewing] = useState(null);
+  const [renew, form] = useNegotiation();
   const [notice, setNotice] = useState(null);
   const team = userTeam(career);
   const drivers = driversOf(career.world, team.id);
@@ -172,9 +175,15 @@ export default function Drivers() {
                     <Segmented label={t("Estatus", "Status")} value={driver.contract?.role} onChange={(role) => act((c) => setRole(c, driver.id, role))} options={ROLES.map((role) => ({ value: role, label: ROLE[role]() }))} />
                   </div>
                   {expiring && !leaving && <Badge tone="warn" dot>{t(`Termina su contrato en ${driver.contract.until}`, `Contract ends in ${driver.contract.until}`)}</Badge>}
+                  {driver.contract?.clauses?.length > 0 && (
+                    <ul className="mn-pp-contract__clauses" aria-label={t("Cláusulas", "Clauses")}>
+                      {driver.contract.clauses.map((clause) => <li key={clause.id}><strong>{CLAUSE[clause.id]?.[0]() || clause.id}</strong> {clauseText(career, clause)}</li>)}
+                    </ul>
+                  )}
+                  {!optionError(career, driver.id) && <p className="mn-pp-contract__note">{t("Puedes usar el año opcional al hablar de la renovación.", "You can take the optional year when you talk about renewing.")}</p>}
                   <div className="mn-pp-contract__actions">
                     {(expiring || winter) && !leaving && (
-                      <button type="button" className="mn-btn mn-btn--sm mn-btn--primary" onClick={() => setRenewing(driver.id)}>
+                      <button type="button" className="mn-btn mn-btn--sm mn-btn--primary" onClick={() => renew(driver.id)}>
                         {t("Renovar", "Renew")}
                       </button>
                     )}
@@ -222,7 +231,7 @@ export default function Drivers() {
       <p className="mn-pp-legend">
         <i aria-hidden="true" /> {t("La marca de cada barra es el mejor piloto de la parrilla en ese atributo", "The tick on each bar is the best driver on the grid for that attribute")}
       </p>
-      {renewing && <Negotiation driverId={renewing} onClose={() => setRenewing(null)} />}
+      {form}
     </div>
   );
 }

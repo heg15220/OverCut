@@ -416,10 +416,12 @@ export const openAiMarket = (career, { nextReal = null, profiles = {} } = {}) =>
   return career.market.ai;
 };
 
-const userLocked = (career) => {
+export const userLocked = (career) => {
   const locked = new Set(Object.keys(career.market.signed || {}));
   Object.values(career.world.drivers).forEach((driver) => {
-    if (driver.contract?.teamId === career.teamId && driver.contract.until > career.year && !(career.market.leaving || []).includes(driver.id)) locked.add(driver.id);
+    // An optional year still to be decided keeps him off the market (GESTION-VIVA §7.1).
+    const option = driver.contract?.until === career.year && driver.contract.clauses?.some((clause) => clause.id === "option");
+    if (driver.contract?.teamId === career.teamId && (driver.contract.until > career.year || option) && !(career.market.leaving || []).includes(driver.id)) locked.add(driver.id);
   });
   return locked;
 };

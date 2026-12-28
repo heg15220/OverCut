@@ -3,11 +3,12 @@
   "$comment": "RNF-07: esquema de data/balance/market.json (mercado de pilotos e IA de fichajes; RF-STF-04, RF-STF-06, RF-CAR-03, SRS 6.5). Lo comprueba engine/marketAI.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "real", "openShare", "desirability", "value", "protected", "retention", "signing", "reserves", "roles", "retirement", "asking", "offer"],
+  "required": ["version", "real", "openShare", "desirability", "value", "protected", "retention", "signing", "reserves", "roles", "retirement", "asking", "offer", "clauses", "bid", "table"],
   "definitions": {
     "share": { "type": "number", "minimum": 0, "maximum": 1 },
     "nonNegative": { "type": "number", "minimum": 0 },
     "comment": { "type": "string", "minLength": 1 },
+    "sharePair": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/share" } },
     "roleRow": {
       "type": "object",
       "additionalProperties": false,
@@ -18,6 +19,39 @@
   "properties": {
     "$comment": { "$ref": "#/definitions/comment" },
     "version": { "const": 1 },
+    "clauses": {
+      "type": "object", "additionalProperties": false,
+      "required": ["$comment", "exit", "option", "equalRole", "nextUpgrade", "upgradeTicks", "perResult"],
+      "properties": {
+        "$comment": { "$ref": "#/definitions/comment" },
+        "exit": {
+          "type": "object", "additionalProperties": false, "required": ["weight", "gap", "cap", "spread", "stay", "roundShare"],
+          "properties": { "weight": { "$ref": "#/definitions/share" }, "gap": { "type": "number", "exclusiveMinimum": 0 }, "cap": { "$ref": "#/definitions/share" }, "spread": { "type": "number", "exclusiveMinimum": 0 }, "stay": { "$ref": "#/definitions/share" }, "roundShare": { "$ref": "#/definitions/share" } }
+        },
+        "option": { "type": "object", "additionalProperties": false, "required": ["weight", "keep"], "properties": { "weight": { "$ref": "#/definitions/share" }, "keep": { "$ref": "#/definitions/share" } } },
+        "equalRole": { "$ref": "#/definitions/share" },
+        "nextUpgrade": { "$ref": "#/definitions/share" },
+        "upgradeTicks": { "type": "integer", "minimum": 1, "maximum": 40 },
+        "perResult": {
+          "type": "object", "additionalProperties": false, "required": ["risk", "optimism", "spread", "maxShare", "maxIncome", "share"],
+          "properties": { "risk": { "$ref": "#/definitions/sharePair" }, "optimism": { "$ref": "#/definitions/nonNegative" }, "spread": { "type": "number", "exclusiveMinimum": 0 }, "maxShare": { "$ref": "#/definitions/share" }, "maxIncome": { "$ref": "#/definitions/share" }, "share": { "$ref": "#/definitions/share" } }
+        }
+      }
+    },
+    "bid": {
+      "type": "object", "additionalProperties": false, "required": ["$comment", "raise", "purse", "wait", "win"],
+      "properties": {
+        "$comment": { "$ref": "#/definitions/comment" },
+        "raise": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 1 } },
+        "purse": { "type": "number", "minimum": 1 },
+        "wait": { "type": "integer", "minimum": 1 },
+        "win": { "type": "object", "additionalProperties": false, "required": ["base", "pull", "min", "max"], "properties": { "base": { "$ref": "#/definitions/share" }, "pull": { "$ref": "#/definitions/nonNegative" }, "min": { "$ref": "#/definitions/share" }, "max": { "$ref": "#/definitions/share" } } }
+      }
+    },
+    "table": {
+      "type": "object", "additionalProperties": false, "required": ["$comment", "salary", "step"],
+      "properties": { "$comment": { "$ref": "#/definitions/comment" }, "salary": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } }, "step": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 } }
+    },
     "negotiation": {
       "type": "object",
       "required": ["validRounds", "cooldown", "leadWeight", "continuityWeight", "contactPremium", "talksPremium", "premiumCap", "floor", "priority", "concession", "reserveCost", "bonusLimit"],

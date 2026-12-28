@@ -37,7 +37,7 @@ export const inboxCategory = (item) => {
 const iconFor = (item) => {
   if (item.kind === "track") return IconFlag;
   if (item.kind === "operations") return IconWallet;
-  if (item.kind === "lineup") return IconHelmet;
+  if (["lineup", "talks-closed", "rival-bid", "clause-exit", "clause-option"].includes(item.kind)) return IconHelmet;
   if (item.kind === "race-report") return IconTrophy;
   const category = inboxCategory(item);
   if (category === "decision") return IconFork;
@@ -53,7 +53,7 @@ const sender = item => {
   if (item.kind === "event") return item.event.resolved ? t("Decidido", "Decided") : t("Decisión pendiente", "Pending decision");
   if (item.kind === "race-report") return t("Informe de carrera", "Race report");
   if (item.kind === "track") return t("Muro de boxes", "Pit wall");
-  if (item.kind === "lineup" || ["expiring","market-open"].includes(item.kind)) return t("Dirección deportiva", "Sporting director");
+  if (item.kind === "lineup" || ["expiring","market-open","talks-closed","rival-bid","clause-exit","clause-option"].includes(item.kind)) return t("Dirección deportiva", "Sporting director");
   if (["objectives","board-warning","board-midseason","welcome"].includes(item.kind)) return t("Directiva", "Board");
   if (FINANCE.has(item.kind) || item.kind === "operations") return t("Operaciones", "Operations");
   if (CAR.has(item.kind) || ["part-damage","unit-penalty","design-failed","rd-failed"].includes(item.kind)) return t("Ingeniería", "Engineering");
@@ -224,7 +224,7 @@ function Message({ career, item, onBack }) {
           "This note describes the real season. Race reports show the results of your save.")}</aside>}
       {CAR.has(item.kind) && <Links links={[["car",t("Coche","Car")]]} />}
       {FINANCE.has(item.kind) && <Links links={[["budget",t("Presupuesto","Budget")]]} />}
-      {["market-open","expiring","talks-closed"].includes(item.kind) && <Links links={[["market",t("Mercado","Market")]]} />}
+      {["market-open","expiring","talks-closed","rival-bid","clause-exit","clause-option"].includes(item.kind) && <Links links={[["market",t("Mercado","Market")]]} />}
       {item.kind === "event" && <EventChoices item={item} />}
       {source && (
         <a className="mn-ib-source" href={source} target="_blank" rel="noopener noreferrer">

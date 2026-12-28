@@ -13,6 +13,10 @@
  *                                              check first, then write what is its own. `txs` (postTransaction entries) and
  *                                              `obligations` (promise arguments) are lists to do: this file does them
  *   react(career, conv, act, result) → Reaction[]   `result` is what the table did; an empty list keeps the common reaction
+ *   settle(career, conv, terms) → { terms } | { error }   optional: the whole offer with what goes with it written down, or why
+ *                                              it cannot be made. The card shows what comes back, so what is signed is what was read
+ *   draft(career, conv) → terms                optional: the offer the sheet starts from
+ *   clauseFields(career, terms)                optional: { clause: { param: { value, min, max, step } } } for the interface
  *   closed(career, { actor, subject }) → error | null   optional: he cannot be spoken to at all (he drives for somebody else).
  *                                              Asked on opening AND at every act: a conversation left open ends with it. What
  *                                              only stops a new table from opening goes in `window` or in `open`
@@ -259,7 +263,8 @@ const cleanTermsOf = (career, conv, entry, raw) => {
     if (list.length > LIMITS.clauses) return { error: "limit" };
     out.clauses = list.sort((a, b) => (a.id < b.id ? -1 : 1));
   }
-  return Object.keys(out).length ? { terms: out } : { error: "invalid" };
+  if (!Object.keys(out).length) return { error: "invalid" };
+  return party.settle ? party.settle(career, conv, out) : { terms: out };
 };
 
 /**
@@ -406,7 +411,7 @@ const bondReaction = (career, conv, act) => {
 };
 
 /** Does he say it straight? Certain when he trusts the player; the same answer all year, so asking again finds out nothing new. */
-const answersStraight = (career, conv, topic) => {
+export const answersStraight = (career, conv, topic) => {
   if (["reason", "goals", "notice"].includes(topic)) return true;
   const { base, trust } = balance.deal.truth;
   return substream(career.seed, "deal-season", conv.actor, career.year, "ask", topic).next() < base + trust * Math.max(0, relationOf(career, conv.actor).t / 100) || topic === "terms";

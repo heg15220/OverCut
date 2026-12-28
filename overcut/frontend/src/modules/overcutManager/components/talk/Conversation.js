@@ -7,6 +7,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import balance from "../../data/balance/gestion.json";
 import { contactsLeft } from "../../engine/gestion/acts";
+import { MARKET } from "../../engine/marketAI";
+import { partyOf } from "../../engine/gestion/registry";
 import { IDLE_ACTS, refKind } from "../../engine/gestion/dialogue/contract";
 import { viewDeal } from "../../engine/gestion/deals";
 import { racingNow } from "../../engine/gestion/relations";
@@ -77,8 +79,9 @@ export default function Conversation({ convId, onClose }) {
   const seen = useRef(view);
   if (view) seen.current = view;
   const patience = useRef(view?.patience ?? null);
-  const [terms, setTerms] = useState(() => ({ ...(view?.theirs || {}), ...(view?.mine || {}) }));
+  const [terms, setTerms] = useState(() => (conv && partyOf(conv.type)?.draft?.(career, conv)) || { ...(view?.theirs || {}), ...(view?.mine || {}) });
   const busy = phase !== "idle";
+  const wait = view?.type === "driver_deal" ? MARKET.negotiation.cooldown : balance.deal.cooldownTicks;
   const actor = conv?.actor;
 
   // Panel in, panel out: it leaves from wherever it is.
@@ -228,7 +231,7 @@ export default function Conversation({ convId, onClose }) {
                 <p className="oc-talk__note">
                   <strong>{t("Diálogo ficticio", "Fictional dialogue")}</strong>
                   {isReal(career, actor) && <span>{t("Lo escribe el juego. No es una cita.", "Written by the game. It is not a quote.")}</span>}
-                  {legal.some((entry) => entry.cost?.contacts) && <span>{t(`${contactsLeft(career)} contactos esta semana`, `${contactsLeft(career)} contacts this week`)}</span>}
+                  {legal.some((entry) => entry.cost?.contacts) && <span>{contactsLeft(career) === 1 ? t("1 contacto esta semana", "1 contact this week") : t(`${contactsLeft(career)} contactos esta semana`, `${contactsLeft(career)} contacts this week`)}</span>}
                 </p>
                 <ModelNotice />
               </div>
@@ -237,7 +240,7 @@ export default function Conversation({ convId, onClose }) {
           </div>
         </div>
         <ConfirmSheet open={asking} onClose={() => setAsking(false)} title={t("¿Dejar la mesa?", "Leave the table?")} confirmLabel={t("Dejar la mesa", "Leave the table")}
-          consequences={[t("Se pierde todo lo hablado en este trato.", "Everything agreed so far in this deal is lost."), t(`No volverá a sentarse contigo hasta dentro de ${balance.deal.cooldownTicks} carreras.`, `They will not sit down with you again for ${balance.deal.cooldownTicks} races.`), refKind(actor) !== "sponsor" && t("La relación se resiente un poco.", "The relationship suffers a little.")]}
+          consequences={[t("Se pierde todo lo hablado en este trato.", "Everything agreed so far in this deal is lost."), t(`No volverá a sentarse contigo hasta dentro de ${wait} carreras.`, `They will not sit down with you again for ${wait} races.`), refKind(actor) !== "sponsor" && t("La relación se resiente un poco.", "The relationship suffers a little.")]}
           onConfirm={() => act({ act: "walk" })} />
       </Layer>
       <ModelSheet open={installing} onClose={() => setInstalling(false)} />

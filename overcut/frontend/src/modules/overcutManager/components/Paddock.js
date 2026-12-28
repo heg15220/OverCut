@@ -10,7 +10,7 @@ import { ACADEMY, assignScout, eligibleYear, releaseJunior, scoutingCost, trainJ
 import { startDesign } from "../engine/development";
 import { startUpgrade, upgradeQuote } from "../engine/hq";
 import { seatsFor, setRole } from "../engine/market";
-import Negotiation from "./Negotiation";
+import useNegotiation from "./talk/useNegotiation";
 import "./styles/paddock.css";
 
 const Btn = ({ gold, ...props }) => <button type="button" className={gold ? "mn-btn mn-btn--primary" : "mn-btn"} {...props} />;
@@ -204,7 +204,7 @@ function Academy({ run, negotiate }) {
 export default function Paddock() {
   const { career: c, act, section } = useManager();
   const [tab, setTab] = useState(section?.params?.tab || (c.customSeason ? "engineering" : "transfers"));
-  const [talking, setTalking] = useState(null);
+  const [negotiate, form] = useNegotiation();
   const [feedback, setFeedback] = useState("");
   const p = c.paddock;
   const run = fn => {
@@ -223,7 +223,7 @@ export default function Paddock() {
     </div>
     {feedback && <p className="mn-error" role="alert">{feedback}</p>}
     <div className="mn-pd-grid">
-      <div><View run={run} negotiate={setTalking} /></div>
+      <div><View run={run} negotiate={negotiate} /></div>
       <section className="mn-pd-chat">
         <h2><IconHeadset /> {t("Conversaciones", "Conversations")}</h2>
         <p>{t("Contactos privados disponibles", "Private contacts available")} · {PADDOCK.contacts - p.contacts.length}/{PADDOCK.contacts} {t("por GP", "per GP")}</p>
@@ -240,6 +240,6 @@ export default function Paddock() {
         </div>
       </section>
     </div>
-    {talking && <Negotiation driverId={talking} onClose={() => setTalking(null)} />}
+    {form}
   </div>;
 }

@@ -14,7 +14,7 @@ import { Badge, Bar, DataTable, EmptyState, Flag, IconButton, Meter, PageHeader,
 import { Facts, revealOnPhone } from "./dataScreen";
 import { IconStar, IconTransfer, IconHelmet, IconBriefcase } from "./icons";
 import { DRIVER_ATTRIBUTE, ROLE, money, t } from "./texts";
-import Negotiation from "./Negotiation";
+import useNegotiation from "./talk/useNegotiation";
 import { MarketDesk, MarketOutlook } from "./MarketDesk";
 import DriverModelPanel from "./DriverModelPanel";
 import "./styles/market.css";
@@ -44,7 +44,7 @@ export default function Market() {
   const { career, act, version, go } = useManager();
   const [filter, setFilter] = useState("available");
   const [sort, setSort] = useState("rating");
-  const [talking, setTalking] = useState(null);
+  const [negotiate, form] = useNegotiation();
   const [selected, setSelected] = useState(null);
   const seats = seatsFor(career, "next");
   const side = useRef(null);
@@ -95,7 +95,7 @@ export default function Market() {
         actions={<button type="button" className="mn-btn" onClick={() => go("paddock", { tab: "academy" })}>{t("Ojeo y academia", "Scouting & academy")}</button>}
         meta={t(`Fichajes para ${career.year + 1} · asientos titulares cubiertos ${seats.race}/2`, `Signings for ${career.year + 1} · race seats filled ${seats.race}/2`)}
       />
-      <MarketDesk select={pickDriver} negotiate={setTalking} />
+      <MarketDesk select={pickDriver} negotiate={negotiate} />
       <div className="mn-ds__grid">
         <div className="mn-ds__main">
           <Panel icon={IconTransfer} flush title={t("Mercado de pilotos", "Driver market")} meta={t(`${list.length} pilotos`, `${list.length} drivers`)}>
@@ -194,7 +194,7 @@ export default function Market() {
         </div>
 
         <div className="mn-ds__side" ref={side}>
-          <DriverCard career={career} driver={focus} best={best} onTalk={setTalking} onStar={toggleShortlist} />
+          <DriverCard career={career} driver={focus} best={best} onTalk={negotiate} onStar={toggleShortlist} />
           <Panel icon={IconHelmet} flush title={t(`Plantilla ${career.year + 1}`, `${career.year + 1} line-up`)}>
             <div className="mn-mk-seats">
               <span>{t("Asientos titulares", "Race seats")}</span>
@@ -202,7 +202,7 @@ export default function Market() {
               <b>{seats.race}/2</b>
             </div>
             {Object.entries(career.market.talks).filter(([,talk]) => talk.agreed?.start === "next").map(([id,talk]) =>
-              <div className="mn-mk-pad" key={id}><button type="button" className="mn-btn mn-btn--ghost mn-btn--sm" onClick={() => setTalking(id)}>
+              <div className="mn-mk-pad" key={id}><button type="button" className="mn-btn mn-btn--ghost mn-btn--sm" onClick={() => negotiate(id)}>
                 {career.world.drivers[id]?.name} · {money(talk.agreed.salary)} · {t("Falta firmar","Awaiting signature")}</button></div>)}
             {signed.length ? (
               <DataTable
@@ -225,7 +225,7 @@ export default function Market() {
           </Panel>
         </div>
       </div>
-      {talking && <Negotiation driverId={talking} onClose={() => setTalking(null)} />}
+      {form}
     </div>
   );
 }

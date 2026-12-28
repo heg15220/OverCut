@@ -29,8 +29,10 @@ const pending = (career) => career.inbox.filter(isPendingDecision).map((item) =>
 
 const deals = (career) => {
   const own = dealsOf(career).map((deal) => viewDeal(career, deal.id)).filter((view) => view.status !== "walked");
-  const listed = new Set(own.filter((view) => view.type === "driver_deal").map((view) => view.subject));
-  const rows = own.map((view) => matter(career, "deal", view.id, {
+  // Having asked a driver a question is not an open deal.
+  const onTable = own.filter((view) => view.type !== "driver_deal" || view.mine || view.theirs);
+  const listed = new Set(onTable.filter((view) => view.type === "driver_deal").map((view) => view.subject));
+  const rows = onTable.map((view) => matter(career, "deal", view.id, {
     from: view.actor, title: { slots: { person: view.person, status: view.status } }, ticks: view.ticksLeft,
     stake: view.issues.filter((issue) => issue.kind === "money" && issue.theirs !== null).slice(0, 1).map((issue) => ({ key: issue.id, value: issue.theirs })), open: { section: "talk", params: { type: view.type, actor: view.actor } },
   }));

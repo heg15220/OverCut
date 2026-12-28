@@ -21,6 +21,24 @@
     "floor": 0.94, "priority": 0.04, "concession": 0.025, "reserveCost": 0.12,
     "bonusLimit": 0.3
   },
+  "clauses": {
+    "$comment": "RF-STF-04, GESTION-VIVA §7.1 y 05 §4.3. Lo que vale una cláusula para el piloto, sumado a la nota de assessOffer. exit: peso × probabilidad de que se dispare × max(0, deseabilidad del mejor rival − la tuya) / gap, con tope cap; spread: anchura en puestos de esa probabilidad; stay: interés mínimo en tu equipo para no usarla; roundShare: carrera propuesta, como parte del calendario. option: puntos, a favor si es suya y en contra si es del equipo; keep: ejerce la suya si gana al menos esa parte de lo que pediría. equalRole y nextUpgrade: peso de la promesa antes de la credibilidad; upgradeTicks: pasos para cumplirla. perResult: descuento por riesgo [min, max] según su carácter, optimism en puestos sobre lo que espera el equipo, spread en puestos, peor caso como parte del salario fijo y de los ingresos, y share: prima propuesta como parte del tope. Valores NV.",
+    "exit": { "weight": 0.1, "gap": 0.3, "cap": 0.08, "spread": 1.5, "stay": 0.6, "roundShare": 0.6 },
+    "option": { "weight": 0.05, "keep": 0.95 },
+    "equalRole": 0.05,
+    "nextUpgrade": 0.03,
+    "upgradeTicks": 8,
+    "perResult": { "risk": [0.15, 0.4], "optimism": 1, "spread": 3, "maxShare": 0.5, "maxIncome": 0.08, "share": 0.5 }
+  },
+  "bid": {
+    "$comment": "RF-STF-04, RF-CAR-05, GESTION-VIVA §7.1. Puja de un rival durante una negociación abierta. raise: cuánto mejora lo que el piloto pide; purse: lo más que paga ese equipo frente al sueldo de mercado; wait: pasos que espera el agente; win: en Libre, probabilidad de que firme con el rival si no respondes = base + pull × (deseabilidad rival − la tuya), entre min y max; en estricto puja solo su equipo real del año siguiente. Valores NV.",
+    "raise": [1.04, 1.16], "purse": 1.6, "wait": 1,
+    "win": { "base": 0.5, "pull": 1.2, "min": 0.15, "max": 0.9 }
+  },
+  "table": {
+    "$comment": "Hoja de la oferta: salario mínimo y máximo frente al sueldo de mercado del piloto, y paso de los botones como parte de ese sueldo.",
+    "salary": [0.3, 4], "step": 0.02
+  },
   "desirability": {
     "$comment": "Lo atractivo que es un equipo para un piloto, 0..1: media ponderada de su coche (puesto por rating entre los equipos), su clasificación de constructores (la simulada si ya hay resultados; si no, el puesto del coche), su presupuesto (patrocinio + premios, economy.js, frente al más rico) y su fábrica (team.facility 1..5). Pesos NV: la suma es 1 y el coche pesa más porque el reparto real de quién se queda por tercio de la clasificación (real.stayByTier) es lo que reproduce la retención.",
     "car": 0.4,

@@ -14,6 +14,12 @@ const BINDING = new Set(["propose", "accept", "promise", "ultimatum", "choose"])
 
 const paramText = (career, key, rule, value) => (rule === "round" ? roundName(career, value) : rule === "money" ? termText(career, "amount", value) : rule === "ratio" ? `${Math.round(value * 100)} %` : PARAM_VALUE[value]?.() || (key === "position" ? termText(career, "position", value) : String(value)));
 
+/** What a clause fixes, in one line: which position, by which race, how much. */
+export const clauseText = (career, clause) => {
+  const rules = CLAUSE_PARAMS[clause.id] || {};
+  return Object.entries(rules).filter(([key]) => clause.params?.[key] !== undefined).map(([key, rule]) => (Object.keys(rules).length > 1 ? `${PARAM[key]()}: ` : "") + paramText(career, key, rule, clause.params[key])).join(" · ");
+};
+
 /** The rows of one act: what, and with which figures. */
 export const actRows = (career, act) => {
   const rows = [];
@@ -24,9 +30,7 @@ export const actRows = (career, act) => {
     : { id: key, label: TERM[key]?.() || key, value: termText(career, key, value) }));
   (act.terms?.clauses || []).forEach((clause) => {
     const [title, why] = CLAUSE[clause.id] || [() => clause.id];
-    const rules = CLAUSE_PARAMS[clause.id] || {};
-    const params = { ...clause.params };
-    rows.push({ id: clause.id, label: title(), why: act.act === "promise" ? why?.() : null, value: Object.entries(rules).filter(([key]) => params[key] !== undefined).map(([key, rule]) => (Object.keys(rules).length > 1 ? `${PARAM[key]()}: ` : "") + paramText(career, key, rule, params[key])).join(" · ") });
+    rows.push({ id: clause.id, label: title(), why: act.act === "promise" ? why?.() : null, value: clauseText(career, clause) });
   });
   return rows;
 };

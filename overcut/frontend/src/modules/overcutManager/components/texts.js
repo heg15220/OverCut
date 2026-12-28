@@ -472,6 +472,12 @@ export const inboxTitle = (career, item) => {
   switch (item.kind) {
     case "talks-closed":
       return t("Negociación cerrada", "Talks closed") + " · " + driverName(career, item.driverId);
+    case "rival-bid":
+      return t(`${teamName(career, item.teamId)} también quiere a ${driverName(career, item.driverId)}`, `${teamName(career, item.teamId)} also want ${driverName(career, item.driverId)}`);
+    case "clause-option":
+      return item.used ? t(`${driverName(career, item.driverId)} alarga su contrato un año`, `${driverName(career, item.driverId)} extends his contract by a year`) : t(`${driverName(career, item.driverId)} no usa su año opcional`, `${driverName(career, item.driverId)} does not take his optional year`);
+    case "clause-exit":
+      return item.used ? t(`${driverName(career, item.driverId)} usa su cláusula de salida`, `${driverName(career, item.driverId)} uses his exit clause`) : t(`${driverName(career, item.driverId)} se queda aunque podía irse`, `${driverName(career, item.driverId)} stays although he could leave`);
     case "race-report": {
       const report = raceReportOf(career, item);
       return `${raceName(report.race)} · ${report.team} · ${report.points} pts`;
@@ -530,6 +536,13 @@ export const inboxBody = (career, item) => {
       return item.rival ? t(`${name} ha firmado con ${item.rival}. Tu propuesta queda sin efecto.`, `${name} has signed with ${item.rival}. Your offer has lapsed.`)
         : t(`Ha vencido el plazo de la negociación con ${name}. Consulta su disponibilidad antes de presentar otra oferta.`, `The deadline for talks with ${name} has passed. Check availability before bidding again.`);
     }
+    case "rival-bid":
+      return t(`Le ofrecen ${money(item.salary)} al año. Espera tu respuesta hasta la próxima carrera. Después decidirá sin ti.`, `They are offering ${money(item.salary)} a year. He will wait for your answer until the next race. After that he decides without you.`);
+    case "clause-option":
+      return item.used ? t(`Sigue en ${item.year} con las mismas condiciones.`, `He stays for ${item.year} on the same terms.`) : t(`Su contrato termina este año. Si lo quieres para ${item.year}, tienes que negociar.`, `His contract ends this year. If you want him for ${item.year}, you have to negotiate.`);
+    case "clause-exit":
+      return item.used ? t(`El equipo no ha llegado al puesto ${item.position} que pactasteis. Su contrato termina ahora al final de ${item.year}. Todavía puedes negociar con él.`, `The team missed the agreed position (${item.position}). His contract now ends after ${item.year}. You can still negotiate with him.`)
+        : t(`El equipo no ha llegado al puesto ${item.position} que pactasteis, pero prefiere seguir contigo.`, `The team missed the agreed position (${item.position}), but he would rather stay with you.`);
     case "race-report": {
       const { winner, team, rows, points, sprint } = raceReportOf(career, item);
       const result = rows.map(row => `${row.name} · ${row.status === "finished" ? "P" + row.position : gapText(row)}`).join(", ");
@@ -1124,6 +1137,7 @@ export const TX_KIND = {
   development: () => t("Desarrollo", "Development"),
   release: () => t("Indemnización", "Compensation"),
   buyout: () => t("Cláusula", "Release fee"),
+  "result-bonus": () => t("Prima por resultado", "Bonus per result"),
   "signing-bonus": () => t("Prima de firma", "Signing bonus"),
   severance: () => t("Despido", "Severance"),
   "staff-fee": () => t("Traspaso de personal", "Staff fee"),

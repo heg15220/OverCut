@@ -175,6 +175,8 @@
   color: var(--mn-text-3);
 }
 
+.mn-pp-contract__clauses { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 0.875rem; }
+.mn-pp-contract__note { margin: 0; font-size: 0.875rem; color: var(--mn-text-2); }
 .mn-pp-contract__actions {
   display: flex;
   flex-wrap: wrap;

@@ -144,6 +144,7 @@ export const PROBLEM = {
   era: () => t("Eso no existía en esta época.", "That did not exist in this era."),
   cooldown: () => t("Acabáis de hablar de esto. Dale unas carreras.", "You have just talked about this. Give it a few races."),
   conflict: () => t("Choca con algo que ya has prometido.", "It clashes with something you have already promised."),
+  variable: () => t("La prima por resultado es demasiado alta para ese sueldo.", "The bonus per result is too high for that salary."),
   limit: () => t("Ya hay demasiado prometido.", "Too much has already been promised."),
   invalid: () => t("Falta algún dato o no es posible.", "Something is missing or not possible."),
 };

@@ -147,6 +147,6 @@ export const ORDER = {
 };
 
 /** Why something was not done. */
-export const ERRORS = ["busy", "closed", "era", "window", "cooldown", "invalid", "illegal", "money", "contacts", "limit", "conflict", "once", "unknown"];
+export const ERRORS = ["busy", "closed", "era", "window", "cooldown", "invalid", "illegal", "money", "contacts", "limit", "variable", "conflict", "once", "unknown"];
 
 export const isAct = (act) => ACTS.includes(act);

@@ -82,9 +82,11 @@ export const templateLine = (career, convId, given, { lang = "es", turn = null }
 
 /** The line of an act chosen with a button. */
 export const actLine = (act, { lang = "es" } = {}) => {
-  const chat = linesOf("chat")?.lines || {};
   const slots = {};
-  const parts = [`chat:${act.topic && chat[`me.${act.act}.${act.topic}`] ? `me.${act.act}.${act.topic}` : `me.${act.act}`}#0`];
+  // The exact words of the button, wherever they are written; a decision of a party brings its own.
+  const exact = act.topic || act.option ? `me.${act.act}.${act.topic || act.option}` : null;
+  const family = exact && ["chat", ...lineFamilies()].find((id) => linesOf(id)?.lines[exact]);
+  const parts = [family ? `${family}:${exact}#0` : `chat:me.${act.act}#0`];
   TERM_KEYS.filter((term) => term !== "clauses" && act.terms?.[term] !== undefined).forEach((term) => {
     slots[term] = act.terms[term];
     parts.push(`chat:term.${term}#0`);

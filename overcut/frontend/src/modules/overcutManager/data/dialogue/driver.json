@@ -1,0 +1,243 @@
+{
+  "family": "driver",
+  "lines": {
+    "open.greeting": [
+      {"es": "Tú dirás. Te escucho.", "en": "Go on, then. I am listening."},
+      {"es": "Me han dicho que querías hablar conmigo. Aquí estoy.", "en": "I was told you wanted to talk to me. Here I am."},
+      {"es": "Pasa. Tengo curiosidad por saber qué propones.", "en": "Come in. I am curious about what you have in mind."},
+      {"es": "No todos los días llama otro equipo. Cuéntame.", "en": "It is not every day that another team calls. Tell me."},
+      {"es": "Antes de hablar de dinero, háblame del proyecto.", "en": "Before we talk money, tell me about the project."}
+    ],
+    "open.years": [
+      {"es": "Supongo que esto va de mi contrato.", "en": "I take it this is about my contract."},
+      {"es": "Ya tocaba sentarse a hablar de mi futuro aquí.", "en": "It was about time we sat down to discuss my future here."},
+      {"es": "Estoy a gusto, pero quiero saber qué plan hay para mí.", "en": "I am happy here, but I want to know what the plan is for me."},
+      {"es": "Hablemos de renovar, si es que cuentas conmigo.", "en": "Let us talk about renewing, if you are counting on me."}
+    ],
+    "open.rivals": [
+      {"es": "Has llegado justo a tiempo. Tengo otra oferta.", "en": "You are just in time. I have another offer."},
+      {"es": "Antes de seguir, tienes que saber una cosa.", "en": "Before we go on, there is something you should know."},
+      {"es": "La situación ha cambiado desde la última vez.", "en": "Things have changed since last time."},
+      {"es": "Te lo digo por respeto: ya no hablo solo contigo.", "en": "I am telling you out of respect: I am no longer talking only to you."}
+    ],
+    "open.timing": [
+      {"es": "Lo hablado sigue en pie. Solo queda firmar.", "en": "What we discussed still stands. All that is left is to sign."},
+      {"es": "Por mi parte está claro. Falta el papel.", "en": "It is clear on my side. We just need the paper."},
+      {"es": "¿Traes el contrato? Estoy esperando.", "en": "Did you bring the contract? I am waiting."},
+      {"es": "No he cambiado de idea. ¿Y tú?", "en": "I have not changed my mind. Have you?"}
+    ],
+    "open.money": [
+      {"es": "Te dije lo que necesitaba. ¿Lo has pensado?", "en": "I told you what I needed. Have you thought about it?"},
+      {"es": "Seguimos donde lo dejamos.", "en": "Let us pick up where we left off."},
+      {"es": "Mi propuesta está sobre la mesa. Tú mueves.", "en": "My proposal is on the table. It is your move."},
+      {"es": "¿Vienes con algo mejor?", "en": "Have you come with something better?"}
+    ],
+    "open.trust": [
+      {"es": "Voy a ser claro: me cuesta fiarme de lo que me digas.", "en": "I will be clear: I find it hard to trust what you tell me."},
+      {"es": "Hablemos, pero esta vez lo quiero por escrito.", "en": "We can talk, but this time I want it in writing."},
+      {"es": "La última vez me fui con mal sabor de boca.", "en": "Last time left me with a bad taste."},
+      {"es": "Te escucho. No esperes que me lo crea todo.", "en": "I am listening. Do not expect me to believe all of it."}
+    ],
+    "refuse.car": [
+      {"es": "Te agradezco la llamada, pero con ese coche no me lo planteo.", "en": "I appreciate the call, but with that car I am not considering it."},
+      {"es": "No es cuestión de dinero. Quiero pelear por algo más.", "en": "It is not about money. I want to fight for something more."},
+      {"es": "Ahora mismo tu coche no me convence.", "en": "Right now your car does not convince me."},
+      {"es": "Vuelve a llamarme cuando el coche vaya más deprisa.", "en": "Call me again when the car is faster."}
+    ],
+    "refuse.window": [
+      {"es": "Ahora no es el momento de hablar de esto.", "en": "This is not the time to talk about it."},
+      {"es": "Mi situación no me deja negociar.", "en": "My situation does not allow me to negotiate."},
+      {"es": "Lo siento, no estoy disponible.", "en": "I am sorry, I am not available."},
+      {"es": "Gracias por el interés, pero no va a poder ser.", "en": "Thank you for the interest, but it is not going to happen."}
+    ],
+    "refuse.salary": [
+      {"es": "Con ese dinero no nos vamos a entender.", "en": "We will not get anywhere with that money."},
+      {"es": "Esa cifra se queda corta.", "en": "That figure falls short."},
+      {"es": "El sueldo no está a la altura de lo que me pides.", "en": "The pay does not match what you are asking of me."},
+      {"es": "Por ahí no paso. Mejora el sueldo.", "en": "I will not go along with that. Improve the pay."}
+    ],
+    "refuse.years": [
+      {"es": "El plazo no me encaja.", "en": "The length does not work for me."},
+      {"es": "No quiero atarme así.", "en": "I do not want to be tied down like that."},
+      {"es": "La duración es el problema.", "en": "The length is the problem."},
+      {"es": "Con ese plazo, no.", "en": "Not for that long a term."}
+    ],
+    "refuse.role": [
+      {"es": "Ese papel no es para mí.", "en": "That role is not for me."},
+      {"es": "No voy a ir para hacer de escudero.", "en": "I am not coming to be somebody's helper."},
+      {"es": "Si ese es mi sitio, prefiero quedarme donde estoy.", "en": "If that is my place, I would rather stay where I am."},
+      {"es": "El papel que me das no me vale.", "en": "The role you are giving me will not do."}
+    ],
+    "refuse.seat": [
+      {"es": "No tienes un asiento libre para mí. Arréglalo y hablamos.", "en": "You have no free seat for me. Sort that out and we will talk."},
+      {"es": "Lo primero es que haya sitio, y no lo hay.", "en": "First there has to be a place, and there is none."},
+      {"es": "Quiero correr, no mirar.", "en": "I want to race, not watch."},
+      {"es": "Sin un volante seguro no puedo decirte que sí.", "en": "Without a guaranteed drive I cannot say yes."}
+    ],
+    "refuse.clause": [
+      {"es": "Has prometido a otro lo mismo que a mí. Acláralo primero.", "en": "You have promised someone else the same thing as me. Clear that up first."},
+      {"es": "Hay una cláusula que ahora no puedes cumplir.", "en": "There is a clause you cannot honour right now."},
+      {"es": "Lo que pone el contrato choca con lo que ya has prometido.", "en": "What the contract says clashes with what you have already promised."},
+      {"es": "Revisa las cláusulas. Así no se sostiene.", "en": "Check the clauses. It does not hold up like this."}
+    ],
+    "accept.timing": [
+      {"es": "Me parece bien. Cuando quieras, firmamos.", "en": "That works for me. We can sign whenever you like."},
+      {"es": "De acuerdo. Tráeme el papel y lo firmo.", "en": "Agreed. Bring me the paper and I will sign it."},
+      {"es": "Por mí, sí. Solo falta la firma.", "en": "Yes from me. Only the signature is missing."},
+      {"es": "Me has convencido. No tardes en traer el contrato.", "en": "You have convinced me. Do not take long with the contract."}
+    ],
+    "accept.satisfied": [
+      {"es": "Firmado. Ahora toca trabajar.", "en": "Signed. Now we get to work."},
+      {"es": "Hecho. Tengo ganas de empezar.", "en": "Done. I cannot wait to get started."},
+      {"es": "Ya está. No te vas a arrepentir.", "en": "That is it. You will not regret it."},
+      {"es": "Trato hecho. Nos vemos en la fábrica.", "en": "We have a deal. See you at the factory."}
+    ],
+    "counter.salary": [
+      {"es": "Vamos por buen camino, pero el sueldo tiene que subir.", "en": "We are on the right track, but the pay has to go up."},
+      {"es": "Me interesa. El dinero, todavía no.", "en": "I am interested. The money is not there yet."},
+      {"es": "Acércate un poco más y lo cerramos.", "en": "Come a little closer and we can close it."},
+      {"es": "Sabes lo que valgo. Esto es lo que necesito.", "en": "You know what I am worth. This is what I need."}
+    ],
+    "counter.years": [
+      {"es": "Lo que me frena es la duración.", "en": "It is the length that holds me back."},
+      {"es": "Podemos entendernos si cambiamos el plazo.", "en": "We can work it out if we change the term."},
+      {"es": "El dinero lo hablamos. El plazo me importa más.", "en": "We can discuss the money. The length matters more to me."},
+      {"es": "Quiero otro plazo.", "en": "I want a different length."}
+    ],
+    "counter.role": [
+      {"es": "El problema es mi sitio en el equipo.", "en": "The problem is my place in the team."},
+      {"es": "Quiero tener claro qué papel voy a tener.", "en": "I want to be clear about the role I will have."},
+      {"es": "Hablemos de jerarquía antes que de dinero.", "en": "Let us talk about hierarchy before money."},
+      {"es": "No vengo a estar a la sombra de nadie.", "en": "I am not coming to live in anybody's shadow."}
+    ],
+    "counter.seat": [
+      {"es": "Yo corro. No voy a estar mirando desde el garaje.", "en": "I race. I am not going to watch from the garage."},
+      {"es": "Necesito un volante titular.", "en": "I need a race drive."},
+      {"es": "De reserva, no. Cambia eso y seguimos.", "en": "Not as a reserve. Change that and we go on."},
+      {"es": "Mi sitio está en la pista.", "en": "My place is on the track."}
+    ],
+    "counter.rivals": [
+      {"es": "Hay otro equipo que me ofrece más. Tendrás que moverte.", "en": "Another team is offering me more. You will have to move."},
+      {"es": "No eres la única opción que tengo, y las demás pagan bien.", "en": "You are not the only option I have, and the others pay well."},
+      {"es": "Con lo que hay fuera, esto se queda corto.", "en": "With what is out there, this falls short."},
+      {"es": "Dame una razón para elegirte a ti.", "en": "Give me a reason to choose you."}
+    ],
+    "leave.patience": [
+      {"es": "Llevamos demasiadas vueltas. Lo dejamos.", "en": "We have gone around in circles for too long. Let us leave it."},
+      {"es": "No hay nada más que hablar. Suerte con la temporada.", "en": "There is nothing more to talk about. Good luck with the season."},
+      {"es": "Se acabó. Busca a otro.", "en": "That is it. Find someone else."},
+      {"es": "He tenido paciencia de sobra. Hasta otra.", "en": "I have been more than patient. Until next time."}
+    ],
+    "leave.deadline": [
+      {"es": "Si esa es tu última palabra, la mía es no.", "en": "If that is your last word, mine is no."},
+      {"es": "Me lo has puesto fácil. Adiós.", "en": "You have made it easy for me. Goodbye."},
+      {"es": "Querías una respuesta y ya la tienes: no.", "en": "You wanted an answer and you have it: no."},
+      {"es": "Con ultimátums no trabajo.", "en": "I do not work with ultimatums."}
+    ],
+    "inform.money": [
+      {"es": "Te lo digo claro, para no perder el tiempo.", "en": "I will be straight with you, so we do not waste time."},
+      {"es": "Estas son mis condiciones.", "en": "These are my terms."},
+      {"es": "Apunta.", "en": "Write this down."},
+      {"es": "No me gusta regatear, así que ahí va.", "en": "I do not like haggling, so here it is."}
+    ],
+    "inform.salary": [
+      {"es": "Es el sueldo. Lo demás se puede hablar.", "en": "It is the pay. The rest can be discussed."},
+      {"es": "El dinero no llega. Una prima al firmar también ayudaría.", "en": "The money is not enough. A signing bonus would help too."},
+      {"es": "Me gusta lo que cuentas, pero el sueldo no acompaña.", "en": "I like what you say, but the pay does not follow."},
+      {"es": "La cifra. No le des más vueltas.", "en": "The figure. It is as simple as that."}
+    ],
+    "inform.role": [
+      {"es": "Lo que más me importa es mi sitio en el equipo.", "en": "What matters most to me is my place in the team."},
+      {"es": "Quiero que se cuente conmigo de verdad, no de relleno.", "en": "I want to be truly counted on, not to make up the numbers."},
+      {"es": "El papel que me des pesa más que el sueldo.", "en": "The role you give me weighs more than the pay."},
+      {"es": "No quiero ceder posiciones por radio.", "en": "I do not want to give up places over the radio."}
+    ],
+    "inform.years": [
+      {"es": "Busco estabilidad. El plazo me importa tanto como el dinero.", "en": "I am after stability. The length matters as much as the money."},
+      {"es": "Quiero saber dónde voy a estar, sin renegociar cada invierno.", "en": "I want to know where I will be, without renegotiating every winter."},
+      {"es": "La duración es lo primero que miro.", "en": "The length is the first thing I look at."},
+      {"es": "Dame tranquilidad y te daré resultados.", "en": "Give me peace of mind and I will give you results."}
+    ],
+    "inform.car": [
+      {"es": "Lo que me mueve es ganar. Miro el coche antes que el contrato.", "en": "Winning is what drives me. I look at the car before the contract."},
+      {"es": "El coche. Siempre el coche.", "en": "The car. Always the car."},
+      {"es": "Puedo esperar por el dinero, no por un buen coche.", "en": "I can wait for the money, not for a good car."},
+      {"es": "Todo depende de lo lejos que lleguemos en la pista.", "en": "It all depends on how far we can go on track."}
+    ],
+    "inform.seat": [
+      {"es": "Es el asiento. Quiero ser titular.", "en": "It is the seat. I want to be a race driver."},
+      {"es": "Un puesto de reserva no me lleva a ninguna parte.", "en": "A reserve seat takes me nowhere."},
+      {"es": "Sin carreras no hay trato que valga.", "en": "Without races no contract is worth it."},
+      {"es": "Quiero estar en la parrilla.", "en": "I want to be on the grid."}
+    ],
+    "inform.rivals": [
+      {"es": "Te contesto con sinceridad.", "en": "I will answer you honestly."},
+      {"es": "Ya sabes cómo es el paddock. Todo el mundo habla.", "en": "You know what the paddock is like. Everybody talks."},
+      {"es": "Prefiero que lo sepas por mí.", "en": "I would rather you heard it from me."},
+      {"es": "No me gusta jugar a los secretos.", "en": "I do not like playing secrets."}
+    ],
+    "inform.deadline": [
+      {"es": "No voy a esperar siempre.", "en": "I will not wait for ever."},
+      {"es": "Quiero dejarlo resuelto pronto.", "en": "I want this settled soon."},
+      {"es": "Tengo que organizar mi futuro.", "en": "I have to plan my future."},
+      {"es": "Decídete, que el calendario corre.", "en": "Make up your mind, the calendar is moving."}
+    ],
+    "evade.money": [
+      {"es": "Primero enséñame qué ofreces.", "en": "First show me what you are offering."},
+      {"es": "Eso ya lo irás viendo.", "en": "You will find that out as we go."},
+      {"es": "Prefiero no enseñar mis cartas todavía.", "en": "I would rather not show my cards yet."},
+      {"es": "Buena pregunta. La próxima.", "en": "Good question. Next one."}
+    ],
+    "evade.rivals": [
+      {"es": "De otros equipos no voy a hablar.", "en": "I am not going to talk about other teams."},
+      {"es": "Eso queda entre ellos y yo.", "en": "That stays between them and me."},
+      {"es": "Piensa lo que quieras.", "en": "Think what you like."},
+      {"es": "Preocúpate por tu oferta.", "en": "Worry about your own offer."}
+    ],
+    "evade.deadline": [
+      {"es": "Cuando lo sepa, lo sabrás.", "en": "When I know, you will know."},
+      {"es": "No tengo una fecha para darte.", "en": "I have no date to give you."},
+      {"es": "Depende de cómo vaya esto.", "en": "It depends on how this goes."},
+      {"es": "No me metas prisa.", "en": "Do not rush me."}
+    ],
+    "wait.patience": [
+      {"es": "Bien. Piénsalo, pero no te duermas.", "en": "Fine. Think it over, but do not fall asleep."},
+      {"es": "Como quieras. Espero otra propuesta.", "en": "As you wish. I will wait for another proposal."},
+      {"es": "Tú sabrás. Se me acaba la paciencia.", "en": "It is up to you. My patience is running out."},
+      {"es": "De acuerdo, pero la próxima tiene que ser buena.", "en": "All right, but the next one has to be good."}
+    ],
+    "thank.years": [
+      {"es": "Me alegra que sigas contando conmigo.", "en": "I am glad you are still counting on me."},
+      {"es": "Bien. Seguimos juntos.", "en": "Good. We carry on together."},
+      {"es": "Esperaba esta llamada. Gracias.", "en": "I was hoping for this call. Thank you."},
+      {"es": "Perfecto. Así puedo pensar solo en correr.", "en": "Perfect. Now I can just think about racing."}
+    ],
+    "fact.asked_terms": [
+      {"es": "Pido {salary} al año, {years} y {role}.", "en": "I am asking for {salary} a year, {years} and {role}."},
+      {"es": "{salary} por temporada, {years}, y como papel, {role}.", "en": "{salary} a season, {years}, and as for the role, {role}."},
+      {"es": "Mis condiciones: {salary} al año, {years}, {role}.", "en": "My terms: {salary} a year, {years}, {role}."},
+      {"es": "Con {salary} al año, {years} y {role}, nos entendemos.", "en": "With {salary} a year, {years} and {role}, we understand each other."}
+    ],
+    "fact.rival_bid": [
+      {"es": "Me ofrecen {salary} al año. Es {team}.", "en": "They are offering me {salary} a year. It is {team}."},
+      {"es": "La oferta es de {team}: {salary} al año.", "en": "The offer is from {team}: {salary} a year."},
+      {"es": "{team} ha puesto {salary} sobre la mesa.", "en": "{team} have put {salary} on the table."},
+      {"es": "Desde {team} me llegan {salary} por temporada.", "en": "From {team} I am getting {salary} a season."}
+    ],
+    "fact.car_rank": [
+      {"es": "Por ritmo, tu coche es el {position} de la parrilla.", "en": "On pace, your car is the {position} on the grid."},
+      {"es": "Veo tu coche en el puesto {position} por ritmo.", "en": "I put your car {position} on pace."},
+      {"es": "El coche está {position} en ritmo, y eso cuenta.", "en": "The car is {position} on pace, and that counts."},
+      {"es": "Tu coche: {position} de la parrilla.", "en": "Your car: {position} on the grid."}
+    ],
+    "fact.rivals_interested": [
+      {"es": "Equipos que me han llamado: {count}.", "en": "Teams that have called me: {count}."},
+      {"es": "Otros equipos en serio: {count}.", "en": "Other teams that mean it: {count}."},
+      {"es": "Con interés de verdad, {count}.", "en": "With real interest, {count}."},
+      {"es": "Si preguntas por otros equipos: {count}.", "en": "If you ask about other teams: {count}."}
+    ],
+    "me.choose.contract:extend": [
+      {"es": "Usamos el año opcional del contrato.", "en": "We take up the optional year in the contract."}
+    ]
+  }
+}

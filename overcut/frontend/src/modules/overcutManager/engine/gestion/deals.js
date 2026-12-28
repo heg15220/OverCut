@@ -12,7 +12,7 @@
 import { clamp, substream } from "../../../overcutTrayectoria/engine/rng";
 import balance from "../../data/balance/gestion.json";
 import { roundMoney } from "../economy";
-import { CLAUSES, CONVERSATIONS, REACTION_REASONS, isRef, refId } from "./dialogue/contract";
+import { CLAUSES, CONVERSATIONS, REACTION_REASONS, TERM_KEYS, isRef, refId } from "./dialogue/contract";
 import { nowTick } from "./clock";
 import { credibility } from "./obligations";
 import { partyOf } from "./registry";
@@ -151,6 +151,7 @@ export const movedBetween = (from, to) => Object.keys(to || {}).filter((id) => i
 /**
  * Why a table cannot be opened now, or null. After a break-up, a lapse or an agreement the same person does not sit down to
  * the same business for some steps, whatever the lane: what has just been signed is not signed again for the trust it gives.
+ * How long a driver stays away after a break-up is the market's business (`talks.walked`, the party's `window`).
  */
 export const dealError = (career, { type, actor }) => {
   const party = partyOf(type);
@@ -159,7 +160,7 @@ export const dealError = (career, { type, actor }) => {
   if (findDeal(career, type, actor)) return "busy";
   if (dealsOf(career).length >= LIMITS.deals) return "busy";
   const now = nowTick(career);
-  if (career.gestion.dealLog.some((entry) => entry.type === type && entry.actor === actor && now - entry.tick < (entry.outcome === "agreed" ? D.agreedTicks : D.cooldownTicks))) return "cooldown";
+  if (career.gestion.dealLog.some((entry) => entry.type === type && entry.actor === actor && (type !== "driver_deal" || entry.outcome === "agreed") && now - entry.tick < (entry.outcome === "agreed" ? D.agreedTicks : D.cooldownTicks))) return "cooldown";
   if (party.window && !party.window(career, actor)) return "window";
   return null;
 };
@@ -347,9 +348,11 @@ export const viewDeal = (career, id) => {
   const base = { id, type: deal.type, actor: deal.actor, person: personOf(career, deal.actor), subject: deal.subject, teamId: deal.teamId, opened: deal.opened, known: JSON.parse(JSON.stringify(deal.known)) };
   if (deal.type === "driver_deal") {
     const talks = career.market.talks[deal.subject] || null;
-    const mine = talks?.last ? cleanTerms(Object.fromEntries(Object.entries(talks.last).filter(([key]) => key !== "score"))) : null;
-    const ask = talks?.agreed || talks?.counter || (talks?.ask && talks.last ? talks.ask : null);
-    const theirs = ask ? cleanTerms({ salary: ask.salary, years: ask.years, role: ask.role, ...(ask.seat ? { seat: ask.seat } : {}), ...(ask.start ? { start: ask.start } : {}), ...(ask.bonus ? { bonus: ask.bonus } : {}) }) : null;
+    const shown = (offer) => cleanTerms(Object.fromEntries(TERM_KEYS.filter((key) => offer[key] !== undefined && offer[key] !== null).map((key) => [key, offer[key]])));
+    const mine = talks?.last ? shown(talks.last) : null;
+    // What he wants shows once he has said it: his answer to an offer, or to the question.
+    const ask = talks?.agreed || talks?.counter || (deal.known.ranges.salary ? talks?.ask || party?.asks?.(career, deal) : null);
+    const theirs = ask ? cleanTerms({ salary: ask.salary, years: ask.years, role: ask.role, ...(ask.seat ? { seat: ask.seat } : {}), ...(ask.start ? { start: ask.start } : {}), ...(ask.bonus ? { bonus: ask.bonus } : {}), ...(ask.replace ? { replace: ask.replace } : {}), ...(ask.clauses?.length ? { clauses: ask.clauses } : {}) }) : null;
     const status = talks?.agreed ? "agreed" : talks?.walked ? "walked" : talks?.counter ? "counter" : "open";
     const rounds = talks?.rounds || 0;
     const rules = party?.issues || {};
