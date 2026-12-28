@@ -270,6 +270,12 @@ function LongStretch({ cursor }) {
   );
 }
 
+/** The days ahead: one by one between races, and by months before the first race or in the winter. */
+export function Diary() {
+  const cursor = currentInterval(useManager().career);
+  return cursor?.kind ? <LongStretch cursor={cursor} /> : <SeasonDiary />;
+}
+
 /** What has a date, in order: the agenda is not only races (GESTION-VIVA §9.2). */
 function Dated() {
   const { career, go } = useManager();
@@ -295,7 +301,6 @@ function Dated() {
 export default function Calendar() {
   const { career, section } = useManager();
   const asked = section?.params?.race;
-  const cursor = currentInterval(career);
   const races = career.world.races;
   const results = career.season.results;
   const [selected, setSelected] = useState(() => Math.min(career.round, races.length - 1));
@@ -329,7 +334,7 @@ export default function Calendar() {
         )}
       />
 
-      {cursor?.kind ? <LongStretch cursor={cursor} /> : <SeasonDiary />}
+      <Diary />
       <Dated />
       <ol className="mn-se-timeline" aria-label={t("Temporada", "Season")} ref={strip}>
         {rows.map(({ race, index, result }) => {

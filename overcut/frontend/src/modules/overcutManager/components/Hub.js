@@ -93,7 +93,7 @@ function Rail({ counts }) {
   const sections = sectionsFor(career);
   return (
     <aside className="mn-rail">
-      <button type="button" className="mn-rail__brand" onClick={() => go("today")} aria-label={t("Ir a Hoy", "Go to Today")}>
+      <button type="button" className="mn-rail__brand" onClick={() => go("today")} aria-label={t("Ir a la central", "Go home")}>
         <img src={logo} alt="" />
         <span>
           <strong>OverCut</strong>
@@ -151,7 +151,7 @@ function ContextBar({ onSave, saveState }) {
   return (
     <header className="mn-context">
       <div className="mn-context__row">
-        <button type="button" className="mn-context__team" onClick={() => go("today")} aria-label={t("Ir a Hoy", "Go to Today")}>
+        <button type="button" className="mn-context__team" onClick={() => go("today")} aria-label={t("Ir a la central", "Go home")}>
           <TeamBadge team={team} size={36} />
           <span>
             <strong>{team.name}</strong>

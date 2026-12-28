@@ -24,7 +24,7 @@ import MyTeam from "../ownTeam/MyTeam";
 import Office from "../Office";
 import Paddock from "../Paddock";
 import Staff from "../Staff";
-import Today from "./Today";
+import Central from "../Central";
 import Settings from "./Settings";
 import miEquipo from "./lanes/miEquipo";
 import mundo from "./lanes/mundo";
@@ -46,7 +46,7 @@ export const GROUPS = [
 const isOwner = (career) => Boolean(career?.owner && ownTeamOf(career));
 
 export const SECTIONS = [
-  { id: "today", group: "desk", icon: IconHome, label: () => t("Hoy", "Today") },
+  { id: "today", group: "desk", icon: IconHome, label: () => t("Central", "Home") },
   { id: "messages", group: "desk", icon: IconInbox, label: () => t("Mensajes", "Messages") },
   { id: "agenda", group: "desk", icon: IconCalendar, label: () => t("Agenda", "Agenda") },
   { id: "drivers", group: "people", icon: IconHelmet, label: () => t("Pilotos", "Drivers") },
@@ -108,7 +108,7 @@ const CarFactory = () => {
 
 /** What opens while a lane has not brought its screen. */
 const FALLBACK = {
-  today: Today, messages: Messages, agenda: Agenda, drivers: Drivers, technicians: Staff, car: Car, factory: CarFactory, championship: Championship, chronicle: Championship, myteam: MyTeam, ownership: MyTeam, settings: Settings,
+  today: Central, messages: Messages, agenda: Agenda, drivers: Drivers, technicians: Staff, car: Car, factory: CarFactory, championship: Championship, chronicle: Championship, myteam: MyTeam, ownership: MyTeam, settings: Settings,
   market: Market, "market/rumours": () => <PaddockAt view="transfers" />, "market/academy": () => <PaddockAt view="academy" />, "factory/engineering": () => <PaddockAt view="engineering" />,
   budget: Office, sponsors: Office, board: Office, facilities: Office,
 };

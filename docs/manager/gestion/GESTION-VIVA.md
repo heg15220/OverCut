@@ -808,7 +808,7 @@ MI EQUIPO  Equipo · Propiedad (propietario)  TEMPORADA  Mundial · Crónica
 
 | Pantalla | Contenido | Dato del motor |
 | --- | --- | --- |
-| **Hoy** | Asunto principal con persona, hasta 4 más, próximo GP, coche, 3 titulares | `mattersOf` |
+| **Central** (`today`) | Portada con ilustración, agenda, próximo GP con perfil del circuito, coche, asuntos (hasta 4 y «ver todos»), tu gente, cifras, Mundial, directiva, bandeja y paddock. Diseño anterior recuperado por decisión del usuario (2026-12-28): es la única sección con cabecera ilustrada y sustituye al asunto principal a gran tamaño | `mattersOf` |
 | **Mensajes** | Hilos por persona; los informes conservan su lector | `gestion.talk`, `inbox` |
 | **Conversación** | Panel de 520 px (móvil: completa): Sobre la mesa, registro, ficha «El juego ha entendido», sugerencias, texto libre | `legalActs`, `submitAct` |
 | **Trato** | Conversación + hoja marfil con cláusulas, coste esperado, peor caso y caja tras firmar | `deals`, `evaluate` |

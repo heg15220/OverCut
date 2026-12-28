@@ -123,7 +123,7 @@ describe("OvercutManager", () => {
     expect(screen.getByTestId("manager-root")).toHaveTextContent("Ferrari");
 
     // Every section mounts under its own title, which takes the focus (GESTION-VIVA §9.1, RNF-09).
-    ["Messages", "Agenda", "Drivers", "Engineers", "Market", "Car", "Factory & R&D", "Facilities", "Budget", "Sponsorship", "Board", "Championship", "Today"].forEach((label) => {
+    ["Messages", "Agenda", "Drivers", "Engineers", "Market", "Car", "Factory & R&D", "Facilities", "Budget", "Sponsorship", "Board", "Championship", "Home"].forEach((label) => {
       goTo((name) => name.split(",")[0].trim() === label);
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(label);
       expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
@@ -137,7 +137,7 @@ describe("OvercutManager", () => {
     expect(screen.getByText(/in the factory/i)).toBeInTheDocument();
 
     // The weekend: practice, qualifying, a simulated race, the result.
-    goTo(/^today/i);
+    goTo(/^home/i);
     reachTheRace();
     // WKD-1 (RF-WKD-02): each session opens at its gate - manage it, simulate it or go up to the race.
     expect(await screen.findByRole("radio", { name: /simulate up to the race/i })).toBeInTheDocument();

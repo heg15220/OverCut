@@ -1,4 +1,4 @@
-/** Pieces of the desk that more than one section uses (DESIGN.md §12): a matter, big or as a row, and somebody to talk to. */
+/** Pieces of the desk that more than one section uses (DESIGN.md §12): a matter as a row, and somebody to talk to. */
 
 import React from "react";
 import { relationWord } from "../../engine/gestion/relations";
@@ -28,33 +28,13 @@ const MatterMark = ({ career, entry, size }) => {
   return <span className="oc-mark" style={{ "--size": `${size}px` }} aria-hidden="true"><Icon size={Math.round(size * 0.46)} /></span>;
 };
 
-export const LeadMatter = ({ entry, onOpen, onLater }) => {
-  const { career } = useManager();
-  const due = dueText(entry.due);
-  const stake = stakeText(entry);
-  return (
-    <article className="oc-first" data-flip={entry.id}>
-      <MatterMark career={career} entry={entry} size={128} />
-      <div className="oc-first__body">
-        {due && <p className={`oc-due${entry.due.ticks <= 1 ? " is-soon" : ""}`}>{due}</p>}
-        <h2>{matterTitle(career, entry)}</h2>
-        <p>{words(career, entry.why.key, entry.why.slots)}{stake && ` ${stake}.`}</p>
-        <div className="oc-first__actions">
-          <button type="button" className="mn-btn mn-btn--primary" onClick={() => onOpen(entry)}>{openLabel(entry)}</button>
-          {onLater && <button type="button" className="mn-btn mn-btn--ghost" onClick={onLater}>{t("Más tarde", "Later")}</button>}
-        </div>
-      </div>
-    </article>
-  );
-};
-
 export const MatterRow = ({ entry, onOpen }) => {
   const { career } = useManager();
   return (
     <li data-flip={entry.id}>
       <button type="button" className="oc-matter" onClick={() => onOpen(entry)}>
         <MatterMark career={career} entry={entry} size={44} />
-        <span><strong>{matterTitle(career, entry)}</strong><small>{[dueText(entry.due), words(career, entry.why.key, entry.why.slots)].filter(Boolean).join(" · ")}</small></span>
+        <span><strong>{matterTitle(career, entry)}</strong><small>{[dueText(entry.due), words(career, entry.why.key, entry.why.slots), stakeText(entry)].filter(Boolean).join(" · ")}</small></span>
         <em>{openLabel(entry)}<IconChevronRight size={16} /></em>
       </button>
     </li>

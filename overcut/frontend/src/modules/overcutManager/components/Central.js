@@ -19,28 +19,42 @@ import { raceRainChance } from "../engine/weather";
 import { pathOf, poseAt } from "../engine/trackGeometry";
 import { useManager } from "./context";
 import { JobContract } from "./Contract";
-import { Badge, Bar, DataTable, EmptyState, Flag, Livery, Meter, PageHeader, Panel, Rating, StatTile, Tabs, TeamBadge, TeamStripe, seatedDrivers } from "./atoms";
-import { IconAlert, IconChevronRight, IconFastForward, IconRain, IconTyre, IconTrophy, IconBriefcase, IconInbox, IconRadio, IconFlagWave } from "./icons";
+import { Badge, Bar, DataTable, EmptyState, Flag, Livery, Meter, Panel, Rating, StatTile, Tabs, TeamBadge, TeamStripe, seatedDrivers } from "./atoms";
+import { IconAlert, IconChevronRight, IconFastForward, IconRain, IconTyre, IconTrophy, IconBriefcase, IconInbox, IconRadio, IconFlagWave, IconHome } from "./icons";
 import ContinueButton from "./ContinueButton";
-import SeasonDiary from "./SeasonDiary";
+import { Diary } from "./Calendar";
+import { mattersOf } from "../engine/gestion/matters";
+import { Matters, People } from "./desk/Today";
 import { AREA, OBJECTIVE_STATE, gapText, inboxTitle, money, newsText, objectiveText, ordinal, raceName, shortDate, t } from "./texts";
 
 export default function Central() {
   const { career } = useManager();
   const winter = career.phase === PHASES.REVIEW || career.phase === PHASES.OFFSEASON;
   const races = career.world.races.length;
+  const matters = mattersOf(career);
+  const toMatters = () => {
+    const list = document.getElementById("oc-matters");
+    list?.scrollIntoView?.({ block: "center" });
+    list?.focus({ preventScroll: true });
+  };
   return (
     <div className="mn-home">
-      <PageHeader
-        title={t("Central", "Home")}
-        meta={career.customSeason ? [career.customSeason.name, career.year, races + " GP"].join(" · ") :
-          t(`Temporada ${career.year} · ${races} Grandes Premios`, `${career.year} season · ${races} Grands Prix`)}
-      />
-      {!winter && <SeasonDiary />}
+      <header className="mn-page-head oc-hero">
+        <div className="mn-page-head__text">
+          <div className="oc-eyebrow"><IconHome size={18} />{t("Despacho", "Desk")}<i />01</div>
+          <h1 tabIndex={-1}>{t("Central", "Home")}</h1>
+          <p>{career.customSeason ? [career.customSeason.name, career.year, races + " GP"].join(" · ")
+            : t(`Temporada ${career.year} · ${races} Grandes Premios`, `${career.year} season · ${races} Grands Prix`)}</p>
+        </div>
+        {matters.length > 0 && <button type="button" className="oc-hero__count" onClick={toMatters}>{matters.length === 1 ? t("1 asunto pendiente", "1 matter waiting") : t(`${matters.length} asuntos pendientes`, `${matters.length} matters waiting`)}</button>}
+      </header>
+      {!winter && <Diary />}
       {!winter && <SeasonDesign />}
       <div className="mn-home__grid">
         {winter ? <WinterDesk /> : <NextRace />}
         <CarCard />
+        <Matters matters={matters} />
+        <People />
         <SeasonTiles />
         <MiniStandings />
         <LastRace />
@@ -176,7 +190,7 @@ function NextRace() {
 /* ------------------------------------------------------------------ car */
 
 function CarCard() {
-  const { career, go, openTalk } = useManager();
+  const { career, go } = useManager();
   const team = career.world.teams[career.teamId];
   const rank = carRankOf(career, team.id);
   const total = Object.keys(career.world.teams).length;
@@ -209,7 +223,6 @@ function CarCard() {
               <span>{driver.name}</span>
               <Rating value={driver.rating} size="sm" />
             </button>
-            {career.gestion && <button type="button" className="mn-link" onClick={() => openTalk({ type: "driver_talk", actor: `driver:${driver.id}` })}>{t(`Hablar con ${driver.name.split(" ").pop()}`, `Talk to ${driver.name.split(" ").pop()}`)}</button>}
           </li>
         ))}
       </ul>

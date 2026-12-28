@@ -1,6 +1,6 @@
 /**
- * The one button that moves the season on, saying what it will do. While something waits it steps back: the matter is the main
- * action of the view, not the calendar (GESTION-VIVA §9.2). Leaving for a race with something about to lapse, it says so first.
+ * The one button that moves the season on, saying what it will do. While a decision stops the calendar it steps back
+ * (GESTION-VIVA §9.2). Leaving for a race with something about to lapse, it says so first.
  */
 
 import React, { useState } from "react";
@@ -15,7 +15,7 @@ import { useManager } from "./context";
 import { raceName, t } from "./texts";
 
 export default function ContinueButton({ size = "md" }) {
-  const { career, section, advance, setWeekendOpen } = useManager();
+  const { career, advance, setWeekendOpen } = useManager();
   const [leaving, setLeaving] = useState(null);
   const action = nextAction(career);
   if (action.kind === "race" && action.stage !== "preview") {
@@ -27,8 +27,6 @@ export default function ContinueButton({ size = "md" }) {
     );
   }
   const waiting = action.kind === "calendar" && Boolean(pendingDecision(career));
-  // Today already has its gold button on the first matter.
-  const quiet = waiting || (section?.id === "today" && mattersOf(career).length > 0);
   const label = {
     calendar: () => waiting ? t("Resolver decisión", "Resolve decision") : t("Avanzar calendario", "Advance calendar"),
     race: () => t(`Ir al ${raceName(action.race.name)}`, `Go to the ${raceName(action.race.name)}`),
@@ -43,7 +41,7 @@ export default function ContinueButton({ size = "md" }) {
   };
   return (
     <>
-      <button type="button" className={`mn-continue mn-continue--${size}${quiet ? " is-quiet" : ""}`} onClick={go}>
+      <button type="button" className={`mn-continue mn-continue--${size}${waiting ? " is-quiet" : ""}`} onClick={go}>
         <span className="mn-continue__key" aria-hidden="true">
           <IconPlay size={14} />
         </span>
