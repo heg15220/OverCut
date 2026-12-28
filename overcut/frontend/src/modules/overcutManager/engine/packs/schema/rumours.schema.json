@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "rumours",
+  "title": "Rumours and press (GESTION-VIVA 7.5; RF-INB-05, RF-INB-06, RNF-07)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "leads", "sources", "words", "statements", "known", "reach", "effects", "answers", "keepEnded", "sensitiveDays", "press", "outlets"],
+  "definitions": {
+    "p": { "type": "number", "minimum": 0, "maximum": 1 },
+    "odds": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+    "n": { "type": "integer", "minimum": 0, "maximum": 40 },
+    "cost": { "type": "number", "minimum": -10, "maximum": 0 },
+    "gain": { "type": "number", "minimum": 0, "maximum": 10 },
+    "share": { "type": "number", "minimum": -0.1, "maximum": 0.1 },
+    "stages": { "type": "object", "additionalProperties": false, "required": ["rumour", "approach", "talks"], "properties": { "rumour": { "$ref": "#/definitions/odds" }, "approach": { "$ref": "#/definitions/odds" }, "talks": { "$ref": "#/definitions/odds" } } },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["a", "b", "lag", "about", "from"],
+      "properties": {
+        "a": { "$ref": "#/definitions/odds" }, "b": { "$ref": "#/definitions/odds" }, "lag": { "$ref": "#/definitions/n" }, "from": { "type": "integer", "minimum": 1950, "maximum": 2100 }, "trust": { "type": "number", "minimum": -100, "maximum": 100 },
+        "about": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["market", "parts", "money", "mood"] } }
+      }
+    }
+  },
+  "properties": {
+    "$comment": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "leads": { "type": "object", "additionalProperties": false, "required": ["truth", "stories", "step"], "properties": { "truth": { "$ref": "#/definitions/stages" }, "stories": { "$ref": "#/definitions/n" }, "step": { "$ref": "#/definitions/p" } } },
+    "sources": {
+      "type": "object", "additionalProperties": false, "required": ["agent", "specialist", "tabloid", "crew", "rival", "forum"],
+      "properties": { "agent": { "$ref": "#/definitions/source" }, "specialist": { "$ref": "#/definitions/source" }, "tabloid": { "$ref": "#/definitions/source" }, "crew": { "$ref": "#/definitions/source" }, "rival": { "$ref": "#/definitions/source" }, "forum": { "$ref": "#/definitions/source" } }
+    },
+    "words": { "type": "object", "additionalProperties": false, "required": ["probable", "very_probable"], "properties": { "probable": { "$ref": "#/definitions/odds" }, "very_probable": { "$ref": "#/definitions/odds" } } },
+    "statements": {
+      "type": "object", "additionalProperties": false, "required": ["prior", "chance", "max", "stays"],
+      "properties": { "prior": { "$ref": "#/definitions/odds" }, "chance": { "$ref": "#/definitions/p" }, "max": { "$ref": "#/definitions/n" }, "stays": { "type": "object", "additionalProperties": false, "required": ["morale", "trust"], "properties": { "morale": { "type": "number", "minimum": 0, "maximum": 100 }, "trust": { "type": "number", "minimum": -100, "maximum": 100 } } } }
+    },
+    "known": {
+      "type": "object", "additionalProperties": false, "required": ["prior", "life", "talks", "upgrade", "cuts"],
+      "properties": {
+        "prior": { "$ref": "#/definitions/odds" }, "life": { "$ref": "#/definitions/n" },
+        "talks": { "type": "object", "additionalProperties": false, "required": ["chance", "wrong", "rating"], "properties": { "chance": { "$ref": "#/definitions/p" }, "wrong": { "$ref": "#/definitions/p" }, "rating": { "type": "number", "minimum": 0, "maximum": 100 } } },
+        "upgrade": { "type": "object", "additionalProperties": false, "required": ["chance", "wrong", "left"], "properties": { "chance": { "$ref": "#/definitions/p" }, "wrong": { "$ref": "#/definitions/p" }, "left": { "$ref": "#/definitions/n" } } },
+        "cuts": { "type": "object", "additionalProperties": false, "required": ["chance", "wrong", "share"], "properties": { "chance": { "$ref": "#/definitions/p" }, "wrong": { "$ref": "#/definitions/p" }, "share": { "$ref": "#/definitions/p" } } }
+      }
+    },
+    "reach": {
+      "type": "object", "additionalProperties": false, "required": ["born", "growth", "fade", "own", "star", "other", "starRating", "loud", "dead", "desk"],
+      "properties": {
+        "born": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/p" } }, "growth": { "$ref": "#/definitions/p" }, "fade": { "$ref": "#/definitions/p" }, "own": { "$ref": "#/definitions/p" }, "star": { "$ref": "#/definitions/p" }, "other": { "$ref": "#/definitions/p" },
+        "starRating": { "type": "number", "minimum": 0, "maximum": 100 }, "loud": { "$ref": "#/definitions/p" }, "dead": { "$ref": "#/definitions/p" }, "desk": { "$ref": "#/definitions/p" }
+      }
+    },
+    "effects": { "type": "object", "additionalProperties": false, "required": ["driverMorale", "confidence", "alternative"], "properties": { "driverMorale": { "$ref": "#/definitions/cost" }, "confidence": { "$ref": "#/definitions/cost" }, "alternative": { "$ref": "#/definitions/share" } } },
+    "answers": {
+      "type": "object", "additionalProperties": false, "required": ["deny", "confirm", "check", "trace", "leverage"],
+      "properties": {
+        "deny": { "type": "object", "additionalProperties": false, "required": ["reach", "reputation", "trust"], "properties": { "reach": { "$ref": "#/definitions/p" }, "reputation": { "$ref": "#/definitions/cost" }, "trust": { "$ref": "#/definitions/cost" } } },
+        "confirm": { "type": "object", "additionalProperties": false, "required": ["respect", "ask"], "properties": { "respect": { "$ref": "#/definitions/gain" }, "ask": { "$ref": "#/definitions/share" } } },
+        "check": { "type": "object", "additionalProperties": false, "required": ["contacts", "a", "b"], "properties": { "contacts": { "$ref": "#/definitions/n" }, "a": { "$ref": "#/definitions/odds" }, "b": { "$ref": "#/definitions/odds" } } },
+        "trace": { "type": "object", "additionalProperties": false, "required": ["contacts", "found", "wrong", "shut", "design"], "properties": { "contacts": { "$ref": "#/definitions/n" }, "found": { "$ref": "#/definitions/p" }, "wrong": { "$ref": "#/definitions/p" }, "shut": { "$ref": "#/definitions/n" }, "design": { "$ref": "#/definitions/share" } } },
+        "leverage": { "type": "object", "additionalProperties": false, "required": ["ask"], "properties": { "ask": { "$ref": "#/definitions/share" } } }
+      }
+    },
+    "keepEnded": { "$ref": "#/definitions/n" },
+    "sensitiveDays": { "$ref": "#/definitions/n" },
+    "press": {
+      "type": "object", "additionalProperties": false, "required": ["every", "questions", "skipFans", "options", "back_driver", "demand", "take_blame", "target", "deflect", "poor"],
+      "properties": {
+        "every": { "$ref": "#/definitions/n" }, "questions": { "$ref": "#/definitions/n" }, "skipFans": { "$ref": "#/definitions/share" }, "poor": { "$ref": "#/definitions/n" },
+        "options": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/n" } },
+        "back_driver": { "type": "object", "additionalProperties": false, "required": ["steps", "reputation"], "properties": { "steps": { "$ref": "#/definitions/n" }, "reputation": { "$ref": "#/definitions/cost" } } },
+        "demand": { "type": "object", "additionalProperties": false, "required": ["confidence", "morale", "steps", "respect"], "properties": { "confidence": { "$ref": "#/definitions/gain" }, "morale": { "$ref": "#/definitions/cost" }, "steps": { "$ref": "#/definitions/n" }, "respect": { "$ref": "#/definitions/gain" } } },
+        "take_blame": { "type": "object", "additionalProperties": false, "required": ["confidence", "morale"], "properties": { "confidence": { "$ref": "#/definitions/cost" }, "morale": { "$ref": "#/definitions/gain" } } },
+        "target": { "type": "object", "additionalProperties": false, "required": ["fans", "steps", "better"], "properties": { "fans": { "$ref": "#/definitions/share" }, "steps": { "$ref": "#/definitions/n" }, "better": { "$ref": "#/definitions/n" } } },
+        "deflect": { "type": "object", "additionalProperties": false, "required": ["times", "fans"], "properties": { "times": { "$ref": "#/definitions/n" }, "fans": { "$ref": "#/definitions/share" } } }
+      }
+    },
+    "outlets": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "object", "additionalProperties": false, "required": ["id", "name", "source"], "properties": { "id": { "type": "string", "pattern": "^[a-z]{2,24}$" }, "name": { "type": "string", "minLength": 2, "maxLength": 40 }, "source": { "enum": ["specialist", "tabloid"] } } } }
+  }
+}

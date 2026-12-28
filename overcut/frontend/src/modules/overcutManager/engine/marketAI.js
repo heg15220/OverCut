@@ -348,16 +348,12 @@ export const inventDriver = (world, year, stream) => {
 export const marketOpen = (career) => career.round >= Math.ceil((career.world.races.length || 1) * balance.openShare);
 
 /**
- * Draw up next season's plan for the rivals and announce it (pre-contracts).
- * `nextReal` is next year's real world (strict mode follows it), or null.
- * Idempotent per season. Renewals extend the driver's contract now; a move
- * becomes `career.market.precontracts[driverId] = { teamId, until }`, which the
- * player can no longer sign (market.js marketStatusOf "precontract") and which
- * startNextSeason honours.
+ * Next season's plan for the rivals as it would be drawn up today, without touching the career (RF-STF-04, RF-INB-05):
+ * { precontracts: { driverId: { teamId, until } }, renewals: { driverId: until } }. The rumours are born from it
+ * (gestion/intents.js) and openAiMarket announces it.
  */
-export const openAiMarket = (career, { nextReal = null, profiles = {} } = {}) => {
+export const draftAiMarket = (career, { nextReal = null, profiles = {} } = {}) => {
   const year = career.year + 1;
-  if (career.market.ai?.year === year) return career.market.ai;
   const world = career.world;
   const preview = previewWorld(career, year);
   // Next year's real debutants and returning drivers are on that market too (as at the turn of the year).
@@ -394,7 +390,7 @@ export const openAiMarket = (career, { nextReal = null, profiles = {} } = {}) =>
     stream: substream(career.seed, "market-ai", year),
   });
   const precontracts = {};
-  const renewals = [];
+  const renewals = {};
   Object.values(preview.teams).forEach((team) => {
     if (team.id === career.teamId) return;
     team.drivers.forEach((id) => {
@@ -402,17 +398,33 @@ export const openAiMarket = (career, { nextReal = null, profiles = {} } = {}) =>
       const deal = preview.drivers[id].contract;
       if (!now) return;
       if (now.teamId === team.id && now.status === "grid") {
-        if (now.contract && now.contract.until < year) {
-          now.contract = { ...now.contract, until: deal.until };
-          renewals.push(id);
-        }
+        if (now.contract && now.contract.until < year) renewals[id] = deal.until;
       } else {
         precontracts[id] = { teamId: team.id, until: deal.until };
       }
     });
   });
+  return { precontracts, renewals };
+};
+
+/**
+ * Draw up next season's plan for the rivals and announce it (pre-contracts).
+ * `nextReal` is next year's real world (strict mode follows it), or null.
+ * Idempotent per season. Renewals extend the driver's contract now; a move
+ * becomes `career.market.precontracts[driverId] = { teamId, until }`, which the
+ * player can no longer sign (market.js marketStatusOf "precontract") and which
+ * startNextSeason honours.
+ */
+export const openAiMarket = (career, { nextReal = null, profiles = {} } = {}) => {
+  const year = career.year + 1;
+  if (career.market.ai?.year === year) return career.market.ai;
+  const { precontracts, renewals } = draftAiMarket(career, { nextReal, profiles });
+  Object.entries(renewals).forEach(([id, until]) => {
+    const driver = career.world.drivers[id];
+    driver.contract = { ...driver.contract, until };
+  });
   career.market.precontracts = precontracts;
-  career.market.ai = { year, renewals, opened: career.round };
+  career.market.ai = { year, renewals: Object.keys(renewals), opened: career.round };
   return career.market.ai;
 };
 

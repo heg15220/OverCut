@@ -58,6 +58,9 @@ const reachTheRace = () => {
       const race = screen.queryAllByRole("button", { name: /^go to the .*(grand prix|gp)/i })[0];
       if (race) {
         fireEvent.click(race);
+        // What lapses during the race is named first (RF-INB-06: the press is waiting).
+        const late = screen.queryByRole("dialog");
+        if (late) fireEvent.click(within(late).getByRole("button", { name: /^go to the/i }));
         return;
       }
       fireEvent.click(screen.getAllByRole("button", { name: /advance calendar|resolve decision/i })[0]);

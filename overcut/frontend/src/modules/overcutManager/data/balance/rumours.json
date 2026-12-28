@@ -1,0 +1,49 @@
+{
+  "$comment": "GESTION-VIVA §7.5, 05 §6 (RF-INB-05, RF-INB-06, RNF-07): what is said in the paddock, who says it and what the press wants. Every number is a design value (NV), checked by world.test.js.",
+  "schemaVersion": 1,
+  "leads": {
+    "truth": { "rumour": 0.3, "approach": 0.52, "talks": 0.78 },
+    "stories": 4, "step": 0.1
+  },
+  "sources": {
+    "agent": { "a": 0.55, "b": 0.18, "lag": 0, "about": ["market"], "from": 1950 },
+    "specialist": { "a": 0.4, "b": 0.05, "lag": 1, "about": ["market", "parts", "money"], "from": 1950 },
+    "tabloid": { "a": 0.5, "b": 0.35, "lag": 0, "about": ["market", "parts", "money"], "from": 1950 },
+    "crew": { "a": 0.25, "b": 0.08, "lag": 0, "about": ["mood", "parts"], "from": 1950 },
+    "rival": { "a": 0.2, "b": 0.02, "lag": 1, "about": ["market"], "from": 1950, "trust": 15 },
+    "forum": { "a": 0.35, "b": 0.3, "lag": 0, "about": ["market", "mood", "money"], "from": 1995 }
+  },
+  "words": { "probable": 0.45, "very_probable": 0.72 },
+  "statements": { "prior": 0.5, "chance": 0.6, "max": 4, "stays": { "morale": 55, "trust": -15 } },
+  "known": {
+    "prior": 0.3, "life": 5,
+    "talks": { "chance": 0.5, "wrong": 0.06, "rating": 80 },
+    "upgrade": { "chance": 0.35, "wrong": 0.04, "left": 2 },
+    "cuts": { "chance": 0.35, "wrong": 0.03, "share": 0.08 }
+  },
+  "reach": { "born": [0.05, 0.2], "growth": 0.6, "fade": 0.15, "own": 1, "star": 0.9, "other": 0.5, "starRating": 85, "loud": 0.5, "dead": 0.03, "desk": 0.2 },
+  "effects": { "driverMorale": -6, "confidence": -3, "alternative": 0.03 },
+  "answers": {
+    "deny": { "reach": 0.4, "reputation": -3, "trust": -8 },
+    "confirm": { "respect": 4, "ask": 0.05 },
+    "check": { "contacts": 1, "a": 0.85, "b": 0.15 },
+    "trace": { "contacts": 2, "found": 0.45, "wrong": 0.2, "shut": 6, "design": -0.05 },
+    "leverage": { "ask": -0.03 }
+  },
+  "keepEnded": 6,
+  "sensitiveDays": 14,
+  "press": {
+    "every": 3, "questions": 3, "skipFans": -0.01, "options": [3, 4],
+    "back_driver": { "steps": 6, "reputation": -2 },
+    "demand": { "confidence": 2, "morale": -3, "steps": 3, "respect": 4 },
+    "take_blame": { "confidence": -2, "morale": 2 },
+    "target": { "fans": 0.01, "steps": 6, "better": 1 },
+    "deflect": { "times": 3, "fans": -0.01 },
+    "poor": 3
+  },
+  "outlets": [
+    { "id": "muro", "name": "Gaceta del Muro", "source": "specialist" },
+    { "id": "contravolante", "name": "Boletín Contravolante", "source": "specialist" },
+    { "id": "rebufo", "name": "Rebufo Exprés", "source": "tabloid" }
+  ]
+}

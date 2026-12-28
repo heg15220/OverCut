@@ -1,0 +1,533 @@
+{
+ "family": "media",
+ "lines": {
+  "open.greeting": [
+   {
+    "es": "Hola. Tengo la libreta abierta. ¿Tienes un minuto?",
+    "en": "Hello. My notebook is open. Do you have a minute?"
+   },
+   {
+    "es": "Qué bien verte por aquí. Dime.",
+    "en": "Good to see you here. Go on."
+   },
+   {
+    "es": "Me pillas cerrando la página de mañana. Dime, dime.",
+    "en": "You have caught me closing tomorrow's page. Go on, tell me."
+   }
+  ],
+  "ask_back.news": [
+   {
+    "es": "Se habla de {subject} y a mí me suena {word}. ¿Qué me dices?",
+    "en": "People are talking about {subject}, and to me it sounds {word}. What do you say?"
+   },
+   {
+    "es": "En el paddock no se comenta otra cosa que {subject}. Yo lo tengo como {word}. ¿Lo aclaras?",
+    "en": "Nobody in the paddock talks about anything but {subject}. I have it down as {word}. Can you clear it up?"
+   },
+   {
+    "es": "Te pregunto por {subject}. Lo que me llega es {word}. ¿Qué hay de verdad?",
+    "en": "I have to ask about {subject}. What reaches me is {word}. How much of it is true?"
+   }
+  ],
+  "ask_back.seat": [
+   {
+    "es": "{driver} va {position} en el Mundial. ¿Sigue teniendo tu confianza?",
+    "en": "{driver} is {position} in the championship. Does he still have your trust?"
+   },
+   {
+    "es": "Con {driver} {position} en la tabla, hay quien pide cambios. ¿Tú qué piensas?",
+    "en": "With {driver} {position} in the table, some people want changes. What do you think?"
+   },
+   {
+    "es": "¿Estás contento con {driver}? Va {position}.",
+    "en": "Are you happy with {driver}? He is {position}."
+   }
+  ],
+  "ask_back.performance": [
+   {
+    "es": "Habéis acabado {position} en el {race}. ¿Os sabe a poco?",
+    "en": "You finished {position} at the {race}. Is that not enough?"
+   },
+   {
+    "es": "El {race} os deja en {position}. ¿Cómo lo explicas?",
+    "en": "The {race} leaves you {position}. How do you explain it?"
+   },
+   {
+    "es": "Vuestro mejor coche acabó {position} en el {race}. ¿Qué lectura haces?",
+    "en": "Your best car finished {position} at the {race}. How do you read it?"
+   }
+  ],
+  "ask_back.car": [
+   {
+    "es": "Ninguno de los dos coches ha llegado a la meta. ¿Qué ha pasado?",
+    "en": "Neither of your cars reached the finish. What happened?"
+   },
+   {
+    "es": "Os habéis quedado sin coches antes del final. ¿Quién responde por esto?",
+    "en": "You ran out of cars before the end. Who answers for this?"
+   },
+   {
+    "es": "Un domingo con los dos coches parados. ¿Cómo se levanta el ánimo?",
+    "en": "A Sunday with both cars stopped. How do you lift the mood?"
+   }
+  ],
+  "ask_back.target": [
+   {
+    "es": "Vais {position} en constructores. ¿Dónde queréis acabar?",
+    "en": "You are {position} in the constructors' table. Where do you want to finish?"
+   },
+   {
+    "es": "Con el equipo {position}, ¿cuál es la meta de aquí a unas carreras?",
+    "en": "With the team {position}, what is the goal for the next few races?"
+   },
+   {
+    "es": "¿Os conformáis con ser {position}?",
+    "en": "Are you happy to be {position}?"
+   }
+  ],
+  "ask_back.years": [
+   {
+    "es": "Empezamos por lo fácil. ¿Qué le pides a este año?",
+    "en": "Let us start with the easy one. What do you want from this year?"
+   },
+   {
+    "es": "La afición quiere saber a qué aspira el equipo. ¿Qué le cuentas?",
+    "en": "The fans want to know what the team is aiming for. What do you tell them?"
+   },
+   {
+    "es": "¿Con qué te irías contento a casa cuando acabe el año?",
+    "en": "What would make you go home happy when the year ends?"
+   }
+  ],
+  "ask_back.timing": [
+   {
+    "es": "Lo siguiente es el {race}. ¿Qué podemos esperar de vosotros?",
+    "en": "Next up is the {race}. What can we expect from you?"
+   },
+   {
+    "es": "Pensando ya en el {race}, ¿cómo llega el equipo?",
+    "en": "Looking ahead to the {race}, what shape is the team in?"
+   },
+   {
+    "es": "¿Qué sería un buen fin de semana en el {race}?",
+    "en": "What would a good weekend at the {race} be?"
+   }
+  ],
+  "thank.trust": [
+   {
+    "es": "Queda claro que estás con él. Lo escribo así.",
+    "en": "It is clear that you stand by him. I will write it like that."
+   },
+   {
+    "es": "Defiendes a tu piloto. Tomo nota.",
+    "en": "You stand up for your driver. Noted."
+   },
+   {
+    "es": "Le va a gustar leerlo.",
+    "en": "He will like reading that."
+   }
+  ],
+  "thank.performance": [
+   {
+    "es": "Eso va a escocer en el garaje. Lo anoto.",
+    "en": "That will sting in the garage. Noted."
+   },
+   {
+    "es": "Pides más y lo dices en alto. Titular tengo.",
+    "en": "You want more and you say it out loud. I have my headline."
+   },
+   {
+    "es": "Mensaje recibido, y seguro que ellos también lo reciben.",
+    "en": "Message received, and I am sure they will receive it too."
+   }
+  ],
+  "thank.seat": [
+   {
+    "es": "No todos los jefes dan la cara así. Lo contaré.",
+    "en": "Not every boss faces it like that. I will write it."
+   },
+   {
+    "es": "Te haces responsable. Eso se agradece.",
+    "en": "You take responsibility. That is appreciated."
+   },
+   {
+    "es": "Asumes la culpa. Me lo apunto.",
+    "en": "You take the blame. I am noting it down."
+   }
+  ],
+  "thank.news": [
+   {
+    "es": "Lo publico como desmentido, con tu nombre.",
+    "en": "I will print it as a denial, with your name on it."
+   },
+   {
+    "es": "Entonces lo niegas. Espero no tener que recordártelo.",
+    "en": "So you deny it. I hope I will not have to remind you."
+   },
+   {
+    "es": "Tomo nota de que no es cierto, según tú.",
+    "en": "I will note that it is not true, according to you."
+   }
+  ],
+  "thank.satisfied": [
+   {
+    "es": "Gracias por decirlo claro. Así da gusto.",
+    "en": "Thank you for saying it plainly. That is a pleasure."
+   },
+   {
+    "es": "Confirmado, entonces. Te lo agradezco.",
+    "en": "Confirmed, then. I am grateful."
+   },
+   {
+    "es": "Pocas veces me lo ponen tan fácil. Gracias.",
+    "en": "It is rarely this easy. Thank you."
+   }
+  ],
+  "thank.target": [
+   {
+    "es": "Me lo apunto: {position}. Ya haremos cuentas.",
+    "en": "I am writing it down: {position}. We will do the sums later."
+   },
+   {
+    "es": "Has dicho {position} y lo has dicho en público.",
+    "en": "You said {position}, and you said it in public."
+   },
+   {
+    "es": "{position}. Con eso abro la crónica.",
+    "en": "{position}. That is how my story starts."
+   }
+  ],
+  "wait.patience": [
+   {
+    "es": "Vale, no hay respuesta. También lo cuento.",
+    "en": "Fine, no answer. I will write that too."
+   },
+   {
+    "es": "Te noto con pocas ganas de hablar. Sigo.",
+    "en": "You do not feel like talking. I will go on."
+   },
+   {
+    "es": "Lo dejo ahí, aunque la pregunta sigue en pie.",
+    "en": "I will leave it there, but the question stands."
+   }
+  ],
+  "wait.timing": [
+   {
+    "es": "Como quieras. Hablaré con quien mandes.",
+    "en": "As you like. I will talk to whoever you send."
+   },
+   {
+    "es": "Esperaba hablar contigo, pero de acuerdo.",
+    "en": "I was hoping to talk to you, but all right."
+   }
+  ],
+  "leave.satisfied": [
+   {
+    "es": "Con esto tengo la página. Gracias por tu tiempo.",
+    "en": "That gives me my page. Thank you for your time."
+   },
+   {
+    "es": "Ya no te molesto más. Suerte en la pista.",
+    "en": "I will not bother you any more. Good luck on track."
+   },
+   {
+    "es": "Hemos terminado. Nos vemos en el paddock.",
+    "en": "We are done. See you in the paddock."
+   }
+  ],
+  "inform.news": [
+   {
+    "es": "Tengo algo.",
+    "en": "I have something."
+   },
+   {
+    "es": "Te cuento lo que me ha llegado.",
+    "en": "I will tell you what has reached me."
+   },
+   {
+    "es": "De esto sí puedo hablarte.",
+    "en": "This one I can talk about."
+   }
+  ],
+  "inform.performance": [
+   {
+    "es": "Te lo digo como lo escribo.",
+    "en": "I will tell you as I write it."
+   },
+   {
+    "es": "Mi opinión no va a cambiar la tabla.",
+    "en": "My opinion will not change the table."
+   }
+  ],
+  "inform.target": [
+   {
+    "es": "Mis lectores ya piensan en lo que viene.",
+    "en": "My readers are already thinking about what comes next."
+   },
+   {
+    "es": "Yo miro hacia delante.",
+    "en": "I am looking ahead."
+   }
+  ],
+  "evade.news": [
+   {
+    "es": "No tengo nada contrastado, y no voy a inventármelo.",
+    "en": "I have nothing I have checked, and I will not make it up."
+   },
+   {
+    "es": "Hoy tengo la libreta en blanco.",
+    "en": "My notebook is blank today."
+   },
+   {
+    "es": "Se oyen cosas, pero ninguna con una fuente detrás.",
+    "en": "You hear things, but none with a source behind it."
+   }
+  ],
+  "evade.performance": [
+   {
+    "es": "Todavía no se ha corrido nada. Pregúntame después.",
+    "en": "Nothing has been raced yet. Ask me later."
+   }
+  ],
+  "evade.target": [
+   {
+    "es": "La temporada ha terminado. Deja que coja aire.",
+    "en": "The season is over. Let me catch my breath."
+   }
+  ],
+  "fact.rumour_seen": [
+   {
+    "es": "Me hablan de {subject}. Yo lo veo {word}.",
+    "en": "They tell me about {subject}. I see it as {word}."
+   },
+   {
+    "es": "Lo que circula es {subject}. Para mí es {word}.",
+    "en": "What is going round is {subject}. To me it is {word}."
+   },
+   {
+    "es": "Apunta esto: {subject}. Lo doy por {word}.",
+    "en": "Write this down: {subject}. I call it {word}."
+   }
+  ],
+  "fact.rumour_source": [
+   {
+    "es": "Lo cuenta {source}.",
+    "en": "It comes from {source}."
+   },
+   {
+    "es": "De ahí no paso, pero viene de {source}.",
+    "en": "I will say no more, but it comes from {source}."
+   },
+   {
+    "es": "Mi hilo lleva hasta {source}.",
+    "en": "My thread leads to {source}."
+   }
+  ],
+  "fact.team_form": [
+   {
+    "es": "Os tengo {position} en constructores, por encima de lo que se esperaba.",
+    "en": "I have you {position} in the constructors' table, above what was expected.",
+    "when": [
+     "good"
+    ]
+   },
+   {
+    "es": "Vais {position} en constructores, y se esperaba más.",
+    "en": "You are {position} in the constructors' table, and more was expected.",
+    "when": [
+     "bad"
+    ]
+   }
+  ],
+  "fact.next_race": [
+   {
+    "es": "Lo siguiente es el {race}.",
+    "en": "Next is the {race}."
+   },
+   {
+    "es": "Todos miran ya al {race}.",
+    "en": "Everybody is already looking at the {race}."
+   }
+  ],
+  "me.choose.press:back_driver": [
+   {
+    "es": "Confío en mi piloto y no voy a cambiar de idea.",
+    "en": "I trust my driver and I will not change my mind."
+   }
+  ],
+  "me.choose.press:demand": [
+   {
+    "es": "Aquí todos tenemos que dar más, y ellos lo saben.",
+    "en": "We all have to give more here, and they know it."
+   }
+  ],
+  "me.choose.press:take_blame": [
+   {
+    "es": "La responsabilidad es mía, no de ellos.",
+    "en": "The responsibility is mine, not theirs."
+   }
+  ],
+  "me.choose.press:target": [
+   {
+    "es": "Vamos a por un puesto mejor, y lo digo en público.",
+    "en": "We are going for a better place, and I say it in public."
+   }
+  ],
+  "me.choose.press:deflect": [
+   {
+    "es": "Sobre eso no tengo nada que decir.",
+    "en": "I have nothing to say about that."
+   }
+  ],
+  "me.choose.press:delegate": [
+   {
+    "es": "Que os atienda otra persona del equipo.",
+    "en": "Someone else from the team will talk to you."
+   }
+  ],
+  "me.choose.rumour:deny": [
+   {
+    "es": "Eso no es verdad.",
+    "en": "That is not true."
+   }
+  ],
+  "me.choose.rumour:confirm": [
+   {
+    "es": "Sí, es verdad.",
+    "en": "Yes, it is true."
+   }
+  ],
+  "me.choose.rumour:silent": [
+   {
+    "es": "No comento rumores.",
+    "en": "I do not comment on rumours."
+   }
+  ],
+  "say.target": [
+   {
+    "es": "Nuestra meta es acabar {position}.",
+    "en": "Our goal is to finish {position}."
+   }
+  ],
+  "claim.signs": [
+   {
+    "es": "el fichaje de {driver} por {team}",
+    "en": "{driver} signing for {team}"
+   }
+  ],
+  "claim.renews": [
+   {
+    "es": "la renovación de {driver} con {team}",
+    "en": "{driver} staying at {team}"
+   }
+  ],
+  "claim.leaves": [
+   {
+    "es": "la salida de {driver} de {team}",
+    "en": "{driver} leaving {team}"
+   }
+  ],
+  "claim.talks": [
+   {
+    "es": "las conversaciones de {driver} con {team}",
+    "en": "the talks between {driver} and {team}"
+   }
+  ],
+  "claim.upgrade": [
+   {
+    "es": "la próxima mejora de {team}",
+    "en": "the next upgrade from {team}"
+   }
+  ],
+  "claim.cuts": [
+   {
+    "es": "los recortes en {team}",
+    "en": "the cuts at {team}"
+   }
+  ],
+  "headline.signs": [
+   {
+    "es": "{driver} correrá en {team} el próximo año",
+    "en": "{driver} will race for {team} next year"
+   }
+  ],
+  "headline.renews": [
+   {
+    "es": "{driver} seguirá en {team} el próximo año",
+    "en": "{driver} will stay at {team} next year"
+   }
+  ],
+  "headline.leaves": [
+   {
+    "es": "{driver} dejará {team} al acabar el año",
+    "en": "{driver} will leave {team} at the end of the year"
+   }
+  ],
+  "headline.talks": [
+   {
+    "es": "{team} negocia con {driver}",
+    "en": "{team} are in talks with {driver}"
+   }
+  ],
+  "headline.upgrade": [
+   {
+    "es": "{team} estrenará una mejora muy pronto",
+    "en": "{team} will bring an upgrade very soon"
+   }
+  ],
+  "headline.cuts": [
+   {
+    "es": "{team} está recortando gastos",
+    "en": "{team} are cutting costs"
+   }
+  ],
+  "desk.rumour": [
+   {
+    "es": "Se habla de {subject}",
+    "en": "People are talking about {subject}"
+   }
+  ],
+  "desk.press.season": [
+   {
+    "es": "{person} quiere saber qué esperas del año",
+    "en": "{person} wants to know what you expect from the year"
+   }
+  ],
+  "desk.press.home": [
+   {
+    "es": "{person} pregunta por la carrera de casa",
+    "en": "{person} asks about the home race"
+   }
+  ],
+  "desk.press.win": [
+   {
+    "es": "{person} quiere hablar de la victoria",
+    "en": "{person} wants to talk about the win"
+   }
+  ],
+  "desk.press.double_out": [
+   {
+    "es": "{person} pregunta por los dos abandonos",
+    "en": "{person} asks about both retirements"
+   }
+  ],
+  "desk.press.signing": [
+   {
+    "es": "{person} pregunta por el fichaje",
+    "en": "{person} asks about the signing"
+   }
+  ],
+  "desk.press.board": [
+   {
+    "es": "{person} pregunta si peligra tu puesto",
+    "en": "{person} asks whether your job is at risk"
+   }
+  ],
+  "desk.press.rumour": [
+   {
+    "es": "{person} quiere que aclares un rumor",
+    "en": "{person} wants you to clear up a rumour"
+   }
+  ]
+ }
+}

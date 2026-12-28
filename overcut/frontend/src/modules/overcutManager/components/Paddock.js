@@ -53,24 +53,30 @@ function DriverActions({ driver, run, negotiate }) {
   </>;
 }
 
+/** Whom to call and what to offer him. `chosen` and `choose` belong to the screen. */
+export function NegotiationDesk({ run, negotiate, chosen, choose }) {
+  const { career: c } = useManager();
+  const pool = Object.values(c.world.drivers).filter(d => d.status !== "retired").sort((a, b) => b.rating - a.rating);
+  const d = c.world.drivers[chosen] || pool[0];
+  const seats = seatsFor(c, "next");
+  return <section>
+      <h2><IconHelmet /> {t("Mesa de negociación", "Negotiation desk")}</h2>
+      <p>{t(`${c.year + 1} · ${seats.race}/2 titulares y ${seats.reserve}/1 reservas comprometidos`,
+        `${c.year + 1} · ${seats.race}/2 race seats and ${seats.reserve}/1 reserve seats committed`)}</p>
+      <select aria-label={t("Piloto", "Driver")} value={d?.id} onChange={e => choose(e.target.value)}>
+        {pool.map(driver => <option key={driver.id} value={driver.id}>{driver.name} · {c.world.teams[driver.teamId]?.name || t("Sin equipo", "Unattached")}</option>)}
+      </select>
+      <DriverActions driver={d} run={run} negotiate={negotiate} />
+    </section>;
+}
+
 function Transfers({ run, negotiate }) {
   const { career: c, go } = useManager();
   const [id, setId] = useState("");
   const p = c.paddock;
-  const pool = Object.values(c.world.drivers).filter(d => d.status !== "retired").sort((a, b) => b.rating - a.rating);
-  const d = c.world.drivers[id] || pool[0];
   const leads = Object.values(c.world.teams).filter(team => p.teams[team.id].lead);
-  const seats = seatsFor(c, "next");
   return <>
-    <section>
-      <h2><IconHelmet /> {t("Mesa de negociación", "Negotiation desk")}</h2>
-      <p>{t(`${c.year + 1} · ${seats.race}/2 titulares y ${seats.reserve}/1 reservas comprometidos`,
-        `${c.year + 1} · ${seats.race}/2 race seats and ${seats.reserve}/1 reserve seats committed`)}</p>
-      <select aria-label={t("Piloto", "Driver")} value={d?.id} onChange={e => setId(e.target.value)}>
-        {pool.map(driver => <option key={driver.id} value={driver.id}>{driver.name} · {c.world.teams[driver.teamId]?.name || t("Sin equipo", "Unattached")}</option>)}
-      </select>
-      <DriverActions driver={d} run={run} negotiate={negotiate} />
-    </section>
+    <NegotiationDesk run={run} negotiate={negotiate} chosen={id} choose={setId} />
     <section>
       <h2><IconRadio /> {t("En el paddock", "Around the paddock")}</h2>
       {!leads.length && <p>{c.market.ai ? t("Los equipos han anunciado sus decisiones. Consulta los acuerdos en el historial.", "Teams have announced their decisions. See the deals in your history.") : t("Sin acercamientos por ahora.", "No approaches yet.")}</p>}
@@ -201,6 +207,27 @@ function Academy({ run, negotiate }) {
   </>;
 }
 
+/** What was said in private, and the contacts left to say more. */
+export function ContactLog() {
+  const { career: c } = useManager();
+  const p = c.paddock;
+  return <section className="mn-pd-chat">
+    <h2><IconHeadset /> {t("Conversaciones", "Conversations")}</h2>
+    <p>{t("Contactos privados disponibles", "Private contacts available")} · {PADDOCK.contacts - p.contacts.length}/{PADDOCK.contacts} {t("por GP", "per GP")}</p>
+    {!p.history.length && <p>{t("Pregunta al equipo o llama a un representante para iniciar una conversación.", "Ask the team or call an agent to start a conversation.")}</p>}
+    <div aria-live="polite" className="mn-pd-thread" key={p.history.length + "-" + p.history[0]?.topic}>
+      {p.history.map((entry, i) => {
+        const [question, author, reply] = conversation(c, entry);
+        return <article key={i}>
+          <small>{entry.year} · {entry.round ? "GP " + entry.round : t("Pretemporada", "Preseason")}</small>
+          {question && <div className="mn-pd-ask">{question}</div>}
+          <div className="mn-pd-reply"><strong>{author}</strong>{reply}</div>
+        </article>;
+      })}
+    </div>
+  </section>;
+}
+
 export default function Paddock() {
   const { career: c, act, section } = useManager();
   const [tab, setTab] = useState(section?.params?.tab || (c.customSeason ? "engineering" : "transfers"));
@@ -224,21 +251,7 @@ export default function Paddock() {
     {feedback && <p className="mn-error" role="alert">{feedback}</p>}
     <div className="mn-pd-grid">
       <div><View run={run} negotiate={negotiate} /></div>
-      <section className="mn-pd-chat">
-        <h2><IconHeadset /> {t("Conversaciones", "Conversations")}</h2>
-        <p>{t("Contactos privados disponibles", "Private contacts available")} · {PADDOCK.contacts - p.contacts.length}/{PADDOCK.contacts} {t("por GP", "per GP")}</p>
-        {!p.history.length && <p>{t("Pregunta al equipo o llama a un representante para iniciar una conversación.", "Ask the team or call an agent to start a conversation.")}</p>}
-        <div aria-live="polite" className="mn-pd-thread" key={p.history.length + "-" + p.history[0]?.topic}>
-          {p.history.map((entry, i) => {
-            const [question, author, reply] = conversation(c, entry);
-            return <article key={i}>
-              <small>{entry.year} · {entry.round ? "GP " + entry.round : t("Pretemporada", "Preseason")}</small>
-              {question && <div className="mn-pd-ask">{question}</div>}
-              <div className="mn-pd-reply"><strong>{author}</strong>{reply}</div>
-            </article>;
-          })}
-        </div>
-      </section>
+      <ContactLog />
     </div>
     {form}
   </div>;

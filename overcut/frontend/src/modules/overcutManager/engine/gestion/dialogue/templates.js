@@ -65,12 +65,15 @@ export const templateLine = (career, convId, given, { lang = "es", turn = null }
     return true;
   };
   add([`${reaction.act}.${reaction.reason}`, reaction.act], mood);
+  // A question that already names what it is about does not tell it again.
+  const named = placedMarks(rawText({ key: parts.join("+") }, "es"));
   // What moved on the table: the marks the engine wants shown.
   (reaction.moved || []).filter((entry) => reaction.required.includes(entry.issue)).forEach((entry) => add([`moved.${entry.issue}`], mood));
   // A question is answered with its facts, and so is a complaint.
   const wanted = (reaction.facts || []).filter((fact) => (reaction.answers || []).includes(fact.id) || marks.some((entry) => entry.fact === fact.id && reaction.required.includes(entry.mark)));
   wanted.forEach((fact) => {
     const own = marks.filter((entry) => entry.fact === fact.id).map((entry) => entry.mark);
+    if (own.length && own.every((mark) => named.includes(mark))) return;
     const renames = Object.fromEntries(marksOf(fact.kind).map((mark) => [mark, own.find((name) => name.replace(/_\d+$/, "") === mark)]).filter(([, name]) => name));
     add([`fact.${fact.kind}`], [...mood, POLARITY[fact.polarity]], renames);
   });

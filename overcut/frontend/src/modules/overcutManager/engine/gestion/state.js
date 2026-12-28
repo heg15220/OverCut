@@ -292,11 +292,11 @@ export const sanitizeGestion = (career) => {
     sponsors: map(raw.sponsors, LIMITS.sponsors * 4, isId, (entry) => (isObject(entry) ? { ...plain(entry, 3, 12), q: number(entry.q, 0, 100, balance.sponsors.quality), days: { due: whole(entry.days?.due, 0, 400), done: whole(entry.days?.done, 0, 400) } } : null)),
     intents: map(raw.intents, 30, isId, (list) => listOf(list, LIMITS.intentsPerTeam, (intent) => (isObject(intent) && isId(intent.id) ? plain(intent, 3, 10) : null))),
     rumours: listOf(raw.rumours, LIMITS.rumours, cleanRumour),
-    sources: map(raw.sources, LIMITS.sources, isId, (source) => (isObject(source) ? { hits: whole(source.hits, 0, 1e4), cases: whole(source.cases, 0, 1e4) } : null)),
+    sources: map(raw.sources, LIMITS.sources, isId, (source) => (isObject(source) ? { hits: whole(source.hits, 0, 1e4), cases: whole(source.cases, 0, 1e4), ...keep({ shut: whole(source.shut, 0, 1e6) }, source.shut) } : null)),
     budget: { ...plain(budget, 3, 16), year: whole(budget.year, 1900, 2200, career.year), plan: amounts(budget.plan), spent: amounts(budget.spent), moved: number(budget.moved, 0, 1e10), line: isObject(budget.line) ? plain(budget.line, 3, 12) : null },
     mandate: isObject(raw.mandate) ? plain(raw.mandate, 4, 16) : null,
     founder: { used: cleanText(raw.founder?.used, 16) },
-    press: { last: whole(raw.press?.last, 0, 1e6), stance: map(raw.press?.stance, LIMITS.pressTopics, isId, (stance) => (isObject(stance) ? plain(stance, 2, 6) : null)) },
+    press: { last: whole(raw.press?.last, 0, 1e6), stance: map(raw.press?.stance, LIMITS.pressTopics, isId, (stance) => (isObject(stance) ? plain(stance, 2, 6) : null)), ...(isObject(raw.press?.due) && isRef(raw.press.due.actor) && Array.isArray(raw.press.due.q) ? { due: plain(raw.press.due, 2, 8) } : {}) },
     parts: listOf(raw.parts, LIMITS.parts, (part) => (isObject(part) && isId(part.id) ? plain(part, 3, 10) : null)),
     arcs: {
       open: listOf(arcs.open, LIMITS.arcsOpen, (arc) => (isObject(arc) && isId(arc.id) && isId(arc.arc) ? plain(arc, 4, 16) : null)),

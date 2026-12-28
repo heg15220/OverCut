@@ -134,7 +134,9 @@ export const optionSide = (career, driver) => (driver?.contract?.until === caree
 
 /** A rival's bid on the table (gestion/bids.js): he asks at least that much, and says so. */
 const withBid = (ask, bid) => (bid?.state === "live" ? { ...ask, salary: Math.max(ask.salary, bid.salary), premium: Math.max(ask.premium, N.talksPremium) } : ask);
-export const currentAsk = (career, driver, talks = career.market.talks[driver.id]) => withBid(askingTerms(career, driver), talks?.bid);
+/** What was said in public or at the table about a rumour moves what he holds out for (gestion/rumours.js, `talks.edge`). */
+const withEdge = (ask, edge) => (edge ? { ...ask, salary: roundMoney(ask.salary * (1 + edge)) } : ask);
+export const currentAsk = (career, driver, talks = career.market.talks[driver.id]) => withBid(withEdge(askingTerms(career, driver), talks?.edge), talks?.bid);
 
 // Same utility calculation for a real bid, a role enquiry and a counter.
 export function assessOffer(c, d, ask, offer, rounds = 0) {

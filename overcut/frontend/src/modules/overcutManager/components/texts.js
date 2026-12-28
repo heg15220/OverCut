@@ -12,6 +12,7 @@ import { findHistoryEvent } from "../engine/history";
 import { raceReportOf } from "../engine/teamReports";
 import { locale, t } from "./locale";
 import { ownTeamNews } from "./ownTeam/news";
+import { claimHeadline } from "../engine/gestion/rumours";
 
 export { locale, t };
 
@@ -1237,6 +1238,14 @@ const NEWS_EXTRA = {
   // RF-CAR-06: the player's own team.
   ...Object.fromEntries(Object.keys(ownTeamNews).map((kind) => [kind, (career, item) => ownTeamNews[kind](teamName(career, item.teamId), item, item.race ? raceName(item.race) : "")])),
   "history-event": (career, item) => `${historyLabel(item)}: ${historyText(item).title || item.eventId}`,
+  // RF-INB-05, RF-INB-06: what was said in the paddock, and what was said to the press.
+  "rumour-loud": (career, item) => t(`Todo el paddock lo comenta: ${claimHeadline(career, item.claim, "es")}`, `The whole paddock is talking about it: ${claimHeadline(career, item.claim, "en")}`),
+  "rumour-true": (career, item) => t(`El rumor era cierto: ${claimHeadline(career, item.claim, "es")}`, `The rumour was true: ${claimHeadline(career, item.claim, "en")}`),
+  "rumour-false": (career, item) => t(`El rumor era falso: ${claimHeadline(career, item.claim, "es")}`, `The rumour was false: ${claimHeadline(career, item.claim, "en")}`),
+  "rumour-denied": (career, item) => t(`Lo desmentiste y era cierto: ${claimHeadline(career, item.claim, "es")}`, `You denied it and it was true: ${claimHeadline(career, item.claim, "en")}`),
+  "press-contradicted": () => t("La prensa recuerda que defendiste a un piloto que ya no está en el equipo", "The press recalls that you backed a driver who is no longer in the team"),
+  "press-target-met": (career, item) => t(`Has cumplido la meta que diste a la prensa: ${ordinal(item.position)}`, `You met the target you gave the press: ${ordinal(item.position)}`),
+  "press-target-missed": (career, item) => t(`No has llegado a la meta que diste a la prensa: ${ordinal(item.position)}`, `You missed the target you gave the press: ${ordinal(item.position)}`),
 };
 
 // ------------------------------------------------ game mode (RF-CAR-05, append-only)

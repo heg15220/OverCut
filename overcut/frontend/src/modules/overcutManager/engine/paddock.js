@@ -1,6 +1,7 @@
 // RF-CAR-03/05, RF-STF-04/08, RF-DEV-01..06. Only the market can confirm a deal.
 import { substream } from "../../overcutTrayectoria/engine/rng";
 import balance from "../data/balance/paddock.json";
+import rumours from "../data/balance/rumours.json";
 import { availableNextSeason } from "./availability";
 import { advanceAcademy, newAcademy, eligibleYear } from "./academy";
 import { teamPolicy, chooseFocus, observeDevelopment } from "./paddockPolicy";
@@ -18,12 +19,41 @@ const B = PADDOCK;
 const marketRound = c => Math.ceil(c.world.races.length * MARKET.openShare);
 const nextSeason = c => !c.customSeason && !c.ended;
 const rnd = x => Math.round(x * 10) / 10;
-const moving = (c, d) => d && !c.market.signed[d.id] && !c.market.poached?.[d.id] && !c.market.precontracts?.[d.id]
-  && d.status !== "retired" && availableNextSeason(c, d) && !(d.contract?.until > c.year) && eligibleYear(c, d) <= c.year + 1;
+const moving = (c, d, planned = false) => d && !c.market.signed[d.id] && !c.market.poached?.[d.id] && !c.market.precontracts?.[d.id]
+  && d.status !== "retired" && availableNextSeason(c, d) && (planned || !(d.contract?.until > c.year)) && eligibleYear(c, d) <= c.year + 1;
 
-function updateLeads(c) {
+/**
+ * RF-INB-05, DF-12: what the paddock says of the rivals comes from what they really intend (gestion/intents.js). Of every
+ * hundred stories in each phase, `rumours.json leads.truth` are true: some teams are seen with the driver they want and the
+ * rest with one they do not, never more stories than the truth behind them allows. Which ones, by the seed of the year, so a
+ * story does not change every race.
+ * Returns { teamId: driverId }, where null asks for the wrong driver, or null when nobody knows the plan.
+ */
+function storiesOf(c, stage) {
+  const intents = Object.entries(c.gestion?.intents || {});
+  if (!intents.length) return null;
+  const draw = (label, id) => substream(c.seed, "rumour", label, c.year, id).next();
+  const wanted = Object.fromEntries(intents.map(([teamId, list]) => [teamId, list.find(entry => entry.year === c.year && moving(c, c.world.drivers[entry.driverId], true))?.driverId])
+    .filter(([teamId, id]) => id && c.world.teams[teamId]));
+  const truth = rumours.leads.truth[stage];
+  const total = Math.min(rumours.leads.stories, Math.floor(Object.keys(wanted).length / truth));
+  const right = total * truth;
+  const seen = Object.keys(wanted).sort((a, b) => draw("seen", a) - draw("seen", b)).slice(0, Math.floor(right) + Number(draw("right", stage) < right % 1));
+  const mistaken = Object.values(c.world.teams).filter(team => team.id !== c.teamId && !team.partial && !seen.includes(team.id))
+    .map(team => team.id).sort((a, b) => draw("mistaken", a) - draw("mistaken", b)).slice(0, total - seen.length);
+  return { wanted, stories: Object.fromEntries([...seen.map(id => [id, wanted[id]]), ...mistaken.map(id => [id, null])]) };
+}
+
+/** The phase of the market everybody can see: it goes with the calendar, not with who is right. */
+const stageAt = c => {
+  const progress = c.round / marketRound(c);
+  return progress >= B.late ? "talks" : progress >= B.early ? "approach" : "rumour";
+};
+
+export function updateLeads(c) {
   const p = c.paddock;
-  if (!nextSeason(c) || c.market.ai || c.round >= marketRound(c)) return;
+  if (!p || !nextSeason(c) || c.market.ai || c.round >= marketRound(c)) return;
+  const plan = storiesOf(c, stageAt(c));
   const appeal = careerDesirability(c);
   const ahead = beatsMateOf(c);
   const outlook = continuityTable(c);
@@ -34,10 +64,17 @@ function updateLeads(c) {
   for (const team of Object.values(c.world.teams)) {
     if (team.id === c.teamId || team.partial) continue;
     const policy = p.teams[team.id];
-    const vacancy = team.drivers.some(id => (c.world.drivers[id]?.contract?.until ?? c.year) <= c.year) || team.drivers.length < 2;
+    if (plan && plan.stories[team.id] === undefined) { policy.lead = null; continue; }
+    if (plan?.stories[team.id]) {
+      const driverId = plan.stories[team.id];
+      demand.set(driverId, (demand.get(driverId) || 0) + 1);
+      policy.lead = { driverId, stage: stageAt(c), since: policy.lead?.driverId === driverId ? policy.lead.since : c.round };
+      continue;
+    }
+    const vacancy = plan || team.drivers.some(id => (c.world.drivers[id]?.contract?.until ?? c.year) <= c.year) || team.drivers.length < 2;
     if (!vacancy) { policy.lead = null; continue; }
-    const stream = substream(c.seed, "recruitment", c.year, team.id, c.round);
-    const candidates = drivers.filter(d => d.teamId !== team.id && (c.mode === "free" || d.real)
+    const stream = substream(c.seed, "recruitment", c.year, team.id, plan ? "wrong" : c.round);
+    const candidates = drivers.filter(d => d.teamId !== team.id && !(c.gestion?.intents[team.id] || []).some(entry => entry.driverId === d.id) && (c.mode === "free" || d.real)
       && (d.teamId !== c.teamId || c.market.leaving.includes(d.id))).map(d => {
       const room = Math.max(0, d.talent - d.rating);
       const fit = Math.max(0, (appeal[d.teamId] || 0) - appeal[team.id]);
@@ -52,14 +89,16 @@ function updateLeads(c) {
         - competition - stretch - inactivity
         + (ahead[d.id] && c.round ? B.results : 0) + continuity + stream.normal(0, B.noise)
         + MARKET.negotiation.leadWeight * (0.5 - (outlook[d.id]?.continuity ?? 0.5));
-      return { driverId: d.id, score };
+      return { driverId: d.id, score, fit };
     });
-    const target = candidates.sort((a, b) => b.score - a.score)[0];
+    // Even a wrong story has to sound possible: nobody says the champion's driver is off to the back of the grid.
+    const likely = plan ? candidates.filter(entry => entry.fit <= rumours.leads.step) : candidates;
+    const target = (likely.length ? likely : candidates).sort((a, b) => b.score - a.score)[0];
     if (!target) { policy.lead = null; continue; }
     const driverId = target.driverId;
     demand.set(driverId, (demand.get(driverId) || 0) + 1);
     const since = policy.lead?.driverId === driverId ? policy.lead.since : c.round;
-    const stage = progress >= B.late && since < c.round ? "talks" : progress >= B.early ? "approach" : "rumour";
+    const stage = plan ? stageAt(c) : progress >= B.late && since < c.round ? "talks" : progress >= B.early ? "approach" : "rumour";
     policy.lead = { driverId, stage, since };
   }
 }

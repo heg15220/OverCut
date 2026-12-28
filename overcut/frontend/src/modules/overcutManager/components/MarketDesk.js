@@ -4,6 +4,7 @@ import { askPaddock, PADDOCK } from "../engine/paddock";
 import { ambitionOf } from "../engine/paddockDialogue";
 import { leverage } from "../engine/marketIntelligence";
 import { MARKET } from "../engine/marketAI";
+import { answerRumour, rumourOfLead } from "../engine/gestion/rumours";
 import { ambitionText, conversation, evidenceText, stageName } from "./paddockTexts";
 import { useManager } from "./context";
 import { IconTransfer, IconHelmet } from "./icons";
@@ -54,14 +55,18 @@ export function MarketDesk({ select, negotiate }) {
         const d = c.world.drivers[s.driverId];
         const watched = p.watching[s.teamId]?.driverId === s.driverId;
         const closed = !s.stage;
+        const rumour = closed ? null : rumourOfLead(c, s.teamId);
         const verified = watched && p.history.find(e => e.teamId === s.teamId && e.driverId === s.driverId && e.stage === s.stage);
         return <article className={closed ? "is-deal" : "is-" + s.stage} key={s.teamId + "/" + s.driverId}>
           <div><b>{c.world.teams[s.teamId]?.name}</b>
             <strong>{s.stage ? stageName(s.stage) : s.renewed ? t("Renovación","Renewal") : t("Firmado","Signed")}</strong></div>
           <h3>{d?.name || s.driverId}</h3>
-          <p>{closed ? t(`Contrato hasta ${s.until}`, `Under contract through ${s.until}`) : verified ? conversation(c,verified)[2] : evidenceText(s.stage)}</p>
+          <p>{closed ? t(`Contrato hasta ${s.until}`, `Under contract through ${s.until}`) : rumour?.check ? (rumour.check === "yes" ? t("Tu contacto lo confirma.","Your contact confirms it.") : t("Tu contacto no lo ve claro.","Your contact doubts it."))
+            : verified ? conversation(c,verified)[2] : evidenceText(s.stage)}</p>
           <footer>
-            {!closed && <Btn disabled={watched || quota(c) <= 0 || p.contacts.includes("verify:" + s.teamId)}
+            {rumour && <Btn disabled={!!rumour.check || quota(c) <= 0} onClick={() => act(x => answerRumour(x, rumour.id, "rumour:check"))}>
+              {rumour.check ? t("Contrastado","Checked") : t("Contrastar · 1 contacto","Check · 1 contact")}</Btn>}
+            {!closed && !rumour && <Btn disabled={watched || quota(c) <= 0 || p.contacts.includes("verify:" + s.teamId)}
               onClick={() => act(x => askPaddock(x,s.teamId,"verify"))}>{watched ? t("En seguimiento","Tracking") : t("Contrastar · 1 contacto","Check · 1 contact")}</Btn>}
             {d && d.teamId !== c.teamId && <Btn onClick={() => select(d.id)}>{t("Ver ficha","Profile")}</Btn>}
           </footer>
