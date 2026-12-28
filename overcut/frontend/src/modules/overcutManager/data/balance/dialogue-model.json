@@ -31,11 +31,11 @@
     }
   },
   "devAdapter": {
-    "id": "trial-20261227",
-    "file": "trial-lora.gguf",
+    "id": "full-20261228",
+    "file": "full-lora.gguf",
     "bytes": 57821344,
-    "sha256": "4bd4141f79b1da77ed596e975f6e3f65db95fe624ce99c7ed33591325e84768e",
-    "blocks": "9451c40d7cf2b2544a2a55ddd26e789c49c29fcf051d9d7a54f5a20abae9547c",
+    "sha256": "4bcf1ac4b5cb0a11d6e28b0fd6edae10a9dbf03704f1bd17bab4a99668bab4af",
+    "blocks": "ec596942d0565f737fba6d269dea55e69ff4076fa904f79b8cafe81b625f2694",
     "scale": 1
   },
   "download": {

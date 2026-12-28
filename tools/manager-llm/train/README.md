@@ -48,11 +48,27 @@ The user asked for an answer within the hour, so the set was cut before any resu
 
 ### In the local game
 
-`npm start` offers this adapter in Settings: `devAdapter` of `dialogue-model.json`, served from `overcut/frontend/public/manager-llm/<hash>/` (ignored by git). A published page still offers nothing: `dialogue-release.json` stays `off` until the gates pass. Files in the private release `dialogue-20261227-trial` of `heg15220/overcut-manager-assets`.
+`npm start` offers this adapter in Settings: `devAdapter` of `dialogue-model.json`, served from `overcut/frontend/public/manager-llm/<hash>/` (ignored by git). A published page still offers nothing: `dialogue-release.json` stays `off` until the gates pass. The one offered now is the full run below, in `dialogue-20261228-full`. The trial of 2026-12-27 is in the private release `dialogue-20261227-trial` of `heg15220/overcut-manager-assets`.
+
+## Full run of 2026-12-28: driver conversations only
+
+`bash tools/manager-llm/train/run.sh full` does steps 2 to 6 unattended and goes on after a stop. 1,857 examples to train (672 messages, 1,185 replies), 105 to validate, 548 to test (189 messages, 359 replies), three epochs. Same thresholds.
+
+| Measure | Base | Trained | Go ahead | |
+| --- | --- | --- | --- | --- |
+| F1 of the acts (95 % interval) | 0.31 | 0.873 (0.811-0.914) | >= 0.85 and +10 points | yes |
+| F1, new combinations (10 messages: a hint, no more) | 0.34 | 0.933 | >= 0.80 | yes |
+| Promise the player did not make | 0/189 | 0/189 | <= 3 % | yes |
+| Reply good at the first try | 127/359 = 35 % | 350/359 = 97.5 % | >= 80 % | yes |
+
+- These are the thresholds to go on, not the gates to publish (GESTION-VIVA 8.8 and 12.3): `dialogue-release.json` stays `off`.
+- The test was worded by the same teacher as the training. No message written by a person has been measured.
+- English is weaker than Spanish (0.84 against 0.90). By act, `off_topic` (0.62) and `small_talk` (0.72) are the weak ones, mostly mixed up with each other, with irony and with goodbyes.
+- **The guard does not see sense.** Claude read 50 test replies: about 13 had something wrong, such as broken Spanish, a detail nobody gave ("the high-speed sections today"), or a fact turned round (season points told as a lead over the team mate). It is one reader's opinion on a small sample, not a measure.
 
 ### Next, to make it better
 
-1. Run the whole plan: `generate.py --plan plan.jsonl --out worded.jsonl` (534 conversations, about 3.5 h). `fast.jsonl.texts` holds what is already worded.
+1. Done on 2026-12-28: the whole plan.
 2. More examples where it fails: `small_talk`, `unclear`, `off_topic`, `pause` and `apologise`, and messages that are close to two of them.
 3. At least a thousand replies, most with two or three marks: `slot_missing` is the main error, `{promise}` and `{part}` above all.
 4. Check sense, not only marks: paint the line with its values and reject the ones that do not hold together. Read 50 by hand each time.
