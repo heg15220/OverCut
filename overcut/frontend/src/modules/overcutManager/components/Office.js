@@ -7,6 +7,8 @@
 
 import React, { useMemo, useState } from "react";
 import { objectiveStatus } from "../engine/board";
+import { dealError, findDeal } from "../engine/gestion/deals";
+import { boardRef, mandateOf, mandateWindow } from "../engine/gestion/mandate";
 import {
   CATEGORIES, acceptSponsorOffer, auditFinances, budgetByCategory, declineSponsorOffer, engineSupplyIncome, ensureFinance, freeSponsorSlots,
   seasonBudget, sponsorSector, transactions,
@@ -41,6 +43,32 @@ const TABS = [
 
 /* ---------------------------------------------------------------- board */
 
+/** The mandate of the year (RF-FIN-04): what was signed, and the way to the meeting while it is open. */
+const Mandate = ({ career }) => {
+  const { openTalk } = useManager();
+  if (!openTalk || !career.gestion || career.customSeason) return null;
+  const mandate = mandateOf(career);
+  const window = mandateWindow(career);
+  const ask = { type: "board_mandate", actor: boardRef(career) };
+  const open = Boolean(findDeal(career, ask.type, ask.actor)) || !dealError(career, ask);
+  if (!mandate && !open) return null;
+  return (
+    <Panel icon={IconBriefcase} title={t("Mandato de la temporada", "Season mandate")} meta={open && window ? t(`Reunión abierta: ${window.left} ${window.left === 1 ? "carrera" : "carreras"}`, `Meeting open: ${window.left} ${window.left === 1 ? "race" : "races"}`) : undefined}>
+      <div className="mn-mandate">
+        {mandate ? (
+          <Facts label={t("Mandato", "Mandate")} items={[
+            [t("Meta en constructores", "Constructors' target"), ordinal(mandate.position)],
+            [t("Dinero extra", "Extra money"), money(mandate.amount)],
+            mandate.reserve ? [t("Reserva de caja", "Cash reserve"), t(`${Math.round(mandate.reserve * 100)} % de los ingresos`, `${Math.round(mandate.reserve * 100)}% of income`)] : null,
+            mandate.review ? [t("Revisión", "Review"), `R${mandate.review}`] : null,
+          ]} />
+        ) : <p>{t("Pacta un puesto en constructores y el dinero para conseguirlo. Si aceptas más ambición, hay más dinero. Al acabar el año se juzga lo firmado.", "Agree on a place in the constructors' standings and the money to get there. More ambition brings more money. What was signed is judged at the end of the year.")}</p>}
+        {open && <button type="button" className="mn-btn mn-btn--primary" onClick={() => openTalk(ask)}>{career.owner ? t("Reunirse con los inversores", "Meet the investors") : t("Reunirse con la directiva", "Meet the board")}</button>}
+      </div>
+    </Panel>
+  );
+};
+
 const BoardTab = ({ career }) => {
   const status = objectiveStatus(career);
   const team = career.world.teams[career.teamId];
@@ -70,6 +98,7 @@ const BoardTab = ({ career }) => {
       </div>
 
       <div className="mn-ds__main">
+        <Mandate career={career} />
         <Panel icon={IconStar} flush title={t("Objetivos de la temporada", "Season objectives")} meta={t(`Lo que espera ${who} en ${career.year}`, `What ${who} expect in ${career.year}`)}>
           <DataTable
             caption={t("Objetivos", "Objectives")}

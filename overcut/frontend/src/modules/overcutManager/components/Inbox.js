@@ -22,7 +22,7 @@ import { AREA, FINANCE_INBOX, eventOutcome, eventText, historyLabel, inboxBody, 
 import "./styles/inbox.css";
 
 const ALERTS = new Set(["board-warning", "investors-warning", "sacked", "investors-out", "bankrupt", "part-damage", "unit-penalty", "cost-cap-breach", "cost-cap-fine", "rd-failed", "design-failed"]);
-const FINANCE = new Set(["sponsor-offers", "sponsor-deal", "sponsor-bonus", "board-midseason", "prize-instalment", "race-income", "cost-cap-breach", "objectives"]);
+const FINANCE = new Set(["sponsor-offers", "sponsor-deal", "sponsor-bonus", "board-midseason", "mandate-review", "mandate-result", "prize-instalment", "race-income", "cost-cap-breach", "objectives"]);
 const CAR = new Set(["rd-done", "design-done", "parts-built", "upgrade-done", "upgrade-start", "hq-upgrade"]);
 
 /** Which shelf a message sits on: a decision, history, a warning, or the rest of the team's mail. */
@@ -54,7 +54,7 @@ const sender = item => {
   if (item.kind === "race-report") return t("Informe de carrera", "Race report");
   if (item.kind === "track") return t("Muro de boxes", "Pit wall");
   if (item.kind === "lineup" || ["expiring","market-open","talks-closed","rival-bid","clause-exit","clause-option"].includes(item.kind)) return t("Dirección deportiva", "Sporting director");
-  if (["objectives","board-warning","board-midseason","welcome"].includes(item.kind)) return t("Directiva", "Board");
+  if (["objectives","board-warning","board-midseason","mandate-review","mandate-result","welcome"].includes(item.kind)) return t("Directiva", "Board");
   if (FINANCE.has(item.kind) || item.kind === "operations") return t("Operaciones", "Operations");
   if (CAR.has(item.kind) || ["part-damage","unit-penalty","design-failed","rd-failed"].includes(item.kind)) return t("Ingeniería", "Engineering");
   return t("Equipo", "Team");

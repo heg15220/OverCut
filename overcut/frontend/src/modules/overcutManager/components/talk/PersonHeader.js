@@ -3,6 +3,7 @@
 import React from "react";
 import { canRender3D } from "../../three/support";
 import { refId, refKind } from "../../engine/gestion/dialogue/contract";
+import { staffPerson } from "../../engine/gestion/staffMarket";
 import { relationReasons, relationWord } from "../../engine/gestion/relations";
 import { inkOn } from "../../engine/identity";
 import { readableOn, TeamBadge } from "../atoms";
@@ -47,9 +48,12 @@ export const jobOf = (career, ref) => {
   }
   if (kind === "agent") return t(`Representante de ${nameOf(career)(`driver:${refId(ref)}`, career.world.drivers[refId(ref)]?.name)}`, `Agent of ${nameOf(career)(`driver:${refId(ref)}`, career.world.drivers[refId(ref)]?.name)}`);
   if (kind === "staff") {
-    const post = Object.entries(career.staff || {}).find(([, person]) => person?.id === refId(ref))?.[0];
-    return POST[post]?.() || JOB.staff();
+    const person = staffPerson(career, refId(ref));
+    const from = person?.from && career.world.teams[person.from]?.name;
+    return [POST[person?.post]?.() || JOB.staff(), from].filter(Boolean).join(" · ");
   }
+  // Two voices in one meeting: results and money.
+  if (/^(board|investor):[12]$/.test(ref)) return ref.endsWith("1") ? t("Área deportiva", "Sporting side") : t("Área financiera", "Financial side");
   if (kind === "team") return `${JOB.team()} · ${career.world.teams[refId(ref)]?.name || ""}`;
   return JOB[kind]?.() || "";
 };

@@ -10,7 +10,7 @@ import { refId, refKind } from "../../engine/gestion/dialogue/contract";
 import { renderLine, slotText, textOf } from "../../engine/gestion/dialogue/templates";
 import { activeObligations } from "../../engine/gestion/obligations";
 import { locale } from "../locale";
-import { raceNames } from "../texts";
+import { raceNames, t } from "../texts";
 
 const REAL = ["driver", "staff"];
 
@@ -24,6 +24,8 @@ export const isReal = (career, ref) => {
 
 /** The name shown for a reference. With real names off, a real person gets one invented name, the same all career. */
 export const nameOf = (career) => (ref, name) => {
+  if (ref === "board") return t("La directiva", "The board");
+  if (ref === "investors") return t("Los inversores", "The investors");
   if (career.gestion?.prefs?.realNames !== false || !REAL.includes(refKind(ref)) || !isReal(career, ref)) return name;
   return inventPerson(substream(career.seed, "alias", ref)).name;
 };

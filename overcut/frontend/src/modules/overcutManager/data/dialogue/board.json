@@ -1,0 +1,149 @@
+{
+  "family": "board",
+  "lines": {
+    "open.target": [
+      {"es": "Pasa. Queremos saber hasta dónde puede llegar el equipo este año.", "en": "Come in. We want to know how far the team can go this year."},
+      {"es": "Gracias por venir. Antes de hablar de dinero, hablemos de resultados.", "en": "Thanks for coming. Before we talk money, let us talk results."},
+      {"es": "Hemos repasado los números. Ahora queremos un compromiso.", "en": "We have gone over the numbers. Now we want a commitment."},
+      {"es": "La temporada es larga y conviene fijar una meta.", "en": "The season is long and it is best to set a target."},
+      {"es": "Siéntate. Vamos a poner por escrito lo que esperamos.", "en": "Sit down. Let us put in writing what we expect."},
+      {"es": "Tenemos una idea clara de dónde debería acabar este equipo.", "en": "We have a clear idea of where this team should finish."}
+    ],
+    "counter.target": [
+      {"es": "Esa meta se nos queda corta.", "en": "That target falls short for us."},
+      {"es": "Este equipo puede aspirar a más.", "en": "This team can aim higher."},
+      {"es": "Necesitamos algo que ilusione a la gente.", "en": "We need something that excites people."},
+      {"es": "Con ese coche se puede pedir más.", "en": "With that car one can ask for more."},
+      {"es": "No hemos venido a conformarnos.", "en": "We are not here to settle."},
+      {"es": "Sube el listón y hablaremos de lo demás.", "en": "Raise the bar and we will discuss the rest."}
+    ],
+    "counter.money": [
+      {"es": "La caja no es infinita.", "en": "The bank account is not endless."},
+      {"es": "Todo lo que pidas tendrá que verse en la pista.", "en": "Everything you ask for will have to show on the track."},
+      {"es": "Hay que mirar cada gasto.", "en": "Every expense has to be looked at."},
+      {"es": "Puedo soltar algo, pero no tanto.", "en": "I can release something, but not that much."},
+      {"es": "Mi trabajo es que lleguemos a final de año.", "en": "My job is that we make it to the end of the year."},
+      {"es": "Con más ambición sería más fácil abrir la caja.", "en": "With more ambition it would be easier to open the safe."}
+    ],
+    "counter.satisfied": [
+      {"es": "Vamos bien. Falta ajustar algún detalle.", "en": "We are on track. A detail or so is left to adjust."},
+      {"es": "Nos gusta el planteamiento, con algún cambio.", "en": "We like the approach, with some changes."},
+      {"es": "Casi lo tenemos.", "en": "We nearly have it."},
+      {"es": "Queda poco para entendernos.", "en": "We are close to understanding each other."},
+      {"es": "Un pequeño esfuerzo más.", "en": "A small extra effort."},
+      {"es": "Déjanos afinar esto.", "en": "Let us fine-tune this."}
+    ],
+    "refuse.window": [
+      {"es": "Ahora no es momento de cambiar el mandato.", "en": "This is not the time to change the mandate."},
+      {"es": "Lo que está firmado, firmado está.", "en": "What has been put on paper stays on paper."},
+      {"es": "Volveremos a hablarlo a mitad de año.", "en": "We will discuss it again halfway through the year."},
+      {"es": "Esto se decide en su reunión, no hoy.", "en": "This is decided at its own meeting, not today."},
+      {"es": "No podemos cerrar nada en este momento.", "en": "We cannot close anything at this moment."},
+      {"es": "Las condiciones han cambiado. Lo dejamos en el aire.", "en": "Conditions have changed. We leave it open."}
+    ],
+    "refuse.money": [
+      {"es": "No podemos comprometer un dinero que no existe.", "en": "We cannot commit money that does not exist."},
+      {"es": "La caja no lo soporta.", "en": "The bank balance cannot take it."},
+      {"es": "Primero hay que sanear las cuentas.", "en": "First the accounts have to be put in order."},
+      {"es": "Mira el saldo y me lo cuentas.", "en": "Look at the balance and then tell me."},
+      {"es": "No voy a firmar una reserva que no tenemos.", "en": "I will not sign for a reserve we do not have."},
+      {"es": "Esos números no cuadran.", "en": "Those numbers do not add up."}
+    ],
+    "accept.satisfied": [
+      {"es": "De acuerdo. Ese es el compromiso de la temporada.", "en": "Agreed. That is the commitment for the season."},
+      {"es": "Hecho. Ahora toca cumplirlo.", "en": "Done. Now it has to be delivered."},
+      {"es": "Nos parece bien. Tienes nuestro respaldo.", "en": "We are happy with it. You have our backing."},
+      {"es": "Queda firmado. Te lo recordaremos a final de año.", "en": "It is signed. We will remind you at the end of the year."}
+    ],
+    "thank.reserve": [
+      {"es": "Yo vigilaré las cuentas.", "en": "I will keep an eye on the accounts."},
+      {"es": "Gasta con cabeza y nos llevaremos bien.", "en": "Spend wisely and we will get along."},
+      {"es": "Se agradece que pienses en la caja.", "en": "It is good that you think about the bank balance."},
+      {"es": "Quiero ver cada factura.", "en": "I want to see every invoice."}
+    ],
+    "inform.satisfied": [
+      {"es": "Por mi parte, la meta me vale.", "en": "For my part, the target works for me."},
+      {"es": "Lo deportivo lo veo bien.", "en": "I am fine with the sporting side."},
+      {"es": "Con ese objetivo no tengo problema.", "en": "I have no problem with that objective."},
+      {"es": "La ambición me gusta.", "en": "I like the ambition."}
+    ],
+    "inform.reserve": [
+      {"es": "Con las cuentas así puedo vivir.", "en": "I can live with the accounts like that."},
+      {"es": "Del dinero no tengo queja.", "en": "I have no complaint about the money."},
+      {"es": "Lo económico lo veo razonable.", "en": "The financial side looks reasonable to me."},
+      {"es": "Mientras la caja aguante, no diré nada.", "en": "As long as the bank balance holds, I will say nothing."}
+    ],
+    "inform.money": [
+      {"es": "Hay algo de margen, si la meta lo merece.", "en": "There is some room, if the target deserves it."},
+      {"es": "Lo hemos calculado con cuidado.", "en": "We have worked it out carefully."},
+      {"es": "No es un cheque en blanco.", "en": "It is not a blank cheque."},
+      {"es": "Esto es lo que podemos añadir.", "en": "This is what we can add."}
+    ],
+    "inform.target": [
+      {"es": "Te lo digo con claridad.", "en": "I will be clear."},
+      {"es": "No es un capricho.", "en": "It is not a whim."},
+      {"es": "Lo hemos discutido bastante.", "en": "We have discussed it at length."},
+      {"es": "Miramos el coche, los rivales y la historia del equipo.", "en": "We look at the car, the rivals and the history of the team."}
+    ],
+    "inform.patience": [
+      {"es": "La paciencia se gana en la pista.", "en": "Patience is earned on the track."},
+      {"es": "Nadie aquí toma decisiones en caliente.", "en": "Nobody here makes rash decisions."},
+      {"es": "Te daremos tiempo mientras se vea progreso.", "en": "We will give you time as long as there is progress."},
+      {"es": "Al final, cuenta la clasificación.", "en": "In the end, the standings count."}
+    ],
+    "inform.car": [
+      {"es": "Lo que pedimos sale de una comparación.", "en": "What we ask for comes from a comparison."},
+      {"es": "Hemos visto los datos de ritmo.", "en": "We have seen the pace figures."},
+      {"es": "No pedimos imposibles.", "en": "We are not asking for the impossible."},
+      {"es": "Nos basamos en el coche que tienes.", "en": "We base it on the car you have."}
+    ],
+    "warn.insult": [
+      {"es": "¿Eso es todo lo que esperas del equipo?", "en": "Is that all you expect of the team?"},
+      {"es": "No hemos reunido a la gente para oír eso.", "en": "We did not bring people together to hear that."},
+      {"es": "Piénsalo mejor antes de volver a hablar.", "en": "Think harder before you speak again."},
+      {"es": "Con esa propuesta nos pones en un aprieto.", "en": "With that proposal you put us in a tight spot."}
+    ],
+    "leave.insult": [
+      {"es": "La reunión ha terminado.", "en": "The meeting is over."},
+      {"es": "No seguiremos discutiendo una propuesta así.", "en": "We will not go on discussing a proposal like that."},
+      {"es": "Se queda todo como estaba. Buenas tardes.", "en": "Everything stays as it was. Good afternoon."},
+      {"es": "Esperábamos más de ti.", "en": "We expected more from you."}
+    ],
+    "leave.patience": [
+      {"es": "No hay acuerdo. Seguimos con los objetivos de siempre.", "en": "There is no agreement. We carry on with the usual objectives."},
+      {"es": "Hemos dedicado bastante tiempo a esto.", "en": "We have given this enough time."},
+      {"es": "Lo dejamos aquí. Los objetivos no cambian.", "en": "Let us stop here. The objectives do not change."},
+      {"es": "Otra reunión nos espera. Todo sigue igual.", "en": "Another meeting is waiting for us. Everything stays the same."}
+    ],
+    "wait.patience": [
+      {"es": "Consúltalo. Nosotros no nos movemos de aquí.", "en": "Think about it. We are not going anywhere."},
+      {"es": "Bien, pero la reunión no va a durar siempre.", "en": "Fine, but the meeting will not last for ever."},
+      {"es": "Tómate un momento y vuelve con algo mejor.", "en": "Take a moment and come back with something better."},
+      {"es": "Como prefieras. La propuesta sigue sobre la mesa.", "en": "As you wish. The proposal is still on the table."}
+    ],
+    "moved.amount": [
+      {"es": "Podemos poner {amount}.", "en": "We can put in {amount}."},
+      {"es": "El dinero extra sería de {amount}.", "en": "The extra money would be {amount}."},
+      {"es": "Por ahora autorizo {amount}.", "en": "For now I authorise {amount}."},
+      {"es": "La partida se queda en {amount}.", "en": "The allocation stays at {amount}."}
+    ],
+    "fact.car_rank": [
+      {"es": "Por ritmo, el coche es el {position} de la parrilla.", "en": "On pace, the car is the {position} on the grid."},
+      {"es": "Los datos ponen al coche {position}.", "en": "The data puts the car {position}."},
+      {"es": "Tenemos el {position} coche.", "en": "We have the {position} car."},
+      {"es": "Hoy el coche está {position} en ritmo.", "en": "Today the car is {position} on pace."}
+    ],
+    "fact.deadline_near": [
+      {"es": "Quedan {races_left} hasta final de temporada.", "en": "There are {races_left} until the end of the season."},
+      {"es": "Tienes {races_left} por delante.", "en": "You have {races_left} ahead of you."},
+      {"es": "Todavía faltan {races_left}.", "en": "There are still {races_left} to go."},
+      {"es": "Hay {races_left} para demostrarlo.", "en": "There are {races_left} to prove it."}
+    ],
+    "fact.mandate_target": [
+      {"es": "Queremos acabar {position}.", "en": "We want to finish {position}."},
+      {"es": "Esperamos que el equipo termine {position}.", "en": "We expect the team to finish {position}."},
+      {"es": "La meta es {position} en constructores.", "en": "The target is {position} among the constructors."},
+      {"es": "El puesto que buscamos es {position}.", "en": "The place we are after is {position}."}
+    ]
+  }
+}

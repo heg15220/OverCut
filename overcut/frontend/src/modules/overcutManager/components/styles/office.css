@@ -365,3 +365,20 @@
     padding-right: var(--mn-s-4);
   }
 }
+
+/* The mandate of the year (Office.js). */
+.mn-mandate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mn-s-4);
+}
+
+.mn-mandate > p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.mn-mandate .mn-ds-facts {
+  width: 100%;
+}

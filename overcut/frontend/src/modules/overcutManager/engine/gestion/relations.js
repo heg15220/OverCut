@@ -159,7 +159,7 @@ export const personOf = (career, ref) => {
   switch (refKind(ref)) {
     case "driver": return { ref, name: career.world.drivers[id]?.name || "" };
     case "team": return { ref, name: career.world.teams[id]?.name || "" };
-    case "staff": return { ref, name: [...Object.values(career.staff || {}), career.gestion?.staff.second].find((person) => person?.id === id)?.name || "" };
+    case "staff": return { ref, name: [...Object.values(career.staff || {}), career.gestion?.staff.second, ...(career.gestion?.staff.moves || []).map((entry) => entry.person)].find((person) => person?.id === id)?.name || (hasFact("staff.name") && readFact(career, "staff.name", { id })) || "" };
     case "sponsor": case "supplier": return { ref, name: id };
     default: return { ref, name: castPerson(career, ref).name };
   }

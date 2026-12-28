@@ -58,11 +58,20 @@ export const marketStatusOf = (career, driver) => {
   return driver.status === "junior" ? "junior" : "free";
 };
 
-/** What it costs to take a contracted driver from their team for next season. */
-export const buyoutFee = (career, driver) => {
+/** What his contract says it costs to take a contracted driver from their team for next season. */
+export const listFee = (career, driver) => {
   if (!driver.contract || driver.contract.teamId === career.teamId) return 0;
   const yearsLeft = Math.max(0, driver.contract.until - career.year);
   return roundMoney(driver.contract.salary * yearsLeft * MARKET.offer.buyoutShare);
+};
+/** A price agreed with his team (gestion/parties/rival.js) counts while it stands; without one, the contract's. */
+export const buyoutDeal = (career, driver) => {
+  const deal = career.market.buyouts?.[driver.id];
+  return deal && deal.teamId === driver.contract?.teamId && deal.until >= (career.gestion?.clock.tick ?? 0) ? deal : null;
+};
+export const buyoutFee = (career, driver) => {
+  const list = listFee(career, driver);
+  return list ? Math.min(list, buyoutDeal(career, driver)?.fee ?? list) : 0;
 };
 
 /** The desirability of the player's team, 0..1 (marketAI.js; SRS 6.5, RF-STF-04). */

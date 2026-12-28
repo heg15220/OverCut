@@ -89,3 +89,14 @@
     padding-right: var(--mn-s-4);
   }
 }
+
+/* Somebody who has signed and is still serving notice (Staff.js). */
+.mn-mk-coming {
+  margin-top: var(--mn-s-4);
+  padding-top: var(--mn-s-4);
+  border-top: 1px solid var(--mn-line);
+}
+
+.mn-mk-coming p {
+  margin: 0;
+}

@@ -7,7 +7,9 @@
 
 import React, { useMemo, useRef, useState } from "react";
 import { ATTRIBUTE_KEYS } from "../../overcutTrayectoria/engine/attributes";
-import { buyoutFee, marketStatusOf, seatsFor } from "../engine/market";
+import { buyoutDeal, buyoutFee, marketStatusOf, seatsFor } from "../engine/market";
+import { dealError, findDeal } from "../engine/gestion/deals";
+import { businessOf } from "../engine/gestion/parties/rival";
 import { isProtected } from "../engine/marketAI";
 import { useManager } from "./context";
 import { Badge, Bar, DataTable, EmptyState, Flag, IconButton, Meter, PageHeader, Panel, Rating, Segmented, Tabs, TeamStripe } from "./atoms";
@@ -230,6 +232,21 @@ export default function Market() {
   );
 }
 
+/** Talking to his team about the price first (RF-STF-04): it saves money, and binds nobody until he signs. */
+function TransferButton({ career, driver }) {
+  const { openTalk } = useManager();
+  const actor = `team:${driver.contract?.teamId}`;
+  const subject = { kind: "driver", id: driver.id };
+  if (!openTalk || !career.gestion || buyoutDeal(career, driver) || !businessOf(career, actor, subject)) return null;
+  const open = findDeal(career, "rival_deal", actor);
+  const blocked = open ? open.subject?.id !== driver.id : Boolean(dealError(career, { type: "rival_deal", actor }));
+  return (
+    <button type="button" className="mn-btn mn-btn--ghost" disabled={blocked} title={blocked ? t("Acabas de hablar con ese equipo. Dale unas carreras.", "You have just talked to that team. Give it a few races.") : undefined} onClick={() => openTalk({ type: "rival_deal", actor, subject })}>
+      {t("Negociar el traspaso", "Negotiate the transfer")}
+    </button>
+  );
+}
+
 function DriverCard({ career, driver, best, onTalk, onStar }) {
   if (!driver) {
     return (
@@ -274,7 +291,7 @@ function DriverCard({ career, driver, best, onTalk, onStar }) {
             [t("Contrato", "Contract"), driver.contract && status !== "free" ? t(`hasta ${driver.contract.until}`, `until ${driver.contract.until}`) : t("ninguno", "none")],
             status === "free" && driver.lastActive ? [t("Última temporada en pista","Last season on the grid"), driver.lastActive] : null,
             driver.contract?.salary ? [t("Salario actual", "Current salary"), <span className="mn-ds-mono">{money(driver.contract.salary)}</span>] : null,
-            fee > 0 && !top ? [t("Cláusula de salida", "Release fee"), <span className="mn-ds-mono">{money(fee)}</span>] : null,
+            fee > 0 && !top ? [buyoutDeal(career, driver) ? t("Traspaso pactado", "Agreed transfer") : t("Cláusula de salida", "Release fee"), <span className="mn-ds-mono">{money(fee)}</span>] : null,
             top ? [t("Protegido", "Protected"), status === "contracted" ? t("Su equipo no vende el contrato", "His team will not sell the contract") : t("Exige ser piloto n.º 1 y un proyecto competitivo","Requires number one status and a competitive project")] : null,
             dealTeam ? [t("Precontrato", "Pre-contract"), t(`${dealTeam.name}, hasta ${deal.until}`, `${dealTeam.name}, until ${deal.until}`)] : null,
             [t("Techo", "Ceiling"), driver.scouted ? Math.round(driver.talent) : t("sin ojear", "not scouted")],
@@ -286,6 +303,7 @@ function DriverCard({ career, driver, best, onTalk, onStar }) {
           <button type="button" className="mn-btn mn-btn--primary" onClick={() => onTalk(driver.id)} disabled={talks?.walked || status === "precontract"}>
             {talks?.agreed ? t("Revisar preacuerdo","Review terms") : t("Negociar", "Negotiate")}
           </button>
+          <TransferButton career={career} driver={driver} />
           <button type="button" className="mn-btn mn-btn--ghost" onClick={() => onStar(driver.id)} aria-pressed={on}>
             <IconStar filled={on} size={16} />
             {on ? t("En seguimiento", "Shortlisted") : t("Seguir", "Shortlist")}

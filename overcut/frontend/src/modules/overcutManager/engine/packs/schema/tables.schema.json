@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "tables",
+  "title": "Tables with engineers, rival teams and the board (GESTION-VIVA 7.1-7.3; RF-STF-04, RF-FIN-04, RNF-07)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "staff", "rival", "board"],
+  "definitions": {
+    "p": { "type": "number", "minimum": 0, "maximum": 1 },
+    "times": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 5 } },
+    "whole": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 80 } },
+    "n": { "type": "integer", "minimum": 0, "maximum": 20 },
+    "worth": { "type": "number", "minimum": -0.08, "maximum": 0.08 },
+    "confidence": { "type": "number", "minimum": -12, "maximum": 8 },
+    "verdict": { "type": "object", "additionalProperties": false, "required": ["kept", "missed"], "properties": { "kept": { "$ref": "#/definitions/confidence" }, "missed": { "$ref": "#/definitions/confidence" }, "worst": { "$ref": "#/definitions/confidence" } } }
+  },
+  "properties": {
+    "$comment": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "staff": {
+      "type": "object", "additionalProperties": false,
+      "required": ["notice", "weeksPerTick", "salary", "years", "weights", "worth", "employed", "alt", "need", "counterBid", "suitors", "severance", "deputy", "refreshShare", "renewWithin", "expiringShare"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "notice": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["to", "weeks"], "properties": { "to": { "type": "integer" }, "weeks": { "$ref": "#/definitions/whole" } } } },
+        "weeksPerTick": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "salary": { "$ref": "#/definitions/times" }, "years": { "$ref": "#/definitions/whole" },
+        "weights": { "type": "object", "additionalProperties": false, "required": ["salary", "years", "notice"], "properties": { "salary": { "$ref": "#/definitions/p" }, "years": { "$ref": "#/definitions/p" }, "notice": { "$ref": "#/definitions/p" } } },
+        "worth": { "type": "object", "additionalProperties": false, "required": ["autonomy", "resources"], "properties": { "autonomy": { "$ref": "#/definitions/worth" }, "resources": { "$ref": "#/definitions/worth" } } },
+        "employed": { "$ref": "#/definitions/p" },
+        "alt": { "type": "object", "additionalProperties": false, "required": ["free", "own", "spread"], "properties": { "free": { "$ref": "#/definitions/p" }, "own": { "$ref": "#/definitions/p" }, "spread": { "$ref": "#/definitions/p" } } },
+        "need": { "type": "object", "additionalProperties": false, "required": ["free", "employed"], "properties": { "free": { "$ref": "#/definitions/p" }, "employed": { "$ref": "#/definitions/p" } } },
+        "counterBid": { "$ref": "#/definitions/p" }, "suitors": { "$ref": "#/definitions/n" }, "severance": { "$ref": "#/definitions/p" },
+        "deputy": { "type": "object", "additionalProperties": false, "required": ["rating", "floor", "salary", "age"], "properties": { "rating": { "type": "number", "minimum": -30, "maximum": 0 }, "floor": { "type": "number", "minimum": 0, "maximum": 99 }, "salary": { "$ref": "#/definitions/p" }, "age": { "$ref": "#/definitions/whole" } } },
+        "refreshShare": { "$ref": "#/definitions/p" }, "renewWithin": { "$ref": "#/definitions/n" }, "expiringShare": { "$ref": "#/definitions/p" }
+      }
+    },
+    "rival": {
+      "type": "object", "additionalProperties": false, "required": ["driver", "staff", "validTicks", "need"],
+      "properties": { "$comment": { "type": "string" }, "driver": { "$ref": "#/definitions/times" }, "staff": { "$ref": "#/definitions/times" }, "validTicks": { "$ref": "#/definitions/n" }, "need": { "$ref": "#/definitions/p" } }
+    },
+    "board": {
+      "type": "object", "additionalProperties": false, "required": ["money", "mid", "harder", "easier", "ask", "weights", "worth", "rounds", "midShare", "reserveShare", "review", "result"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "money": { "type": "number", "minimum": 0, "maximum": 0.2 }, "mid": { "$ref": "#/definitions/p" }, "harder": { "$ref": "#/definitions/n" }, "easier": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "ask": { "type": "object", "additionalProperties": false, "required": ["places", "money"], "properties": { "places": { "$ref": "#/definitions/n" }, "money": { "$ref": "#/definitions/p" } } },
+        "weights": { "type": "object", "additionalProperties": false, "required": ["position", "amount"], "properties": { "position": { "$ref": "#/definitions/p" }, "amount": { "$ref": "#/definitions/p" } } },
+        "worth": { "type": "object", "additionalProperties": false, "required": ["reserve", "review"], "properties": { "reserve": { "$ref": "#/definitions/worth" }, "review": { "$ref": "#/definitions/worth" } } },
+        "rounds": { "type": "object", "additionalProperties": false, "required": ["start", "mid"], "properties": { "start": { "$ref": "#/definitions/n" }, "mid": { "$ref": "#/definitions/n" } } },
+        "midShare": { "$ref": "#/definitions/p" }, "reserveShare": { "$ref": "#/definitions/p" },
+        "review": { "$ref": "#/definitions/verdict" }, "result": { "$ref": "#/definitions/verdict" }
+      }
+    }
+  }
+}

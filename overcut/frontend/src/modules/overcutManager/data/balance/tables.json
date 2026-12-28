@@ -1,0 +1,45 @@
+{
+  "$comment": "RNF-07, GESTION-VIVA 7.1, 7.2 y 7.3: las mesas con técnicos (staff_deal), jefes rivales (rival_deal) y la junta (board_mandate). Valores del juego, no datos históricos (NV).",
+  "schemaVersion": 1,
+  "staff": {
+    "$comment": "notice: semanas de preaviso por época; weeksPerTick: semanas de un paso del reloj. salary: límites de la mesa sobre el sueldo de mercado. employed: parte de los candidatos con equipo. counterBid: lo que sube su alternativa cuando su equipo contraoferta, una vez. deputy: el adjunto que cubre el hueco. renewWithin: años que le pueden quedar para renovar.",
+    "notice": [{ "to": 1989, "weeks": [0, 6] }, { "to": 2009, "weeks": [2, 10] }, { "to": 2100, "weeks": [6, 20] }],
+    "weeksPerTick": 2,
+    "salary": [0.7, 1.6],
+    "years": [1, 3],
+    "weights": { "salary": 0.55, "years": 0.15, "notice": 0.3 },
+    "worth": { "autonomy": 0.06, "resources": 0.04 },
+    "employed": 0.6,
+    "alt": { "free": 0.3, "own": 0.5, "spread": 0.5 },
+    "need": { "free": 0.7, "employed": 0 },
+    "counterBid": 0.25,
+    "suitors": 2,
+    "severance": 0.5,
+    "deputy": { "rating": -8, "floor": 35, "salary": 0.5, "age": [31, 50] },
+    "refreshShare": 0.5,
+    "renewWithin": 1,
+    "expiringShare": 0.5
+  },
+  "rival": {
+    "$comment": "driver: límites del precio sobre la cláusula de salida; staff: sobre el sueldo anual del técnico, por soltarlo ya. validTicks: pasos que vale un precio pactado. need: cuánto pesa el dinero en un equipo sin prestigio.",
+    "driver": [0.4, 1],
+    "staff": [0.15, 0.9],
+    "validTicks": 6,
+    "need": 0.8
+  },
+  "board": {
+    "$comment": "Mandato: meta en constructores y dinero extra. money: parte máxima de los ingresos del año; mid: factor a mitad de año. harder/easier: puestos que se pueden mover. rounds: carreras que dura cada ventana. missed: confianza por puesto perdido.",
+    "money": 0.06,
+    "mid": 0.5,
+    "harder": 3,
+    "easier": 2,
+    "ask": { "places": 1, "money": 0.25 },
+    "weights": { "position": 0.6, "amount": 0.4 },
+    "worth": { "reserve": 0.06, "review": 0.05 },
+    "rounds": { "start": 2, "mid": 2 },
+    "midShare": 0.5,
+    "reserveShare": 0.1,
+    "review": { "kept": 2, "missed": -4 },
+    "result": { "kept": 4, "missed": -3, "worst": -12 }
+  }
+}

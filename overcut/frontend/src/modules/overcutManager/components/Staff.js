@@ -7,6 +7,10 @@
 import { IconHeadset, IconTransfer, IconBriefcase } from "./icons";
 import React, { useMemo, useState } from "react";
 import { STAFF_ROLES, hireStaff, staffCandidates } from "../engine/market";
+import { dealError, findDeal } from "../engine/gestion/deals";
+import { canRenew, candidatesFor, pendingFor, severanceFor, staffPerson, ticksToWeeks } from "../engine/gestion/staffMarket";
+import { businessOf } from "../engine/gestion/parties/rival";
+import { problemText } from "./talk/texts";
 import { ContractButton, contractAmount } from "./Contract";
 import { roundMoney } from "../engine/economy";
 import { useManager } from "./context";
@@ -18,13 +22,20 @@ import "./styles/market.css";
 const perYear = (value) => `${money(value || 0)}/${t("año", "yr")}`;
 
 export default function Staff() {
-  const { career, act, version } = useManager();
+  const { career, act, version, openTalk } = useManager();
+  // RF-STF-04: with the management layer a contract is talked over; without it, the old form signs at once.
+  const talks = Boolean(openTalk && career.gestion && !career.customSeason);
   const [role, setRole] = useState("technical");
   const [message, setMessage] = useState(null);
   // Candidates change after every hire; `version` re-reads them.
-  const candidates = useMemo(() => staffCandidates(career, role), [career, role, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const candidates = useMemo(() => (talks ? candidatesFor(career, role) : staffCandidates(career, role)), [career, role, version, talks]); // eslint-disable-line react-hooks/exhaustive-deps
   const current = career.staff[role];
-  const severance = current ? roundMoney(current.salary * 0.5) : 0;
+  const severance = talks ? severanceFor(career, role) : current ? roundMoney(current.salary * 0.5) : 0;
+  const coming = talks ? pendingFor(career, role) : null;
+  const weeks = coming ? ticksToWeeks(career, coming) : 0;
+  const release = coming?.from ? { kind: "staff", id: coming.person.id } : null;
+  const canTalk = (type, actor) => !dealError(career, { type, actor }) || Boolean(findDeal(career, type, actor));
+  const renewable = talks && current && canRenew(career, staffPerson(career, current.id));
   const payroll = STAFF_ROLES.reduce((sum, key) => sum + (career.staff[key]?.salary || 0), 0);
   const team = STAFF_ROLES.map((key) => ({ role: key, ...(career.staff[key] || {}) }));
 
@@ -70,7 +81,7 @@ export default function Staff() {
             />
           </Panel>
 
-          <Panel icon={IconTransfer} flush title={t("Candidatos", "Candidates")} meta={t("Los mejores prefieren los equipos grandes", "The best prefer the big teams")}>
+          <Panel icon={IconTransfer} flush title={t("Candidatos", "Candidates")} meta={coming ? t(`${coming.person.name} ya tiene este puesto`, `${coming.person.name} already has this post`) : t("Los mejores prefieren los equipos grandes", "The best prefer the big teams")}>
             <div className="mn-ds__filters">
               <Tabs label={t("Puesto", "Role")} value={role} onChange={setRole} options={STAFF_ROLES.map((key) => ({ value: key, label: STAFF[key]() }))} />
             </div>
@@ -87,6 +98,7 @@ export default function Staff() {
                       <Flag code={row.nat} width={16} />
                       <span>
                         <strong>{row.name}</strong>
+                        {talks && <small>{row.from ? `${career.world.teams[row.from]?.name} · ${row.weeks ? t(`preaviso de ${row.weeks} semanas`, `${row.weeks} weeks' notice`) : t("sin preaviso", "no notice")}` : t("Libre", "Free agent")}</small>}
                       </span>
                     </span>
                   ),
@@ -99,7 +111,11 @@ export default function Staff() {
                   label: "",
                   align: "right",
                   width: 122,
-                  render: (row) => (
+                  render: (row) => talks ? (
+                    <button type="button" className="mn-btn mn-btn--sm" disabled={Boolean(coming) || !canTalk("staff_deal", `staff:${row.id}`)}
+                      title={!coming && !canTalk("staff_deal", `staff:${row.id}`) ? problemText(dealError(career, { type: "staff_deal", actor: `staff:${row.id}` })) : undefined}
+                      aria-label={t(`Negociar con ${row.name}`, `Negotiate with ${row.name}`)} onClick={() => openTalk({ type: "staff_deal", actor: `staff:${row.id}` })}>{t("Negociar", "Negotiate")}</button>
+                  ) : (
                     <ContractButton kind="staff" team={career.world.teams[career.teamId]} manager={career.managerName}
                       year={career.year} onSign={() => hire(row)} title={t("Contrato técnico", "Staff contract")}
                       party={t(`${row.name} se incorpora al equipo técnico con efecto inmediato.`, `${row.name} joins the technical team with immediate effect.`)}
@@ -141,14 +157,31 @@ export default function Staff() {
                   label={STAFF[role]()}
                   items={[
                     [t("Salario", "Salary"), perYear(current.salary)],
+                    talks && current.contract ? [t("Contrato", "Contract"), t(`hasta ${current.contract.until}`, `until ${current.contract.until}`)] : null,
                     [t("Despido", "Severance"), severance ? money(severance) : "—"],
                     [t("Mejor candidato", "Best candidate"), candidates[0] ? <Delta value={candidates[0].rating - (current.rating ?? 50)} /> : "—"],
                   ]}
                 />
-                <p className="mn-ds-note">{t("Despedir al actual cuesta medio año de su salario.", "Firing the incumbent costs half a year's salary.")}</p>
+                {renewable && (
+                  <div className="mn-mk-card__actions">
+                    <button type="button" className="mn-btn mn-btn--primary" disabled={!canTalk("staff_deal", `staff:${current.id}`)} onClick={() => openTalk({ type: "staff_deal", actor: `staff:${current.id}` })}>{t("Negociar la renovación", "Negotiate a renewal")}</button>
+                  </div>
+                )}
+                {talks && current.interim && !coming && <p className="mn-ds-note">{t("Cubre el puesto hasta que fiches a alguien.", "Covers the post until you sign somebody.")}</p>}
+                {!(talks && current.interim) && <p className="mn-ds-note">{t("Despedir al actual cuesta medio año de su salario.", "Firing the incumbent costs half a year's salary.")}</p>}
               </div>
             ) : (
               <p className="mn-ds-note">{t("Puesto vacante.", "Vacant role.")}</p>
+            )}
+            {coming && (
+              <div className="mn-mk-card mn-mk-coming">
+                <p><strong>{coming.person.name}</strong> {t(`ha firmado y llega en ${weeks} ${weeks === 1 ? "semana" : "semanas"}`, `has signed and arrives in ${weeks} ${weeks === 1 ? "week" : "weeks"}`)}</p>
+                {release && businessOf(career, `team:${coming.from}`, release) && (
+                  <button type="button" className="mn-btn mn-btn--ghost" disabled={!canTalk("rival_deal", `team:${coming.from}`)} onClick={() => openTalk({ type: "rival_deal", actor: `team:${coming.from}`, subject: release })}>
+                    {t(`Pagar a ${career.world.teams[coming.from].name} para que venga ya`, `Pay ${career.world.teams[coming.from].name} to have them now`)}
+                  </button>
+                )}
+              </div>
             )}
             {message && (
               <p className={`mn-ds-flash${message.bad ? " is-bad" : ""}`} role="status">

@@ -62,7 +62,8 @@ export const closeGone = (career) => {
     if (conv.closed === null && goneError(career, conv)) conv.closed = nowTick(career);
   });
   Object.values(g.deals).forEach((deal) => {
-    if (castable(career, deal.actor)) return;
+    // Somebody else has got there first, or what was being sold is no longer there.
+    if (castable(career, deal.actor) && (deal.type === "driver_deal" || !partyOf(deal.type)?.closed?.(career, deal))) return;
     Object.values(g.convs).forEach((conv) => {
       if (conv.dealId === deal.id && conv.closed === null) conv.closed = nowTick(career);
     });
@@ -91,14 +92,17 @@ export const startConversation = (career, { type, actor, cast = [], subject = nu
   const ref = type === "driver_deal" && refKind(actor) === "agent" ? `driver:${actor.slice(6)}` : actor;
   if (!isRef(ref) || !spec.actors.includes(refKind(ref)) || cast.some((other) => !isRef(other)) || cast.length > T.castMax) return { error: "invalid" };
   if (career.ended || cast.some((other) => !castable(career, other))) return { error: "closed" };
-  const blocked = goneError(career, { type, actor: ref, subject });
+  const live = spec.deal ? findDeal(career, type, ref) : null;
+  // One business at a time with the same person: a second one waits for the first.
+  if (live && live.type !== "driver_deal" && subject && live.subject && JSON.stringify(live.subject) !== JSON.stringify(subject)) return { error: "busy" };
+  const about = subject ?? (type === "driver_deal" ? null : live?.subject ?? null);
+  const blocked = goneError(career, { type, actor: ref, subject: about });
   if (blocked) return { error: blocked };
   const open = Object.entries(g.convs).find(([, conv]) => conv.type === type && conv.actor === ref && conv.closed === null);
   if (open) return { ok: true, convId: open[0] };
   if (openConversations(career).length >= LIMITS.convsOpen) return { error: "limit" };
   let dealId = null;
   if (spec.deal) {
-    const live = findDeal(career, type, ref);
     if (live) dealId = live.id;
     else {
       const answer = openDeal(career, { type, actor: ref, subject });
@@ -109,7 +113,7 @@ export const startConversation = (career, { type, actor, cast = [], subject = nu
   const base = dealIdOf(career, type, ref);
   let id = base;
   for (let copy = 2; g.convs[id]; copy += 1) id = `${base}:${copy}`;
-  g.convs[id] = { type, actor: ref, cast: [...cast], subject, dealId, opened: nowTick(career), closed: null, turns: 0, once: [] };
+  g.convs[id] = { type, actor: ref, cast: [...cast], subject: about, dealId, opened: nowTick(career), closed: null, turns: 0, once: [] };
   if (type === "driver_deal") g.deals[dealId].convId = id;
   trimGestion(career);
   return { ok: true, convId: id };

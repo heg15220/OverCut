@@ -1,0 +1,105 @@
+{
+  "family": "rival",
+  "lines": {
+    "open.seat": [
+      {"es": "Me han dicho que preguntas por mi piloto.", "en": "I hear you are asking about my driver."},
+      {"es": "Sé por qué llamas. Mi piloto no está en venta, pero te escucho.", "en": "I know why you are calling. My driver is not for sale, but I am listening."},
+      {"es": "Vaya, qué rápido corren las noticias. ¿Qué ofreces?", "en": "Well, news travels fast. What are you offering?"},
+      {"es": "Siéntate. Si vienes por mi piloto, trae una buena cifra.", "en": "Sit down. If you are here for my driver, bring a good figure."},
+      {"es": "Contamos con ese piloto. Convénceme de lo contrario.", "en": "We are counting on that driver. Convince me otherwise."},
+      {"es": "Hablemos claro. ¿Cuánto vale para ti?", "en": "Let us be plain. How much is it worth to you?"}
+    ],
+    "open.notice": [
+      {"es": "Así que te llevas a uno de los míos. Y ahora tienes prisa.", "en": "So you are taking one of mine. And now you are in a hurry."},
+      {"es": "Todavía trabaja para nosotros. ¿Qué quieres?", "en": "That engineer still works for us. What do you want?"},
+      {"es": "Los plazos están para cumplirse, salvo que compense.", "en": "Notice is there to be served, unless it pays not to."},
+      {"es": "Ya sé que habéis firmado. Aún queda su preaviso.", "en": "I know you have signed. There is still the notice to serve."},
+      {"es": "Tengo un puesto que cubrir por tu culpa. Habla.", "en": "I have a post to fill because of you. Speak."},
+      {"es": "No me ha gustado enterarme por otros. Dime.", "en": "I did not like hearing it from others. Go on."}
+    ],
+    "counter.money": [
+      {"es": "Por esa cantidad prefiero que se quede.", "en": "For that amount I would rather keep things as they are."},
+      {"es": "Sube la cifra. Yo también tengo que explicarlo en casa.", "en": "Raise the figure. I have to explain this at home too."},
+      {"es": "Te acercas, pero no basta.", "en": "You are getting closer, but it is not enough."},
+      {"es": "Reemplazar a alguien así cuesta bastante más.", "en": "Replacing somebody like that costs a good deal more."},
+      {"es": "No regalo nada a un rival.", "en": "I do not give anything away to a rival."},
+      {"es": "Mi junta se reiría de esa oferta. Mejórala.", "en": "My board would laugh at that offer. Improve it."}
+    ],
+    "refuse.window": [
+      {"es": "Ya no hay nada que vender.", "en": "There is nothing left to sell."},
+      {"es": "Eso ya no depende de mí.", "en": "That is no longer up to me."},
+      {"es": "Has llegado tarde.", "en": "You are too late."},
+      {"es": "Las cosas han cambiado desde que empezamos.", "en": "Things have changed since we started."},
+      {"es": "Ahora mismo no se puede hacer.", "en": "It cannot be done right now."},
+      {"es": "Olvídalo por ahora.", "en": "Forget it for now."}
+    ],
+    "refuse.money": [
+      {"es": "Primero enséñame que puedes pagarlo.", "en": "First show me you can pay for it."},
+      {"es": "Tu caja no llega a esa cifra.", "en": "Your bank balance does not reach that figure."},
+      {"es": "Vuelve cuando tengas el dinero.", "en": "Come back when you have the money."},
+      {"es": "Sin el pago por delante no hay nada que hacer.", "en": "Without the payment up front there is nothing to be done."},
+      {"es": "No fío a un rival.", "en": "I do not give credit to a rival."},
+      {"es": "Los números no te salen. Lo dejamos en el aire.", "en": "Your numbers do not add up. Let us leave it open."}
+    ],
+    "accept.satisfied": [
+      {"es": "Trato hecho. Y que no se te haga costumbre.", "en": "It is a deal. And do not make a habit of it."},
+      {"es": "De acuerdo. Mis abogados te mandan los papeles.", "en": "Agreed. My lawyers will send you the papers."},
+      {"es": "Bien. Nos vemos en la pista.", "en": "Fine. See you on the track."},
+      {"es": "Hecho. Espero que me devuelvas el favor algún día.", "en": "Done. I hope you return the favour some day."}
+    ],
+    "inform.price": [
+      {"es": "Esto es lo que ponemos sobre la mesa.", "en": "This is what we are putting on the table."},
+      {"es": "Lo hemos hablado en el equipo.", "en": "We have discussed it in the team."},
+      {"es": "No es una cifra al azar.", "en": "It is not a random figure."},
+      {"es": "Te doy el precio y tú decides.", "en": "I will give you the price and you decide."}
+    ],
+    "inform.seat": [
+      {"es": "El contrato dice lo que dice.", "en": "The contract says what it says."},
+      {"es": "Está todo por escrito.", "en": "It is all in writing."},
+      {"es": "Legalmente estamos cubiertos.", "en": "Legally we are covered."},
+      {"es": "Lo tengo atado, por si lo dudabas.", "en": "It is tied up, in case you doubted it."}
+    ],
+    "inform.notice": [
+      {"es": "Las cuentas son sencillas.", "en": "The sums are simple."},
+      {"es": "El calendario juega a mi favor.", "en": "The calendar is on my side."},
+      {"es": "Mientras tanto, sigue en nuestra nómina.", "en": "Meanwhile, the salary is still on our books."},
+      {"es": "Es lo que firmó con nosotros.", "en": "That is what was signed with us."}
+    ],
+    "warn.insult": [
+      {"es": "Eso no es una oferta, es una broma.", "en": "That is not an offer, it is a joke."},
+      {"es": "Si has venido a reírte, ahí tienes la puerta.", "en": "If you came to laugh at us, there is the door."},
+      {"es": "Respeta un poco a mi equipo.", "en": "Show my team some respect."},
+      {"es": "Haré como que no he oído esa cifra.", "en": "I will pretend I did not hear that figure."}
+    ],
+    "leave.insult": [
+      {"es": "Con ofertas así no hay conversación.", "en": "With offers like that there is no conversation."},
+      {"es": "No voy a perder más tiempo contigo.", "en": "I will not waste any more time with you."},
+      {"es": "Vuelve cuando vengas en serio.", "en": "Come back when you are serious."},
+      {"es": "Hemos acabado. Buen fin de semana.", "en": "We are finished. Have a good weekend."}
+    ],
+    "leave.patience": [
+      {"es": "Llevamos demasiado rato con esto. Se queda como está.", "en": "We have spent too long on this. It stays as it is."},
+      {"es": "No me interesa seguir. Nos vemos en el circuito.", "en": "I am not interested in going on. See you at the circuit."},
+      {"es": "Tengo una carrera que preparar.", "en": "I have a race to prepare."},
+      {"es": "No hay prisa por mi parte. Lo dejamos.", "en": "There is no hurry on my side. Let us leave it."}
+    ],
+    "leave.deadline": [
+      {"es": "Si es tu última cifra, me quedo como estoy.", "en": "If that is your last figure, I am staying as I am."},
+      {"es": "Entonces no se hace.", "en": "Then it does not happen."},
+      {"es": "Tú lo has querido. No se mueve nadie.", "en": "You asked for it. Nobody moves."},
+      {"es": "Pues hasta aquí. Suerte.", "en": "That is that, then. Good luck."}
+    ],
+    "fact.contract_end": [
+      {"es": "Su contrato con nosotros llega hasta {year}.", "en": "The contract with us runs until {year}."},
+      {"es": "Tiene contrato aquí hasta {year}.", "en": "There is a contract here until {year}."},
+      {"es": "Hasta {year} corre para nosotros.", "en": "Until {year} it is our car that gets driven."},
+      {"es": "Firmó con nosotros hasta {year}.", "en": "The signature with us is good until {year}."}
+    ],
+    "fact.notice_period": [
+      {"es": "Todavía nos debe {weeks}.", "en": "We are still owed {weeks}."},
+      {"es": "Le quedan {weeks} de preaviso.", "en": "There are {weeks} of notice left."},
+      {"es": "Son {weeks} más con nosotros.", "en": "It is {weeks} more with us."},
+      {"es": "Faltan {weeks} para que quede libre.", "en": "It is {weeks} until the release."}
+    ]
+  }
+}

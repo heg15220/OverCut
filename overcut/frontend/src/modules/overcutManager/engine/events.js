@@ -90,7 +90,8 @@ const TEMPLATES = {
   },
   "poach-staff": {
     weight: 0.8,
-    when: (career) => career.staff.technical?.rating >= 66 && career.round >= 3,
+    // Somebody with a long contract is not approached.
+    when: (career) => career.staff.technical?.rating >= 66 && career.round >= 3 && !(career.staff.technical.contract?.until >= career.year + 2),
     params: (career, stream) => {
       const rivals = Object.values(career.world.teams).filter((team) => team.id !== career.teamId);
       return { teamId: stream.pick(rivals)?.id, role: "technical", raise: roundMoney(career.staff.technical.salary * 0.35) };

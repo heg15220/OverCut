@@ -2,6 +2,8 @@
 
 import React from "react";
 import { relationWord } from "../../engine/gestion/relations";
+import { CONVERSATIONS } from "../../engine/gestion/dialogue/contract";
+import { dealError } from "../../engine/gestion/deals";
 import { partyOf } from "../../engine/gestion/registry";
 import { activeObligations, ticksLeft } from "../../engine/gestion/obligations";
 import { typeFor } from "../talk/open";
@@ -46,6 +48,8 @@ export const PersonButton = ({ person }) => {
   const { career, openTalk } = useManager();
   const type = typeFor(career, person);
   if (!type || partyOf(type)?.closed?.(career, { actor: person, subject: null })) return null;
+  // A table that has just been left does not open again at once.
+  if (CONVERSATIONS[type].deal && !["busy", null].includes(dealError(career, { type, actor: person }))) return null;
   const name = personName(career, person);
   // The word you gave him that ends first.
   const [owed] = activeObligations(career, person).sort((a, b) => ticksLeft(career, a) - ticksLeft(career, b));

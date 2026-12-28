@@ -1180,11 +1180,28 @@ export const CONFIDENCE_REASON = {
   "mid-season": () => t("Revisión de mitad de temporada", "Mid-season review"),
   season: () => t("Balance de la temporada", "Season review"),
   "cost-cap": () => t("Techo de gasto", "Cost cap"),
+  mandate: () => t("Mandato pactado", "Agreed mandate"),
   ambition: () => t("Ambición del dueño", "Owner's ambition"),
 };
 
 /** Inbox items added with the finance and board modules. */
 export const FINANCE_INBOX = {
+  "staff-arrived": {
+    title: (career, item) => t(`${item.name} ya está en la fábrica`, `${item.name} is now at the factory`),
+    body: (career, item) => t(`Termina su preaviso y ocupa su puesto: ${STAFF[item.post]().toLowerCase()}.`, `The notice is over and the post is filled: ${STAFF[item.post]().toLowerCase()}.`),
+  },
+  "staff-left": {
+    title: (career, item) => t(`${item.name} deja el equipo`, `${item.name} leaves the team`),
+    body: (career, item) => t(`Acababa contrato y no ha querido seguir. Alguien de la casa cubre el puesto de ${STAFF[item.post]().toLowerCase()} hasta que fiches.`, `The contract was over and the answer was no. Somebody from inside covers as ${STAFF[item.post]().toLowerCase()} until you sign a replacement.`),
+  },
+  "mandate-review": {
+    title: () => t("Revisión del mandato", "Mandate review"),
+    body: (career, item) => t(`Pactasteis acabar ${ordinal(item.target)} en constructores y vais ${ordinal(item.place)}. Confianza: ${item.delta > 0 ? "+" : "−"}${Math.abs(item.delta)}.`, `You agreed to finish ${ordinal(item.target)} in the constructors' standings and you are ${ordinal(item.place)}. Confidence: ${item.delta > 0 ? "+" : "−"}${Math.abs(item.delta)}.`),
+  },
+  "mandate-result": {
+    title: (career, item) => (item.delta > 0 ? t("Mandato cumplido", "Mandate fulfilled") : t("Mandato incumplido", "Mandate missed")),
+    body: (career, item) => t(`La meta era ${ordinal(item.target)} en constructores y el equipo acaba ${ordinal(item.place)}. Confianza: ${item.delta > 0 ? "+" : "−"}${Math.abs(item.delta)}.`, `The target was ${ordinal(item.target)} in the constructors' standings and the team finishes ${ordinal(item.place)}. Confidence: ${item.delta > 0 ? "+" : "−"}${Math.abs(item.delta)}.`),
+  },
   "board-midseason": {
     title: () => t("Revisión de mitad de temporada", "Mid-season review"),
     body: (career, item) =>

@@ -12,6 +12,16 @@ import { money, t } from "../texts";
 import { ClauseList, TermField, tidyTerms, termText } from "./TermsEditor";
 import { clauseText } from "./IntentCard";
 import { CLAUSE, JOB, TERM } from "./texts";
+import { personName } from "./words";
+
+/** What two teams are dealing with, when it is somebody who is not in the room. */
+export const businessText = (career, subject) => {
+  if (!subject?.kind) return null;
+  const name = personName(career, `${subject.kind}:${subject.id}`);
+  return subject.kind === "driver" ? t(`Precio del traspaso de ${name}`, `Transfer price of ${name}`) : t(`Salida inmediata de ${name}`, `Immediate release of ${name}`);
+};
+/** What they want from you, or what they put in. */
+const theirWord = (type, key) => (type === "board_mandate" && key === "amount" ? t("Ofrecen", "They offer") : t("Pide", "Asks"));
 
 /** Who pays whom: +1, the money comes in. */
 const FLOW = { driver_deal: -1, staff_deal: -1, supplier_deal: -1, sponsor_deal: 1, investor_deal: 1, rival_deal: -1, board_mandate: 1 };
@@ -46,7 +56,7 @@ export const paperOf = (career, view, terms, name) => ({
   kind: PAPER_KIND[view.type] || "entry", team: career.world.teams[career.teamId], manager: career.managerName, year: career.year,
   title: { driver_deal: t("Contrato de piloto", "Driver contract"), staff_deal: t("Contrato de técnico", "Engineer contract"), sponsor_deal: t("Contrato de patrocinio", "Sponsorship agreement"), supplier_deal: t("Contrato de motor", "Engine contract"), board_mandate: t("Mandato de la temporada", "Season mandate"), investor_deal: t("Acuerdo de participación", "Stake agreement"), rival_deal: t("Acuerdo entre equipos", "Agreement between teams") }[view.type],
   party: t(`${career.world.teams[career.teamId].name} y ${name} acuerdan lo siguiente.`, `${career.world.teams[career.teamId].name} and ${name} agree the following.`),
-  terms: termRows(career, terms),
+  terms: [...(view.subject?.kind ? [[t("Asunto", "Subject"), businessText(career, view.subject)]] : []), ...termRows(career, terms)],
 });
 
 export default function DealSheet({ career, view, legal, name, draft, onDraft, onAct, busy }) {
@@ -64,7 +74,7 @@ export default function DealSheet({ career, view, legal, name, draft, onDraft, o
   return (
     <section className="oc-sheet" aria-label={t("Hoja del trato", "Deal sheet")}>
       <header>
-        <div><small>{JOB[view.actor.split(":")[0]]?.()}</small><h3>{name}</h3></div>
+        <div><small>{JOB[view.actor.split(":")[0]]?.()}</small><h3>{name}</h3>{view.subject?.kind && <p>{businessText(career, view.subject)}</p>}</div>
         {view.theirs && !same && <button type="button" className="oc-sheet__link" onClick={() => onDraft({ ...view.theirs })}>{t("Partir de lo suyo", "Start from theirs")}</button>}
       </header>
       <dl className="oc-sheet__terms">
@@ -73,7 +83,7 @@ export default function DealSheet({ career, view, legal, name, draft, onDraft, o
           const theirs = view.theirs?.[key];
           return (
             <div key={key}>
-              <dt>{TERM[key]?.() || key}{theirs !== undefined && theirs !== null && <small>{t("Pide", "Asks")} {termText(career, key, theirs)}</small>}</dt>
+              <dt>{TERM[key]?.() || key}{theirs !== undefined && theirs !== null && <small>{theirWord(view.type, key)} {termText(career, key, theirs)}</small>}</dt>
               <dd><TermField career={career} id={key} field={field} value={draft[key]} onChange={(value) => onDraft({ ...draft, [key]: value })} /></dd>
             </div>
           );
@@ -89,7 +99,7 @@ export default function DealSheet({ career, view, legal, name, draft, onDraft, o
         {offer && !same && <button type="button" className="mn-btn mn-btn--primary" disabled={busy || !Object.keys(terms).length} onClick={() => onAct({ act: "propose", terms })}>{t("Presentar oferta", "Make the offer")}</button>}
         {accept && view.theirs && (
           <ContractButton {...paperOf(career, view, view.theirs, name)} className={`mn-btn${same ? " mn-btn--primary" : ""}`} disabled={busy} onSign={() => onAct({ act: "accept" })}>
-            {agreed ? t("Firmar el contrato", "Sign the contract") : t("Firmar lo que pide", "Sign what they ask")}
+            {agreed ? t("Firmar el contrato", "Sign the contract") : view.type === "board_mandate" ? t("Firmar su propuesta", "Sign their proposal") : t("Firmar lo que pide", "Sign what they ask")}
           </ContractButton>
         )}
         {last && !same && <button type="button" className="mn-btn mn-btn--ghost" disabled={busy || !Object.keys(terms).length} onClick={() => onAct({ act: "ultimatum", terms })}>{t("Es mi última oferta", "This is my final offer")}</button>}
