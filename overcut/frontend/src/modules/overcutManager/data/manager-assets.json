@@ -1,7 +1,7 @@
 {
  "$comment": "GENERADO por tools/assets/build_assets.py: no editar a mano (SRS 4.3, RF-3D-01). Las rutas son relativas a /manager-assets/.",
  "version": 1,
- "hash": "61aa5eca0a88fe30",
+ "hash": "5679531e8d498db7",
  "baseUrl": "/manager-assets/",
  "cars": [
   {
@@ -24,20 +24,20 @@
    "lods": [
     {
      "file": "cars/1976/1976-ferrari.lod0.glb",
-     "bytes": 1531276,
-     "sha256": "b4eaf5ff40b818d3",
+     "bytes": 1530896,
+     "sha256": "6c0132d981ae2ee4",
      "triangles": 74387
     },
     {
      "file": "cars/1976/1976-ferrari.lod1.glb",
-     "bytes": 958420,
-     "sha256": "e1a572b3473040a6",
+     "bytes": 960960,
+     "sha256": "aed00f669f2a3b86",
      "triangles": 29747
     },
     {
      "file": "cars/1976/1976-ferrari.lod2.glb",
-     "bytes": 422292,
-     "sha256": "974adac9ebf7273f",
+     "bytes": 423508,
+     "sha256": "f15bd6c42d6dccf3",
      "triangles": 8917
     }
    ],
@@ -117,27 +117,27 @@
    "lods": [
     {
      "file": "cars/1986/1986-benetton.lod0.glb",
-     "bytes": 3238852,
-     "sha256": "46445089c28868ab",
+     "bytes": 3239288,
+     "sha256": "27bc07b2271caf1e",
      "triangles": 56814
     },
     {
      "file": "cars/1986/1986-benetton.lod1.glb",
-     "bytes": 1558704,
-     "sha256": "64a7a7822304c926",
+     "bytes": 1561620,
+     "sha256": "ffd2b7119907c319",
      "triangles": 22720
     },
     {
      "file": "cars/1986/1986-benetton.lod2.glb",
-     "bytes": 588992,
-     "sha256": "43ce6d846b74e385",
+     "bytes": 589972,
+     "sha256": "a18e69c73b0e26a3",
      "triangles": 6812
     }
    ],
    "hero": {
     "file": "cars/1986/1986-benetton.hero.glb",
-    "bytes": 3694324,
-    "sha256": "658e37aa1ca2f5c2",
+    "bytes": 3677296,
+    "sha256": "5f19262be7a0e254",
     "triangles": 56814,
     "textureSize": [
      2048,
@@ -220,20 +220,20 @@
    "lods": [
     {
      "file": "cars/1986/1986-lotus.lod0.glb",
-     "bytes": 4962576,
-     "sha256": "cb79f86009aa4f24",
+     "bytes": 4964904,
+     "sha256": "8b016b98efc71b26",
      "triangles": 207108
     },
     {
      "file": "cars/1986/1986-lotus.lod1.glb",
-     "bytes": 2145308,
-     "sha256": "fa62fd7e6dad02d6",
+     "bytes": 2147684,
+     "sha256": "1ee22efde226b8f3",
      "triangles": 82837
     },
     {
      "file": "cars/1986/1986-lotus.lod2.glb",
-     "bytes": 781568,
-     "sha256": "79828f1824140a93",
+     "bytes": 782640,
+     "sha256": "a6c9206a41a1ad8e",
      "triangles": 24838
     }
    ],
@@ -313,27 +313,27 @@
    "lods": [
     {
      "file": "cars/1986/1986-tyrrell.lod0.glb",
-     "bytes": 3556776,
-     "sha256": "0acd245b929c5930",
+     "bytes": 3563340,
+     "sha256": "ca2e597e0828932f",
      "triangles": 68730
     },
     {
      "file": "cars/1986/1986-tyrrell.lod1.glb",
-     "bytes": 1635472,
-     "sha256": "f26d18a175bac9e0",
+     "bytes": 1644324,
+     "sha256": "bbf2cb40ebb997c4",
      "triangles": 27486
     },
     {
      "file": "cars/1986/1986-tyrrell.lod2.glb",
-     "bytes": 654440,
-     "sha256": "e251411ceb8d7536",
+     "bytes": 658916,
+     "sha256": "d25bee23f305175b",
      "triangles": 8242
     }
    ],
    "hero": {
     "file": "cars/1986/1986-tyrrell.hero.glb",
-    "bytes": 4542824,
-    "sha256": "f72d21bc77efef03",
+    "bytes": 4521152,
+    "sha256": "d24e11dd187dd9a5",
     "triangles": 68730,
     "textureSize": [
      2048,
@@ -416,20 +416,20 @@
    "lods": [
     {
      "file": "cars/1988/1988-mclaren.lod0.glb",
-     "bytes": 7796144,
-     "sha256": "5f83331d09e07e62",
+     "bytes": 7800600,
+     "sha256": "52bca7370ef3152b",
      "triangles": 510626
     },
     {
      "file": "cars/1988/1988-mclaren.lod1.glb",
-     "bytes": 4705468,
-     "sha256": "b9f040d3bbf832db",
+     "bytes": 4688848,
+     "sha256": "0db720273ae3864e",
      "triangles": 204240
     },
     {
      "file": "cars/1988/1988-mclaren.lod2.glb",
-     "bytes": 2330304,
-     "sha256": "54c0951d9b6e7670",
+     "bytes": 2324336,
+     "sha256": "dbce19b86adec2ff",
      "triangles": 68054
     }
    ],
@@ -509,27 +509,27 @@
    "lods": [
     {
      "file": "cars/1990/1990-benetton.lod0.glb",
-     "bytes": 1860760,
-     "sha256": "2e76dc5ea9388ea0",
+     "bytes": 1851004,
+     "sha256": "d134e15112eb699b",
      "triangles": 66087
     },
     {
      "file": "cars/1990/1990-benetton.lod1.glb",
-     "bytes": 945892,
-     "sha256": "d85cfe0c6404298b",
+     "bytes": 949392,
+     "sha256": "99a1e7f1e39ade54",
      "triangles": 26423
     },
     {
      "file": "cars/1990/1990-benetton.lod2.glb",
-     "bytes": 475308,
-     "sha256": "57ebee8080d184a9",
+     "bytes": 475872,
+     "sha256": "a9829f784e82f0fc",
      "triangles": 7920
     }
    ],
    "hero": {
     "file": "cars/1990/1990-benetton.hero.glb",
-    "bytes": 1978888,
-    "sha256": "257d649049f94be4",
+    "bytes": 1969044,
+    "sha256": "48b240042412acb1",
     "triangles": 66087,
     "textureSize": [
      2048,
@@ -612,20 +612,20 @@
    "lods": [
     {
      "file": "cars/1991/1991-jordan.lod0.glb",
-     "bytes": 5676024,
-     "sha256": "cb935b96fdadc3cc",
+     "bytes": 5668664,
+     "sha256": "3888a13d398cb583",
      "triangles": 132351
     },
     {
      "file": "cars/1991/1991-jordan.lod1.glb",
-     "bytes": 2498408,
-     "sha256": "461403cb47f491c7",
+     "bytes": 2503376,
+     "sha256": "309aa9c9375024e8",
      "triangles": 52933
     },
     {
      "file": "cars/1991/1991-jordan.lod2.glb",
-     "bytes": 939688,
-     "sha256": "6d5579fbeb1c7e54",
+     "bytes": 942416,
+     "sha256": "57a4d260510319f3",
      "triangles": 15872
     }
    ],
@@ -705,20 +705,20 @@
    "lods": [
     {
      "file": "cars/1991/1991-mclaren.lod0.glb",
-     "bytes": 1204620,
-     "sha256": "ee9716b336da5707",
+     "bytes": 1202440,
+     "sha256": "8102d3cdb9fc8d5d",
      "triangles": 36923
     },
     {
      "file": "cars/1991/1991-mclaren.lod1.glb",
-     "bytes": 453484,
-     "sha256": "d06bcdec2517376b",
+     "bytes": 453924,
+     "sha256": "04b1bd4f9d23778a",
      "triangles": 14762
     },
     {
      "file": "cars/1991/1991-mclaren.lod2.glb",
-     "bytes": 187400,
-     "sha256": "e79396eb9db09a2d",
+     "bytes": 187192,
+     "sha256": "2b102c4ee143d157",
      "triangles": 4421
     }
    ],
@@ -798,20 +798,20 @@
    "lods": [
     {
      "file": "cars/1992/1992-williams.lod0.glb",
-     "bytes": 3409556,
-     "sha256": "28ba5e287b3e857b",
+     "bytes": 3403044,
+     "sha256": "f7ca8038942e24f0",
      "triangles": 56832
     },
     {
      "file": "cars/1992/1992-williams.lod1.glb",
-     "bytes": 1350816,
-     "sha256": "f37b7c53657d6127",
+     "bytes": 1357336,
+     "sha256": "e73c8d9f7af24f62",
      "triangles": 22725
     },
     {
      "file": "cars/1992/1992-williams.lod2.glb",
-     "bytes": 516364,
-     "sha256": "72dcdb10285bbf2e",
+     "bytes": 519816,
+     "sha256": "c50ea7a19740fd42",
      "triangles": 6800
     }
    ],
@@ -891,20 +891,20 @@
    "lods": [
     {
      "file": "cars/1993/1993-mclaren.lod0.glb",
-     "bytes": 847016,
-     "sha256": "fde64e7bc5f00eca",
+     "bytes": 841072,
+     "sha256": "50bf2ca8f78375cd",
      "triangles": 30564
     },
     {
      "file": "cars/1993/1993-mclaren.lod1.glb",
-     "bytes": 409108,
-     "sha256": "59ab2ada4b000396",
+     "bytes": 407004,
+     "sha256": "a4f3363494397da2",
      "triangles": 12215
     },
     {
      "file": "cars/1993/1993-mclaren.lod2.glb",
-     "bytes": 172196,
-     "sha256": "b04c6137b07d9436",
+     "bytes": 171932,
+     "sha256": "34e12a05c603a8a2",
      "triangles": 3659
     }
    ],
@@ -984,27 +984,27 @@
    "lods": [
     {
      "file": "cars/1994/1994-benetton.lod0.glb",
-     "bytes": 6957416,
-     "sha256": "1057369d87318f3c",
+     "bytes": 6935348,
+     "sha256": "bfa5e0dcbedcbb96",
      "triangles": 264659
     },
     {
      "file": "cars/1994/1994-benetton.lod1.glb",
-     "bytes": 3530064,
-     "sha256": "4f2930e258bd932a",
+     "bytes": 3525708,
+     "sha256": "145472b65c8f03f2",
      "triangles": 110263
     },
     {
      "file": "cars/1994/1994-benetton.lod2.glb",
-     "bytes": 1314928,
-     "sha256": "3eb5a99a139c5fc1",
+     "bytes": 1317268,
+     "sha256": "b3632e2944d733f0",
      "triangles": 35276
     }
    ],
    "hero": {
     "file": "cars/1994/1994-benetton.hero.glb",
-    "bytes": 7650280,
-    "sha256": "423f6e288c6debd2",
+    "bytes": 7433048,
+    "sha256": "c40d89c9431fb18a",
     "triangles": 264659,
     "textureSize": [
      2048,
@@ -1087,27 +1087,27 @@
    "lods": [
     {
      "file": "cars/1994/1994-ferrari.lod0.glb",
-     "bytes": 3823124,
-     "sha256": "42649c15d559ab20",
+     "bytes": 3803276,
+     "sha256": "dc1513675078e232",
      "triangles": 205433
     },
     {
      "file": "cars/1994/1994-ferrari.lod1.glb",
-     "bytes": 2035284,
-     "sha256": "1ead922dbdce0104",
+     "bytes": 2037516,
+     "sha256": "f6f01e55609be31e",
      "triangles": 82160
     },
     {
      "file": "cars/1994/1994-ferrari.lod2.glb",
-     "bytes": 917452,
-     "sha256": "1f01fe8079d96acf",
+     "bytes": 921416,
+     "sha256": "6352aec7d7379933",
      "triangles": 24638
     }
    ],
    "hero": {
     "file": "cars/1994/1994-ferrari.hero.glb",
-    "bytes": 4964216,
-    "sha256": "535eb90aa19818ba",
+    "bytes": 4911852,
+    "sha256": "ac256bf3881c8fda",
     "triangles": 205433,
     "textureSize": [
      2048,
@@ -1190,27 +1190,27 @@
    "lods": [
     {
      "file": "cars/1997/1997-benetton.lod0.glb",
-     "bytes": 1991208,
-     "sha256": "14ced3bc64a93521",
+     "bytes": 1981876,
+     "sha256": "df1e40c70e96ea6d",
      "triangles": 71098
     },
     {
      "file": "cars/1997/1997-benetton.lod1.glb",
-     "bytes": 862036,
-     "sha256": "029047952cd3b868",
+     "bytes": 866472,
+     "sha256": "2bf5210832c7bd92",
      "triangles": 28431
     },
     {
      "file": "cars/1997/1997-benetton.lod2.glb",
-     "bytes": 401440,
-     "sha256": "454935bcae86a67c",
+     "bytes": 403328,
+     "sha256": "4b0ed852c3a180f4",
      "triangles": 8523
     }
    ],
    "hero": {
     "file": "cars/1997/1997-benetton.hero.glb",
-    "bytes": 2320668,
-    "sha256": "54d4457af4d7c73f",
+    "bytes": 2292536,
+    "sha256": "904eb74ccc7416e4",
     "triangles": 71098,
     "textureSize": [
      2048,
@@ -1293,27 +1293,27 @@
    "lods": [
     {
      "file": "cars/1997/1997-ferrari.lod0.glb",
-     "bytes": 1253020,
-     "sha256": "14dc83aaedf8f3d6",
+     "bytes": 1244440,
+     "sha256": "699f3d52df782dc2",
      "triangles": 53562
     },
     {
      "file": "cars/1997/1997-ferrari.lod1.glb",
-     "bytes": 680168,
-     "sha256": "8b33e240c0b7ea6e",
+     "bytes": 684600,
+     "sha256": "b6e8850797ca6dd1",
      "triangles": 21417
     },
     {
      "file": "cars/1997/1997-ferrari.lod2.glb",
-     "bytes": 358184,
-     "sha256": "ad4c3495b64a7172",
+     "bytes": 360440,
+     "sha256": "28d32644b96a94f4",
      "triangles": 6415
     }
    ],
    "hero": {
     "file": "cars/1997/1997-ferrari.hero.glb",
-    "bytes": 1675748,
-    "sha256": "b1bf8a22777263c0",
+    "bytes": 1657216,
+    "sha256": "83a5acd0bc905ed9",
     "triangles": 53562,
     "textureSize": [
      2048,
@@ -1396,27 +1396,27 @@
    "lods": [
     {
      "file": "cars/1997/1997-mclaren.lod0.glb",
-     "bytes": 2648728,
-     "sha256": "e0e7b3ad7d25005a",
+     "bytes": 2631772,
+     "sha256": "e8afd890bdfa6a64",
      "triangles": 59516
     },
     {
      "file": "cars/1997/1997-mclaren.lod1.glb",
-     "bytes": 1145956,
-     "sha256": "50a23121b71db892",
+     "bytes": 1138480,
+     "sha256": "9376e0fc29f4243e",
      "triangles": 23795
     },
     {
      "file": "cars/1997/1997-mclaren.lod2.glb",
-     "bytes": 519228,
-     "sha256": "1994d427136e2c34",
+     "bytes": 517956,
+     "sha256": "e7919e9c25a13daa",
      "triangles": 7130
     }
    ],
    "hero": {
     "file": "cars/1997/1997-mclaren.hero.glb",
-    "bytes": 2957016,
-    "sha256": "245afcda289261f8",
+    "bytes": 2926908,
+    "sha256": "e0dc088399b499be",
     "triangles": 59516,
     "textureSize": [
      2048,
@@ -1499,27 +1499,27 @@
    "lods": [
     {
      "file": "cars/1997/1997-williams.lod0.glb",
-     "bytes": 1034308,
-     "sha256": "8c02f457da6a3a42",
+     "bytes": 1028964,
+     "sha256": "489a583c6fddf5da",
      "triangles": 53516
     },
     {
      "file": "cars/1997/1997-williams.lod1.glb",
-     "bytes": 578604,
-     "sha256": "f5a6fc37611442d5",
+     "bytes": 581912,
+     "sha256": "49e36849f85831e6",
      "triangles": 21396
     },
     {
      "file": "cars/1997/1997-williams.lod2.glb",
-     "bytes": 350088,
-     "sha256": "64007b86bcd31c39",
+     "bytes": 350920,
+     "sha256": "c31fc152195eac2c",
      "triangles": 6397
     }
    ],
    "hero": {
     "file": "cars/1997/1997-williams.hero.glb",
-    "bytes": 1242760,
-    "sha256": "9895e9840311f27d",
+    "bytes": 1224768,
+    "sha256": "7f263128c397bc13",
     "triangles": 53516,
     "textureSize": [
      2048,
@@ -1602,27 +1602,27 @@
    "lods": [
     {
      "file": "cars/1998/1998-mclaren.lod0.glb",
-     "bytes": 2773724,
-     "sha256": "db58152ab83fcc7b",
+     "bytes": 2771732,
+     "sha256": "db695b1189e478b5",
      "triangles": 151222
     },
     {
      "file": "cars/1998/1998-mclaren.lod1.glb",
-     "bytes": 1435160,
-     "sha256": "9f1623f0fb16e9b5",
+     "bytes": 1430560,
+     "sha256": "1e60d95140737583",
      "triangles": 60481
     },
     {
      "file": "cars/1998/1998-mclaren.lod2.glb",
-     "bytes": 639212,
-     "sha256": "3980712464532cda",
+     "bytes": 641348,
+     "sha256": "362c5c6b9aac87e9",
      "triangles": 18135
     }
    ],
    "hero": {
     "file": "cars/1998/1998-mclaren.hero.glb",
-    "bytes": 3164076,
-    "sha256": "f37827835ebd4eff",
+    "bytes": 3157260,
+    "sha256": "acb330d1aec66f09",
     "triangles": 151222,
     "textureSize": [
      2048,
@@ -1705,20 +1705,20 @@
    "lods": [
     {
      "file": "cars/1999/1999-arrows.lod0.glb",
-     "bytes": 7599536,
-     "sha256": "aa2eaee56c3a39e3",
+     "bytes": 7600880,
+     "sha256": "52ad1d2fc218c124",
      "triangles": 331695
     },
     {
      "file": "cars/1999/1999-arrows.lod1.glb",
-     "bytes": 4537928,
-     "sha256": "b1c142d930836315",
+     "bytes": 4546312,
+     "sha256": "400313998e3f1b8e",
      "triangles": 132670
     },
     {
      "file": "cars/1999/1999-arrows.lod2.glb",
-     "bytes": 1799164,
-     "sha256": "1f0346871968fbe7",
+     "bytes": 1803436,
+     "sha256": "f4d5a538f80880ce",
      "triangles": 39792
     }
    ],
@@ -1798,27 +1798,27 @@
    "lods": [
     {
      "file": "cars/2000/2000-ferrari.lod0.glb",
-     "bytes": 4940352,
-     "sha256": "bae959edd9bcaf0a",
+     "bytes": 4939092,
+     "sha256": "74ed956bafa7863f",
      "triangles": 328009
     },
     {
      "file": "cars/2000/2000-ferrari.lod1.glb",
-     "bytes": 2563116,
-     "sha256": "199abb59283d8d6c",
+     "bytes": 2566532,
+     "sha256": "c31747c064c85682",
      "triangles": 131197
     },
     {
      "file": "cars/2000/2000-ferrari.lod2.glb",
-     "bytes": 1021728,
-     "sha256": "cee3a9a7cea7cae6",
+     "bytes": 1025392,
+     "sha256": "fc9481ee2e923bc5",
      "triangles": 39352
     }
    ],
    "hero": {
     "file": "cars/2000/2000-ferrari.hero.glb",
-    "bytes": 6755708,
-    "sha256": "1a5e9897e5267835",
+    "bytes": 6747784,
+    "sha256": "58bcc88699bf7382",
     "triangles": 328009,
     "textureSize": [
      2048,
@@ -1901,27 +1901,27 @@
    "lods": [
     {
      "file": "cars/2001/2001-ferrari.lod0.glb",
-     "bytes": 6813844,
-     "sha256": "45e6d49519abf0d4",
+     "bytes": 6812656,
+     "sha256": "5fc1f2d2b6a678a6",
      "triangles": 214317
     },
     {
      "file": "cars/2001/2001-ferrari.lod1.glb",
-     "bytes": 3887884,
-     "sha256": "f8a60fbdc6d6904e",
+     "bytes": 3896864,
+     "sha256": "62715c6b8a4f6e52",
      "triangles": 85719
     },
     {
      "file": "cars/2001/2001-ferrari.lod2.glb",
-     "bytes": 1456132,
-     "sha256": "dc9a915401cec31c",
+     "bytes": 1458708,
+     "sha256": "74c1668fae7b873f",
      "triangles": 25709
     }
    ],
    "hero": {
     "file": "cars/2001/2001-ferrari.hero.glb",
-    "bytes": 7062304,
-    "sha256": "4eb79d096339bd83",
+    "bytes": 7049348,
+    "sha256": "05d676f7ce2da5da",
     "triangles": 214317,
     "textureSize": [
      2048,
@@ -2004,27 +2004,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-bar.lod0.glb",
-     "bytes": 4298400,
-     "sha256": "c6489551188fe8ae",
+     "bytes": 4304000,
+     "sha256": "e166b5b92b977c81",
      "triangles": 92032
     },
     {
      "file": "cars/2002/2002-bar.lod1.glb",
-     "bytes": 2191272,
-     "sha256": "0faa33e35af8db69",
+     "bytes": 2199796,
+     "sha256": "a00d9c8fc846d67c",
      "triangles": 36802
     },
     {
      "file": "cars/2002/2002-bar.lod2.glb",
-     "bytes": 955812,
-     "sha256": "52608ed2cacea27e",
+     "bytes": 958820,
+     "sha256": "d69581c27d335f67",
      "triangles": 13727
     }
    ],
    "hero": {
     "file": "cars/2002/2002-bar.hero.glb",
-    "bytes": 4892412,
-    "sha256": "d3d95c9d7daf337c",
+    "bytes": 4902052,
+    "sha256": "1acf7d448e4fb280",
     "triangles": 92032,
     "textureSize": [
      2048,
@@ -2107,20 +2107,20 @@
    "lods": [
     {
      "file": "cars/2002/2002-ferrari.lod0.glb",
-     "bytes": 7165260,
-     "sha256": "8de9bbf3ff93e4d6",
+     "bytes": 7171936,
+     "sha256": "dc3504751ecd0307",
      "triangles": 117603
     },
     {
      "file": "cars/2002/2002-ferrari.lod1.glb",
-     "bytes": 3526836,
-     "sha256": "9c9df56372e952d3",
+     "bytes": 3543600,
+     "sha256": "74a5c1e820571282",
      "triangles": 47033
     },
     {
      "file": "cars/2002/2002-ferrari.lod2.glb",
-     "bytes": 1420904,
-     "sha256": "1686cbba2f0d1c9f",
+     "bytes": 1426496,
+     "sha256": "4a9e6394c86806a1",
      "triangles": 14093
     }
    ],
@@ -2200,27 +2200,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-jaguar.lod0.glb",
-     "bytes": 2953060,
-     "sha256": "bd80a20553584f72",
+     "bytes": 2969380,
+     "sha256": "b88196e21392e03b",
      "triangles": 85981
     },
     {
      "file": "cars/2002/2002-jaguar.lod1.glb",
-     "bytes": 1767280,
-     "sha256": "5d482e7aecbd618e",
+     "bytes": 1779636,
+     "sha256": "ff9d20708a03a899",
      "triangles": 34383
     },
     {
      "file": "cars/2002/2002-jaguar.lod2.glb",
-     "bytes": 824656,
-     "sha256": "d80f66823c510202",
+     "bytes": 830596,
+     "sha256": "c94f2ccee478d128",
      "triangles": 12936
     }
    ],
    "hero": {
     "file": "cars/2002/2002-jaguar.hero.glb",
-    "bytes": 3409248,
-    "sha256": "9860390e00e7ade0",
+    "bytes": 3423444,
+    "sha256": "496217e0437f1b17",
     "triangles": 85981,
     "textureSize": [
      2048,
@@ -2303,27 +2303,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-jordan.lod0.glb",
-     "bytes": 3396932,
-     "sha256": "f274c67cdc2569fa",
+     "bytes": 3404620,
+     "sha256": "f67eeafed34bf186",
      "triangles": 94734
     },
     {
      "file": "cars/2002/2002-jordan.lod1.glb",
-     "bytes": 2075672,
-     "sha256": "c83393effe7a891b",
+     "bytes": 2082392,
+     "sha256": "179549e7bbe24f68",
      "triangles": 37885
     },
     {
      "file": "cars/2002/2002-jordan.lod2.glb",
-     "bytes": 926828,
-     "sha256": "312693b5b5acd589",
+     "bytes": 930636,
+     "sha256": "c5d41f8c38043100",
      "triangles": 13521
     }
    ],
    "hero": {
     "file": "cars/2002/2002-jordan.hero.glb",
-    "bytes": 3965408,
-    "sha256": "3e9fe3f49be985fc",
+    "bytes": 3964692,
+    "sha256": "eebe2b404b4a167e",
     "triangles": 94734,
     "textureSize": [
      2048,
@@ -2406,27 +2406,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-mclaren.lod0.glb",
-     "bytes": 5912036,
-     "sha256": "94e022b3620c5a70",
+     "bytes": 5892616,
+     "sha256": "35362cad766556d9",
      "triangles": 82934
     },
     {
      "file": "cars/2002/2002-mclaren.lod1.glb",
-     "bytes": 2695112,
-     "sha256": "099fe9f7e21ad011",
+     "bytes": 2704064,
+     "sha256": "23cd31d8bc5767c5",
      "triangles": 33161
     },
     {
      "file": "cars/2002/2002-mclaren.lod2.glb",
-     "bytes": 1107572,
-     "sha256": "7521d5139f1a9376",
+     "bytes": 1112728,
+     "sha256": "0858a484ca2009e0",
      "triangles": 9939
     }
    ],
    "hero": {
     "file": "cars/2002/2002-mclaren.hero.glb",
-    "bytes": 6438216,
-    "sha256": "21a1e60416272ffb",
+    "bytes": 6442092,
+    "sha256": "09f2479a23b290aa",
     "triangles": 82934,
     "textureSize": [
      2048,
@@ -2509,27 +2509,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-minardi.lod0.glb",
-     "bytes": 3399308,
-     "sha256": "40282e9a7115cd3b",
+     "bytes": 3417704,
+     "sha256": "f4591416351e0001",
      "triangles": 106615
     },
     {
      "file": "cars/2002/2002-minardi.lod1.glb",
-     "bytes": 1860352,
-     "sha256": "ba8939379a20788b",
+     "bytes": 1872172,
+     "sha256": "ebad180ddf575fdf",
      "triangles": 42638
     },
     {
      "file": "cars/2002/2002-minardi.lod2.glb",
-     "bytes": 827904,
-     "sha256": "24438ebfb12c8fcc",
+     "bytes": 833460,
+     "sha256": "ed41ec7b6695c62c",
      "triangles": 12783
     }
    ],
    "hero": {
     "file": "cars/2002/2002-minardi.hero.glb",
-    "bytes": 3870152,
-    "sha256": "1235154191e369da",
+    "bytes": 3890628,
+    "sha256": "a478e4edbd0cbc50",
     "triangles": 106615,
     "textureSize": [
      2048,
@@ -2612,27 +2612,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-renault.lod0.glb",
-     "bytes": 2160148,
-     "sha256": "45454058ac9b44cd",
+     "bytes": 2170116,
+     "sha256": "f7295476e4e1fef5",
      "triangles": 109864
     },
     {
      "file": "cars/2002/2002-renault.lod1.glb",
-     "bytes": 1216124,
-     "sha256": "87bb8f115591a71b",
+     "bytes": 1223640,
+     "sha256": "da09ff581d00114e",
      "triangles": 43934
     },
     {
      "file": "cars/2002/2002-renault.lod2.glb",
-     "bytes": 569804,
-     "sha256": "6dcbee49e4adceb0",
+     "bytes": 571348,
+     "sha256": "eee821c97511aeb0",
      "triangles": 13169
     }
    ],
    "hero": {
     "file": "cars/2002/2002-renault.hero.glb",
-    "bytes": 2898400,
-    "sha256": "b61e7a3cf43d98f8",
+    "bytes": 2922572,
+    "sha256": "a83f1f05a1177dd9",
     "triangles": 109864,
     "textureSize": [
      2048,
@@ -2715,27 +2715,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-sauber.lod0.glb",
-     "bytes": 3134648,
-     "sha256": "1b5fa58964e6f816",
+     "bytes": 3143716,
+     "sha256": "dee3ebb789f24495",
      "triangles": 110302
     },
     {
      "file": "cars/2002/2002-sauber.lod1.glb",
-     "bytes": 1754836,
-     "sha256": "eaa06135453f5868",
+     "bytes": 1767300,
+     "sha256": "0a3ab6100b00f11d",
      "triangles": 44113
     },
     {
      "file": "cars/2002/2002-sauber.lod2.glb",
-     "bytes": 805744,
-     "sha256": "5b0ca5e9f8f815e2",
+     "bytes": 812780,
+     "sha256": "b3c733704567e770",
      "triangles": 13227
     }
    ],
    "hero": {
     "file": "cars/2002/2002-sauber.hero.glb",
-    "bytes": 3352660,
-    "sha256": "f455727623896173",
+    "bytes": 3363172,
+    "sha256": "26774b683dc195d3",
     "triangles": 110302,
     "textureSize": [
      2048,
@@ -2818,27 +2818,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-toyota.lod0.glb",
-     "bytes": 4112512,
-     "sha256": "6788968760673669",
+     "bytes": 4117564,
+     "sha256": "7fb25b33f49007dd",
      "triangles": 111102
     },
     {
      "file": "cars/2002/2002-toyota.lod1.glb",
-     "bytes": 2119344,
-     "sha256": "bc5ccdda812c56c4",
+     "bytes": 2128888,
+     "sha256": "ad45bfb2ef1ffdc8",
      "triangles": 44436
     },
     {
      "file": "cars/2002/2002-toyota.lod2.glb",
-     "bytes": 889000,
-     "sha256": "bd1abca90d6446ad",
+     "bytes": 894000,
+     "sha256": "3836fa7979a3e8b3",
      "triangles": 13321
     }
    ],
    "hero": {
     "file": "cars/2002/2002-toyota.hero.glb",
-    "bytes": 4498980,
-    "sha256": "39c0606e25d3714b",
+    "bytes": 4496144,
+    "sha256": "bb6094d7a7ff0e70",
     "triangles": 111102,
     "textureSize": [
      2048,
@@ -2921,27 +2921,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-williams.lod0.glb",
-     "bytes": 2287756,
-     "sha256": "ccf7836bd5cb7c61",
+     "bytes": 2300268,
+     "sha256": "b325b0f337ca4e6b",
      "triangles": 151034
     },
     {
      "file": "cars/2002/2002-williams.lod1.glb",
-     "bytes": 1395572,
-     "sha256": "8480e9e1c05be4dc",
+     "bytes": 1404540,
+     "sha256": "e21c36b2543d41db",
      "triangles": 60407
     },
     {
      "file": "cars/2002/2002-williams.lod2.glb",
-     "bytes": 662776,
-     "sha256": "b90a38171e842c30",
+     "bytes": 666844,
+     "sha256": "c9d6a1bd1a3b5ef1",
      "triangles": 20757
     }
    ],
    "hero": {
     "file": "cars/2002/2002-williams.hero.glb",
-    "bytes": 2814456,
-    "sha256": "1fe070f1a7ec1725",
+    "bytes": 2809080,
+    "sha256": "807a5a90e697e607",
     "triangles": 151034,
     "textureSize": [
      2048,
@@ -3024,20 +3024,20 @@
    "lods": [
     {
      "file": "cars/2003/2003-renault.lod0.glb",
-     "bytes": 1621868,
-     "sha256": "a6991cbb4fc9b406",
+     "bytes": 1614508,
+     "sha256": "c662ca636f9c23a0",
      "triangles": 110721
     },
     {
      "file": "cars/2003/2003-renault.lod1.glb",
-     "bytes": 991408,
-     "sha256": "5f53b66108fbf7fb",
+     "bytes": 993480,
+     "sha256": "40e6fa359c986d67",
      "triangles": 44280
     },
     {
      "file": "cars/2003/2003-renault.lod2.glb",
-     "bytes": 473368,
-     "sha256": "551897c6c9c1ca06",
+     "bytes": 475028,
+     "sha256": "ab9bef4ff1fc24e2",
      "triangles": 13277
     }
    ],
@@ -3117,20 +3117,20 @@
    "lods": [
     {
      "file": "cars/2004/2004-ferrari.lod0.glb",
-     "bytes": 4306748,
-     "sha256": "2ebb0c91918280af",
+     "bytes": 4252740,
+     "sha256": "1a50a3f2880d0a3f",
      "triangles": 262449
     },
     {
      "file": "cars/2004/2004-ferrari.lod1.glb",
-     "bytes": 2543136,
-     "sha256": "b53f093ef1fadf3e",
+     "bytes": 2531316,
+     "sha256": "94b8d4c4fa6561c3",
      "triangles": 104964
     },
     {
      "file": "cars/2004/2004-ferrari.lod2.glb",
-     "bytes": 1005184,
-     "sha256": "a121d30e5882c44a",
+     "bytes": 1004084,
+     "sha256": "083d0e5321875433",
      "triangles": 31473
     }
    ],
@@ -3210,27 +3210,27 @@
    "lods": [
     {
      "file": "cars/2004/2004-mclaren.lod0.glb",
-     "bytes": 4749608,
-     "sha256": "3c258fb0e6e82cb6",
+     "bytes": 4735352,
+     "sha256": "be531968d7cae8d8",
      "triangles": 293813
     },
     {
      "file": "cars/2004/2004-mclaren.lod1.glb",
-     "bytes": 2324560,
-     "sha256": "6c244a14ac01c665",
+     "bytes": 2324524,
+     "sha256": "0c6d7873501ebc28",
      "triangles": 117518
     },
     {
      "file": "cars/2004/2004-mclaren.lod2.glb",
-     "bytes": 897800,
-     "sha256": "d6a7c80411acf570",
+     "bytes": 900168,
+     "sha256": "727ba76e2a789830",
      "triangles": 35158
     }
    ],
    "hero": {
     "file": "cars/2004/2004-mclaren.hero.glb",
-    "bytes": 5411804,
-    "sha256": "c5311cf6742659bd",
+    "bytes": 5399004,
+    "sha256": "c1be34d834df2ee8",
     "triangles": 293813,
     "textureSize": [
      2048,
@@ -3313,27 +3313,27 @@
    "lods": [
     {
      "file": "cars/2004/2004-renault.lod0.glb",
-     "bytes": 3116420,
-     "sha256": "165b7db3575043e1",
+     "bytes": 3119628,
+     "sha256": "4a73ea18d62b3338",
      "triangles": 184874
     },
     {
      "file": "cars/2004/2004-renault.lod1.glb",
-     "bytes": 1737564,
-     "sha256": "ee764a566371b69e",
+     "bytes": 1735820,
+     "sha256": "869436822896dcdd",
      "triangles": 73939
     },
     {
      "file": "cars/2004/2004-renault.lod2.glb",
-     "bytes": 804232,
-     "sha256": "c9c96dd7f9579491",
+     "bytes": 807152,
+     "sha256": "56f5016e4fa5a712",
      "triangles": 22175
     }
    ],
    "hero": {
     "file": "cars/2004/2004-renault.hero.glb",
-    "bytes": 3732956,
-    "sha256": "5557398d162ebc7f",
+    "bytes": 3719864,
+    "sha256": "08613a945d6dcfe2",
     "triangles": 184874,
     "textureSize": [
      2048,
@@ -3416,27 +3416,27 @@
    "lods": [
     {
      "file": "cars/2005/2005-bar.lod0.glb",
-     "bytes": 3405628,
-     "sha256": "49164a0951d75473",
+     "bytes": 3403804,
+     "sha256": "acabe028747e6acc",
      "triangles": 128062
     },
     {
      "file": "cars/2005/2005-bar.lod1.glb",
-     "bytes": 2265492,
-     "sha256": "1477e39e8cb7c788",
+     "bytes": 2276636,
+     "sha256": "e9216c0ad40a49da",
      "triangles": 51216
     },
     {
      "file": "cars/2005/2005-bar.lod2.glb",
-     "bytes": 994268,
-     "sha256": "df496343575c7b2c",
+     "bytes": 997800,
+     "sha256": "f6afc39836cf697a",
      "triangles": 15354
     }
    ],
    "hero": {
     "file": "cars/2005/2005-bar.hero.glb",
-    "bytes": 3696564,
-    "sha256": "a2ef5151346b7ab9",
+    "bytes": 3684216,
+    "sha256": "7855cabed2680cd7",
     "triangles": 128062,
     "textureSize": [
      2048,
@@ -3518,20 +3518,20 @@
    "lods": [
     {
      "file": "cars/2005/2005-ferrari.lod0.glb",
-     "bytes": 3211692,
-     "sha256": "14a9b6e9923215ca",
+     "bytes": 3158264,
+     "sha256": "47018f860423caa7",
      "triangles": 156052
     },
     {
      "file": "cars/2005/2005-ferrari.lod1.glb",
-     "bytes": 2086104,
-     "sha256": "985ebc7bea6c98f7",
+     "bytes": 2081296,
+     "sha256": "0c422692a49463d8",
      "triangles": 62412
     },
     {
      "file": "cars/2005/2005-ferrari.lod2.glb",
-     "bytes": 993552,
-     "sha256": "2a10d6eb8a0ff92e",
+     "bytes": 993464,
+     "sha256": "0ccf70ac9c375db6",
      "triangles": 18714
     }
    ],
@@ -3610,20 +3610,20 @@
    "lods": [
     {
      "file": "cars/2005/2005-jordan.lod0.glb",
-     "bytes": 2903928,
-     "sha256": "c5fab71150f176d5",
+     "bytes": 2902164,
+     "sha256": "1b3284b79c973331",
      "triangles": 112375
     },
     {
      "file": "cars/2005/2005-jordan.lod1.glb",
-     "bytes": 1932900,
-     "sha256": "5997bd7625263f90",
+     "bytes": 1942064,
+     "sha256": "03a99eb474a1e542",
      "triangles": 44941
     },
     {
      "file": "cars/2005/2005-jordan.lod2.glb",
-     "bytes": 899544,
-     "sha256": "21eaa13364a142fc",
+     "bytes": 904892,
+     "sha256": "e5327cd000d5e277",
      "triangles": 13475
     }
    ],
@@ -3702,27 +3702,27 @@
    "lods": [
     {
      "file": "cars/2005/2005-mclaren.lod0.glb",
-     "bytes": 3450892,
-     "sha256": "480f32372a05f367",
+     "bytes": 3442652,
+     "sha256": "6202ef33b8aa3ba2",
      "triangles": 104656
     },
     {
      "file": "cars/2005/2005-mclaren.lod1.glb",
-     "bytes": 1998132,
-     "sha256": "6a63987c5a8abada",
+     "bytes": 2007488,
+     "sha256": "7c26c9f74a0317b3",
      "triangles": 41840
     },
     {
      "file": "cars/2005/2005-mclaren.lod2.glb",
-     "bytes": 921788,
-     "sha256": "d0828b212f3397cd",
+     "bytes": 925676,
+     "sha256": "b64b272abf1bbeda",
      "triangles": 12544
     }
    ],
    "hero": {
     "file": "cars/2005/2005-mclaren.hero.glb",
-    "bytes": 3844884,
-    "sha256": "0dfb27ce5bb90c4f",
+    "bytes": 3831884,
+    "sha256": "d44bf333545bcc42",
     "triangles": 104656,
     "textureSize": [
      2048,
@@ -3804,20 +3804,20 @@
    "lods": [
     {
      "file": "cars/2005/2005-minardi.lod0.glb",
-     "bytes": 2512712,
-     "sha256": "053fa235ba831f0c",
+     "bytes": 2516324,
+     "sha256": "b4c99814f1cdc309",
      "triangles": 75812
     },
     {
      "file": "cars/2005/2005-minardi.lod1.glb",
-     "bytes": 1689420,
-     "sha256": "e0e0839df7e2d284",
+     "bytes": 1700928,
+     "sha256": "a213451356bd4774",
      "triangles": 30315
     },
     {
      "file": "cars/2005/2005-minardi.lod2.glb",
-     "bytes": 827540,
-     "sha256": "57028d371500930d",
+     "bytes": 832840,
+     "sha256": "a55c10be7e0787f3",
      "triangles": 9088
     }
    ],
@@ -3896,20 +3896,20 @@
    "lods": [
     {
      "file": "cars/2005/2005-renault.lod0.glb",
-     "bytes": 3258132,
-     "sha256": "8b7b5d2cb8b4e7ea",
+     "bytes": 3238244,
+     "sha256": "2d0e89fe54fb5a24",
      "triangles": 92551
     },
     {
      "file": "cars/2005/2005-renault.lod1.glb",
-     "bytes": 2186028,
-     "sha256": "d6ab0a5d94859bae",
+     "bytes": 2194956,
+     "sha256": "a9fe912ab6581fe0",
      "triangles": 37013
     },
     {
      "file": "cars/2005/2005-renault.lod2.glb",
-     "bytes": 1010164,
-     "sha256": "88e017fdb2b0d12b",
+     "bytes": 1016580,
+     "sha256": "c2acd455fc595bc5",
      "triangles": 11096
     }
    ],
@@ -3988,20 +3988,20 @@
    "lods": [
     {
      "file": "cars/2005/2005-sauber.lod0.glb",
-     "bytes": 3493236,
-     "sha256": "ab1c0586ad731045",
+     "bytes": 3479608,
+     "sha256": "8e52204f76f81b26",
      "triangles": 75439
     },
     {
      "file": "cars/2005/2005-sauber.lod1.glb",
-     "bytes": 2079564,
-     "sha256": "6cacaa5485907759",
+     "bytes": 2089320,
+     "sha256": "c19bbb4b4f577db5",
      "triangles": 30169
     },
     {
      "file": "cars/2005/2005-sauber.lod2.glb",
-     "bytes": 935600,
-     "sha256": "e9ed82964bb3ceac",
+     "bytes": 938800,
+     "sha256": "8664c881292bc2f8",
      "triangles": 9044
     }
    ],
@@ -4080,20 +4080,20 @@
    "lods": [
     {
      "file": "cars/2005/2005-toyota.lod0.glb",
-     "bytes": 4601236,
-     "sha256": "c41cd990e3d6d797",
+     "bytes": 4594728,
+     "sha256": "268e4a92266fd3b4",
      "triangles": 135551
     },
     {
      "file": "cars/2005/2005-toyota.lod1.glb",
-     "bytes": 2459684,
-     "sha256": "bc4a6dc238b54df4",
+     "bytes": 2469196,
+     "sha256": "f95752037498e80f",
      "triangles": 54213
     },
     {
      "file": "cars/2005/2005-toyota.lod2.glb",
-     "bytes": 1047232,
-     "sha256": "49356e1b6193b6dc",
+     "bytes": 1051624,
+     "sha256": "bf4da206773b2aa4",
      "triangles": 16257
     }
    ],
@@ -4172,20 +4172,20 @@
    "lods": [
     {
      "file": "cars/2005/2005-williams.lod0.glb",
-     "bytes": 3428228,
-     "sha256": "fe38755636c689b9",
+     "bytes": 3404716,
+     "sha256": "f0081cd63196acc8",
      "triangles": 65232
     },
     {
      "file": "cars/2005/2005-williams.lod1.glb",
-     "bytes": 2020452,
-     "sha256": "a65380d880ad8e14",
+     "bytes": 2031696,
+     "sha256": "4a35770e79a38d85",
      "triangles": 26084
     },
     {
      "file": "cars/2005/2005-williams.lod2.glb",
-     "bytes": 864612,
-     "sha256": "0e60bddcd92df113",
+     "bytes": 870036,
+     "sha256": "06b873ae93dc1232",
      "triangles": 7820
     }
    ],
@@ -4264,27 +4264,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-ferrari.lod0.glb",
-     "bytes": 4575780,
-     "sha256": "1a87fbc3d0b84a58",
+     "bytes": 4587636,
+     "sha256": "468ffe1bcf7c9218",
      "triangles": 204037
     },
     {
      "file": "cars/2006/2006-ferrari.lod1.glb",
-     "bytes": 2271308,
-     "sha256": "617e08d467ba65c1",
+     "bytes": 2276052,
+     "sha256": "93657cc30768c479",
      "triangles": 81611
     },
     {
      "file": "cars/2006/2006-ferrari.lod2.glb",
-     "bytes": 901308,
-     "sha256": "af087397ecf67614",
+     "bytes": 906108,
+     "sha256": "d2406066954d0ed4",
      "triangles": 24476
     }
    ],
    "hero": {
     "file": "cars/2006/2006-ferrari.hero.glb",
-    "bytes": 6547180,
-    "sha256": "b40f60ddb6bb2ed2",
+    "bytes": 6457104,
+    "sha256": "d8d3f1572165d5d1",
     "triangles": 204037,
     "textureSize": [
      2048,
@@ -4367,27 +4367,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-honda.lod0.glb",
-     "bytes": 3318392,
-     "sha256": "41650e71888d55e5",
+     "bytes": 3323624,
+     "sha256": "aed2a41b3a695a33",
      "triangles": 171196
     },
     {
      "file": "cars/2006/2006-honda.lod1.glb",
-     "bytes": 1810460,
-     "sha256": "28aaadfd919d3ddd",
+     "bytes": 1817372,
+     "sha256": "276ab6add7eb0bbd",
      "triangles": 68471
     },
     {
      "file": "cars/2006/2006-honda.lod2.glb",
-     "bytes": 767392,
-     "sha256": "52ac8059301ae5e0",
+     "bytes": 769848,
+     "sha256": "54447a67158a548b",
      "triangles": 20537
     }
    ],
    "hero": {
     "file": "cars/2006/2006-honda.hero.glb",
-    "bytes": 4448164,
-    "sha256": "9c36f3ca64c6b231",
+    "bytes": 4380432,
+    "sha256": "9dc48c8d7e81b870",
     "triangles": 171196,
     "textureSize": [
      2048,
@@ -4470,27 +4470,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-mclaren.lod0.glb",
-     "bytes": 3474156,
-     "sha256": "728170dbd45878ef",
+     "bytes": 3476932,
+     "sha256": "526cbbeb031ca62a",
      "triangles": 66653
     },
     {
      "file": "cars/2006/2006-mclaren.lod1.glb",
-     "bytes": 1522008,
-     "sha256": "87abdef8899cb7da",
+     "bytes": 1523464,
+     "sha256": "f4ccc3f80fd5ee27",
      "triangles": 26654
     },
     {
      "file": "cars/2006/2006-mclaren.lod2.glb",
-     "bytes": 609752,
-     "sha256": "52ba8181fb3af3a2",
+     "bytes": 613148,
+     "sha256": "8ec370ab0d611f6b",
      "triangles": 7984
     }
    ],
    "hero": {
     "file": "cars/2006/2006-mclaren.hero.glb",
-    "bytes": 4554356,
-    "sha256": "9c84cb49c2d41f9e",
+    "bytes": 4528652,
+    "sha256": "2fca41f3f76128a0",
     "triangles": 66653,
     "textureSize": [
      2048,
@@ -4573,27 +4573,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-midland.lod0.glb",
-     "bytes": 3522324,
-     "sha256": "3fe17603d0b0b447",
+     "bytes": 3533444,
+     "sha256": "b39aa77bde9277ff",
      "triangles": 169384
     },
     {
      "file": "cars/2006/2006-midland.lod1.glb",
-     "bytes": 1933024,
-     "sha256": "486924edd40dad06",
+     "bytes": 1936532,
+     "sha256": "f8a090ea42e705ba",
      "triangles": 67749
     },
     {
      "file": "cars/2006/2006-midland.lod2.glb",
-     "bytes": 806900,
-     "sha256": "eeec049dc0831521",
+     "bytes": 809200,
+     "sha256": "0dd0a67acdc30a32",
      "triangles": 20317
     }
    ],
    "hero": {
     "file": "cars/2006/2006-midland.hero.glb",
-    "bytes": 4775736,
-    "sha256": "dc445f11ece436ec",
+    "bytes": 4731568,
+    "sha256": "f5b21dd96470ec8c",
     "triangles": 169384,
     "textureSize": [
      2048,
@@ -4676,27 +4676,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-red-bull.lod0.glb",
-     "bytes": 3321276,
-     "sha256": "969f1c51728b3729",
+     "bytes": 3315308,
+     "sha256": "993e700e451b12fd",
      "triangles": 169829
     },
     {
      "file": "cars/2006/2006-red-bull.lod1.glb",
-     "bytes": 1810764,
-     "sha256": "dddf71de29eb575f",
+     "bytes": 1810956,
+     "sha256": "10f0ecf5c383cb75",
      "triangles": 67928
     },
     {
      "file": "cars/2006/2006-red-bull.lod2.glb",
-     "bytes": 766148,
-     "sha256": "c7207e3dd2faa2b0",
+     "bytes": 766852,
+     "sha256": "875a2f949eaf40db",
      "triangles": 20373
     }
    ],
    "hero": {
     "file": "cars/2006/2006-red-bull.hero.glb",
-    "bytes": 4344912,
-    "sha256": "669528d627de000b",
+    "bytes": 4278744,
+    "sha256": "48f95b74515385b0",
     "triangles": 169829,
     "textureSize": [
      2048,
@@ -4779,27 +4779,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-renault.lod0.glb",
-     "bytes": 3564992,
-     "sha256": "3a77a640317f84c9",
+     "bytes": 3570516,
+     "sha256": "42b9499f7320f5e2",
      "triangles": 173643
     },
     {
      "file": "cars/2006/2006-renault.lod1.glb",
-     "bytes": 1908308,
-     "sha256": "d8de374f2bf01934",
+     "bytes": 1916092,
+     "sha256": "6a9d43537ecd4cb0",
      "triangles": 69451
     },
     {
      "file": "cars/2006/2006-renault.lod2.glb",
-     "bytes": 796744,
-     "sha256": "cb29bcc67dc66b9c",
+     "bytes": 799592,
+     "sha256": "9227ee0a625aa33c",
      "triangles": 20830
     }
    ],
    "hero": {
     "file": "cars/2006/2006-renault.hero.glb",
-    "bytes": 4671068,
-    "sha256": "a3082e6bc9114277",
+    "bytes": 4622512,
+    "sha256": "774a5a28bcbe8316",
     "triangles": 173643,
     "textureSize": [
      2048,
@@ -4882,27 +4882,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-super-aguri.lod0.glb",
-     "bytes": 3055076,
-     "sha256": "e5f49d03f56ff3ba",
+     "bytes": 3059420,
+     "sha256": "7af735c9a4194475",
      "triangles": 171516
     },
     {
      "file": "cars/2006/2006-super-aguri.lod1.glb",
-     "bytes": 1690712,
-     "sha256": "7ba7069da8f0554b",
+     "bytes": 1699616,
+     "sha256": "ca389ac04b9e52d6",
      "triangles": 68599
     },
     {
      "file": "cars/2006/2006-super-aguri.lod2.glb",
-     "bytes": 731848,
-     "sha256": "f5de7f19fc589168",
+     "bytes": 734984,
+     "sha256": "342e35e2b98cc54d",
      "triangles": 20571
     }
    ],
    "hero": {
     "file": "cars/2006/2006-super-aguri.hero.glb",
-    "bytes": 4075188,
-    "sha256": "95b660b55f29f8f4",
+    "bytes": 4043856,
+    "sha256": "4e0d3ed0e0f58d86",
     "triangles": 171516,
     "textureSize": [
      2048,
@@ -4985,27 +4985,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-toro-rosso.lod0.glb",
-     "bytes": 1983036,
-     "sha256": "65c372e415d2d53d",
+     "bytes": 1994468,
+     "sha256": "6a3fefee039638af",
      "triangles": 59550
     },
     {
      "file": "cars/2006/2006-toro-rosso.lod1.glb",
-     "bytes": 952892,
-     "sha256": "369dedb3b87b41dd",
+     "bytes": 961916,
+     "sha256": "e6d957ae62fb8c54",
      "triangles": 23813
     },
     {
      "file": "cars/2006/2006-toro-rosso.lod2.glb",
-     "bytes": 450116,
-     "sha256": "2858bce4f5e32086",
+     "bytes": 455108,
+     "sha256": "3c54c9ee266489e0",
      "triangles": 7137
     }
    ],
    "hero": {
     "file": "cars/2006/2006-toro-rosso.hero.glb",
-    "bytes": 3326196,
-    "sha256": "2ca39dc4bf05006b",
+    "bytes": 3310076,
+    "sha256": "cd9a696281b42241",
     "triangles": 59550,
     "textureSize": [
      2048,
@@ -5088,27 +5088,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-toyota.lod0.glb",
-     "bytes": 3539872,
-     "sha256": "3b13b86781b572fa",
+     "bytes": 3547660,
+     "sha256": "cb24e29920d60040",
      "triangles": 171038
     },
     {
      "file": "cars/2006/2006-toyota.lod1.glb",
-     "bytes": 1916636,
-     "sha256": "e904faa78338c405",
+     "bytes": 1923188,
+     "sha256": "5896179c5a0c44e8",
      "triangles": 68406
     },
     {
      "file": "cars/2006/2006-toyota.lod2.glb",
-     "bytes": 793756,
-     "sha256": "764725a95f9d53e2",
+     "bytes": 795492,
+     "sha256": "14f1345d8091bcc1",
      "triangles": 20514
     }
    ],
    "hero": {
     "file": "cars/2006/2006-toyota.hero.glb",
-    "bytes": 4458824,
-    "sha256": "77f2ba5cc54d16b2",
+    "bytes": 4432340,
+    "sha256": "10d14618fffb6cab",
     "triangles": 171038,
     "textureSize": [
      2048,
@@ -5191,27 +5191,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-williams.lod0.glb",
-     "bytes": 3511232,
-     "sha256": "93e85c88ae153e26",
+     "bytes": 3520336,
+     "sha256": "2bf14dc1003045aa",
      "triangles": 168805
     },
     {
      "file": "cars/2006/2006-williams.lod1.glb",
-     "bytes": 1918312,
-     "sha256": "4c5d0c5582a722b9",
+     "bytes": 1925004,
+     "sha256": "af788b4f4e7611fb",
      "triangles": 67515
     },
     {
      "file": "cars/2006/2006-williams.lod2.glb",
-     "bytes": 783268,
-     "sha256": "131976f142cf8158",
+     "bytes": 785968,
+     "sha256": "cd60caf49ae793a2",
      "triangles": 20249
     }
    ],
    "hero": {
     "file": "cars/2006/2006-williams.hero.glb",
-    "bytes": 4369852,
-    "sha256": "1fd289b9113f66ab",
+    "bytes": 4351472,
+    "sha256": "06aed3d350396324",
     "triangles": 168805,
     "textureSize": [
      2048,
@@ -5294,27 +5294,27 @@
    "lods": [
     {
      "file": "cars/2007/2007-ferrari.lod0.glb",
-     "bytes": 3681516,
-     "sha256": "fb50194ab94f40e3",
+     "bytes": 3662184,
+     "sha256": "ed77a494a8ac9c4d",
      "triangles": 166740
     },
     {
      "file": "cars/2007/2007-ferrari.lod1.glb",
-     "bytes": 2091848,
-     "sha256": "93b9103ec50e4804",
+     "bytes": 2095924,
+     "sha256": "ef0fd99ab44f742f",
      "triangles": 66691
     },
     {
      "file": "cars/2007/2007-ferrari.lod2.glb",
-     "bytes": 815132,
-     "sha256": "b716a1adf456a183",
+     "bytes": 818132,
+     "sha256": "a3fb8d540f933420",
      "triangles": 20000
     }
    ],
    "hero": {
     "file": "cars/2007/2007-ferrari.hero.glb",
-    "bytes": 4138560,
-    "sha256": "834682f0934f5e72",
+    "bytes": 4119228,
+    "sha256": "564a8f2f47eb9de0",
     "triangles": 166740,
     "textureSize": [
      2048,
@@ -5397,27 +5397,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-bmw-sauber.lod0.glb",
-     "bytes": 5846864,
-     "sha256": "30f63f92897093ed",
+     "bytes": 5858168,
+     "sha256": "1fe0dffde3ef28e5",
      "triangles": 172812
     },
     {
      "file": "cars/2008/2008-bmw-sauber.lod1.glb",
-     "bytes": 2406576,
-     "sha256": "1347d154fd68f7e8",
+     "bytes": 2411504,
+     "sha256": "0cafc1dafe6c5f9a",
      "triangles": 69120
     },
     {
      "file": "cars/2008/2008-bmw-sauber.lod2.glb",
-     "bytes": 893800,
-     "sha256": "f7dc76310cdca23e",
+     "bytes": 895140,
+     "sha256": "162375ea0ecf860d",
      "triangles": 20731
     }
    ],
    "hero": {
     "file": "cars/2008/2008-bmw-sauber.hero.glb",
-    "bytes": 6504516,
-    "sha256": "51bd56b2220ccc85",
+    "bytes": 6484916,
+    "sha256": "3065e2e744b26020",
     "triangles": 172812,
     "textureSize": [
      2048,
@@ -5500,27 +5500,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-ferrari.lod0.glb",
-     "bytes": 2651852,
-     "sha256": "0c5340823bd5e897",
+     "bytes": 2654372,
+     "sha256": "9859b902cd82cdf5",
      "triangles": 174202
     },
     {
      "file": "cars/2008/2008-ferrari.lod1.glb",
-     "bytes": 1427716,
-     "sha256": "5f95217a1072de49",
+     "bytes": 1432788,
+     "sha256": "bd50d4597c63bbd8",
      "triangles": 69673
     },
     {
      "file": "cars/2008/2008-ferrari.lod2.glb",
-     "bytes": 546136,
-     "sha256": "011208be84dbde12",
+     "bytes": 551956,
+     "sha256": "000db14b7f200e32",
      "triangles": 20895
     }
    ],
    "hero": {
     "file": "cars/2008/2008-ferrari.hero.glb",
-    "bytes": 3728936,
-    "sha256": "c70bda835e5477e2",
+    "bytes": 3666000,
+    "sha256": "aa412d7b751997cc",
     "triangles": 174202,
     "textureSize": [
      2048,
@@ -5602,27 +5602,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-force-india.lod0.glb",
-     "bytes": 5571908,
-     "sha256": "137750d6f86707a5",
+     "bytes": 5581240,
+     "sha256": "8d26d1aae5d930e2",
      "triangles": 164943
     },
     {
      "file": "cars/2008/2008-force-india.lod1.glb",
-     "bytes": 2408824,
-     "sha256": "ff6645b3ae1c2e5c",
+     "bytes": 2414064,
+     "sha256": "4296a18f74a75d24",
      "triangles": 65970
     },
     {
      "file": "cars/2008/2008-force-india.lod2.glb",
-     "bytes": 897648,
-     "sha256": "e584db1b31552457",
+     "bytes": 899636,
+     "sha256": "7403da4bbb9b8637",
      "triangles": 19785
     }
    ],
    "hero": {
     "file": "cars/2008/2008-force-india.hero.glb",
-    "bytes": 6409464,
-    "sha256": "db8add0875e01f8b",
+    "bytes": 6370052,
+    "sha256": "29f84542a88e5d28",
     "triangles": 164943,
     "textureSize": [
      2048,
@@ -5704,27 +5704,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-honda.lod0.glb",
-     "bytes": 6100100,
-     "sha256": "3f1394730141d0ae",
+     "bytes": 6090996,
+     "sha256": "c452dd4a8ccff243",
      "triangles": 174392
     },
     {
      "file": "cars/2008/2008-honda.lod1.glb",
-     "bytes": 2641016,
-     "sha256": "7ac3774f02bffc4f",
+     "bytes": 2648704,
+     "sha256": "e3421d26765b8f7c",
      "triangles": 69751
     },
     {
      "file": "cars/2008/2008-honda.lod2.glb",
-     "bytes": 995952,
-     "sha256": "8f456a748e9c1f86",
+     "bytes": 998936,
+     "sha256": "bf72bf6da618a7f0",
      "triangles": 20917
     }
    ],
    "hero": {
     "file": "cars/2008/2008-honda.hero.glb",
-    "bytes": 7388196,
-    "sha256": "75c01fbe853cf41d",
+    "bytes": 7338140,
+    "sha256": "ab2899e4e0b1152b",
     "triangles": 174392,
     "textureSize": [
      2048,
@@ -5806,27 +5806,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-mclaren.lod0.glb",
-     "bytes": 4643744,
-     "sha256": "2c3ec15a8736432a",
+     "bytes": 4639536,
+     "sha256": "7b33c0250f999f65",
      "triangles": 125327
     },
     {
      "file": "cars/2008/2008-mclaren.lod1.glb",
-     "bytes": 2262452,
-     "sha256": "600d195d179b41a4",
+     "bytes": 2264052,
+     "sha256": "fedf76a0da5505ea",
      "triangles": 50123
     },
     {
      "file": "cars/2008/2008-mclaren.lod2.glb",
-     "bytes": 889176,
-     "sha256": "a0b76982ab9c7dfa",
+     "bytes": 890812,
+     "sha256": "a2b04f388fe6a26e",
      "triangles": 15031
     }
    ],
    "hero": {
     "file": "cars/2008/2008-mclaren.hero.glb",
-    "bytes": 5796992,
-    "sha256": "20204c1e2cd070cc",
+    "bytes": 5726028,
+    "sha256": "f510aebc0cd3db3d",
     "triangles": 125327,
     "textureSize": [
      2048,
@@ -5909,27 +5909,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-red-bull.lod0.glb",
-     "bytes": 5250404,
-     "sha256": "37122dfe0cfe5f91",
+     "bytes": 5252568,
+     "sha256": "6b378365d497f726",
      "triangles": 170858
     },
     {
      "file": "cars/2008/2008-red-bull.lod1.glb",
-     "bytes": 2322560,
-     "sha256": "d4ef02c37fd34cbb",
+     "bytes": 2333020,
+     "sha256": "b15c6e0861edac58",
      "triangles": 68337
     },
     {
      "file": "cars/2008/2008-red-bull.lod2.glb",
-     "bytes": 884828,
-     "sha256": "4dc440b3a8e71077",
+     "bytes": 889372,
+     "sha256": "56746a64dba94286",
      "triangles": 20492
     }
    ],
    "hero": {
     "file": "cars/2008/2008-red-bull.hero.glb",
-    "bytes": 6614764,
-    "sha256": "806583b2f410b9d1",
+    "bytes": 6563616,
+    "sha256": "86682fb55cc0da86",
     "triangles": 170858,
     "textureSize": [
      2048,
@@ -6011,27 +6011,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-renault.lod0.glb",
-     "bytes": 3764428,
-     "sha256": "57bfeded76faeeb0",
+     "bytes": 3781780,
+     "sha256": "e5383ddeb3242f59",
      "triangles": 172476
     },
     {
      "file": "cars/2008/2008-renault.lod1.glb",
-     "bytes": 1866396,
-     "sha256": "3e0f3d52fbc8d910",
+     "bytes": 1876948,
+     "sha256": "f289b10c54870845",
      "triangles": 68983
     },
     {
      "file": "cars/2008/2008-renault.lod2.glb",
-     "bytes": 769264,
-     "sha256": "d766518bd3f59289",
+     "bytes": 771144,
+     "sha256": "6094b594b0480ea7",
      "triangles": 20687
     }
    ],
    "hero": {
     "file": "cars/2008/2008-renault.hero.glb",
-    "bytes": 4781056,
-    "sha256": "f1dbf775877238dc",
+    "bytes": 4757760,
+    "sha256": "99705097458191a6",
     "triangles": 172476,
     "textureSize": [
      2048,
@@ -6114,27 +6114,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-super-aguri.lod0.glb",
-     "bytes": 3484224,
-     "sha256": "c2102040cf51a272",
+     "bytes": 3507216,
+     "sha256": "2018e72641796dc7",
      "triangles": 169615
     },
     {
      "file": "cars/2008/2008-super-aguri.lod1.glb",
-     "bytes": 1789296,
-     "sha256": "599a6c25970c1a35",
+     "bytes": 1798388,
+     "sha256": "e19811c7fdfb4595",
      "triangles": 67838
     },
     {
      "file": "cars/2008/2008-super-aguri.lod2.glb",
-     "bytes": 730712,
-     "sha256": "009b23582b35c4c3",
+     "bytes": 733216,
+     "sha256": "b542c64bf6e1858b",
      "triangles": 20345
     }
    ],
    "hero": {
     "file": "cars/2008/2008-super-aguri.hero.glb",
-    "bytes": 4547852,
-    "sha256": "538482ca1d199720",
+    "bytes": 4543588,
+    "sha256": "869e9187e2ba7406",
     "triangles": 169615,
     "textureSize": [
      2048,
@@ -6217,27 +6217,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-toro-rosso.lod0.glb",
-     "bytes": 4463308,
-     "sha256": "10ff20ecfffc4a08",
+     "bytes": 4477148,
+     "sha256": "ca5d7f41b336cbd6",
      "triangles": 173034
     },
     {
      "file": "cars/2008/2008-toro-rosso.lod1.glb",
-     "bytes": 2087176,
-     "sha256": "a6a81ed7591a4798",
+     "bytes": 2097872,
+     "sha256": "6472828de2047c87",
      "triangles": 69207
     },
     {
      "file": "cars/2008/2008-toro-rosso.lod2.glb",
-     "bytes": 814984,
-     "sha256": "f5d8b4c0b692b1c8",
+     "bytes": 820172,
+     "sha256": "43ff633da02d89dd",
      "triangles": 20755
     }
    ],
    "hero": {
     "file": "cars/2008/2008-toro-rosso.hero.glb",
-    "bytes": 5792224,
-    "sha256": "2a99b7261fc91ef2",
+    "bytes": 5779700,
+    "sha256": "a0522535852d9119",
     "triangles": 173034,
     "textureSize": [
      2048,
@@ -6320,27 +6320,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-williams.lod0.glb",
-     "bytes": 2576224,
-     "sha256": "b8e034e3b18b5029",
+     "bytes": 2588260,
+     "sha256": "8a6f3d0dab79bff2",
      "triangles": 168264
     },
     {
      "file": "cars/2008/2008-williams.lod1.glb",
-     "bytes": 1459576,
-     "sha256": "cf1f16293e43f555",
+     "bytes": 1465288,
+     "sha256": "43ea937bcdc1d007",
      "triangles": 67301
     },
     {
      "file": "cars/2008/2008-williams.lod2.glb",
-     "bytes": 599572,
-     "sha256": "4e5c4969ffae7b0b",
+     "bytes": 603808,
+     "sha256": "1a5b22481f4fb3ca",
      "triangles": 20183
     }
    ],
    "hero": {
     "file": "cars/2008/2008-williams.hero.glb",
-    "bytes": 3516052,
-    "sha256": "b1338a68ccc1f262",
+    "bytes": 3497524,
+    "sha256": "c5776977a5c8f6d2",
     "triangles": 168264,
     "textureSize": [
      2048,
@@ -6423,20 +6423,20 @@
    "lods": [
     {
      "file": "cars/2009/2009-bmw-sauber.lod0.glb",
-     "bytes": 5459208,
-     "sha256": "5698320fb813f60f",
+     "bytes": 5456712,
+     "sha256": "0db10084cd6b6edd",
      "triangles": 260059
     },
     {
      "file": "cars/2009/2009-bmw-sauber.lod1.glb",
-     "bytes": 2473060,
-     "sha256": "a035c45ccd063b10",
+     "bytes": 2472432,
+     "sha256": "0dbdd9a01e916207",
      "triangles": 94560
     },
     {
      "file": "cars/2009/2009-bmw-sauber.lod2.glb",
-     "bytes": 1032772,
-     "sha256": "eb58d609debe0ab0",
+     "bytes": 1032896,
+     "sha256": "97b903589c12e809",
      "triangles": 28358
     }
    ],
@@ -6496,8 +6496,8 @@
    ],
    "hero": {
     "file": "cars/2009/2009-bmw-sauber.hero.glb",
-    "bytes": 7539612,
-    "sha256": "1b80ff69b53f81e2",
+    "bytes": 7526060,
+    "sha256": "6fa3d05538a95f23",
     "triangles": 260059,
     "textureSize": [
      2048,
@@ -6526,27 +6526,27 @@
    "lods": [
     {
      "file": "cars/2009/2009-brawn.lod0.glb",
-     "bytes": 1856740,
-     "sha256": "5cf4d86b07c1c8f1",
+     "bytes": 1858928,
+     "sha256": "499d4a0114781406",
      "triangles": 34796
     },
     {
      "file": "cars/2009/2009-brawn.lod1.glb",
-     "bytes": 928204,
-     "sha256": "17fc2b64b1970222",
+     "bytes": 931736,
+     "sha256": "95fea943928de599",
      "triangles": 13913
     },
     {
      "file": "cars/2009/2009-brawn.lod2.glb",
-     "bytes": 402300,
-     "sha256": "9c7ec9e036be0077",
+     "bytes": 403836,
+     "sha256": "13c1ef34f36c861d",
      "triangles": 4165
     }
    ],
    "hero": {
     "file": "cars/2009/2009-brawn.hero.glb",
-    "bytes": 1849188,
-    "sha256": "c66863df7db2b590",
+    "bytes": 1851376,
+    "sha256": "91a203c70d069b02",
     "triangles": 34796,
     "textureSize": [
      2048,
@@ -6629,20 +6629,20 @@
    "lods": [
     {
      "file": "cars/2009/2009-ferrari.lod0.glb",
-     "bytes": 5508616,
-     "sha256": "b89d912e9485d350",
+     "bytes": 5515624,
+     "sha256": "726a81dd7d01d233",
      "triangles": 287473
     },
     {
      "file": "cars/2009/2009-ferrari.lod1.glb",
-     "bytes": 2578000,
-     "sha256": "94414231ecfacf0b",
+     "bytes": 2581372,
+     "sha256": "01bc2466e33bd4d2",
      "triangles": 114980
     },
     {
      "file": "cars/2009/2009-ferrari.lod2.glb",
-     "bytes": 1073972,
-     "sha256": "1572e18b10e860b1",
+     "bytes": 1076420,
+     "sha256": "886ebdf041ad29a5",
      "triangles": 34485
     }
    ],
@@ -6702,8 +6702,8 @@
    ],
    "hero": {
     "file": "cars/2009/2009-ferrari.hero.glb",
-    "bytes": 7763064,
-    "sha256": "ba4bea84eb28cded",
+    "bytes": 7728928,
+    "sha256": "21ea51bc9a1858e4",
     "triangles": 287473,
     "textureSize": [
      2048,
@@ -6732,20 +6732,20 @@
    "lods": [
     {
      "file": "cars/2009/2009-renault.lod0.glb",
-     "bytes": 6623888,
-     "sha256": "a666d0b776a2c470",
+     "bytes": 6640280,
+     "sha256": "73b5f705c6ccbfac",
      "triangles": 445066
     },
     {
      "file": "cars/2009/2009-renault.lod1.glb",
-     "bytes": 3583376,
-     "sha256": "14ff32fdaf71257f",
+     "bytes": 3588752,
+     "sha256": "bda7c8e1e8be974d",
      "triangles": 178008
     },
     {
      "file": "cars/2009/2009-renault.lod2.glb",
-     "bytes": 1473636,
-     "sha256": "f70db40838f01379",
+     "bytes": 1475992,
+     "sha256": "0edd3642399984dd",
      "triangles": 53394
     }
    ],
@@ -6805,8 +6805,8 @@
    ],
    "hero": {
     "file": "cars/2009/2009-renault.hero.glb",
-    "bytes": 7900456,
-    "sha256": "80ba3cb04adeea4c",
+    "bytes": 7913800,
+    "sha256": "29225b2565bb64eb",
     "triangles": 445066,
     "textureSize": [
      2048,
@@ -6835,20 +6835,20 @@
    "lods": [
     {
      "file": "cars/2009/2009-toro-rosso.lod0.glb",
-     "bytes": 5675224,
-     "sha256": "9352da70fc1d7591",
+     "bytes": 5683556,
+     "sha256": "17c63dde5040605b",
      "triangles": 264330
     },
     {
      "file": "cars/2009/2009-toro-rosso.lod1.glb",
-     "bytes": 2632076,
-     "sha256": "1e697e7dbea1961a",
+     "bytes": 2635464,
+     "sha256": "515e1b2648dc4dab",
      "triangles": 105725
     },
     {
      "file": "cars/2009/2009-toro-rosso.lod2.glb",
-     "bytes": 1086968,
-     "sha256": "66161617ed819ac2",
+     "bytes": 1088856,
+     "sha256": "6cba0f284460a674",
      "triangles": 31708
     }
    ],
@@ -6928,20 +6928,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-ferrari.lod0.glb",
-     "bytes": 1049900,
-     "sha256": "7f07956d06d2ef8f",
+     "bytes": 1051848,
+     "sha256": "0fc8e83ff3c6500d",
      "triangles": 38903
     },
     {
      "file": "cars/2010/2010-ferrari.lod1.glb",
-     "bytes": 541220,
-     "sha256": "911b57bc8cd2fa05",
+     "bytes": 548620,
+     "sha256": "28b94d3fdcb6d91c",
      "triangles": 15552
     },
     {
      "file": "cars/2010/2010-ferrari.lod2.glb",
-     "bytes": 198148,
-     "sha256": "2baac341fd0b9058",
+     "bytes": 201540,
+     "sha256": "eab14b1eb1c87cf7",
      "triangles": 4661
     }
    ],
@@ -7021,20 +7021,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-force-india.lod0.glb",
-     "bytes": 967356,
-     "sha256": "162195407f961beb",
+     "bytes": 968352,
+     "sha256": "25343fdc0414d8cb",
      "triangles": 37974
     },
     {
      "file": "cars/2010/2010-force-india.lod1.glb",
-     "bytes": 508172,
-     "sha256": "a34068f4ccd20b68",
+     "bytes": 513756,
+     "sha256": "9ca455923221c0de",
      "triangles": 15182
     },
     {
      "file": "cars/2010/2010-force-india.lod2.glb",
-     "bytes": 188144,
-     "sha256": "887fe741dda125f7",
+     "bytes": 191292,
+     "sha256": "b77312f947e8b3a3",
      "triangles": 4548
     }
    ],
@@ -7114,20 +7114,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-hrt.lod0.glb",
-     "bytes": 955692,
-     "sha256": "5a0d217a8597bacd",
+     "bytes": 957256,
+     "sha256": "1dce2ed001424539",
      "triangles": 34968
     },
     {
      "file": "cars/2010/2010-hrt.lod1.glb",
-     "bytes": 497548,
-     "sha256": "4d817b515b06e276",
+     "bytes": 505640,
+     "sha256": "e679efc28f1b66a1",
      "triangles": 13980
     },
     {
      "file": "cars/2010/2010-hrt.lod2.glb",
-     "bytes": 179520,
-     "sha256": "874a1c27674bc93f",
+     "bytes": 182472,
+     "sha256": "c75612e374c1cc43",
      "triangles": 4186
     }
    ],
@@ -7207,20 +7207,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-lotus-racing.lod0.glb",
-     "bytes": 926088,
-     "sha256": "5b132f1d8f69422e",
+     "bytes": 928152,
+     "sha256": "eabc87b8dc495a27",
      "triangles": 37948
     },
     {
      "file": "cars/2010/2010-lotus-racing.lod1.glb",
-     "bytes": 519900,
-     "sha256": "20fd3483e89fadbc",
+     "bytes": 524808,
+     "sha256": "a6cdd3c8858fe876",
      "triangles": 15172
     },
     {
      "file": "cars/2010/2010-lotus-racing.lod2.glb",
-     "bytes": 184636,
-     "sha256": "1560ed2645a597a6",
+     "bytes": 187836,
+     "sha256": "02a780096cb38f16",
      "triangles": 4545
     }
    ],
@@ -7300,20 +7300,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-mclaren.lod0.glb",
-     "bytes": 997040,
-     "sha256": "768ad644a895cf0f",
+     "bytes": 998512,
+     "sha256": "60b0acbffa94b790",
      "triangles": 36609
     },
     {
      "file": "cars/2010/2010-mclaren.lod1.glb",
-     "bytes": 527748,
-     "sha256": "27cfd65b88e8134b",
+     "bytes": 531852,
+     "sha256": "54947ef5a3fab7d8",
      "triangles": 14637
     },
     {
      "file": "cars/2010/2010-mclaren.lod2.glb",
-     "bytes": 194472,
-     "sha256": "0392ca9d79983771",
+     "bytes": 196320,
+     "sha256": "d47756bc0d67e877",
      "triangles": 4387
     }
    ],
@@ -7393,20 +7393,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-mercedes.lod0.glb",
-     "bytes": 898796,
-     "sha256": "ab3f4e30a11bcba4",
+     "bytes": 899332,
+     "sha256": "6418df275638438b",
      "triangles": 31178
     },
     {
      "file": "cars/2010/2010-mercedes.lod1.glb",
-     "bytes": 453552,
-     "sha256": "65583ec3e4af0078",
+     "bytes": 463180,
+     "sha256": "fa22baa48a41e8d5",
      "triangles": 12464
     },
     {
      "file": "cars/2010/2010-mercedes.lod2.glb",
-     "bytes": 171372,
-     "sha256": "117c954a85a814de",
+     "bytes": 173748,
+     "sha256": "e3459a7313ce083b",
      "triangles": 3733
     }
    ],
@@ -7486,20 +7486,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-red-bull.lod0.glb",
-     "bytes": 1010204,
-     "sha256": "449baea14c79ce31",
+     "bytes": 1009292,
+     "sha256": "dd745a50336c7cb6",
      "triangles": 37611
     },
     {
      "file": "cars/2010/2010-red-bull.lod1.glb",
-     "bytes": 507264,
-     "sha256": "90ff2e8b36ba7b52",
+     "bytes": 512472,
+     "sha256": "77cd421a18f81373",
      "triangles": 15035
     },
     {
      "file": "cars/2010/2010-red-bull.lod2.glb",
-     "bytes": 188076,
-     "sha256": "cbe1028394d92dea",
+     "bytes": 191488,
+     "sha256": "ef1dd6a4bc4cc303",
      "triangles": 4502
     }
    ],
@@ -7579,20 +7579,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-renault.lod0.glb",
-     "bytes": 988024,
-     "sha256": "94d9659662e6205d",
+     "bytes": 988220,
+     "sha256": "e1d9c2a1ffdf8222",
      "triangles": 38116
     },
     {
      "file": "cars/2010/2010-renault.lod1.glb",
-     "bytes": 497168,
-     "sha256": "cc9a31d21477c943",
+     "bytes": 507184,
+     "sha256": "d5d230ec593222e4",
      "triangles": 15236
     },
     {
      "file": "cars/2010/2010-renault.lod2.glb",
-     "bytes": 186436,
-     "sha256": "fe8296aaaaeab38e",
+     "bytes": 189084,
+     "sha256": "c67c6369da1c140e",
      "triangles": 4565
     }
    ],
@@ -7672,20 +7672,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-sauber.lod0.glb",
-     "bytes": 962344,
-     "sha256": "a7494d26e50fbce6",
+     "bytes": 963568,
+     "sha256": "1fb9cc6d6acf4106",
      "triangles": 37050
     },
     {
      "file": "cars/2010/2010-sauber.lod1.glb",
-     "bytes": 495488,
-     "sha256": "1a847c8d7e01f410",
+     "bytes": 500960,
+     "sha256": "ce2e9b5fddcb7820",
      "triangles": 14810
     },
     {
      "file": "cars/2010/2010-sauber.lod2.glb",
-     "bytes": 183948,
-     "sha256": "725be8ffad180bd8",
+     "bytes": 186244,
+     "sha256": "4da38857d82ea0c9",
      "triangles": 4438
     }
    ],
@@ -7765,20 +7765,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-toro-rosso.lod0.glb",
-     "bytes": 1020084,
-     "sha256": "26c48016a852dba1",
+     "bytes": 1021380,
+     "sha256": "3f65d9972dfc7185",
      "triangles": 38190
     },
     {
      "file": "cars/2010/2010-toro-rosso.lod1.glb",
-     "bytes": 508044,
-     "sha256": "602d50c362ad2994",
+     "bytes": 519460,
+     "sha256": "6dac033c96e8d390",
      "triangles": 15269
     },
     {
      "file": "cars/2010/2010-toro-rosso.lod2.glb",
-     "bytes": 188892,
-     "sha256": "326a837d974512e0",
+     "bytes": 192460,
+     "sha256": "bc127628c5bc053a",
      "triangles": 4575
     }
    ],
@@ -7858,20 +7858,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-virgin.lod0.glb",
-     "bytes": 944952,
-     "sha256": "8318712259271cfd",
+     "bytes": 946384,
+     "sha256": "6c5dc35493b72773",
      "triangles": 34473
     },
     {
      "file": "cars/2010/2010-virgin.lod1.glb",
-     "bytes": 487876,
-     "sha256": "8446c6981f217c0e",
+     "bytes": 497532,
+     "sha256": "38cae44bfaa2115a",
      "triangles": 13780
     },
     {
      "file": "cars/2010/2010-virgin.lod2.glb",
-     "bytes": 182984,
-     "sha256": "006c9bef9929c66b",
+     "bytes": 186984,
+     "sha256": "7a5b86c9ea283452",
      "triangles": 4126
     }
    ],
@@ -7951,20 +7951,20 @@
    "lods": [
     {
      "file": "cars/2010/2010-williams.lod0.glb",
-     "bytes": 1014432,
-     "sha256": "3cf133bf539df88f",
+     "bytes": 1016756,
+     "sha256": "81db4b96ac2e5b5a",
      "triangles": 39180
     },
     {
      "file": "cars/2010/2010-williams.lod1.glb",
-     "bytes": 535348,
-     "sha256": "b3f25f0a4f08f163",
+     "bytes": 542820,
+     "sha256": "4366fd6d875ca8b3",
      "triangles": 15667
     },
     {
      "file": "cars/2010/2010-williams.lod2.glb",
-     "bytes": 197768,
-     "sha256": "a3415b9bb7a1ff5e",
+     "bytes": 201020,
+     "sha256": "d6351c7135da3ed4",
      "triangles": 4694
     }
    ],
@@ -8044,27 +8044,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-ferrari.lod0.glb",
-     "bytes": 1205524,
-     "sha256": "9355d33238ef44c8",
+     "bytes": 1205104,
+     "sha256": "f557e9c019fb8c69",
      "triangles": 44845
     },
     {
      "file": "cars/2011/2011-ferrari.lod1.glb",
-     "bytes": 838216,
-     "sha256": "a1276536a93e86d9",
+     "bytes": 837096,
+     "sha256": "234c17a2672831a4",
      "triangles": 17931
     },
     {
      "file": "cars/2011/2011-ferrari.lod2.glb",
-     "bytes": 380200,
-     "sha256": "043349dcdf04748d",
+     "bytes": 381560,
+     "sha256": "6132b621b1974fae",
      "triangles": 5367
     }
    ],
    "hero": {
     "file": "cars/2011/2011-ferrari.hero.glb",
-    "bytes": 1478552,
-    "sha256": "1b60c46d63c08d5f",
+    "bytes": 1475504,
+    "sha256": "b241f7ec7d2886b6",
     "triangles": 44845,
     "textureSize": [
      2048,
@@ -8147,27 +8147,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-force-india.lod0.glb",
-     "bytes": 961928,
-     "sha256": "90c398d37cae78e9",
+     "bytes": 967240,
+     "sha256": "900316ab5b396845",
      "triangles": 45053
     },
     {
      "file": "cars/2011/2011-force-india.lod1.glb",
-     "bytes": 521012,
-     "sha256": "0b4c73e8fb857b76",
+     "bytes": 529168,
+     "sha256": "4e0e066f5768bf8c",
      "triangles": 18013
     },
     {
      "file": "cars/2011/2011-force-india.lod2.glb",
-     "bytes": 230984,
-     "sha256": "26eeb5a596ea7764",
+     "bytes": 233544,
+     "sha256": "533aaba6cba798cb",
      "triangles": 5395
     }
    ],
    "hero": {
     "file": "cars/2011/2011-force-india.hero.glb",
-    "bytes": 1261292,
-    "sha256": "63dd57c540486765",
+    "bytes": 1274036,
+    "sha256": "266955761b8070d7",
     "triangles": 45053,
     "textureSize": [
      2048,
@@ -8250,27 +8250,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-hrt.lod0.glb",
-     "bytes": 1715916,
-     "sha256": "2c35f4e9339c71dc",
+     "bytes": 1718720,
+     "sha256": "643d6cf4fd330dd1",
      "triangles": 44618
     },
     {
      "file": "cars/2011/2011-hrt.lod1.glb",
-     "bytes": 894444,
-     "sha256": "dc3730a1147a1326",
+     "bytes": 903404,
+     "sha256": "73d2500e278d3e1d",
      "triangles": 17839
     },
     {
      "file": "cars/2011/2011-hrt.lod2.glb",
-     "bytes": 380532,
-     "sha256": "1ef437e338d05e69",
+     "bytes": 382940,
+     "sha256": "ee87b740fce89d2c",
      "triangles": 5345
     }
    ],
    "hero": {
     "file": "cars/2011/2011-hrt.hero.glb",
-    "bytes": 1975696,
-    "sha256": "3f9bc9b50d4b784c",
+    "bytes": 1987232,
+    "sha256": "0248bc9977a6b433",
     "triangles": 44618,
     "textureSize": [
      2048,
@@ -8353,27 +8353,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-lotus-racing.lod0.glb",
-     "bytes": 1791272,
-     "sha256": "b458c88ab9ab71a7",
+     "bytes": 1808996,
+     "sha256": "a8da2388077d77d2",
      "triangles": 45067
     },
     {
      "file": "cars/2011/2011-lotus-racing.lod1.glb",
-     "bytes": 991916,
-     "sha256": "4d471e2d88e7a2de",
+     "bytes": 1000620,
+     "sha256": "d4809573d2e6d71a",
      "triangles": 18019
     },
     {
      "file": "cars/2011/2011-lotus-racing.lod2.glb",
-     "bytes": 410992,
-     "sha256": "7df54f08832b1dc5",
+     "bytes": 414836,
+     "sha256": "8d6f62b098e8ea2d",
      "triangles": 5394
     }
    ],
    "hero": {
     "file": "cars/2011/2011-lotus-racing.hero.glb",
-    "bytes": 2060396,
-    "sha256": "a9ae9c9b6f56f4c5",
+    "bytes": 2082732,
+    "sha256": "6e2a39eb270cc2fc",
     "triangles": 45067,
     "textureSize": [
      2048,
@@ -8456,27 +8456,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-mclaren.lod0.glb",
-     "bytes": 2200704,
-     "sha256": "1d6b9d57781f2bd3",
+     "bytes": 2206616,
+     "sha256": "0c91a34588844cd4",
      "triangles": 45231
     },
     {
      "file": "cars/2011/2011-mclaren.lod1.glb",
-     "bytes": 1097364,
-     "sha256": "b1464c07d6a14065",
+     "bytes": 1102468,
+     "sha256": "1edc7b27a19a8e4c",
      "triangles": 18086
     },
     {
      "file": "cars/2011/2011-mclaren.lod2.glb",
-     "bytes": 460596,
-     "sha256": "10ccea5281854674",
+     "bytes": 462792,
+     "sha256": "a06e2948a4b2f2a5",
      "triangles": 5422
     }
    ],
    "hero": {
     "file": "cars/2011/2011-mclaren.hero.glb",
-    "bytes": 2253468,
-    "sha256": "73eb6a86277fe045",
+    "bytes": 2261408,
+    "sha256": "5f66a25cb9c1c97f",
     "triangles": 45231,
     "textureSize": [
      2048,
@@ -8559,27 +8559,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-mercedes.lod0.glb",
-     "bytes": 1804584,
-     "sha256": "14c051624e9e4ce4",
+     "bytes": 1811696,
+     "sha256": "85783e503629b496",
      "triangles": 44598
     },
     {
      "file": "cars/2011/2011-mercedes.lod1.glb",
-     "bytes": 986820,
-     "sha256": "f1dbcf43c8a831b5",
+     "bytes": 994260,
+     "sha256": "bf797bece3a486a7",
      "triangles": 17832
     },
     {
      "file": "cars/2011/2011-mercedes.lod2.glb",
-     "bytes": 418196,
-     "sha256": "bb212b71a4533aca",
+     "bytes": 420280,
+     "sha256": "f3f882d8ea19304b",
      "triangles": 5341
     }
    ],
    "hero": {
     "file": "cars/2011/2011-mercedes.hero.glb",
-    "bytes": 2095924,
-    "sha256": "a81b2cdd22be9bfe",
+    "bytes": 2104276,
+    "sha256": "f11e1d4eb5b35190",
     "triangles": 44598,
     "textureSize": [
      2048,
@@ -8662,27 +8662,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-red-bull.lod0.glb",
-     "bytes": 1156684,
-     "sha256": "b14c6012d6f87ac9",
+     "bytes": 1167048,
+     "sha256": "1127354ff3b830d3",
      "triangles": 55579
     },
     {
      "file": "cars/2011/2011-red-bull.lod1.glb",
-     "bytes": 625100,
-     "sha256": "940d4e6bda17e0cb",
+     "bytes": 637500,
+     "sha256": "928a36649a5339b3",
      "triangles": 22220
     },
     {
      "file": "cars/2011/2011-red-bull.lod2.glb",
-     "bytes": 287464,
-     "sha256": "ea073430fa7c862e",
+     "bytes": 292020,
+     "sha256": "401547d864b76d3e",
      "triangles": 6658
     }
    ],
    "hero": {
     "file": "cars/2011/2011-red-bull.hero.glb",
-    "bytes": 1850824,
-    "sha256": "50dc8afc2c4fbd3d",
+    "bytes": 1871108,
+    "sha256": "0934cefcbe24b5c1",
     "triangles": 55579,
     "textureSize": [
      2048,
@@ -8765,27 +8765,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-renault.lod0.glb",
-     "bytes": 2394660,
-     "sha256": "0dd78c97e65f5cf1",
+     "bytes": 2404140,
+     "sha256": "f7523dac550df9b6",
      "triangles": 45505
     },
     {
      "file": "cars/2011/2011-renault.lod1.glb",
-     "bytes": 1052872,
-     "sha256": "56574aa2cc05dd6c",
+     "bytes": 1063980,
+     "sha256": "6f3338f98a069081",
      "triangles": 18194
     },
     {
      "file": "cars/2011/2011-renault.lod2.glb",
-     "bytes": 426864,
-     "sha256": "07b5fe0f483919f7",
+     "bytes": 430536,
+     "sha256": "ea6f2a96a75ec8c4",
      "triangles": 5449
     }
    ],
    "hero": {
     "file": "cars/2011/2011-renault.hero.glb",
-    "bytes": 2559408,
-    "sha256": "013489c24ea5bfae",
+    "bytes": 2587136,
+    "sha256": "b47ef84aef3f6d1f",
     "triangles": 45505,
     "textureSize": [
      2048,
@@ -8868,27 +8868,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-sauber.lod0.glb",
-     "bytes": 1678284,
-     "sha256": "c440a157c920781e",
+     "bytes": 1681968,
+     "sha256": "2c98be2840cbf66d",
      "triangles": 45462
     },
     {
      "file": "cars/2011/2011-sauber.lod1.glb",
-     "bytes": 848288,
-     "sha256": "adab8bc4640eaaaf",
+     "bytes": 858028,
+     "sha256": "c955bd7eb6bbbad9",
      "triangles": 18176
     },
     {
      "file": "cars/2011/2011-sauber.lod2.glb",
-     "bytes": 333388,
-     "sha256": "8927bb37af6c5974",
+     "bytes": 335904,
+     "sha256": "728736ee8bda53ab",
      "triangles": 5444
     }
    ],
    "hero": {
     "file": "cars/2011/2011-sauber.hero.glb",
-    "bytes": 1931892,
-    "sha256": "c776a72b7f0cd64e",
+    "bytes": 1952908,
+    "sha256": "a8bea539fdf50a12",
     "triangles": 45462,
     "textureSize": [
      2048,
@@ -8971,27 +8971,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-toro-rosso.lod0.glb",
-     "bytes": 1786284,
-     "sha256": "0ee39b60a6de464b",
+     "bytes": 1794316,
+     "sha256": "b4875270b0ba47bd",
      "triangles": 44783
     },
     {
      "file": "cars/2011/2011-toro-rosso.lod1.glb",
-     "bytes": 950528,
-     "sha256": "c5d6dc5994628b01",
+     "bytes": 962248,
+     "sha256": "55298f8bbf5ccb62",
      "triangles": 17903
     },
     {
      "file": "cars/2011/2011-toro-rosso.lod2.glb",
-     "bytes": 354980,
-     "sha256": "2f3b029c99c231f1",
+     "bytes": 359416,
+     "sha256": "5ddc04c7d7121131",
      "triangles": 5360
     }
    ],
    "hero": {
     "file": "cars/2011/2011-toro-rosso.hero.glb",
-    "bytes": 2087672,
-    "sha256": "3554b50f84a2efd6",
+    "bytes": 2104096,
+    "sha256": "af0054cf4c92092b",
     "triangles": 44783,
     "textureSize": [
      2048,
@@ -9074,27 +9074,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-caterham.lod0.glb",
-     "bytes": 3370384,
-     "sha256": "71f0ae8bb1dac681",
+     "bytes": 3382840,
+     "sha256": "a89c26f9956a974c",
      "triangles": 63074
     },
     {
      "file": "cars/2012/2012-caterham.lod1.glb",
-     "bytes": 1655240,
-     "sha256": "fff0aa3dc1eb569e",
+     "bytes": 1665044,
+     "sha256": "350591e5c5720042",
      "triangles": 25223
     },
     {
      "file": "cars/2012/2012-caterham.lod2.glb",
-     "bytes": 593916,
-     "sha256": "d1002a4de1b9c146",
+     "bytes": 597832,
+     "sha256": "20a90532f152566e",
      "triangles": 7562
     }
    ],
    "hero": {
     "file": "cars/2012/2012-caterham.hero.glb",
-    "bytes": 3431716,
-    "sha256": "9ae3660d9cf18290",
+    "bytes": 3434588,
+    "sha256": "d33706e7d2892aba",
     "triangles": 63074,
     "textureSize": [
      2048,
@@ -9177,27 +9177,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-ferrari.lod0.glb",
-     "bytes": 4254860,
-     "sha256": "6f6c854ec0940557",
+     "bytes": 4261868,
+     "sha256": "995d23b6e7f55b70",
      "triangles": 64337
     },
     {
      "file": "cars/2012/2012-ferrari.lod1.glb",
-     "bytes": 2011568,
-     "sha256": "285ce2481c69b848",
+     "bytes": 2019612,
+     "sha256": "281713d10e130121",
      "triangles": 25725
     },
     {
      "file": "cars/2012/2012-ferrari.lod2.glb",
-     "bytes": 733744,
-     "sha256": "26b827f3817f0786",
+     "bytes": 737380,
+     "sha256": "b2fed66d735f47e7",
      "triangles": 7706
     }
    ],
    "hero": {
     "file": "cars/2012/2012-ferrari.hero.glb",
-    "bytes": 4259072,
-    "sha256": "8a321d8c76a4c084",
+    "bytes": 4259664,
+    "sha256": "00e17cb917918c2a",
     "triangles": 64337,
     "textureSize": [
      2048,
@@ -9280,27 +9280,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-force-india.lod0.glb",
-     "bytes": 4238804,
-     "sha256": "1a18591ee415e404",
+     "bytes": 4250556,
+     "sha256": "5a201686c3ae0b53",
      "triangles": 65651
     },
     {
      "file": "cars/2012/2012-force-india.lod1.glb",
-     "bytes": 2008296,
-     "sha256": "2d18db43e7fc7d2a",
+     "bytes": 2017648,
+     "sha256": "60a80a1182083046",
      "triangles": 26248
     },
     {
      "file": "cars/2012/2012-force-india.lod2.glb",
-     "bytes": 720500,
-     "sha256": "308c4b14b08422c6",
+     "bytes": 723372,
+     "sha256": "bbc9a205460130b8",
      "triangles": 7866
     }
    ],
    "hero": {
     "file": "cars/2012/2012-force-india.hero.glb",
-    "bytes": 4358876,
-    "sha256": "debc9378f5faea59",
+    "bytes": 4359560,
+    "sha256": "9b5bfc4fea5a2260",
     "triangles": 65651,
     "textureSize": [
      2048,
@@ -9383,27 +9383,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-hrt.lod0.glb",
-     "bytes": 4101180,
-     "sha256": "9397a69552581b4f",
+     "bytes": 4113104,
+     "sha256": "969737698acb1484",
      "triangles": 60686
     },
     {
      "file": "cars/2012/2012-hrt.lod1.glb",
-     "bytes": 1908636,
-     "sha256": "f957dfa34a1766b4",
+     "bytes": 1917340,
+     "sha256": "78f1d2471d469392",
      "triangles": 24266
     },
     {
      "file": "cars/2012/2012-hrt.lod2.glb",
-     "bytes": 687976,
-     "sha256": "d0e8906b55ecda8d",
+     "bytes": 690812,
+     "sha256": "26809e0798d31b93",
      "triangles": 7272
     }
    ],
    "hero": {
     "file": "cars/2012/2012-hrt.hero.glb",
-    "bytes": 4248612,
-    "sha256": "671aedfed44a5e23",
+    "bytes": 4249400,
+    "sha256": "b736336bc4aa4a8a",
     "triangles": 60686,
     "textureSize": [
      2048,
@@ -9486,27 +9486,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-lotus-f1.lod0.glb",
-     "bytes": 4147204,
-     "sha256": "ea0501bca707213f",
+     "bytes": 4168668,
+     "sha256": "64705b8dfb111a64",
      "triangles": 63738
     },
     {
      "file": "cars/2012/2012-lotus-f1.lod1.glb",
-     "bytes": 1969936,
-     "sha256": "68563bd12a5f6680",
+     "bytes": 1980772,
+     "sha256": "5240848050a9ff42",
      "triangles": 25489
     },
     {
      "file": "cars/2012/2012-lotus-f1.lod2.glb",
-     "bytes": 732004,
-     "sha256": "02d466660ffa24e5",
+     "bytes": 736532,
+     "sha256": "1a12fd07e0f67b95",
      "triangles": 7638
     }
    ],
    "hero": {
     "file": "cars/2012/2012-lotus-f1.hero.glb",
-    "bytes": 4236736,
-    "sha256": "da92034e24c83b88",
+    "bytes": 4242340,
+    "sha256": "2ea48db5ba86db0f",
     "triangles": 63738,
     "textureSize": [
      2048,
@@ -9589,27 +9589,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-marussia.lod0.glb",
-     "bytes": 4175332,
-     "sha256": "ac05695da1f326e4",
+     "bytes": 4187424,
+     "sha256": "c2bedc7f6d80ca61",
      "triangles": 63627
     },
     {
      "file": "cars/2012/2012-marussia.lod1.glb",
-     "bytes": 1958516,
-     "sha256": "8354e599440a69e4",
+     "bytes": 1967040,
+     "sha256": "0bd37164a83437bb",
      "triangles": 25444
     },
     {
      "file": "cars/2012/2012-marussia.lod2.glb",
-     "bytes": 710272,
-     "sha256": "4c7d03713497a38b",
+     "bytes": 713352,
+     "sha256": "1b5eb512685d34ba",
      "triangles": 7626
     }
    ],
    "hero": {
     "file": "cars/2012/2012-marussia.hero.glb",
-    "bytes": 4171472,
-    "sha256": "014e7ea1b2beeebc",
+    "bytes": 4177760,
+    "sha256": "1e6cd796196d5102",
     "triangles": 63627,
     "textureSize": [
      2048,
@@ -9692,27 +9692,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-mclaren.lod0.glb",
-     "bytes": 4362120,
-     "sha256": "3f80713556bc3a9d",
+     "bytes": 4375212,
+     "sha256": "721db1b1fece0d20",
      "triangles": 63570
     },
     {
      "file": "cars/2012/2012-mclaren.lod1.glb",
-     "bytes": 2096776,
-     "sha256": "e00b19f5c9a8f71d",
+     "bytes": 2108248,
+     "sha256": "4ceccc0c61081850",
      "triangles": 25422
     },
     {
      "file": "cars/2012/2012-mclaren.lod2.glb",
-     "bytes": 779548,
-     "sha256": "9bfd971c8484bd20",
+     "bytes": 783576,
+     "sha256": "943f449b61991eae",
      "triangles": 7617
     }
    ],
    "hero": {
     "file": "cars/2012/2012-mclaren.hero.glb",
-    "bytes": 4620728,
-    "sha256": "764f9fb63d704d1b",
+    "bytes": 4608460,
+    "sha256": "f8be3c5ba331e136",
     "triangles": 63570,
     "textureSize": [
      2048,
@@ -9795,27 +9795,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-mercedes.lod0.glb",
-     "bytes": 3930256,
-     "sha256": "c18bc6156bf0540a",
+     "bytes": 3940892,
+     "sha256": "1e2289f36b866b9e",
      "triangles": 63981
     },
     {
      "file": "cars/2012/2012-mercedes.lod1.glb",
-     "bytes": 1925580,
-     "sha256": "f4e9bdc1042fa3f1",
+     "bytes": 1934228,
+     "sha256": "f5ed1af153673407",
      "triangles": 25578
     },
     {
      "file": "cars/2012/2012-mercedes.lod2.glb",
-     "bytes": 713636,
-     "sha256": "61ad8a1c9e38e6cc",
+     "bytes": 719324,
+     "sha256": "c1d9d901cfd1a76e",
      "triangles": 7661
     }
    ],
    "hero": {
     "file": "cars/2012/2012-mercedes.hero.glb",
-    "bytes": 3994172,
-    "sha256": "bf82d0325fde6be0",
+    "bytes": 3992528,
+    "sha256": "e15c6824d1dde5cb",
     "triangles": 63981,
     "textureSize": [
      2048,
@@ -9898,27 +9898,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-red-bull.lod0.glb",
-     "bytes": 3478020,
-     "sha256": "a82b5701e8ab6437",
+     "bytes": 3511744,
+     "sha256": "01313b4d5ac830dc",
      "triangles": 63870
     },
     {
      "file": "cars/2012/2012-red-bull.lod1.glb",
-     "bytes": 1577200,
-     "sha256": "25af2c23e6d17cc4",
+     "bytes": 1597220,
+     "sha256": "2f1cc0eda6e7629f",
      "triangles": 25539
     },
     {
      "file": "cars/2012/2012-red-bull.lod2.glb",
-     "bytes": 552492,
-     "sha256": "f428ed357ff2baef",
+     "bytes": 559528,
+     "sha256": "65509aa5d9056ff4",
      "triangles": 7654
     }
    ],
    "hero": {
     "file": "cars/2012/2012-red-bull.hero.glb",
-    "bytes": 3988988,
-    "sha256": "48cbd1880ec6f939",
+    "bytes": 4002152,
+    "sha256": "6e2ac2330d32236e",
     "triangles": 63870,
     "textureSize": [
      2048,
@@ -10001,27 +10001,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-sauber.lod0.glb",
-     "bytes": 4161500,
-     "sha256": "c90bea4e81d3bda9",
+     "bytes": 4168712,
+     "sha256": "302919c303617525",
      "triangles": 63862
     },
     {
      "file": "cars/2012/2012-sauber.lod1.glb",
-     "bytes": 1925000,
-     "sha256": "d352cd2e70aee1c9",
+     "bytes": 1938532,
+     "sha256": "6dd86e8c05900d1d",
      "triangles": 25531
     },
     {
      "file": "cars/2012/2012-sauber.lod2.glb",
-     "bytes": 701644,
-     "sha256": "7a9fea1bc7c79db2",
+     "bytes": 704852,
+     "sha256": "45ad33b6f5597105",
      "triangles": 7652
     }
    ],
    "hero": {
     "file": "cars/2012/2012-sauber.hero.glb",
-    "bytes": 4315408,
-    "sha256": "6487e3cc94628477",
+    "bytes": 4321620,
+    "sha256": "7b4549139e016284",
     "triangles": 63862,
     "textureSize": [
      2048,
@@ -10104,27 +10104,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-toro-rosso.lod0.glb",
-     "bytes": 4020032,
-     "sha256": "e107d07db1c45269",
+     "bytes": 4033820,
+     "sha256": "2a34132a63b31ce9",
      "triangles": 65249
     },
     {
      "file": "cars/2012/2012-toro-rosso.lod1.glb",
-     "bytes": 1960784,
-     "sha256": "5f8808b1dcd26fe2",
+     "bytes": 1971944,
+     "sha256": "a135fc84e4274415",
      "triangles": 26090
     },
     {
      "file": "cars/2012/2012-toro-rosso.lod2.glb",
-     "bytes": 704580,
-     "sha256": "7df4b24766f21b21",
+     "bytes": 708956,
+     "sha256": "e49c83f6a6ed58d0",
      "triangles": 7817
     }
    ],
    "hero": {
     "file": "cars/2012/2012-toro-rosso.hero.glb",
-    "bytes": 4071452,
-    "sha256": "ddb871c4bc6d9993",
+    "bytes": 4084200,
+    "sha256": "becb18af68ef1e02",
     "triangles": 65249,
     "textureSize": [
      2048,
@@ -10207,27 +10207,27 @@
    "lods": [
     {
      "file": "cars/2012/2012-williams.lod0.glb",
-     "bytes": 4092056,
-     "sha256": "e1f7d4a14f1484a1",
+     "bytes": 4100300,
+     "sha256": "efc7b83ae78a9fff",
      "triangles": 64552
     },
     {
      "file": "cars/2012/2012-williams.lod1.glb",
-     "bytes": 1999440,
-     "sha256": "31ab2583bb1b5ddb",
+     "bytes": 2008928,
+     "sha256": "a4c6028e264b3c84",
      "triangles": 25814
     },
     {
      "file": "cars/2012/2012-williams.lod2.glb",
-     "bytes": 745364,
-     "sha256": "a7330e8c78b1a51c",
+     "bytes": 748248,
+     "sha256": "fbfc962f7a7684de",
      "triangles": 7738
     }
    ],
    "hero": {
     "file": "cars/2012/2012-williams.hero.glb",
-    "bytes": 4119264,
-    "sha256": "8f6e33abc70317ba",
+    "bytes": 4119900,
+    "sha256": "c5612e17b87ec57d",
     "triangles": 64552,
     "textureSize": [
      2048,
@@ -10310,20 +10310,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-caterham.lod0.glb",
-     "bytes": 827696,
-     "sha256": "82740fdeab86f0aa",
+     "bytes": 824068,
+     "sha256": "ba6baf8f3794842a",
      "triangles": 37422
     },
     {
      "file": "cars/2013/2013-caterham.lod1.glb",
-     "bytes": 451596,
-     "sha256": "c9ab2a1d68f74bd3",
+     "bytes": 454964,
+     "sha256": "98294b87e906f148",
      "triangles": 14962
     },
     {
      "file": "cars/2013/2013-caterham.lod2.glb",
-     "bytes": 175468,
-     "sha256": "beb07cc93312bde9",
+     "bytes": 177932,
+     "sha256": "ce34b8d8ec0baf09",
      "triangles": 4482
     }
    ],
@@ -10403,20 +10403,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-ferrari.lod0.glb",
-     "bytes": 797108,
-     "sha256": "c5407437215d86f2",
+     "bytes": 795176,
+     "sha256": "9b8770d324a63338",
      "triangles": 35472
     },
     {
      "file": "cars/2013/2013-ferrari.lod1.glb",
-     "bytes": 432744,
-     "sha256": "da2e8cae39ba8307",
+     "bytes": 435680,
+     "sha256": "27e843e93faa48d1",
      "triangles": 14182
     },
     {
      "file": "cars/2013/2013-ferrari.lod2.glb",
-     "bytes": 172460,
-     "sha256": "3da20b83474d97d9",
+     "bytes": 173840,
+     "sha256": "f618e259d0df3837",
      "triangles": 4249
     }
    ],
@@ -10496,20 +10496,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-force-india.lod0.glb",
-     "bytes": 823428,
-     "sha256": "efeaf3807434646f",
+     "bytes": 818576,
+     "sha256": "1d813ea3642fb405",
      "triangles": 37424
     },
     {
      "file": "cars/2013/2013-force-india.lod1.glb",
-     "bytes": 448072,
-     "sha256": "ec68b62dc2462ae8",
+     "bytes": 449520,
+     "sha256": "90becb8564ec8666",
      "triangles": 14963
     },
     {
      "file": "cars/2013/2013-force-india.lod2.glb",
-     "bytes": 177144,
-     "sha256": "02b67fb7c2ff987d",
+     "bytes": 178260,
+     "sha256": "28aecdf9dc5b5075",
      "triangles": 4482
     }
    ],
@@ -10589,20 +10589,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-lotus-f1.lod0.glb",
-     "bytes": 890656,
-     "sha256": "009bf0f7b56316d5",
+     "bytes": 886884,
+     "sha256": "34be4a425817b214",
      "triangles": 38014
     },
     {
      "file": "cars/2013/2013-lotus-f1.lod1.glb",
-     "bytes": 466792,
-     "sha256": "db49cefa09ccac0b",
+     "bytes": 472740,
+     "sha256": "e88a461d1da1ff26",
      "triangles": 15200
     },
     {
      "file": "cars/2013/2013-lotus-f1.lod2.glb",
-     "bytes": 182440,
-     "sha256": "5962c96e76cc077a",
+     "bytes": 185208,
+     "sha256": "9d658decf37466b4",
      "triangles": 4550
     }
    ],
@@ -10682,20 +10682,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-marussia.lod0.glb",
-     "bytes": 839468,
-     "sha256": "5384a043ff09dc72",
+     "bytes": 836792,
+     "sha256": "9eb29f060fa5954e",
      "triangles": 35316
     },
     {
      "file": "cars/2013/2013-marussia.lod1.glb",
-     "bytes": 444220,
-     "sha256": "8ce4590f71d415fb",
+     "bytes": 448348,
+     "sha256": "37a07cac29d07be0",
      "triangles": 14115
     },
     {
      "file": "cars/2013/2013-marussia.lod2.glb",
-     "bytes": 175252,
-     "sha256": "7f758199a655faa0",
+     "bytes": 177488,
+     "sha256": "586749cf5b9322ac",
      "triangles": 4226
     }
    ],
@@ -10775,20 +10775,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-mclaren.lod0.glb",
-     "bytes": 825852,
-     "sha256": "3a1d8f42fcd38b69",
+     "bytes": 818932,
+     "sha256": "048332e5ed4c0b7b",
      "triangles": 35805
     },
     {
      "file": "cars/2013/2013-mclaren.lod1.glb",
-     "bytes": 437092,
-     "sha256": "753ad7d8d43c1dd3",
+     "bytes": 437812,
+     "sha256": "9733a834b6c9c3ea",
      "triangles": 14315
     },
     {
      "file": "cars/2013/2013-mclaren.lod2.glb",
-     "bytes": 172324,
-     "sha256": "fea02b3ee80e1d2b",
+     "bytes": 174188,
+     "sha256": "172e45b87cd72ef9",
      "triangles": 4286
     }
    ],
@@ -10868,20 +10868,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-mercedes.lod0.glb",
-     "bytes": 851272,
-     "sha256": "ab14348778124c5b",
+     "bytes": 843780,
+     "sha256": "b116352e4362cb3c",
      "triangles": 35595
     },
     {
      "file": "cars/2013/2013-mercedes.lod1.glb",
-     "bytes": 449268,
-     "sha256": "96fb955d6683f7dd",
+     "bytes": 450128,
+     "sha256": "a61650dc4706f6a3",
      "triangles": 14231
     },
     {
      "file": "cars/2013/2013-mercedes.lod2.glb",
-     "bytes": 176172,
-     "sha256": "a4513e52ffe0fb55",
+     "bytes": 177596,
+     "sha256": "c349ba38d82d63cc",
      "triangles": 4262
     }
    ],
@@ -10961,20 +10961,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-red-bull.lod0.glb",
-     "bytes": 861336,
-     "sha256": "fd123fb59117a734",
+     "bytes": 858772,
+     "sha256": "acd8eb0c0a446495",
      "triangles": 36137
     },
     {
      "file": "cars/2013/2013-red-bull.lod1.glb",
-     "bytes": 450384,
-     "sha256": "ef9f8d5a4a818d44",
+     "bytes": 455416,
+     "sha256": "e3d3d2c462e5a68d",
      "triangles": 14447
     },
     {
      "file": "cars/2013/2013-red-bull.lod2.glb",
-     "bytes": 175032,
-     "sha256": "e280d8f4231089b1",
+     "bytes": 177596,
+     "sha256": "658d343b799dbc51",
      "triangles": 4329
     }
    ],
@@ -11054,20 +11054,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-sauber.lod0.glb",
-     "bytes": 804452,
-     "sha256": "6853dc6cdbbc6647",
+     "bytes": 803104,
+     "sha256": "d6296ffb5344e452",
      "triangles": 36497
     },
     {
      "file": "cars/2013/2013-sauber.lod1.glb",
-     "bytes": 435340,
-     "sha256": "afd5eabb70854ce1",
+     "bytes": 438500,
+     "sha256": "d6f84adc2be6c3ef",
      "triangles": 14590
     },
     {
      "file": "cars/2013/2013-sauber.lod2.glb",
-     "bytes": 169972,
-     "sha256": "a0e54bde8b9531a7",
+     "bytes": 171844,
+     "sha256": "66c73b9ab9a6451b",
      "triangles": 4372
     }
    ],
@@ -11147,20 +11147,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-toro-rosso.lod0.glb",
-     "bytes": 866744,
-     "sha256": "34265b4a6734e8d0",
+     "bytes": 865244,
+     "sha256": "a8dfd69b1394ace4",
      "triangles": 37975
     },
     {
      "file": "cars/2013/2013-toro-rosso.lod1.glb",
-     "bytes": 457484,
-     "sha256": "3ff4bfa9e761591f",
+     "bytes": 462848,
+     "sha256": "55d27a2c6d44143f",
      "triangles": 15183
     },
     {
      "file": "cars/2013/2013-toro-rosso.lod2.glb",
-     "bytes": 178152,
-     "sha256": "74ad85c771bd4004",
+     "bytes": 180672,
+     "sha256": "6dde033dbd67e214",
      "triangles": 4545
     }
    ],
@@ -11240,20 +11240,20 @@
    "lods": [
     {
      "file": "cars/2013/2013-williams.lod0.glb",
-     "bytes": 840480,
-     "sha256": "544f76b0ed27c9f8",
+     "bytes": 837968,
+     "sha256": "7565debeb504ed14",
      "triangles": 35477
     },
     {
      "file": "cars/2013/2013-williams.lod1.glb",
-     "bytes": 440664,
-     "sha256": "27f6ee3230fdbe2c",
+     "bytes": 443708,
+     "sha256": "616c1d53a32f83de",
      "triangles": 14184
     },
     {
      "file": "cars/2013/2013-williams.lod2.glb",
-     "bytes": 172112,
-     "sha256": "6968ceee06f745cc",
+     "bytes": 173640,
+     "sha256": "8a6a184362c52ea0",
      "triangles": 4245
     }
    ],
@@ -11333,27 +11333,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-caterham.lod0.glb",
-     "bytes": 1892380,
-     "sha256": "c1358b991cae9cb2",
+     "bytes": 1907816,
+     "sha256": "4126456955ea5eeb",
      "triangles": 49394
     },
     {
      "file": "cars/2014/2014-caterham.lod1.glb",
-     "bytes": 953560,
-     "sha256": "baa9db367bfe4afc",
+     "bytes": 961124,
+     "sha256": "3e7a6b6448e89879",
      "triangles": 19753
     },
     {
      "file": "cars/2014/2014-caterham.lod2.glb",
-     "bytes": 380612,
-     "sha256": "2625f2e22bddc049",
+     "bytes": 386236,
+     "sha256": "0835cd2e63377e5b",
      "triangles": 5921
     }
    ],
    "hero": {
     "file": "cars/2014/2014-caterham.hero.glb",
-    "bytes": 2312728,
-    "sha256": "325126745e0ab148",
+    "bytes": 2305728,
+    "sha256": "0f50a41944ca95ef",
     "triangles": 49394,
     "textureSize": [
      2048,
@@ -11436,27 +11436,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-ferrari.lod0.glb",
-     "bytes": 1692236,
-     "sha256": "d72e76da84af2062",
+     "bytes": 1697756,
+     "sha256": "71f430902b0d29c4",
      "triangles": 48425
     },
     {
      "file": "cars/2014/2014-ferrari.lod1.glb",
-     "bytes": 955980,
-     "sha256": "0add886ee836ca4a",
+     "bytes": 961076,
+     "sha256": "ebf5bd132c5cfaed",
      "triangles": 19361
     },
     {
      "file": "cars/2014/2014-ferrari.lod2.glb",
-     "bytes": 386156,
-     "sha256": "cad0236636a2ccbc",
+     "bytes": 389940,
+     "sha256": "ced2fa4faea361bd",
      "triangles": 5801
     }
    ],
    "hero": {
     "file": "cars/2014/2014-ferrari.hero.glb",
-    "bytes": 1828560,
-    "sha256": "b18bc6f6bbdb3ff6",
+    "bytes": 1827816,
+    "sha256": "a1cc8281df5f1f09",
     "triangles": 48425,
     "textureSize": [
      2048,
@@ -11539,27 +11539,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-force-india.lod0.glb",
-     "bytes": 1499256,
-     "sha256": "4754f6ded3e46f1d",
+     "bytes": 1507144,
+     "sha256": "0792c065060aa8cb",
      "triangles": 46687
     },
     {
      "file": "cars/2014/2014-force-india.lod1.glb",
-     "bytes": 844816,
-     "sha256": "b99a3c4eaecf0135",
+     "bytes": 850804,
+     "sha256": "1eb6ae1107764d28",
      "triangles": 18668
     },
     {
      "file": "cars/2014/2014-force-india.lod2.glb",
-     "bytes": 361764,
-     "sha256": "e4ba268000f1353d",
+     "bytes": 365188,
+     "sha256": "c84d7f9bc587c40a",
      "triangles": 5592
     }
    ],
    "hero": {
     "file": "cars/2014/2014-force-india.hero.glb",
-    "bytes": 1663716,
-    "sha256": "f29d790827f90092",
+    "bytes": 1662820,
+    "sha256": "12ddf7861b598219",
     "triangles": 46687,
     "textureSize": [
      2048,
@@ -11642,27 +11642,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-lotus-f1.lod0.glb",
-     "bytes": 1386536,
-     "sha256": "f630efdfe988a1d8",
+     "bytes": 1394476,
+     "sha256": "4850b8bb24533769",
      "triangles": 40967
     },
     {
      "file": "cars/2014/2014-lotus-f1.lod1.glb",
-     "bytes": 780316,
-     "sha256": "8821708e82e35436",
+     "bytes": 787784,
+     "sha256": "2b69897a796d440a",
      "triangles": 16380
     },
     {
      "file": "cars/2014/2014-lotus-f1.lod2.glb",
-     "bytes": 353972,
-     "sha256": "698a25d299553db3",
+     "bytes": 358276,
+     "sha256": "cc99bb4168b28b54",
      "triangles": 4907
     }
    ],
    "hero": {
     "file": "cars/2014/2014-lotus-f1.hero.glb",
-    "bytes": 1585768,
-    "sha256": "6ccda0fe49cf399a",
+    "bytes": 1590548,
+    "sha256": "2e653392ca72f8fd",
     "triangles": 40967,
     "textureSize": [
      2048,
@@ -11745,27 +11745,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-marussia.lod0.glb",
-     "bytes": 1271976,
-     "sha256": "ac2dbc4a4b37668b",
+     "bytes": 1276132,
+     "sha256": "b328f5600c7fbd79",
      "triangles": 39049
     },
     {
      "file": "cars/2014/2014-marussia.lod1.glb",
-     "bytes": 784164,
-     "sha256": "ca9a232d439c288a",
+     "bytes": 786804,
+     "sha256": "bdb6e59258088fe5",
      "triangles": 15612
     },
     {
      "file": "cars/2014/2014-marussia.lod2.glb",
-     "bytes": 337612,
-     "sha256": "07b0d58f188c5ec5",
+     "bytes": 340424,
+     "sha256": "5b28d295c61da273",
      "triangles": 4676
     }
    ],
    "hero": {
     "file": "cars/2014/2014-marussia.hero.glb",
-    "bytes": 1438560,
-    "sha256": "7ac3a688bad8641b",
+    "bytes": 1428800,
+    "sha256": "e9ed23e886989ad7",
     "triangles": 39049,
     "textureSize": [
      2048,
@@ -11848,27 +11848,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-mclaren.lod0.glb",
-     "bytes": 1666012,
-     "sha256": "118e1641f5dc50ca",
+     "bytes": 1668284,
+     "sha256": "82ead388f47f07ec",
      "triangles": 48518
     },
     {
      "file": "cars/2014/2014-mclaren.lod1.glb",
-     "bytes": 895568,
-     "sha256": "19b8cc99abdcc6a4",
+     "bytes": 900396,
+     "sha256": "0cd61e1fd80b7444",
      "triangles": 19398
     },
     {
      "file": "cars/2014/2014-mclaren.lod2.glb",
-     "bytes": 365420,
-     "sha256": "f0fb3c7dc1a0ba67",
+     "bytes": 367656,
+     "sha256": "90a3d837f8f26062",
      "triangles": 5812
     }
    ],
    "hero": {
     "file": "cars/2014/2014-mclaren.hero.glb",
-    "bytes": 2106672,
-    "sha256": "4b23fa08cbef906c",
+    "bytes": 2104576,
+    "sha256": "8120e6526bb6e582",
     "triangles": 48518,
     "textureSize": [
      2048,
@@ -11951,27 +11951,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-mercedes.lod0.glb",
-     "bytes": 1554604,
-     "sha256": "867a2d4cb8e39896",
+     "bytes": 1563132,
+     "sha256": "6f7836fff7f00969",
      "triangles": 45109
     },
     {
      "file": "cars/2014/2014-mercedes.lod1.glb",
-     "bytes": 875012,
-     "sha256": "f4ee28bd0617695a",
+     "bytes": 878816,
+     "sha256": "1533780f7e5ea6a7",
      "triangles": 18036
     },
     {
      "file": "cars/2014/2014-mercedes.lod2.glb",
-     "bytes": 373080,
-     "sha256": "31b2503060087014",
+     "bytes": 375496,
+     "sha256": "4f9cc0461f33f682",
      "triangles": 5402
     }
    ],
    "hero": {
     "file": "cars/2014/2014-mercedes.hero.glb",
-    "bytes": 1698488,
-    "sha256": "c54b127215e95acc",
+    "bytes": 1704768,
+    "sha256": "8a278a8de694f8cf",
     "triangles": 45109,
     "textureSize": [
      2048,
@@ -12054,27 +12054,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-red-bull.lod0.glb",
-     "bytes": 1437720,
-     "sha256": "f94b9430b1044c55",
+     "bytes": 1455356,
+     "sha256": "b81b38749852fef7",
      "triangles": 41467
     },
     {
      "file": "cars/2014/2014-red-bull.lod1.glb",
-     "bytes": 813272,
-     "sha256": "d81d7149a5cf9c67",
+     "bytes": 819164,
+     "sha256": "eee2a2c25a2c639f",
      "triangles": 16578
     },
     {
      "file": "cars/2014/2014-red-bull.lod2.glb",
-     "bytes": 334428,
-     "sha256": "2edc5d40b8a855c9",
+     "bytes": 337588,
+     "sha256": "f8a059f8b62dd72e",
      "triangles": 4965
     }
    ],
    "hero": {
     "file": "cars/2014/2014-red-bull.hero.glb",
-    "bytes": 1607636,
-    "sha256": "7a13933d519d392a",
+    "bytes": 1613776,
+    "sha256": "bc191e613dcfb675",
     "triangles": 41467,
     "textureSize": [
      2048,
@@ -12157,27 +12157,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-sauber.lod0.glb",
-     "bytes": 1599436,
-     "sha256": "d9f05ffd75da2cbf",
+     "bytes": 1612480,
+     "sha256": "226d70964c0c03a4",
      "triangles": 39605
     },
     {
      "file": "cars/2014/2014-sauber.lod1.glb",
-     "bytes": 891280,
-     "sha256": "97bfa03e6cf06289",
+     "bytes": 897440,
+     "sha256": "756fd52b4a7b0c55",
      "triangles": 15833
     },
     {
      "file": "cars/2014/2014-sauber.lod2.glb",
-     "bytes": 361964,
-     "sha256": "491d0d58809ea20d",
+     "bytes": 365788,
+     "sha256": "bb0055ce51210635",
      "triangles": 4742
     }
    ],
    "hero": {
     "file": "cars/2014/2014-sauber.hero.glb",
-    "bytes": 1788520,
-    "sha256": "bebda43214ba3fc8",
+    "bytes": 1792204,
+    "sha256": "d940f34b55c4ed7e",
     "triangles": 39605,
     "textureSize": [
      2048,
@@ -12260,27 +12260,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-toro-rosso.lod0.glb",
-     "bytes": 1281452,
-     "sha256": "191c81cb46a20591",
+     "bytes": 1298756,
+     "sha256": "35c54275dac91c3f",
      "triangles": 38889
     },
     {
      "file": "cars/2014/2014-toro-rosso.lod1.glb",
-     "bytes": 824344,
-     "sha256": "8cc758a48c62d842",
+     "bytes": 832088,
+     "sha256": "26318e6a4b7154f5",
      "triangles": 15547
     },
     {
      "file": "cars/2014/2014-toro-rosso.lod2.glb",
-     "bytes": 347984,
-     "sha256": "0ed988e6acba08ff",
+     "bytes": 351432,
+     "sha256": "c3bdfe0517e6b62c",
      "triangles": 4660
     }
    ],
    "hero": {
     "file": "cars/2014/2014-toro-rosso.hero.glb",
-    "bytes": 1523060,
-    "sha256": "e1c894189e2194df",
+    "bytes": 1528540,
+    "sha256": "7fc9cc23b2e45e8b",
     "triangles": 38889,
     "textureSize": [
      2048,
@@ -12363,27 +12363,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-williams.lod0.glb",
-     "bytes": 1327320,
-     "sha256": "bf203bf6ddb50c90",
+     "bytes": 1335356,
+     "sha256": "925bb863ee61c7be",
      "triangles": 38283
     },
     {
      "file": "cars/2014/2014-williams.lod1.glb",
-     "bytes": 750544,
-     "sha256": "4b198e1f108a288a",
+     "bytes": 754484,
+     "sha256": "e685b2669defce1b",
      "triangles": 15307
     },
     {
      "file": "cars/2014/2014-williams.lod2.glb",
-     "bytes": 320524,
-     "sha256": "67df479f24f1593a",
+     "bytes": 322472,
+     "sha256": "39ef28cf7330e0b7",
      "triangles": 4586
     }
    ],
    "hero": {
     "file": "cars/2014/2014-williams.hero.glb",
-    "bytes": 1570492,
-    "sha256": "e45eb17b854d2dbf",
+    "bytes": 1568544,
+    "sha256": "3aace6386b1d2387",
     "triangles": 38283,
     "textureSize": [
      2048,
@@ -12466,20 +12466,20 @@
    "lods": [
     {
      "file": "cars/2016/2016-mclaren.lod0.glb",
-     "bytes": 1008728,
-     "sha256": "a29e978aec7c8dda",
+     "bytes": 1008632,
+     "sha256": "1450493dc67b9ed0",
      "triangles": 31052
     },
     {
      "file": "cars/2016/2016-mclaren.lod1.glb",
-     "bytes": 583656,
-     "sha256": "927b3a63381ab5a6",
+     "bytes": 590828,
+     "sha256": "666d34f946fb3d28",
      "triangles": 12416
     },
     {
      "file": "cars/2016/2016-mclaren.lod2.glb",
-     "bytes": 236496,
-     "sha256": "b202346b7ad17d03",
+     "bytes": 238312,
+     "sha256": "91d270d033268158",
      "triangles": 3721
     }
    ],
@@ -12559,27 +12559,27 @@
    "lods": [
     {
      "file": "cars/2016/2016-red-bull.lod0.glb",
-     "bytes": 4044168,
-     "sha256": "c19a8df848cd4f89",
+     "bytes": 4032336,
+     "sha256": "5aa17b044b5bbdc9",
      "triangles": 156801
     },
     {
      "file": "cars/2016/2016-red-bull.lod1.glb",
-     "bytes": 1940548,
-     "sha256": "ade536c3b5cbde05",
+     "bytes": 1933536,
+     "sha256": "55dd600a04bc54de",
      "triangles": 62713
     },
     {
      "file": "cars/2016/2016-red-bull.lod2.glb",
-     "bytes": 786736,
-     "sha256": "a4f5f83a2002728d",
+     "bytes": 784892,
+     "sha256": "f86c4061cd7b9513",
      "triangles": 18808
     }
    ],
    "hero": {
     "file": "cars/2016/2016-red-bull.hero.glb",
-    "bytes": 5316584,
-    "sha256": "190c217e4e1c69d7",
+    "bytes": 5297840,
+    "sha256": "11281ff4b73ad57d",
     "triangles": 156801,
     "textureSize": [
      2048,
@@ -12662,27 +12662,27 @@
    "lods": [
     {
      "file": "cars/2018/2018-ferrari.lod0.glb",
-     "bytes": 6239380,
-     "sha256": "9897d9a0104c2f74",
+     "bytes": 6214744,
+     "sha256": "25c3f2ddcebcc3d9",
      "triangles": 301081
     },
     {
      "file": "cars/2018/2018-ferrari.lod1.glb",
-     "bytes": 3480748,
-     "sha256": "fe0f2a043a46b9a6",
+     "bytes": 3474084,
+     "sha256": "eac2a125c6570eb1",
      "triangles": 120421
     },
     {
      "file": "cars/2018/2018-ferrari.lod2.glb",
-     "bytes": 1440708,
-     "sha256": "f421bc2b3ab7e469",
+     "bytes": 1439196,
+     "sha256": "c680025bfb0199f4",
      "triangles": 36120
     }
    ],
    "hero": {
     "file": "cars/2018/2018-ferrari.hero.glb",
-    "bytes": 6746968,
-    "sha256": "672142b6075c2cf9",
+    "bytes": 6718844,
+    "sha256": "93e64c3c15732650",
     "triangles": 301081,
     "textureSize": [
      2048,
@@ -12765,27 +12765,27 @@
    "lods": [
     {
      "file": "cars/2018/2018-red-bull.lod0.glb",
-     "bytes": 2598328,
-     "sha256": "1b44ec783834061b",
+     "bytes": 2576264,
+     "sha256": "35f706dcc8cc002a",
      "triangles": 149606
     },
     {
      "file": "cars/2018/2018-red-bull.lod1.glb",
-     "bytes": 1455800,
-     "sha256": "f37901236c85c517",
+     "bytes": 1446884,
+     "sha256": "45d889171a6dd50c",
      "triangles": 59834
     },
     {
      "file": "cars/2018/2018-red-bull.lod2.glb",
-     "bytes": 630000,
-     "sha256": "73fbea4d3132a7ea",
+     "bytes": 626428,
+     "sha256": "b817c0e52a6ba17f",
      "triangles": 17941
     }
    ],
    "hero": {
     "file": "cars/2018/2018-red-bull.hero.glb",
-    "bytes": 3184180,
-    "sha256": "d0736d049c7d88bd",
+    "bytes": 3145900,
+    "sha256": "cc16dec0b154d16e",
     "triangles": 149606,
     "textureSize": [
      2048,
@@ -12868,27 +12868,27 @@
    "lods": [
     {
      "file": "cars/2018/2018-renault.lod0.glb",
-     "bytes": 4462120,
-     "sha256": "02de3b010981eff5",
+     "bytes": 4445672,
+     "sha256": "10d8dfbcd904ae01",
      "triangles": 168541
     },
     {
      "file": "cars/2018/2018-renault.lod1.glb",
-     "bytes": 2324752,
-     "sha256": "286402f589376955",
+     "bytes": 2316944,
+     "sha256": "bbbe15b58ac551d8",
      "triangles": 67410
     },
     {
      "file": "cars/2018/2018-renault.lod2.glb",
-     "bytes": 898712,
-     "sha256": "4709eadf8052a995",
+     "bytes": 895644,
+     "sha256": "714d610100f3de96",
      "triangles": 20217
     }
    ],
    "hero": {
     "file": "cars/2018/2018-renault.hero.glb",
-    "bytes": 5598792,
-    "sha256": "f45317af2aa64180",
+    "bytes": 5548308,
+    "sha256": "b113ca1f7936fcbb",
     "triangles": 168541,
     "textureSize": [
      2048,
@@ -12971,27 +12971,27 @@
    "lods": [
     {
      "file": "cars/2019/2019-ferrari.lod0.glb",
-     "bytes": 4440088,
-     "sha256": "16dfd501063f0265",
+     "bytes": 4409204,
+     "sha256": "0ab0bfe3843bf29a",
      "triangles": 654656
     },
     {
      "file": "cars/2019/2019-ferrari.lod1.glb",
-     "bytes": 2316328,
-     "sha256": "91e1b7f88a86b9ad",
+     "bytes": 2303024,
+     "sha256": "c36cc95c9f4363bc",
      "triangles": 261851
     },
     {
      "file": "cars/2019/2019-ferrari.lod2.glb",
-     "bytes": 944332,
-     "sha256": "11f4975f77894d13",
+     "bytes": 939404,
+     "sha256": "713598aa1d9a7219",
      "triangles": 78548
     }
    ],
    "hero": {
     "file": "cars/2019/2019-ferrari.hero.glb",
-    "bytes": 4687656,
-    "sha256": "5260b6c81744ec7c",
+    "bytes": 4632696,
+    "sha256": "0dd8755379856acd",
     "triangles": 654656,
     "textureSize": [
      2048,
@@ -13069,20 +13069,20 @@
    "lods": [
     {
      "file": "cars/2019/2019-red-bull.lod0.glb",
-     "bytes": 996032,
-     "sha256": "0d5f7e29c676d1c1",
+     "bytes": 996696,
+     "sha256": "bf457021fbefa3b3",
      "triangles": 52150
     },
     {
      "file": "cars/2019/2019-red-bull.lod1.glb",
-     "bytes": 523156,
-     "sha256": "90680bc4e46602af",
+     "bytes": 527640,
+     "sha256": "491902b32f033c5c",
      "triangles": 20858
     },
     {
      "file": "cars/2019/2019-red-bull.lod2.glb",
-     "bytes": 201916,
-     "sha256": "b5fd6ce406b437a4",
+     "bytes": 205276,
+     "sha256": "7e590d55d21258ea",
      "triangles": 6254
     }
    ],
@@ -13136,27 +13136,27 @@
    "lods": [
     {
      "file": "cars/2020/2020-mercedes.lod0.glb",
-     "bytes": 4733704,
-     "sha256": "e50762d94d774a20",
+     "bytes": 4717480,
+     "sha256": "43398d057eb5ee77",
      "triangles": 171860
     },
     {
      "file": "cars/2020/2020-mercedes.lod1.glb",
-     "bytes": 2498676,
-     "sha256": "578b74e29f852b61",
+     "bytes": 2499880,
+     "sha256": "504a1bdd4f61a673",
      "triangles": 68737
     },
     {
      "file": "cars/2020/2020-mercedes.lod2.glb",
-     "bytes": 1015844,
-     "sha256": "95e59a92366c3134",
+     "bytes": 1018268,
+     "sha256": "c2bd1c45d7531875",
      "triangles": 20612
     }
    ],
    "hero": {
     "file": "cars/2020/2020-mercedes.hero.glb",
-    "bytes": 5092620,
-    "sha256": "dcb99b623fe2fee6",
+    "bytes": 5016648,
+    "sha256": "ad7b44b07d6646bf",
     "triangles": 171860,
     "textureSize": [
      2048,
@@ -13234,27 +13234,27 @@
    "lods": [
     {
      "file": "cars/2021/2021-alpine.lod0.glb",
-     "bytes": 3645852,
-     "sha256": "fe5b3bf3e5092e4c",
+     "bytes": 3633412,
+     "sha256": "9297a6f8dad38297",
      "triangles": 233433
     },
     {
      "file": "cars/2021/2021-alpine.lod1.glb",
-     "bytes": 1974696,
-     "sha256": "cec375510d491553",
+     "bytes": 1971404,
+     "sha256": "8ff5ffce02b4e924",
      "triangles": 93370
     },
     {
      "file": "cars/2021/2021-alpine.lod2.glb",
-     "bytes": 811012,
-     "sha256": "5488c51ae6357422",
+     "bytes": 811432,
+     "sha256": "43c1851e924fed58",
      "triangles": 28002
     }
    ],
    "hero": {
     "file": "cars/2021/2021-alpine.hero.glb",
-    "bytes": 4872504,
-    "sha256": "809145e44721a05a",
+    "bytes": 4843648,
+    "sha256": "2a92f8506534d6a5",
     "triangles": 233433,
     "textureSize": [
      2048,
@@ -13311,27 +13311,27 @@
    "lods": [
     {
      "file": "cars/2021/2021-mclaren.lod0.glb",
-     "bytes": 1632396,
-     "sha256": "8819c2e813153800",
+     "bytes": 1654124,
+     "sha256": "f67d7932b5ff1793",
      "triangles": 102079
     },
     {
      "file": "cars/2021/2021-mclaren.lod1.glb",
-     "bytes": 682084,
-     "sha256": "f792b46ca6f6f7e9",
+     "bytes": 696544,
+     "sha256": "3661e32d8f118fde",
      "triangles": 40823
     },
     {
      "file": "cars/2021/2021-mclaren.lod2.glb",
-     "bytes": 285232,
-     "sha256": "45509e5022824f35",
+     "bytes": 289344,
+     "sha256": "c8dee5f32889ebec",
      "triangles": 12239
     }
    ],
    "hero": {
     "file": "cars/2021/2021-mclaren.hero.glb",
-    "bytes": 3623840,
-    "sha256": "df8e5b7b3c726983",
+    "bytes": 3617240,
+    "sha256": "57276f0656fb8b07",
     "triangles": 102079,
     "textureSize": [
      2048,
@@ -13414,27 +13414,27 @@
    "lods": [
     {
      "file": "cars/2021/2021-red-bull.lod0.glb",
-     "bytes": 3075368,
-     "sha256": "e407310062e1ffa1",
+     "bytes": 3047764,
+     "sha256": "fda44ac329d16f18",
      "triangles": 240779
     },
     {
      "file": "cars/2021/2021-red-bull.lod1.glb",
-     "bytes": 1756444,
-     "sha256": "cf0b6782379d13db",
+     "bytes": 1739856,
+     "sha256": "9c5966ef0375a549",
      "triangles": 96305
     },
     {
      "file": "cars/2021/2021-red-bull.lod2.glb",
-     "bytes": 765632,
-     "sha256": "4b959a13ca4a1894",
+     "bytes": 760692,
+     "sha256": "902b58f2b7c7ebd5",
      "triangles": 28882
     }
    ],
    "hero": {
     "file": "cars/2021/2021-red-bull.hero.glb",
-    "bytes": 3810356,
-    "sha256": "f5f5f936ddbd2c89",
+    "bytes": 3744408,
+    "sha256": "727677715d3d19a1",
     "triangles": 240779,
     "textureSize": [
      2048,
@@ -13517,27 +13517,27 @@
    "lods": [
     {
      "file": "cars/2022/2022-ferrari.lod0.glb",
-     "bytes": 3332376,
-     "sha256": "3bcfc720d6476d25",
+     "bytes": 3298640,
+     "sha256": "7cb6b21ef9790b9c",
      "triangles": 270034
     },
     {
      "file": "cars/2022/2022-ferrari.lod1.glb",
-     "bytes": 1924592,
-     "sha256": "759804ff97c3b492",
+     "bytes": 1912504,
+     "sha256": "d061ef415d858f66",
      "triangles": 108003
     },
     {
      "file": "cars/2022/2022-ferrari.lod2.glb",
-     "bytes": 879324,
-     "sha256": "5369ea8aa64963d2",
+     "bytes": 877796,
+     "sha256": "b518e34d796c2a48",
      "triangles": 32394
     }
    ],
    "hero": {
     "file": "cars/2022/2022-ferrari.hero.glb",
-    "bytes": 3801200,
-    "sha256": "060b921c47dbaae4",
+    "bytes": 3726924,
+    "sha256": "7978e3dc750c4b72",
     "triangles": 270034,
     "textureSize": [
      2048,
@@ -13620,27 +13620,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-alphatauri.lod0.glb",
-     "bytes": 4966560,
-     "sha256": "8f8c65d12cbf7415",
+     "bytes": 4984844,
+     "sha256": "16d97721899f6a0a",
      "triangles": 690928
     },
     {
      "file": "cars/2023/2023-alphatauri.lod1.glb",
-     "bytes": 2364272,
-     "sha256": "4148242cf9826add",
+     "bytes": 2369412,
+     "sha256": "71e7fa56767b6fb9",
      "triangles": 276364
     },
     {
      "file": "cars/2023/2023-alphatauri.lod2.glb",
-     "bytes": 915912,
-     "sha256": "fa465c252e3bc2dd",
+     "bytes": 917680,
+     "sha256": "98ec673bab3140d7",
      "triangles": 82903
     }
    ],
    "hero": {
     "file": "cars/2023/2023-alphatauri.hero.glb",
-    "bytes": 5211608,
-    "sha256": "aba9003c566930ad",
+    "bytes": 5236152,
+    "sha256": "c51324e3ebcc77ff",
     "triangles": 690928,
     "textureSize": [
      2048,
@@ -13723,27 +13723,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-alpine.lod0.glb",
-     "bytes": 4544336,
-     "sha256": "d9f28416d8e9720e",
+     "bytes": 4555852,
+     "sha256": "b2b54b2fb2300443",
      "triangles": 647648
     },
     {
      "file": "cars/2023/2023-alpine.lod1.glb",
-     "bytes": 2041808,
-     "sha256": "3f2c94448bb60883",
+     "bytes": 2046932,
+     "sha256": "f02a0643644ceb51",
      "triangles": 259048
     },
     {
      "file": "cars/2023/2023-alpine.lod2.glb",
-     "bytes": 792696,
-     "sha256": "5ea0cdae931d6c58",
+     "bytes": 794448,
+     "sha256": "19eb5f897d6bcf96",
      "triangles": 77705
     }
    ],
    "hero": {
     "file": "cars/2023/2023-alpine.hero.glb",
-    "bytes": 4785024,
-    "sha256": "4f33989254b15fe1",
+    "bytes": 4802268,
+    "sha256": "1f54104c2c7819f7",
     "triangles": 647648,
     "textureSize": [
      2048,
@@ -13826,27 +13826,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-aston-martin.lod0.glb",
-     "bytes": 5140924,
-     "sha256": "3effc86988102672",
+     "bytes": 5153388,
+     "sha256": "6297badbc86d1121",
      "triangles": 644736
     },
     {
      "file": "cars/2023/2023-aston-martin.lod1.glb",
-     "bytes": 2323680,
-     "sha256": "da870bf3a64931e6",
+     "bytes": 2329244,
+     "sha256": "94c3963e8b542d95",
      "triangles": 257884
     },
     {
      "file": "cars/2023/2023-aston-martin.lod2.glb",
-     "bytes": 913188,
-     "sha256": "cced3cdffbf2972d",
+     "bytes": 914932,
+     "sha256": "1bb79bb706d659ba",
      "triangles": 77358
     }
    ],
    "hero": {
     "file": "cars/2023/2023-aston-martin.hero.glb",
-    "bytes": 5365460,
-    "sha256": "ef2be7671cf5d5fa",
+    "bytes": 5388668,
+    "sha256": "5fabd0c33d028f15",
     "triangles": 644736,
     "textureSize": [
      2048,
@@ -13929,27 +13929,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-ferrari.lod0.glb",
-     "bytes": 5388388,
-     "sha256": "8f5e8e8f39441c95",
+     "bytes": 5395336,
+     "sha256": "b50f0c4401c94c92",
      "triangles": 713064
     },
     {
      "file": "cars/2023/2023-ferrari.lod1.glb",
-     "bytes": 2800032,
-     "sha256": "7caadc8df9a403c6",
+     "bytes": 2805056,
+     "sha256": "14e21fc104a96846",
      "triangles": 285219
     },
     {
      "file": "cars/2023/2023-ferrari.lod2.glb",
-     "bytes": 1102460,
-     "sha256": "315c669a01143f08",
+     "bytes": 1104580,
+     "sha256": "b4101fd1fcc11567",
      "triangles": 85559
     }
    ],
    "hero": {
     "file": "cars/2023/2023-ferrari.hero.glb",
-    "bytes": 5465328,
-    "sha256": "53229a7cd4f6dbf7",
+    "bytes": 5482144,
+    "sha256": "52b2e9758622fdaa",
     "triangles": 713064,
     "textureSize": [
      2048,
@@ -14032,27 +14032,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-mclaren.lod0.glb",
-     "bytes": 5321340,
-     "sha256": "3744d418eb295386",
+     "bytes": 5331776,
+     "sha256": "209f66a52e09c26d",
      "triangles": 741712
     },
     {
      "file": "cars/2023/2023-mclaren.lod1.glb",
-     "bytes": 2549444,
-     "sha256": "881e3b9f29c7fd38",
+     "bytes": 2554912,
+     "sha256": "1650e30bd1198808",
      "triangles": 296672
     },
     {
      "file": "cars/2023/2023-mclaren.lod2.glb",
-     "bytes": 1008536,
-     "sha256": "8b39b95c3cbeeff9",
+     "bytes": 1010272,
+     "sha256": "dcf18955a482fc33",
      "triangles": 88990
     }
    ],
    "hero": {
     "file": "cars/2023/2023-mclaren.hero.glb",
-    "bytes": 5525676,
-    "sha256": "5cd4e6e698c7ca22",
+    "bytes": 5545644,
+    "sha256": "21675d483c015a7c",
     "triangles": 741712,
     "textureSize": [
      2048,
@@ -14135,27 +14135,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-mercedes.lod0.glb",
-     "bytes": 3808808,
-     "sha256": "80818b5e6f2d0882",
+     "bytes": 3774712,
+     "sha256": "08ebc8802c7d4d21",
      "triangles": 302212
     },
     {
      "file": "cars/2023/2023-mercedes.lod1.glb",
-     "bytes": 2058516,
-     "sha256": "1745463efd2e4221",
+     "bytes": 2045836,
+     "sha256": "db00fca373acc739",
      "triangles": 120873
     },
     {
      "file": "cars/2023/2023-mercedes.lod2.glb",
-     "bytes": 913164,
-     "sha256": "00340c1e60a889ba",
+     "bytes": 909008,
+     "sha256": "44d94ef3c4d2afcf",
      "triangles": 36255
     }
    ],
    "hero": {
     "file": "cars/2023/2023-mercedes.hero.glb",
-    "bytes": 5275160,
-    "sha256": "7eeeb9f8a0c72bf3",
+    "bytes": 5223972,
+    "sha256": "93950e017bd8607e",
     "triangles": 302212,
     "textureSize": [
      2048,
@@ -14238,27 +14238,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-red-bull.lod0.glb",
-     "bytes": 4802020,
-     "sha256": "b6ce78e4f66c2f2d",
+     "bytes": 4812980,
+     "sha256": "3d6764f645b768f0",
      "triangles": 674992
     },
     {
      "file": "cars/2023/2023-red-bull.lod1.glb",
-     "bytes": 2330260,
-     "sha256": "1e91e1dd515313fd",
+     "bytes": 2336016,
+     "sha256": "20c2bf319ecfddf2",
      "triangles": 269985
     },
     {
      "file": "cars/2023/2023-red-bull.lod2.glb",
-     "bytes": 898444,
-     "sha256": "acd339cc841f526d",
+     "bytes": 900820,
+     "sha256": "4b6f11d6c99a1c69",
      "triangles": 80988
     }
    ],
    "hero": {
     "file": "cars/2023/2023-red-bull.hero.glb",
-    "bytes": 4867948,
-    "sha256": "4cad8b03190a1f0d",
+    "bytes": 4884684,
+    "sha256": "dde73d6435d50498",
     "triangles": 674992,
     "textureSize": [
      2048,
@@ -14341,27 +14341,27 @@
    "lods": [
     {
      "file": "cars/2024/2024-rb.lod0.glb",
-     "bytes": 6433956,
-     "sha256": "bfd9b4a256f2b001",
+     "bytes": 6441056,
+     "sha256": "e52df4a9593e1d44",
      "triangles": 335684
     },
     {
      "file": "cars/2024/2024-rb.lod1.glb",
-     "bytes": 2666664,
-     "sha256": "e81fe049fa5cf2e2",
+     "bytes": 2670080,
+     "sha256": "1e7b430e072e0a28",
      "triangles": 125876
     },
     {
      "file": "cars/2024/2024-rb.lod2.glb",
-     "bytes": 837284,
-     "sha256": "557a5cc79896fcbf",
+     "bytes": 838100,
+     "sha256": "6c9be5cef2c1b9c6",
      "triangles": 33560
     }
    ],
    "hero": {
     "file": "cars/2024/2024-rb.hero.glb",
-    "bytes": 7141064,
-    "sha256": "23a488b92c39873e",
+    "bytes": 7124260,
+    "sha256": "f6cd457fc3936a2f",
     "triangles": 335684,
     "textureSize": [
      2048,
@@ -14444,27 +14444,27 @@
    "lods": [
     {
      "file": "cars/2024/2024-red-bull.lod0.glb",
-     "bytes": 2965132,
-     "sha256": "734adb71e58c6187",
+     "bytes": 2989340,
+     "sha256": "a38d5d9a1929c878",
      "triangles": 251160
     },
     {
      "file": "cars/2024/2024-red-bull.lod1.glb",
-     "bytes": 1620592,
-     "sha256": "7b49f68f982fa343",
+     "bytes": 1633728,
+     "sha256": "cf0a4bb5c26190c2",
      "triangles": 100456
     },
     {
      "file": "cars/2024/2024-red-bull.lod2.glb",
-     "bytes": 706284,
-     "sha256": "72e23144356cbef4",
+     "bytes": 713004,
+     "sha256": "a034b0cf0ab95e90",
      "triangles": 30129
     }
    ],
    "hero": {
     "file": "cars/2024/2024-red-bull.hero.glb",
-    "bytes": 4059600,
-    "sha256": "95d9edc8cbba40d3",
+    "bytes": 4078476,
+    "sha256": "d28ebcb9ae630335",
     "triangles": 251160,
     "textureSize": [
      2048,
@@ -14547,20 +14547,20 @@
    "lods": [
     {
      "file": "cars/2025/2025-alpine.lod0.glb",
-     "bytes": 5294140,
-     "sha256": "e560593d4b060b0b",
+     "bytes": 5296700,
+     "sha256": "6b9823556b0e9cb4",
      "triangles": 227811
     },
     {
      "file": "cars/2025/2025-alpine.lod1.glb",
-     "bytes": 2328124,
-     "sha256": "80cb14f865b5397c",
+     "bytes": 2330148,
+     "sha256": "ba1259daad7aaa37",
      "triangles": 91116
     },
     {
      "file": "cars/2025/2025-alpine.lod2.glb",
-     "bytes": 924880,
-     "sha256": "fc93d85fd5fd12aa",
+     "bytes": 925948,
+     "sha256": "e75e1a1c614fd676",
      "triangles": 27318
     }
    ],
@@ -14640,27 +14640,27 @@
    "lods": [
     {
      "file": "cars/2025/2025-aston-martin.lod0.glb",
-     "bytes": 3451804,
-     "sha256": "2430974b77b18125",
+     "bytes": 3429076,
+     "sha256": "e37575b86ad69631",
      "triangles": 267632
     },
     {
      "file": "cars/2025/2025-aston-martin.lod1.glb",
-     "bytes": 1749248,
-     "sha256": "bdb4d31570af9721",
+     "bytes": 1750248,
+     "sha256": "14e90cd9177310cd",
      "triangles": 107043
     },
     {
      "file": "cars/2025/2025-aston-martin.lod2.glb",
-     "bytes": 744852,
-     "sha256": "8b4b45daf070d25f",
+     "bytes": 745332,
+     "sha256": "3673b56e99e9f652",
      "triangles": 32102
     }
    ],
    "hero": {
     "file": "cars/2025/2025-aston-martin.hero.glb",
-    "bytes": 4952672,
-    "sha256": "de35a9d5b5da8f61",
+    "bytes": 4902448,
+    "sha256": "de37f1635d328e07",
     "triangles": 267632,
     "textureSize": [
      2048,
@@ -14743,20 +14743,20 @@
    "lods": [
     {
      "file": "cars/2025/2025-ferrari.lod0.glb",
-     "bytes": 7862716,
-     "sha256": "5e9a242bfee0d51f",
+     "bytes": 7821880,
+     "sha256": "e495e3766b1c45c3",
      "triangles": 399415
     },
     {
      "file": "cars/2025/2025-ferrari.lod1.glb",
-     "bytes": 3495096,
-     "sha256": "420e6f173fb70af6",
+     "bytes": 3476316,
+     "sha256": "d20393ecf4d49f56",
      "triangles": 159756
     },
     {
      "file": "cars/2025/2025-ferrari.lod2.glb",
-     "bytes": 1400168,
-     "sha256": "11e98c31a039aeb8",
+     "bytes": 1395116,
+     "sha256": "5bd93b46306bfacd",
      "triangles": 47921
     }
    ],
@@ -14836,20 +14836,20 @@
    "lods": [
     {
      "file": "cars/2025/2025-mclaren.lod0.glb",
-     "bytes": 4949072,
-     "sha256": "2cb96505b6885020",
+     "bytes": 4950640,
+     "sha256": "879ba21ebc6cdd1c",
      "triangles": 380997
     },
     {
      "file": "cars/2025/2025-mclaren.lod1.glb",
-     "bytes": 2077160,
-     "sha256": "447d705147ebc983",
+     "bytes": 2078224,
+     "sha256": "e02521be5f5dfdbc",
      "triangles": 163275
     },
     {
      "file": "cars/2025/2025-mclaren.lod2.glb",
-     "bytes": 859948,
-     "sha256": "2dfc3b502b86bd08",
+     "bytes": 861332,
+     "sha256": "f2a836d098326a29",
      "triangles": 54415
     }
    ],
@@ -14929,27 +14929,27 @@
    "lods": [
     {
      "file": "cars/2025/2025-red-bull.lod0.glb",
-     "bytes": 3968752,
-     "sha256": "8609034bd923d5da",
+     "bytes": 3955072,
+     "sha256": "6ecba9eaee163fd1",
      "triangles": 272770
     },
     {
      "file": "cars/2025/2025-red-bull.lod1.glb",
-     "bytes": 2166924,
-     "sha256": "b851250f275fe26b",
+     "bytes": 2164476,
+     "sha256": "9d6bae1a8415d4ae",
      "triangles": 109100
     },
     {
      "file": "cars/2025/2025-red-bull.lod2.glb",
-     "bytes": 881756,
-     "sha256": "c2a08e6db9da5a61",
+     "bytes": 881944,
+     "sha256": "3c64c49fd6fa9946",
      "triangles": 32723
     }
    ],
    "hero": {
     "file": "cars/2025/2025-red-bull.hero.glb",
-    "bytes": 5296616,
-    "sha256": "bf03b0c6b78133d7",
+    "bytes": 5252756,
+    "sha256": "3c75b67265cf7ba3",
     "triangles": 272770,
     "textureSize": [
      2048,
@@ -15032,27 +15032,27 @@
    "lods": [
     {
      "file": "cars/2025/2025-williams.lod0.glb",
-     "bytes": 1779700,
-     "sha256": "c67f31cea63116e0",
+     "bytes": 1796776,
+     "sha256": "c984f4694aa33943",
      "triangles": 106912
     },
     {
      "file": "cars/2025/2025-williams.lod1.glb",
-     "bytes": 835488,
-     "sha256": "bd67c3867ba146c6",
+     "bytes": 856372,
+     "sha256": "5553a0b84ca6f757",
      "triangles": 42759
     },
     {
      "file": "cars/2025/2025-williams.lod2.glb",
-     "bytes": 327556,
-     "sha256": "bb269584815baaea",
+     "bytes": 331208,
+     "sha256": "2e4d2efd7fe25695",
      "triangles": 12821
     }
    ],
    "hero": {
     "file": "cars/2025/2025-williams.hero.glb",
-    "bytes": 2928896,
-    "sha256": "339677df1d702222",
+    "bytes": 2965424,
+    "sha256": "316a5a309e9307cc",
     "triangles": 106912,
     "textureSize": [
      2048,
@@ -15135,27 +15135,27 @@
    "lods": [
     {
      "file": "cars/2026/2026-audi.lod0.glb",
-     "bytes": 4732628,
-     "sha256": "319e4555010d3c59",
+     "bytes": 4680124,
+     "sha256": "e23b14dcc0b9f4be",
      "triangles": 265092
     },
     {
      "file": "cars/2026/2026-audi.lod1.glb",
-     "bytes": 2347552,
-     "sha256": "cd2a8fcf9e82e77a",
+     "bytes": 2326016,
+     "sha256": "495ff85b49c2400f",
      "triangles": 106025
     },
     {
      "file": "cars/2026/2026-audi.lod2.glb",
-     "bytes": 955820,
-     "sha256": "b6f3076079e51ea2",
+     "bytes": 946800,
+     "sha256": "bbaa3156beb2c617",
      "triangles": 31798
     }
    ],
    "hero": {
     "file": "cars/2026/2026-audi.hero.glb",
-    "bytes": 6336612,
-    "sha256": "6adf114eca90a06a",
+    "bytes": 6258404,
+    "sha256": "5f01cfd1630fd1f6",
     "triangles": 265092,
     "textureSize": [
      2048,
@@ -15238,27 +15238,27 @@
    "lods": [
     {
      "file": "cars/2026/2026-cadillac.lod0.glb",
-     "bytes": 3690496,
-     "sha256": "cbafc9137aba2c0d",
+     "bytes": 3658568,
+     "sha256": "a1322b7f9aa75284",
      "triangles": 259715
     },
     {
      "file": "cars/2026/2026-cadillac.lod1.glb",
-     "bytes": 2118144,
-     "sha256": "3139890e403ed92b",
+     "bytes": 2106244,
+     "sha256": "0c11fdcb74cc5254",
      "triangles": 103878
     },
     {
      "file": "cars/2026/2026-cadillac.lod2.glb",
-     "bytes": 904456,
-     "sha256": "4201fc18d6cc509d",
+     "bytes": 900624,
+     "sha256": "2503639ed5181c7c",
      "triangles": 31150
     }
    ],
    "hero": {
     "file": "cars/2026/2026-cadillac.hero.glb",
-    "bytes": 5030048,
-    "sha256": "aa3398ab3c58b49c",
+    "bytes": 4983700,
+    "sha256": "80df0916c73802ac",
     "triangles": 259715,
     "textureSize": [
      2048,
@@ -15341,27 +15341,27 @@
    "lods": [
     {
      "file": "cars/2026/2026-ferrari.lod0.glb",
-     "bytes": 4035976,
-     "sha256": "3cca9a0e4aaba37d",
+     "bytes": 4024252,
+     "sha256": "0fdfde7c102222b8",
      "triangles": 272038
     },
     {
      "file": "cars/2026/2026-ferrari.lod1.glb",
-     "bytes": 2121832,
-     "sha256": "5366048cb24c3e72",
+     "bytes": 2113904,
+     "sha256": "2103ad4340c8e5c0",
      "triangles": 108803
     },
     {
      "file": "cars/2026/2026-ferrari.lod2.glb",
-     "bytes": 879880,
-     "sha256": "39b2193409dfcab5",
+     "bytes": 876652,
+     "sha256": "0983e537cdffc667",
      "triangles": 32632
     }
    ],
    "hero": {
     "file": "cars/2026/2026-ferrari.hero.glb",
-    "bytes": 5319332,
-    "sha256": "c7e5ece5021acaa2",
+    "bytes": 5298992,
+    "sha256": "427beca7bde8e360",
     "triangles": 272038,
     "textureSize": [
      2048,
@@ -15444,27 +15444,27 @@
    "lods": [
     {
      "file": "cars/2026/2026-mercedes.lod0.glb",
-     "bytes": 4121888,
-     "sha256": "373e9075a6c31991",
+     "bytes": 4072912,
+     "sha256": "e6aeae99595ac582",
      "triangles": 267658
     },
     {
      "file": "cars/2026/2026-mercedes.lod1.glb",
-     "bytes": 2220304,
-     "sha256": "88961c42160fe99f",
+     "bytes": 2199684,
+     "sha256": "e5472c38a78c15fe",
      "triangles": 107048
     },
     {
      "file": "cars/2026/2026-mercedes.lod2.glb",
-     "bytes": 927568,
-     "sha256": "e620461ebf53b7c5",
+     "bytes": 918940,
+     "sha256": "936d5d2adfd390e8",
      "triangles": 32103
     }
    ],
    "hero": {
     "file": "cars/2026/2026-mercedes.hero.glb",
-    "bytes": 5501996,
-    "sha256": "1d2a7df03a1528d9",
+    "bytes": 5435780,
+    "sha256": "66a1792a6110764c",
     "triangles": 267658,
     "textureSize": [
      2048,
@@ -15547,27 +15547,27 @@
    "lods": [
     {
      "file": "cars/2026/2026-red-bull.lod0.glb",
-     "bytes": 3997512,
-     "sha256": "0b0c715fa5bef8a3",
+     "bytes": 3983332,
+     "sha256": "24990f2a82b719a7",
      "triangles": 280931
     },
     {
      "file": "cars/2026/2026-red-bull.lod1.glb",
-     "bytes": 2174108,
-     "sha256": "f22c2b2223ab9e46",
+     "bytes": 2165424,
+     "sha256": "c468352249363bea",
      "triangles": 112363
     },
     {
      "file": "cars/2026/2026-red-bull.lod2.glb",
-     "bytes": 927788,
-     "sha256": "567c075936bfdba4",
+     "bytes": 923528,
+     "sha256": "9ce408e40047ac07",
      "triangles": 33701
     }
    ],
    "hero": {
     "file": "cars/2026/2026-red-bull.hero.glb",
-    "bytes": 5267568,
-    "sha256": "ef317878baeb7842",
+    "bytes": 5240208,
+    "sha256": "e6a086fb4971e5ce",
     "triangles": 280931,
     "textureSize": [
      2048,

@@ -1,4 +1,10 @@
-# OverCut Manager · cierre del 19 de diciembre de 2026
+# OverCut Manager · cierre del 29 de diciembre de 2026
+
+## Monoplazas de 1976 a 2026
+
+La [memoria de libreas y próximos ajustes](MONOPLAZAS-REANUDAR.md) recoge el estado del catálogo, el destino privado de los modelos y las incidencias visuales que quedan para la siguiente sesión. Consultar la [guía de instalación y restauración](../../tools/assets/identity/README.md) antes de cambiar una edición. El respaldo independiente de los modelos anteriores está en `outputs/OverCut-Libreas-20261229/backup/`.
+
+## Entrega del 19 de diciembre de 2026
 
 ## Reglajes de libres y preparación en el garaje
 

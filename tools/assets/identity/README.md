@@ -25,7 +25,7 @@ La construcción utiliza Blender 5.2, las dependencias de Studio, la caché orig
 ```powershell
 Set-Location tools/assets/identity
 python vault.py verify
-node external_sources.mjs
+node external_sources.mjs --public ../../../outputs/OverCut-Libreas-20261229/backup/overcut/frontend/public/manager-assets
 python zones.py
 node print.mjs
 node print.mjs --verify
@@ -40,5 +40,7 @@ python install.py check
 ```
 
 El comando `prepare` comprueba cada variante, genera los manifiestos y sella el plan antes de modificar el juego. La restauración solo necesita el código Python y la copia sellada. Para inspeccionar un subconjunto se admite un año o identificador en `models.py`, `gallery.mjs` y `audit.py`. En Blender se puede seleccionar por año con `--years 1976:1979`, o repartir la misma selección con `--shard 0/3`, `1/3` y `2/3`. El detalle de colocación está en [zonas UV](zones/README.md).
+
+La distribución privada se reproduce con `python release.py all`. Los siete ZIP Web se extraen sobre los recursos del juego. Los dos ZIP de texturas son de trabajo y se extraen bajo `tools/assets/.cache/identity/`. El índice comprueba el SHA-256 de cada miembro frente a la instalación local y rechaza omisiones y duplicados. Los originales de respaldo se mantienen aparte.
 
 Pruebas rápidas desde `tools/assets/` con `python -B -m unittest identity.brands_test` y `node --test identity/brands_gradients_test.mjs`. Las verificaciones de catálogo requieren la copia local. La galería utiliza el cargador Three.js con Chrome en la dirección local de bucle invertido.

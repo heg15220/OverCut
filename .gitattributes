@@ -8,3 +8,8 @@ tools/assets/formula/pack.mjs text eol=lf
 tools/assets/formula/envelopes.json text eol=lf
 tools/assets/formula/sections.json text eol=lf
 overcut/frontend/src/modules/overcutManager/data/balance/formula-tyres.json text eol=lf
+
+# Preserve the local installation receipt and WebGL preview revision after checkout.
+overcut/frontend/src/modules/overcutManager/data/manager-assets.json text eol=crlf
+tools/assets/identity/gallery.mjs text eol=lf
+tools/assets/identity/view.mjs text eol=lf

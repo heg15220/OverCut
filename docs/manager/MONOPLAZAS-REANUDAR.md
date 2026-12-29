@@ -6,12 +6,21 @@ Se trabaja en la rama `wp/urban-rebuild`, sobre la base `ae46eb67c`. El objetivo
 
 La [guía de trabajo y restauración](../../tools/assets/identity/README.md) describe la edición. El destino de los paquetes es la [Release privada de libreas](https://github.com/heg15220/overcut-manager-assets/releases/tag/formula-20261229-1976-2026-libreas). La copia anterior local está sellada en `outputs/OverCut-Libreas-20261229/backup/`, con 10.628 archivos y 34.555.902.644 bytes. Incluye GLB de Sketchfab, originales, conversiones, fuentes de trabajo, miniaturas y los manifiestos previos. Conservarla incluso después de publicar.
 
+### Edición local y privada del 29 de diciembre
+
+El primer commit de herramientas y diseños es `50acd6560`. La instalación usa `manager-assets.json` con versión `5679531e8d498db7` y `formula-assets.json` con versión `f371be69b791abd1`. El plan `installation.json` tiene SHA-256 `c099252dadee744b6fe4ebc11aeb103f8bd1f37dd588c782b47b173b66518c9d`. Para confirmar que esta es la copia activa, ejecutar `python tools/assets/identity/install.py check` en la raíz.
+
+- 866 modelos físicos de 51 temporadas, 863 activos en el catálogo privado. Se mantienen archivados el McLaren de 1993 y el Ferrari de 2019 externos, además del Alfa Romeo de 2023 sin entrada en el catálogo. Las seis fichas externas de revisión conservan su estado.
+- El plan incluye 3.416 GLB, 866 miniaturas y los dos manifiestos. Los siete archivos Web y los dos ZIP de texturas de la Release suman 7.811.074.155 bytes. Los modelos locales anteriores y los paquetes ya publicados permanecen separados.
+- Studio registra 19.472 cambios de rótulo y 2.281 intervenciones en emblemas. Los externos usan 8.577 zonas sobre 611 texturas compartidas. Se compararon 4.330 pares de vistas antes y después y se verificó la carga WebGL de las 3.416 variantes. Las comprobaciones de integridad no certifican que cada microtexto se haya leído y sustituido.
+- Las variantes para carrera conservan el límite individual de 8 MB. En 28 chasis externos la suma de los tres niveles sigue superándolo. Eran 29 en la instalación anterior. El total de los niveles de pista pasa de 3.505.976.504 a 3.568.764.652 bytes.
+
 ### Dónde retomar
 
-1. Consultar el estado de instalación en la guía. Comparar los dos costados y el morro en `tools/assets/.cache/identity/gallery/{stock,stage}`. Priorizar las modificaciones de 1976–1990 y completar la inspección óptica de 1994–1997. El control automático de geometría y renderizado no sustituye la lectura de las inscripciones pequeñas.
+1. Consultar el estado de instalación en la guía. Comparar los dos costados y el morro en `tools/assets/.cache/identity/gallery/{stock,stage}`. Priorizar las modificaciones de 1976–1990. Ya se revisaron las dos vistas laterales de 1994–1997 a escala de catálogo. Queda ampliar los detalles finos del capó, los pontones y los planos del alerón delantero.
 2. Revisar recortes de las tapas de Brabham BT59Y y Coloni C4 de 1991, Footwork A11C, Jordan 192 y 194 y Larrousse LH94. Ajustar la tipografía SAVOR en los Jordan de 1992 a 1994 y la K de las derivas y el morro del Tyrrell 020 de 1991. Hay recortes heredados de los atlas originales. Conservar la geometría y corregir el área rotulada.
 3. Terminar la segunda lectura de los rótulos secundarios de 2002–2007. Las zonas principales ya están en `zones/v10-*.txt`. Consultar `tools/assets/.cache/identity/review-open.json` y contrastar sobre el mapa original los identificadores 0478–0784, en especial 0511, 0530, 0636, 0638, 0639, 0643, 0692, 0694, 0709, 0710, 0728, 0729, 0740 y 0756. Los resultados incluyen falsos positivos de nombres, avisos de seguridad y botones.
-4. Verificar de cerca las zonas ajustadas de 2008–2014 y las inscripciones más pequeñas de 2021–2026. El Mercedes de 2010 externo ya carecía de parte de los pontones y de la tapa del motor. El cambio de librea conserva esa geometría. En el Ferrari de 2019 archivado se corrige la transparencia de la pintura que mostraba el lado opuesto.
+4. Verificar de cerca las zonas ajustadas de 2008–2014 y las inscripciones más pequeñas de 2021–2026. En 1335 quedan píxeles bajo la línea secundaria de la segunda banda azul inclinada. Revisar también el panel B&H de Jordan 1997, la parte superior de los Minardi de 1994 y el texto de Pacific 1995. El Mercedes de 2010 externo ya carecía de parte de los pontones y de la tapa del motor. El cambio de librea conserva esa geometría. En el Ferrari de 2019 archivado se corrige la transparencia de la pintura que mostraba el lado opuesto.
 
 Requisitos de referencia en el [SRS](SRS.md), apartados 3.3, 7.2 y 7.3, RF-3D-01/02/04/05/06 y RNF-02/03/04, y [ADR-001](ADR-001-pila-3d.md).
 
