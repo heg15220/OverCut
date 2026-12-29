@@ -1,0 +1,212 @@
+# Ferrari SF71H
+[1231]
+395 140 945 246 WINNOW|180|ffffff|e10001|light
+510 286 998 317 MISSIONWINNOW.COM|0|ffffff|e70001|light
+546 353 962 410 MISSION|0|ffffff|e50000|light
+326 512 505 542 V-Power|-108|ffffff|ff0000|light
+428 614 471 658 @shell|-108||f70000
+373 542 578 590 @missionname|-111|ffffff|ff0000|light
+484 555 569 588 OMR|-111|ffffff|ff0000|light
+501 525 626 554 MAHLE|-111|ffffff|ff0000|light
+358 737 403 778 @shell|0||ff0000
+409 740 589 774 V-Power|0|ffffff|ff0000|light
+424 780 636 831 @missionname|0|ffffff|f40000|light
+467 835 553 875 OMR|0|ffffff|f40000|light
+482 887 607 919 MAHLE|0|ffffff|f40000|light
+[1232]
+96 242 936 381 lenovo|0|ffffff||clear
+[1233]
+197 138 239 177 @mw|0|ffffff|000000
+208 259 257 279 Mission Winnow|180|ffffff|e90005
+318 239 341 266 @ferrari|180||bf0301
+318 374 341 402 @ferrari|0||bd0301
+236 285 261 358 Weichai|90|ffffff|ea0000
+471 123 539 183 @shell|191||b40003
+558 135 600 182 @ups|186||cf0001
+625 151 719 194 Ray-Ban|185|ffffff|d60006|light
+772 187 800 223 @alfaquad|0||e10000
+475 220 527 236 @missionname|170|ffffff|dd0000|light
+475 249 523 259 Hublot|180|ffffff|d90003|light
+521 244 540 258 Ray-Ban|-131|ffffff|d90003|light
+871 211 904 220 Hublot|180|ffffff|df0001
+592 243 665 316 @mw|0|ffffff|ef0400|light
+592 321 665 395 @mw|180m|ffffff|ef0400|light
+475 326 522 339 Hublot|0|ffffff|d90000|light
+521 327 539 341 Ray-Ban|49|ffffff|d90003|light
+475 402 527 419 @missionname|10|ffffff|ef0001|light
+472 456 538 518 @shell|-10||d30502
+558 459 599 506 @ups|-12||e00003
+630 446 724 492 Ray-Ban|-7|ffffff|dc0103|light
+772 418 801 453 @alfaquad|180||df0100
+870 405 903 414 Hublot|0|ffffff|ea0000
+471 92 503 104 infor|187|aaaaaa|050505
+502 95 545 108 Swiss|185|aaaaaa|050505
+546 96 586 110 Experis|183|aaaaaa|050505
+587 96 619 110 SKF|180|aaaaaa|050505
+619 94 649 110 Magneti Marelli|180|aaaaaa|050505
+651 93 680 110 NGK|180|aaaaaa|050505
+680 95 725 110 Brembo|180|aaaaaa|050505
+472 537 503 551 infor|-7|aaaaaa|050505
+503 534 546 548 Swiss|-4|aaaaaa|050505
+547 532 585 546 Experis|-2|aaaaaa|050505
+587 531 619 545 SKF|0|aaaaaa|050505
+619 531 650 547 Magneti Marelli|0|aaaaaa|050505
+651 531 680 547 NGK|0|aaaaaa|050505
+680 531 725 546 Brembo|0|aaaaaa|050505
+222 586 293 605 Kaspersky|180|ffffff|df0102
+222 655 293 674 Kaspersky|0|ffffff|df0102
+204 612 215 649 MAHLE|90|ffffff|e40100
+218 612 231 649 Pirelli|90|cc2919|ffdf11
+234 612 245 649 Kaspersky|90|ffffff|eb0000
+246 612 258 649 AMD|90|ffffff|e40000
+262 607 307 654 @shell|90||d50000
+[1237]
+257 215 369 392 @ferrariplate
+590 227 684 360 @fia|-90|060606|999999
+15 406 840 508 Scuderia Ferrari|0|ffffff||clear
+595 531 873 605 Sabelt|0|000000||clear
+49 885 137 1001 @cavallino|0|505050|000000
+233 887 396 928 Ferrari|0|626262|000000
+397 929 460 947 Ferrari|0|606060|000000
+[1239]
+106 65 298 276 @santander|90|d70000|dcdcdc|rows
+436 65 630 276 @santander|90|d70000|dcdcdc|rows
+763 65 956 276 @santander|90|d70000|dcdcdc|rows
+[1243]
+257 215 369 392 @ferrariplate
+590 227 684 360 @fia|-90|060606|999999
+15 406 840 508 Scuderia Ferrari|0|ffffff|000000
+49 885 137 1001 @cavallino|0|505050|000000
+233 887 396 928 Ferrari|0|626262|000000
+397 929 460 947 Ferrari|0|606060|000000
+[1245]
+496 322 996 730 @mw|0|ffffff|f00000
+[1246]
+143 91 203 354 Lenovo|90|ffffff
+147 665 208 931 Lenovo|90|ffffff
+366 337 477 470 Singha|90|ffffff
+366 557 477 690 Singha|90|ffffff
+[1248]
+261 55 456 104 Riva|-22|ffffff|f30000||bow:10
+94 209 176 289 @shell|-54||f00000
+32 428 82 590 Weichai|-90|ffffff|f70000
+73 698 153 779 @shell|-120||f40000
+217 908 456 948 Kaspersky Lab|204|ffffff|f00000||bow:10
+741 201 835 232 Mission Winnow|180|ffffff|eb0201
+[1249]
+57 211 294 230 MISSIONWINNOW.COM|0|ffffff|e50000|light
+12 316 250 334 MISSIONWINNOW.COM|0|ffffff|e50000|light
+166 770 237 830 @mw|-46|ffffff|cb0000|light
+561 766 632 826 @mw|46|ffffff|cb0000|light
+190 882 216 905 @shell|32||bb0103
+210 908 286 924 V-Power|30|ffffff|d00000|light
+222 956 281 980 OMR|16|ffffff|dd0203|light
+514 923 538 948 @shell|-32||c00000
+532 900 606 917 V-Power|-31|ffffff|d00000|light
+513 955 572 980 OMR|-16|ffffff|dd0200|light
+365 960 388 976 @fia|0|ffffff|c90001
+[1251]
+48 483 165 640 @cavallino|0|080808|b39600
+148 773 241 897 @cavallino|0|040404|1c1704
+[1253]
+48 483 165 640 @cavallino|0|080808|b39600
+148 773 241 897 @cavallino|0|040404|1c1704
+[1255]
+128 158 898 283 @oz|0|877214|ffeb38
+217 357 812 493 @oz|0|050505|ffe83c
+# Red Bull RB14
+[1257]
+0 0 756 300 @rb18top|0||191820|solid
+207 322 924 658 @rb18side|0||191820|solid
+103 797 366 902 @redbullmono|0|fabe04|191820
+[1260]
+78 135 129 156 @redbull
+74 155 134 172 Red Bull|0|df1c33|070d29
+493 116 564 145 AT&T|0|ebebeb||clear
+610 24 701 100 @puma|0|ffffff||clear
+438 167 594 225 ESSO|0|dedede|cc3142
+60 308 216 366 ESSO|180|dedede|cc3142
+78 388 149 417 AT&T|180|ebebeb||clear
+700 140 774 160 Simply Cola|-36|cb1232|dcddeb
+337 351 411 371 Simply Cola|216|cb1232|dcddeb
+859 147 887 169 @puma|0|202020||clear
+815 244 842 267 @puma|0|dedede||clear
+544 368 943 416 ASTON MARTIN|0|e3e3e3||clear
+49 469 159 534 @bull|180m|||clear
+186 469 297 534 @bull|180|||clear
+353 477 417 505 @hxsmall|0|dedede||clear
+439 487 506 503 Siemens|0|dedede||clear
+530 484 577 508 IBM|0|dedede||clear
+628 455 989 511 Tag Heuer|0|ededed||clear
+357 565 405 589 IBM|0|dedede||clear
+426 570 493 587 Siemens|0|dedede||clear
+515 564 579 591 @hxsmall|0|dedede||clear
+685 542 766 580 Wings for Life|0|eaeaea||clear
+894 544 975 583 Wings for Life|0|eaeaea||clear
+74 594 224 724 @tag|180|||clear
+262 671 390 706 Red Bull|180|d12135||clear
+427 654 579 691 Pirelli|0|ededed||clear
+428 730 577 797 citrix|0|ededed||clear
+99 779 191 819 Red Bull Racing|0|c92c3f||clear
+259 780 375 830 @rauch||||clear
+432 832 576 869 Mobil 1|0|dedede||clear
+615 660 1006 793 Red Bull|-2|ce293c||wrap
+629 823 1010 977 Red Bull|-3|cd293c||wrap
+-28 878 147 982 Red|38|cc293b||wrap
+158 878 315 982 Bull|-38|cc293b||wrap
+328 949 605 1018 @aston|0|ededed||clear
+681 984 818 1006 Redbullracing|0|dedede||clear
+[1267]
+31 819 105 874 @fia|0|0b2277|dedede
+177 922 975 1004 Aston Martin|0|dcdcdc||clear
+# Renault RS18
+[1271]
+-10 76 43 86 Renault|-126|141414||clear
+28 101 45 115 @renault|-126|141414||clear
+177 87 221 98 Renault|132|141414||clear
+214 62 230 78 @renault|132|141414||clear
+729 13 795 79 @ms|0|eeeeee||clear
+806 24 1015 68 Microsoft|0|eeeeee||clear
+791 111 970 164 Genii|0|eeeeee||clear
+90 223 137 551 Renault|90|101010||clear
+307 170 440 242 RCI|0|676b73|ebebeb
+790 331 977 386 Bell & Ross|0|0b0b0b||clear
+243 392 454 456 Castrol||||clear
+445 393 678 454 Edge|0|ededed||clear
+724 403 1013 439 Eurodatacar|0|f6f6f6|111111
+224 504 583 562 Mapfre|0|f2f2f2||clear
+632 522 663 599 R.S.|-90|ededed||clear
+730 490 757 511 BP|0|ffffff||clear
+952 469 985 495 BP|0|ffffff||clear
+727 499 915 540 Ultimate|0|f2f2f2||clear
+917 488 987 558 @bpmono|0|eeeeee||clear
+253 597 555 628 Renault Sport|0|ffffff||clear
+253 630 555 674 Team Vitality|0|ffffff||clear
+72 619 145 664 TMall|0|111111||clear
+51 678 165 708 Pirelli|0|070707||clear
+49 724 79 754 @ms|0|101010||clear
+80 727 165 753 Microsoft|0|101010||clear
+49 770 165 792 MAPFRE|0|101010||clear
+48 807 166 847 Castrol Edge|0|101010||clear
+65 867 148 972 @renault|0|040404||clear
+249 707 315 785 @renault|0|ebebeb||clear
+329 723 637 768 RENAULT|0|ebebeb||clear
+789 626 937 707 @infiniti|0|ebebeb||clear
+714 730 1012 772 Infiniti|0|ebebeb||clear
+248 840 283 866 @fia|0|eeeeee||clear
+421 819 524 921 @lcr|-90|e4e4e4||clear
+733 844 982 920 Castrol||||clear
+813 941 958 994 LaLiga|0|ededed||clear
+230 957 686 1022 Renault|0|040404||clear
+8 521 26 599 Elysium|90|efefef||clear
+8 610 28 655 Ixell|90|efefef||clear
+8 667 25 741 Siemens|90|efefef||clear
+8 768 30 822 APL|90|efefef||clear
+-11 857 63 882 Goodwill|83|efefef||clear
+6 947 74 966 Hechter|77|efefef||clear
+178 519 198 596 Elysium|-90|efefef||clear
+177 610 198 654 Ixell|-90|efefef||clear
+182 666 203 739 Siemens|-90|efefef||clear
+181 768 204 821 APL|-90|efefef||clear
+151 856 226 882 Goodwill|-83|efefef||clear
+140 947 212 965 Hechter|-77|efefef||clear

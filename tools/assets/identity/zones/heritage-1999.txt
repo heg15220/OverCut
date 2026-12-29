@@ -1,0 +1,108 @@
+# Arrows A20. Dos variantes de proyección con orientación e implementaciones distintas.
+[0303]
+218 464 244 540 Cuoio|-90m|130b0a|d59d29
+256 424 290 576 Schedoni|-90m|130b0a|d59d29
+308 449 330 557 Modena|90|130b0a|d59d29
+[0309]
+90 18 119 35 Champion|180|939393
+133 19 170 33 Glasurit|180|c4c4c4
+180 19 234 36 Silicon Graphics|180|c4c4c4
+75 36 139 51 Bridgestone|180|989898
+145 36 200 51 GANG|180|bdbdbd
+268 46 514 79 T-Minus|180|ffffff|000000
+724 293 812 311 Bridgestone|180|ffffff
+737 496 935 533 Repsol|180m|010218
+734 632 761 681 @ixostart|90m|ffffff|000000
+941 602 1016 624 PIAA|0m|080808|ffffff
+940 636 1022 651 @arrows|0m|bb160d|ffffff
+940 655 1017 668 T-Minus|0m|191919|ffffff
+108 719 149 755 Catia|0|181010
+484 787 550 805 PIAA|112m|101010|ffffff
+699 949 847 997 Zepter|198m|ffffff|000000
+# La toma se reparte entre dos islas UV. IXO + RA al costado izquierdo.
+673 995 705 1012 @raend|198m|ffffff|000000
+392 191 412 357 T-Minus|-90m|e0e0e0|030303
+466 236 562 254 Morgan Grenfell|180m|171717
+598 240 694 258 Morgan Grenfell|180|171717
+4 262 96 282 Repsol|180m|020219
+148 262 240 282 Repsol|180m|020219
+12 331 86 363 Power Horse|180m|eeeeee
+157 331 231 363 Power Horse|180m|eeeeee
+104 333 139 340 Bridgestone|180m|111111
+390 382 584 406 Bridgestone|180m|808080
+95 531 176 555 PIAA|192m|090909|fa5d09
+103 628 183 654 PIAA|-16m|090909|fa5d09
+775 632 799 681 @ixostart|-90m|ffffff|000000
+40 805 209 833 www.arrows.com|180m|eeeeee|000000
+332 864 363 894 Virgin|180m|ffffff
+334 921 364 952 Virgin|0m|ffffff
+402 871 419 945 Repsol|-90m|080814|f8f8f8
+533 886 568 929 @bridgestone|0m
+40 983 209 1011 www.arrows.com|0m|eeeeee|000000
+[0311]
+89 18 119 35 Champion|180m|939393
+134 19 170 33 Glasurit|180m|c4c4c4
+181 19 241 36 Silicon Graphics|180m|c4c4c4
+77 36 139 51 Bridgestone|180m|989898
+147 36 200 51 GANG|180m|bdbdbd
+270 46 517 79 T-Minus|180m|ffffff|000000
+723 293 812 311 Bridgestone|180m|ffffff
+738 496 935 533 Repsol|180|010218
+735 632 761 681 @oraend|90m|ffffff|000000
+941 602 1016 624 PIAA|0|080808|ffffff
+940 636 1022 651 @arrows|0|bb160d|ffffff
+940 655 1017 668 T-Minus|0|191919|ffffff
+106 719 148 755 Catia|0m|181010
+484 787 550 805 PIAA|112|101010|ffffff
+692 942 843 993 Zepter|198|ffffff|000000
+# El costado opuesto utiliza IX + ORA en orden inverso.
+673 995 705 1012 @ixstart|198|ffffff|000000
+392 191 412 357 T-Minus|-90m|e0e0e0|030303
+466 236 562 254 Morgan Grenfell|180m|171717
+598 240 694 258 Morgan Grenfell|180|171717
+4 262 96 282 Repsol|180m|020219
+148 262 240 282 Repsol|180m|020219
+12 331 86 363 Power Horse|180m|eeeeee
+157 331 231 363 Power Horse|180m|eeeeee
+104 333 139 340 Bridgestone|180m|111111
+390 382 584 406 Bridgestone|180m|808080
+95 531 176 555 PIAA|192m|090909|fa5d09
+103 628 183 654 PIAA|-16m|090909|fa5d09
+775 632 799 681 @ixostart|-90m|ffffff|000000
+40 805 209 833 www.arrows.com|180m|eeeeee|000000
+332 864 363 894 Virgin|180m|ffffff
+334 921 364 952 Virgin|0m|ffffff
+402 871 419 945 Repsol|-90m|080814|f8f8f8
+533 886 568 929 @bridgestone|0m
+40 983 209 1011 www.arrows.com|0m|eeeeee|000000
+# Mono de piloto incluido en el modelo de Arrows, con la decoración McLaren de origen.
+[0314]
+560 265 779 301 Warsteiner|180m|151515
+573 311 644 340 Boss|180m|ffffff|000000
+683 321 770 345 Siemens|180m|ffffff|008681
+571 347 648 367 Mobil 1|180m|161616
+569 368 648 382 Mercedes-Benz|180m|202020
+589 388 628 426 @mercedes|180m|1f1f1f
+676 352 781 396 @west|180m|080808|-|rows
+500 461 570 474 Bridgestone|34m|ffffff|ce3612
+780 461 850 474 Bridgestone|-34m|ffffff|ce3612
+[0315]
+66 224 112 243 @alpinestars|47|061426|2f4970
+912 226 958 249 @alpinestars|-38|061426|2f4970
+184 374 244 399 @alpinestars|-47|061426|355b8a
+787 381 848 405 @alpinestars|42|061426|355b8a
+391 362 450 437 Tech|101m|4299ff
+594 350 647 431 Tech|79|4299ff
+319 436 426 455 Alpinestars|35|071321|2d4c73
+594 440 703 459 Alpinestars|-39|071321|2d4c73
+[0318]
+212 532 306 620 @bridgestone|180m
+67 645 228 664 Bridgestone|-135m|161616|ffffff
+280 647 444 666 Bridgestone|-45m|161616|ffffff
+30 715 115 810 @bridgestone|90m
+402 715 487 810 @bridgestone|-90m
+65 859 229 878 Bridgestone|135m|161616|ffffff
+278 859 442 878 Bridgestone|45m|161616|ffffff
+212 906 306 993 @bridgestone|0m
+[0326]
+908 278 931 360 Brembo|-90m|070707|645444

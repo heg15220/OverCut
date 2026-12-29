@@ -1,0 +1,134 @@
+# McLaren MCL35M
+[1328]
+24 34 116 62 VELO|180m|ffffff|1f54bb
+159 38 253 66 VELO|180m|f5f5f5|191919
+280 38 374 66 VELO|180m|f5f5f5|191919
+414 34 506 62 VELO|180m|f5f5f5|1f54bb
+795 22 849 42 FxPro|180m|f5f5f5|191919
+50 151 85 169 @mercedes|180m|cfcfcf|1b1b1b
+545 151 561 169 @mercedes|180m|cfcfcf|1b1b1b
+18 198 47 224 Buzz|180m|ebebeb|191919
+587 198 614 224 Buzz|180m|ebebeb|191919
+200 201 262 223 Hilton|180m|ebebeb|191919
+373 201 435 223 Hilton|180m|ebebeb|191919
+636 119 752 156 VELO|157m|ffffff|1d3990|light
+890 119 1013 157 VELO|201m|ffffff|1d3990|light
+727 200 916 222 HUSKI CHOCOLATE|180m|ffffff|fe0101
+753 237 915 264 Darktrace|180m|ffffff|153999
+615 275 631 293 @gulf|90m
+629 274 659 283 Bitci|-16|ffffff|1b1b1b
+585 381 601 400 @gulf|-90m
+555 393 583 402 Bitci|164m|ffffff|1b1b1b
+19 508 34 525 @mclaren|90m|ff8100|191919
+43 502 66 532 VELO|90m|ffffff|123a92
+74 505 84 529 Pirelli|90m|111111|ff7800
+91 504 109 528 @nbc|90m|111111|ff7800
+117 500 128 533 Klipsch|90m|111111|ff7800
+135 499 149 536 Velo|90m|111111|ff7800
+156 496 177 537 @renault|90m|111111|ff7800
+184 495 197 538 Technologies|90m|111111|ff7800
+193 495 209 540 Dell|90m|111111|ff7800
+464 463 498 474 FxPro|-11m|141414|ff7800
+464 558 498 570 FxPro|191m|141414|ff7800
+556 463 604 480 Splunk|0m|141414|ff7800
+556 552 604 569 Splunk|180m|141414|ff7800
+741 572 774 585 Bitci|180m|141414|ff7800
+929 572 961 587 Bitci|180m|141414|ff7800
+806 561 836 573 Velo|180m|141414|ff7800
+869 561 899 573 Velo|180m|141414|ff7800
+312 718 405 733 Richard Mille|180m|161616|ff7800
+405 694 486 724 Coca-Cola|180m|161616|ff7800
+552 694 633 724 Coca-Cola|180m|161616|ff7800
+633 718 725 733 Richard Mille|180m|161616|ff7800
+290 775 484 825 VELO|180m|ffffff|1f47b2|light
+555 775 749 825 VELO|180m|ffffff|1f47b2|light
+160 832 192 862 @gulf|180m
+226 836 284 858 Splunk|180m|111111|ff7800
+313 836 376 857 Arrow|180m|111111|ff7800
+424 836 503 856 Cisco Webex|180m|111111|ff7800
+537 836 617 856 Cisco Webex|180m|111111|ff7800
+663 836 725 857 Arrow|180m|111111|ff7800
+757 836 815 858 Splunk|180m|111111|ff7800
+847 831 879 863 @gulf|180m
+322 981 444 1000 Dell Technologies|180m|fffefe|173da7
+596 981 717 1000 Dell Technologies|180m|fffefe|173da7
+[1329]
+180 56 309 81 Darktrace|194m|ffffff|191919
+455 76 569 110 VELO|180m|ffffff|191919
+724 57 854 81 Cisco Webex|166m|ffffff|191919
+810 302 899 327 FxPro|166m|111111|ff7800
+788 364 906 385 McLaren App|-11m|111111|ff7800
+788 843 906 865 McLaren App|190m|111111|ff7800
+810 903 897 929 FxPro|10m|111111|ff7800
+[1331]
+636 938 772 978 Logitech|180m|e7e7e7|141414
+# Red Bull RB16B
+[1335]
+21 38 338 81 HONDA|0|ededed||clear
+411 34 468 104 @honda|90|0e0e10||clear
+653 18 777 65 citrix|0|ededed||clear
+828 24 898 48 Cola|180|ededed|c30320
+828 47 898 66 Simply|180|16164b|c30320
+254 167 383 188 Redbullracing|0|ededed||clear
+645 91 670 184 Mobil 1|90|dddddd||clear
+680 91 702 184 Infinitum|90|ededed||clear
+710 91 735 184 Pirelli|90|ededed||clear
+747 91 783 184 citrix|90|ededed||clear
+39 240 136 272 Armor All|-12|ededed||clear
+154 240 271 265 Siemens|0|ebebeb||clear
+201 303 270 315 Hewlett Packard|0|ebebeb||clear
+367 278 406 385 Tezos|-90|ededed||clear
+439 169 500 323 Claro|-90|ededed||clear
+572 303 589 323 @fia|-90|ededed||clear
+653 218 754 335 @tag|-90|||clear
+850 219 870 283 Simply|-90|08085e|c30320
+871 219 894 283 Cola|-90|ededed|c30320
+841 337 861 380 Inter|-90|ededed||clear
+877 331 929 373 @puma|0m|ededed||clear
+937 391 991 431 @puma|0|ededed||clear
+35 398 161 427 Siemens|0|ededed||clear
+36 468 114 481 Hewlett Packard|0|ebebeb||clear
+183 395 291 431 Armor All|-13|ededed||clear
+475 404 520 720 HONDA|90|ededed||clear
+564 461 620 693 ESSO|-90|ededed||clear
+655 380 676 464 Siemens|-90|ededed||clear
+654 553 679 653 Walmart|-90|ededed||clear
+712 432 793 622 @rauch|-90|||clear
+822 488 981 540 Telcel|180|ededed||clear
+109 542 309 590 Cash App|0|ededed||clear
+314 684 425 722 Tezos|0|ededed||clear
+671 678 830 705 HONDA|0|ededed||clear
+837 644 1000 683 Cash App|0|ededed||clear
+78 711 261 770 Tezos|0|ededed||clear
+272 785 627 838 ORACLE|0|ededed||clear
+692 735 847 777 Red Bull|0|d90d1d||clear
+689 775 848 838 @redbull|0|||clear
+658 766 690 793 @honda|0|ededed||clear
+846 766 881 793 @honda|0|ededed||clear
+651 710 689 740 @puma|0|ededed||clear
+850 710 886 740 @puma|0|ededed||clear
+939 706 987 730 Wings for Life|0|aaaaaa||clear
+939 762 987 786 Wings for Life|0|aaaaaa||clear
+39 916 550 986 HONDA|0|ededed||clear
+624 900 892 966 Mobil 1|0|ededed||clear
+953 935 975 1003 Red Bull|90|cd1721|080f23
+975 941 997 998 @redbull|90||080f23
+[1338]
+0 0 545 377 @runningcat|0||101217|wrap
+234 525 790 697 @runningcat|0||101217|wrap
+588 0 959 161 @rb21nose|0||101217|solid
+387 283 924 446 @red21|180|d51420|101217|solid
+817 442 923 465 @clear|0||101217|solid
+106 778 644 946 @red21|0m|d51420|101217|solid
+104 765 195 778 @clear|0||101217|solid
+934 399 1021 603 @rbred|0|d51420|101217|wrap
+482 955 682 1024 @rblynx|0|d51420|101217|wrap
+781 901 1024 991 @rblynx|0|d51420|101217|wrap
+[1339]
+343 642 678 695 @belt|1|0a0a0a|ffdb16
+[1345]
+77 420 349 493 Red Bull|0|ce121b||clear
+361 412 578 498 @redbull||||clear
+[1348]
+30 818 104 873 @fia|0|051978|e6e6e6
+300 920 857 1000 ORACLE|0|ededed||clear

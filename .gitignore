@@ -60,3 +60,5 @@ tools/assets/**/__pycache__/
 tools/radio/__pycache__/
 # Modelos originales de Fórmula 1, proyectos de Blender y galería local
 /outputs/OverCut-F1-1988-2026/
+# Copia privada de las libreas, GLB originales y galería local
+/outputs/OverCut-Libreas-20261229/

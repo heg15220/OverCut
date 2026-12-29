@@ -1,0 +1,99 @@
+# Mercedes W14. Keep all 12 stars in the engine-cover motif. The red one stays red.
+[1383]
+136 94 322 108 Mercedes-AMG Petronas F1 Team|0|181a1d|dcdfe6
+728 265 773 315 @rotor|0|af1010|000000
+627 300 715 401 @rotor|0|9b9b99|000000
+380 361 508 505 @rotor|0|9b9b99|000000
+521 355 649 494 @rotor|0|9b9b99|000000
+680 405 769 504 @rotor|0|9b9b99|000000
+197 504 320 650 @rotor|0|9b9b99|000000
+329 490 454 634 @rotor|0|9b9b99|000000
+460 485 585 631 @rotor|0|9b9b99|000000
+587 474 711 616 @rotor|0|9b9b99|000000
+123 619 253 765 @rotor|0|9b9b99|000000
+258 610 385 756 @rotor|0|9b9b99|000000
+390 599 517 745 @rotor|0|9b9b99|000000
+528 611 620 714 @rotor|0|9b9b99|000000
+320 728 408 829 @rotor|0|9b9b99|000000
+[1384]
+6 11 61 46 G42|0|ededed||clear
+179 59 361 114 @ineos|0|ededed||clear
+399 59 581 114 @ineos|0|ededed||clear
+639 19 818 51 PETRONAS|0|ededed||clear
+636 51 818 116 Syntium|0|ededed||clear
+862 29 966 131 @silverstar|-90|||clear
+35 143 96 489 @teamviewer|90|ededed||clear
+164 170 210 478 @amg|90|ededed||clear
+226 213 282 270 @snapdragons|90|ededed||clear
+232 276 271 470 Snapdragon|90|ededed||clear
+312 148 429 188 AMD|0|ededed||clear
+439 222 554 247 AKKODIS|180|ededed||clear
+452 304 543 334 PIRELLI|180|ededed||clear
+438 393 555 414 CrowdStrike|180|ededed||clear
+460 413 548 481 @falcon|180|ededed||clear
+586 155 689 255 @snapdragons|0|ededed||clear
+608 277 676 300 Genius|180|ededed||clear
+593 333 635 554 Solera|90|ededed||clear
+672 360 730 561 Einhell|90|ededed||clear
+731 176 798 227 @fia|0|ededed||clear
+771 379 909 497 @petronas|-42|||clear
+943 421 971 562 CrowdStrike|-90|ededed||clear
+170 521 520 580 @teamviewer|0|ededed||clear
+175 610 644 732 @ineos|180|ededed||clear
+823 586 899 753 IWC|-90|ededed||clear
+927 632 949 747 PETRONAS|-90|ededed||clear
+949 632 974 747 PRIMAX|-90|ededed||clear
+145 859 767 961 PETRONAS|180|ededed||clear
+919 822 982 991 Syntium|90|ededed||clear
+[1392]
+104 772 933 853 CrowdStrike|2|ffffff|000000||bow:54
+# RB19
+[1403]
+542 16 575 64 Hard Rock|90m|ffffff|000000
+638 31 678 43 Red Bull|-11m|f1082a|010b2f
+637 42 686 58 @redbull|-11m||010b2f
+645 64 688 74 ORACLE|-13m|ffffff|010b2f
+654 74 686 98 @tag|-13m||010b2f
+609 76 654 88 BYBIT|70m|ffffff|010b2f
+680 63 726 76 BYBIT|-95m|ffffff|010b2f
+676 159 701 168 Cash App|-11m|f3f3f3|010b2f
+679 169 704 179 CDW|-11m|f3f3f3|010b2f
+681 181 706 190 zoom|-9m|f3f3f3|010b2f
+682 190 708 201 Arctic Wolf|-9m|f3f3f3|010b2f
+685 201 710 210 PIRELLI|-9m|f3f3f3|010b2f
+686 209 710 217 infinitum|-9m|f3f3f3|010b2f
+686 216 717 225 Mobil 1|-10m|f3f3f3|010b2f
+659 204 696 253 @rbnoseleft|0||000000
+708 195 736 245 @rbnoseright|0||000000
+706 278 728 290 HRC|-11m|17306f|f9d002
+710 291 729 302 @ford|-11m||f9d002
+860 184 898 194 PokerStars|164m|ffffff|000000
+856 214 917 231 Mobil 1|158m|ffffff|000000
+938 287 960 401 ORACLE|90m|ffffff|000000
+258 190 427 222 ORACLE|65m|ffffff|010b2f
+458 239 625 270 ORACLE|115m|ffffff|010b2f
+288 428 356 545 @rb23side|0||010b2f
+469 474 586 539 @rb23top|0||010b2f
+375 450 398 524 @red21|-90m|f1000c|010b2f
+366 539 385 605 HONDA|-90m|ffffff|010b2f
+373 396 405 406 ROKT|-77m|ffffff|010b2f
+485 560 565 580 @red21|-4m|f1000c|010b2f
+421 565 460 578 ROKT|-9m|ffffff|010b2f
+580 551 647 566 HONDA|-3m|ffffff|010b2f
+508 401 527 443 Claro|90m|ffffff|010b2f
+570 357 648 404 @rbred|160m|fc0509|000000
+700 354 779 401 @rblynx|-166m|fc0509|000000
+595 406 655 426 BYBIT|157m|ffffff|000000
+694 408 754 428 BYBIT|-158m|ffffff|000000
+841 367 885 396 Hard Rock|177m|ffffff|000000
+828 399 845 441 Claro|90m|ffffff|000000
+966 570 996 629 @rauch|-90m||000000
+837 565 860 587 @tag|180m||010b2f
+892 684 922 799 ORACLE|-90m|ffffff|000000
+884 836 923 848 PokerStars|-164m|ffffff|000000
+867 870 926 888 Mobil 1|-157m|ffffff|000000
+923 960 983 987 @rauch|0m||000000
+87 990 121 1006 Mobil|0m|ffffff|000000
+985 989 1017 1006 Mobil|0m|ffffff|000000
+18 673 68 703 @cola|-60m||000000
+406 878 451 907 @cola|53m||000000

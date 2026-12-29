@@ -1,0 +1,105 @@
+# RB22. Se guardan los dígitos de homologación, las advertencias técnicas y el dorsal.
+[1597]
+4 941 64 982 @fia|0|080808|e2e2e2
+
+# Los linces y los recortes de los conductos comparten el sol y una trama azul.
+# La máscara elimina el rojo y el filete de las siluetas sin borrar la fibra ni el sol.
+[1599]
+441 217 531 284 @rb26patch|0|e61821|000014|bull
+615 217 705 284 @rb26patch|0m|e61821|000014|bull
+654 270 713 368 @rb26patch|19|e61821|000014|bull
+498 327 570 382 @rb26patch|180m|e61821|000014|bull
+378 287 390 306 @rb26tick|0|e61821|e6a600|bull
+448 296 463 331 @rb26tick|0|e61821|e6a600|bull
+0 554 375 706 @rb26upper|0|e61821|000013|bull
+0 709 346 914 @rb26lower|0|e61821|000013|bull
+565 691 807 843 @rb26nose|0|e61821|000013|bull
+# Inscripción en negativo dentro de la trama azul del carbono.
+155.5 354.5 274.5 385.5 @redteam|-28|000005|000031|dark
+466 467.5 678 518.5 @redteam|41|000005|000031|dark
+364 590 480 632 @redteam|-130|000005|000031|dark
+183.5 861 322.5 895 @redteam|-32|000005|000031|dark
+913 491.5 1023 546.5 @rblynx|-164|000005|000031|dark
+807 621.5 929 652.5 @redteam|-55|000005|000031|dark
+906.5 618 1037.5 650 @redteam|59|000005|000031|dark
+610 660.5 676 683.5 @rblynx|113|000005|000031|dark
+790 840 870 862 @redteam|-52|000005|000031|dark
+947.5 848 1010.5 864 @redteam|-52|000005|000031|dark
+813.5 952 876.5 968 @redteam|52|000005|000031|dark
+956.5 940.5 1035.5 961.5 @redteam|54|000005|000031|dark
+
+[1600]
+16 21 59 186 Red Bull|90|e61821|-|clear
+59 20 119 186 @redbull|90|e61821|-|clear
+136 35 159 172 @orbyte|-90|e6e6e6|-|clear
+208 46 306 160 @tagheuer|-90|e6e6e6|-|clear
+394 41 452 98 @att|0|e6e6e6|-|clear
+455 51 561 89 AT&T|0|e6e6e6|-|clear
+635 22 775 69 @motivo|0|e6e6e6|-|clear
+636 76 721 137 @wingedhorse|0m|e61821|-|clear
+852 24 873 53 @fia|90|e6e6e6|131961|solid
+834 60 842 128 @rblogotype|90|191819|e7e7e7|dark
+911 24 935 81 @ford|-90|e6e6e6|-|clear
+934 23 944 84 @bracer|-90|123ce7|-|clear
+987 32 1007 75 @rboval|-90|e6e6e6|-|clear
+388 138 542 192 VISA|0|e6e6e6|-|clear
+606 158 725 195 ROKT|0|e6e6e6|-|clear
+894 142 941 282 @motivo|-90|e6e6e6|-|clear
+948 141 1010 229 @wingedhorse|-90|e61821|-|clear
+98 204 249 250 Pepe Jeans|0|e6e6e6|-|clear
+99 259 177 275 DAMAC|0|e6e6e6|-|clear
+282 221 342 271 @tagheuer|0|e6e6e6|-|clear
+378 222 423 241 @ford|180|e6e6e6|-|clear
+376 214 425 223 @bracer|180|e6e6e6|-|clear
+642 255 671 284 @gate|-90|e6e6e6|-|clear
+671 246 690 295 Gate|-90|e6e6e6|-|clear
+721 231 779 315 @fia|-90|e6e6e6|-|clear
+808 210 858 291 @hardrock|-90|e6e6e6|-|clear
+1 276 40 395 VISA|-90|e6e6e6|-|clear
+44 256 58 334 @apexline|-90|e6e6e6|-|clear
+256 306 447 336 Carlyle|180|e6e6e6|-|clear
+480 311 535 335 @redbull|0|e61821|-|clear
+478 332 535 351 Red Bull|0|e61821|-|clear
+108 306 236 433 @gate|90|e6e6e6|-|clear
+114 442 234 841 Gate|90|e6e6e6|-|clear
+266 382 289 441 VISA|-90|e6e6e6|-|clear
+289 371 298 413 @apexline|-90|e6e6e6|-|clear
+304 425 326 446 @gate|-90|e6e6e6|-|clear
+304 367 326 425 Gate|-90|e6e6e6|-|clear
+331 417 361 447 @att|-90|e6e6e6|-|clear
+336 367 357 417 AT&T|-90|e6e6e6|-|clear
+365 369 398 445 AvaTrade|-90|e6e6e6|-|clear
+402 369 439 445 Maui Jim|-90|e6e6e6|-|clear
+442 369 458 445 Carlyle|-90|e6e6e6|-|clear
+461 369 486 444 Neat|-90|e6e6e6|-|clear
+489 369 510 444 @pirelli|-90|e6e6e6|-|clear
+513 369 534 444 Mobil 1|-90|e6e6e6|-|clear
+709 358 757 479 @ford|-90|e6e6e6|-|clear
+760 354 777 483 @bracer|-90|e6e6e6|-|clear
+825 343 1010 649 @rbsingle|-90|ed1520|-|clear
+28 438 70 479 @password|90|e6e6e6|-|clear
+34 480 63 629 1Password|90|e6e6e6|-|clear
+29 664 53 820 AvaTrade|-90|e6e6e6|-|clear
+5 841 88 907 @heineken|0|e6e6e6|-|clear
+264 541 321 784 @motivone|-90|e6e6e6|-|clear
+407 490 503 838 Red Bull|90|e61821|-|clear
+540 497 560 600 Hexagon|-90|e6e6e6|-|clear
+593 490 619 563 CLEAR|-90|e6e6e6|-|clear
+598 605 617 699 Siemens|-90|e6e6e6|-|clear
+597 741 616 844 Hexagon|-90|e6e6e6|-|clear
+541 643 562 737 Siemens|-90|e6e6e6|-|clear
+536 778 563 852 CLEAR|-90|e6e6e6|-|clear
+651 759 666 844 AvaTrade|-90|e6e6e6|-|clear
+678 766 705 837 Armor All|-90|e6e6e6|-|clear
+718 773 774 963 Indeed|-90|e6e6e6|-|clear
+711 521 724 530 @lynxtab|8|1c1c1c|ced6dd|solid
+690 586 750 635 @canlynx|0|e61821|142959|solid
+690 670 750 680 @canband|0|191819|c7cde0|solid
+825 696 1012 994 @rbsinglelynx|-90|ed1520|-|clear
+88 906 627 980 @orbyte|0|e6e6e6|-|clear
+
+[1609]
+263 936 760 1006 @orbyte|0|e6e6e6|-|clear
+977 703 1006 889 @orbyte|90|e6e6e6|-|clear
+945 703 973 805 Red Bull|90|e61821|-|clear
+942 807 976 889 @redbull|90|e61821|-|clear

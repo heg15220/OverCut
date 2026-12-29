@@ -1,4 +1,19 @@
-# Monoplazas de F1 · punto de reanudación del 17 de diciembre de 2026
+# Monoplazas de F1 · punto de reanudación del 29 de diciembre de 2026
+
+## Libreas alternativas de 1976 a 2026
+
+Se trabaja en la rama `wp/urban-rebuild`, sobre la base `ae46eb67c`. El objetivo es que cada monoplaza mantenga su diseño, silueta y colores, con inscripciones comerciales ficticias y emblemas redibujados. El cambio abarca los 708 chasis de Studio y los 158 externos guardados, incluidas las tres variantes de archivo. Permanecen las autorías, las restricciones de uso y el estado de selección de cada modelo. Se mantienen los indicadores de compuesto y proveedor de las ruedas, la instrumentación, los dorsales y los nombres de los pilotos. Los 60 GLB sin decoración fija de Mi equipo se personalizan en ejecución y quedan intactos.
+
+La [guía de trabajo y restauración](../../tools/assets/identity/README.md) describe la edición. El destino de los paquetes es la [Release privada de libreas](https://github.com/heg15220/overcut-manager-assets/releases/tag/formula-20261229-1976-2026-libreas). La copia anterior local está sellada en `outputs/OverCut-Libreas-20261229/backup/`, con 10.628 archivos y 34.555.902.644 bytes. Incluye GLB de Sketchfab, originales, conversiones, fuentes de trabajo, miniaturas y los manifiestos previos. Conservarla incluso después de publicar.
+
+### Dónde retomar
+
+1. Consultar el estado de instalación en la guía. Comparar los dos costados y el morro en `tools/assets/.cache/identity/gallery/{stock,stage}`. Priorizar las modificaciones de 1976–1990 y completar la inspección óptica de 1994–1997. El control automático de geometría y renderizado no sustituye la lectura de las inscripciones pequeñas.
+2. Revisar recortes de las tapas de Brabham BT59Y y Coloni C4 de 1991, Footwork A11C, Jordan 192 y 194 y Larrousse LH94. Ajustar la tipografía SAVOR en los Jordan de 1992 a 1994 y la K de las derivas y el morro del Tyrrell 020 de 1991. Hay recortes heredados de los atlas originales. Conservar la geometría y corregir el área rotulada.
+3. Terminar la segunda lectura de los rótulos secundarios de 2002–2007. Las zonas principales ya están en `zones/v10-*.txt`. Consultar `tools/assets/.cache/identity/review-open.json` y contrastar sobre el mapa original los identificadores 0478–0784, en especial 0511, 0530, 0636, 0638, 0639, 0643, 0692, 0694, 0709, 0710, 0728, 0729, 0740 y 0756. Los resultados incluyen falsos positivos de nombres, avisos de seguridad y botones.
+4. Verificar de cerca las zonas ajustadas de 2008–2014 y las inscripciones más pequeñas de 2021–2026. El Mercedes de 2010 externo ya carecía de parte de los pontones y de la tapa del motor. El cambio de librea conserva esa geometría. En el Ferrari de 2019 archivado se corrige la transparencia de la pintura que mostraba el lado opuesto.
+
+Requisitos de referencia en el [SRS](SRS.md), apartados 3.3, 7.2 y 7.3, RF-3D-01/02/04/05/06 y RNF-02/03/04, y [ADR-001](ADR-001-pila-3d.md).
 
 ## Actualización del 17 de diciembre
 

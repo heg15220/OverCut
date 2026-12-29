@@ -1,0 +1,41 @@
+# MAC-26. Las dos firmas del capot invierten la tinta sobre el límite de color.
+# Las banderas, la firma técnica del chasis y el número de piloto se respetan.
+[1562]
+665 5 693 25 @fia|0|eeeeee|12196c
+703 36 774 45 Cadillac Formula 1 Team|0|18181a|e8e8e8
+586 423 793 471 @cavscript|173|ffffff|000000|solid
+592 557 793 602 @cavscript|6|000000|ffffff|solid
+
+[1564]
+100 36 270 104 @cadmono|180|101116|-|clear
+380 22 661 129 @ivs|0|e6e6e6|-|clear
+722 36 945 58 Core Scientific|180|101116|-|clear
+946 22 1001 72 @coretile|180|101116|-|clear
+10 154 79 183 @beam|0|e6e6e6|-|clear|bow:11
+34 170 55 194 @cadmono|0|e6e6e6|-|clear
+927 127 970 169 @gv|-90|e6e6e6|-|clear
+930 191 968 245 @tvgmark|-90|e6e6e6|-|clear
+116 229 398 336 @ivs|180|101116|-|clear
+465 277 638 345 @cadmono|0|e6e6e6|-|clear
+745 248 856 264 Hilfiger|180|ffffff|1d204a|solid
+745 312 856 329 Tommy|180|ffffff|1d204a|solid
+936 285 989 315 3M|0|e6e6e6|-|clear
+21 337 84 992 Cadillac|90|101116|-|clear
+185 416 254 446 @beam|0|e6e6e6|-|clear|bow:11
+209 433 230 457 @cadmono|0|e6e6e6|-|clear
+313 416 382 446 @beam|0|101116|-|clear|bow:11
+337 433 358 457 @cadmono|0|101116|-|clear
+444 414 573 471 @beam|0|e6e6e6|-|clear|bow:17
+666 431 777 466 Telcel|0|e6e6e6|-|clear
+810 436 869 519 @fia|-90|e6e6e6|-|clear
+920 348 990 528 @clavo|-90|e6e6e6|-|clear
+128 541 638 674 @tvg|180|101116|-|clear
+971 578 1001 647 @cadmono|-90|101116|-|clear
+778 620 917 660 @tvg|0|101116|-|clear
+786 716 909 748 @pirelli|0|101116|-|clear
+179 804 690 938 @tvg|180|e6e6e6|-|clear
+782 804 913 828 Gainbridge|0|101116|-|clear
+786 883 910 908 Tenneco|0|101116|-|clear
+803 964 893 1003 @cadmono|0|101116|-|clear
+952 720 1003 778 @coretile|90|e6e6e6|-|clear
+967 777 990 1000 Core Scientific|90|e6e6e6|-|clear

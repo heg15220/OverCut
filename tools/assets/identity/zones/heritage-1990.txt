@@ -1,0 +1,65 @@
+# Benetton B190. Conservar dorsal 20, nombres, firmas del artista y numeración de los instrumentos.
+[0074]
+680 553 900 607 Stack|-77|ffffff|070707
+738 565 958 619 Stack|-77|513733|070707
+797 580 1017 634 Stack|-77|ffffff|070707
+[0075]
+148 201 179 336 Autopolis|90|ffffff|1f7db5
+846 201 878 336 Autopolis|-90|ffffff|1f7db5
+237 221 323 239 Autopolis|142|ffffff|1f7db5
+699 217 785 235 Autopolis|-145|ffffff|1f7db5
+154 355 196 478 Riello|90|ffffff|e10000
+830 351 873 477 Riello|-90|ffffff|e10000
+130 378 145 478 Heating Equipment|90|ffffff|e10000
+880 378 896 478 Heating Equipment|-90|ffffff|e10000
+252 431 318 452 Riello|-45|ffffff|e10000
+706 430 772 451 Riello|40|ffffff|e10000
+403 214 428 274 Ford|90|ffffff|1b2f6d
+596 214 622 274 Ford|-90|ffffff|1b2f6d
+396 280 430 415 Mobil 1|90|132146|ffffff
+594 280 628 417 Mobil 1|-90|132146|ffffff
+446 308 477 407 United Colors of Benetton|90|ffffff|006722
+547 308 578 407 United Colors of Benetton|-90|ffffff|006722
+394 571 436 691 Sanyo|90|ffffff|d31619
+589 572 631 692 Sanyo|-90|ffffff|d31619
+331 539 348 610 Timberland|90|ffffff|e10000
+676 538 692 608 Timberland|-90|ffffff|e10000
+331 617 345 649 Lista|90|ffffff|00933a
+679 616 693 646 Lista|-90|ffffff|00933a
+331 655 344 722 Sportline|90|ffffff|00933a
+679 653 693 720 Sportline|-90|ffffff|00933a
+332 727 345 759 Jobs|90|ffffff|00933a
+679 725 693 757 Jobs|-90|ffffff|00933a
+332 764 345 805 Riavia|90|ffffff|00933a
+679 764 693 805 Riavia|-90|ffffff|00933a
+470 646 555 706 @benetton
+475 831 549 850 Autopolis|0|ffffff|1879b1
+480 859 545 877 Mobil 1|0|132146|ffffff
+484 880 541 903 Ford|0|ffffff|1b2f6d
+1 818 66 830 Goodyear|0|ffffff
+957 818 1021 830 Goodyear|0|ffffff
+190 897 225 999 Reporter|90|0b0b0b|ffc500
+799 897 835 999 Reporter|-90|0b0b0b|ffc500
+[0077]
+112 10 355 61 Goodyear|0|ffffff
+665 10 904 61 Goodyear|0|ffffff
+108 86 360 145 Autopolis|0|ffffff
+662 86 915 145 Autopolis|0|ffffff
+153 168 301 218 @tecnocast
+710 166 858 216 @tecnocast
+127 234 336 260 Tecnocast|0|ffffff
+678 235 888 261 Tecnocast|0|ffffff
+113 297 179 347 @mobil
+847 302 913 351 @mobil
+115 469 929 601 Autopolis|0|ffffff|235a8b
+62 646 442 731 Benetton|0|ffffff|235a8b
+765 649 970 727 Ford|0|ffffff|235a8b
+[0079]
+49 267 107 299 Bulova
+122 259 146 300 Bulova|-90
+877 255 902 298 Bulova|90
+918 270 977 303 Bulova
+685 80 751 100 Bulova|26
+[0089]
+332 21 693 94 Momo|0|fbc43a|07090d
+367 198 652 484 @benetton

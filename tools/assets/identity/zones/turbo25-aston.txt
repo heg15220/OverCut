@@ -1,0 +1,95 @@
+# AMR25. Se mantienen los dorsales y el patrón de fórmulas físicas del fondo.
+[1473]
+516 28 546 47 @coreweave|5|0c1726|ccd0ce
+548 31 626 47 CoreWeave|3|0c1726|e4e6e5
+626 46 667 71 @maaden|0|bfbfbf|003733
+586 72 708 90 MAADEN|0|bfbfbf|003733
+13 172 76 194 BOSS|68|aaaaaa|003531
+247 170 310 192 BOSS|-68|aaaaaa|003531
+334 175 412 187 ASTON MARTIN|0|c4c4c4|003531
+791 197 904 217 servicenow|-4|a7a7a7|003430
+570 248 604 267 @valvoline|0|-|adadad
+604 250 627 270 Valvoline|0|979797|ababab|island
+786 234 856 253 Valvoline|0|9b9b9b|adadad
+105 300 156 312 MAADEN|7|c7c7c7|003531
+172 299 224 311 MAADEN|-7|c7c7c7|003531
+128 357 143 370 JCB|177|ffffff|1e1e1e|island
+281 357 296 370 JCB|183|ffffff|1e1e1e|island
+130 371 150 380 Glenfiddich|180|bbbbbb|003732|island
+278 371 297 380 Glenfiddich|180|bbbbbb|003732|island
+136 378 151 395 @glenfiddich|180|bbbbbb|003732|island
+274 378 289 395 @glenfiddich|180|bbbbbb|003732|island
+203 390 225 402 @maaden|0|bbbbbb|003732
+573 389 760 424 aramco|16|b9b900|011814
+762 466 814 477 public.com|-8|686868|080808
+818 455 880 466 ATLAS AIR|-12|757575|080808
+178 458 208 466 CoreWeave|180|bcbcbc|003631
+218 458 248 466 CoreWeave|180|bcbcbc|003631
+181 465 204 478 @coreweave|180|bcbcbc|003631
+221 465 244 478 @coreweave|180|bcbcbc|003631
+73 528 187 558 @aston|80|999999|050707|island
+237 528 351 558 @aston|-80|999999|050707|island
+144 499 157 515 @pepperstone|81|a8a8a8|003430
+124 541 186 552 pepperstone|81|a8a8a8|003430
+258 562 271 577 @pepperstone|-81|a8a8a8|003430
+239 525 301 536 pepperstone|-81|a8a8a8|003430
+168 515 258 537 cognizant|0|ececec|003531
+168 541 188 561 @bombardier|0|eeeeee|003531
+188 543 257 558 Bombardier|0|eeeeee|003531
+619 548 646 566 @coreweave|0|0a1121|e7e7e7
+648 547 727 564 CoreWeave|-3|111111|dfdfdf
+581 564 621 587 @maaden|0|bfbfbf|003733
+539 589 661 608 MAADEN|0|bfbfbf|003733
+790 617 868 629 ASTON MARTIN|0|c4c4c4|003531
+178 636 246 649 MAADEN|0|e3e3e3|003531
+398 725 511 745 servicenow|4|a7a7a7|003430
+451 760 483 779 @valvoline|0|-|adadad
+484 763 516 783 Valvoline|0|969696|adadad|island
+680 794 739 812 Valvoline|-3|979797|adadad|island
+186 796 238 812 NexGen|0|e3e3e3|071614
+186 814 238 830 xerox|0|e3e3e3|071614
+186 833 238 850 NetApp|0|e3e3e3|071614
+189 855 235 871 Regent|0|cecece|071614
+189 881 235 894 Pirelli|0|e3e3e3|071614
+189 900 234 924 @valvoline|0|-|0a0808
+191 924 234 934 Valvoline|0|e3e3e3|0a0808
+541 899 728 937 aramco|-16|b9b900|011814
+423 964 486 975 ATLAS AIR|12|757575|080808
+492 975 544 986 public.com|9|686868|080808
+191 979 234 991 @aston|0|dddddd|0c0c0c
+
+[1475]
+258 36 366 59 servicenow|-7|efefef|929292
+454 41 485 59 @maaden|0|0b0b0b|ededed
+486 41 597 59 MAADEN|0|0b0b0b|ededed
+709 30 786 58 public|4|eeeeee|929292
+495 87 562 100 ASTON MARTIN|0|b2b2b2|f4f4f4
+455 99 602 126 VALHALLA|0|d0d0d0|f8f8f8
+289 165 402 190 aramco|-39|e5e5e5|fafafa||bow:5
+654 165 767 190 aramco|39|e5e5e5|fafafa||bow:5
+208 329 276 352 BOSS|-73|e5e5e5|f5f5f5
+772 341 871 363 cognizant|73|e5e5e5|f5f5f5
+
+[1481]
+326 227 371 258 @citi|0|eeeeee|-|clear
+438 198 527 260 @fia|180|e1e1e1|-|clear
+757 222 849 253 arm|0|efefef|-|clear
+689 390 836 477 @coreweave|0|ffffff|-|clear
+63 497 121 841 aramco|90|ebe600|-|clear
+583 771 683 891 @glenfiddich|0|ffffff|-|clear
+793 771 893 891 @glenfiddich|0|ffffff|-|clear
+536 896 722 939 Glenfiddich|0|ffffff|-|clear
+746 896 932 939 Glenfiddich|0|ffffff|-|clear
+977 801 996 988 GIRARD-PERREGAUX|-90|e7e7e7|-|clear
+
+# La placa original menciona RB21. Se respeta la referencia técnica y la firma.
+[1483]
+424 445 777 514 Red Bull Racing|0|090909|e3e3e3|dark
+[1488]
+376 956 522 975 ASTON MARTIN|0|ececec|0f1314
+404 979 494 999 ARAMCO|0|ececec|0f1314
+655 935 727 1017 @tiktok|0|eeeeee|000000
+734 954 982 1016 TikTok|0|eeeeee|000000
+[1489]
+270 259 380 376 @tiktok|0|ffffff|-|clear
+391 291 759 377 TikTok|0|ffffff|-|clear

@@ -1,0 +1,70 @@
+# McLaren MP4/13. Mantener el número 8, nombres del piloto, modelo y número de chasis e instrucciones del volante.
+[0278]
+123 56 258 88 Casio|0|ffffff|121212
+[0279]
+490 236 594 291 AP|76m|d69f40|828e97
+453 260 558 286 @racing|76m|d69f40|828e97
+507 410 585 425 AP Racing|106|1a1a1a|bcddea
+94 936 174 951 AP Racing|163|1a1a1a|bcddea
+237 915 342 970 AP|14|d69f40|828e97
+228 966 333 992 @racing|14|d69f40|828e97
+[0280]
+217 63 402 92 Mercedes-Benz|178|111111
+406 51 432 95 @mercedes|180|111111
+453 41 496 61 Boss|0|babcbe|000000
+527 41 570 61 Boss|0|babcbe|000000
+590 58 757 87 Mercedes-Benz|182|111111
+764 55 805 97 @mercedes|180|111111
+311 94 430 131 Mobil 1|180|0b0b0b
+592 94 710 131 Mobil 1|180|0b0b0b
+19 222 191 290 @west|-4|080808|bfbfbf|dark
+831 221 1002 290 @west|4|080808|bfbfbf|dark
+470 252 554 269 Kenwood|0|ffffff|bdbdbd
+495 381 530 411 @bridgestone|180
+492 419 531 459 @mercedes|180|111111
+484 474 539 513 Mobil 1|180|0b0b0b
+909 455 1012 493 Mobil|0|ffffff
+886 513 990 551 Mobil|0|ffffff
+356 516 383 544 @mobil|180
+644 516 672 544 @mobil|180
+359 548 415 559 Bridgestone|180|ffffff
+612 548 668 559 Bridgestone|180|ffffff
+359 561 422 573 Warsteiner|180|ffffff
+605 561 667 573 Warsteiner|180|ffffff
+360 573 426 610 Camozzi|180|000000|ffffff
+601 573 667 610 Camozzi|180|000000|ffffff
+359 618 443 641 Loctite|180|ffffff
+584 618 668 641 Loctite|180|ffffff
+176 621 196 661 Sun|90|111111
+828 620 848 661 Sun|-90|111111
+472 667 552 701 @west|180|080808|-|rows
+428 907 446 954 @west|90|ffffff
+576 907 594 954 @west|-90|ffffff
+100 976 184 1009 Computer Associates|0|ffffff
+838 976 922 1009 Computer Associates|0|ffffff
+[0281]
+91 283 490 405 Boss|0|303030|000000
+96 414 484 449 Hugo Boss|0|303030|000000
+723 344 993 392 Schroth|0|ffdf00|000000
+[0283]
+235 46 496 91 McLaren|0|d9d9d9|0b0b0b
+15 417 341 745 @mercedes|0|ffffff
+89 815 255 983 @tag|0|dddddd
+332 826 910 970 TAGtronic|0|dddddd
+[0285]
+20 139 172 165 British Aerospace|0|121212
+309 139 462 165 British Aerospace|0|121212
+611 11 909 83 @west|0|080808|bcbcbc
+611 163 909 206 @west|0|080808|bcbcbc|top
+611 222 909 265 @west|0|080808|bcbcbc|top
+611 277 909 334 @west|0|080808|bcbcbc|bottom
+611 338 909 395 @west|0|080808|bcbcbc|bottom
+514 703 693 734 Bridgestone|0|ffffff
+817 703 995 734 Bridgestone|0|ffffff
+514 752 693 783 Bridgestone|0|ffffff
+817 752 995 783 Bridgestone|0|ffffff
+[0288]
+235 46 496 91 McLaren|0|d9d9d9|0b0b0b
+15 417 341 745 @mercedes|0|ffffff|000000
+89 815 255 983 @tag|0|dddddd
+332 826 910 970 TAGtronic|0|dddddd

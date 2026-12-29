@@ -1,0 +1,60 @@
+# W17. Se mantiene la trama de estrellas de fondo 1589, las leyendas de botones
+# del volante, el dorsal del piloto y los códigos técnicos de la unidad.
+[1587]
+15 31 293 73 TeamViewer|180|eeeeee|-|clear
+295 27 343 78 @teammirror|180|eeeeee|-|clear
+399 5 536 55 Syntium|180|eeeeee|-|clear
+399 54 532 76 Petronas|180|eeeeee|-|clear
+593 23 748 85 IWC|0|eeeeee|-|clear
+776 12 809 63 G42|-90|eeeeee|-|clear
+28 120 49 134 @fia|0|eeeeee|12196d|solid
+55 140 102 145 Mercedes-AMG Petronas|0|191819|e7e7e7|dark
+23 195 188 223 Einhell|180|eeeeee|-|clear
+227 190 336 221 AMD|0|eeeeee|-|clear
+374 120 544 179 Syntium|180|191819|-|clear
+374 180 541 206 Petronas|180|191819|-|clear
+578 135 601 159 @teammirror|0|191819|-|clear
+600 137 714 157 TeamViewer|0|191819|-|clear
+582 199 603 218 @cstripes|0|eeeeee|-|clear
+598 198 694 213 Crowdstrike|4|eeeeee|-|clear|bow:7
+769 216 807 280 @vubank|-90|eeeeee|-|clear
+840 123 868 348 @amg|-90|191819|-|clear
+940 92 974 339 Solera|90|eeeeee|-|clear
+28 278 105 837 Petronas|90|eeeeee|-|clear
+160 405 260 476 @fia|0|eeeeee|-|clear
+336 417 499 463 INEOS|0|eeeeee|-|clear
+538 307 619 388 @silverstar|180|eeeeee|-|clear
+712 381 745 454 Marriott Bonvoy|90|eeeeee|-|clear
+764 347 785 470 Mercedes-Benz|-90|eeeeee|-|clear
+192 523 406 568 Microsoft|180|eeeeee|-|clear
+418 511 485 578 @colorwindow|180|eeeeee|-|clear
+575 438 619 654 Snapdragon|-90|eeeeee|-|clear
+565 667 624 725 @snapdragons|-90|eeeeee|-|clear
+758 523 778 644 Petronas|-90|eeeeee|-|clear
+779 521 804 647 Primax|-90|eeeeee|-|clear
+846 422 968 605 @petronas|-49|35d3cd|-|clear
+167 634 214 723 @sap|90|191819|-|clear
+245 620 265 738 Akkodis|90|191819|-|clear
+295 633 319 724 @pirelli|90|191819|-|clear
+350 620 385 737 INEOS|90|191819|-|clear
+414 620 432 736 Crowdstrike|90|191819|-|clear
+432 627 499 715 @csbird|90|191819|-|clear
+951 629 982 739 Vercel|-90|eeeeee|-|clear
+950 736 983 772 @vtriangle|-90|eeeeee|-|clear
+853 728 913 901 Signify|-90|eeeeee|-|clear
+853 898 914 959 @signify|-90|eeeeee|-|clear
+163 769 653 841 @petroedge|180|eeeeee|-|clear
+677 785 699 852 INEOS|-90|eeeeee|-|clear
+85 898 649 1002 @cloudstripes|0|eeeeee|-|clear
+
+[1592]
+627 37 668 77 @mercedes|0|eeeeee|101410|solid
+615 78 681 90 @amg|0|eeeeee|101410|solid
+
+[1594]
+172 10 853 141 @boost|0|dee3de|-|clear
+899 99 1016 217 @colorwindow|90|eeeeee|-|clear
+919 244 997 628 Microsoft|90|eeeeee|-|clear
+763 327 814 381 @chat|0|ffffff|31e300|solid
+452 589 526 697 @fia|-90|add1ec|102431|solid
+476 523 512 587 FIA|-90|add1ec|102431|solid

@@ -1,0 +1,83 @@
+# SF-25. La franja conmemorativa del 75 aniversario y los nombres propios no cambian.
+[1491]
+44 36 221 119 @rayban|0|eaeaea|-|clear
+477 22 581 132 @shell|-90|ffffff|-|clear
+614 43 656 109 @aws|-90|eeeeee|-|clear
+684 36 721 117 @ibm|-90|eeeeee|-|clear
+746 27 772 126 @pirelli|-90|eeeeee|-|clear
+796 83 834 126 @celsius|-90|eeeeee|-|clear
+807 27 830 84 CELSIUS|-90|eeeeee|-|clear
+861 53 907 100 @unicredit|-90|e32025|-|clear
+901 29 930 125 UniCredit|-90|080808|-|clear
+970 65 1005 89 @ferrariplate|-90|070707|-|clear
+75 258 174 282 VistaJet|10|efefef|-|clear
+215 272 283 295 SKF|2|e9e9e9|-|clear
+320 270 376 292 NGK|0|e9e9e9|-|clear
+420 265 495 288 MAHLE|-5|e9e9e9|-|clear
+534 246 640 272 brembo|-8|e9e9e9|-|clear
+792 185 931 324 @hpopen|0|005a9e|-|clear
+67 339 176 364 brembo|7|e9e9e9|-|clear
+216 350 290 372 MAHLE|3|e9e9e9|-|clear
+329 355 384 376 NGK|0|e9e9e9|-|clear
+423 355 490 377 SKF|-2|e9e9e9|-|clear
+528 344 630 368 VistaJet|-8|efefef|-|clear
+679 325 733 396 @ferrari|0|111111|-|clear
+812 392 984 411 RICHARD MILLE|0|e9e9e9|-|clear|bow:15
+56 440 189 474 ambipar|0|e9e9e9|-|clear
+272 444 331 505 @unicredit|0|e32025|-|clear
+330 446 525 503 UniCredit|0|080808|-|clear
+630 438 751 555 @bo|-90|e9e9e9|-|clear
+817 461 977 498 CEVA|0|e9e9e9|-|clear
+53 515 83 549 @celsius|-90|eeeeee|-|clear
+83 514 94 549 CELSIUS|-90|eeeeee|-|clear
+138 517 203 564 @fia|0|dddddd|-|clear
+247 541 340 562 Bitdefender|0|eeeeee|-|clear
+388 538 428 576 @vantage|0|eeeeee|-|clear
+428 540 536 570 vantage|0|eeeeee|-|clear
+888 564 990 606 ZCG|0|eeeeee|-|clear
+57 599 294 622 RICHARD MILLE|0|eeeeee|-|clear
+361 604 470 661 @rayban|-5|eeeeee|-|clear
+514 617 708 645 DXC TECHNOLOGY|0|eeeeee|-|clear
+888 643 990 684 ZCG|0|eeeeee|-|clear
+35 695 112 773 @hp|0|005a9e|-|clear
+194 696 239 733 @puma|0|eeeeee|-|clear
+194 758 239 795 @puma|0|eeeeee|-|clear
+336 701 472 787 @aws|0|eeeeee|-|clear
+558 734 695 862 @shell|0|ffffff|-|clear
+819 712 859 749 @shell|0|ffffff|-|clear
+856 719 999 749 V-Power|0|eeeeee|-|clear
+44 830 164 862 ESPACIO|0|eeeeee|-|clear
+222 824 487 865 HCLSoftware|0|eeeeee|-|clear
+820 812 951 869 @ibm|0|eeeeee|-|clear
+180 926 285 973 @omr|0|eeeeee|-|clear
+404 914 444 956 @unicredit|0|e32025|-|clear
+381 948 465 973 UniCredit|0|080808|-|clear
+538 912 565 954 @genesys|0|eeeeee|-|clear
+565 917 724 953 GENESYS|0|eeeeee|-|clear
+[1493]
+48 31 88 61 @fia|0|ffffff|12276e
+101 76 177 87 Scuderia Ferrari HP|0|101010|ececf0
+[1495]
+492 185 632 324 @hpopen|0|005a9e|-|clear
+792 185 931 324 @hpopen|0|005a9e|-|clear
+64 287 340 350 PERONI|0|ffffff|-|clear
+71 354 343 375 NASTRO AZZURRO|0|ffffff|-|clear
+778 583 826 625 @shell|0|ffffff|-|clear
+823 591 997 625 V-Power|0|eeeeee|-|clear
+778 709 825 753 @shell|0|ffffff|-|clear
+824 718 997 753 V-Power|0|eeeeee|-|clear
+558 734 695 862 @shell|0|ffffff|-|clear
+[1500]
+257 215 369 392 @ferrariplate|0|111111|000000
+592 228 683 359 @fia|-90|000000|999999
+15 404 839 508 @scuderiatag|0|ffffff|000000
+50 884 138 1001 @horse|0|575757|000000
+232 887 396 928 @ferrariname|0|575757|000000
+396 929 462 947 FERRARI|0|575757|000000
+[1501]
+570 210 657 324 @ferrari|0|101010|-|clear
+742 361 807 407 @horse|-90|090909|ffdf00
+98 873 518 987 UniCredit|180|080808|-|clear
+506 869 630 993 @unicredit|180|e32025|-|clear
+[1502]
+566 32 676 181 @ferrari|0|111111|-|clear

@@ -1,0 +1,81 @@
+# McLaren MP4-31
+[1210]
+867 550 959 592 ENKEI|180m|868689
+396 940 631 966 McLaren|0m|ffffff|000000
+[1211]
+183 109 207 285 HONDA|90m|ffffff
+817 109 841 285 HONDA|-90m|ffffff
+499 131 532 158 @honda|180m|f2f2f2|000000
+206 450 281 462 Michael Kors|79m|ffffff
+741 448 817 460 Michael Kors|-79m|ffffff
+403 601 496 613 Richard Mille|85m|ffffff
+528 601 621 613 Richard Mille|-85m|ffffff
+103 876 170 911 CNN|180m|ffffff
+853 876 920 911 CNN|180m|ffffff
+350 914 400 928 Hilton|180m|ffffff
+624 914 674 928 Hilton|180m|ffffff
+343 935 405 969 Segafredo|180m|ffffff
+639 935 701 969 Segafredo|180m|ffffff
+297 974 406 998 NTT Communications|180m|ffffff
+621 974 729 1000 NTT Communications|180m|ffffff
+497 928 538 949 SAP|0m|b1b1b1|ffffff
+483 963 540 978 Pirelli|0m|ffffff
+495 987 530 1020 @honda|0m|ffffff
+# Red Bull RB12
+[1213]
+817 10 980 74 @redbull||||clear
+818 76 974 114 Red Bull|0|cd2134||clear
+842 152 954 250 @tag||||clear
+221 103 298 134 @redbull||||clear
+221 134 298 155 Red Bull|0|cc1b2c||clear
+584 117 639 161 @puma|0|000000||clear
+665 117 723 163 @puma|0|ffffff||clear
+225 206 249 219 IBM|0|ebebeb||clear
+225 219 281 231 Spectrum|0|ebebeb||clear
+225 231 282 244 Computing|0|ebebeb||clear
+308 217 393 234 Siemens|0|f7f7f7||clear
+466 194 714 237 exness|0|fcfcfc||clear
+241 288 337 314 @aston|0|cdcdcd||clear
+237 315 340 330 Aston Martin|0|dedede||clear
+439 290 485 329 @tag||||clear
+493 289 748 329 Tag Heuer|0|fdfdfd||clear
+241 373 358 424 @rauch||||clear
+262 457 371 487 Pepe Jeans|0|ededed||clear
+603 419 676 449 AT&T|0|ffffff||clear
+846 440 949 461 Total|0|ffffff|e90118
+466 512 752 573 Total|0|e3e3e3||clear
+847 566 949 593 Pirelli|0|e4e4e4||clear
+237 568 329 588 Speedweek.com|0|ffffff||clear
+331 568 422 588 Speedweek.com|0|ffffff||clear
+197 601 327 664 Servus TV|0|ffffff||clear
+332 601 462 664 Servus TV|0|ffffff||clear
+208 670 327 707 Red Bulletin|0|ffffff||clear
+333 670 450 707 Red Bulletin|0|ffffff||clear
+492 635 612 682 Wings for Life|0|ededed||clear
+627 635 748 682 Wings for Life|0|ededed||clear
+844 653 952 675 Hisense|0|ededed||clear
+242 716 302 735 Red Bull|0|dd0f24||clear
+338 716 397 735 Red Bull|0|dd0f24||clear
+237 734 329 755 Mobile|0|ffffff||clear
+331 734 423 755 Mobile|0|ffffff||clear
+556 726 679 743 Redbullracing.com|0|ededed||clear
+439 797 812 862 @redbull||||clear
+235 880 757 1006 Red Bull|0|c3283d||clear
+856 914 941 937 @aston|0|dedede||clear
+879 959 919 978 Red Bull|0|d72031||clear
+39 135 164 536 Red Bull|90|c3283d||clear
+39 562 164 965 Red Bull|90|c3283d||clear
+[1215]
+38 0 506 196 @sunlynx|0|cc283d|000000
+446 510 898 747 @sunlynxrear|0|cc283d|000000
+[1216]
+145 325 234 447 @cavallino|0|111111|ffed00
+903 430 1013 604 @ferrariplate
+25 582 81 654 @cavallino|0|afafaf|000000
+139 583 243 607 Ferrari|0|aaaaaa|000000
+244 608 283 621 Ferrari|0|aaaaaa|000000
+740 631 1010 695 Brembo|0|e72025||clear
+53 781 456 884 @oz|0|7a8292|17243c
+105 915 927 1019 Scuderia Ferrari|0|ffffff||clear
+[1222]
+14 41 125 59 @oz|0|626668|19223a

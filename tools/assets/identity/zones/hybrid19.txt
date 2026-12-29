@@ -1,0 +1,165 @@
+[1279]
+981 83 1016 216 @oz|90|111111|ffce11
+# SF90, fuente adicional de 2019. Las calcas se leen en espejo sobre sus caras.
+[1281]
+953 149 1024 244 @pirelli|90||ffdf06|wrap
+941 396 957 492 @pirelli|90||ffdf06|wrap
+746 44 884 176 @shell|-90m|||clear
+910 54 945 160 MAHLE|87m|ffffff||clear
+961 19 986 130 Hublot|-90m|ffffff||clear
+744 275 887 413 @shell|-90m|||clear
+910 272 945 378 MAHLE|93m|ffffff||clear
+961 268 986 381 Hublot|-90m|ffffff||clear
+957 403 985 489 MAHLE|-90m|ffffff||clear
+397 508 435 542 @ferrari|90m|||clear
+938 502 965 526 @ferrari|90m|||clear
+938 686 965 710 @ferrari|90m|||clear
+466 507 489 531 @shell|-90m|||clear
+466 528 491 617 V-Power|-90m|ffffff||clear
+466 656 489 680 @shell|-90m|||clear
+466 678 491 767 V-Power|-90m|ffffff||clear
+266 523 380 764 Ray-Ban|-90m|ffffff||clear
+399 551 444 735 Ray-Ban|90m|ffffff||clear
+750 547 866 785 Ray-Ban|90m|ffffff||clear
+886 528 928 679 Ray-Ban|-90m|ffffff||clear
+943 534 982 684 Ray-Ban|90m|ffffff||clear
+878 740 920 890 Ray-Ban|-90m|ffffff||clear
+943 717 982 867 Ray-Ban|90m|ffffff||clear
+984 519 1013 659 Kaspersky|-90m|ffffff||clear
+981 714 1013 835 Lenovo|-90m|ffffff||clear
+981 837 1013 950 Lenovo|-90m|ffffff||clear
+952 913 980 1007 AMD|-90m|ffffff||clear
+884 933 939 981 @ferrari|-106m|||clear
+23 767 56 900 V-Power|-90m|ffffff||clear
+23 900 56 935 @shell|-90m|||clear
+95 759 126 795 @shell|-90m|||clear
+95 791 126 921 V-Power|-90m|ffffff||clear
+151 858 187 968 Weichai|90m|ffffff||clear
+207 900 244 975 OMR|-90m|ffffff||clear
+261 922 286 1019 Kaspersky|-90m|ffffff||clear
+313 934 338 1011 Hublot|-85m|ffffff||clear
+345 941 364 1017 Hublot|-91m|ffffff||clear
+455 836 495 975 Kaspersky|-90m|ffffff||clear
+503 770 599 869 @ups|-88m|||clear
+617 770 717 869 @ups|88m|||clear
+504 884 558 953 @ferrari|0m|||clear
+564 901 618 949 @ferrari|-73m|||clear
+628 924 652 957 @ferrariplate|180m|||clear
+665 882 723 953 @ferrari|180m|||clear
+740 833 829 921 @shell|-90m|||clear
+835 835 882 911 OMR|-90m|ffffff||clear
+# Red Bull RB15
+[1283]
+71 28 149 51 Red Bull|0|d0131d|1f1f1f
+150 27 211 54 @redbull|0||1f1f1f
+517 60 578 88 @rauch|180
+648 88 664 103 @puma|180|dedede|121821
+225 217 248 231 @rauch|180
+225 540 248 554 @rauch
+149 143 242 174 @bull|193||131922
+149 593 242 624 @bull|-13||141821
+600 114 815 184 @red21|178|db1726|101922|wrap
+379 193 508 211 ASTON MARTIN|180|c4c6c7|101821
+685 191 725 207 Citrix|180|dedede|101821
+815 300 915 320 @engine19|196|dedede|101821|wrap
+818 288 841 301 ICI|180|dedede|101821
+819 149 841 160 IBM|183|dedede|101821
+843 152 871 162 Siemens|185|dedede|101821
+873 157 904 170 @hxsmall|195|dedede|101821
+554 275 565 326 FuturoCoin|90|dedede|101821
+554 441 566 491 FuturoCoin|90|dedede|101821
+536 338 584 353 Mobil 1|180|dedede|101821
+536 416 584 430 Mobil 1|0|dedede|101821
+490 339 504 354 @puma|180|dedede|101821
+490 416 504 431 @puma|0|dedede|101821
+77 373 97 396 @tag|90
+132 299 173 309 Aston Martin|-32|767879|111923
+132 460 173 470 Aston Martin|32|767879|111923
+148 361 156 407 Aston Martin|90|271d14|ffb700
+157 364 173 404 @aston|90|181a1b|ffb700
+204 375 221 394 @honda|90|eeeeee|121820
+227 364 240 404 Mobil 1|90|eeeeee|121820
+248 364 261 404 Pirelli|90|eeeeee|121820
+269 366 284 402 Citrix|90|eeeeee|121820
+396 362 434 408 @tag|90
+445 353 468 415 @redbull|90||15191f
+467 353 485 415 Red Bull|90|dc1724|121820
+464 339 476 353 @honda|90|cccccc|121820
+464 414 476 429 @honda|90|cccccc|121820
+653 301 886 464 @runningcat|0||101821|wrap
+996 326 1012 448 Aston Martin|-90|dedede|121820
+817 449 912 470 @engine19|-16|dedede|101821|wrap
+376 557 509 575 Aston Martin|0|c4c6c7|101821
+684 559 725 577 Citrix|0|dedede|101821
+599 591 815 658 @red21|3|db1726|101922|wrap
+819 607 841 618 IBM|-3|dedede|101821
+843 605 871 615 Siemens|-5|dedede|101821
+873 598 904 611 @hxsmall|-15|dedede|101821
+646 670 664 685 @puma|0|dedede|101821
+647 690 681 715 MyWorld|0|dedede|101821
+513 684 580 712 @rauch
+428 710 489 761 @tag
+571 741 614 760 AT&T|0|dedede|101821
+916 741 960 760 AT&T|0|dedede|101821
+522 766 611 789 ESSO|0|dedede|d21721
+894 766 990 790 ESSO|0|dedede|d21721
+698 815 808 843 @aston|0|dedede|121820
+698 844 808 873 @aston|180|adadad|121820
+659 898 851 923 Aston Martin|0|dedede|121820
+659 981 851 1005 Aston Martin|180|a2a3a7|121820
+570 895 626 908 Simply Cola|-36|c21629|dedede
+882 895 938 908 Simply Cola|36|c21629|dedede
+206 843 234 939 Mobil 1|90|dedede|101821
+260 843 288 939 Mobil 1|-90|dedede|101821
+43 866 195 974 @rbred|26|d51420|121820|wrap
+295 866 447 974 @rblynx|-26|d51420|121820|wrap
+[1287]
+41 142 80 441 Aston Martin|90|bcbcbc|202020
+# Mercedes W11
+[1289]
+278 226 797 337 INEOS|0|ebebeb|000000
+305 644 786 727 PETRONAS|0|ededed|42d5d6
+[1291]
+257 215 369 392 @ferrariplate
+590 227 684 360 @fia|-90|060606|999999
+15 406 840 508 Scuderia Ferrari|0|ffffff|000000
+49 885 137 1001 @cavallino|0|505050|000000
+233 887 396 928 Ferrari|0|626262|000000
+397 929 460 947 Ferrari|0|606060|000000
+[1292]
+21 20 279 274 @silverstar|0|c8dce2|000000
+[1294]
+22 20 267 262 @silverstar|0|c8dce2|000000
+[1298]
+106 23 232 46 PETRONAS|0|f2f2f2||clear
+101 47 236 73 PRIMAX|0|f2f2f2||clear
+443 5 494 67 @petronas||||clear
+433 66 505 82 PETRONAS|0|f2f2f2||clear
+118 101 228 134 Laureus|0|f2f2f2||clear
+383 104 428 130 EQ|0|0088ec||clear
+428 109 568 125 PERFORMANCE|0|f2f2f2||clear
+42 226 59 316 PETRONAS|-90|eeeeee||clear
+59 226 87 316 SYNTIUM|-90|eeeeee||clear
+693 40 771 60 F1|0|eeeeee||clear
+848 35 866 47 @fia|0|eeeeee||clear
+974 103 1010 222 AMD|-90|ffffff||clear
+228 195 474 259 EPSON|0|eeeeee||clear
+181 282 516 343 Crowdstrike|0|eeeeee||clear
+846 179 892 285 IWC|-90|eeeeee||clear
+897 144 919 318 SCHAFFHAUSEN|-90|eeeeee||clear
+285 409 805 486 PETRONAS|180|eeeeee||clear
+112 405 188 749 INEOS|90|eeeeee||clear
+273 544 305 663 Pirelli|90|eeeeee||clear
+387 555 402 649 Hilfiger|90|eeeeee|080d24
+437 555 453 649 Tommy|90|eeeeee|080d24
+513 567 602 645 @petronas|120|||clear
+888 629 968 724 @petronas|180|||clear
+484 708 662 766 SYNTIUM|180|eeeeee||clear
+484 767 662 797 PETRONAS|180|eeeeee||clear
+373 889 849 966 PETRONAS|180|eeeeee||clear
+970 862 994 1015 @amg|-90|eeeeee||clear
+864 457 916 505 @mercedes|90|050505||clear
+[1307]
+157 815 236 835 @oz|180m|b1b1b1|000000
+508 815 587 835 @oz|180m|b1b1b1|000000
+862 815 941 835 @oz|180m|b1b1b1|000000

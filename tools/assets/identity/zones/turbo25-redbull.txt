@@ -1,0 +1,146 @@
+# RB21. En las dos hojas de adhesivos se preservan el neutro, extintor,
+# seguridad eléctrica y de los comisarios. 1528 y 1535 son dorsales y piloto.
+[1525]
+36 18 143 94 @wingedhorse|0|ec1924|-|clear
+172 14 484 92 @redteam|0|ec1924|-|clear
+531 34 568 63 @castore|180|ededed|-|clear
+742 34 779 63 @castore|180|ededed|-|clear
+952 22 998 58 @castore|180|ededed|-|clear
+575 45 735 87 @redteam|180|ec1924|-|clear
+571 85 740 150 @redbull|180|ec1924|-|clear
+861 43 905 80 @honda|0|f0f0f0|-|clear
+923 80 1000 127 @hardrock|0|f0f0f0|-|clear
+36 144 73 182 @att|0|eeeeee|-|clear
+73 151 136 175 AT&T|0|eeeeee|-|clear
+191 141 287 189 Maui Jim|-5|eeeeee|-|clear
+346 113 501 230 @beverageleft|0|eeeeee|-|clear
+575 195 736 220 @orbyte|0|eeeeee|-|clear
+879 157 931 384 Gate.io|-90|eeeeee|-|clear
+867 387 940 459 @gate|-90|eeeeee|-|clear
+49 246 89 286 @password|0|eeeeee|-|clear
+93 252 242 281 1Password|0|eeeeee|-|clear
+365 261 520 378 @beverageright|0|eeeeee|-|clear
+596 255 714 357 @tagheuer|0|eeeeee|-|clear
+734 320 765 385 @wingfund|-90|eeeeee|-|clear
+77 349 122 373 Sui|0|eeeeee|-|clear
+17 368 54 491 ROKT|-90|eeeeee|-|clear
+144 375 296 422 Pepe Jeans|0|eeeeee|-|clear
+98 398 120 453 @hantaracing|-90|061631|-|clear
+87 480 124 495 @rboval|0|eeeeee|-|clear
+556 370 587 400 @gate|0|eeeeee|-|clear
+539 400 603 418 Gate.io|0|eeeeee|-|clear
+195 461 768 538 @orbyte|180|eeeeee|-|clear
+852 496 988 599 @heineken|0|eeeeee|-|clear
+20 528 71 587 @tagheuer|90|eeeeee|-|clear
+375 568 561 644 @rauch|180|ffff00|-|clear
+611 563 643 598 @hex|0|eeeeee|-|clear
+646 574 716 589 Hexagon|0|eeeeee|-|clear
+17 615 88 647 @wingfund|180|eeeeee|-|clear
+166 624 269 660 VISA|180|eeeeee|-|clear
+724 617 816 655 @rauch|180|ffff00|-|clear
+903 678 931 707 @att|-90|eeeeee|-|clear
+908 633 925 678 AT&T|-90|eeeeee|-|clear
+974 667 1005 882 Honda|-90|eeeeee|-|clear
+29 660 111 681 Mobil 1|180|eeeeee|-|clear
+28 683 111 705 @pirelli|180|eeeeee|-|clear
+32 707 106 730 Neat|180|eeeeee|-|clear
+30 730 107 768 CDW|180|eeeeee|-|clear
+29 768 109 805 Maui Jim|180|eeeeee|-|clear
+30 807 111 839 AvaTrade|180|eeeeee|-|clear
+81 839 112 869 @att|180|eeeeee|-|clear
+28 842 81 862 AT&T|180|eeeeee|-|clear
+24 868 111 890 Gate.io|180|eeeeee|-|clear
+31 890 101 915 VISA|180|eeeeee|-|clear
+31 924 127 942 Siemens|0|eeeeee|-|clear
+10 973 135 1015 @motivo|180|eeeeee|-|clear
+139 754 216 880 @hardrock|-90|eeeeee|-|clear
+177 919 196 998 @hanto|-90|f0f0f0|-|clear
+287 723 469 815 @redname|0|ed1823|-|clear
+560 722 737 815 @lynxname|0|ed1823|-|clear
+834 751 848 834 AvaTrade|-90|eeeeee|-|clear
+911 760 924 826 1Password|-90|eeeeee|-|clear
+907 828 926 848 @password|-90|eeeeee|-|clear
+276 878 422 913 @motivone|180|eeeeee|-|clear
+703 889 865 914 @orbyte|0|eeeeee|-|clear
+277 951 537 1010 @motivone|180|eeeeee|-|clear
+852 952 904 990 @fia|0|eeeeee|-|clear
+946 939 986 956 @redbull|0|ec1924|-|clear
+942 955 989 969 @redteam|0|ec1924|-|clear
+903 990 961 1017 Armor All|0|eeeeee|-|clear
+
+[1526]
+344 644 675 698 @belt|1|070707|ffdc00
+
+[1531]
+43 36 152 51 @rbhandle|0|eeeeee|000000
+238 33 335 56 Walmart|0|eeeeee|000000
+336 25 368 61 @wallway|0|ffbc00|000000
+410 59 512 100 Player 0.0|0|eeeeee|000000
+694 37 791 70 @motivo|0|eeeeee|000000
+856 29 880 53 @token|0|eeeeee|000000
+885 33 954 52 Cash App|0|eeeeee|000000
+888 75 940 93 Zoom|0|eeeeee|000000
+990 30 1007 128 PokerStars|-90|eeeeee|000000
+7 103 66 230 @wingfund|90|eeeeee|000000
+110 131 225 156 Siemens|0|eeeeee|000000
+110 170 181 213 @hpep|0|eeeeee|000000
+250 130 347 173 Armor All|-8|eeeeee|000000
+259 191 344 213 @hanto|0|eeeeee|000000
+393 147 518 199 @rauch|0|ffdc00|000000
+562 156 606 190 @castore|0|eeeeee|000000
+659 151 690 247 ROKT|-90|eeeeee|000000
+721 130 843 284 @beverageright|-90|eeeeee|000000
+872 130 995 284 @beverageleft|90|eeeeee|000000
+97 259 574 378 @redteam|0|ec1924|000000
+7 348 27 368 @token|-90|eeeeee|000000
+26 330 41 385 Cash App|-90|eeeeee|000000
+649 303 698 511 @motivone|-90|eeeeee|101c3a
+847 365 880 412 @fia|90|eeeeee|000000
+912 342 954 412 @hardrock|-90|eeeeee|000000
+969 342 1012 412 @hardrock|-90|eeeeee|000000
+746 399 803 454 A1|-90|eeeeee|000000
+829 465 943 509 @hantaracing|0|071931|000000
+40 452 165 807 @vybit|90|eeeeee|000000
+215 409 301 630 @vybit|90|eeeeee|000000
+184 649 266 871 @vybit|90|eeeeee|000000
+350 433 563 556 @lynxname|0|ed1923|000000
+349 586 563 708 @redname|0|ed1923|000000
+653 540 757 629 @tagheuer|180|eeeeee|000000
+635 659 776 682 @orbyte|180|eeeeee|000000
+837 559 935 600 @rboval|0|eeeeee|000000
+971 493 994 648 Honda|90|eeeeee|000000
+847 631 925 663 @redbull|0|ed1923|000000
+841 663 932 688 @redteam|0|ed1923|000000
+962 689 989 794 @motivone|-90|eeeeee|000000
+632 728 777 784 @redbull|0|ed1923|000000
+637 783 773 818 @redteam|0|ed1923|000000
+596 805 630 830 @castore|0|eeeeee|000000
+779 805 812 830 @castore|0|eeeeee|000000
+330 752 351 830 Mobil 1|90|eeeeee|000000
+362 752 379 830 Infinitum|90|eeeeee|000000
+389 752 410 830 @pirelli|90|eeeeee|000000
+421 752 452 830 @arctic|90|eeeeee|000000
+458 752 480 830 Zoom|90|eeeeee|000000
+481 752 521 830 CDW|90|eeeeee|000000
+523 752 544 830 Cash App|90|eeeeee|000000
+863 742 909 776 @inter|0|eeeeee|000000
+857 775 915 790 Inter.mx|0|eeeeee|000000
+7 861 66 999 @wingfund|90|eeeeee|000000
+149 892 770 976 @orbyte|0|eeeeee|000000
+806 846 873 941 @wingedhorse|-90|ed1923|000000
+881 862 902 917 Telcel|-90|eeeeee|000000
+877 948 900 1005 Bybit|-90|eeeeee|000000
+966 949 997 996 Sui|-90|eeeeee|000000
+
+[1532]
+315 35 605 224 @rb25top|0|ef1c21|10141e|solid
+168 262 723 484 @rb25side|0|ef1c21|10141e|overlay
+885 46 996 206 @rb25ear|0|ef1c21|e6be00|solid
+987 655 1014 693 @fia|90|eeeeee|111869
+961 703 972 797 @rblogotype|90|101010|ebebeb
+
+[1537]
+261 936 760 1006 @orbyte|0|eeeeee|000000
+987 637 1022 875 @orbyte|90|eeeeee|000000
+945 637 980 768 @redteam|90|ed1923|000000
+942 772 984 876 @redbull|90|ed1923|000000

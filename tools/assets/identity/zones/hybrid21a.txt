@@ -1,0 +1,106 @@
+# Alpine A521. Color + máscara de especular
+[1312]
+30 39 338 78 E-Tech|180|ededed||clear
+78 89 281 121 Renault|180|ededed||clear
+387 47 655 140 Dupont|0|ededed||clear
+723 32 912 89 Genii|180|ededed||clear
+198 159 226 233 +GF+|-90|ededed||clear
+289 195 537 231 Eurodatacar|0|ededed||clear
+62 243 146 954 ALPINE|90|ededed||clear
+197 262 230 417 3D Systems|-90|ededed||clear
+250 257 288 396 Pirelli|-90|ededed||clear
+305 259 327 396 Mandiant|-90|ededed||clear
+352 257 377 359 Microsoft|-90|ededed||clear
+347 360 382 395 @ms|-90|ededed||clear
+398 257 425 396 Mapfre|-90|ededed||clear
+444 259 482 393 Castrol|-90|ededed||clear
+523 260 588 390 @alpine|-90|ededed||clear
+608 198 627 222 BP|-90|ededed||clear
+623 197 679 255 @bpmono|-90|ededed||clear
+622 259 667 418 BP Ultimate|-90|ededed||clear
+694 182 716 435 Alpinecars.com|-90|ededed||clear
+725 236 774 394 Bell & Ross|-90|ededed||clear
+990 165 1010 384 Alpinecars|-90|ededed||clear
+190 440 237 485 @hp|-90|ededed||clear
+219 550 280 706 Plug Power|90|ededed||clear
+322 474 426 850 Castrol|90m|||clear
+488 485 517 559 +GF+|90|ededed||clear
+487 587 518 741 3D Systems|90|ededed||clear
+480 766 525 813 @hp|90|ededed||clear
+655 501 684 593 Castrol|90m|||clear
+634 694 693 893 Castrol|90m|||clear
+738 708 788 758 @ms|-90|ededed||clear
+744 548 782 704 Microsoft|-90|ededed||clear
+846 435 881 502 RCI|90|686c74|e9e9ea
+934 411 994 520 @alpine|-90|ededed||clear
+947 630 966 655 @fia|-90|eeeeee||clear
+234 728 263 823 Edge|-90|dbc59c||clear
+234 821 264 906 Castrol|-90|||clear
+346 872 602 907 Mandiant|0|ededed||clear
+719 798 796 875 @lcr|0|ededed||clear
+827 712 899 951 Yahoo!|-90|ededed||clear
+947 697 994 1023 ALPINE|-90|ededed||clear
+315 941 757 1013 Mapfre|180|ededed||clear
+[1313]
+62 243 146 954 ALPINE|90|ededed|000000
+[1314]
+63 266 213 548 @alpinepaint|0|ebebeb|de2117
+[1315]
+241 155 436 208 Castrol|0||066a3e
+551 155 749 208 Castrol|0||066a3e
+465 746 618 766 Races with Renault|-10|ffffff|e32411
+[1318]
+969 31 991 117 @oz|-90|050505|ffe11c
+797 190 819 276 @oz|-90|050505|ffe11c
+969 288 991 374 @oz|-90|050505|ffe11c
+797 454 819 540 @oz|-90|050505|ffe11c
+969 545 991 631 @oz|-90|050505|ffe11c
+797 710 819 796 @oz|-90|050505|ffe11c
+[1319]
+30 39 338 78 E-Tech|180|ededed|000000
+78 89 281 121 Renault|180|ededed|000000
+387 47 655 140 Dupont|0|ededed|000000
+723 32 912 89 Genii|0m|ededed|000000
+198 159 226 233 +GF+|-90|ededed|000000
+289 195 537 231 Eurodatacar|0|ededed|000000
+62 243 146 954 ALPINE|90|ededed|000000
+197 262 230 417 3D Systems|-90|ededed|000000
+250 257 288 396 Pirelli|-90|ededed|000000
+305 259 327 396 Mandiant|-90|ededed|000000
+352 257 377 359 Microsoft|-90|ededed|000000
+347 360 382 395 @ms|-90|ededed|000000
+398 257 425 396 Mapfre|-90|ededed|000000
+444 259 482 393 Castrol|-90|ededed|000000
+523 260 588 390 @alpine|-90|ededed|000000
+608 198 627 222 BP|-90|ededed|000000
+623 197 679 255 @bpmono|-90|ededed|000000
+622 259 667 418 BP Ultimate|-90|ededed|000000
+694 182 716 435 Alpinecars.com|-90|ededed|000000
+725 236 774 394 Bell & Ross|-90|ededed|000000
+990 165 1010 384 Alpinecars|-90|ededed|000000
+190 440 237 485 @hp|-90|ededed|000000
+219 550 280 706 Plug Power|90|ededed|000000
+322 474 426 850 Castrol|90m||000000
+488 485 517 559 +GF+|90|ededed|000000
+487 587 518 741 3D Systems|90|ededed|000000
+480 766 525 813 @hp|90|ededed|000000
+655 501 684 593 Castrol|90m||000000
+634 694 693 893 Castrol|90m||000000
+738 708 788 758 @ms|-90|ededed|000000
+744 548 782 704 Microsoft|-90|ededed|000000
+846 435 881 502 RCI|90|686c74|e9e9ea
+934 411 994 520 @alpine|-90|ededed|000000
+947 630 966 655 @fia|-90|eeeeee|000000
+234 728 263 823 Edge|-90|dbc59c|000000
+234 821 264 906 Castrol|-90||000000
+346 872 602 907 Mandiant|0|ededed|000000
+719 798 796 875 @lcr|0|ededed|000000
+827 712 899 951 Yahoo!|-90|ededed|000000
+947 697 994 1023 ALPINE|-90|ededed|000000
+315 941 757 1013 Mapfre|180|ededed|000000
+[1320]
+59 43 419 82 ALPINE|0|eeeeee|121214
+[1325]
+63 133 219 160 Renault|0|eeeeee|000000
+227 132 436 162 E-Tech|0|eeeeee|000000
+422 202 480 274 @renault|0|e3dfce|000000

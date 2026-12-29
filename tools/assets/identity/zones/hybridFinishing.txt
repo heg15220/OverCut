@@ -1,0 +1,55 @@
+# MCL35M. The small inner faces use inverted winding on the carbon layer.
+[1327]
+442.5 633 492.5 647 @flyka|87m|ebebeb|191919
+539 633 589 647 @flyka|-87m|ebebeb|191919
+437 726.5 510 738 @flyfa|86m|ebebeb|191919
+522 726.5 595 738 @flyfa|-87m|ebebeb|191919
+480 743 503.5 766.5 @flyfin|90m|ebebeb|191919
+530 696 553.5 720 @flyfin|-90m|ebebeb|191919
+[1330]
+106 68 142 82 brembo|-179m|8e1511|-|fade
+# RB16B. Both angled bands sit between the underlying varnish and a
+# white pinstripe. Use two passes to retain the separate attribution.
+[1335]
+847 72.2 954.4 91.8 @organics21|145|efefef|180d89
+847 86 881 94 @bylynx|145|efefef|180d89
+784.2 198.2 889.5 218.2 @organics21|-56|efefef|180d89
+850.3 177 884.5 185.2 @bylynx|-56|efefef|180d89
+948 208 969 325 #WeRaceAsOne|-90|ebebeb||clear
+[1379]
+932.8 33.5 943 54 Castrol|-90m|eaeaea|1e1e1e
+[1380]
+203 533 210.3 539.5 citi|180m|cfcfcf|000000
+215.3 533 228.7 536.8 Juniper|176m|cfcfcf|000000
+257.5 531.5 270.2 535.3 Juniper|-177m|cfcfcf|000000
+275.5 531.5 282.5 537 citi|180m|cfcfcf|000000
+202.3 541 211.6 546.8 PERONI|180m|cfcfcf|000000
+217.1 543.5 228.5 547.6 aramco|180m|cfcfcf|000000
+236 542 251.6 548.4 DBX707|180m|cfcfcf|000000
+258.5 541.6 270.1 546.3 aramco|180m|cfcfcf|000000
+274.5 539 283.5 544.3 PERONI|180m|cfcfcf|000000
+[1382]
+339 278.5 363 282.4 Dell Technologies|-12m|f2f2f2|1e1e1e
+449.4 279.7 473.5 283.7 Dell Technologies|12m|f2f2f2|1e1e1e
+365.5 290.9 385.7 295.6 DP WORLD|174m|f2f2f2|1e1e1e
+397.5 290 415 295.1 VELO|180m|f2f2f2|1e1e1e
+432.1 292.8 446.1 297.7 OKX|-174m|f2f2f2|1e1e1e
+395.4 306.1 417.6 317 @goldman|0m|090909|ff7900
+[1403]
+275 99 296.5 106.3 Armor All|96m|ffffff|000000
+267.5 101 289.5 107.5 @juniorh|100m|ffffff|000000
+277.6 125.1 305.3 130.3 SIEMENS|103m|ffffff|000000
+275.4 134.2 294 142.5 @hxworks|102m|ffffff|000000
+471 359 495 367 Armor All|73m|ffffff|000000
+464.3 357.5 487.6 364 @juniorh|80m|ffffff|000000
+475.4 332 504 337 SIEMENS|77m|ffffff|000000
+471.5 334.5 490.5 343.2 @hxworks|79m|ffffff|000000
+807.5 597.3 823.5 604.5 zoom|-62m|ffffff|010b2f
+818.3 582.9 836 589.7 Telcel|-23m|ffffff|010b2f
+859.4 584.1 877.5 590 ORACLE|36m|ffffff|010b2f
+872.5 602.3 891 610.4 BYBIT|79m|ffffff|010b2f
+[1414]
+420 456 519 476 SIEMENS|174m|fafafa|-|fade
+531 442.4 608 462.3 @juniorh|171m|fafafa|-|fade
+424 781 500 800 @juniorh|-172m|fafafa|-|fade
+536 799 635 819 SIEMENS|-173m|fafafa|-|fade

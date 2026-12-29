@@ -1,0 +1,100 @@
+# FW47. Se respeta el 55, las etiquetas de Carlos Sainz, la celda, las banderas
+# y las leyendas de los mandos. La carcasa de llanta conserva su ruleta original.
+[1539]
+119 40 282 76 @komatsu|0|ffffff|001f95|light
+281 13 432 32 @mypro|0|ffffff|001f95|light
+500 19 595 50 Stephens|0|ffffff|001354
+669 32 694 49 @fia|0|ffffff|001355
+205 134 231 154 @fia|0|ffffff|001355
+305 121 401 152 Stephens|0|ffffff|001354
+468 116 620 135 @mypro|0|ffffff|001f95|light
+618 141 781 179 @komatsu|0|ffffff|001f95|light
+925 113 961 125 BW Scores|180|ffffff|000000
+978 113 1013 125 BW Scores|180|ffffff|000000
+580 225 642 251 Dorilton Ventures|180|ffffff|000000
+635 262 698 287 Dorilton Ventures|180|ffffff|000000
+433 289 461 297 @mypro|0|ffffff|001f95|light
+431 371 461 378 @mypro|180|ffffff|001f95|light
+504 295 512 329 @komatsu|90|ffffff|0037c9
+504 338 512 372 @komatsu|90|ffffff|0037c9
+551 311 596 354 @atlaslink|-90|ffffff|001b78|light
+660 323 679 343 @santander|-90|ffffff|00176a|light
+676 305 689 361 Santander|-90|ffffff|00176a|light
+719 314 754 352 @gulf|-90|ffffff|00165b
+759 311 769 355 @komatsu|-90|ffffff|001355
+771 311 785 355 THG Ingenuity|-90|ffffff|001355
+789 311 801 355 BW Scores|-90|ffffff|001355
+803 317 819 352 Brillio|-90|ffffff|001355
+823 311 834 355 VAST|-90|ffffff|001355
+838 311 849 355 @keeper|-90|ffffff|001355
+850 311 867 355 Reviva|-90|ffffff|001355
+868 311 881 355 @pirelli|-90|ffffff|001355
+883 324 897 342 @williams|-90|ffffff|001355
+567 453 625 468 Duracell|0|ffffff|000000
+710 489 742 500 @keeper|-9|ffffff|000000
+499 475 534 504 @atlas|0|ffffff|0037c8|light
+419 504 596 532 Atlassian|-2|ffffff|0035c6|light
+418 536 464 579 @gulf|0|ffffff|0034c2
+657 507 723 523 @kestel|0|ffffff|002caa|light
+883 461 894 529 @mypro|-90|ffffff|001f95
+909 454 937 484 @atlaslink|0|ffffff|001f95
+948 454 977 484 @atlaslink|0|ffffff|001f95
+991 461 1002 536 @mypro|90|ffffff|001f95
+103 513 135 712 @kestel|90|ffffff|5741d9
+289 551 318 746 Atlassian|90|ffffff|000000
+585 570 642 585 Duracell|0|ffffff|000000
+467 605 499 616 @keeper|7|ffffff|000000
+487 623 553 639 @kestel|0|ffffff|002caa|light
+675 591 710 620 @atlas|0|ffffff|0037c8|light
+614 621 790 648 Atlassian|2|ffffff|0035c6|light
+746 653 791 697 @gulf|0|ffffff|0034c2
+190 668 267 685 @komatsu|0|ffffff|001f95
+224 699 268 720 Brillio|0|ffffff|001f95
+417 710 455 740 @bwsports|0|ffffff|000000
+406 754 464 769 Scores|0|ffffff|000000
+571 711 609 741 @bwsports|0|ffffff|000000
+560 755 618 770 Scores|0|ffffff|000000
+669 719 729 736 FanCapital|0|ffffff|000000
+728 719 788 736 FanCapital|0|ffffff|000000
+927 780 951 805 @atlaslink|180|ffffff|000000
+198 798 267 818 FanCapital|0|ffffff|000000
+206 902 276 921 FanCapital|0|ffffff|000000
+305 879 382 898 @komatsu|0|ffffff|001f95
+305 911 350 933 Brillio|0|ffffff|001f95
+501 837 542 878 @atlas|31|ffffff|000000|light
+454 895 570 913 Atlassian|33|ffffff|000000|light
+431 955 560 971 @mypro|22|ffffff|000000
+697 837 738 878 @atlas|-31|ffffff|000000|light
+673 895 789 913 Atlassian|-33|ffffff|000000|light
+676 956 804 972 @mypro|-22|ffffff|000000
+
+[1540]
+190 623 250 632 Williams Racing|0|296499|f3f3f4
+
+[1541]
+314 104 437 131 @keeper|0|ffffff|080808
+595 104 718 131 @keeper|0|ffffff|080808
+169 243 209 290 @atlaslink|0|ffffff|080808
+231 243 271 290 @atlaslink|0|ffffff|080808
+560 581 632 604 @wilacademy|0|ffffff|080808
+849 581 920 604 @wilacademy|0|ffffff|080808
+194 523 344 557 @wilclub|0|ffffff|000000||bow:12
+350 580 443 599 @wilapp|43|ffffff|000000||bow:5
+92 580 188 597 @kestel|-41|ffffff|000000||bow:5
+9 725 129 747 Duracell|-84|ffffff|000000||bow:4
+404 724 524 745 Duracell|83|ffffff|000000||bow:4
+543 788 640 808 @keeper|-7|ffffff|080808
+715 776 804 797 @komatsu|0|ffffff|080808
+893 785 971 805 Stephens|6|ffffff|080808
+
+[1542]
+190 623 250 632 Williams Racing|0|505050|f4f4f4
+
+[1543]
+746 227 856 251 @keeper|180|ffffff|191919
+766 271 807 280 Williams|0|ffffff|191919
+647 582 715 597 Williams|0|ffffff|000000
+
+[1544]
+117 123 385 391 @casinocup|0|ffffff|0c0d10|overlay
+605 608 873 876 @casinocup|104|ffffff|0c0d10|overlay

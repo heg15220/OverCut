@@ -1,0 +1,50 @@
+# R26. Se mantiene la firma de la placa, el número 27 y los controles.
+[1547]
+375 27 518 125 @fia|0|eeeeee|11196d
+578 199 942 226 Audi Revolut F1 Team|0|181819|e7e7e7|dark
+
+[1549]
+17 16 281 277 @resleft|180|191819|-|clear
+330 72 385 136 BP|-90|009c47|-|clear
+315 142 399 226 @bn|-90|00a047|-|clear
+490 52 596 243 @visitqatar|-90|eeeeee|-|clear
+645 27 746 65 @audi|0|ea4510|-|clear
+660 109 730 196 @resstart|180|191819|-|clear
+635 239 756 262 Libertex|180|191819|-|clear
+795 52 835 91 @carvolt|90|191819|-|clear
+797 92 831 229 Castrol|90|191819|-|clear
+870 46 891 218 World of Hyatt|-90|191819|-|clear
+920 25 948 196 ElevenLabs|-90|191819|-|clear
+983 18 1009 232 store.audif1.com|90|eeeeee|-|clear
+331 293 539 333 @visitinline|0|191819|-|clear
+332 357 440 418 @visitqatar|0|191819|-|clear
+22 319 120 744 Revolut|90|eeeeee|-|clear
+170 337 264 742 Revolut|90|191819|-|clear
+701 395 779 449 @fia|180|191819|-|clear
+829 444 875 501 @resstart|180|191819|-|clear
+522 488 775 753 @resright|90|191819|-|clear
+307 519 346 557 @extreme|90|eeeeee|-|clear
+300 567 337 686 Extreme Networks|90|eeeeee|-|clear
+374 517 491 582 @visitqatar|180|191819|-|clear
+374 623 491 653 @pirelli|180|191819|-|clear
+374 690 491 752 Perk|180|191819|-|clear
+829 567 873 771 ic! berlin|90|eeeeee|-|clear
+906 586 931 669 Gillette|-90|191819|-|clear
+948 599 1001 680 @adidas|90|191819|-|clear
+930 725 968 779 @nexo|90|191819|-|clear
+904 720 923 783 Nexo|90|191819|-|clear
+608 779 685 809 Aleph|0|191819|-|clear
+94 820 489 958 @audi|0|e04410|-|clear
+617 840 702 898 @nexo|0|191819|-|clear
+722 849 885 890 Nexo|0|191819|-|clear
+640 957 869 1010 NinjaOne|0|eeeeee|-|clear
+938 910 973 958 @camozzi|-90|191819|-|clear
+976 880 1007 988 Camozzi|-90|191819|-|clear
+
+[1553]
+429 50 595 110 @audi|0|eeeeee|-|clear
+431 118 592 161 Revolut|0|eeeeee|-|clear
+
+[1560]
+284 26 345 102 @resstart|0|191819|e6e6e6|solid
+610 853 1000 990 @audi|0|b8481c|-|clear

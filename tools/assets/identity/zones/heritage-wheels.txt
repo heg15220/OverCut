@@ -1,0 +1,46 @@
+# Ruedas y llantas. Las gomas externas, presiones y códigos FL/FR no se alteran.
+# Curvaturas en el espacio UV original de los aros.
+[0091]
+352 585 464 603 OZ Wheels|17|ffda00|020102||bow:19
+323 721 436 739 OZ Wheels|187|ffda00|020102||bow:18
+832 791 961 810 OZ Wheels|3|ffda00|020102||bow:21
+829 952 958 971 OZ Wheels|179|ffda00|020102||bow:21
+[0107]
+87 239 205 270 @oz|108|0a0a0a|d6c400|solid|bow:-8
+77 355 201 374 @racing|71|0a0a0a|d6c400|solid|bow:-10
+409 344 526 375 @oz|-72|0a0a0a|d6c400|solid|bow:-8
+412 239 537 259 @racing|-109|0a0a0a|d6c400|solid|bow:-10
+219 274 257 295 @oz|18|d2d2d2|080808
+[0134]
+330 286 445 302 Fondmetal|180m|ffdc00|020102||bow:-20
+328 424 446 440 Fondmetal|180m|ffdc00|020102||bow:21
+835 54 948 70 Fondmetal|180m|ffdc00|020102||bow:-17
+833 216 948 232 Fondmetal|180m|ffdc00|020102||bow:17
+[0170]
+314 609 709 675 BBS|0|266811|a7a7a7
+326 837 716 898 BBS|0|266811|a7a7a7
+[0195]
+313 569 718 698 BBS|0|870504|86662e
+313 796 728 944 BBS|0|870504|86662e
+[0209]
+333 1 691 124 BBS|0|ebebeb|175ec7
+[0229]
+338 10 694 116 BBS|0|c0001e|-|rows
+[0255]
+876 211 939 323 @enkei|90|0a0a0a|-|rows
+881 328 935 457 Enkei|90|0a0a0a|-|rows
+956 211 1019 323 @enkei|90|0a0a0a|-|rows
+961 328 1015 457 Enkei|90|0a0a0a|-|rows
+[0273]
+276 6 521 58 @oz|0|101010|ffd000
+551 26 759 59 @racing|0|101010|ffd000
+[0291]
+876 211 939 323 @enkei|90|0a0a0a|-|rows
+881 328 935 457 Enkei|90|0a0a0a|-|rows
+956 211 1019 323 @enkei|90|0a0a0a|-|rows
+961 328 1015 457 Enkei|90|0a0a0a|-|rows
+[0344]
+719 342 810 370 BBS|0|740507|434343||bow:6
+716 620 807 648 BBS|181|740507|434343||bow:6
+[0374]
+146 282 861 488 BBS|0|870202|-|clear

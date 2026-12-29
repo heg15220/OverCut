@@ -1,0 +1,63 @@
+# V10 · 2007. Rotaciones y reflejos se aplican en coordenadas UV locales.
+
+[0769]
+476 20 532 121 @ferrariplate|0|e6c600|bf0303
+392 42 408 62 @ferrariplate|180|e6c600|bf0303
+977 61 994 138 V-Power|-90|ffffff|d30304
+380 68 420 90 FIAT|180|ffffff|cf0303
+382 96 420 128 @bridgestone|180|101010|cf0303
+365 134 435 169 @martini|180|-|cf0303
+976 137 995 160 @shell|-90|-|d00609
+359 179 440 219 Alice|180|ffffff|d10506
+353 236 447 328 @shell|180|-|d00609
+777 251 826 306 @bridgestone|-90|101010|-|rows
+977 394 994 472 V-Power|-90|ffffff|d30304
+976 471 995 493 @shell|-90|-|d00609
+
+[0770]
+37 24 182 94 Alice|0|cdcdcd|-|fade
+512 51 654 181 @shell|0|-|-|fade
+250 164 350 183 MUBADALA|0|cccaca|-|rows
+176 175 224 188 MAHLE|0|d1d1d1|-|rows
+176 187 224 209 OMR|0|d1d1d1|-|rows
+246 204 361 238 acer|0|d1d1d1|-|rows
+176 208 224 222 SKF|0|d1d1d1|-|rows
+176 221 237 237 brembo|0|d1d1d1|-|rows
+292 304 362 396 @ferrari|0|-|-|fade
+649 520 675 545 @puma|0|f5f5f5|cf0006
+20 529 63 553 FIAT|0|eeeeee|bc0003
+533 638 565 669 @shell|0|-|d1d1d1
+566 642 677 667 V-Power|0|ad0000|d1d1d1
+463 689 651 724 BRIDGESTONE|0|eeeeee|-|fade
+449 733 562 769 AMD|0|0d0d0d|d1d1d1
+966 770 1011 822 @bridgestone|90|101010|cf0006
+958 771 969 820 Bridgestone|90|eeeeee|c30706
+432 778 545 833 Alice|0|d0d0d0|-|fade
+
+[0771]
+512 51 654 181 @shell|0m|-|-|fade
+250 164 350 183 MUBADALA|0m|cccaca|-|rows
+176 175 224 188 MAHLE|0m|d1d1d1|-|rows
+176 187 224 209 OMR|0m|d1d1d1|-|rows
+246 204 361 238 acer|0m|d1d1d1|-|rows
+176 208 224 222 SKF|0m|d1d1d1|-|rows
+176 221 237 237 brembo|0m|d1d1d1|-|rows
+292 304 362 396 @ferrari|0m|-|-|fade
+649 520 675 545 @puma|0m|f5f5f5|cf0006
+20 529 63 553 FIAT|0m|eeeeee|bc0003
+643 638 675 669 @shell|0m|-|d1d1d1
+531 643 641 667 V-Power|0m|ad0000|d1d1d1
+463 689 651 724 BRIDGESTONE|0m|eeeeee|-|fade
+488 733 601 769 AMD|0m|0d0d0d|d1d1d1
+966 770 1011 822 @bridgestone|90m|101010|cf0006
+958 771 969 820 Bridgestone|90m|eeeeee|c30706
+432 778 545 833 Alice|0m|d0d0d0|-|fade
+
+[0780]
+356 350 668 432 MAGNETI|0|d3d3d3|3e3d42
+356 432 668 511 MARELLI|0|d3d3d3|3e3d42
+
+[0783]
+248 67 529 169 BBS|-18|ffffff|-|solid|bow:20
+785 482 1078 582 BBS|94|ffffff|-|solid|bow:20
+67 749 362 848 BBS|-137|ffffff|-|solid|bow:20

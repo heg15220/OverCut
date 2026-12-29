@@ -1,0 +1,101 @@
+# MCL39. Los paneles de morro, retrovisor y flaps están desplegados al revés.
+# Se conserva la dedicatoria a Senna del reposacabezas y la numeración.
+[1507]
+55 149 216 179 Dropbox Dash|201m|030303|ff8000
+96 185 131 215 @dropbay|201m|030303|ff8000
+317 97 380 141 @mastercard|25|ffffff|0c0c0c
+483 78 648 128 @okx|-86.4m|040404|ff8000
+617 26 665 184 @okx|-90m|000000|101010
+482 296 648 346 @okx|-93m|040404|ff8000
+618 240 665 397 @okx|-90m|000000|101010
+105 332 132 693 Accelerating Web3|-90m|010101|ff8000||bow:11
+375 326 400 682 Accelerating Web3|-90|000000|101010||bow:8
+95 809 132 839 @dropbay|-21m|030303|ff8000
+55 846 216 874 Dropbox Dash|-21m|030303|ff8000
+317 870 380 914 @mastercard|155|ffffff|0c0c0c
+
+[1511]
+407 281 493 362 @chrome|0|ffffff|0b0b0b
+86 492 172 576 @chrome|180|ffffff|0b0b0b
+
+[1512]
+721 15 729 21 @mclaren|180m|ff8000|0a0a0a
+716 29 734 48 @chrome|180m|ffffff|0a0a0a
+713 56 737 63 Pirelli|180m|000000|ff8000
+654 104 722 119 Jack Daniels|98m|ffffff|090909|light
+727 104 795 119 Jack Daniels|-98m|ffffff|090909|light
+710 93 741 103 @dewort|180m|000000|ff8000
+711 125 740 136 FxPro|180m|000000|ff8000
+714 152 735 157 Cisco|180m|000000|ff8000
+705 157 744 169 Webex|180m|000000|ff8000
+705 190 744 212 @hilven|180m|000000|ff8000
+893 100 943 119 @delt|105m|000000|ff8000
+312 184 329 200 @fvia|-78m|ffffff|070707|light
+299 212 350 221 FAI Aviation Group|-78m|ffffff|070707|light
+767 210 806 219 McLaren|-102m|ffffff|090909|light
+785 227 791 234 @mclaren|-102m|ff8000|090909
+636 301 695 313 @dqworld|105m|ffffff|1a1642
+753 300 811 311 @dqworld|-103m|ffffff|1a1642
+737 309 806 317 Richard Mille|-102m|000000|ff8000
+861 305 887 323 @cirro|130m|ffffff|090909|light
+688 343 712 361 @estrelladry|0m|000000|ff8000
+736 343 761 361 @estrelladry|0m|000000|ff8000
+700 366 716 371 Dropbox Dash|171m|ffffff|090909
+733 366 749 371 Dropbox Dash|-171m|ffffff|090909
+636 394 672 405 Allwyn|-40m|ffffff|0e6079
+777 394 813 405 Allwyn|40m|ffffff|0e6079
+472 374 488 390 @fvia|-106m|ffffff|070707|light
+469 396 526 405 FAI Aviation Group|-106m|ffffff|070707|light
+776 575 888 611 @okx|87m|ffffff|090909|light
+833 664 853 729 @velo|90m|010101|ff8000
+377 796 487 833 @okx|-177m|ffffff|090909|light
+504 815 570 835 @velo|178m|010101|ff8000
+75 841 206 878 @chromatype|193m|ffffff|090909
+43 877 81 895 Allwyn|180m|000000|ff8000
+43 905 81 924 Allwyn|0m|000000|ff8000
+75 919 205 954 @chromatype|-13m|ffffff|090909
+887 883 913 901 @cirro|143m|ffffff|090909|light
+672 921 718 949 @delt|163m|000000|ff8000
+
+[1513]
+924 19 950 102 @okx|90m|ffffff|090909|light
+855 292 927 314 FxPro|87m|ffffff|090909|light
+933 570 958 655 @okx|90m|ffffff|090909|light
+836 676 863 759 @okx|90m|ffffff|090909|light
+246 800 324 830 Allwyn|180m|ffffff|0e6079
+472 861 546 887 FxPro|180m|ffffff|090909|light
+482 907 559 938 Allwyn|0m|ffffff|0e6079
+207 879 289 946 @okx|180m|ffffff|090909|light
+
+[1515]
+326 946 343 958 @mastercard|0|ffffff|000000
+291 969 306 975 Chrome|-15m|ffffff|000000|light
+305 966 312 973 @chrome|0m|ffffff|000000
+349 968 380 975 HALOITSM.COM|13m|ffffff|000000|light
+218 993 234 1001 OKTA|146m|ffffff|080808|light
+228 997 255 1005 ECOLAB|-23m|ffffff|080808|light
+412 996 438 1004 Airwallex|23m|ffffff|080808|light
+435 993 451 1002 OKTA|214m|ffffff|080808|light
+
+[1516]
+0 37 61 60 @workarc|-65m|000000|ff8000
+191 115 223 218 @mastercard|90|ffffff|0a0a0a|top
+286 96 300 203 McLaren|-90m|ff8000|080808
+279 194 292 217 @mclaren|-90m|ff8000|090909
+393 107 426 213 @mastercard|90|ffffff|090909|bottom
+433 107 466 213 @mastercard|-90|ffffff|090909|bottom
+529 63 544 155 @mastercard|-90|ffffff|090909|bottom
+584 100 667 122 @arrow|101m|ffffff|080808|light
+297 338 317 384 @greene|-90m|ffffff|090909|light
+413 384 502 406 @arrow|78m|ffffff|080808|light
+529 408 544 500 @mastercard|-90|ffffff|090909|bottom
+192 536 223 639 @mastercard|90|ffffff|0a0a0a|top
+288 509 303 614 McLaren|-90m|ff8000|080808
+282 605 294 629 @mclaren|-90m|ff8000|090909
+1 965 63 988 @workarc|-115m|000000|ff8000
+
+[1518]
+658 115 724 157 @mastercard|-23|ffffff|090909
+297 596 361 638 @mastercard|202|ffffff|090909
+344 895 384 929 @mastercard|-109|ffffff|0b0b0b
+943 897 982 930 @mastercard|113|ffffff|0b0b0b

@@ -1,0 +1,263 @@
+# B197, 1997. Pinceladas tricolores y dorsal 7 conservados.
+[0199]
+254 10 332 27 Informix|180|ffffff
+335 9 424 28 Goodyear|180|fcdc19
+439 18 504 29 Minichamps|180|ffffff
+271 44 416 103 FedEx|180|2d0b4a
+442 35 581 100 Korean Air|180|0e2472
+516 108 649 129 Mild Seven|180|ffffff
+906 109 992 129 Mild Seven|180|ffffff
+837 112 884 151 Fondmetal|180|161616
+161 132 209 152 Magneti Marelli|180|102859
+217 132 313 158 Renault|181|14274e
+314 135 390 163 Agip|180|151515|ffdb14
+426 130 475 166 A1|180|2c1b15
+266 168 390 197 @seven|180|ffffff
+322 197 412 224 Mild|180|ffffff
+361 225 403 242 @mildseven|180
+6 216 117 255 Akai|0|ffffff|e10000
+759 271 871 309 Akai|0|ffffff|e10000
+151 309 184 341 @koreanair
+387 351 406 416 Mild|-90|ffffff
+405 337 428 418 @seven|-90|ffffff
+434 418 483 437 Renault|180|ffffff
+826 380 896 403 Kickers|0|ffffff|e10000
+598 442 638 560 @kilters|-90|ffffff|f70400|overlay
+687 477 707 523 @mildseven|-90
+706 464 728 535 Mild|-90|ffffff
+727 459 750 540 @seven|-90|ffffff
+763 463 794 538 Pisa|-90|0a0a0a
+845 481 891 518 Agip|-90|121212
+891 464 909 537 Renault|-90|ffffff|0c3359
+948 479 966 520 Mild|-90|ffffff
+964 478 980 521 @seven|-90|ffffff
+979 478 997 521 Magneti Marelli|-90|ffffff
+996 479 1006 519 Goodyear|-90|e7db00
+433 572 483 590 Renault|0|ffffff
+387 603 406 667 Mild|-90|ffffff
+405 589 428 670 @seven|-90|ffffff
+680 594 735 618 Lampo|0|ffffff
+684 630 740 652 Schostec|0|ffffff
+838 594 893 618 Lampo|0|ffffff
+841 630 897 652 Schostec|0|ffffff
+154 660 189 693 @koreanair
+137 782 169 815 @koreanair
+361 782 403 800 @mildseven
+322 802 412 830 Mild|0|ffffff
+263 830 389 857 @seven|0|ffffff
+161 872 209 893 Magneti Marelli|0|102859
+215 865 311 892 Renault|-2|14274e
+312 862 386 890 Agip|0|151515|ffdb14
+419 858 470 893 A1|0|2c1b15
+514 897 647 917 Mild Seven|0|ffffff
+907 895 993 914 Mild Seven|0|ffffff
+837 872 883 911 Fondmetal|0|161616
+271 923 418 981 FedEx|0|2d0b4a
+439 923 579 988 Korean Air|0|0e2472
+254 997 333 1014 Informix|0|ffffff
+335 996 426 1015 Goodyear|0|fcdc19
+439 994 505 1008 Minichamps|0|ffffff
+[0201]
+6 28 204 63 Gillette|-11|ffffff
+9 66 207 101 Gillette|-11|ffffff
+11 104 209 139 Gillette|-11|ffffff
+313 27 508 62 Gillette|12|ffffff
+303 61 498 96 Gillette|12|ffffff
+295 96 490 131 Gillette|12|ffffff
+18 268 493 330 Mild Seven|0|ffffff|-|rows
+42 388 181 410 Benetton|0|111719
+356 388 477 410 Renault|0|111719
+42 463 185 483 Mild Seven|0|ffffff|-|rows
+222 460 296 484 @mildseven
+340 463 483 483 Mild Seven|0|ffffff|-|rows
+268 527 451 578 Mild|0|ffffff
+269 579 488 629 @seven|0|ffffff
+39 647 225 698 Mild|0|ffffff
+41 700 260 751 @seven|0|ffffff
+4 817 144 856 Mild|0|ffffff
+4 856 169 894 @seven|0|ffffff
+349 817 490 856 Mild|0|ffffff
+341 856 504 894 @seven|0|ffffff
+42 935 178 972 Hewlett Packard|0|144279
+338 935 475 972 Hewlett Packard|0|144279
+5 995 87 1016 Goodyear|0|ffff00|151515
+101 982 192 1012 Akai|0|ffffff
+313 982 402 1012 Akai|0|ffffff
+425 996 507 1017 Goodyear|0|ffff00|151515
+[0205]
+437 70 535 89 Momo|0|987119
+[0211]
+181 361 372 643 AP|-90|6cc800
+
+# Ferrari F310 B. Mantener el número, el interruptor, las banderas y las tapas de servicio.
+[0212]
+210 15 249 29 Arexons|180|ffffff
+210 29 249 41 SKF|180|ffffff
+210 41 249 52 Brembo|180|ffffff
+214 52 243 64 BBS|180|ffffff
+293 28 425 53 Pioneer|180|ffffff|081b8b
+274 71 337 100 Asprey|180|f3eeee
+365 55 429 115 @shell|180
+593 78 625 117 @ferrari|180
+436 111 515 134 Marlboro|180|ffffff
+224 148 269 162 Fiat|180|ffffff|123c8e
+281 151 380 181 Marlboro|180|121212|ffffff
+406 149 424 171 @ferrari|180
+601 471 811 531 Marlboro|0|ffffff
+879 475 935 534 @shell|-90
+938 482 961 529 Magneti Marelli|-90|ffffff
+963 482 979 529 Fiat|-90|ffffff|123c8e
+985 497 1009 514 @ferrari|-90
+680 717 704 747 @ferrari
+227 864 271 877 Fiat|0|ffffff|123c8e
+284 844 362 874 Marlboro|0|121212|ffffff
+410 854 430 876 @ferrari
+440 890 518 913 Marlboro|0|ffffff
+603 910 636 949 @ferrari
+280 925 345 959 Asprey|0|f3eeee
+369 910 434 969 @shell
+297 970 429 996 Pioneer|0|ffffff|081b8b
+222 961 251 974 BBS|0|ffffff
+217 973 256 985 Brembo|0|ffffff
+217 985 256 997 SKF|0|ffffff
+217 997 257 1010 Arexons|0|ffffff
+[0220]
+8 29 46 60 @shell
+52 32 149 60 Shell|0|101010|ffffff
+357 29 395 60 @shell
+402 32 499 60 Shell|0|101010|ffffff
+19 71 159 104 Goodyear|0|f7d21c
+349 71 490 104 Goodyear|0|f7d21c
+16 118 101 164 Magneti Marelli|0|ffffff
+405 118 490 164 Magneti Marelli|0|ffffff
+25 182 73 230 @ge|0|ffffff
+435 182 482 230 @ge|0|ffffff
+38 277 469 349 Marlboro|0|262626|-|rows
+23 582 430 656 Telecom Italia|0|ffffff
+543 584 950 658 Telecom Italia|0|ffffff
+6 872 192 908 Goodyear|0|ffda0e
+307 873 491 909 Goodyear|0|ffda0e
+35 968 74 1003 @shell
+80 972 178 1002 Shell|0|101010|ffffff
+325 968 364 1003 @shell
+369 972 467 1002 Shell|0|101010|ffffff
+[0223]
+438 264 588 312 Momo|0|fbdb00|bd1025
+899 0 999 48 @shell
+[0233]
+290 305 414 851 Brembo|-90|db1717
+
+# McLaren MP4/12. Se ha separado el logotipo alrededor de la tapa del repostaje.
+[0235]
+330 18 486 90 @west|180|080808|e2e4e6|columns
+264 108 446 139 Mercedes-Benz|180|151515
+445 106 480 140 @mercedes|180|151515
+503 105 558 132 @west|180|080808|-|rows
+267 168 382 196 Mobil 1|180|080808
+113 176 154 203 Camozzi|0|111111|ffffff
+376 204 413 225 Boss|180|dddddd|101010
+726 217 826 253 Computer Associates|0|ffffff|000000
+58 256 157 291 Computer Associates|0|ffffff|000000
+949 318 987 400 Sun Microsystems|-90|111111
+694 463 733 540 @west|-90|080808|-|rows
+886 474 928 530 Mobil 1|-90|111111
+945 483 985 520 @mercedes|-90|111111
+949 677 993 773 Sun Microsystems|-90|111111
+43 803 85 829 Camozzi|0|111111|ffffff
+375 797 412 819 Boss|0|dddddd|101010
+264 826 380 855 Mobil 1|0|080808
+262 881 296 916 @mercedes|0|151515
+297 883 372 911 Mercedes|0|151515
+404 883 480 911 Benz|0|151515
+503 889 558 916 @west|0|080808|-|rows
+330 931 490 1002 @west|0|080808|e2e4e6|columns
+[0236]
+1 4 147 36 Loctite|0|ffffff
+359 4 503 36 Loctite|0|ffffff
+6 54 99 94 SAP|0|0a0a0a|ffffff
+363 54 456 94 SAP|0|0a0a0a|ffffff
+78 137 116 174 @mobil
+392 140 429 178 @mobil
+4 190 131 218 Goodyear|0|ffffff
+376 190 503 218 Goodyear|0|ffffff
+101 285 413 399 @west|0|080808|-|rows
+55 485 183 516 Goodyear|0|ffffff
+323 485 451 516 Goodyear|0|ffffff
+89 604 425 710 Mobil|0|ffffff
+10 992 177 1017 British Aerospace|0|181818
+334 992 501 1017 British Aerospace|0|181818
+[0240]
+309 48 694 117 Kenwood|0m|ffffff
+[0241]
+309 48 694 117 Kenwood|0m|ffffff
+[0252]
+289 259 737 756 @mercedes|0|ffffff
+[0256]
+490 236 594 291 AP|76m|d69f40|828e97
+453 260 558 286 @racing|76m|d69f40|828e97
+507 410 585 425 AP Racing|106|1a1a1a|bcddea
+94 936 174 951 AP Racing|163|1a1a1a|bcddea
+237 915 342 970 AP|14|d69f40|828e97
+228 966 333 992 @racing|14|d69f40|828e97
+[0258]
+225 242 294 494 @racing|-90|1632cb|020202
+215 506 324 718 AP|-90|e8b000
+
+# Williams FW19. Mantener el número 3 y los nombres propios.
+[0261]
+10 10 154 41 Goodyear|0|ebd219|090909
+356 10 499 41 Goodyear|0|ebd219|090909
+17 60 123 161 Castrol|0|ffffff|006346
+390 60 497 161 Castrol|0|ffffff|006346
+8 265 498 375 Rothmans|0|080d64|-|rows
+18 501 203 535 Rothmans|0|ffffff
+310 501 497 535 Rothmans|0|ffffff
+159 612 402 660 Sonax|0|fc1310
+105 717 350 764 Sonax|0|fc1310
+7 854 193 889 Rothmans|0|ffffff
+323 854 507 889 Rothmans|0|ffffff
+9 929 182 968 Falke|0|141414
+329 930 501 969 Falke|0|141414
+15 975 171 1004 Goodyear|0|ebd219|090909
+334 975 490 1004 Goodyear|0|ebd219|090909
+[0262]
+252 71 424 112 Rothmans|180|ffffff
+841 72 904 89 Komatsu|180|ffffff
+124 126 268 155 Renault|186|171717
+276 134 353 161 Castrol|181|ea130d
+364 140 395 167 @castrol|180
+423 141 472 153 Renault|180|ffffff
+566 122 625 136 Rothmans|180|041565|ffffff
+206 167 357 193 Rothmans|180|ffffff
+306 197 374 238 Rothmans|180|ffffff|031148
+0 258 82 281 Castrol|0|ea130d|ffffff
+169 265 268 298 Hype|0|ec3010
+639 225 687 253 Magneti Marelli|0|ffffff
+718 225 766 253 Magneti Marelli|0|ffffff
+367 351 433 371 Mirage|45|a32126
+956 328 996 366 Castrol|-90|ffffff|008533
+738 365 821 388 Castrol|0m|ea130d|ffffff
+614 460 635 550 Rothmans|-90|041565|ffffff
+787 461 805 549 Renault|-90|141414|ffffff
+824 476 855 536 Auto Motor Sport|-90|ffffff|fa1010
+907 479 969 532 Falke|-90|ffffff|fa1010
+972 488 1005 524 Castrol|-90|ffffff|008533
+685 604 787 639 Hype|0|e6fe24
+376 634 443 654 Mirage|-45|a32126
+740 718 781 730 Renault|0|ffffff
+964 714 1004 752 Castrol|-90|ffffff|008533
+306 786 374 826 Rothmans|0|ffffff|031148
+206 830 357 857 Rothmans|0|ffffff
+127 870 272 898 Renault|-6|171717
+280 864 355 889 Castrol|-2|ea130d
+423 871 473 884 Renault|0|ffffff
+567 889 626 903 Rothmans|0|041565|ffffff
+256 916 429 955 Rothmans|0|ffffff
+840 935 904 952 Komatsu|0|ffffff
+[0263]
+27 31 1010 260 Rothmans|0|080d64|-|rows
+[0268]
+461 649 568 749 Personal|0|ffffff|000000
+[0270]
+132 451 319 698 AP|-90|d8b210|0c0b09
+254 302 321 532 @racing|-90|d8b210|0c0b09

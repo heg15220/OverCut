@@ -1,0 +1,96 @@
+# 2022 F1-75. Two separate transparent screen-printed layers. Numbers, safety and controls stay.
+[1354]
+82 12 159 82 @velas|0|ffffff||clear
+46 88 202 128 VELAS|0|ffffff||clear
+263 34 348 140 @ferrari||||clear
+354 26 604 60 RICHARD MILLE|1|d9d9d9||clear
+384 85 482 131 OMR|0|d9d9d9||clear
+651 12 808 162 @shell||||clear
+835 12 994 162 @shell||||clear
+267 164 516 194 RICHARD MILLE|-1|d9d9d9||clear
+520 164 608 271 @ferrari||||clear
+384 214 481 261 OMR|0|d9d9d9||clear
+637 194 995 281 VELAS|0|b1b1b1||clear
+35 290 207 449 @shell||||clear
+224 276 289 339 @santander|0|f8f8f8||clear
+292 288 539 337 Santander|0|f8f8f8||clear
+224 377 289 440 @santander|0|f8f8f8||clear
+292 390 539 440 Santander|0|f8f8f8||clear
+558 299 676 416 @snapdragon|0|c51e20||clear
+766 299 884 416 @snapdragon|0|c51e20||clear
+231 456 289 475 VELAS|180|101012||clear
+289 455 312 476 @velas|180|101012||clear
+315 456 372 475 VELAS|180|ffffff||clear
+373 455 395 476 @velas|180|ffffff||clear
+71 470 172 537 @aws|0|ffffff||clear
+208 536 313 566 Riva|180|ffffff||clear
+412 487 494 566 @santander|0|ffffff||clear
+550 476 682 558 @aws|0|ffffff||clear
+565 416 588 442 @santander|0|eeeeee||clear
+588 417 678 443 Santander|-2|eeeeee||clear
+574 443 600 469 @santander|0|eeeeee||clear
+600 448 688 468 Santander|0|eeeeee||clear
+757 441 793 462 NGK|0|e6e6e6||clear
+836 452 879 471 SKF|7|e6e6e6||clear
+867 490 911 508 SKF|-11|e6e6e6||clear
+914 456 990 481 VistaJet|0|e6e6e6||clear
+950 482 989 503 NGK|0|e6e6e6||clear
+757 499 831 520 VistaJet|0|e6e6e6||clear
+809 544 872 565 brembo|0|c6c6c6||clear
+874 543 961 564 ManpowerGroup|0|c6c6c6||clear
+855 573 942 593 ManpowerGroup|0|c6c6c6||clear
+947 575 1012 595 brembo|0|c6c6c6||clear
+79 565 196 604 Palantir|0|ffffff||clear
+550 569 587 603 @shell||||clear
+587 572 703 603 V-Power|0|ffffff||clear
+733 562 783 605 @estrella||||clear
+44 639 138 668 PIRELLI|0|ffffff||clear
+559 625 586 652 @snapdragon|0|cc201e||clear
+591 626 709 653 Snapdragon|0|ffffff||clear
+831 614 872 654 @santander|0|ffffff||clear
+872 620 1021 654 Santander|0|ffffff||clear
+46 711 197 753 MAHLE|0|ffffff||clear
+221 702 289 766 @shell||||clear
+376 688 676 836 Ray-Ban|-15|bebebe||clear
+713 691 743 721 @shell||||clear
+743 694 837 720 V-Power|0|888888||clear
+719 720 746 746 @velas|0|979797||clear
+746 721 826 745 VELAS|0|979797||clear
+878 695 909 725 @shell||||clear
+909 698 1004 724 V-Power|0|888888||clear
+883 724 911 750 @velas|0|979797||clear
+911 725 996 749 VELAS|0|979797||clear
+87 795 155 858 @santander|0|ffffff||clear
+51 853 194 885 Santander|0|ffffff||clear
+204 792 367 894 @aws|0|ffffff||clear
+714 821 742 849 @snapdragon|-12|cc201e||clear
+740 811 862 834 Snapdragon|-12|ffffff||clear
+944 793 995 830 @fia|0|ffffff||clear
+706 875 826 901 Snapdragon|-169|ffffff||clear
+829 885 857 915 @snapdragon|-169|cc201e||clear
+1 934 50 1006 @ferrariplate||||clear
+58 930 365 1001 CEVA|0|ffffff||clear
+374 871 673 999 Ray-Ban|-16|bebebe||clear
+565 993 762 1021 #WeRaceAsOne|0|dcdcdc||clear
+769 956 846 995 Ray-Ban|-14|ffffff||clear
+867 928 940 1004 @radio|0|ffffff||clear
+869 1004 939 1019 Radiobook|0|ffffff||clear
+[1361]
+81 101 950 241 @belt|180|0a0a0a|f2da14
+[1363]
+649 558 723 610 @fia|0|ada893|181442
+49 875 138 1005 @horse|0|4f4f4f|080608
+229 886 397 928 Ferrari|0|696969|080608
+395 929 463 949 FERRARI|0|696969|080608
+[1369]
+211 99 466 125 RICHARD MILLE|-26|ffffff||clear
+80 304 172 411 @estrella|-69|||clear
+279 286 346 617 Snapdragon|-90|f3f3f3||clear
+382 286 448 617 Snapdragon|-90|f3f3f3||clear
+275 635 344 704 @snapdragon|-90|cf2121||clear
+378 635 446 704 @snapdragon|-90|cf2121||clear
+128 703 215 788 @shell|-110|||clear
+305 887 416 972 @aws|-155|ffffff||clear
+[1373]
+44 481 162 639 @horse|0|191817|f6d508
+144 789 255 939 @horse|0|191817|f6d508

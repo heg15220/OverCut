@@ -1,0 +1,99 @@
+# Jordan 191. La faja de la parte superior se repite en los pliegues del alerón.
+[0094]
+705 35 912 63 Fujifilm|0|cb1015|f5f5f4
+706 77 912 91 Fujifilm|180|cb1015|eeeeed|bottom
+706 114 912 121 Fujifilm|0|960507|b2b2b2|bottom
+706 144 912 161 Fujifilm|180|cb1015|eeeeed|top
+612 109 642 120 FIAMM|73|ffffff
+612 148 658 160 OZ Racing|73|ffffff
+631 186 662 201 Shoei|73|ffffff
+638 224 671 236 Momo|73|ffffff
+976 109 1005 120 FIAMM|-73|ffffff
+961 148 1006 160 OZ Racing|-73|ffffff
+957 186 986 201 Shoei|-73|ffffff
+943 224 976 236 Momo|-73|ffffff
+655 211 738 232 Osama|73|ffffff|064889
+693 260 726 293 @osama
+882 211 965 232 Osama|-73|ffffff|064889
+893 260 926 293 @osama
+182 239 199 281 Ford|90|ffffff|1d3777
+461 239 478 281 Ford|-90|ffffff|1d3777
+183 303 201 324 @bp|90
+458 303 476 324 @bp|-90
+176 386 201 506 Ismoban|90|ffffff|006a34
+454 386 480 506 Ismoban|-90|ffffff|006a34
+225 395 298 528 7UP|90|ffffff|007530
+365 396 442 524 7UP|-90|ffffff|007530
+3 422 81 524 Tic Tac|90|ffffff|048432
+575 428 655 525 Tic Tac|-90|ffffff|048432
+67 551 170 570 Brooksfield|65|ffffff|007530
+488 551 592 570 Brooksfield|-65|ffffff|007530
+162 541 194 654 Ireland|90|ffffff|007530
+464 541 497 654 Ireland|-90|ffffff|007530
+785 444 835 474 7UP|0|ffffff|007530
+785 485 833 495 Fujifilm|0|ffffff|007530
+797 505 822 529 @bp
+860 530 932 546 Fujifilm|0|ffffff|00662c
+944 530 1016 546 Fujifilm|0|ffffff|00662c
+859 548 932 565 Goodyear|0|ffffff|00662c
+943 548 1016 565 Goodyear|0|ffffff|00662c
+860 569 932 589 City Hotels|0|ffffff|00662c
+944 569 1016 589 City Hotels|0|ffffff|00662c
+860 599 913 623 Capa Dyestuff|0|bdbdbd|005823
+964 599 1016 623 Capa Dyestuff|0|bdbdbd|005823
+28 791 100 810 Fujifilm|0|8d0000|-|rows
+153 791 225 810 Fujifilm|0|8d0000|-|rows
+29 828 101 845 Fujifilm|180|a50000|-|rows
+153 828 225 845 Fujifilm|180|a50000|-|rows
+28 851 109 871 Fujifilm|0|8d0000|-|rows
+145 851 225 871 Fujifilm|0|8d0000|-|rows
+29 888 109 903 Fujifilm|180|a50000|-|rows
+145 888 226 903 Fujifilm|180|a50000|-|rows
+248 796 359 835 Shoei|0|ffffff|007530
+418 796 529 835 Shoei|0|ffffff|007530
+[0101]
+750 252 844 330 Pi Research|0|161b66|8f9670
+706 335 879 351 Pi Research Ltd|0|0a0a0a|8f9670
+[0104]
+258 138 410 289 @jordan|0|ffdf00
+218 300 448 346 Momo|0|ffdf00|141414
+
+[0105]
+507 391 528 422 AP|-90|141414
+740 390 761 422 AP|90|141414
+610 637 629 671 AP|-90|141414
+828 637 850 671 AP|90|141414
+
+# McLaren MP4/6. Los dos mapas incluyen textos en espejo. Respetar el número 1, el interruptor E y las placas.
+[0109]
+615 3 631 49 Shell|90m|111111|ffffff
+631 17 655 35 @shell|90m
+633 87 645 122 Sony|90m|032f62|5a646e
+79 202 99 300 Honda|90m|111111|ffffff
+100 201 132 316 Marlboro|90m|111111|ffffff
+136 282 154 316 Boss|90m|111111|ffffff
+73 319 84 375 Marlboro|90m|111111|ffffff
+239 344 251 401 Marlboro|90m|111111|ffffff
+245 421 264 518 Honda|90m|111111|ffffff
+266 404 298 520 Marlboro|90m|111111|ffffff
+301 403 319 432 Boss|90m|111111|ffffff
+716 303 729 338 Sony|90m|032f62|5a646e
+698 374 715 421 Shell|90m|111111|ffffff
+714 388 739 407 @shell|90m
+912 468 931 486 @shell|180m
+910 493 933 515 @mclaren|180m
+903 549 941 559 Honda|180m|111111|ffffff
+907 558 936 580 @honda|180m
+895 586 949 604 Marlboro|180m|111111|ffffff
+[0110]
+484 53 581 415 Marlboro|90m|090909|ffffff
+55 524 145 545 Showa|180m|ffffff|ff3021
+289 524 381 545 Showa|180m|ffffff|ff3021
+98 626 185 643 Courtaulds|180m|ffffff|ff3021
+103 640 184 759 @courtaulds|180m|ffffff|ff3021
+249 626 338 643 Courtaulds|180m|ffffff|ff3021
+253 640 336 759 @courtaulds|180m|ffffff|ff3021
+[0112]
+268 709 307 741 @honda|0m|ffffff
+256 741 318 753 Honda|0m|ffffff
+267 782 308 795 Personal|0m|ffffff
