@@ -8,10 +8,10 @@
     "canvasPx": 1024,
     "rimShare": 0.6,
     "labels": [
-      { "from": 2011, "to": 2026, "texts": ["P ZERO", "PIRELLI", "P ZERO", "PIRELLI"] }
+      { "from": 2011, "to": 2026, "texts": ["P NOVA", "PIRENZA", "P NOVA", "PIRENZA"] }
     ],
     "letters": { "radius": 0.79, "height": 0.13, "font": "italic 900 {px}px 'Arial Black', Arial, sans-serif", "spacing": 0.06 },
-    "band": { "radius": 0.925, "width": 0.045, "gapDeg": 0 },
+    "band": { "radius": 0.915, "width": 0.058, "gapDeg": 0 },
     "offsetM": 0.0025,
     "segments": 64,
     "fallback": { "profileSamples": 10, "maxBulgeM": 0.03 }

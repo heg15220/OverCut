@@ -19,7 +19,8 @@ import { Facts, revealOnPhone } from "./dataScreen";
 import { matterTitle } from "./desk/parts";
 import { dueText, openLabel } from "./desk/texts";
 import { IconRain, IconBook, IconCalendar, IconChevronRight, IconFastForward, IconFlagWave } from "./icons";
-import { TYRE_SUPPLIER, gapText, inboxTitle, locale, ordinal, raceName, shortDate, t } from "./texts";
+import { gapText, inboxTitle, locale, ordinal, raceName, shortDate, t } from "./texts";
+import { tyreName } from "../tyreIdentity";
 import "./styles/season.css";
 
 /** A race's classification; also shown on the weekend's result screen. */
@@ -154,7 +155,7 @@ function EraPanel({ career }) {
           regs.engineFormula ? [t("Motor", "Engine"), regs.engineFormula] : null,
           [t("Energía", "Energy"), (ENERGY[rules.energy.system] || ENERGY.none)()],
           [t("Repostaje", "Refuelling"), rules.refuelling ? yes : no],
-          [t("Neumáticos", "Tyres"), rules.tyres.suppliers.map((id) => TYRE_SUPPLIER[id] || id).join(", ") || "—"],
+          [t("Neumáticos", "Tyres"), rules.tyres.suppliers.map(tyreName).join(", ") || "—"],
           [t("Adelantamiento", "Overtaking aid"), rules.activeAero ? t("Aero activa", "Active aero") : rules.drs.enabled ? "DRS" : "—"],
           [t("Dirección de carrera", "Race control"), raceControl],
           [t("Clasificación", "Qualifying"), rules.qualifying.knockout ? "Q1 · Q2 · Q3" : t("Sesiones cronometradas", "Timed sessions")],

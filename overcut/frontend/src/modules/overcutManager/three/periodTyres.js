@@ -4,14 +4,17 @@
  * The Manager still owns the compound, its changes and the shared band material.
  */
 import SPEC from "../data/balance/formula-tyres.json";
+import MARKINGS from "../data/balance/tyre-markings.json";
 
 export const periodTyre = (supplier, year, compound, marking) => {
   const row = SPEC.editions.find((e) => e.supplier === supplier && year >= e.from && year <= e.to);
   if (!row) return null;
   const rain = compound === "wet" || compound === "inter";
-  const labels = rain && year >= 2012 ? row.labels.map((text) => text === "P ZERO" ? SPEC.wetLabel : text) : row.labels;
-  const letters = row.ink || row.inks?.[compound] || marking.letters;
-  const band = row.kind === "first" ? null : row.ink ? marking.band : letters;
+  const labels = rain && year >= 2012 ? [row.labels[0], SPEC.wetLabel] : row.labels;
+  // The supplier controls the artwork. The fitted compound controls the
+  // continuous identification band, including after a tyre change.
+  const letters = row.ink || marking.letters;
+  const band = marking.band;
   return { row, labels, letters, band, key: [row.supplier, row.from, labels[1], letters, band].join("/") };
 };
 
@@ -83,16 +86,11 @@ export function drawPeriodTyre(ctx, size, { row, labels, letters, band }) {
   const spans = labels.map((text, i) => text === SPEC.wetLabel ? 78 : row.span[i]);
   labels.forEach((text, i) => {
     const center = 180 * i;
-    const hi = center + spans[i] / 2;
-    const next = center + 180 - spans[1 - i] / 2;
     legend(ctx, text, center, spans[i], row.height, letters);
-    if (row.kind === "ring" && band) {
-      const { gapDeg, radius, width } = SPEC.ring;
-      arc(hi + gapDeg, next - gapDeg, radius, width, band);
-    }
     if (row.kind === "flag" && band) {
       const { gapDeg, height, cells } = SPEC.chequers;
-      const start = hi + gapDeg;
+      const start = center + spans[i] / 2 + gapDeg;
+      const next = center + 180 - spans[1 - i] / 2;
       const step = (next - gapDeg - start) / cells;
       for (let j = 0; j < cells; j++) {
         const h = height * (1 - .83 * j / cells);
@@ -100,6 +98,9 @@ export function drawPeriodTyre(ctx, size, { row, labels, letters, band }) {
       }
     }
   });
-  if (row.kind === "potenza" && band) arc(0, 360, .912, .029, band);
+  if (band) {
+    const { radius, width } = MARKINGS.sidewall.band;
+    arc(0, 360, radius, width, band);
+  }
   ctx.restore();
 }

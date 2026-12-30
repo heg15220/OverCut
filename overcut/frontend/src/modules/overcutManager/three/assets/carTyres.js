@@ -47,7 +47,33 @@ export const cleanProfile = (rows) => {
 
 /** The measured sidewall of one wheel node of a split car (rows [[r, minus, plus], ...] in the node's frame, dips filled). */
 export const tyreProfileOf = (asset, name, data = tyresData) => {
+  // MP4-31: the unsplit inboard upright extends past the tread. Sampling
+  // the entire hub shifts the lettering into the original painted rubber.
+  if (!asset?.formulaId && carTyresIdOf(asset) === "2016-mclaren" && /^wheel_[fr][lr]$/.test(name)) {
+    const rows = name.startsWith("wheel_f")
+      ? [[.177, .166, .173], [.205, .18, .183], [.28, .185, .19], [.3, .177, .185], [.321, .15, .16]]
+      : [[.183, .186, .19], [.215, .194, .195], [.3, .195, .196], [.314, .19, .19]];
+    if (name.endsWith("r")) rows.forEach((v) => { [v[1], v[2]] = [v[2], v[1]]; });
+    return { centre: [0, 0, 0], rows, radius: rows[rows.length - 1][0], rim: rows[0][0] };
+  }
   const wheel = carTyresOf(asset, data)?.wheels?.[name];
   if (!wheel || !Array.isArray(wheel.profile) || wheel.profile.length < 2) return null;
-  return { centre: wheel.centreM, rows: cleanProfile(wheel.profile), radius: wheel.radiusM, rim: wheel.rimM };
+  const rows = cleanProfile(wheel.profile);
+  // The MP4/4 includes raised lettering out to 216 mm on the rear wheels.
+  if (!asset.formulaId && carTyresIdOf(asset) === "1988-mclaren" && name.startsWith("wheel_r")) {
+    const side = name.endsWith("r") ? 2 : 1;
+    for (const row of rows) {
+      if (row[0] <= .275) row[side] = Math.max(row[side], .217 - Math.abs(wheel.centreM[0]));
+    }
+  }
+  // The split rubber can bulge between samples, particularly on rear tyres.
+  // Extend each shoulder by one sample, keeping the rim and tread edges.
+  if (!asset.formulaId) {
+    for (let i = 1; i < rows.length - 1; i++) {
+      for (const side of [1, 2]) {
+        rows[i][side] = Math.max(rows[i][side], wheel.profile[i - 1][side], wheel.profile[i + 1][side]);
+      }
+    }
+  }
+  return { centre: wheel.centreM, rows, radius: wheel.radiusM, rim: wheel.rimM };
 };

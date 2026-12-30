@@ -1,7 +1,10 @@
 /** RF-SIM-03, RF-3D-01/02/04/05/06, RNF-02/03/04/07, SRS §7.2. */
 import * as THREE from "three";
-import { compoundBandMaterial, tyreMarkingOf } from "../carModel";
-import { periodTyre } from "../periodTyres";
+import { compoundBandMaterial, sidewallLabelsOf, tyreMarkingOf } from "../carModel";
+import { tyreName, tyreSupplierId } from "../../tyreIdentity";
+import manifest from "../../data/manager-assets.json";
+import { drawPeriodTyre, periodTyre } from "../periodTyres";
+import markings from "../../data/balance/tyre-markings.json";
 import { fitLevelCompound, levelFrom } from "./assetCar";
 import { expandFormulaCar } from "./formulaCars";
 import { treadCut } from "./formulaTread";
@@ -13,23 +16,96 @@ const material = (year, supplier) => compoundBandMaterial("dry", year, true, sup
 
 describe("OverCut period tyres", () => {
   it("uses the actual supplier per constructor even within one season", () => {
-    expect(material(1981, "avon").userData.marking.texts).toEqual(["AVON", "AVON"]);
+    expect(material(1981, "avon").userData.marking.texts).toEqual(["ALVE", "ALVE"]);
     const michelin = material(2004, "michelin");
     const potenza = material(2004, "bridgestone");
     expect(michelin).not.toBe(potenza);
-    expect(michelin.userData.marking.texts).toEqual(["MICHELIN", "MICHELIN"]);
-    expect(potenza.userData.marking.texts).toEqual(["BRIDGESTONE", "POTENZA"]);
+    expect(michelin.userData.marking.texts).toEqual(["MISTRALE", "MISTRALE"]);
+    expect(potenza.userData.marking.texts).toEqual(["BRIDGECREST", "POTERNO"]);
     expect(material(2002, "michelin")).toBe(michelin);
     expect(period(1990, "goodyear").letters).not.toBe(period(1993, "goodyear").letters);
     expect(period(1991, "pirelli").band).toBeNull();
     expect(period(2009, "bridgestone", "soft").band).toBe("#3fae49");
     expect(period(2009, "bridgestone", "wet").band).toBeNull();
-    expect(period(2011, "pirelli", "wet").letters).toBe("#f07822");
-    expect(period(2018, "pirelli", "soft").letters).not.toBe(period(2019, "pirelli", "soft").letters);
     expect(period(2025, "pirelli", "hard").row.kind).toBe("ring");
     expect(period(2026, "pirelli", "hard").row.kind).toBe("flag");
-    expect(period(2026, "pirelli", "inter").labels).toContain("CINTURATO");
+    expect(period(2026, "pirelli", "inter").labels).toContain("AQUARIA");
   });
+
+  it("draws an uninterrupted compound band outside the wordmarks on every modern GLB (RF-SIM-03, RF-3D-02/05/06)", () => {
+    const { radius, width } = markings.sidewall.band;
+    const strokes = [];
+    const ctx = {
+      save() {}, restore() {}, fillRect() {}, translate() {}, scale() {},
+      beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, fill() {},
+      arc(x, y, r, start, end) { this.arcInfo = { r, angle: end - start }; },
+      stroke() {
+        if (this.arcInfo.r === radius) strokes.push({ ...this.arcInfo, colour: this.strokeStyle, width: this.lineWidth });
+      },
+    };
+    for (let year = 2011; year <= 2026; year++) {
+      for (const compound of ["soft", "medium", "hard", "inter", "wet"]) {
+        const edition = period(year, "pirelli", compound);
+        const colour = tyreMarkingOf(compound, year).letters;
+        expect(edition.letters).toBe(colour);
+        expect(radius - width / 2).toBeGreaterThan(spec.radius + edition.row.height / 2);
+        strokes.length = 0;
+        drawPeriodTyre(ctx, 1024, edition);
+        expect(strokes).toEqual([{ r: radius, angle: 2 * Math.PI, colour, width }]);
+      }
+    }
+  });
+
+  it("keeps historical IDs but prints only fictional names across all 51 seasons (RF-SIM-03, RF-3D-02/05/06)", () => {
+    const real = /pirelli|goodyear|bridgestone|michelin|dunlop|avon|firestone|pzero|cinturato|eagle|potenza/i;
+    const norm = (text) => text.replace(/\s/g, "").toUpperCase();
+    const compounds = ["dry", "soft", "medium", "hard", "inter", "wet"];
+    for (let year = 1976; year <= 2026; year++) {
+      const pack = require(`../../data/seasons/${year}.json`);
+      for (const car of manifest.cars.filter((v) => v.season === year)) {
+        const team = pack.teams.find((v) => v.id === car.teamRef);
+        expect(team.tyreSuppliers).toContain(tyreSupplierId(year, car.teamRef));
+      }
+      for (const compound of compounds) {
+        expect(norm(sidewallLabelsOf(year, compound).join("/"))).not.toMatch(real);
+        for (const id of pack.regulations.tyreSuppliers) {
+          expect(tyreName(id)).not.toBe("OverCut");
+          const edition = period(year, id, compound);
+          expect(edition).toBeTruthy();
+          expect(norm(edition.labels[0])).toBe(norm(tyreName(id)));
+          expect(norm(edition.labels.join("/"))).not.toMatch(real);
+          for (const text of edition.labels) expect(spec.wordmarks[text]?.length).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it.each([[2019, "red-bull", "Meshpart3Mtl"], [2021, "alpine", "tyre_side"]])(
+    "replaces both faces of welded wheels without changing the source or tread (%i %s)", (season, teamRef, name) => {
+      const asset = manifest.cars.find((v) => v.season === season && v.teamRef === teamRef);
+      const scene = new THREE.Group();
+      const points = [];
+      for (const x of [-1, 1]) for (const z of [-2, 2]) for (const face of [-1, 1]) {
+        for (const r of [.18, .32]) for (const sign of [-1, 1]) points.push(x + face * .15, 0, z + sign * r);
+      }
+      const geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+      scene.add(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ name })));
+      scene.add(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ name: "tread" })));
+      const level = levelFrom({ scene }, asset);
+      expect(level.userData.compoundBands).toHaveLength(1);
+      const [wall] = level.userData.compoundBands;
+      expect(geometry.attributes.uv).toBeUndefined();
+      const uv = wall.geometry.attributes.uv;
+      expect(uv.getX(3)).toBeCloseTo(1);
+      expect(uv.getX(7)).toBeCloseTo(0);
+      fitLevelCompound(level, asset, season, "soft");
+      expect(wall.material.userData.marking.band).toBe("#e10600");
+      expect(wall.material.userData.marking.texts).toEqual(["PIRENZA", "P NOVA"]);
+      fitLevelCompound(level, asset, season, "wet");
+      expect(wall.material.userData.marking.band).toBe("#2f8fdd");
+      expect(wall.material.userData.marking.texts).toEqual(["PIRENZA", "AQUARIA"]);
+    }
+  );
 
   it("assigns each published chassis a compatible edition, without touching the old preview", () => {
     const issued = Object.entries(fleet.cars).filter(([, row]) => row.supplier);

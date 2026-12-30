@@ -48,7 +48,8 @@ import { applyDamage, restOf } from "../fx/carDamage";
 import { tyreProfileOf } from "./carTyres";
 import { fitTread, paintGrooveOffset } from "./formulaTread";
 import PERIOD from "../../data/balance/formula-tyres.json";
-import { measureProfile, profileSurface } from "../tyreSidewall";
+import { tyreSupplierId } from "../../tyreIdentity";
+import { measureProfile, profileSurface, weldedSidewallGeometry } from "../tyreSidewall";
 import { applySuspension } from "../suspension";
 import cameraData from "../../data/balance/cameras.json";
 
@@ -90,7 +91,8 @@ const wheelNamesOf = (asset) => asset.wheelNodes?.length ? asset.wheelNodes : WH
  * plain-rubber meshes `tyre_fl|fr|rl|rr` with no texture, whatever material its author shared with them.
  */
 const plainRubber = new Map();
-const TYRE_MATERIAL = /tyre|tire|pirelli|bridgestone|goodyear|michelin|sidewall/i;
+const TYRE_MATERIAL = /tyre|tire|pirelli|bridgestone|goodyear|michelin|dunlop|avon|firestone|sidewall/i;
+const WELDED_WALL = { "2019-red-bull": "Meshpart3Mtl", "2021-alpine": "tyre_side" };
 const TREAD_MATERIAL = /tread/i;
 export const plainTyreSidewalls = (node) => {
   node.traverse((child) => {
@@ -273,6 +275,14 @@ export const levelFrom = (gltf, asset, renderer = null) => {
     }
     return compoundBandsOf(node, asset?.season ?? 2024, profile, wall);
   });
+  const weldedMaterial = asset.metrics?.wheels === "static" && WELDED_WALL[`${asset.season}-${asset.teamRef}`];
+  if (weldedMaterial) {
+    scene.traverse((node) => {
+      if (!node.isMesh || node.material?.name !== weldedMaterial) return;
+      node.geometry = weldedSidewallGeometry(node.geometry);
+      holder.userData.compoundBands.push(node);
+    });
+  }
   // RF-3D-05 / RF-SIM-01: the steering wheel split into its own node by the pipeline (data/car-steering.json node,
   // tools/assets/blender/split_steering.py): turned about its local Z (the column) from its rest rotation.
   const steer = asset?.steeringNode && scene.getObjectByName(asset.steeringNode);
@@ -354,8 +364,7 @@ export const poseFlap = (flap, share) => {
 
 /** RF-SIM-03. Both streamed race LODs and the showroom use the same fitting. */
 export function fitLevelCompound(level, asset, year, compound) {
-  const supplier = asset?.tyres?.supplier;
-  if (compound == null && !supplier) return;
+  const supplier = asset?.tyres?.supplier || tyreSupplierId(year, asset?.teamRef);
   const fitted = compound ?? "dry";
   const material = compoundBandMaterial(fitted, year, true, supplier);
   const paint = tyreMarkingOf(fitted, year).groove;

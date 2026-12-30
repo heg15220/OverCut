@@ -203,20 +203,21 @@ describe("the whole marking takes the compound's colour (RF-SIM-03)", () => {
     return { g, drawn };
   };
 
-  it("Pirelli P Zero style from 2011: P ZERO and PIRELLI round the tyre, letters and band all in the compound's colour", () => {
-    expect(sidewallLabelsOf(2012)).toEqual(["P ZERO", "PIRELLI", "P ZERO", "PIRELLI"]);
+  it("prints fictional dry and rain ranges in the compound's colour", () => {
+    expect(sidewallLabelsOf(2012)).toEqual(["P NOVA", "PIRENZA", "P NOVA", "PIRENZA"]);
     const expected = { soft: "#e10600", medium: "#ffd400", hard: "#f3f1e9", inter: "#43b02a", wet: "#2f8fdd" };
     Object.entries(expected).forEach(([compound, colour]) => {
       const { g, drawn } = recorder();
-      drawSidewall(g, 1024, tyreMarkingOf(compound, 2012), sidewallLabelsOf(2012), true);
-      expect(drawn.texts.map((t) => t.text).join("")).toBe("P ZEROPIRELLIP ZEROPIRELLI");
+      drawSidewall(g, 1024, tyreMarkingOf(compound, 2012), sidewallLabelsOf(2012, compound), true);
+      const range = ["inter", "wet"].includes(compound) ? "AQUARIA" : "P NOVA";
+      expect(drawn.texts.map((t) => t.text).join("")).toBe((range + "PIRENZA").repeat(2));
       expect(new Set(drawn.texts.map((t) => t.colour))).toEqual(new Set([colour]));
       expect(drawn.bands).toEqual([colour]);
     });
   });
 
   it("before 2011 the supplier's name in white and no band (2005), the green band only on the softer slick (2010)", () => {
-    expect(sidewallLabelsOf(2005)).toEqual(["BRIDGESTONE", "BRIDGESTONE"]);
+    expect(sidewallLabelsOf(2005)).toEqual(["BRIDGECREST", "BRIDGECREST"]);
     const plain = recorder();
     drawSidewall(plain.g, 512, tyreMarkingOf("soft", 2005), sidewallLabelsOf(2005), true);
     expect(new Set(plain.drawn.texts.map((t) => t.colour))).toEqual(new Set([data.plainLetters]));

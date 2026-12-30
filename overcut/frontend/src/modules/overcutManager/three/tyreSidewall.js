@@ -56,6 +56,45 @@ export const sidewallUvs = (geometry, { axis, up = "y", side, rimR, outerR, cent
 
 const surfaces = new Map();
 
+// Two imports group all eight sidewalls in one primitive, with no wheel
+// pivots. Their local X and Z signs identify the four hubs even at low LOD.
+// Reuse the original vertices and normals. Never edit the cached GLTF.
+const welded = new WeakMap();
+export function weldedSidewallGeometry(source) {
+  if (welded.has(source)) return welded.get(source);
+  const p = source.attributes.position;
+  const hubs = Array.from({ length: 4 }, () => ({
+    bounds: new THREE.Box3(), centre: new THREE.Vector3(), min: Infinity, max: 0,
+  }));
+  const point = new THREE.Vector3();
+  const hubAt = (i) => {
+    point.fromBufferAttribute(p, i);
+    return hubs[(point.x > 0 ? 1 : 0) + (point.z > 0 ? 2 : 0)];
+  };
+  for (let i = 0; i < p.count; i++) hubAt(i).bounds.expandByPoint(point);
+  for (const hub of hubs) hub.bounds.getCenter(hub.centre);
+  const radius = (hub) => Math.hypot(point.y - hub.centre.y, point.z - hub.centre.z);
+  for (let i = 0; i < p.count; i++) {
+    const hub = hubAt(i);
+    const r = radius(hub);
+    hub.min = Math.min(hub.min, r);
+    hub.max = Math.max(hub.max, r);
+  }
+  const uv = new THREE.BufferAttribute(new Float32Array(p.count * 2), 2);
+  for (let i = 0; i < p.count; i++) {
+    const hub = hubAt(i);
+    const r = radius(hub);
+    const scale = 0.5 * canvasRadiusOf(r, hub.min, hub.max) / (r || 1);
+    const face = point.x > hub.centre.x ? 1 : -1;
+    uv.setXY(i, 0.5 - face * scale * (point.z - hub.centre.z), 0.5 + scale * (point.y - hub.centre.y));
+  }
+  const result = source.clone();
+  result.setAttribute("uv", uv);
+  result.userData.shared = true;
+  welded.set(source, result);
+  return result;
+}
+
 /**
  * The marking surface of one face of a tyre: `rows` = [[r, outMinus, outPlus], ...] from the rim to the tread
  * (data/car-tyres.json profile), `side` -1 (the axle's minus face) or +1, `centre` the tyre's centre in the wheel

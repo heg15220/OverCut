@@ -12,6 +12,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SetupModeChoice from "./SetupModeChoice";
+import { tyreName } from "../tyreIdentity";
 import { eraFeaturesFor, pointsTableFor } from "../../overcutTrayectoria/engine/eras";
 import { driversOf, teamsByPace } from "../engine/world";
 import { AREAS, carRatingOf, fieldBestOf } from "../engine/car";
@@ -399,7 +400,7 @@ const seasonRules = (year, regulations) => {
     ers: "ERS",
     ers2026: t("ERS 2026 y modo adelantamiento", "2026 ERS and overtake mode"),
   };
-  const suppliers = (reg.tyreSuppliers || []).map((id) => id.charAt(0).toUpperCase() + id.slice(1)).join(" · ");
+  const suppliers = (reg.tyreSuppliers || []).map(tyreName).join(" · ");
   const QUALI = {
     TWO_SESSION: t("Dos sesiones", "Two sessions"),
     ONE_SESSION: t("Una sesión de una hora", "One one-hour session"),

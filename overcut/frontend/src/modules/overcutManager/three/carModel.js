@@ -37,6 +37,8 @@ import { flapEase } from "./aeroFlaps";
 import cameraData from "../data/balance/cameras.json";
 import TYRE_MARKINGS from "../data/balance/tyre-markings.json";
 import { drawPeriodTyre, periodTyre } from "./periodTyres";
+import PERIOD from "../data/balance/formula-tyres.json";
+import { tyreName, tyreSupplierId } from "../tyreIdentity";
 import { sidewallUvs } from "./tyreSidewall";
 import { createWheelPivot, wheelFrameOf } from "./steeringRig";
 import { CANVAS as WHEEL_CANVAS, drawWheelDisplay, gearText, wheelLayoutFor } from "./wheelDisplay";
@@ -263,9 +265,7 @@ export const liveryMaterials = ({ color = "#c8102e", color2, name = "", number =
 /** Compound colours, for the sidewall band. */
 export const COMPOUND_COLORS = { soft: "#e10600", medium: "#ffd400", hard: "#f3f1e9", inter: "#43b02a", wet: "#2f8fdd", dry: "#e8e4d8" };
 
-/** Who made the tyres, by season - the name moulded on the sidewall. */
-export const tyreSupplier = (year) =>
-  year < 1959 ? "PIRELLI" : year < 1967 ? "DUNLOP" : year < 1975 ? "FIRESTONE" : year < 1998 ? "GOODYEAR" : year < 2011 ? "BRIDGESTONE" : "PIRELLI";
+export const tyreSupplier = (year) => tyreName(tyreSupplierId(year)).toUpperCase();
 
 const bandMaterials = new Map();
 
@@ -291,12 +291,12 @@ export const tyreMarkingOf = (compound, year = 2024) => {
   return { letters: plain, band: null, groove: null };
 };
 
-/**
- * The texts round the sidewall in `year` (tyre-markings.json sidewall.labels: "P ZERO" and "PIRELLI" from 2011, in the
- * style of the Pirelli P Zero sidewall); without a row, the supplier's name twice (tyreSupplier).
- */
-export const sidewallLabelsOf = (year) => {
+/** Alternate the range and supplier around the procedural wheel. */
+export const sidewallLabelsOf = (year, compound) => {
   const row = (TYRE_MARKINGS.sidewall.labels || []).find((entry) => year >= entry.from && year <= entry.to);
+  if (row && year >= 2012 && (compound === "wet" || compound === "inter")) {
+    return row.texts.map((text, i) => i % 2 ? text : PERIOD.wetLabel);
+  }
   if (row) return row.texts;
   const supplier = tyreSupplier(year);
   return [supplier, supplier];
@@ -376,7 +376,7 @@ const bandMaterial = (compound, year = 2024, opaque = false, supplier) => {
   const era = tyreMarkingOf(compound, year);
   const edition = opaque && supplier ? periodTyre(supplier, year, compound, era) : null;
   const marking = edition || era;
-  const texts = edition?.labels || sidewallLabelsOf(year);
+  const texts = edition?.labels || sidewallLabelsOf(year, compound);
   const key = edition?.key || `${texts.join("/")}|${marking.letters}|${marking.band || "-"}|${opaque ? "opaque" : "clear"}`;
   if (bandMaterials.has(key)) return bandMaterials.get(key);
   let material;

@@ -1223,11 +1223,40 @@ export const FINANCE_INBOX = {
 
 // ------------------------------------------------------- history (RF-INB-02)
 
+// RF-HIS-00. Describe the real event without attributing it to a fictional
+// supplier. The original source, dates and sporting constraints stay intact.
+const tyreArchive = {
+  "1997-bridgestone-arrives": () => ({
+    title: t("Dos proveedores de neumáticos competirán en la parrilla", "Two tyre suppliers will compete on the grid"),
+  }),
+  "1998-narrow-grooved": () => ({
+    body: t("McLaren-Mercedes logra un doblete en Melbourne con neumáticos ranurados.", "McLaren-Mercedes score a one-two in Melbourne on grooved tyres."),
+  }),
+  "2005-usa-michelin": () => ({
+    title: t("Solo seis coches toman la salida en Indianápolis", "Only six cars start at Indianapolis"),
+    body: t("Tras los fallos en la curva peraltada, un proveedor no puede garantizar la seguridad de sus neumáticos. Sus siete equipos se retiran al acabar la vuelta de formación. Solo corren Ferrari, Jordan y Minardi.",
+      "After failures in the banked turn, one supplier cannot guarantee the safety of its tyres. Its seven teams withdraw after the formation lap. Only Ferrari, Jordan and Minardi race."),
+  }),
+  "2007-hamilton-debut": () => ({
+    title: t("Hamilton debuta con McLaren y la parrilla pasa a un único proveedor de neumáticos", "Hamilton debuts for McLaren as the grid moves to a single tyre supplier"),
+  }),
+  "2011-pirelli-drs-kers": () => ({
+    title: t("Nuevo proveedor de neumáticos, DRS y vuelta del KERS", "New tyre supplier, DRS and the return of KERS"),
+    body: t("Toda la parrilla cambia de proveedor. Heidfeld ocupa el asiento de Kubica, herido en un rally en febrero.", "The whole grid changes tyre supplier. Heidfeld takes the seat of Kubica, injured in a rally in February."),
+  }),
+  "2013-pirelli-test-tribunal": () => ({
+    title: t("El Tribunal Internacional amonesta a Mercedes por un test privado de neumáticos", "The International Tribunal reprimands Mercedes over a private tyre test"),
+  }),
+  "2013-silverstone-tyres": () => ({
+    body: t("El proveedor de neumáticos introduce cambios de urgencia para la siguiente carrera. Rosberg gana.", "The tyre supplier makes emergency changes for the next race. Rosberg wins."),
+  }),
+};
+
 /** The curated event behind a "history-event" item, in the player's language. */
 const historyText = (item) => {
   const event = findHistoryEvent(item.eventYear ?? item.year, item.eventId);
   const pick = (text) => (text ? text[locale] || text.es || text.en : "");
-  return { title: pick(event?.title), body: pick(event?.body), source: event?.source || null };
+  return { title: pick(event?.title), body: pick(event?.body), source: event?.source || null, ...tyreArchive[event?.id]?.() };
 };
 
 /** RF-HIS-00. A real result never describes the outcome of the user's race. */
@@ -1322,10 +1351,7 @@ export const DRIVER_ATTRIBUTE = {
   technical: () => t("Técnica", "Technical"),
 };
 
-/** Tyre makers by pack id. */
-export const TYRE_SUPPLIER = {
-  goodyear: "Goodyear", pirelli: "Pirelli", michelin: "Michelin", bridgestone: "Bridgestone", avon: "Avon", firestone: "Firestone", dunlop: "Dunlop",
-};
+export { TYRE_SUPPLIER } from "../tyreIdentity";
 
 /**
  * HUD-PIT HP-2 (docs/manager/HUD-PIT.md §3; RNF-08, enmienda §9.9 aceptada): every word of the driver card, as

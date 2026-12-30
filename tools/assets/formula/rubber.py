@@ -31,7 +31,7 @@ def tyre_art(b,d):
     b.clear(WALL)
     era=next(t for t in MARKINGS['eras'] if t['from']<=d.year<=t['to'])
     mount='hard' if d.active else 'soft' if d.year<2019 else 'medium'
-    ink=row.get('ink') or row.get('inks',{}).get(mount) or era['colors'][mount]
+    ink=row.get('ink') or era['colors'][mount]
     radius=TYRES['radius']
     def band(start,end,r,h,col):
         decalt(b,[(start,r-h/2),(start,r+h/2),(end,r+h/2),(end,r-h/2)],col)
@@ -58,9 +58,6 @@ def tyre_art(b,d):
             pts=path[1:] if void else path
             decalt(b,[(lo+x*span/1000,radius+height*(.5-y/100)) for x,y in zip(pts[::2],pts[1::2])],WALL if void else ink)
         mid=center+180-row['span'][1-i]/2
-        if kind=='ring':
-            q=TYRES['ring']
-            band(hi+q['gapDeg'],mid-q['gapDeg'],q['radius'],q['width'],ink)
         if kind=='flag':
             q=TYRES['chequers']
             left=hi+q['gapDeg']
@@ -68,5 +65,7 @@ def tyre_art(b,d):
             for j in range(q['cells']):
                 amp=q['height']*(1-.83*j/q['cells'])
                 band(left+j*gap,left+(j+.969)*gap,radius+amp*(.25 if j%2 else -.25),amp*.5,ink)
-    if era['style']=='stripe' and mount in era['marked']:
-        band(0,360,.912,.029,era['stripeColor'])
+    stripe=era['style']=='stripe' and mount in era['marked']
+    if stripe or era['style']=='letters':
+        q=MARKINGS['sidewall']['band']
+        band(0,360,q['radius'],q['width'],era['stripeColor'] if stripe else ink)
