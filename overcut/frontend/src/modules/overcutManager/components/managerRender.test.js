@@ -11,6 +11,10 @@ import React from "react";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import OvercutManager from "./OvercutManager";
+import { loadLocal, saveLocal } from "../engine/save";
+import { createCareer, closeWeekend, openOffseason, seasonWorld, simulateWeekend } from "../engine/career";
+import { packContext } from "../engine/sim/simTestKit";
+import { prepareCareerCalendar } from "../engine/customSeason";
 import CareerModeHome from "../../careerMode/components/CareerModeHome";
 
 jest.mock("../../../helpers/sourceTictactoeImages", () => {
@@ -108,6 +112,57 @@ describe("OvercutManager", () => {
     expect(await screen.findByRole("button", { name: /let's get to work/i })).toBeInTheDocument();
     expect(screen.getByTestId("manager-root")).toHaveTextContent("OverCut Cup");
   });
+
+  it("RF-CAR-02/06 edits the calendar independently of the team and signs a multi-year career", async () => {
+    await startWizard();
+    expect(screen.getByRole("button", {name:/real calendar/i})).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", {name:/create my own team/i}));
+    fireEvent.click(screen.getByRole("button", {name:/customize calendar/i}));
+    fireEvent.click(await screen.findByText("Clear"));
+    expect(screen.getByRole("button", {name:/confirm.*0 GP/i})).toBeDisabled();
+    fireEvent.change(screen.getByRole("searchbox"), {target:{value:"atlas-1"}});
+    fireEvent.click(screen.getByText("Circuit Paul Ricard"));
+    fireEvent.click(screen.getByRole("button", {name:/confirm.*1 GP/i}));
+    fireEvent.click(await screen.findByRole("button", {name:/edit calendar.*1 GP/i}));
+    fireEvent.click(screen.getByText("Clear"));
+    fireEvent.click(screen.getByText("Cancel"));
+    fireEvent.click(screen.getByRole("button", {name:/run a real team/i}));
+    fireEvent.click(screen.getByRole("button", {name:/next/i}));
+    fireEvent.click(screen.getByRole("button", {name:/^ferrari/i}));
+    fireEvent.click(screen.getByRole("button", {name:/next/i}));
+    fireEvent.change(screen.getByPlaceholderText(/your name/i), {target:{value:"Mattia"}});
+    expect(screen.getByRole("article", {name:"Team principal contract"})).toHaveTextContent("Custom · 1 GP");
+    fireEvent.click(screen.getByRole("button", {name:/sign the contract/i}));
+    await screen.findByRole("button", {name:/let's get to work/i});
+    await waitFor(()=>expect(loadLocal()).not.toBeNull());
+    const saved = loadLocal();
+    expect(saved.customSeason).toBeUndefined();
+    expect(saved.world.races.map(r=>r.layoutId)).toEqual(["atlas-1"]);
+  }, 20000);
+
+  it("RF-CAR-03 asks again after winter and only advances on confirmation", async () => {
+    const context = await packContext();
+    const year = 2016;
+    const seed = "winter-calendar";
+    const calendar = await prepareCareerCalendar(seasonWorld(context,year,seed),[{id:"monza-7",laps:2}]);
+    const career = createCareer(context, {year,seed,teamId:"ferrari",calendar});
+    simulateWeekend(career);
+    closeWeekend(career);
+    openOffseason(career);
+    expect(saveLocal(career)).toBe(true);
+    renderGame();
+    fireEvent.click(await screen.findByRole("button",{name:/continue career/i}));
+    const advance = async () => fireEvent.click((await screen.findAllByRole("button",{name:/start 2017/i}))[0]);
+    await advance();
+    fireEvent.click(await screen.findByText("Customize calendar"));
+    fireEvent.click(screen.getByText("Clear"));
+    fireEvent.click(screen.getByRole("button",{name:"Close"}));
+    expect(loadLocal().year).toBe(2016);
+    await advance();
+    fireEvent.click(await screen.findByRole("button",{name:/real calendar.*20 GP/i}));
+    await waitFor(()=>expect(loadLocal().year).toBe(2017));
+    expect(loadLocal().world.races).toHaveLength(20);
+  }, 20000);
 
   it("starts a career with a real team and plays a weekend", async () => {
     await startWizard();

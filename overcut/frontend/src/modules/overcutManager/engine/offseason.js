@@ -31,6 +31,7 @@ import { startingStaff } from "./market";
 import { constructorStandings, emptySeason, driverStandings } from "./standings";
 import { developmentNewSeason, pendingNextGains, regulationCutCar } from "./development";
 import { realWorldFor } from "./seasonMarket";
+import { applyCareerCalendar, checkCareerCalendar } from "./careerCalendar";
 import { financeNewSeason } from "./finance";
 import { deliverHistoryEvents } from "./history";
 import { addInventedJuniors, fillEmptySeats, prestigeFor, refreshRating, teamsByPace } from "./world";
@@ -94,7 +95,8 @@ const pullTowards = (driver, rating, pull) => {
  * Build next season and move the career into its preseason. `teamId` switches
  * the principal to another team (a job offer accepted).
  */
-export const startNextSeason = (context, career, { teamId = career.teamId, interactive = false } = {}) => {
+export const startNextSeason = (context, career, { teamId = career.teamId, interactive = false, calendar = null } = {}) => {
+  checkCareerCalendar(career.year + 1, calendar);
   // RF-CAR-03: whatever is left of the winter happens before the year turns.
   finishWinter(career);
   archiveRaceReports(career);
@@ -204,7 +206,7 @@ export const startNextSeason = (context, career, { teamId = career.teamId, inter
   }
 
   // RF-HIS-00: nobody the market can no longer offer starts the new season, whoever had him.
-  const opening = openingOf(year, real?.races);
+  const opening = openingOf(year, calendar || real?.races);
   Object.values(drivers).forEach((driver) => {
     if (!availableOn(driver, opening)) Object.assign(driver, { status: "retired", teamId: null, contract: null });
   });
@@ -331,9 +333,12 @@ export const startNextSeason = (context, career, { teamId = career.teamId, inter
   });
 
   // ------------------------------------------------------- calendar
-  world.races = real
-    ? real.races
-    : previous.races.map((race) => ({ ...race, date: `${year}${race.date.slice(4)}` }));
+  if (calendar) applyCareerCalendar(world, calendar);
+  else if (real) world.races = real.races;
+  else {
+    world.races = previous.races.map((race) => ({ ...race, date: `${year}${race.date.slice(4)}` }));
+    if (previous.customCalendar) applyCareerCalendar(world, world.races);
+  }
   world.order = Object.keys(teams);
   if (!real) addInventedJuniors(world, year, career.seed, 3);
   else {
@@ -444,7 +449,7 @@ export const finishSeasonWithout = (career, { simulateWeekend, closeWeekend }) =
   const ended = career.ended;
   career.ended = null;
   let guard = 0;
-  while (career.round < career.world.races.length && guard < 40) {
+  while (career.round < career.world.races.length && guard < career.world.races.length) {
     simulateWeekend(career);
     closeWeekend(career);
     guard += 1;
@@ -453,7 +458,8 @@ export const finishSeasonWithout = (career, { simulateWeekend, closeWeekend }) =
   return career;
 };
 
-export const acceptJob = (context, career, teamId, helpers) => {
+export const acceptJob = (context, career, teamId, helpers, calendar = null) => {
+  checkCareerCalendar(career.year + 1, calendar);
   if (career.round < career.world.races.length) finishSeasonWithout(career, helpers);
-  return startNextSeason(context, career, { teamId });
+  return startNextSeason(context, career, { teamId, calendar });
 };

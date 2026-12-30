@@ -17,6 +17,14 @@
   overflow-wrap:anywhere;
 }
 .mn-custom header .mc-stat, .mn-custom footer > :last-child { margin-left:auto; }
+.mn-sheet--wide:has(.mc-career) { width:min(1220px,100%); }
+.mn-sheet--wide .mn-sheet__body:has(.mc-career) { padding-bottom:0; }
+.mc-career > p { margin-bottom:12px; }
+.mn-custom.mc-career .mc-list { overscroll-behavior:auto; }
+.mc-career fieldset { border:0; margin:0; padding:0; min-width:0; }
+.mc-career .mc-options { display:grid; gap:12px; margin-top:16px; }
+.mn-custom.mc-career footer { position:sticky; bottom:0; background:var(--mn-surface-1); border-top:var(--edge); z-index:1; }
+.mc-career footer [role=alert] { flex:1 1 200px; color:var(--gold); }
 .mn-custom nav {
   display:grid;
   grid-template-columns:repeat(4,1fr);

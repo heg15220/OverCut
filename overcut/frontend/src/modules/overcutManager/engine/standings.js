@@ -56,9 +56,10 @@ export const scoreRace = ({ rows, fastestLapDriverId, poleDriverId, finalRound =
       driverPoints[pole.driverId] = (driverPoints[pole.driverId] || 0) + era.polePoints;
       teamPoints[pole.teamId] = (teamPoints[pole.teamId] || 0) + era.polePoints;
     }
-    if (finalRound && era.doubleLastRace) {
-      for (const table of [driverPoints, teamPoints]) Object.keys(table).forEach(id => { table[id] *= 2; });
-    }
+  }
+  // RF-CAR-02. In 2014 the multiplier follows the finale, even at a different venue.
+  if (finalRound && era.doubleLastRace) {
+    for (const table of [driverPoints, teamPoints]) Object.keys(table).forEach(id => { table[id] *= 2; });
   }
   return { driverPoints, teamPoints };
 };

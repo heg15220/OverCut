@@ -29,7 +29,9 @@ export const tracks = [
 export const byTrack = Object.fromEntries(tracks.map(track => [track.id, track]));
 export const maxRounds = tracks.filter(track => !track.disabled).length;
 export const closestYear = (id, year) => byDriver[id].years.reduce((a,b) => Math.abs(b-year) < Math.abs(a-year) ? b : a);
-export const baseCalendar = world => world.races.map(r => ({ id:r.layoutId, laps:r.laps, sprint:r.sprint }));
+// Older offline saves can contain rounds without a catalog layout.
+export const baseCalendar = world => world.races.filter(r => byTrack[r.layoutId]?.id)
+  .map(r => ({ id:r.layoutId, laps:r.laps, sprint:!!r.sprint }));
 export function baseGrid(world) {
   // One-car entrants can be filled from the generated junior pool by
   // fillEmptySeats. Use a real, unassigned contemporary instead in this editor.
@@ -73,7 +75,7 @@ export { atlasRace };
 // RF-3D-03, RNF-06, §7.2. Only unstarted weekends may adopt a newer
 // surveyed centreline. A missing offline chunk leaves its saved path usable.
 export async function refreshAtlasRounds(career, fetchSite = loadSite) {
-  if (!career?.customSeason || !career.world?.races) return;
+  if (!(career?.customSeason || career?.world?.customCalendar) || !career.world?.races) return;
   const next = career.round + (career.weekend?.round === career.round ? 1 : 0);
   const pending = career.world.races.slice(next).filter(race => {
     if (!race.atlasId) return false;
@@ -109,7 +111,7 @@ async function makeRound({id, laps, sprint}, index, world, count, fetchSite) {
     lengthKm:track.km, circuitType:track.atlasId ? (track.type === "street" ? "STREET" : "RACE") : track.type };
   const [basis] = packCalendar({ pack:{year:track.year || year, entries:[], calendar:[event]}, reference:{racesByYear:{}} });
   const race = { ...(historical || basis), name:track.name, circuit:track.ref || null, layoutYear:track.year,
-    laps, sprint:!!sprint, round:index+1, qualifyingFormat:world.regulations.qualifyingFormats.find(f=>f !== "SPRINT_RACE"),
+    laps, sprint:!!sprint, round:index+1, qualifyingFormat:world.regulations?.qualifyingFormats.find(f=>f !== "SPRINT_RACE"),
     date:new Date(Date.UTC(year, 1, 1 + Math.round(320 * index / Math.max(1,count-1)))).toISOString().slice(0,10) };
   race.personalized = true;
   delete race.entries;
@@ -118,6 +120,7 @@ async function makeRound({id, laps, sprint}, index, world, count, fetchSite) {
     race.profile = { overtaking, power, aero, attrition, rain, prestige };
   }
   if (sprint) race.sprintLaps = Math.max(1, Math.ceil(laps * balance.sprintKm / balance.distanceKm));
+  else delete race.sprintLaps;
   const modelSite = track.atlasId || siteByLayout[id];
   if (modelSite) Object.assign(race,atlasRace(await fetchSite(modelSite)));
   else if (track.path) race.customPath = track.path;
@@ -130,6 +133,30 @@ export const validPoints = scheme => Array.isArray(scheme.race) && scheme.race.l
   Array.isArray(scheme.sprint) && scheme.race.some(p => p > 0) &&
   [...scheme.race,...scheme.sprint,scheme.fastestLap,scheme.pole].every(n=>Number.isInteger(n) && n>=0 && n<=999);
 
+// RF-CAR-02/03/06. Keep the editor and its catalog lazy even in a multi-year career.
+export const validCalendar = (world, calendar, points = world.regulations?.pointsScheme) =>
+  Array.isArray(calendar) && calendar.length > 0 && calendar.length <= maxRounds &&
+  calendar.every(r => byTrack[r?.id]?.id && !byTrack[r.id].disabled &&
+    Number.isInteger(r.laps) && r.laps >= 1 && r.laps <= maxLaps &&
+    (!r.sprint || (world.year >= 2021 && (!points || points.sprint.length > 0))));
+
+async function buildRounds(world, calendar, fetchSite) {
+  const races = [];
+  // Bound simultaneous lazy imports on long calendars.
+  for (let i=0;i<calendar.length;i+=6) {
+    const batch = calendar.slice(i,i+6).map((round,k)=>makeRound(round,i+k,world,calendar.length,fetchSite));
+    races.push(...await Promise.all(batch));
+  }
+  return races;
+}
+
+// Each stop on the career timeline needs its own day (1 February + 320 days).
+export const careerRoundLimit = Math.min(maxRounds, 321);
+export async function prepareCareerCalendar(world, calendar, fetchSite = loadSite) {
+  if (!validCalendar(world, calendar) || calendar.length > careerRoundLimit) throw Error("invalid-calendar");
+  return buildRounds(world, calendar, fetchSite);
+}
+
 export async function prepareCustomSeason(context, {world, seed, grid, calendar, points, teamId, name}, fetchSite = loadSite) {
   const {year} = world;
   const seats = grid.flatMap(entry=>entry.seats);
@@ -138,19 +165,13 @@ export async function prepareCustomSeason(context, {world, seed, grid, calendar,
       grid.some(entry=>!world.teams[entry.id] || world.teams[entry.id].partial || entry.seats.length!==2) ||
       new Set(seats.map(d=>d.id)).size!==seats.length ||
       seats.some(d=>!byDriver[d.id]?.years.includes(d.year))) throw Error("invalid-grid");
-  if (!calendar.length || calendar.length>maxRounds || calendar.some(r=>!byTrack[r.id]?.id || byTrack[r.id].disabled ||
-      !Number.isInteger(r.laps) || r.laps<1 || r.laps>maxLaps || (r.sprint && (year<2021 || !points.sprint.length)))) throw Error("invalid-calendar");
+  if (!validCalendar(world, calendar, points)) throw Error("invalid-calendar");
   if (!validPoints(points)) throw Error("invalid-points");
   const years = [...new Set(seats.filter(d=>byDriver[d.id].packs?.includes(d.year)).map(d=>d.year))];
   if ((await ensureSeasonPacks(context,years)).some(pack=>!pack)) throw Error("missing-pack");
   const worlds = { [year]:world };
   for (const y of years) if (!worlds[y]) worlds[y] = worldForSeason({...context,year:y,seed});
-  const races = [];
-  // Bound simultaneous lazy imports on long calendars.
-  for (let i=0;i<calendar.length;i+=6) {
-    const batch = calendar.slice(i,i+6).map((round,k)=>makeRound(round,i+k,world,calendar.length,fetchSite));
-    races.push(...await Promise.all(batch));
-  }
+  const races = await buildRounds(world, calendar, fetchSite);
   return {
     name:name.trim().slice(0,48), races,
     grid:grid.map(entry=>({id:entry.id, drivers:entry.seats.map(d=>driverSnapshot(d, worlds, seed))})),

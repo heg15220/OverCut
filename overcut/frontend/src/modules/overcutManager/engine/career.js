@@ -31,6 +31,7 @@ import { boardAfterRace, checkJobSecurity, generateJobOffers, seasonReview, setO
 import { constructorStandings, driverStandings, emptySeason, recordRace, scoreRace } from "./standings";
 import { driversOf, fillEmptySeats, prepareReference, signForTeam, teamsByPace } from "./world";
 import { eraWithRegulations, roundLineup, worldForSeason } from "./packs/packWorld";
+import { applyCareerCalendar, checkCareerCalendar } from "./careerCalendar";
 import { classificationOf, createRace, evaluatePlan, MODE_KEYS, plannedStopsFor, raceLaps, runQualifying, runToFinish, strategyContextOf, suggestPlan, weatherTimeline } from "./race";
 import { createStepRace, runStepToFinish } from "./sim";
 import { createSession, sessionFormat, sprintLaps } from "./sessionSim";
@@ -120,11 +121,13 @@ export { buildCustomTeam };
  * a rival, and no board, books, events or mail are processed. `interactive` opens the preseason
  * diary (RF-CAR-03); without it its two steps run at once.
  */
-export const createCareer = (context, { year, teamId = null, custom = null, personalized = null, managerName = "", seed = null, mode = DEFAULT_MODE, setupMode = "open", spectator = false, interactive = false }) => {
+export const createCareer = (context, { year, teamId = null, custom = null, personalized = null, calendar = null, managerName = "", seed = null, mode = DEFAULT_MODE, setupMode = "open", spectator = false, interactive = false }) => {
   const careerSeed = seed || `M${year}-${teamId || "custom"}-${Date.now().toString(36)}`;
   const world = seasonWorld(context, year, careerSeed);
+  checkCareerCalendar(year, calendar);
+  applyCareerCalendar(world, calendar);
   if (personalized) {
-    if (custom) throw Error("invalid-grid");
+    if (custom || calendar) throw Error("invalid-grid");
     world.events = [];
     world.anchors = null;
     world.races = personalized.races;
@@ -250,7 +253,7 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
 export const eraOf = (career) => {
   const regulations = career.world.regulations;
   // There is no opportunity to make a mandatory stop in a one-lap event.
-  if (career.customSeason && career.world.races[career.round]?.laps === 1) {
+  if ((career.customSeason || career.world.customCalendar) && regulations && career.world.races[career.round]?.laps === 1) {
     return eraWithRegulations(career.year, { ...regulations, mandatoryDryCompounds:0, refuelling:false });
   }
   return eraWithRegulations(career.year, regulations);
@@ -1270,7 +1273,7 @@ export const simulateWeekend = (career) => {
   if (!startWeekend(career)) return null;
   if (!career.weekend.practice) runPractice(career, {});
   if (!career.weekend.qualifying) runQualifyingSession(career, {});
-  if (career.customSeason && isSprintWeekend(career) && !career.weekend.sprint) completeSprint(career, createSprintRace(career));
+  if ((career.customSeason || career.world.customCalendar) && isSprintWeekend(career) && !career.weekend.sprint) completeSprint(career, createSprintRace(career));
   const state = createWeekendRace(career);
   runToFinish(state);
   return completeRace(career, state);

@@ -1318,8 +1318,8 @@ export const GAME_MODE = {
   },
   fixed: () =>
     t(
-      "En los dos modos la parrilla de cada Gran Premio, el calendario, el reglamento y los puntos son los reales.",
-      "In both modes each Grand Prix's entry list, the calendar, the regulations and the points are the real ones.",
+      "En ambos modos se mantienen el reglamento y los puntos de la temporada. Puedes elegir el calendario cada año.",
+      "Both modes keep the season’s rules and points. You can choose the calendar each year.",
     ),
 };
 

@@ -82,7 +82,7 @@ function Results({items, children, query}) {
   </div>;
 }
 
-export function Schedule({world,calendar,setCalendar}) {
+export function Schedule({world,calendar,setCalendar,roundLimit=maxRounds}) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
   const [target, setTarget] = useState(calendar.length);
@@ -111,8 +111,8 @@ export function Schedule({world,calendar,setCalendar}) {
     <section>
       <h2>{t("Calendario","Calendar")} · {calendar.length}</h2>
       <div className="mc-tools">
-        <label>{t("Grandes Premios","Grands Prix")}<input type="number" min="1" max={maxRounds} value={target} onChange={e=>setTarget(numeric(e))}/></label>
-        <button className="mn-btn" disabled={!Number.isInteger(target) || target<1 || target>maxRounds || target===calendar.length} onClick={resize}>
+        <label>{t("Grandes Premios","Grands Prix")}<input type="number" min="1" max={roundLimit} value={target} onChange={e=>setTarget(numeric(e))}/></label>
+        <button className="mn-btn" disabled={!Number.isInteger(target) || target<1 || target>roundLimit || target===calendar.length} onClick={resize}>
           {target<calendar.length ? t("Recortar","Trim") : t("Completar","Fill")}</button>
         <button className="mn-btn" onClick={()=>update(baseCalendar(world))}>{world.year}</button>
         <button className="mn-btn" onClick={()=>update([])}>{t("Vaciar","Clear")}</button>
@@ -149,7 +149,7 @@ export function Schedule({world,calendar,setCalendar}) {
         </select>
       </Search>
       <Results items={shown} query={query+filter}>{track=>
-        <button className="mc-line" key={track.id} disabled={!!track.disabled || (replace===null && calendar.length>=maxRounds)}
+        <button className="mc-line" key={track.id} disabled={!!track.disabled || (replace===null && calendar.length>=roundLimit)}
           onClick={()=>{const rows=[...calendar]; rows[replace ?? rows.length]=makeRound(track);update(rows);}}>
           <Flag code={track.country}/><TrackLabel track={track}/>
           {replace===null ? <IconPlus size={16}/> : <IconShuffle size={16}/>}

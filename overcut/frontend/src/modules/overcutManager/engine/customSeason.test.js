@@ -1,7 +1,10 @@
 /** RF-CAR-01/02/03/05, RF-SIM-01/02, RF-STF-02, RF-3D-03, RNF-05/06/07, SRS §7.2 */
 import { packContext } from "./sim/simTestKit";
 import { createCareer, closeWeekend, completeRace, createLiveWeekendRace, seasonWorld, entrantsFor, eraOf, simulateWeekend, openOffseason } from "./career";
-import { assignSeat, atlasRace, baseCalendar, baseGrid, basePoints, byDriver, byTrack, prepareCustomSeason, refreshAtlasRounds, tracks } from "./customSeason";
+import { assignSeat, atlasRace, baseCalendar, baseGrid, basePoints, byDriver, byTrack, prepareCareerCalendar, prepareCustomSeason, refreshAtlasRounds, tracks } from "./customSeason";
+import { startNextSeason } from "./offseason";
+import { counted } from "./packs/points";
+import { enginesFor } from "./identity";
 import { scoreRace } from "./standings";
 import { circuitFor } from "./venue";
 import { trackDataFor } from "./trackData";
@@ -30,6 +33,90 @@ test("RF-CAR-02 all playable grids, years and layouts are represented, including
     expect(pack.drivers.every(d=>byDriver[d.id].packs.includes(pack.year))).toBe(true);
   }
   expect(tracks.filter(track=>!track.disabled && track.atlasId)).toHaveLength(277);
+});
+
+test.each([false, true])("RF-CAR-02/03/05/06 annual calendar survives save and winter, own team %s", async own => {
+  const {world,teamId} = draft(2013);
+  const custom = own ? {name:"Nord Racing", short:"NOR", color:"#f2b705", color2:"#10294f", country:"es",
+    hq:"barcelona", engineId:enginesFor(2013)[0].id, backer:"corporate",
+    driverIds:Object.values(world.drivers).filter(d=>d.status==="free").slice(0,2).map(d=>d.id)} : null;
+  const calendar = await prepareCareerCalendar(world,[{id:"atlas-1",laps:2},{id:"monza-7",laps:3}]);
+  const career = createCareer(context,{year:2013, seed, teamId:own ? null : teamId, custom, calendar});
+  expect(career.customSeason).toBeUndefined();
+  expect(career.world.regulations.pointsScheme).toEqual(world.regulations.pointsScheme);
+  expect(career.world.anchors).toBeNull();
+  expect(entrantsFor(career).length).toBeGreaterThan(10);
+  if (own) expect(career.owner).toBe(true);
+  expect(saveLocal(career)).toBe(true);
+  const saved = loadLocal();
+  expect(saved.world.customCalendar).toBe(true);
+  expect(saved.world.races.map(r=>r.layoutId)).toEqual(["atlas-1","monza-7"]);
+  const finishYear = () => {
+    for (let i=0; i<saved.world.races.length; i++) {
+      simulateWeekend(saved);
+      closeWeekend(saved);
+    }
+    openOffseason(saved);
+    expect(saved.phase).toBe("offseason");
+  };
+  finishYear();
+  expect(()=>startNextSeason(context,saved,{calendar})).toThrow("invalid-calendar");
+  expect(saved.year).toBe(2013);
+  const next = await prepareCareerCalendar(draft(2014).world,[{id:"valencia-1",laps:2}]);
+  startNextSeason(context,saved,{calendar:next});
+  expect(saved.world.races).toHaveLength(1);
+  expect(saved.world.races[0]).toMatchObject({layoutId:"valencia-1",date:"2014-02-01"});
+  expect(saved.teamId).toBe(career.teamId);
+  const rows = [{driverId:"winner",teamId:"team",position:1,status:"finished"}];
+  const finale = scoreRace({year:saved.year,era:eraOf(saved),round:1,rows,finalRound:true});
+  expect(finale.driverPoints.winner).toBe(50);
+  expect(finale.teamPoints.team).toBe(50);
+  finishYear();
+  startNextSeason(context,saved);
+  expect(saved.world.customCalendar).toBeUndefined();
+  expect(saved.world.anchors).toBeTruthy();
+  expect(baseCalendar(saved.world)).toEqual(draft(2015).calendar);
+  expect(draft(2013).calendar.length).toBeGreaterThan(2);
+});
+
+test("RF-CAR-02 edited rounds respect the season's sprint rules", async () => {
+  const round = {id:"monza-7",laps:3,sprint:true};
+  const {world,teamId} = draft(2024);
+  await expect(prepareCareerCalendar(world,[])).rejects.toThrow("invalid-calendar");
+  await expect(prepareCareerCalendar(draft(2019).world,[round])).rejects.toThrow("invalid-calendar");
+  const calendar = await prepareCareerCalendar(world,[round]);
+  const career = createCareer(context,{year:2024,seed,teamId,calendar});
+  expect(career.world.regulations.sprintWeekends).toBe(1);
+  simulateWeekend(career);
+  expect(career.weekend.sprint).toBeTruthy();
+});
+
+test("RF-CAR-02 extra rounds still score under split discard rules without editing the pack", async () => {
+  const {world,teamId} = draft(1976);
+  const calendar = await prepareCareerCalendar(world, Array.from({length:20},()=>({id:"monza-7",laps:2})));
+  const career = createCareer(context,{year:1976,seed,teamId,calendar});
+  const points = career.world.regulations.pointsScheme;
+  expect(counted({1:9,20:6},points,20)).toBe(15);
+  expect(points.bestResultsSplit[1]).toEqual({fromRound:11,toRound:20,best:7});
+  expect(world.regulations.pointsScheme.bestResultsSplit[1].toRound).toBe(16);
+});
+
+test("RF-CAR-03 a generated season can repeat an edited year or pick another track", async () => {
+  const {world,teamId} = draft(2026);
+  const calendar = await prepareCareerCalendar(world,[{id:"monza-7",laps:2}]);
+  const career = createCareer(context,{year:2026,seed,teamId,calendar});
+  simulateWeekend(career);
+  closeWeekend(career);
+  openOffseason(career);
+  startNextSeason(context,career);
+  expect(career.world.customCalendar).toBe(true);
+  expect(career.world.races[0].date).toBe("2027-02-01");
+  simulateWeekend(career);
+  closeWeekend(career);
+  openOffseason(career);
+  const next = await prepareCareerCalendar({year:2028,races:career.world.races},[{id:"valencia-1",laps:2}]);
+  startNextSeason(context,career,{calendar:next});
+  expect(career.world.races[0]).toMatchObject({layoutId:"valencia-1",date:"2028-02-01"});
 });
 
 test("RF-3D-03 Valencia uses the same port and pit lane in both catalog entries", async () => {

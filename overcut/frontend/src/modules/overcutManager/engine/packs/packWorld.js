@@ -519,7 +519,7 @@ export const roundLineup = ({ world, team, race, isUser, userTeamId = null }) =>
  * survey, in the rounds that have not started. Dates, laps, official distance
  * and reference laps stay. Custom calendars use refreshAtlasRounds. */
 export const adoptAtlasRounds = (career, routes = atlasRoutes) => {
-  if (career?.customSeason || !career?.world?.races) return;
+  if (career?.customSeason || career?.world?.customCalendar || !career?.world?.races) return;
   const next = career.round + (career.weekend?.round === career.round ? 1 : 0);
   for (const race of career.world.races.slice(next)) {
     const route = routes[race.layoutId];

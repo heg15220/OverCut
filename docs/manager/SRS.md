@@ -407,7 +407,8 @@ Cada temporada se carga desde un pack de datos versionado. El pack fija lo que n
 
 | Nivel | Qué incluye | Comportamiento |
 | --- | --- | --- |
-| **Fijo** | Equipos y pilotos inscritos en cada GP, motores, calendario con fechas, carreras canceladas (p. ej. Imola 2023), reglamento técnico y deportivo, puntos, proveedor de neumáticos | El jugador no puede alterarlo en ningún modo |
+| **Fijo** | Equipos y pilotos inscritos en cada GP real, motores, reglamento técnico y deportivo, puntos, proveedor de neumáticos | En una carrera con calendario real se respetan también las fechas y las cancelaciones |
+| **Calendario anual** | RF-CAR-01/02/03/05/06. Con equipo real o propio, en histórico estricto y libre, se puede elegir el calendario real (por defecto) o editar sedes, orden, vueltas y sprints permitidos | Se elige al crear la partida y antes de cada nueva temporada, incluso al cambiar de equipo. Sin calendario oficial se puede repetir el anterior o editarlo. Las rondas editadas usan fechas redistribuidas y pilotos titulares, sin sucesos ni resultados históricos ligados al número de ronda. Se conservan el mercado, el invierno y la continuidad de la partida. |
 | **Guiado** | Rendimiento relativo de los coches por carrera, evolución de los rivales durante el año, fichajes y retiradas de pilotos rivales | En modo estricto la simulación tiende a la realidad; en Libre solo marca el punto de partida |
 | **Libre** | Resultados del equipo del jugador y sus consecuencias, contratos del jugador, dilemas | Lo decide el jugador; cada desviación de la historia se guarda en un registro |
 

@@ -16,9 +16,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { config } from "../../../config/constants";
 import { prepareBootstrap } from "../../overcutTrayectoria/engine/world";
-import { closeWeekend, createCareer, createContext, nextAction, openOffseason, simulateWeekend, startWeekend } from "../engine/career";
+import { closeWeekend, createCareer, createContext, nextAction, openOffseason, seasonWorld, simulateWeekend, startWeekend } from "../engine/career";
 import { acceptJob, openSeasonMarket, startNextSeason } from "../engine/offseason";
-import { ensureSeasonPack, ensureSeasonPacks, loadSeasonPack, seasonPackYears } from "../engine/packs/seasonPacks";
+import { ensureSeasonPack, ensureSeasonPacks, hasSeasonPack, loadSeasonPack, seasonPackYears } from "../engine/packs/seasonPacks";
 import { isPendingDecision, unreadCount } from "../engine/inbox";
 import { advanceInterval, needsAdvance } from "../engine/interval";
 import CalendarPassage from "./CalendarPassage";
@@ -55,6 +55,7 @@ const loadBootstrap = async () => {
  */
 const loadHub = () => import(/* webpackChunkName: "manager-hub" */ "./Hub");
 const Hub = React.lazy(loadHub);
+const CareerCalendar = React.lazy(() => import("./custom/CareerCalendar"));
 
 /** Run `fn` when the browser has nothing better to do (or after `timeout` ms at the latest). */
 const whenIdle = (fn, timeout = 3000) => {
@@ -165,6 +166,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
   }, [location.key, how, screen]);
   const [sheet, setSheet] = useState(null);
   const [moments, setMoments] = useState([]);
+  const [pendingSeason, setPendingSeason] = useState(null);
   const [passage, setPassage] = useState(null);
   const [weekendOpen, setWeekendOpen] = useState(false);
   const [saveState, setSaveState] = useState("idle");
@@ -316,7 +318,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
   /** A saved or imported career: its season's pack and the next one before the hub opens. */
   const enterLoaded = useCallback(
     (career) => {
-      const refresh = career.customSeason
+      const refresh = career.customSeason || career.world.customCalendar
         ? import("../engine/customSeason").then(({ refreshAtlasRounds }) => refreshAtlasRounds(career)).catch(() => undefined)
         : import("../engine/packs/packWorld").then(({ adoptAtlasRounds }) => adoptAtlasRounds(career));
       Promise.all([careerPacks(contextRef.current, career), refresh]).then(() => enterCareer(career, false));
@@ -334,6 +336,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
   }, [enterLoaded]);
 
   const leave = useCallback(() => {
+    setPendingSeason(null);
     if (careerRef.current) saveLocal(careerRef.current);
     careerRef.current = null;
     setScreen("setup");
@@ -384,6 +387,35 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     pushMoments(passage.notices);
   }, [passage, pushMoments]);
 
+  // RF-CAR-03. Both the winter break and a new job go through the same gate.
+  // Do not close the winter, sign the job or overwrite the save on cancel.
+  const requestSeason = useCallback(async (teamId) => {
+    const career = careerRef.current;
+    if (!career) return;
+    const year = career.year + 1;
+    const context = contextRef.current;
+    const pack = await ensureSeasonPack(context, year);
+    if (careerRef.current !== career || career.year + 1 !== year) return;
+    if (!pack && hasSeasonPack(year)) {
+      setNote(t("No se pudo cargar la temporada. Vuelve a intentarlo.", "Season could not be loaded. Please try again."));
+      return;
+    }
+    const confirm = calendar => {
+      setPendingSeason(null);
+      if (careerRef.current !== career || career.year + 1 !== year) return;
+      act(c => c.ended
+        ? acceptJob(context, c, teamId, {simulateWeekend, closeWeekend}, calendar)
+        : startNextSeason(context, c, {teamId, interactive:true, calendar}));
+      setMoments([{ type:"new-season" }]);
+      go("today");
+      ensureSeasonPack(context, year + 1);
+    };
+    if (career.spectator || career.customSeason) return confirm(null);
+    const world = pack ? seasonWorld(context, year, career.seed)
+      : {year, generated:true, races:career.world.races};
+    setPendingSeason({world, confirm});
+  }, [act, go]);
+
   /** The Continue button: whatever comes next in the season. */
   const advance = useCallback((step) => {
     const career = careerRef.current;
@@ -405,18 +437,11 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     } else if (action.kind === "review") {
       pushMoments([{ type: "review" }]);
     } else if (action.kind === "new-season") {
-      // startNextSeason is sync and reads context.packs[year + 1]: load that pack first (it is usually
-      // preloaded already). Without it, the next season falls back to the bootstrap world.
-      ensureSeasonPack(contextRef.current, career.year + 1).then(() => {
-        act((c) => startNextSeason(contextRef.current, c, { interactive: true }));
-        pushMoments([{ type: "new-season" }]);
-        go("today");
-        if (careerRef.current) ensureSeasonPack(contextRef.current, careerRef.current.year + 1);
-      });
+      requestSeason();
     } else if (action.kind === "ended") {
       pushMoments([{ type: "ended" }]);
     }
-  }, [act, go, pushMoments, section.id, passage]);
+  }, [act, go, pushMoments, requestSeason, section.id, passage]);
 
   const toOffseason = useCallback(() => {
     const result = act((c) => openOffseason(c, { interactive: true }));
@@ -425,19 +450,7 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
     return result;
   }, [act]);
 
-  const takeJob = useCallback(
-    (teamId) => {
-      const career = careerRef.current;
-      if (!career) return;
-      ensureSeasonPack(contextRef.current, career.year + 1).then(() => {
-        act((c) => (c.ended ? acceptJob(contextRef.current, c, teamId, { simulateWeekend, closeWeekend }) : startNextSeason(contextRef.current, c, { teamId, interactive: true })));
-        setMoments([{ type: "new-season" }]);
-        go("today");
-        if (careerRef.current) ensureSeasonPack(contextRef.current, careerRef.current.year + 1);
-      });
-    },
-    [act, go],
-  );
+  const takeJob = requestSeason;
 
   const career = careerRef.current;
   const value = useMemo(
@@ -505,6 +518,9 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
           </React.Suspense>
         )}
         {passage && <CalendarPassage {...passage} onFinish={finishPassage} />}
+        {pendingSeason && <React.Suspense fallback={<p className="mn-toast" role="status">{t("Cargando calendario…","Loading calendar…")}</p>}>
+          <CareerCalendar winter world={pendingSeason.world} onApply={pendingSeason.confirm} onClose={()=>setPendingSeason(null)}/>
+        </React.Suspense>}
         {note && (
           <div className="mn-toast" role="status">
             <span>{note}</span>

@@ -35,6 +35,7 @@ import { SECTION } from "./ownTeam/texts";
 
 const Atlas = React.lazy(() => import("./atlas/Atlas"));
 const CustomSetup = React.lazy(() => import("./custom/CustomSetup"));
+const CareerCalendar = React.lazy(() => import("./custom/CareerCalendar"));
 
 const newSeed = () => `M-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 
@@ -79,6 +80,8 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
   const [kind, setKind] = useState("real");
   const [gameMode, setGameMode] = useState(DEFAULT_MODE);
   const [setupMode, setSetupMode] = useState("open");
+  const [calendar, setCalendar] = useState(null);
+  const [editingCalendar, setEditingCalendar] = useState(false);
   const [teamId, setTeamId] = useState(null);
   const [seed, setSeed] = useState(newSeed);
   const [name, setName] = useState("");
@@ -134,6 +137,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
 
   const selectYear = (value) => {
     if (!years.includes(value)) return;
+    if (year !== value) setCalendar(null);
     setYear(value);
     setTeamId(null);
     setCustom((current) => ({ ...current, driverIds: [], engineId: null }));
@@ -154,6 +158,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
 
   const begin = () => {
     const common = { year, managerName: name.trim(), seed, mode: gameMode, setupMode };
+    if (calendar) common.calendar = calendar.races;
     if (kind === "real") onStart({ ...common, teamId });
     else {
       saveDraft(custom); // the design stays for the next career, and is not lost if this one cannot start
@@ -332,6 +337,25 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
       <div className="mn-su-wizard__body">
         {step === 0 && <SeasonStep years={years} year={year} onYear={selectYear} world={world} engine={engine} />}
         {step === 1 && <CareerStep kind={kind} setKind={setKind} gameMode={gameMode} setGameMode={setGameMode} ranked={ranked} year={year} />}
+        {step === 1 && world && <section className="mn-su-step mn-su-career">
+          <div className="mn-su-group">
+            <header className="mn-su-step__head">
+              <h3><IconCalendar size={20}/>{t("Calendario", "Calendar")} · {year}</h3>
+            </header>
+            <div className="mn-su-choices">
+              <Choice active={!calendar} onClick={()=>setCalendar(null)} icon={IconCalendar} title={t("Calendario real","Real calendar")}>
+                {world.races.length} GP · {t("Circuitos, orden y fechas de la temporada.", "The season’s tracks, order and dates.")}
+              </Choice>
+              <Choice active={!!calendar} onClick={()=>setEditingCalendar(true)} icon={IconShuffle} title={calendar ? t("Editar calendario","Edit calendar") : t("Personalizar calendario","Customize calendar")}>
+                {calendar && calendar.races.length + " GP · "}{t("Elige los circuitos, el orden y las vueltas.", "Pick the tracks, order and laps.")}
+              </Choice>
+            </div>
+          </div>
+          {editingCalendar && <React.Suspense fallback={<p role="status">{t("Cargando catálogo…","Loading catalog…")}</p>}>
+            <CareerCalendar world={world} initial={calendar?.selection} onClose={()=>setEditingCalendar(false)}
+              onApply={(races, selection)=>{ setCalendar({races, selection}); setEditingCalendar(false); }}/>
+          </React.Suspense>}
+        </section>}
         {step === 1 && <SetupModeChoice value={setupMode} onChange={setSetupMode} />}
         {step === 1 && <div className="oc-seed">
           <div><IconShuffle size={22} />{t("Vuelve a usar esta semilla para repetir las condiciones de partida.", "Reuse this seed to reproduce the starting conditions.")}</div>
@@ -355,7 +379,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
         {step === 3 && kind === "custom" && world && <DriversStep world={world} custom={custom} setCustom={setCustom} year={year} />}
         {step === last && world && (
           <section className="mn-su-step mn-su-you">
-            <ContractCard world={world} kind={kind} teamId={teamId} custom={custom} customName={customName} year={year} name={name} setName={setName} engines={engines} engineId={engineId} gameMode={gameMode} setupMode={setupMode} />
+            <ContractCard world={world} kind={kind} teamId={teamId} custom={custom} customName={customName} year={year} name={name} setName={setName} engines={engines} engineId={engineId} gameMode={gameMode} setupMode={setupMode} calendar={calendar} />
           </section>
         )}
       </div>
@@ -782,13 +806,14 @@ function DriversStep({ world, custom, setCustom, year }) {
   );
 }
 
-function ContractCard({ world, kind, teamId, custom, customName, year, name, setName, engines, engineId, gameMode, setupMode }) {
+function ContractCard({ world, kind, teamId, custom, customName, year, name, setName, engines, engineId, gameMode, setupMode, calendar }) {
   const team = kind === "real" ? world.teams[teamId] : { name: customName, short: shortOf(custom), color: custom.color, color2: custom.color2, country: custom.country, brand: custom.brand, custom: true };
   if (!team) return null;
   const engine = engines.find((entry) => entry.id === engineId);
   const rows = [
     [t("Temporada", "Season"), year],
     [t("Modo", "Mode"), GAME_MODE[gameMode].name()],
+    [t("Calendario","Calendar"), (calendar ? t("Personalizado","Custom") : t("Real","Real")) + " · " + (calendar || world).races.length + " GP"],
     [t("Reglajes", "Setups"), SETUP_MODE[setupMode]()],
     kind === "custom" && engine && [t("Motor", "Engine"), engine.name],
     kind === "custom" && [t("Financiación", "Funding"), BACKER[custom.backer].name()],
