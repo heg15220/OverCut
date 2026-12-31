@@ -263,7 +263,8 @@ const useTitleFocus = (ref, id) => {
       first.current = false;
       return undefined;
     }
-    let left = 40;
+    // A screen that has to be downloaded first may take a few seconds.
+    let left = 600;
     let frame = 0;
     const find = () => {
       const title = ref.current?.querySelector("h1");

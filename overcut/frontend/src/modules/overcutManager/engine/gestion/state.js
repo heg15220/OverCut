@@ -29,7 +29,7 @@ const emptyGestion = (career) => ({
   dealLog: [],
   scars: {},
   clauses: {},
-  staff: { window: "", pools: {}, moves: [], away: {}, second: null, byDriver: {}, rivals: {} },
+  staff: { window: "", pools: {}, moves: [], offers: {}, shortlist: [], away: {}, second: null, byDriver: {}, rivals: {} },
   sponsors: {},
   intents: {},
   rumours: [],
@@ -284,6 +284,9 @@ export const sanitizeGestion = (career) => {
       window: cleanText(staff.window, 16),
       pools: map(staff.pools, STAFF_POSTS.length, (post) => STAFF_POSTS.includes(post), (pool) => listOf(pool, LIMITS.candidates, (person) => (isObject(person) ? plain(person, 4, 24) : null))),
       moves: listOf(staff.moves, LIMITS.staffMoves, (move) => (isObject(move) && STAFF_POSTS.includes(move.post) ? plain(move, 4, 24) : null)),
+      // Real people: how many offers each has turned down this year, and the ones being compared.
+      offers: map(staff.offers, LIMITS.staffAway, isId, (entry) => (isObject(entry) && Number.isInteger(entry.year) && Number.isInteger(entry.n) ? { year: entry.year, n: entry.n } : null)),
+      shortlist: listOf(staff.shortlist, 12, (entry) => (isObject(entry) && isId(entry.id) && STAFF_POSTS.includes(entry.post) ? { id: entry.id, post: entry.post } : null)),
       away: map(staff.away, LIMITS.staffAway, isId, (entry) => (isObject(entry) ? plain(entry, 2, 6) : null)),
       second: isObject(staff.second) ? plain(staff.second, 4, 24) : null,
       byDriver: map(staff.byDriver, 6, isId, (who) => (["lead", "second"].includes(who) ? who : null)),

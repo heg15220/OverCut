@@ -56,7 +56,7 @@ describe("founding the team (RF-CAR-06)", () => {
   it("without any of the new choices gives the team it always gave", () => {
     const career = start({ color: "#dc0000", color2: "#ffffff", backer: "manufacturer", engineId: "ferrari" });
     const team = own(career);
-    // Figures of the basic mode, before this package (commit 0fa947cbb).
+    // Figures of the basic mode, before this package (commit 0fa947cbb), and after them the head of aerodynamics, the composites shop and the staff campus.
     expect(BASIC_2016).toEqual({ car: team.car, balance: career.finances.balance, confidence: career.board.confidence, reputation: career.reputation, staff: Object.values(career.staff).map((person) => [person.rating, person.salary]), hq: Object.values(career.hq.buildings).map((entry) => entry.level) });
     expect([team.color, team.color2]).toEqual(["#dc0000", "#ffffff"]);
     expect(brandOf(team).colors.primary).toBe("#dc0000");
@@ -432,4 +432,4 @@ describe("saves of version 8 (RNF-06)", () => {
 });
 
 /** The basic mode's own team of `start({ backer: "manufacturer", engineId: "ferrari" })` in 2016 (commit 0fa947cbb). */
-const BASIC_2016 = {"car":{"aero":75.7,"power":74.54,"chassis":76.2,"reliability":59.4},"balance":78100000,"confidence":70,"reputation":22,"staff":[[72,1160000],[70,1020000],[69,959000],[72,1160000]],"hq":[3,3,3,2,2,2,3,2,2]};
+const BASIC_2016 = {"car":{"aero":75.7,"power":74.54,"chassis":76.2,"reliability":59.4},"balance":78100000,"confidence":70,"reputation":22,"staff":[[72,1160000],[70,1020000],[69,959000],[72,1160000],[71,1090000]],"hq":[3,3,3,2,2,2,3,2,2,2,2]};

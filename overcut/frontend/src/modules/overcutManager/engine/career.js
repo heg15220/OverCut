@@ -41,7 +41,7 @@ import { circuitFor } from "./venue";
 import { timeShareAtDistance } from "./trackGeometry";
 import { rulesFor } from "./rules";
 import { createFinance, financeAfterRace, financeSeasonEnd } from "./finance";
-import { forecastAccuracy, hqAdvance } from "./hq";
+import { crewRating, forecastAccuracy, hqAdvance, hqEffect } from "./hq";
 import { WEATHER_BALANCE, sessionWetness } from "./weather";
 import { deliverHistoryEvents, lineupWithAbsences, raceStarters } from "./history";
 import {
@@ -204,7 +204,7 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
     world,
     season: emptySeason(year),
     weekend: null,
-    staff: startingStaff({ prestige: team.prestige, year, seed: careerSeed, headquarters: hq?.staff ?? 0 }),
+    staff: startingStaff({ prestige: team.prestige, year, seed: careerSeed, headquarters: hq?.staff ?? 0, teamId: owner ? null : team.id }),
     rd: { projects: [], done: [], nextGains: {}, seasonGain: {}, spend: 0 },
     finances: {
       balance: roundMoney((owner ? foundingCash(team, seasonIncome, year) : seasonIncome * 0.4) - signingCosts),
@@ -341,7 +341,7 @@ export const entrantsFor = (career) => {
     const isUser = playerRuns(career, teamId);
     const guide = guidance[teamId];
     // The pit crew and the factory's build quality keep cars running.
-    const operations = isUser ? (career.staff.operations?.rating ?? 60) : 50 + team.prestige * 30;
+    const operations = isUser ? crewRating(career) : 50 + team.prestige * 30;
     // Pack seasons: only the teams and drivers really entered in this Grand Prix (SRS 6.1, criterio 7.2).
     const lineup = roundLineup({ world: career.world, team, race, isUser, userTeamId: career.spectator ? null : career.teamId });
     // SRS 6.1 fixed anchors: the player's driver who really missed this GP (injury, ban) is replaced by the reserve.
@@ -406,7 +406,7 @@ const crewsFor = (career) => {
   const strategists = {};
   Object.values(career.world.teams).forEach((team) => {
     const own = playerRuns(career, team.id);
-    crews[team.id] = own ? career.staff.operations?.rating ?? 60 : 48 + team.prestige * 34;
+    crews[team.id] = own ? crewRating(career) : 48 + team.prestige * 34;
     strategists[team.id] = own ? career.staff.engineering?.rating ?? 60 : 45 + team.prestige * 35;
   });
   return { crews, strategists };
@@ -483,6 +483,7 @@ export const runSetupLap = (career, driverId, program = "setup", run = {}) => {
     knowledge: runs.knowledge,
     technical: driver?.attributes?.technical ?? 50,
     engineering: career.staff.engineering?.rating ?? 60,
+    bonus: hqEffect(career, "setupKnowledge"), // RF-HQ-02: the simulator prepares the run
     stream: substream(weekendSeed(career), `run::${driverId}::${runs.count}`),
   });
   const last = { setup, score: result.satisfaction, ratings: feelingScores(setup, ideal),
@@ -965,7 +966,7 @@ export const defaultPlan = (career) => {
   const race = currentRace(career);
   // WP11: the circuit's real pit-lane loss and tyre wear (race.js strategyContextOf), as createRace plans.
   const context = strategyContextOf({ race, era: eraOf(career), year: career.year });
-  const plan = suggestPlan({ year: career.year, era: eraOf(career), laps: race.laps, baseLap: race.baseLap, profile: race.profile, crew: career.staff.operations?.rating ?? 60, ...context });
+  const plan = suggestPlan({ year: career.year, era: eraOf(career), laps: race.laps, baseLap: race.baseLap, profile: race.profile, crew: crewRating(career), ...context });
   return { stops: plan.stops, compounds: plan.compounds };
 };
 
@@ -1106,7 +1107,7 @@ export const weekendForecast = (career) => {
 export const planDelta = (career, plan) => {
   const race = currentRace(career);
   if (!race) return 0;
-  const crew = career.staff.operations?.rating ?? 60;
+  const crew = crewRating(career);
   const args = { year: career.year, era: eraOf(career), laps: race.laps, baseLap: race.baseLap, profile: race.profile, crew, ...strategyContextOf({ race, era: eraOf(career), year: career.year }) };
   const best = suggestPlan(args);
   return Math.max(0, evaluatePlan({ ...args, plan }) - best.cost);

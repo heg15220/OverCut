@@ -1,31 +1,26 @@
 /**
- * Car & R&D (DESIGN.md §6.4, "Detail screen"): the team's real car on its stage,
- * where it stands against the field, what it is made of, and what the factory
- * builds next - for this season's car or for next year's (SRS 5.5 RF-DEV-01..08,
- * RF-SIM-14; RF-3D-01/05/06 for the stage).
+ * Car (DESIGN.md §6.4, "Detail screen"): the team's real car on its stage, where it stands against the field and what
+ * it is made of (SRS 5.5 RF-DEV-01, RF-DEV-08, RF-SIM-14; RF-3D-01/05/06 for the stage). New parts are designed and
+ * built in Factory & R&D (factory/Factory.js), which shares the panels exported here.
  *
  *   stage          the real GLB of the team and season (or its era's procedural car), with author and licence
  *   performance    the four areas the race reads, with the field's best as a tick
  *   loadout        every part on each car, its spec and condition; picks the part below
- *   part           the chosen part: stats against the field, its designs and units, swaps, a new design at a pace
- *   factory        designs, projects and builds on a timeline of the coming rounds
+ *   part           the chosen part: stats against the field, its designs and units, swaps
  *   units          power-unit/gearbox usage per driver against the era's allocation
- *   supply & aero  engine supplier, wind tunnel/CFD allocation (2021+), next rule change
- *   expertise      what the design office knows, per part and stat
  *   grid           every car on pace
  */
 
-import { IconGauge, IconWrench, IconFrontWing, IconGearbox, IconHelmet, IconBolt, IconLevelUp, IconTimer } from "./icons";
+import { IconGauge, IconWrench, IconFrontWing, IconHelmet, IconBolt, IconLevelUp, IconTimer } from "./icons";
 import React, { useMemo, useState } from "react";
-import { AREAS, carRatingOf, fieldBestOf, fieldMeanOf, isRegulationReset, reliabilityOf, slotsFor, biasesOf } from "../engine/car";
+import { AREAS, carRatingOf, fieldBestOf, fieldMeanOf, reliabilityOf, biasesOf } from "../engine/car";
 import { PHASES, eraOf } from "../engine/career";
-import { costCapFor } from "../engine/economy";
 import { teamsByPace } from "../engine/world";
 import {
-  aeroResourcesOf, designQuote, developmentCapLeft, engineSupplyOf, fitNewUnitNow, fitPart, loadoutOf, manufactureParts, pendingPenaltyOf, regulationChangeFor, sparesOf,
-  startDesign, unitsOfDriver,
+  aeroResourcesOf, engineSupplyOf, fitNewUnitNow, fitPart, loadoutOf, manufactureParts, pendingPenaltyOf, regulationChangeFor, sparesOf,
+  unitCostOf, unitsOfDriver,
 } from "../engine/development";
-import { PACES, canFitNow, designRounds, designScore, latestDesign, unitCost, unitsOfDesign } from "../engine/development/design";
+import { canFitNow, designScore, latestDesign, unitsOfDesign } from "../engine/development/design";
 import { DEV, isBodyPart } from "../engine/development/parts";
 import { partOfComponent } from "../engine/development/units";
 import { testingBanned } from "../engine/development/aero";
@@ -33,27 +28,27 @@ import { carAssetFor, carChoicesFor } from "../three/assets/manifest";
 import { ownCarAssetFor } from "../three/ownCar/ownCarAsset";
 import { useManager } from "./context";
 import { Badge, Bar, EmptyState, Livery, Meter, PageHeader, Panel, Rating, Segmented, TeamBadge, TeamStripe } from "./atoms";
-import { AREA, AREA_HINT, CONDITION, PACE, PART, SIZE, STAT, UNIT_COMPONENT, money, ordinal, raceName, t } from "./texts";
+import { AREA, AREA_HINT, CONDITION, PART, STAT, UNIT_COMPONENT, money, ordinal, t } from "./texts";
 import "./styles/car.css";
 
 // RF-3D-06: the helmets of the season's drivers with their sources; fetched only when opened (designs data).
 const HelmetCredits = React.lazy(() => import("../three/HelmetCredits"));
 const CrewCredit = React.lazy(() => import("../three/HelmetCredits").then((module) => ({ default: module.CrewCredit })));
 
-const CONDITION_TONE = { perfect: "pos", light: "warn", heavy: "neg", destroyed: "neg" };
+export const CONDITION_TONE = { perfect: "pos", light: "warn", heavy: "neg", destroyed: "neg" };
 
-const signed = (value, digits = 1) => `${value >= 0 ? "+" : "−"}${Math.abs(value).toFixed(digits)}`;
+export const signed = (value, digits = 1) => `${value >= 0 ? "+" : "−"}${Math.abs(value).toFixed(digits)}`;
 
-const gainText = (areas = {}) =>
+export const gainText = (areas = {}) =>
   Object.entries(areas)
     .filter(([, gain]) => Math.abs(gain) >= 0.005)
     .map(([area, gain]) => `${AREA[area]()} ${signed(gain, 2)}`)
     .join(" · ") || "—";
 
-const isWinterOf = (career) => career.phase === PHASES.OFFSEASON || career.phase === PHASES.REVIEW;
+export const isWinterOf = (career) => career.phase === PHASES.OFFSEASON || career.phase === PHASES.REVIEW;
 
 /** For every part and stat: the best (and worst) current design on the grid, and who has it. */
-const fieldOfParts = (teams, list) => {
+export const fieldOfParts = (teams, list) => {
   const out = {};
   list.forEach((part) => {
     const stats = {};
@@ -89,7 +84,7 @@ export default function Car() {
   return (
     <div className="mn-carx">
       <PageHeader
-        title={t("Coche e I+D", "Car & R&D")}
+        title={t("Coche", "Car")}
         meta={t(`${chassis ? `${chassis} · ` : ""}Temporada ${career.year} · ${ordinal(rank)} de ${teams.length} en ritmo`, `${chassis ? `${chassis} · ` : ""}${career.year} season · ${ordinal(rank)} of ${teams.length} on pace`)}
       />
       <div className="mn-carx__grid">
@@ -99,10 +94,7 @@ export default function Car() {
           <>
             <Loadout part={part} onPick={setPart} field={field} />
             <PartDetail key={part} part={part} field={field[part]} />
-            <Factory />
             <Units />
-            <SupplyAndAero />
-            <Expertise part={part} onPick={setPart} />
           </>
         ) : (
           <Panel className="mn-carx__wide">
@@ -301,7 +293,7 @@ function Loadout({ part: picked, onPick, field }) {
 // --------------------------------------------------------- the part
 
 function PartDetail({ part, field }) {
-  const { career, act } = useManager();
+  const { career, act, go } = useManager();
   const team = career.world.teams[career.teamId];
   const parts = team.parts;
   const winter = isWinterOf(career);
@@ -400,7 +392,7 @@ function PartDetail({ part, field }) {
                   {body && !winter && units < max && (
                     <div className="mn-carx-designs__actions">
                       <button type="button" className="mn-btn mn-btn--sm" onClick={() => build(design.id, 1, null)}>
-                        {t("Fabricar 1", "Build 1")} · {money(unitCost(part, career.year))}
+                        {t("Fabricar 1", "Build 1")} · {money(unitCostOf(career, part))}
                       </button>
                       {units + 2 <= max && (
                         <button type="button" className="mn-btn mn-btn--sm" onClick={() => build(design.id, 2, "both")}>
@@ -452,213 +444,10 @@ function PartDetail({ part, field }) {
           {error && <p className="mn-error">{errors[error] || error}</p>}
         </div>
       </div>
-      <NewDesign part={part} />
-    </Panel>
-  );
-}
-
-function NewDesign({ part }) {
-  const { career, act } = useManager();
-  const team = career.world.teams[career.teamId];
-  const winter = isWinterOf(career);
-  const [pace, setPace] = useState("normal");
-  const [target, setTarget] = useState(winter ? "next" : "now");
-  const [focus, setFocus] = useState("");
-  const [error, setError] = useState(null);
-  const effectiveTarget = winter ? "next" : target;
-  const quote = designQuote(career, { part, pace, target: effectiveTarget, focus: focus || null });
-  const capLeft = developmentCapLeft(career);
-  const cap = costCapFor(winter ? career.year + 1 : career.year);
-  const reset = isRegulationReset(career.year + 1);
-
-  const launch = () => {
-    const result = act((c) => startDesign(c, { part, pace, target: effectiveTarget, focus: focus || null }));
-    setError(result?.ok ? null : result?.error);
-  };
-  const errors = {
-    slots: t("La oficina técnica no admite más diseños a la vez.", "The design office cannot run more designs at once."),
-    money: t("No hay dinero en caja.", "Not enough money."),
-    cap: t("Superarías el límite presupuestario.", "You would break the cost cap."),
-    late: t("No da tiempo a terminarlo esta temporada.", "There is no time to finish it this season."),
-    customer: t("Equipo cliente: esta pieza la desarrolla tu proveedor de motor.", "Customer team: your engine supplier develops this part."),
-    aero: t("No quedan horas de túnel de viento o CFD en este periodo.", "No wind tunnel or CFD time left in this period."),
-    ended: t("La partida ha terminado.", "The career is over."),
-    invalid: t("Petición no válida.", "Invalid request."),
-  };
-  const roundsText = (n) => `${n} ${n === 1 ? t("carrera", "race") : t("carreras", "races")}`;
-
-  return (
-    <div className="mn-carx-new">
-      <h4>{t(`Nuevo diseño · ${PART[part]()}`, `New design · ${PART[part]()}`)}</h4>
-      <div className="mn-carx-paces" role="radiogroup" aria-label={t("Ritmo", "Pace")}>
-        {PACES.map((value) => (
-          <button type="button" key={value} role="radio" aria-checked={pace === value} className={pace === value ? "is-active" : ""} onClick={() => setPace(value)}>
-            <b>{PACE[value]()}</b>
-            <span>
-              ×{DEV.paces[value].cost} · {roundsText(designRounds(part, value))}
-            </span>
-          </button>
-        ))}
-      </div>
-      <div className="mn-carx-new__row">
-        <Segmented
-          label={t("Para", "For")}
-          value={effectiveTarget}
-          onChange={setTarget}
-          options={[
-            { value: "now", label: t(`Coche ${career.year}`, `${career.year} car`), disabled: winter },
-            { value: "next", label: t(`Coche ${career.year + 1}`, `${career.year + 1} car`) },
-          ]}
-        />
-        <label className="mn-carx-field">
-          <span>{t("Enfoque", "Focus")}</span>
-          <select className="mn-carx-select" value={focus} onChange={(event) => setFocus(event.target.value)}>
-            <option value="">{t("Equilibrado", "Balanced")}</option>
-            {Object.keys(DEV.parts[part].stats).map((stat) => (
-              <option key={stat} value={stat}>
-                {STAT[stat]()}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      {!quote.error && (
-        <dl className="mn-carx-quote">
-          <div>
-            <dt>{t("Coste", "Cost")}</dt>
-            <dd>{money(quote.cost)}</dd>
-          </div>
-          <div>
-            <dt>{t("Plazo", "Lead time")}</dt>
-            <dd>{winter ? t("Antes de la 1.ª carrera", "Before round 1") : roundsText(quote.rounds)}</dd>
-          </div>
-          <div>
-            <dt>{t("Riesgo de fallo", "Failure risk")}</dt>
-            <dd>{Math.round(quote.failure * 100)}%</dd>
-          </div>
-          {quote.aeroCost && (
-            <div>
-              <dt>{t("Túnel / CFD", "Tunnel / CFD")}</dt>
-              <dd>
-                {quote.aeroCost.windTunnelRuns} / {quote.aeroCost.cfdItems}
-              </dd>
-            </div>
-          )}
-          <div className="is-wide">
-            <dt>{t("Ganancia esperada", "Expected gain")}</dt>
-            <dd>{gainText(quote.expected.areas)}</dd>
-          </div>
-        </dl>
-      )}
-      {cap !== null && (
-        <Bar label={t("Límite presupuestario de I+D", "Development cost cap")} value={cap - (capLeft ?? 0)} max={cap} caption={`${money(capLeft)} ${t("libres", "left")}`} tone={capLeft < cap * 0.15 ? "red" : "steel"} />
-      )}
-      {pace === "intense" && <p className="mn-carx-note">{t("Intenso: cuesta el triple, pero la oficina aprende un 50 % más (expertise).", "Intense: three times the cost, but the office learns 50% more (expertise).")}</p>}
-      {effectiveTarget === "next" && (
-        <p className="mn-carx-note">
-          {reset
-            ? t("Cambio de reglamento: el trabajo en el coche nuevo rinde un 50 % más, pero casi nada del coche actual sobrevive.", "Regulation change: work on the new car pays 50% more, but almost nothing of the current car survives.")
-            : t("El trabajo en el coche del año que viene rinde un 25 % más, pero compite por la fábrica y el presupuesto con el actual.", "Work on next year's car pays 25% more, but competes with this car for the factory and the budget.")}
-        </p>
-      )}
-      {quote.blocked?.length > 0 && <p className="mn-error">{errors[quote.blocked[0]]}</p>}
       <div className="mn-carx-new__go">
-        <button type="button" className="mn-btn mn-btn--primary" onClick={launch} disabled={Boolean(quote.error) || quote.blocked?.length > 0}>
-          {t("Encargar diseño", "Commission design")}
-        </button>
-        <small>{t(`Fábrica nivel ${team.facility}/5`, `Factory level ${team.facility}/5`)}</small>
+        <button type="button" className="mn-btn mn-btn--primary" onClick={() => go("factory", { part })}>{t("Diseñar una nueva", "Design a new one")}</button>
+        <small>{t("Se encarga en Fábrica e I+D.", "Commissioned in Factory & R&D.")}</small>
       </div>
-      {error && <p className="mn-error">{errors[error] || error}</p>}
-    </div>
-  );
-}
-
-// ----------------------------------------------------------- factory
-
-function Factory() {
-  const { career } = useManager();
-  const team = career.world.teams[career.teamId];
-  const winter = isWinterOf(career);
-  const slots = slotsFor(team.facility);
-  const busy = career.rd.designs.length + career.rd.projects.length;
-  const races = career.world.races;
-  const items = [
-    ...career.rd.designs.map((entry) => ({ id: entry.id, kind: "design", label: PART[entry.part](), meta: `${PACE[entry.pace]()} · ${entry.season}`, gain: gainText(entry.expected.areas), rounds: entry.roundsLeft })),
-    ...career.rd.projects.map((project) => ({ id: project.id, kind: "project", label: AREA[project.area](), meta: `${SIZE[project.size]()} · ${project.target === "next" ? career.year + 1 : career.year}`, gain: `+${project.expected.toFixed(1)}`, rounds: project.roundsLeft })),
-    ...career.rd.built.map((entry, index) => ({
-      id: `b${index}`,
-      kind: "build",
-      label: PART[entry.part](),
-      meta: t("Fabricación", "Manufacturing"),
-      gain: entry.fit === null ? t("al almacén", "to stores") : entry.fit === "both" ? t("ambos coches", "both cars") : t(`coche ${Number(entry.fit) + 1}`, `car ${Number(entry.fit) + 1}`),
-      rounds: entry.roundsLeft,
-    })),
-  ];
-  const left = Math.max(1, races.length - career.round);
-  const span = winter ? 1 : Math.min(left, Math.max(4, ...items.map((item) => item.rounds || 1)));
-  const ticks = winter
-    ? [{ key: "w", label: t("Invierno", "Winter"), title: t("Antes de la 1.ª carrera", "Before round 1") }]
-    : Array.from({ length: span }, (_, k) => {
-        const race = races[career.round + k];
-        return { key: k, label: `R${career.round + k + 1}`, title: race ? raceName(race.name) : "" };
-      });
-  const KIND = { design: t("Diseño", "Design"), project: t("Proyecto", "Project"), build: t("Fabricación", "Build") };
-
-  return (
-    <Panel icon={IconGearbox} className="mn-carx-factory" title={t("En la fábrica", "In the factory")} meta={t(`${busy}/${slots} diseños a la vez`, `${busy}/${slots} designs at once`)}>
-      {items.length ? (
-        <div className="mn-carx-timeline" style={{ "--span": span }}>
-          <div className="mn-carx-timeline__axis" aria-hidden="true">
-            <span />
-            <div>
-              {ticks.map((tick) => (
-                <span key={tick.key} title={tick.title}>
-                  {tick.label}
-                </span>
-              ))}
-            </div>
-          </div>
-          <ul>
-            {items.map((item) => {
-              const length = winter ? 1 : Math.max(1, Math.min(span, item.rounds || 1));
-              return (
-                <li key={item.id}>
-                  <div className="mn-carx-timeline__label">
-                    <b>{item.label}</b>
-                    <span>
-                      {KIND[item.kind]} · {item.meta}
-                    </span>
-                  </div>
-                  <div className="mn-carx-timeline__track">
-                    <i className={`is-${item.kind}`} style={{ gridColumn: `1 / span ${length}` }}>
-                      <span>{winter ? t("antes de la R1", "before R1") : `${item.rounds} ${t("carr.", "races")}`}</span>
-                    </i>
-                  </div>
-                  <small className="mn-carx-timeline__gain">{item.gain}</small>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ) : (
-        <EmptyState compact title={t("No hay diseños en marcha", "No designs running")} body={t("Tus rivales sí desarrollan. Elige una pieza y encarga un diseño.", "Your rivals are developing. Pick a part and commission a design.")} />
-      )}
-      {career.rd.done.length > 0 && (
-        <>
-          <h4>{t("Últimos resultados", "Latest results")}</h4>
-          <ul className="mn-carx-done">
-            {career.rd.done.slice(0, 6).map((entry) => (
-              <li key={entry.id} className={entry.failed ? "is-failed" : ""}>
-                <b>{entry.part ? PART[entry.part]() : AREA[entry.area]()}</b>
-                <span>
-                  {entry.year} · R{entry.round}
-                </span>
-                {entry.failed ? <Badge tone="neg">{t("Fallido", "Failed")}</Badge> : <em>{entry.areas ? gainText(entry.areas) : signed(entry.gain)}</em>}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
     </Panel>
   );
 }
@@ -730,7 +519,7 @@ function Units() {
 
 // ---------------------------------------------------- supply and aero
 
-function SupplyAndAero() {
+export function SupplyAndAero() {
   const { career } = useManager();
   const supply = engineSupplyOf(career);
   const aero = aeroResourcesOf(career);
@@ -795,7 +584,7 @@ function SupplyAndAero() {
 
 // ---------------------------------------------------------- expertise
 
-function Expertise({ part: picked, onPick }) {
+export function Expertise({ part: picked, onPick }) {
   const { career } = useManager();
   const parts = career.world.teams[career.teamId].parts;
   const table = parts.expertise || {};

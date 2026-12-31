@@ -5,5 +5,8 @@
  *   export that receives { params }; until one is here the current screen opens (desk/sections.js FALLBACK).
  * counts: { "<section>": (career) => number of things there that need the player and are not already in mattersOf }.
  */
-const lane = { bodies: {}, counts: {} };
+const lane = {
+  bodies: { technicians: () => import(/* webpackChunkName: "manager-technicians" */ "../../staff/Technicians") },
+  counts: {},
+};
 export default lane;

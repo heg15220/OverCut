@@ -1,10 +1,11 @@
 /**
  * Invented people.
  *
- * The drivers of every real season are real. The engineers, the strategists and
- * the kids coming up through the junior categories in a future nobody has raced
- * yet are not, and they must not borrow a real person's name: these pools are
- * mixed so that no combination is meant to be anyone.
+ * The drivers of every real season are real, and so are the engineers of data/staff
+ * (staffCatalog.js). The other engineers, the commercial directors and the kids
+ * coming up through the junior categories in a future nobody has raced yet are not,
+ * and they must not borrow a real person's name: these pools are mixed so that no
+ * combination is meant to be anyone.
  */
 
 const POOLS = {

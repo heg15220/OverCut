@@ -117,11 +117,11 @@ export const preparationOf = (setup, ideal, profile, program = "setup") => {
  * wide and shrinks with every run; its centre carries an error that shrinks
  * too, so early reports can mislead a little - as real ones do.
  */
-export const practiceRun = ({ setup, ideal, knowledge = 0, technical = 50, engineering = 60, stream, laps = tuning.standardLaps, program = "setup", profile, previous }) => {
+export const practiceRun = ({ setup, ideal, knowledge = 0, technical = 50, engineering = 60, bonus = 0, stream, laps = tuning.standardLaps, program = "setup", profile, previous }) => {
   const now = feelingsOf(setup);
   const want = feelingsOf(ideal);
   const volume = Math.min(1, Math.sqrt(Math.max(0, laps) / tuning.standardLaps));
-  const gain = Math.max(0, tuning.knowledgeGain + (technical - 50) / 400 + (engineering - 60) / 500);
+  const gain = Math.max(0, tuning.knowledgeGain + (technical - 50) / 400 + (engineering - 60) / 500 + bonus / 100);
   const next = clamp(knowledge + gain * volume * (program === "setup" ? 1 : tuning.otherProgrammeFactor), 0, 1);
   const width = tuning.window * (1 - next) + tuning.precision;
   const report = Object.fromEntries(

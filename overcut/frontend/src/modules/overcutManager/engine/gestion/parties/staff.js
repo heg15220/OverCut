@@ -13,7 +13,7 @@ import { TERM_KEYS, refId } from "../dialogue/contract";
 import { judgeTerms, promiseWorth } from "../deals";
 import { nowTick } from "../clock";
 import { conditionFor, promiseError } from "../obligations";
-import { canRenew, marketSalary, outsideOption, pendingFor, poolTicks, renewStaff, severanceFor, signStaff, staffPerson } from "../staffMarket";
+import { askOf, canRenew, marketSalary, outsideOption, pendingFor, poolTicks, renewStaff, severanceFor, signStaff, staffPerson } from "../staffMarket";
 
 const S = tables.staff;
 const personFor = (career, ref) => staffPerson(career, refId(ref));
@@ -125,6 +125,8 @@ export const staffDeal = {
   closed: (career, { actor }) => {
     const person = personFor(career, actor);
     if (!person || career.customSeason || person.pending) return "closed";
+    // A real person who would not answer an offer does not sit down either.
+    if (person.real && askOf(career, person).blocked) return "closed";
     return (person.own ? canRenew(career, person) : !pendingFor(career, person.post)) ? null : "closed";
   },
   weights: (career, { actor }) => weightsFor(personFor(career, actor)),

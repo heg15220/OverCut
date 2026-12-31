@@ -143,8 +143,8 @@ describe("budget and transactions (RF-FIN-01)", () => {
     expect(categories.find((c) => c.id === "prize").amount).toBeGreaterThan(0);
     expect(categories.find((c) => c.id === "facilities").amount).toBeLessThan(0);
     expect(new Set(career.finances.ledger.map((row) => row.id)).size).toBe(career.finances.ledger.length);
-    // Saves must stay small (RNF-06).
-    expect(JSON.stringify(career).length).toBeLessThan(240 * 1024);
+    // Saves must stay small (RNF-06): two more buildings and a post since the campus.
+    expect(JSON.stringify(career).length).toBeLessThan(256 * 1024);
   });
 
   it("upgrades a version-1 career in place (RNF-06)", () => {

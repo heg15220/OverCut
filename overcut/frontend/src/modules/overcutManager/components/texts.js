@@ -389,6 +389,7 @@ export const DRIVER_TIER = {
 
 export const STAFF = {
   technical: () => t("Director técnico", "Technical director"),
+  aero: () => t("Jefe de aerodinámica", "Head of aerodynamics"),
   engineering: () => t("Jefe de ingeniería y estrategia", "Head of engineering & strategy"),
   operations: () => t("Jefe de mecánicos", "Chief mechanic"),
   commercial: () => t("Director comercial", "Commercial director"),
@@ -396,6 +397,7 @@ export const STAFF = {
 
 export const STAFF_HINT = {
   technical: () => t("Cuánto rinde cada proyecto de I+D y cuántos fallan.", "How much every R&D project yields and how many fail."),
+  aero: () => t("La mitad de lo que rinde cada pieza aerodinámica.", "Half of what every aero part yields."),
   engineering: () => t("Puesta a punto en los libres y lectura de carrera de los rivales.", "Setup in practice and race reading."),
   operations: () => t("Paradas en boxes, errores en el pit-lane y fiabilidad.", "Pit stops, pit-lane errors and reliability."),
   commercial: () => t("Ingresos de patrocinio.", "Sponsorship income."),
@@ -498,6 +500,8 @@ export const inboxTitle = (career, item) => {
       return item.target === "next"
         ? t(`${PART[item.part]()}: diseño del coche del año que viene listo`, `${PART[item.part]()}: next year's design is ready`)
         : t(`${PART[item.part]()}: nuevo diseño listo para fabricar`, `${PART[item.part]()}: new design ready to build`);
+    case "design-warning":
+      return t(`${PART[item.part]()}: los datos no cuadran`, `${PART[item.part]()}: the data does not add up`);
     case "design-failed":
       return t(`${PART[item.part]()}: el diseño no salió como se esperaba`, `${PART[item.part]()}: the design did not work out`);
     case "parts-built":
@@ -576,9 +580,11 @@ export const inboxBody = (career, item) => {
       return t("El año que viene el reglamento cambia mucho: lo que lleves de ventaja apenas se conserva, y el trabajo en el coche nuevo rinde más que nunca.", "Next year the rules change hard: little of any advantage carries over, and work on the new car pays more than ever.");
     case "rd-done":
       return t(`Ganancia: ${item.gain > 0 ? "+" : ""}${item.gain.toFixed(1)} puntos.`, `Gain: ${item.gain > 0 ? "+" : ""}${item.gain.toFixed(1)} points.`);
+    case "design-warning":
+      return t("Las pruebas no confirman lo que esperaba la oficina técnica. Puede ser un error de medida o un mal diseño. En Fábrica e I+D puedes repetir las pruebas, seguir o cancelarlo.", "The tests do not confirm what the design office expected. It may be a measuring error or a bad design. In Factory & R&D you can run the tests again, carry on or drop it.");
     case "design-done":
     case "design-failed":
-      return `${areaGainText(item.areas) || t("Sin cambios", "No change")}. ${PART[item.part] && item.target !== "next" ? t("Fabrica unidades y móntalas en la pantalla del coche.", "Build units and fit them on the car screen.") : t("Entrará en el coche del año que viene.", "It goes into next year's car.")}`;
+      return `${areaGainText(item.areas) || t("Sin cambios", "No change")}. ${PART[item.part] && item.target !== "next" ? t("Fabrica unidades en Fábrica e I+D y móntalas en el coche.", "Build units in Factory & R&D and fit them on the car.") : t("Entrará en el coche del año que viene.", "It goes into next year's car.")}`;
     case "parts-built":
       return t(`${item.count} unidad(es) lista(s) en el almacén o montadas.`, `${item.count} unit(s) ready in stores or fitted.`);
     case "part-damage":
@@ -1191,6 +1197,10 @@ export const FINANCE_INBOX = {
     title: (career, item) => t(`${item.name} ya está en la fábrica`, `${item.name} is now at the factory`),
     body: (career, item) => t(`Termina su preaviso y ocupa su puesto: ${STAFF[item.post]().toLowerCase()}.`, `The notice is over and the post is filled: ${STAFF[item.post]().toLowerCase()}.`),
   },
+  "staff-gone": {
+    title: (career, item) => t(`${item.name} deja su puesto`, `${item.name} leaves the post`),
+    body: (career, item) => t(`Alguien de la casa cubre el puesto de ${STAFF[item.post]().toLowerCase()} hasta que fiches.`, `Somebody from inside covers as ${STAFF[item.post]().toLowerCase()} until you sign a replacement.`),
+  },
   "staff-left": {
     title: (career, item) => t(`${item.name} deja el equipo`, `${item.name} leaves the team`),
     body: (career, item) => t(`Acababa contrato y no ha querido seguir. Alguien de la casa cubre el puesto de ${STAFF[item.post]().toLowerCase()} hasta que fiches.`, `The contract was over and the answer was no. Somebody from inside covers as ${STAFF[item.post]().toLowerCase()} until you sign a replacement.`),
@@ -1367,6 +1377,8 @@ export const HQ_EFFECT_SHORT = {
   fanGrowth: () => t("Afición por GP", "Fans per GP"),
   pitStopBonus: () => t("Equipo de boxes", "Pit crew"),
   reliabilityGain: () => t("Fiabilidad por temporada", "Reliability per season"),
+  partMaturity: () => t("Fallos de piezas nuevas", "New-part failures"),
+  staffAppeal: () => t("Atractivo para técnicos", "Appeal to engineers"),
 };
 
 /** Driver attribute names for the market card (ATTRIBUTE_KEYS of overcutTrayectoria). */

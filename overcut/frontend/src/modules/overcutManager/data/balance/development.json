@@ -66,6 +66,28 @@
     "historyKept": 16
   },
 
+  "programme": {
+    "$comment": "RF-DEV-02/04, RF-HQ-02: vida de un diseño entre el encargo y la pieza (engine/development/programme.js). squads: plazas de la oficina, trabajo y ganancia de cada grupo (un proyecto en paralelo de la fábrica = un grupo normal). mixes: cómo se prueba una pieza aerodinámica: factor de túnel y de CFD consumidos, trabajo, dispersión del resultado y peso del túnel en el rendimiento. phases: fases y su parte del trabajo. reports: informe tras cada GP; band = semianchura de la estimación al empezar, offCentre = cuánto puede errar el centro, detect y falseAlarm = avisos de mala correlación ciertos y falsos. rework: repetir las pruebas una vez. overtime: horas extra, una vez. cancel: parte del dinero sin gastar que se recupera. Valores del juego, sin calibrar (NV).",
+    "squads": { "small": { "cells": 1, "work": 1.4, "quality": 0.95 }, "standard": { "cells": 2, "work": 1, "quality": 1 }, "large": { "cells": 3, "work": 0.78, "quality": 1.04 } },
+    "mixes": {
+      "cfd": { "tunnel": 0.5, "cfd": 1.5, "work": 0.9, "spread": 1.3, "tunnelShare": 0.25 },
+      "balanced": { "tunnel": 1, "cfd": 1, "work": 1, "spread": 1, "tunnelShare": 0.6 },
+      "tunnel": { "tunnel": 1.5, "cfd": 0.5, "work": 1.15, "spread": 0.7, "tunnelShare": 0.9 }
+    },
+    "phases": [
+      { "id": "concept", "share": 0.2 },
+      { "id": "cfd", "share": 0.25, "only": "aero" },
+      { "id": "tunnel", "share": 0.3, "only": "aero" },
+      { "id": "analysis", "share": 0.3, "only": "mechanical" },
+      { "id": "rig", "share": 0.25, "only": "mechanical" },
+      { "id": "detail", "share": 0.25 }
+    ],
+    "reports": { "band": 0.7, "bandMin": 0.08, "offCentre": 0.6, "detect": 1.1, "falseAlarm": 0.08 },
+    "rework": { "rounds": 1, "cost": 0.3, "failure": 0.4 },
+    "overtime": { "cost": 0.35, "yield": 0.94 },
+    "cancel": 0.6
+  },
+
   "expertise": {
     "$comment": "RF-DEV-03: expertise por equipo, pieza y estadística (0..100). base + prestige × perPrestige al empezar. Crece al diseñar (growth por diseño, ×1,5 en Intenso, ×focusGrowth en la estadística elegida). quality: ±factor de la ganancia por cada punto sobre/bajo 50. ceiling: puntos de ventaja sobre el mejor de la parrilla que el techo tolera de más por cada punto sobre 50. resetDecay: lo que se pierde en un cambio de reglamento (RF-DEV-07).",
     "base": 35, "perPrestige": 35, "max": 100,

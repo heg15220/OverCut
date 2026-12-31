@@ -9,6 +9,7 @@ import balance from "../../data/balance/gestion.json";
 import { availableOn } from "../availability";
 import { isAbsent } from "../history";
 import { inventPerson } from "../names";
+import { staysAround } from "../staffCatalog";
 import { isRef, refId, refKind } from "./dialogue/contract";
 import { nowTick } from "./clock";
 import { hasFact, readFact } from "./registry";
@@ -147,8 +148,8 @@ export const castable = (career, ref) => {
 export const racingNow = (career, ref) => refKind(ref) === "driver" && castable(career, ref) && career.world.drivers[refId(ref)].status === "grid"
   && (Boolean(career.customSeason) || !isAbsent(career, refId(ref)));
 
-/** Until the staff lane says otherwise, the people on the payroll are the invented ones the game already had. */
-const staffKnown = (career, id) => Object.values(career.staff || {}).some((person) => person?.id === id && person.real !== true);
+/** Without the staff lane, only the people on the payroll are known. */
+const staffKnown = (career, id) => Object.values(career.staff || {}).some((person) => person?.id === id) && staysAround(id, career.year);
 
 /** A fictional person of the cast: an agent, a director, an investor, a journalist. Always the same one in a career. */
 export const castPerson = (career, ref) => inventPerson(substream(career.seed, "cast", ref));

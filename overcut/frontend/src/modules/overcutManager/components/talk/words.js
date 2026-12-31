@@ -5,6 +5,7 @@
 
 import { substream } from "../../../overcutTrayectoria/engine/rng";
 import { inventPerson } from "../../engine/names";
+import { isRealId } from "../../engine/staffCatalog";
 import { castPerson, personOf } from "../../engine/gestion/relations";
 import { refId, refKind } from "../../engine/gestion/dialogue/contract";
 import { renderLine, slotText, textOf } from "../../engine/gestion/dialogue/templates";
@@ -18,7 +19,7 @@ const REAL = ["driver", "staff"];
 export const isReal = (career, ref) => {
   const kind = refKind(ref);
   if (kind === "driver") return career.world.drivers[refId(ref)]?.real !== false;
-  if (kind === "staff") return Object.values(career.staff || {}).some((person) => person?.id === refId(ref) && person.real === true);
+  if (kind === "staff") return isRealId(refId(ref));
   return false;
 };
 

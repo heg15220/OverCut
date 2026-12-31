@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "RNF-07: data/balance/staff-catalog.json (engine/staffCatalog.js, engine/gestion/staffMarket.js).",
+  "type": "object",
+  "required": ["schemaVersion", "posts", "rating", "senior", "real", "invented", "specialities"],
+  "additionalProperties": false,
+  "definitions": {
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "span": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2 },
+    "words": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 3, "uniqueItems": true }
+  },
+  "properties": {
+    "$comment": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "posts": { "type": "object", "additionalProperties": false, "required": ["aeroFrom", "aeroShare"], "properties": { "aeroFrom": { "type": "integer", "minimum": 1950 }, "aeroShare": { "$ref": "#/definitions/share" } } },
+    "rating": {
+      "type": "object", "additionalProperties": false, "required": ["base", "scale", "prior", "min", "max", "doubt", "doubtSeasons", "other"],
+      "properties": { "base": { "type": "number", "minimum": 1, "maximum": 99 }, "scale": { "type": "number", "minimum": 0 }, "prior": { "type": "number", "exclusiveMinimum": 0 }, "min": { "type": "number", "minimum": 1 }, "max": { "type": "number", "maximum": 99 }, "doubt": { "type": "number", "minimum": 0 }, "doubtSeasons": { "type": "number", "exclusiveMinimum": 0 }, "other": { "$ref": "#/definitions/share" } }
+    },
+    "senior": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "#/definitions/share" } },
+    "real": {
+      "type": "object", "additionalProperties": false, "required": ["before", "tries", "ask", "refuse", "years", "wantsYears"],
+      "properties": {
+        "before": { "type": "integer", "minimum": 0 }, "tries": { "type": "integer", "minimum": 1 }, "refuse": { "$ref": "#/definitions/share" }, "years": { "$ref": "#/definitions/span" },
+        "ask": { "type": "object", "additionalProperties": false, "required": ["base", "prestige", "employed", "promotion", "appeal", "min"], "properties": { "base": { "type": "number", "exclusiveMinimum": 0 }, "prestige": { "type": "number" }, "employed": { "type": "number" }, "promotion": { "type": "number" }, "appeal": { "type": "number" }, "min": { "type": "number", "exclusiveMinimum": 0 } } },
+        "wantsYears": { "type": "object", "additionalProperties": false, "required": ["young", "old", "oldFrom"], "properties": { "young": { "type": "integer", "minimum": 1 }, "old": { "type": "integer", "minimum": 1 }, "oldFrom": { "type": "integer", "minimum": 30 } } }
+      }
+    },
+    "invented": {
+      "type": "object", "additionalProperties": false, "required": ["perPost", "from", "to", "starts", "ready", "leaves", "talent", "min", "max", "green", "peak", "fade", "yearly"],
+      "properties": { "perPost": { "type": "integer", "minimum": 1 }, "from": { "type": "integer" }, "to": { "type": "integer" }, "starts": { "$ref": "#/definitions/span" }, "ready": { "type": "integer", "minimum": 0 }, "leaves": { "$ref": "#/definitions/span" }, "talent": { "$ref": "#/definitions/span" }, "min": { "type": "number", "minimum": 1 }, "max": { "type": "number", "maximum": 99 }, "green": { "type": "number", "minimum": 0 }, "peak": { "$ref": "#/definitions/span" }, "fade": { "type": "number", "minimum": 0 }, "yearly": { "type": "number", "minimum": 0 } }
+    },
+    "specialities": { "type": "object", "additionalProperties": false, "required": ["technical", "aero", "engineering", "operations", "commercial"], "properties": { "technical": { "$ref": "#/definitions/words" }, "aero": { "$ref": "#/definitions/words" }, "engineering": { "$ref": "#/definitions/words" }, "operations": { "$ref": "#/definitions/words" }, "commercial": { "$ref": "#/definitions/words" } } }
+  }
+}

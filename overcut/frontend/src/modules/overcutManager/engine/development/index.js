@@ -19,6 +19,7 @@
  * the development cost cap (developmentCapLeft), like the old projects.
  */
 
+import staffBalance from "../../data/balance/staff-catalog.json";
 import { clamp, substream } from "../../../overcutTrayectoria/engine/rng";
 import DEV from "../../data/balance/development.json";
 import { logPaddock } from "../paddockLog";
@@ -42,9 +43,12 @@ import { engineSupplyFor } from "./supply";
 import { rollDamage, worsen } from "./damage";
 import { backfillUnits, forceNewUnit, freshUnits, partOfComponent, penaltiesForRound, unitsAfterRace } from "./units";
 import { moneyScale, roundMoney } from "../economy";
+import { buildingAvailable, hqEffect } from "../hq";
+import { MIXES, PROGRAMME, SQUADS, aeroYield, drawTruth, mixOf, officeCapacity, officeUsed, reportOf } from "./programme";
 import { addImmaturity, gainPointsOf, immaturityFromStep, immaturityOfUpgrade, matureAfterRace, seasonStartImmaturity, seatReliabilityOf, statsSnapshot } from "./maturity";
 
 export { raceIncidents } from "./damage";
+export { MIXES, SQUADS };
 
 const WINTER = new Set(["offseason", "review"]);
 const isWinter = (career) => WINTER.has(career.phase);
@@ -238,34 +242,59 @@ const inFactory = (career, target) => {
   return out;
 };
 
+/** RF-STF-01: the technical director judges every part; on the aero ones the head of aerodynamics has as much to say. */
+export const designerRating = (career, part) => {
+  const technical = career.staff.technical?.rating ?? 60;
+  const aero = DEV.parts[part].aero ? career.staff.aero?.rating : null;
+  return aero ? technical * (1 - staffBalance.posts.aeroShare) + aero * staffBalance.posts.aeroShare : technical;
+};
+const isAero = (part) => Boolean(DEV.parts[part].aero);
+/** RF-HQ-02: what the buildings do for a design of this part tested this way. */
+const buildingsFor = (career, part, mix) => ({
+  speed: hqEffect(career, "designSpeed"),
+  aero: isAero(part) ? aeroYield({ mix, tunnel: hqEffect(career, "tunnelEfficiency"), cfd: hqEffect(career, "cfdEfficiency"), cfdAvailable: buildingAvailable("cfd", career.year) }) : 1,
+});
+/** What one unit costs this team: the factory makes it cheaper or dearer (RF-HQ-02). */
+export const unitCostOf = (career, part, pace = "normal") => roundMoney(unitCost(part, career.year, pace) * hqEffect(career, "manufacturingCost"));
+
+/** The design office: engineers' places, taken and in all. */
+export const officeOf = (career) => ({ used: officeUsed(career.rd), capacity: officeCapacity(slotsFor(userTeamOf(career).facility)) });
+
 /** What a design would cost, take and deliver - and what blocks it. */
-export const designQuote = (career, { part, pace = "normal", target = "now", focus = null }) => {
+export const designQuote = (career, { part, pace = "normal", target = "now", focus = null, squad = "standard", mix = "balanced" }) => {
   const team = userTeamOf(career);
   const parts = team.parts;
   const effectiveTarget = isWinter(career) ? "next" : target;
-  if (!parts || !parts.list.includes(part) || !DEV.paces[pace]) return { error: "invalid" };
+  if (!parts || !parts.list.includes(part) || !DEV.paces[pace] || !PROGRAMME.squads[squad] || !PROGRAMME.mixes[mix]) return { error: "invalid" };
+  const how = isAero(part) ? PROGRAMME.mixes[mix] : PROGRAMME.mixes.balanced;
+  const crew = PROGRAMME.squads[squad];
+  const site = buildingsFor(career, part, mix);
   const validFocus = focus && DEV.parts[part].stats[focus] !== undefined ? focus : null;
-  const technical = career.staff.technical?.rating ?? 60;
+  const technical = designerRating(career, part);
   const base = effectiveTarget === "now" ? career.rd.seasonGain : career.rd.nextGains;
   const pending = inFactory(career, effectiveTarget);
   const seasonGain = Object.fromEntries(AREA_LIST.map((area) => [area, (base[area] || 0) + (pending[area] || 0)]));
   const expected = expectedDesign({
-    part, pace, target: effectiveTarget, focus: validFocus, parts, car: team.car, bestRival: bestRivalOf(career), technical, facility: team.facility ?? 2, seasonGain, regulationChange: isRegulationReset(career.year + 1),
+    part, pace, target: effectiveTarget, focus: validFocus, parts, car: team.car, bestRival: bestRivalOf(career), technical, facility: team.facility ?? 2, seasonGain, regulationChange: isRegulationReset(career.year + 1), yields: { aero: site.aero, all: crew.quality },
   });
-  const rounds = designRounds(part, pace);
+  const rounds = designRounds(part, pace, (crew.work * how.work) / site.speed);
   const left = career.world.races.length - career.round;
-  const aeroCost = DEV.parts[part].aero ? aeroCostOf(part, pace) : null;
+  const base1 = isAero(part) ? aeroCostOf(part, pace) : null;
+  const aeroCost = base1 && { windTunnelRuns: Math.round(base1.windTunnelRuns * how.tunnel), cfdItems: Math.round(base1.cfdItems * how.cfd) };
   const aero = aeroResourcesOf(career);
   const blocked = [];
   if (!canDevelop(parts.supply, part)) blocked.push("customer");
   if (effectiveTarget === "now" && rounds > left) blocked.push("late");
   if (aero.active && aeroCost && (aeroCost.windTunnelRuns > aero.left.windTunnelRuns || aeroCost.cfdItems > aero.left.cfdItems)) blocked.push("aero");
-  if (career.rd.designs.length + career.rd.projects.length >= slotsFor(team.facility)) blocked.push("slots");
+  const office = officeOf(career);
+  if (office.used + crew.cells > office.capacity) blocked.push("slots");
   return {
     part,
     pace,
     target: effectiveTarget,
     focus: validFocus,
+    squad,
+    mix: isAero(part) ? mix : "balanced",
     cost: designCost(part, pace, career.year),
     rounds,
     failure: designFailure({ part, pace, technical, year: career.year }),
@@ -296,6 +325,8 @@ export const startDesign = (career, request) => {
     pace: quote.pace,
     target: quote.target,
     focus: quote.focus,
+    squad: quote.squad,
+    mix: quote.mix,
     roundsLeft: quote.rounds,
     rounds: quote.rounds,
     cost: quote.cost,
@@ -306,11 +337,67 @@ export const startDesign = (career, request) => {
     winter: isWinter(career),
     season: quote.target === "next" ? career.year + 1 : career.year,
   };
+  entry.truth = drawTruth({ failure: entry.failure, spread: mixOf(entry).spread, stream: substream(career.seed, "design-truth", career.year, entry.id) });
+  entry.reports = [];
   career.rd.designs.push(entry);
   logPaddock(career, { topic: "design", teamId: team.id, part: entry.part, cost: entry.cost, rounds: entry.rounds });
   charge(career, quote.cost, { part: quote.part, stage: "design", pace: quote.pace });
   spendAero(career, quote.aeroCost);
   return { ok: true, design: entry };
+};
+
+// ------------------------------------------------- while it is being designed
+
+const designById = (career, id) => career.rd.designs.find((entry) => entry.id === id) || null;
+/** What can still be done with a design: { rework, overtime, cancel }, each with its price or why not. */
+export const designOptions = (career, id) => {
+  const entry = designById(career, id);
+  if (!entry || career.ended) return null;
+  const left = career.world.races.length - career.round;
+  const money = (cost) => canPay(career, cost);
+  const { rework, overtime, cancel } = PROGRAMME;
+  const again = roundMoney(entry.cost * rework.cost);
+  const extra = roundMoney(entry.cost * overtime.cost);
+  const share = entry.roundsLeft / Math.max(1, entry.rounds);
+  return {
+    rework: { cost: again, rounds: rework.rounds, error: !entry.truth || entry.reworked ? "used" : entry.roundsLeft === entry.rounds ? "early" : entry.target === "now" && entry.roundsLeft + rework.rounds > left ? "late" : money(again) },
+    overtime: { cost: extra, rounds: -1, error: !entry.truth || entry.overtime ? "used" : entry.roundsLeft < 2 ? "short" : money(extra) },
+    cancel: { refund: roundMoney(entry.cost * share * cancel), error: null },
+  };
+};
+
+/** Test it again: a round more and a new answer, with much less risk. */
+export const reworkDesign = (career, id) => {
+  const option = designOptions(career, id)?.rework;
+  if (!option || option.error) return { error: option?.error || "invalid" };
+  const entry = designById(career, id);
+  charge(career, option.cost, { part: entry.part, stage: "rework" });
+  Object.assign(entry, { reworked: true, roundsLeft: entry.roundsLeft + option.rounds, rounds: entry.rounds + option.rounds, cost: entry.cost + option.cost, failure: Math.round(entry.failure * PROGRAMME.rework.failure * 1000) / 1000 });
+  entry.truth = drawTruth({ failure: entry.failure, spread: mixOf(entry).spread, stream: substream(career.seed, "design-truth", career.year, entry.id, "again") });
+  entry.reports = [];
+  return { ok: true, cost: option.cost };
+};
+
+/** Work the weekend: a round less, a little less gain. */
+export const overtimeDesign = (career, id) => {
+  const option = designOptions(career, id)?.overtime;
+  if (!option || option.error) return { error: option?.error || "invalid" };
+  const entry = designById(career, id);
+  charge(career, option.cost, { part: entry.part, stage: "overtime" });
+  const { yield: kept } = PROGRAMME.overtime;
+  const less = (map) => round2map(Object.fromEntries(Object.entries(map).map(([key, value]) => [key, value * kept])));
+  Object.assign(entry, { overtime: true, roundsLeft: entry.roundsLeft - 1, cost: entry.cost + option.cost, expected: { stats: less(entry.expected.stats), areas: less(entry.expected.areas) } });
+  return { ok: true, cost: option.cost };
+};
+
+/** Drop it: part of the money not spent yet comes back; the tunnel time does not. */
+export const cancelDesign = (career, id) => {
+  const option = designOptions(career, id)?.cancel;
+  if (!option) return { error: "invalid" };
+  const entry = designById(career, id);
+  career.rd.designs = career.rd.designs.filter((other) => other !== entry);
+  if (option.refund > 0) charge(career, -option.refund, { part: entry.part, stage: "cancelled" });
+  return { ok: true, refund: option.refund };
 };
 
 /** Build units of a design (RF-DEV-02); `fit` = 0, 1 or "both" fits them when they are ready. */
@@ -323,7 +410,7 @@ export const manufactureParts = (career, { designId, count = 1, fit = null }) =>
   const room = DEV.parts[design.part].maxUnits - unitsOfDesign(team.parts, career.rd.built, designId);
   const units = Math.max(0, Math.min(Math.round(count), room));
   if (units < 1) return { error: "units" };
-  const cost = unitCost(design.part, career.year) * units;
+  const cost = unitCostOf(career, design.part) * units;
   const money = canPay(career, cost);
   if (money) return { error: money };
   const targets = fit === "both" ? [0, 1] : fit === 0 || fit === 1 ? [fit] : [];
@@ -379,8 +466,14 @@ const progressUserDesigns = (career, team) => {
   const stream = substream(career.seed, "design", career.year, career.round);
   const { active, finished } = progressDesigns({ queue: career.rd.designs, stream });
   career.rd.designs = active;
+  active.filter((entry) => entry.truth).forEach((entry) => {
+    const report = reportOf({ entry, round: career.round + 1, stream: substream(career.seed, "design-report", career.year, entry.id, entry.roundsLeft, entry.reworked ? 1 : 0) });
+    const before = entry.reports?.some((old) => old.warned);
+    entry.reports = [...(entry.reports || []), report];
+    if (report.warned && !before) addInbox(career, { kind: "design-warning", part: entry.part, designId: entry.id });
+  });
   finished.forEach((entry) => {
-    growExpertise(team.parts, entry);
+    growExpertise(team.parts, entry, hqEffect(career, "expertiseGain"));
     const areas = Object.fromEntries(Object.entries(entry.expected.areas).map(([area, gain]) => [area, Math.round(gain * entry.factor * 100) / 100]));
     if (entry.target === "next") {
       Object.entries(areas).forEach(([area, gain]) => {
@@ -391,16 +484,28 @@ const progressUserDesigns = (career, team) => {
       entry.designId = design.id;
       // INC-3 (RF-DEV-02): a fresh part is immature, more at the Intense and Emergency paces.
       const gains = Object.fromEntries(Object.entries(entry.expected.stats).map(([stat, gain]) => [stat, gain * entry.factor]));
-      addImmaturity(design, immaturityOfUpgrade(gainPointsOf(design.part, gains), entry.pace));
+      addImmaturity(design, immaturityOfUpgrade(gainPointsOf(design.part, gains), entry.pace) * hqEffect(career, "partMaturity"));
       Object.entries(areas).forEach(([area, gain]) => {
         career.rd.seasonGain[area] = (career.rd.seasonGain[area] || 0) + Math.max(0, gain);
       });
       if (isUnitPart(design.part)) fitSpecIfUncounted(career, team, design);
     }
-    career.rd.done.unshift({ id: entry.id, part: entry.part, pace: entry.pace, target: entry.target, failed: entry.failed, areas, designId: entry.designId || null, year: career.year, round: career.round + 1 });
+    career.rd.done.unshift({ id: entry.id, part: entry.part, pace: entry.pace, target: entry.target, failed: entry.failed, factor: entry.factor, areas, designId: entry.designId || null, year: career.year, round: career.round + 1 });
     addInbox(career, { kind: entry.failed ? "design-failed" : "design-done", part: entry.part, target: entry.target, areas, designId: entry.designId || null });
   });
   career.rd.done = career.rd.done.slice(0, DEV.design.historyKept);
+};
+
+/** RF-HQ-02: the rigs find a little durability every week, in the parts the team makes itself. */
+const rigWork = (team, points) => {
+  if (!(points > 0) || !team.parts) return;
+  const ids = new Set(team.parts.loadout.flatMap((_, car) => team.parts.list.filter((part) => canDevelop(team.parts.supply, part)).map((part) => fitted(team.parts, car, part)?.design.id)).filter(Boolean));
+  ids.forEach((id) => {
+    const { stats } = team.parts.designs[id];
+    Object.keys(stats).filter((stat) => statArea(stat) === "reliability").forEach((stat) => {
+      stats[stat] = roundStat(Math.min(99, stats[stat] + points));
+    });
+  });
 };
 
 const progressBuilds = (career, team) => {
@@ -452,7 +557,7 @@ const applyDamage = (career, team) => {
           parts.loadout[seat][part] = spare.id;
           row.replaced = "spare";
         } else {
-          const cost = unitCost(part, career.year, "emergency");
+          const cost = unitCostOf(career, part, "emergency");
           const fresh = addItem(parts, hit.item.design, part);
           parts.loadout[seat][part] = fresh.id;
           charge(career, cost, { part, stage: "emergency" });
@@ -495,6 +600,7 @@ export const developmentAfterRace = (career) => {
   progressUserDesigns(career, team);
   if (summary) applyDamage(career, team);
   supplierUpgrade(team, career.world.races.length);
+  rigWork(team, hqEffect(career, "reliabilityGain") / Math.max(1, career.world.races.length));
   syncCar(team);
   if (summary) {
     const reliability = reliabilityByDriver(career);

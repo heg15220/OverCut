@@ -334,6 +334,7 @@ describe("RNF-06 save migration v1 -> v2", () => {
     expect(own(career).parts.expertise.floor).toBeTruthy();
     expect(career.units.components.map((comp) => comp.id)).toEqual(["engine", "gearbox"]);
     expect(career.units.drivers[own(career).drivers[0]].engine.used).toBeGreaterThanOrEqual(1);
+    career.hq.buildings.pitCrewCentre.level = 0; // RF-HQ-02: it trains the crew now, and the old save had none
     const entrants = entrantsFor(career).map((e) => ({ id: e.id, carRating: e.carRating, reliability: e.reliability, powerBias: e.powerBias, aeroBias: e.aeroBias }));
     expect(entrants).toEqual(fixture.entrants);
     // The v1 area project in the factory keeps running and the season goes on.

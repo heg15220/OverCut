@@ -66,7 +66,7 @@ export { registerEffect, registerHook, registerLines, registerMeasure, hasEffect
 
 /** Who to call for each type, in this career. */
 export const actorFor = (career, type) => ({
-  driver: `driver:${career.world.teams[career.teamId].drivers[0]}`, agent: `agent:${career.world.teams[career.teamId].drivers[0]}`, staff: `staff:${Object.values(career.staff).find(Boolean)?.id}`, sponsor: "sponsor:northline", supplier: "supplier:apex",
+  driver: `driver:${career.world.teams[career.teamId].drivers[0]}`, agent: `agent:${career.world.teams[career.teamId].drivers[0]}`, staff: `staff:${Object.values(career.staff).find((person) => person && !person.real)?.id}`, sponsor: "sponsor:northline", supplier: "supplier:apex",
   board: "board:1", investor: "investor:1", investors: "investors", team: `team:${Object.keys(career.world.teams).find((id) => id !== career.teamId)}`, media: "media:gazette",
 }[CONVERSATIONS[type].actors[0]]);
 

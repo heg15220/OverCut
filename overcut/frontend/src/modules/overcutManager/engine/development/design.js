@@ -25,6 +25,7 @@ import { moneyScale, roundMoney } from "../economy";
 import { AREA_LIST, addItem, areaShare, expertiseOf, fitted, isBodyPart, isUnitPart, itemById, roundStat, statArea, syncCar } from "./parts";
 import { canDevelop } from "./supply";
 import { testingRisk } from "./aero";
+import { drawTruth } from "./programme";
 
 export const PACES = Object.keys(DEV.paces).filter((key) => !key.startsWith("$"));
 
@@ -38,7 +39,8 @@ export const latestDesign = (parts, part) =>
 
 export const designCost = (part, pace, year) => roundMoney(DEV.parts[part].designCost * DEV.paces[pace].cost * moneyScale(year));
 
-export const designRounds = (part, pace) => Math.max(1, Math.round(DEV.parts[part].designRounds * DEV.paces[pace].rounds));
+/** `work` multiplies the time: the squad, the way it is tested and the design centre (RF-HQ-02). */
+export const designRounds = (part, pace, work = 1) => Math.max(1, Math.round(DEV.parts[part].designRounds * DEV.paces[pace].rounds * work));
 
 export const unitCost = (part, year, pace = "normal") => roundMoney((DEV.parts[part].unitCost || 0) * DEV.paces[pace].cost * moneyScale(year));
 
@@ -50,7 +52,7 @@ export const designFailure = ({ part, pace, technical = 60, year }) =>
  * `context`: { parts, car (team.car), bestRival (per area), technical, facility,
  * seasonGain (per area, this target), regulationChange }.
  */
-export const expectedDesign = ({ part, pace, target, focus, parts, car, bestRival, technical = 60, facility = 2, seasonGain = {}, regulationChange = false }) => {
+export const expectedDesign = ({ part, pace, target, focus, parts, car, bestRival, technical = 60, facility = 2, seasonGain = {}, regulationChange = false, yields = {} }) => {
   const spec = DEV.parts[part];
   const staff = D.staffBase + technical * D.staffPerPoint;
   const factory = D.factoryBase + facility * D.factoryPerLevel;
@@ -66,7 +68,7 @@ export const expectedDesign = ({ part, pace, target, focus, parts, car, bestRiva
     const allowed = (expertise - 50) * DEV.expertise.ceiling;
     const ceiling = clamp(1 - Math.max(0, lead - allowed) / D.leadSoftness, D.ceilingMin, 1);
     const saturation = 1 / (1 + Math.max(0, seasonGain[area] || 0) / (area === "reliability" ? D.saturationReliability : D.saturation));
-    const gain = base * staff * factory * ceiling * saturation * quality * DEV.paces[pace].quality * nextYear;
+    const gain = base * staff * factory * ceiling * saturation * quality * DEV.paces[pace].quality * nextYear * (yields[area] ?? 1) * (yields.all ?? 1);
     const own = Object.keys(spec.stats).filter((stat) => statArea(stat) === area);
     own.forEach((stat) => {
       const tilt = focus ? (stat === focus ? D.focusBoost : D.focusOthers) : 1;
@@ -79,8 +81,6 @@ export const expectedDesign = ({ part, pace, target, focus, parts, car, bestRiva
   });
   return { stats, areas };
 };
-
-const round2 = (value) => Math.round(value * 100) / 100;
 
 /**
  * Advance the player's designs one round. Returns { finished } with the new
@@ -96,10 +96,9 @@ export const progressDesigns = ({ queue, stream }) => {
       active.push(next);
       return;
     }
-    const failed = stream.chance(entry.failure);
-    const luck = clamp(stream.normal(1, D.luckSd), D.luckMin, D.luckMax);
-    const factor = failed ? (stream.chance(0.5) ? D.failedBad : D.failedGood) : luck;
-    finished.push({ ...next, failed, factor: round2(factor) });
+    // Ordered with a programme: its result was drawn that day (programme.js). Before it, now.
+    const { failed, factor } = entry.truth || drawTruth({ failure: entry.failure, stream });
+    finished.push({ ...next, failed, factor });
   });
   return { active, finished };
 };
@@ -119,11 +118,11 @@ export const realiseDesign = (parts, entry) => {
 };
 
 /** RF-DEV-03: expertise grows with every design, more at the Intense pace and on the focused stat. */
-export const growExpertise = (parts, entry) => {
+export const growExpertise = (parts, entry, gain = 1) => {
   if (!parts.expertise) return;
   const table = (parts.expertise[entry.part] ||= {});
   Object.keys(DEV.parts[entry.part].stats).forEach((stat) => {
-    const growth = DEV.expertise.growth * DEV.paces[entry.pace].expertise * (entry.focus === stat ? DEV.expertise.focusGrowth : 1) * (entry.failed ? DEV.expertise.failedGrowth : 1);
+    const growth = gain * DEV.expertise.growth * DEV.paces[entry.pace].expertise * (entry.focus === stat ? DEV.expertise.focusGrowth : 1) * (entry.failed ? DEV.expertise.failedGrowth : 1);
     table[stat] = Math.round(clamp((table[stat] ?? 50) + growth, 0, DEV.expertise.max) * 10) / 10;
   });
 };

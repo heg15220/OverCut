@@ -381,7 +381,7 @@ export const startNextSeason = (context, career, { teamId = career.teamId, inter
   career.finances.sponsors = career.finances.sponsors.filter((deal) => deal.until >= year);
   career.finances.season = { income: 0, spend: 0 };
   Object.values(career.staff).forEach((person) => {
-    if (person) person.age += 1;
+    if (person?.age) person.age += 1;
   });
 
   if (switching || !world.teams[career.teamId]) {
@@ -390,7 +390,7 @@ export const startNextSeason = (context, career, { teamId = career.teamId, inter
     career.teamId = target;
     gestionSwitchTeam(career, previousTeamId); // DF-7
     career.owner = false;
-    career.staff = startingStaff({ prestige: team.prestige, year, seed: `${career.seed}-${target}`, headquarters: 0 });
+    career.staff = startingStaff({ prestige: team.prestige, year, seed: `${career.seed}-${target}`, headquarters: 0, teamId: target });
     career.rd.projects = [];
     career.finances.lastPosition = career.history[career.history.length - 1]?.constructorChampion === target ? 1 : Math.ceil(Object.keys(world.teams).length / 2);
     career.finances.balance = Math.round((sponsorIncome(team.prestige, year) + prizeMoney(career.finances.lastPosition, Object.keys(world.teams).length, year)) * 0.4);

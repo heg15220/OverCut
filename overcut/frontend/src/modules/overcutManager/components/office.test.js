@@ -1,7 +1,7 @@
 /**
- * The Office screen (RF-FIN-01..05, RF-HQ-01..03): every tab renders, from a
+ * The Office screen (RF-FIN-01..05): every tab renders, from a
  * fresh career and from a version-1 save without the new fields (RNF-06), and
- * an HQ upgrade and a sponsor signature go through `act`.
+ * a sponsor signature goes through `act`.
  */
 
 import React from "react";
@@ -44,10 +44,7 @@ describe("Office", () => {
     expect(screen.getAllByText(/cost cap|techo de gasto/i).length).toBeGreaterThan(0);
     tab(/transactions|movimientos/i);
     expect(screen.getByText(/books balance|cuentas cuadradas/i)).toBeInTheDocument();
-    tab(/facilities|instalaciones/i);
-    const upgrade = screen.getAllByRole("button", { name: /upgrade to|mejorar a/i })[0];
-    fireEvent.click(upgrade);
-    expect(career.hq.log[0].kind).toBe("upgrade-start");
+    expect(career.hq.buildings.factory.level).toBeGreaterThan(0);
     tab(/sponsors|patrocinio/i);
     const before = career.finances.sponsors.length;
     const review = screen.getAllByRole("button", { name: /review contract|ver contrato/i })[0];

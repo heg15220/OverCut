@@ -13,16 +13,15 @@ import {
   CATEGORIES, acceptSponsorOffer, auditFinances, budgetByCategory, declineSponsorOffer, engineSupplyIncome, ensureFinance, freeSponsorSlots,
   seasonBudget, sponsorSector, transactions,
 } from "../engine/finance";
-import { HQ_BUILDINGS, HQ_MAX_LEVEL, activeUpgrades, buildingAvailable, ensureHq, hqEffect, hqMaintenancePerRace, repairBuilding, repairQuote, startUpgrade, upgradeQuote } from "../engine/hq";
-import hqData from "../data/balance/hq.json";
+import { ensureHq } from "../engine/hq";
 import boardData from "../data/balance/board.json";
 import sponsorData from "../data/balance/sponsors.json";
 import { useManager } from "./context";
-import { Badge, DataTable, EmptyState, Meter, PageHeader, Panel, StatTile, Tabs, TeamStripe } from "./atoms";
+import { Badge, DataTable, EmptyState, PageHeader, Panel, StatTile, Tabs, TeamStripe } from "./atoms";
 import { Amount, Delta, Facts } from "./dataScreen";
 import LineChart from "./lineChart";
-import { IconLevelUp, IconWrench, IconStar, IconGauge, IconTrophy, IconWallet, IconLock, IconGearbox, IconBook, IconBriefcase, IconTransfer } from "./icons";
-import { CAP_STATE, CONFIDENCE_REASON, HQ_EFFECT_SHORT, OBJECTIVE_STATE, SPONSOR_BONUS, TX_KIND, money, objectiveText, ordinal, pick, t } from "./texts";
+import { IconStar, IconGauge, IconTrophy, IconWallet, IconLock, IconGearbox, IconBook, IconBriefcase, IconTransfer } from "./icons";
+import { CAP_STATE, CONFIDENCE_REASON, OBJECTIVE_STATE, SPONSOR_BONUS, TX_KIND, money, objectiveText, ordinal, pick, t } from "./texts";
 import "./styles/office.css";
 import { ContractButton, contractAmount, contractPeriod } from "./Contract";
 
@@ -37,7 +36,6 @@ const TABS = [
   { value: "board", label: () => t("Directiva", "Board") },
   { value: "budget", label: () => t("Presupuesto", "Budget") },
   { value: "ledger", label: () => t("Movimientos", "Transactions") },
-  { value: "hq", label: () => t("Instalaciones", "Facilities") },
   { value: "sponsors", label: () => t("Patrocinio", "Sponsors") },
 ];
 
@@ -445,139 +443,6 @@ const LedgerTab = ({ career }) => {
   );
 };
 
-/* ------------------------------------------------------------------- HQ */
-
-const formatEffect = (key, value) => {
-  const meta = hqData.effectKeys[key];
-  if (key === "hospitalityIncome") return money(value);
-  if (key === "forecastAccuracy") return `${Math.round(value * 100)}%`;
-  if (meta.neutral === 1) return `×${Number(value).toFixed(2)}`;
-  return meta.integer ? String(Math.round(value)) : String(Math.round(value * 10) / 10);
-};
-
-const Levels = ({ level }) => (
-  <span className="mn-of-levels" role="img" aria-label={t(`Nivel ${level} de ${HQ_MAX_LEVEL}`, `Level ${level} of ${HQ_MAX_LEVEL}`)}>
-    {Array.from({ length: HQ_MAX_LEVEL }, (_, index) => (
-      <i key={index} className={index < level ? "is-on" : ""} />
-    ))}
-  </span>
-);
-
-const HQ_ERRORS = {
-  money: () => t("No hay dinero suficiente", "Not enough money"),
-  slots: () => t("Ya hay demasiadas obras en marcha", "Too many works under way"),
-  busy: () => t("Ya está en obras", "Already being upgraded"),
-  max: () => t("Nivel máximo", "Top level"),
-  none: () => t("No necesita reparación", "No repair needed"),
-};
-
-const Building = ({ career, spec, act, onMessage }) => {
-  const building = career.hq.buildings[spec.id];
-  const available = buildingAvailable(spec.id, career.year);
-  const quote = upgradeQuote(career, spec.id);
-  const repair = repairQuote(career, spec.id);
-  const good = hqData.condition.goodCondition;
-  const level = building.level || 0;
-  const run = (fn, done) => {
-    const result = act(fn);
-    onMessage(result?.ok ? { text: done } : { text: (HQ_ERRORS[result?.error] || (() => result?.error))(), bad: true });
-  };
-  return (
-    <article className={`mn-of-building${available ? "" : " is-locked"}`} aria-label={pick(spec)}>
-      <header>
-        <h3>{pick(spec)}</h3>
-        {available ? <Levels level={level} /> : null}
-        <span className="mn-of-building__level">{!available ? t(`Desde ${spec.availableFrom}`, `From ${spec.availableFrom}`) : level ? t(`Nivel ${level}`, `Level ${level}`) : t("Sin construir", "Not built")}</span>
-      </header>
-
-      {level > 0 && (
-        <div className="mn-of-building__cond">
-          <span>{t("Estado", "Condition")}</span>
-          <Meter value={building.condition} tone={building.condition < good ? (building.condition < good - 20 ? "neg" : "warn") : "pos"} width="100%" label={t("Estado", "Condition")} />
-          <b>{Math.round(building.condition)}%</b>
-        </div>
-      )}
-
-      <dl className="mn-of-effects">
-        {Object.keys(spec.effects).map((key) => {
-          const next = level < HQ_MAX_LEVEL ? spec.effects[key][level] : null;
-          return (
-            <div key={key} title={pick(hqData.effectKeys[key], key)}>
-              <dt>{HQ_EFFECT_SHORT[key] ? HQ_EFFECT_SHORT[key]() : key}</dt>
-              <dd>
-                {formatEffect(key, hqEffect(career, key))}
-                {available && next !== null && next !== undefined && <small>{` → ${formatEffect(key, next)}`}</small>}
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
-
-      {building.upgrade && (
-        <p className="mn-of-building__works">
-          <Badge tone="accent" dot>
-            {t(`Obras: nivel ${building.upgrade.to} en ${building.upgrade.roundsLeft} GP`, `Works: level ${building.upgrade.to} in ${building.upgrade.roundsLeft} GP`)}
-          </Badge>
-        </p>
-      )}
-
-      {available && (
-        <footer>
-          {!quote.error && (
-            <button type="button" className="mn-btn mn-btn--sm" onClick={() => run((c) => startUpgrade(c, spec.id), t(`${pick(spec)}: obras empezadas`, `${pick(spec)}: works started`))} aria-label={level ? t(`Mejorar a ${quote.to}`, `Upgrade to ${quote.to}`) : t("Construir", "Build")}>
-              <IconLevelUp size={16} />
-              {level ? t(`Mejorar a ${quote.to}`, `Upgrade to ${quote.to}`) : t("Construir", "Build")}
-              <span className="mn-of-building__cost">
-                {money(quote.cost)} · {quote.rounds} GP
-              </span>
-            </button>
-          )}
-          {!repair.error && repair.missing > 0 && (
-            <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={() => run((c) => repairBuilding(c, spec.id), t(`${pick(spec)} reparado`, `${pick(spec)} repaired`))} aria-label={t("Reparar", "Repair")}>
-              <IconWrench size={16} />
-              {t("Reparar", "Repair")}
-              <span className="mn-of-building__cost">{money(repair.cost)}</span>
-            </button>
-          )}
-          {quote.error === "max" && <span className="mn-ds-note">{t("Nivel máximo", "Top level")}</span>}
-        </footer>
-      )}
-    </article>
-  );
-};
-
-const HqTab = ({ career, act }) => {
-  const [message, setMessage] = useState(null);
-  const built = HQ_BUILDINGS.filter((spec) => career.hq.buildings[spec.id]?.level > 0);
-  const avgCondition = built.length ? Math.round(built.reduce((sum, spec) => sum + career.hq.buildings[spec.id].condition, 0) / built.length) : 0;
-  const works = activeUpgrades(career);
-  return (
-    <div className="mn-ds__grid">
-      <div className="mn-ds__tiles">
-        <StatTile label={t("Obras en marcha", "Works under way")} value={`${works.length}/${hqData.maxConcurrentUpgrades}`} hint={t("a la vez como máximo", "at most at once")} />
-        <StatTile label={t("Estado medio", "Average condition")} value={avgCondition} unit="%" hint={t(`rinde al 100% desde el ${hqData.condition.goodCondition}%`, `full yield from ${hqData.condition.goodCondition}%`)} />
-        <StatTile label={t("Mantenimiento", "Upkeep")} value={money(hqMaintenancePerRace(career))} hint={t("por Gran Premio", "per Grand Prix")} />
-        <StatTile label={t("Caja", "Balance")} value={money(career.finances.balance)} hint={t("para obras y reparaciones", "for works and repairs")} />
-      </div>
-      <div className="mn-ds__full">
-        <div className="mn-of-hq-head">
-          <p className="mn-ds-note">{t("Cada edificio se desgasta un poco en cada GP; por debajo del 70% rinde menos. Mejorar cuesta dinero y varias carreras.", "Every building wears a little each GP; below 70% it yields less. Upgrading costs money and several races.")}</p>
-          {message && (
-            <p className={`mn-ds-flash${message.bad ? " is-bad" : ""}`} role="status">
-              {message.text}
-            </p>
-          )}
-        </div>
-        <div className="mn-of-buildings">
-          {HQ_BUILDINGS.map((spec) => (
-            <Building key={spec.id} career={career} spec={spec} act={act} onMessage={setMessage} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
-
 /* -------------------------------------------------------------- sponsors */
 
 const tierLabel = (id) => pick(sponsorData.tiers.find((tier) => tier.id === id), id);
@@ -710,7 +575,6 @@ export default function Office() {
       {tab === "board" && <BoardTab career={career} />}
       {tab === "budget" && <BudgetTab career={career} />}
       {tab === "ledger" && <LedgerTab career={career} />}
-      {tab === "hq" && <HqTab career={career} act={act} />}
       {tab === "sponsors" && <SponsorsTab career={career} act={act} />}
     </div>
   );

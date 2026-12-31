@@ -14,7 +14,7 @@ import { ManagerContext } from "./context";
 import Standings from "./Standings";
 import Calendar from "./Calendar";
 import Market from "./Market";
-import Staff from "./Staff";
+import Technicians from "./staff/Technicians";
 
 jest.mock("../../../helpers/sourceTictactoeImages", () => {
   const resolve = () => "logo.png";
@@ -78,10 +78,11 @@ describe("data screens", () => {
   });
 
   it("RF-STF-04, RF-FIN-01 §7.2 hiring only takes effect after the staff contract is signed", () => {
-    mount(Staff, career);
-    const table = screen.getAllByRole("table")[1];
+    mount(Technicians, career);
+    const pick = screen.getByRole("region", { name: /catalogue|catálogo/i });
     const before = career.staff.technical.name;
-    fireEvent.click(within(table).getAllByRole("button", { name: /hire|contratar/i })[0]);
+    fireEvent.click(within(pick).getAllByRole("button", { pressed: false })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^(hire|contratar)$/i }));
     expect(screen.getByRole("dialog")).toHaveTextContent(before);
     expect(career.staff.technical.name).toBe(before);
     fireEvent.click(screen.getByRole("button", { name: /sign contract|firmar contrato/i }));

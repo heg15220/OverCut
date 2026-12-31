@@ -12,6 +12,7 @@ import { ORDER } from "../dialogue/contract";
 import { driverDeal } from "../parties/driver";
 import { rivalDeal } from "../parties/rival";
 import { staffDeal } from "../parties/staff";
+import { staysAround } from "../../staffCatalog";
 import { registerFact, registerHook, registerLines, registerMatterSource, registerParty } from "../registry";
 import { staffAfterRace, staffArrivals, staffMatters, staffNewSeason, staffPerson } from "../staffMarket";
 
@@ -22,7 +23,7 @@ export const register = () => {
   registerLines("staff", staffLines);
   registerParty(rivalDeal);
   registerLines("rival", rivalLines);
-  registerFact("staff.castable", (career, { id }) => Boolean(staffPerson(career, id)) && staffPerson(career, id).real !== true);
+  registerFact("staff.castable", (career, { id }) => staysAround(id, career.year) && Boolean(staffPerson(career, id)));
   registerFact("staff.name", (career, { id }) => staffPerson(career, id)?.name || "");
   registerHook("afterRace", ORDER.afterRace.arrivals, staffAfterRace);
   registerHook("winterTick", ORDER.tick.arrivals, staffArrivals);

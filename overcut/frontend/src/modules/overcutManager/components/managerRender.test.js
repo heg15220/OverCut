@@ -178,18 +178,21 @@ describe("OvercutManager", () => {
     expect(screen.getByTestId("manager-root")).toHaveTextContent("Ferrari");
 
     // Every section mounts under its own title, which takes the focus (GESTION-VIVA §9.1, RNF-09).
-    ["Messages", "Agenda", "Drivers", "Engineers", "Market", "Car", "Factory & R&D", "Facilities", "Budget", "Sponsorship", "Board", "Championship", "Home"].forEach((label) => {
+    for (const label of ["Messages", "Agenda", "Drivers", "Engineers", "Market", "Car", "Factory & R&D", "Facilities", "Budget", "Sponsorship", "Board", "Championship", "Home"]) {
       goTo((name) => name.split(",")[0].trim() === label);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(label);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
+      await waitFor(() => expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(label));
+      await waitFor(() => expect(screen.getByRole("heading", { level: 1 })).toHaveFocus());
       // The text of the sponsorship desk belongs to Office.js.
       if (label !== "Sponsorship") expect(document.body).not.toHaveTextContent(/RF-[A-Z]{3}/);
-    });
+    }
 
     // Commission a part.
-    goTo("Car");
-    fireEvent.click(screen.getByRole("button", { name: /commission/i }));
-    expect(screen.getByText(/in the factory/i)).toBeInTheDocument();
+    goTo("Factory & R&D");
+    fireEvent.click(within(await screen.findByRole("region", { name: "Parts" })).getByRole("button", { name: /floor/i }));
+    fireEvent.click(screen.getByRole("button", { name: /new design/i }));
+    fireEvent.click(screen.getByRole("button", { name: /choose tests and team/i }));
+    fireEvent.click(screen.getByRole("button", { name: /commission design/i }));
+    expect(screen.getByText(/floor: design commissioned/i)).toBeInTheDocument();
 
     // The weekend: practice, qualifying, a simulated race, the result.
     goTo(/^home/i);

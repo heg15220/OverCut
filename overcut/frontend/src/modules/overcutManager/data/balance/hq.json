@@ -10,6 +10,19 @@
     "effectAtZero": 0.4,
     "repairCostPerPoint": 60000
   },
+  "upkeep": {
+    "$comment": "Plan de mantenimiento que elige el jugador: factor de la factura anual y del desgaste por GP (NV, valores del juego).",
+    "default": "standard",
+    "plans": {
+      "basic": { "cost": 0.6, "wear": 1.7 },
+      "standard": { "cost": 1, "wear": 1 },
+      "full": { "cost": 1.5, "wear": 0.25 }
+    }
+  },
+  "works": {
+    "$comment": "Fases de una obra por parte hecha (0..1): lo que se ve en la sede y se lee en la ficha.",
+    "stages": [ { "id": "ground", "from": 0 }, { "id": "frame", "from": 0.25 }, { "id": "facade", "from": 0.55 }, { "id": "fitout", "from": 0.8 } ]
+  },
   "startingLevels": {
     "$comment": "RF-HQ-03: tamaño real del equipo en el año de inicio. size = prestige·wPrestige + posición real (1 = mejor)·wPosition + presupuesto relativo·wBudget; nivel = 1 + size·4 + offset del edificio. Equipo propio: backer.facility como size (nivel de fábrica) con el mismo offset.",
     "wPrestige": 0.45,
@@ -36,7 +49,9 @@
     "hospitalityIncome": { "neutral": 0, "es": "Ingresos de hospitality por GP (USD 2024)", "en": "Hospitality income per GP (2024 USD)" },
     "fanGrowth": { "neutral": 0, "es": "Afición extra por GP", "en": "Extra fans per GP" },
     "pitStopBonus": { "neutral": 0, "es": "Puntos extra de rating del equipo de boxes", "en": "Extra pit crew rating points" },
-    "reliabilityGain": { "neutral": 0, "es": "Puntos de fiabilidad ganados por temporada", "en": "Reliability points gained per season" }
+    "reliabilityGain": { "neutral": 0, "es": "Puntos de fiabilidad ganados por temporada", "en": "Reliability points gained per season" },
+    "partMaturity": { "neutral": 1, "es": "Multiplicador de la inmadurez de las piezas nuevas (menos es mejor)", "en": "Immaturity multiplier of new parts (lower is better)" },
+    "staffAppeal": { "neutral": 0, "es": "Puntos de atractivo ante los técnicos del mercado", "en": "Appeal points for engineers on the market" }
   },
   "buildings": [
     {
@@ -114,6 +129,23 @@
       "maintenancePerSeason": [300000, 500000, 800000, 1100000, 1500000],
       "degradationPerRound": 0.6,
       "effects": { "reliabilityGain": [0, 0.5, 1, 1.5, 2] }
+    },
+    {
+      "id": "compositeShop", "es": "Taller de composites", "en": "Composite shop", "availableFrom": 1981, "startOffset": -1,
+      "$note": "Primer monocasco de fibra de carbono en F1: McLaren MP4/1, 1981. Antes no hay edificio.",
+      "upgradeCost": [5000000, 8000000, 13000000, 19000000],
+      "upgradeRounds": [2, 3, 3, 4],
+      "maintenancePerSeason": [300000, 500000, 800000, 1200000, 1600000],
+      "degradationPerRound": 0.7,
+      "effects": { "partMaturity": [1.1, 1, 0.88, 0.76, 0.65] }
+    },
+    {
+      "id": "staffCampus", "es": "Residencia y formación", "en": "Staff campus", "availableFrom": 1950, "startOffset": -1,
+      "upgradeCost": [3000000, 5000000, 8000000, 12000000],
+      "upgradeRounds": [2, 2, 3, 3],
+      "maintenancePerSeason": [250000, 400000, 650000, 950000, 1300000],
+      "degradationPerRound": 0.5,
+      "effects": { "staffAppeal": [0, 1.5, 3, 4.5, 6] }
     }
   ]
 }

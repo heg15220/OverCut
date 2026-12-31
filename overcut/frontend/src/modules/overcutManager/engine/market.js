@@ -28,6 +28,7 @@ import { carRatingOf } from "./car";
 import { driverSalary, moneyScale, roundMoney, staffSalary } from "./economy";
 import { legacyLedger } from "./finance/ledger";
 import { inventPerson } from "./names";
+import { STAFF_POSTS, incumbentOf, postsFor } from "./staffCatalog";
 import { driversOf, releaseDriver, signForTeam, teamsByPace } from "./world";
 import { MARKET, careerDesirability, isProtected } from "./marketAI";
 import { eligibleYear } from "./academy";
@@ -474,19 +475,27 @@ export const setRole = (career, driverId, role) => {
 
 // ------------------------------------------------------------------ staff
 
-export const STAFF_ROLES = ["technical", "engineering", "operations", "commercial"];
+export const STAFF_ROLES = STAFF_POSTS;
 
-/** The people the team starts with: as good as the team's money could buy. */
 /** The middle rating of the people a team of this prestige starts with. */
 export const startingStaffRating = ({ prestige, headquarters = 0 }) => 48 + prestige * 34 + headquarters;
 
-export const startingStaff = ({ prestige, year, seed, headquarters = 0 }) => {
+/**
+ * The people the team starts with: whoever really held each post that season (RF-STF-01) and, where no source says, an
+ * invented person as good as the team's money could buy. A team of your own has no history: everybody is invented.
+ */
+export const startingStaff = ({ prestige, year, seed, headquarters = 0, teamId = null }) => {
   const stream = substream(seed, "staff", year);
   const staff = {};
-  STAFF_ROLES.forEach((role) => {
+  // The aerodynamicist is drawn last, so the others are the same people they were before the post existed.
+  [...STAFF_ROLES.filter((role) => role !== "aero"), "aero"].filter((role) => postsFor(year).includes(role)).forEach((role) => {
     const person = inventPerson(stream);
     const rating = clamp(Math.round(startingStaffRating({ prestige, headquarters }) + stream.normal(0, 5)), 35, 92);
-    staff[role] = { id: `${role}-${year}-0`, role, ...person, rating, age: stream.int(34, 58), salary: staffSalary(rating, year) };
+    const age = stream.int(34, 58);
+    const known = teamId && incumbentOf(teamId, year, role);
+    staff[role] = known
+      ? { id: known.id, role, name: known.name, nat: known.nat, rating: known.rating, doubt: known.doubt, age: known.age, salary: staffSalary(known.rating, year), real: true }
+      : { id: `${role}-${year}-0`, role, ...person, rating, age, salary: staffSalary(rating, year), real: false };
   });
   return staff;
 };

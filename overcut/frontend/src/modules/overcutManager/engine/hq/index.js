@@ -22,6 +22,11 @@
  *   fanGrowth           hospitality   extra fans per GP (0)
  *   pitStopBonus        pitCrewCentre extra pit crew rating points (0, from 1994)
  *   reliabilityGain     reliabilityLab reliability points per season (0)
+ *   partMaturity        compositeShop immaturity multiplier of new parts (lower is better, 1, from 1981)
+ *   staffAppeal         staffCampus   points that make engineers look at you (0)
+ *
+ * Who reads each one: development/index.js (design, making, tunnel, CFD, maturity, reliability), career.js (simulator, pit
+ * crew, forecast), finance/index.js (hospitality) and gestion/staffMarket.js (appeal). A test keeps every key wired.
  *
  * The player's buildings live on `career.hq` (they persist across seasons); a
  * rival's are derived from its size each time (`team.buildings` if a later
@@ -106,7 +111,10 @@ export const ensureHq = (career) => {
   if (!career?.world?.teams?.[career.teamId]) return career?.hq || null;
   if (!career.hq || career.hq.teamId !== career.teamId) return createHq(career);
   HQ_BUILDINGS.forEach((building) => {
-    if (!career.hq.buildings[building.id]) career.hq.buildings[building.id] = freshBuilding(0);
+    if (career.hq.buildings[building.id]) return;
+    // A building this version adds: the team has had one of its size all along.
+    const levels = startingLevels(career.world.teams[career.teamId], career.year, { teamCount: Object.keys(career.world.teams).length });
+    career.hq.buildings[building.id] = freshBuilding(levels[building.id]);
   });
   if (!Array.isArray(career.hq.log)) career.hq.log = [];
   return career.hq;
@@ -246,15 +254,59 @@ export const repairBuilding = (career, id) => {
   return { ok: true, ...quote };
 };
 
+/** Every building below 100 %, repaired in one go: what it costs. */
+export const repairAllQuote = (career) => {
+  const list = Object.keys(ensureHq(career).buildings).map((id) => repairQuote(career, id)).filter((quote) => !quote.error && quote.missing > 0);
+  return { list, cost: list.reduce((sum, quote) => sum + quote.cost, 0) };
+};
+export const repairAll = (career) => {
+  const { list, cost } = repairAllQuote(career);
+  if (!list.length) return { error: "none" };
+  if (career.finances.balance < cost) return { error: "money" };
+  list.forEach((quote) => repairBuilding(career, quote.id));
+  return { ok: true, cost, count: list.length };
+};
+
+// ------------------------------------------------------------ upkeep plan and works
+
+export const UPKEEP_PLANS = Object.keys(hqData.upkeep.plans);
+export const upkeepPlanOf = (career) => (hqData.upkeep.plans[career.hq?.plan] ? career.hq.plan : hqData.upkeep.default);
+export const setUpkeepPlan = (career, plan) => {
+  if (!hqData.upkeep.plans[plan]) return { error: "invalid" };
+  ensureHq(career).plan = plan;
+  return { ok: true };
+};
+
+/** How far the works on a building are: { to, roundsLeft, rounds, share, stage } or null. */
+export const worksOf = (career, id) => {
+  const building = career.hq?.buildings?.[id];
+  if (!building?.upgrade) return null;
+  const rounds = Math.max(building.upgrade.roundsLeft, SPEC[id].upgradeRounds[Math.max(0, building.upgrade.to - 2)]);
+  const share = clamp(1 - building.upgrade.roundsLeft / rounds, 0, 1);
+  const stage = [...hqData.works.stages].reverse().find((entry) => share >= entry.from).id;
+  return { ...building.upgrade, rounds, share, stage };
+};
+
+/** Where the player's building stands on the grid: { place, of, mean } by level (the rivals' come from their size). */
+export const buildingRank = (career, id) => {
+  const teams = Object.values(career.world.teams);
+  const own = ensureHq(career).buildings[id]?.level || 0;
+  const others = teams.filter((team) => team.id !== career.teamId).map((team) => teamBuilding(team, id, career.year, teams.length).level || 0);
+  return { place: 1 + others.filter((level) => level > own).length, of: teams.length, mean: Math.round((others.reduce((sum, level) => sum + level, 0) / Math.max(1, others.length)) * 10) / 10 };
+};
+
+/** The rating the pit wall gives the crew: the chief mechanic and the practice they get (pitStopBonus). */
+export const crewRating = (career) => clamp((career.staff?.operations?.rating ?? 60) + hqEffect(career, "pitStopBonus"), 0, 99);
+
 /** Season maintenance of every built building, per Grand Prix (scaled dollars). */
-export const hqMaintenancePerRace = (career) => {
+export const hqMaintenancePerRace = (career, plan = upkeepPlanOf(career)) => {
   ensureHq(career);
   const races = Math.max(1, career.world.races.length);
   const total = Object.entries(career.hq.buildings).reduce((sum, [id, building]) => {
     if (!building.level) return sum;
     return sum + SPEC[id].maintenancePerSeason[building.level - 1];
   }, 0);
-  return scaled(career, total / races);
+  return scaled(career, (total * hqData.upkeep.plans[plan].cost) / races);
 };
 
 /**
@@ -265,9 +317,10 @@ export const hqMaintenancePerRace = (career) => {
 export const hqAdvance = (career, rounds = 1) => {
   ensureHq(career);
   const finished = [];
+  const wear = hqData.upkeep.plans[upkeepPlanOf(career)].wear;
   for (let step = 0; step < rounds; step += 1) {
     Object.entries(career.hq.buildings).forEach(([id, building]) => {
-      if (building.level > 0) building.condition = Math.max(0, Math.round((building.condition - SPEC[id].degradationPerRound) * 10) / 10);
+      if (building.level > 0) building.condition = Math.max(0, Math.round((building.condition - SPEC[id].degradationPerRound * wear) * 10) / 10);
       if (!building.upgrade) return;
       building.upgrade.roundsLeft -= 1;
       if (building.upgrade.roundsLeft > 0) return;

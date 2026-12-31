@@ -3,7 +3,7 @@
  * screens from ./lanes; while one is missing the current screen opens in its place, so nothing here is ever a dead end.
  */
 
-import React, { useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import { ownTeamOf } from "../../engine/ownTeam";
 import { mattersOf } from "../../engine/gestion/matters";
 import { isPendingDecision } from "../../engine/inbox";
@@ -23,7 +23,6 @@ import Messages from "../Inbox";
 import MyTeam from "../ownTeam/MyTeam";
 import Office from "../Office";
 import Paddock from "../Paddock";
-import Staff from "../Staff";
 import Central from "../Central";
 import Settings from "./Settings";
 import miEquipo from "./lanes/miEquipo";
@@ -98,24 +97,16 @@ const PaddockAt = ({ view }) => {
   const inner = useMemo(() => ({ ...value, section: { id: "market", params: { tab: view } } }), [value, view]);
   return <ManagerContext.Provider value={inner}><Paddock key={view} /></ManagerContext.Provider>;
 };
-/** The car screen of today, from its design office down. */
-const CarFactory = () => {
-  useEffect(() => {
-    document.querySelector(".mn-carx-new")?.closest(".mn-panel")?.scrollIntoView?.({ block: "center" });
-  }, []);
-  return <Car />;
-};
-
 /** What opens while a lane has not brought its screen. */
 const FALLBACK = {
-  today: Central, messages: Messages, agenda: Agenda, drivers: Drivers, technicians: Staff, car: Car, factory: CarFactory, championship: Championship, chronicle: Championship, myteam: MyTeam, ownership: MyTeam, settings: Settings,
+  today: Central, messages: Messages, agenda: Agenda, drivers: Drivers, car: Car, championship: Championship, chronicle: Championship, myteam: MyTeam, ownership: MyTeam, settings: Settings,
   market: Market, "market/rumours": () => <PaddockAt view="transfers" />, "market/academy": () => <PaddockAt view="academy" />, "factory/engineering": () => <PaddockAt view="engineering" />,
-  budget: Office, sponsors: Office, board: Office, facilities: Office,
+  budget: Office, sponsors: Office, board: Office,
 };
 export const BODIES = FALLBACK;
 
 /** One screen of today did four jobs: what each section shows of its tabs, first the one it opens on. */
-const ONLY = { "market/rumours": ["transfers"], "market/academy": ["academy"], "factory/engineering": ["engineering"], budget: ["budget", "ledger"], sponsors: ["sponsors"], board: ["board"], facilities: ["hq"] };
+const ONLY = { "market/rumours": ["transfers"], "market/academy": ["academy"], "factory/engineering": ["engineering"], budget: ["budget", "ledger"], sponsors: ["sponsors"], board: ["board"] };
 
 const PLACE = { driver: "drivers", agent: "market", staff: "technicians", sponsor: "sponsors", supplier: "factory", board: "board", investor: "board", investors: "board", team: "market", media: "messages" };
 const OPENS = { talk: (entry) => PLACE[refKind(entry.from || entry.open.params?.actor)] };
@@ -143,7 +134,7 @@ export function SectionBody({ section }) {
   const params = entry.id === section.id ? section.params : {};
   const tabs = useMemo(() => TABS[entry.id]?.(career) || [], [career, entry.id]);
   const tab = tabs.length ? (tabs.find((item) => item.value === params.tab) || tabs[0]).value : params.tab;
-  const own = laneBody(`${entry.id}/${tab}`) || (!tabs.length || tab === tabs[0].value ? laneBody(entry.id) : null);
+  const own = laneBody(`${entry.id}/${tab}`) || (!FALLBACK[`${entry.id}/${tab}`] && (!tabs.length || tab === tabs[0].value) ? laneBody(entry.id) : null);
   const Body = own || FALLBACK[`${entry.id}/${tab}`] || FALLBACK[entry.id];
   const label = entry.label(career);
   const info = useMemo(() => ({

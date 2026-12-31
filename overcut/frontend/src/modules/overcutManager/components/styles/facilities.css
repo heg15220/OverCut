@@ -1,0 +1,145 @@
+/**
+ * Facilities (components/facilities). DESIGN.md §6.4: the site seen from the air is the one moment; the sheet floats on it as a
+ * solid card and everything else is quiet rows. Tokens only, scoped to .mn-fac*.
+ */
+
+.mn-fac { display: flex; flex-direction: column; gap: var(--mn-s-5); min-width: 0; }
+.mn-fac h3, .mn-fac h4 { margin: 0; }
+
+.mn-fac__top { position: relative; border-radius: var(--mn-r-3); overflow: hidden; background: var(--mn-surface-0); scroll-margin-top: calc(var(--mn-site-top) + var(--mn-context-h) + var(--mn-s-4)); }
+.mn-fac__stage { position: relative; height: clamp(500px, calc(100vh - 300px), 820px); overflow: hidden; }
+.mn-fac__stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.mn-fac__mode { position: absolute; left: var(--mn-s-4); bottom: var(--mn-s-4); background: var(--mn-surface-1); }
+
+/* ------------------------------------------------------------- the pins */
+
+.mn-fac-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.mn-fac-pin button {
+  position: absolute; bottom: 0; left: 0; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 5px; padding: 7px 10px 8px;
+  border: 0; border-bottom: 2px solid transparent; border-radius: var(--mn-r-2);
+  background: rgba(11, 17, 27, 0.84); color: var(--mn-text); font: inherit; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--mn-dur-1) var(--mn-ease), border-color var(--mn-dur-1) var(--mn-ease);
+}
+.mn-fac-pin b { font-size: var(--mn-fs-12); font-weight: 600; }
+.mn-fac-pin button:hover, .mn-fac-pin button:focus-visible { background: var(--mn-surface-3); }
+.mn-fac-pin.is-on { z-index: 2; }
+.mn-fac-pin.is-on button { border-bottom-color: var(--mn-accent); background: var(--mn-surface-1); }
+
+.mn-fac-levels { display: inline-flex; gap: 3px; }
+.mn-fac-levels i { width: 14px; height: 4px; background: rgba(226, 232, 242, 0.22); }
+.mn-fac-levels i.is-on { background: var(--mn-text); }
+.mn-fac-levels i.is-next { background: var(--mn-accent); }
+
+/* ------------------------------------------------------------ the sheet */
+
+.mn-fac__side { position: absolute; top: var(--mn-s-4); right: var(--mn-s-4); width: 352px; max-height: calc(100% - var(--mn-s-8)); overflow: auto; border-radius: var(--mn-r-3); background: var(--mn-surface-1); box-shadow: var(--mn-e-2); animation: mn-fac-in var(--mn-dur-3) var(--mn-ease) both; }
+@keyframes mn-fac-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+.mn-fac-sheet { display: flex; flex-direction: column; gap: var(--mn-s-4); padding: var(--mn-s-5); }
+.mn-fac-sheet header { display: flex; justify-content: space-between; gap: var(--mn-s-3); }
+.mn-fac-sheet h3 { font-size: var(--mn-fs-20); font-weight: 650; line-height: 1.2; }
+.mn-fac-sheet h4 { font-size: var(--mn-fs-13); font-weight: 600; color: var(--mn-text-2); }
+.mn-fac-sheet header p { margin: var(--mn-s-1) 0 0; font-size: var(--mn-fs-13); line-height: 1.45; color: var(--mn-text-2); }
+.mn-fac-sheet__close { display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin: -6px -8px 0 0; border: 0; border-radius: var(--mn-r-2); background: transparent; color: var(--mn-text-2); cursor: pointer; }
+.mn-fac-sheet__close:hover { background: var(--mn-surface-3); color: var(--mn-text); }
+
+.mn-fac-sheet__level { display: flex; align-items: center; gap: var(--mn-s-4); }
+.mn-fac-sheet__level > strong { font-family: "Anton", var(--mn-font); font-size: 3.25rem; font-weight: 400; line-height: 0.9; }
+.mn-fac-sheet__level > span { display: grid; gap: var(--mn-s-2); }
+.mn-fac-sheet__level .mn-fac-levels i { width: 28px; height: 6px; }
+.mn-fac-sheet__level small { font-size: var(--mn-fs-12); color: var(--mn-text-2); }
+
+.mn-fac-effects { width: 100%; border-collapse: collapse; font-size: var(--mn-fs-13); }
+.mn-fac-effects th { font-weight: 400; text-align: left; color: var(--mn-text-2); }
+.mn-fac-effects thead th { padding-bottom: var(--mn-s-2); font-size: var(--mn-fs-12); color: var(--mn-text-3); }
+.mn-fac-effects td, .mn-fac-effects thead th:not(:first-child) { text-align: right; }
+.mn-fac-effects td { font-family: var(--mn-mono); white-space: nowrap; }
+.mn-fac-effects tbody tr > * { padding: var(--mn-s-2) 0; border-top: 1px solid var(--mn-hairline); }
+.mn-fac-effects td + td, .mn-fac-effects thead th + th + th { padding-left: var(--mn-s-4); }
+.mn-fac-effects .is-up { color: var(--mn-pos); }
+
+.mn-fac-sheet__cond { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--mn-s-3); font-size: var(--mn-fs-13); color: var(--mn-text-2); }
+.mn-fac-sheet__cond b { font-family: var(--mn-mono); font-weight: 500; color: var(--mn-text); }
+.mn-fac-sheet__cond small { grid-column: 1 / -1; font-size: var(--mn-fs-12); color: var(--mn-warn); }
+
+.mn-fac-sheet footer { display: grid; gap: var(--mn-s-2); }
+.mn-fac-sheet footer .mn-btn { justify-content: flex-start; width: 100%; }
+.mn-fac-sheet footer .mn-btn span { margin-left: auto; font-family: var(--mn-mono); font-size: var(--mn-fs-13); }
+.mn-fac-sheet footer p, .mn-fac-note { margin: 0; font-size: var(--mn-fs-12); line-height: 1.45; color: var(--mn-text-2); }
+.mn-fac-sheet footer .is-neg { color: var(--mn-neg); }
+.mn-fac-sheet__ask { display: grid; gap: var(--mn-s-3); padding: var(--mn-s-4); border-radius: var(--mn-r-2); background: var(--mn-surface-2); animation: mn-fac-in var(--mn-dur-2) var(--mn-ease) both; }
+.mn-fac-sheet__ask dl { display: grid; gap: var(--mn-s-2); margin: 0; font-size: var(--mn-fs-13); }
+.mn-fac-sheet__ask dl div { display: flex; justify-content: space-between; }
+.mn-fac-sheet__ask dt { color: var(--mn-text-2); }
+.mn-fac-sheet__ask dd { margin: 0; font-family: var(--mn-mono); }
+.mn-fac-sheet__ask > div { display: flex; flex-wrap: wrap; gap: var(--mn-s-2); }
+.mn-fac-sheet__works p { display: flex; justify-content: space-between; margin: 0 0 var(--mn-s-3); font-size: var(--mn-fs-13); }
+.mn-fac-sheet__works p span { color: var(--mn-text-2); }
+
+.mn-fac-works { display: grid; gap: var(--mn-s-2); width: 100%; }
+.mn-fac-works__bar { height: 6px; background: var(--mn-surface-3); overflow: hidden; }
+.mn-fac-works__bar i { display: block; height: 100%; background: var(--mn-accent); transform-origin: left; transition: transform var(--mn-dur-3) var(--mn-ease); }
+.mn-fac-works ol { display: grid; grid-template-columns: 25fr 30fr 25fr 20fr; margin: 0; padding: 0; list-style: none; font-size: var(--mn-fs-11); color: var(--mn-text-3); }
+.mn-fac-works li[aria-current] { color: var(--mn-text); font-weight: 600; }
+.mn-fac-job { display: grid; gap: var(--mn-s-2); padding: var(--mn-s-3); border: 0; border-radius: var(--mn-r-2); background: var(--mn-surface-2); color: var(--mn-text); font: inherit; font-size: var(--mn-fs-13); text-align: left; cursor: pointer; }
+.mn-fac-job:hover { background: var(--mn-surface-3); }
+.mn-fac-job > span { display: flex; gap: var(--mn-s-2); color: var(--mn-text-2); }
+.mn-fac-job strong { color: var(--mn-text); font-weight: 600; }
+.mn-fac-job em { margin-left: auto; font-family: var(--mn-mono); font-style: normal; }
+.mn-fac-flash { margin: 0 var(--mn-s-5) var(--mn-s-5); padding: var(--mn-s-3); border-radius: var(--mn-r-2); background: var(--mn-pos-soft); font-size: var(--mn-fs-13); }
+.mn-fac-flash.is-bad { background: var(--mn-neg-soft); }
+
+/* ------------------------------------------------------------ the table */
+
+.mn-fac__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mn-s-6) var(--mn-s-8); align-items: start; }
+.mn-fac__groups h3 { margin-bottom: var(--mn-s-2); font-size: var(--mn-fs-16); font-weight: 600; }
+.mn-fac__groups ul { margin: 0; padding: 0; list-style: none; }
+.mn-fac-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 48px 92px 16px; align-items: center; gap: var(--mn-s-4); width: 100%; min-height: 56px; padding: var(--mn-s-2) var(--mn-s-3); border: 0; border-top: 1px solid var(--mn-hairline); background: transparent; color: var(--mn-text); font: inherit; font-size: var(--mn-fs-13); text-align: left; transition: background-color var(--mn-dur-1) var(--mn-ease); }
+button.mn-fac-row { cursor: pointer; }
+button.mn-fac-row:hover { background: var(--mn-surface-1); }
+.mn-fac-row.is-on { background: var(--mn-surface-2); }
+.mn-fac-row.is-locked { grid-template-columns: 1fr; opacity: 0.6; }
+.mn-fac-row__name { display: grid; gap: 2px; min-width: 0; }
+.mn-fac-row__name strong { font-size: var(--mn-fs-14); font-weight: 600; }
+.mn-fac-row__name small { font-size: var(--mn-fs-12); color: var(--mn-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mn-fac-row__cond, .mn-fac-row__next { font-family: var(--mn-mono); font-size: var(--mn-fs-12); text-align: right; }
+.mn-fac-row__cond[data-tone="warn"] { color: var(--mn-warn); }
+.mn-fac-row__cond[data-tone="neg"] { color: var(--mn-neg); }
+.mn-fac-row > svg { color: var(--mn-text-3); }
+.mn-fac-log li { display: flex; gap: var(--mn-s-2); padding: var(--mn-s-3); border-top: 1px solid var(--mn-hairline); font-size: var(--mn-fs-13); }
+.mn-fac-log small { margin-left: auto; font-family: var(--mn-mono); color: var(--mn-text-2); }
+
+/* ------------------------------------------------------------- the plan */
+
+.mn-fac-plan { display: block; width: calc(100% - 384px); height: clamp(460px, 60vh, 660px); padding: var(--mn-s-4); }
+.mn-fac-plan__road { stroke: var(--mn-surface-3); }
+.mn-fac-plan__park { fill: var(--mn-surface-2); }
+.mn-fac-plan__land { fill: var(--mn-surface-1); stroke: var(--mn-hairline-strong); stroke-width: 0.6; transition: fill var(--mn-dur-1) var(--mn-ease); }
+.mn-fac-plan__plot { cursor: pointer; outline: none; }
+.mn-fac-plan__plot > rect:not(.mn-fac-plan__land), .mn-fac-plan__plot > circle { fill: var(--mn-data); stroke: var(--mn-surface-0); stroke-width: 0.5; }
+.mn-fac-plan__plot > .is-next { fill: none; stroke: var(--mn-accent); stroke-dasharray: 2 1.4; stroke-width: 0.8; }
+.mn-fac-plan__plot:hover .mn-fac-plan__land, .mn-fac-plan__plot:focus-visible .mn-fac-plan__land { fill: var(--mn-surface-3); }
+.mn-fac-plan__plot.is-on .mn-fac-plan__land { stroke: var(--mn-accent); stroke-width: 1.4; }
+
+@media (max-width: 1180px) {
+  .mn-fac__side { width: 316px; }
+  .mn-fac__groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .mn-fac__stage { height: 56vh; min-height: 340px; }
+  .mn-fac__side { position: static; width: auto; max-height: none; box-shadow: none; }
+  .mn-fac__mode { bottom: auto; top: var(--mn-s-3); left: var(--mn-s-3); }
+  .mn-fac-pin:not(.is-on) b { display: none; }
+  .mn-fac-pin button { padding: 6px; min-width: 28px; min-height: 28px; }
+  .mn-fac-pin .mn-fac-levels i { width: 7px; }
+  .mn-fac-plan { width: 100%; height: auto; }
+}
+@media (max-width: 560px) {
+  .mn-fac-row { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 4px; }
+  .mn-fac-row__cond, .mn-fac-row > svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mn-fac__side, .mn-fac-sheet__ask { animation: none; }
+  .mn-fac-works__bar i { transition: none; }
+}
