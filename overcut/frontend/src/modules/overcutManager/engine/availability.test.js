@@ -13,6 +13,7 @@ import { askingTerms, makeOffer, releaseOwnDriver } from "./market";
 import { startNextSeason } from "./offseason";
 import { loadSeasonPack, seasonPackYears } from "./packs/seasonPacks";
 import { validateCareer } from "./save";
+import { releaseDriver, signForTeam } from "./world";
 
 let context;
 beforeAll(async () => {
@@ -31,6 +32,15 @@ beforeAll(async () => {
 
 const onOffer = (world) => Object.values(world.drivers).filter((driver) => driver.real && !driver.teamId && driver.status !== "retired");
 const gone = (drivers, date) => drivers.filter((driver) => !availableOn(driver, date)).map((driver) => driver.id);
+
+/** An own team of 1994 with Senna in its second seat: he would not sign for a new one (RF-CAR-06), so he is put there. */
+const withSenna = (seed) => {
+  const career = createCareer(context, { year: 1994, seed, custom: { name: "Nova Racing", backer: "manufacturer", hq: "barcelona" } });
+  const team = career.world.teams[career.teamId];
+  releaseDriver(career.world, career.world.drivers[team.drivers[1]]);
+  signForTeam(career.world, career.world.drivers["ayrton-senna"], team, { year: 1994, until: 1995, salary: 1e6 });
+  return career;
+};
 
 it("holds plain dates, by f1db id", () => {
   Object.entries(data.until).forEach(([id, date]) => {
@@ -74,8 +84,7 @@ it.each([[1982, "strict"], [1986, "free"]])("%i, %s: nor does it later, through 
 }, 90000);
 
 it("an own driver sees the season out, is not renewed and leaves at the end of it", () => {
-  const custom = { name: "Nova Racing", backer: "manufacturer", hq: "barcelona", driverIds: ["ayrton-senna", "damon-hill"] };
-  const career = createCareer(context, { year: 1994, seed: "own", custom });
+  const career = withSenna("own");
   const driver = career.world.drivers["ayrton-senna"];
   expect(driver.contract.until).toBe(1995);
   expect(askingTerms(career, driver).willing).toBe(false);
@@ -93,7 +102,7 @@ it("an own driver sees the season out, is not renewed and leaves at the end of i
 });
 
 it("whoever is released after his date does not go back on the market, and an old save is cleaned on loading (RNF-06)", () => {
-  const career = createCareer(context, { year: 1994, seed: "out", custom: { name: "Nova Racing", backer: "manufacturer", hq: "barcelona", driverIds: ["ayrton-senna"] } });
+  const career = withSenna("out");
   career.round = 5;
   expect(releaseOwnDriver(career, "ayrton-senna", { now: true }).ok).toBe(true);
   expect(career.world.drivers["ayrton-senna"].status).toBe("retired");

@@ -72,7 +72,8 @@ describe("manager world", () => {
 describe("a custom team", () => {
   it("joins the chosen season's grid with its own drivers and engine", () => {
     const base = createCareer(context, { year: 2008, teamId: "ferrari", seed: "t3" });
-    const free = Object.values(base.world.drivers).filter((driver) => driver.status === "free").slice(0, 2);
+    const closed = outOfReachDrivers(base.world);
+    const free = Object.values(base.world.drivers).filter((driver) => driver.status === "free" && !closed.has(driver.id)).slice(0, 2);
     const engine = enginesFor(2008)[0];
     const career = createCareer(context, {
       year: 2008,

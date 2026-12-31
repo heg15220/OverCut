@@ -22,7 +22,7 @@ import { closeUnavailable } from "./availability";
 import { driverSalary, prizeMoney, roundMoney, sponsorIncome } from "./economy";
 import { HEADQUARTERS } from "./identity";
 import {
-  brandOf, buildCustomTeam, createOwnTeam, foundingCash, foundingConfidence, foundingDrivers, foundingReputation, foundingSalary, ownTeamAfterRace, ownTeamSeasonEnd, ownTeamSkills,
+  brandOf, buildCustomTeam, createOwnTeam, foundingCash, foundingConfidence, foundingDrivers, foundingReputation, foundingSalary, outOfReachDrivers, ownTeamAfterRace, ownTeamSeasonEnd, ownTeamSkills,
 } from "./ownTeam";
 import { addInbox, addNews, isPendingDecision } from "./inbox";
 import { fileRaceReport, fileWelcome } from "./teamReports";
@@ -164,14 +164,15 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
     team = buildCustomTeam({ world, custom, year });
     world.teams[team.id] = team;
     world.order.push(team.id);
-    // The stars of the grid do not join a team that has yet to race: their seat is filled from the market.
-    foundingDrivers(world, custom.driverIds).forEach((driver) => {
+    // The stars do not join a team that has yet to race: their seat is filled from the market.
+    const closed = outOfReachDrivers(world);
+    foundingDrivers(world, custom.driverIds, closed).forEach((driver) => {
       const salary = foundingSalary(team, driver, year);
       // Taking a driver off a real team costs that team's release fee.
       if (driver.status === "grid" && driver.contract) signingCosts += roundMoney(driver.contract.salary * 0.8);
       signForTeam(world, driver, team, { year, until: year + 1, salary, role: "equal" });
     });
-    fillEmptySeats(world, year);
+    fillEmptySeats(world, year, { teamId: team.id, closed });
   }
   if (!team) throw new Error("team-unavailable");
 

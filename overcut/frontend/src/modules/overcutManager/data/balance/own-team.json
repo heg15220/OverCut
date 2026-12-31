@@ -42,7 +42,7 @@
     "nameMin": 3
   },
   "drivers": {
-    "$comment": "RF-CAR-06, RF-STF-04: a quién no puede fichar un equipo recién fundado. outOfReach = parte de la parrilla, la mejor valorada y la mejor pagada, que no firma con él antes de la primera carrera.",
+    "$comment": "RF-CAR-06, RF-STF-04: a quién no puede fichar un equipo recién fundado. outOfReach = parte de la parrilla, la mejor valorada y la mejor pagada, que no firma con él antes de la primera carrera. Tampoco quien no tiene asiento y vale tanto como el peor valorado de ellos.",
     "outOfReach": 0.33
   },
   "ambitions": {

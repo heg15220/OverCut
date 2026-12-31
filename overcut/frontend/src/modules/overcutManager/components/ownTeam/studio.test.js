@@ -298,7 +298,7 @@ test("RF-CAR-06 the wizard goes from the studio to the drivers and the entry wit
   expect(button(/Max Verstappen/)).toBeDisabled();
   expect(button(/Logan Sargeant/)).toBeEnabled();
   fireEvent.click(screen.getByRole("tab", { name: /^(Libres y promesas|Free agents and prospects)$/ }));
-  const drivers = screen.getAllByRole("button", { pressed: false });
+  const drivers = screen.getAllByRole("button", { pressed: false }).filter((driver) => !driver.disabled);
   fireEvent.click(drivers[0]);
   fireEvent.click(drivers[1]);
   fireEvent.click(next());

@@ -757,7 +757,7 @@ function DriversStep({ world, custom, setCustom, year }) {
     .sort((a, b) => b.rating - a.rating);
   // What the founder's name saves on wages is already in the figure (RF-CAR-06).
   const team = useMemo(() => buildCustomTeam({ world, custom, year }), [world, custom, year]);
-  // The stars of the grid do not sign for a team that has yet to race (RF-CAR-06, engine/ownTeam/build.js).
+  // The stars, on the grid or off it, do not sign for a team that has yet to race (RF-CAR-06, engine/ownTeam/build.js).
   const closed = useMemo(() => outOfReachDrivers(world), [world]);
   const toggle = (id) =>
     setCustom((current) => {
@@ -770,7 +770,7 @@ function DriversStep({ world, custom, setCustom, year }) {
     <section className="mn-su-step mn-su-pick">
       <header className="mn-su-step__head">
         <h2>{t("Elige a tus dos pilotos", "Choose your two drivers")}</h2>
-        <p>{t("Los libres y las promesas firman sin coste. Un piloto de otro equipo cuesta su cláusula y su equipo buscará sustituto. Las estrellas de la parrilla no firman con un equipo recién creado.", "Free agents and prospects sign at no cost. A driver from another team costs his release fee and his team will find a replacement. The stars of the grid will not sign for a brand-new team.")}</p>
+        <p>{t("Los libres y las promesas firman sin coste. Un piloto de otro equipo cuesta su cláusula y su equipo buscará sustituto. Las estrellas, con equipo o sin él, no firman con un equipo recién creado.", "Free agents and prospects sign at no cost. A driver from another team costs his release fee and his team will find a replacement. The stars, with a team or without one, will not sign for a brand-new team.")}</p>
       </header>
       <div className="mn-su-pick__bar">
         <Tabs

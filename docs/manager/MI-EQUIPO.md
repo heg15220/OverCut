@@ -57,7 +57,8 @@ pasa por `brandOf(team)`: devuelve la marca normalizada, o `null` si no es un eq
 - **Logotipo.** Se ve en la cabecera, las clasificaciones, el menú, el coche, el garaje y la ropa.
 - **Pilotos de salida** (RF-CAR-06, RF-STF-04). Un equipo recién creado no puede fichar al tercio de la parrilla mejor
   valorado ni al mejor pagado (`own-team.json` `drivers.outOfReach`, `outOfReachDrivers` en `engine/ownTeam/build.js`). El
-  selector los muestra bloqueados y el motor los descarta. Quienes no tienen asiento, retirados incluidos, siguen disponibles.
+  selector los muestra bloqueados y el motor los descarta. Quien no tiene asiento
+  (retirado, libre, reserva o promesa) tampoco firma si iguala la valoración más baja de esos pilotos.
 - **Equipación.** Pilotos y mecánicos visten la marca. El garaje, el muro y el equipo de la parada también.
 - **Mi equipo** (`components/ownTeam/MyTeam.js`). Historia por temporadas, hitos, ambiciones, afición, tienda y cambio de
   imagen. Cada temporada, al empezar el año, se ofrece rediseñar el coche (RF-CAR-06): piezas, colores, logotipo, pintura,

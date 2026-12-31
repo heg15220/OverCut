@@ -196,19 +196,22 @@ export const foundingSalary = (team, driver, year) => {
 };
 
 /**
- * RF-CAR-06, RF-STF-04: the race drivers who will not join a team with no results behind it - the best rated and the
- * best paid of the grid (own-team.json drivers.outOfReach). Asked of the grid before the new team signs anyone.
+ * RF-CAR-06, RF-STF-04: the drivers who will not join a team with no results behind it - the best rated and the best
+ * paid of the grid (own-team.json drivers.outOfReach), and anyone without a race seat (retired, free, reserve or
+ * prospect) rated as high as the lowest of them. Asked of the world before the new team signs anyone.
  */
 export const outOfReachDrivers = (world) => {
   const grid = Object.values(world.drivers).filter((driver) => driver.status === "grid");
   const count = Math.ceil(grid.length * balance.drivers.outOfReach);
   const topBy = (value) => [...grid].sort((a, b) => value(b) - value(a) || a.id.localeCompare(b.id)).slice(0, count);
-  return new Set([...topBy((driver) => driver.rating), ...topBy((driver) => driver.contract?.salary ?? 0)].map((driver) => driver.id));
+  const stars = [...topBy((driver) => driver.rating), ...topBy((driver) => driver.contract?.salary ?? 0)];
+  const limit = Math.min(...stars.map((driver) => driver.rating));
+  const seatless = Object.values(world.drivers).filter((driver) => driver.status !== "grid" && driver.rating >= limit);
+  return new Set([...stars, ...seatless].map((driver) => driver.id));
 };
 
 /** The drivers a founding team really signs, of those it asked for: two at most, none out of its reach. */
-export const foundingDrivers = (world, driverIds) => {
-  const closed = outOfReachDrivers(world);
+export const foundingDrivers = (world, driverIds, closed = outOfReachDrivers(world)) => {
   return [...new Set(driverIds || [])].slice(0, 2).map((id) => world.drivers[id]).filter((driver) => driver && !closed.has(driver.id));
 };
 

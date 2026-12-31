@@ -120,9 +120,15 @@ describe("founding the team (RF-CAR-06)", () => {
       const count = Math.ceil(grid.length * OWN_TEAM_BALANCE.drivers.outOfReach);
       grid.slice(0, count).forEach((driver) => expect([driver.id, closed.has(driver.id)]).toEqual([driver.id, true]));
       [...grid].sort((a, b) => b.contract.salary - a.contract.salary).slice(0, count).forEach((driver) => expect(closed.has(driver.id)).toBe(true));
-      // Most of the grid can still be had, and so can everyone without a seat.
-      expect(closed.size).toBeLessThan(grid.length / 2);
-      closed.forEach((id) => expect(world.drivers[id].status).toBe("grid"));
+      // Most of the grid can still be had; off it, everyone rated below the lowest of those stars.
+      const stars = grid.filter((driver) => closed.has(driver.id));
+      const limit = Math.min(...stars.map((driver) => driver.rating));
+      expect(stars.length).toBeLessThan(grid.length / 2);
+      const seatless = Object.values(world.drivers).filter((driver) => driver.status !== "grid");
+      seatless.forEach((driver) => expect([driver.id, closed.has(driver.id)]).toEqual([driver.id, driver.rating >= limit]));
+      expect(seatless.filter((driver) => !closed.has(driver.id)).length).toBeGreaterThanOrEqual(2);
+      // Seats left empty are not a way round it.
+      own(start({}, year)).drivers.forEach((id) => expect(closed.has(id)).toBe(false));
 
       const star = grid[0];
       const driverIds = [star.id, grid[grid.length - 1].id];

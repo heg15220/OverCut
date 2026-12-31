@@ -374,12 +374,14 @@ export const addInventedJuniors = (world, year, seed, count) => {
 };
 
 /** A team short of two drivers takes the best available free agent. */
-export const fillEmptySeats = (world, year) => {
+/** `founding` { teamId, closed }: the drivers who will not join that new team while there is anyone else (RF-CAR-06). */
+export const fillEmptySeats = (world, year, founding = null) => {
   Object.values(world.teams).forEach((team) => {
     while (team.drivers.length < 2) {
+      const shuts = (driver) => Number(founding?.teamId === team.id && founding.closed.has(driver.id));
       const pick = Object.values(world.drivers)
         .filter((driver) => (driver.status === "free" || driver.status === "junior") && driver.age >= 18)
-        .sort((a, b) => b.rating - a.rating)[0];
+        .sort((a, b) => shuts(a) - shuts(b) || b.rating - a.rating)[0];
       if (!pick) break;
       signForTeam(world, pick, team, { year, until: year, salary: driverSalary(pick.rating, team.prestige, year), role: "second" });
     }
