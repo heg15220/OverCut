@@ -113,6 +113,8 @@ async function pending() {
   const flow = cars.prof[i].flow;
   expect(cars.boxS[i]).toBeGreaterThan(sim.lane.geo.lineS + 10);
   expect(stopPlanOf(state, i).compound).toBe(compound);
+  // RF-3D-04: the plan says where the car stops, for the TV and the crew.
+  expect(stopPlanOf(state, i).boxS).toBe(cars.boxS[i]);
   expect(stopPlanOf(state, i).wheels.every(w => w.start >= 5)).toBe(true);
   for (let k = 0; !flow.booking?.setup && k < 500; k++) stepOnce(state);
   expect(flow.booking.setup).toBeDefined();

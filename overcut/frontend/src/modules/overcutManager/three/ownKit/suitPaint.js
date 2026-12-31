@@ -114,6 +114,8 @@ export const paintSuit = (g, size, brand, year, { short = "", name = "" } = {}) 
     // Upright now: x to the viewer's right, y down, metres.
     g.setTransform(px, 0, 0, py, midX, S.toM * py);
     const place = suit.era[which === "front" ? "chest" : "back"];
+    // Between side panels the logo keeps to the middle one.
+    const logoM = which === "back" && suit.style === "sides" ? Math.min(place.sizeM, 2 * (P.sideFromM - 2 * P.pipingM)) : place.sizeM;
     // Where the pattern runs under the logo, the logo gets a patch of the base cloth, as it would be sewn.
     if (P.patched[which].includes(suit.style)) {
       const half = place.sizeM * 0.56;
@@ -122,7 +124,7 @@ export const paintSuit = (g, size, brand, year, { short = "", name = "" } = {}) 
       g.roundRect((place.xM || 0) - half, -place.yM - half, half * 2, half * 2, half * 0.25);
       g.fill();
     }
-    drawBrandLogo(g, brand, { x: place.xM || 0, y: -place.yM, size: place.sizeM, year, short, name, on: suit.base });
+    drawBrandLogo(g, brand, { x: place.xM || 0, y: -place.yM, size: logoM, year, short, name, on: suit.base });
     const from = Math.min(S.sponsorFromM, place.yM - place.sizeM / 2 - S.sponsorPitchM * 0.8);
     suit.sponsors.forEach((sponsor, k) => {
       const y = -(from - k * S.sponsorPitchM);

@@ -17,6 +17,8 @@
  *   shot on air cannot be drawn any more (`prev.holdable` false).
  * - `top`: a top-priority event (the start lights, the chequered flag, the safety car sent out):
  *   it may cut before minShotSec, but only one such cut per `cooldownSec` - event cuts cannot chain.
+ * - `punctual`: a shot with an appointment (the crew before the car stops, the car leaving its box): it may
+ *   cut once the shot on air has had `punctualMinSec`.
  * - Otherwise the source on air is kept (`held`: the caller draws it again).
  */
 
@@ -24,13 +26,13 @@ import broadcast from "../data/balance/broadcast.json";
 
 export const PACING = broadcast.zonesPolicy.pacing;
 
-export const paceCut = (prev, { key, kind = null, now = 0, top = false, age = null, holdable = true } = {}, cfg = PACING.events) => {
+export const paceCut = (prev, { key, kind = null, now = 0, top = false, age = null, holdable = true, punctual = false } = {}, cfg = PACING.events) => {
   const t = Number.isFinite(now) ? now : 0;
   if (!prev || prev.key === null || prev.key === undefined) return { key, kind, since: t, lastTopAt: top ? t : -Infinity, held: false, holdable };
   if (prev.key === key) return { ...prev, kind, held: false, holdable };
   const onAir = Number.isFinite(age) ? age : t - prev.since;
   const cooled = t - (Number.isFinite(prev.lastTopAt) ? prev.lastTopAt : -Infinity) >= cfg.cooldownSec;
-  const may = onAir >= cfg.minShotSec || prev.holdable === false || (top && cooled);
+  const may = onAir >= cfg.minShotSec || prev.holdable === false || (top && cooled) || (punctual && onAir >= cfg.punctualMinSec);
   if (!may) return { ...prev, held: true };
   return { key, kind, since: t, lastTopAt: top ? t : prev.lastTopAt, held: false, holdable };
 };

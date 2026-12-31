@@ -82,6 +82,16 @@ describe("cut governor (RF-3D-04, RNF-07)", () => {
     expect(cuts.map((cut) => cut.key)).toEqual(["garage", "tv"]);
   });
 
+  it("a pit shot with an appointment (punctual) cuts after punctualMinSec, not before (RF-SIM-12)", () => {
+    const crew = { key: "pit:garage", kind: "pit", punctual: true };
+    let state = paceCut(null, { key: "tv", kind: "tv", now: 0 });
+    state = paceCut(state, { key: "pit:lane", kind: "pit", now: 10, age: 5 });
+    state = paceCut(state, { ...crew, now: 10 + cfg.punctualMinSec - 0.1 });
+    expect(state).toMatchObject({ key: "pit:lane", held: true });
+    state = paceCut(state, { ...crew, now: 10 + cfg.punctualMinSec });
+    expect(state).toMatchObject({ key: "pit:garage", held: false });
+  });
+
   it("is deterministic: the same wants give the same cuts (RNF-05)", () => {
     const wants = [0, 0.7, 1.1, 4, 4.2, 9].map((at, k) => ({ at, key: `s${k}`, kind: k === 3 ? "sc" : "pit", top: k === 3 }));
     expect(run(wants, 20)).toEqual(run(wants, 20));

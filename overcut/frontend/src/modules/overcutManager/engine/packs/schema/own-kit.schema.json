@@ -12,14 +12,6 @@
     "size": { "type": "array", "items": { "$ref": "#/definitions/metres" }, "minItems": 2, "maxItems": 3 },
     "role": { "enum": ["primary", "secondary", "accent", "carbon"] },
     "patterns": { "type": "array", "items": { "enum": ["plain", "shoulders", "sash", "sides", "halves", "hoops"] } },
-    "loft": {
-      "type": "object", "additionalProperties": false, "required": ["around", "levels", "sole"],
-      "properties": {
-        "around": { "type": "array", "items": { "type": "integer", "minimum": 6, "maximum": 64 }, "minItems": 2, "maxItems": 2 },
-        "levels": { "type": "array", "minItems": 3, "items": { "type": "array", "items": { "$ref": "#/definitions/offset" }, "minItems": 3, "maxItems": 3 } },
-        "sole": { "type": "boolean" }
-      }
-    },
     "place": { "type": "object", "additionalProperties": false, "required": ["sizeM", "yM"], "properties": { "sizeM": { "$ref": "#/definitions/metres" }, "xM": { "$ref": "#/definitions/offset" }, "yM": { "$ref": "#/definitions/metres" } } }
   },
   "properties": {
@@ -67,9 +59,9 @@
       }
     },
     "crew": {
-      "type": "object", "additionalProperties": false, "required": ["$comment", "slots", "figure", "tools"],
+      "type": "object", "additionalProperties": false, "required": ["$comment", "slots"],
       "properties": { "$comment": { "type": "string" },
-        "figure": { "type": "object", "additionalProperties": false, "required": ["$comment", "nearTriangles", "gloveFrom", "neckFromM", "boot", "balaclava"], "properties": { "$comment": { "type": "string" }, "nearTriangles": { "type": "integer", "minimum": 1 }, "gloveFrom": { "$ref": "#/definitions/share" }, "neckFromM": { "$ref": "#/definitions/metres" }, "boot": { "$ref": "#/definitions/loft" }, "balaclava": { "$ref": "#/definitions/loft" } } }, "slots": { "type": "object", "additionalProperties": { "enum": ["suit", "trim"] } }, "tools": { "type": "object", "additionalProperties": { "$ref": "#/definitions/role" } } }
+        "slots": { "type": "object", "additionalProperties": { "enum": ["suit"] } } }
     },
     "garage": {
       "type": "object", "additionalProperties": false,

@@ -52,15 +52,15 @@ const raceStop = (tau) => {
 };
 
 describe("broadcast.json sequences and pitRig (RNF-07)", () => {
-  it("names only phases the engine has and cameras the pit rig (or the chase camera) has", () => {
+  it("names only phases the engine has and cameras the pit rig (the lane camera, or the chase camera) has", () => {
     const rigIds = new Set(broadcast.pitRig.cams.map((cam) => cam.id));
-    sequenceCameras().forEach((cam) => expect(rigIds.has(cam) || cam === "chase").toBe(true));
+    sequenceCameras().forEach((cam) => expect(rigIds.has(cam) || cam === "chase" || cam === "lane").toBe(true));
     const phases = new Set([...PHASE_NAMES, "GARAGE"]);
     const runPhases = new Set(["GARAGE", "GARAGE_EXIT", "OUT_LAP", "PUSH_PREP", "PUSH", "IN_LAP"]);
     PIT_SEQUENCE_NAMES.forEach((name) => {
       broadcast.sequences[name].shots.forEach((shot, k) => {
         const [kind, value] = shot.trigger.split(":");
-        const known = kind === "pitPhase" ? phases.has(value) : kind === "runPhase" ? runPhases.has(value) : shot.trigger === "next" && k > 0;
+        const known = kind === "pitPhase" ? value.split("|").every((phase) => phases.has(phase)) : kind === "stopSec" ? Number(value) > 0 : kind === "runPhase" ? runPhases.has(value) : shot.trigger === "next" && k > 0;
         expect(known).toBe(true);
         expect(shot.maxSec ?? Infinity).toBeGreaterThanOrEqual(shot.minSec ?? 0);
       });
@@ -87,15 +87,46 @@ describe("the stop of the car on air (sequences.pitStop)", () => {
   const { shots, state } = film(raceStop, { to: 45 });
   const onAir = shots.filter((shot) => shot.cam);
 
-  it("goes entry → lane → crew → release → end of the lane → merge, then back to the zones", () => {
-    expect(onAir.map((shot) => shot.cam)).toEqual(PIT.shots.map((shot) => shot.cam));
+  it("goes the lane camera with the car, its crew, the lane camera out to the track, then back to the zones", () => {
+    expect(onAir.map((shot) => shot.cam)).toEqual(["lane", "garage", "lane"]);
     expect(shots[shots.length - 1].cam).toBeNull();
     expect(state.active).toBe(false);
   });
 
-  it("holds every shot at least its minSec and the last one no longer than its maxSec", () => {
-    onAir.forEach((shot, k) => expect(shot.sec).toBeGreaterThanOrEqual((PIT.shots[k].minSec ?? 0) - 0.1 - 1e-9));
-    expect(onAir[onAir.length - 1].sec).toBeLessThanOrEqual(PIT.shots[PIT.shots.length - 1].maxSec + 0.1 + 1e-9);
+  it("holds every shot at least its minSec and leaves the merge at its maxSec", () => {
+    onAir.forEach((shot) => expect(shot.sec).toBeGreaterThanOrEqual(Math.min(...PIT.shots.filter((entry) => entry.cam === shot.cam).map((entry) => entry.minSec)) - 0.1 - 1e-9));
+    // Back on the track at 33 s.
+    expect(shots[shots.length - 1].from - 33).toBeLessThanOrEqual(PIT.shots[PIT.shots.length - 1].maxSec + 0.2 + 1e-9);
+  });
+
+  it("keeps the crew's camera while the car pulls away (delaySec), then goes with it", () => {
+    const out = PIT.shots.find((shot) => shot.trigger.includes("RELEASE"));
+    expect(onAir[2].from).toBeCloseTo(24.5 + out.delaySec, 0);
+  });
+
+  it("a long stop gets a second look at the crew, never so late that it misses the release (stopSec)", () => {
+    const stop = (stopTotal) => (tau) => {
+      const lane = { x: 0, y: 0, heading: 0, inPit: true, v: 0 };
+      if (tau < stopTotal) return { ...lane, pitPhase: "STATIONARY", stopped: true, stopT: tau, stopTotal };
+      if (tau < stopTotal + 6) return { ...lane, pitPhase: "RELEASE", v: 15 };
+      return { x: 0, y: 0, heading: 0, inPit: false, pitPhase: null, v: 60 };
+    };
+    const cams = (total) => film(stop(total), { to: total + 14 }).shots.filter((shot) => shot.cam).map((shot) => shot.cam);
+    expect(cams(10)).toEqual(["garage", "crewBack", "lane"]);
+    expect(cams(2.5)).toEqual(["garage", "lane"]);
+    expect(cams(6)).toEqual(["garage", "lane"]);
+  });
+
+  it("knows from the lane entry when the car stops (stopPlan.boxS) and starts no shot the crew would cut (needSec)", () => {
+    const at = (laneS, v, pitPhase = "LIMITER") => ({ inPit: true, pitPhase, laneS, v, stopPlan: { boxS: 200 } });
+    expect(etaToBox(at(0, 20))).toBeGreaterThan(etaToBox(at(100, 20)));
+    expect(etaToBox(at(150, 20))).toBeLessThan(PIT.crewLeadSec + 1.5);
+    expect(etaToBox(at(210, 20))).toBe(Infinity);
+    expect(etaToBox(at(200, 5, "RELEASE"))).toBe(Infinity);
+    const first = (laneS) => stepSequence(null, { carId: "me", pose: at(laneS, 20), tau: 0, etaSec: etaToBox(at(laneS, 20)) }).cam;
+    expect(first(0)).toBe("lane");
+    expect(first(135)).toBeNull();
+    expect(first(170)).toBe("garage");
   });
 
   it("puts the crew shot on air crewLeadSec before the car stops, not later", () => {
@@ -104,7 +135,7 @@ describe("the stop of the car on air (sequences.pitStop)", () => {
   });
 
   it("does not rewind when a phase comes back (LIMITER after the box) and does not restart in the lane after it ends", () => {
-    expect(onAir.filter((shot) => shot.cam === "pitLaneHigh")).toHaveLength(1);
+    expect(onAir.filter((shot) => shot.cam === "garage")).toHaveLength(1);
   });
 
   it("is the same on the same race clock, whatever the frame rate (RNF-05)", () => {
@@ -116,17 +147,17 @@ describe("the stop of the car on air (sequences.pitStop)", () => {
   it("starts where the car is when the viewer picks it mid-stop", () => {
     const late = film(raceStop, { from: 22, to: 45 }).shots.filter((shot) => shot.cam).map((shot) => shot.cam);
     expect(late[0]).toBe("garage");
-    expect(late.slice(1)).toEqual(["boxExit", "pitExit", "merge"]);
+    expect(late.slice(1)).toEqual(["lane"]);
   });
 
-  it("a quick-replay stop (no phases in the pose) is told too: lane, crew, end of the lane, merge", () => {
+  it("a quick-replay stop (no phases in the pose) is told too: lane, crew, lane", () => {
     const quick = (tau) => {
       const pose = raceStop(tau);
       const { pitPhase, v, ...rest } = pose;
       return rest;
     };
     const cams = film(quick, { to: 45 }).shots.filter((shot) => shot.cam).map((shot) => shot.cam);
-    expect(cams).toEqual(["pitLaneHigh", "garage", "pitExit", "merge"]);
+    expect(cams).toEqual(["lane", "garage", "lane"]);
   });
 
   it("estimates where the car will stop from its speed while it brakes for the box", () => {
@@ -145,11 +176,10 @@ describe("a session car leaving its garage (sequences.garageExit, SES-2)", () =>
     return { x: tau, y: 0, heading: 0, inPit: false, progress: 0.05 };
   };
 
-  it("chains short shots with seeded lengths, then the merge, then back to the zones", () => {
+  it("chains short shots with seeded lengths, then the lane camera to the track, then back to the zones", () => {
     const { shots } = film(garageExit, { to: 40, seed: 11 });
     const onAir = shots.filter((shot) => shot.cam);
-    expect(onAir.map((shot) => shot.cam).slice(0, 4)).toEqual(GARAGE.shots.slice(0, 4).map((shot) => shot.cam));
-    expect(onAir[onAir.length - 1].cam).toBe("merge");
+    expect(onAir.map((shot) => shot.cam)).toEqual(["garage", "pitWall", "chase", "lane"]);
     onAir.slice(0, 3).forEach((shot, k) => {
       expect(shot.sec).toBeGreaterThanOrEqual(GARAGE.shots[k].minSec - 0.1 - 1e-9);
       expect(shot.sec).toBeLessThanOrEqual(GARAGE.shots[k].maxSec + 0.1 + 1e-9);
@@ -172,7 +202,7 @@ describe("a session car leaving its garage (sequences.garageExit, SES-2)", () =>
     const inLap = (tau) => (tau < 5 ? { x: tau, y: 0, heading: 0, inPit: false } : tau < 15 ? { x: tau, y: 0, heading: 0, inPit: true } : { x: 0, y: 0, heading: 0, inPit: true, garage: true, stopped: true });
     const cams = film(inLap, { to: 30 }).shots.filter((shot) => shot.cam).map((shot) => shot.cam);
     expect(cams).not.toContain("pitWall");
-    expect(cams).not.toContain("merge");
+    expect(cams).not.toContain("chase");
   });
 });
 
@@ -195,7 +225,7 @@ describe("directorState runs the sequence over the zones (F1M24-GAMEPLAY §2.5 s
     }
     expect(inStop.length).toBeGreaterThan(0);
     inStop.forEach((state) => expect(state).toMatchObject({ shotKind: "pit", camType: "pit", subjectIds: ["me"] }));
-    expect(cams).toEqual(["corner-0", ...PIT.shots.map((shot) => shot.cam), "corner-0"]);
+    expect(cams).toEqual(["corner-0", "lane", "garage", "lane", "corner-0"]);
   });
 });
 
@@ -212,21 +242,25 @@ describe("driven by the engine: a real stop of the step race (raceClock.liveCarA
     let state = null;
     const cams = [];
     const phases = new Set();
+    let crewAt = null;
+    let stoppedAt = null;
     for (let k = 0; k < 1000 && !mirror.finished; k += 1) {
       applyTick(mirror, session.handle({ type: "step", seconds: 0.25 }));
       const pose = liveCarAt(mirror, car, mirror.clock, circuit, mirror.race.baseLap);
       if (pose.pitPhase) phases.add(pose.pitPhase);
       state = stepSequence(state, { carId: me, pose, tau: mirror.clock, seed: 5, etaSec: etaToBox(pose) });
       const cam = state.active ? state.cam : null;
+      if (cam === "garage" && crewAt === null) crewAt = mirror.clock;
+      if (pose.pitPhase === "STATIONARY" && stoppedAt === null) stoppedAt = mirror.clock;
       if (cams[cams.length - 1] !== cam) cams.push(cam);
-      if (phases.has("EXIT_ROAD") && !pose.inPit && !state.active && cams.includes("merge")) break;
+      if (phases.has("EXIT_ROAD") && !pose.inPit && !state.active && cams.includes("garage")) break;
     }
     expect([...phases]).toEqual(expect.arrayContaining(["ENTRY_ROAD", "BOX_APPROACH", "STATIONARY", "RELEASE", "EXIT_ROAD"]));
     const onAir = cams.filter(Boolean);
-    // In order, each once; the shot of a phase the 0.25 s steps can skip may be missing, never out of order.
-    const order = PIT.shots.map((shot) => shot.cam);
-    expect(onAir).toEqual(order.filter((cam) => onAir.includes(cam)));
-    ["pitEntry", "garage", "boxExit", "pitExit", "merge"].forEach((cam) => expect(onAir).toContain(cam));
+    expect(onAir.filter((cam) => cam !== "crewBack")).toEqual(["lane", "garage", "lane"]);
+    // The crew on air crewLeadSec before the car stands in its box, give or take the 0.25 s steps.
+    expect(stoppedAt - crewAt).toBeGreaterThan(PIT.crewLeadSec - 0.8);
+    expect(stoppedAt - crewAt).toBeLessThan(PIT.crewLeadSec + 0.8);
     expect(cams[cams.length - 1]).toBeNull();
   });
 });

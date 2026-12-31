@@ -15,7 +15,7 @@ import splineData from "../data/splines.json";
 import zoneFiles from "../data/circuits/cameraZones";
 import {
   CAMERA_LABELS, CAMERA_MODES, ONBOARDS, SIGHT_EVERY, buildCameraZones, buildPitRig, buildRig, buildZoneRig, critDampStep, fitRig, frame, frameWidth, framingFor,
-  laneBoxOf, lanePoseAt, modeForYear, onboardsFor, pickVariant, pitShot, seedOf, shakeOffset, tvRival, zonesFor,
+  laneBoxOf, lanePoseAt, laneShot, modeForYear, onboardsFor, pickVariant, pitShot, seedOf, shakeOffset, tvRival, zonesFor,
   heliGeometry, hfovOf, onboardFor, vfovOf, REF_ASPECT, angularShake, carBodyFrame, onboardWobble, roadRoughness,
   carScreenShare, clearRunM, hasLeftShot, lensBlocked, recedeOf, roadAhead, shotRuleFor, shotVerdict, towerAhead, visibleOn,
 } from "./cameras";
@@ -889,6 +889,68 @@ describe("pit-lane cameras (F1M24-GAMEPLAY §2.5 pit-sequence, CAM-3; RF-3D-04, 
   it("no lane, no pit cameras; an unknown camera gives no shot", () => {
     expect(buildPitRig({ ...bahrain, pit: null })).toEqual([]);
     expect(pitShot("nope", { x: 0, y: 0, z: 0, heading: 0 }, bahrain, buildPitRig(bahrain))).toBeNull();
+  });
+
+  describe("the camera that goes with the car (pitRig.lane)", () => {
+    const LANE = PIT_RIG.lane;
+    /** The car driven down the lane at `v`, frame by frame: every shot, with the car and the camera's number. */
+    const drive = (v, world, seconds = 14) => {
+      let state = null;
+      const out = [];
+      for (let t = 0; t <= seconds; t += 0.05) {
+        const p = lanePoseAt(bahrain, 20 + v * t);
+        const focus = { x: p.x, y: 0, z: p.y, heading: p.heading };
+        const step = laneShot(state, { focus, pose: { inPit: true, laneS: 20 + v * t, v }, circuit: bahrain, world, tau: t });
+        state = step.state;
+        out.push({ t, focus, shot: step.shot, n: state?.n });
+      }
+      return out;
+    };
+
+    it("stands ahead of the car, lets it come and go, and hands over before it is far away", () => {
+      const film = drive(22, null);
+      film.forEach(({ focus, shot }) => {
+        expect(shot).toMatchObject({ cameraId: "lane", camType: "pit" });
+        expect(shot.fov).toBeLessThanOrEqual(PIT_RIG.fovDeg.max);
+        expect(Math.hypot(shot.pos.x - focus.x, shot.pos.z - focus.z)).toBeLessThan(22 * LANE.aheadSec[LANE.aheadSec.length - 1] + LANE.leaveM);
+      });
+      const cuts = film.filter((frame, k) => k === 0 || frame.n !== film[k - 1].n);
+      expect(cuts.length).toBeGreaterThan(1);
+      cuts.forEach(({ focus, shot }, k) => {
+        expect(shot.snap).toBe(true);
+        expect((shot.pos.x - focus.x) * Math.cos(focus.heading) + (shot.pos.z - focus.z) * Math.sin(focus.heading)).toBeGreaterThan(0);
+        if (k) expect(cuts[k].t - cuts[k - 1].t).toBeGreaterThanOrEqual(LANE.minSec - 1e-9);
+      });
+    });
+
+    it("on a real circuit takes a place that sees the car, and gives up when none does", () => {
+      const side = bahrain.pit.side || 1;
+      const field = (blocked) => ({
+        size: 2, floorNear: () => 0, topNear: () => 0,
+        // Whatever stands on the wall side is hidden behind a fence.
+        sight: (a, b) => {
+          const p = lanePoseAt(bahrain, 60);
+          const away = -(a.x - p.x) * Math.sin(p.heading) + (a.z - p.y) * Math.cos(p.heading);
+          return !blocked(Math.sign(away) === Math.sign(side));
+        },
+      });
+      const p = lanePoseAt(bahrain, 40);
+      const at = { focus: { x: p.x, y: 0, z: p.y, heading: p.heading }, pose: { inPit: true, laneS: 40, v: 22 }, circuit: bahrain, tau: 0 };
+      const open = laneShot(null, { ...at, world: { field: field(() => false) } }).shot;
+      const fenced = laneShot(null, { ...at, world: { field: field((garageSide) => !garageSide) } }).shot;
+      const sideOfLane = (shot) => Math.sign(-(shot.pos.x - p.x) * Math.sin(p.heading) + (shot.pos.z - p.y) * Math.cos(p.heading));
+      expect(sideOfLane(open)).toBe(-side);
+      expect(sideOfLane(fenced)).toBe(side);
+      // Nothing sees the car: no shot (the view follows it), and that lasts minSec too - no cuts back and forth.
+      const hidden = { field: field(() => true) };
+      let step = laneShot(null, { ...at, world: hidden });
+      expect(step).toMatchObject({ state: { cam: null, n: 1 }, shot: null });
+      step = laneShot(step.state, { ...at, tau: LANE.minSec / 2, world: { field: field(() => false) } });
+      expect(step).toMatchObject({ state: { cam: null, n: 1 }, shot: null });
+      step = laneShot(step.state, { ...at, tau: LANE.minSec, world: { field: field(() => false) } });
+      expect(step.state.n).toBe(2);
+      expect(step.shot.snap).toBe(true);
+    });
   });
 
   it("drops the overhead cable from live TV, even when it was on air", () => {

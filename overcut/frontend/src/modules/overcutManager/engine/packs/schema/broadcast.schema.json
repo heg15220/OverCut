@@ -25,6 +25,8 @@
         "maxSec": {"type": "number", "minimum": 0},
         "skippable": {"type": "boolean"},
         "lead": {"type": "boolean"},
+        "needSec": {"type": "number", "minimum": 0, "maximum": 30},
+        "delaySec": {"type": "number", "minimum": 0, "maximum": 10},
         "during": {"type": "array", "items": {"enum": ["formation", "grid", "lights", "out"]}, "minItems": 1},
         "requires": {"enum": ["safetyCar", "vsc"]},
         "until": {"$ref": "#/definitions/text"}
@@ -387,8 +389,9 @@
             "holdReachX": {"type": "number", "minimum": 1, "maximum": 4},
             "hiddenHoldSec": {"type": "number", "minimum": 0, "maximum": 5},
             "events": {
-              "type": "object", "additionalProperties": false, "required": ["minShotSec", "cooldownSec", "top"],
+              "type": "object", "additionalProperties": false, "required": ["minShotSec", "punctualMinSec", "cooldownSec", "top"],
               "properties": {
+                "punctualMinSec": {"type": "number", "minimum": 0, "maximum": 30},
                 "minShotSec": {"type": "number", "minimum": 0, "maximum": 30},
                 "cooldownSec": {"type": "number", "minimum": 0, "maximum": 300},
                 "top": {"type": "array", "uniqueItems": true, "items": {"enum": ["start", "finish", "sc", "red", "pit", "script", "tv", "garage", "incident"]}}
@@ -462,11 +465,41 @@
     "pitRig": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "cams", "fovDeg", "critDamp"],
+      "required": ["status", "cams", "lane", "boxFit", "fovDeg", "critDamp"],
       "properties": {
         "status": {"$ref": "#/definitions/status"},
         "note": {"type": "string"},
         "cams": {"type": "array", "items": {"$ref": "#/definitions/pitCam"}, "minItems": 1},
+        "lane": {
+          "type": "object", "additionalProperties": false,
+          "required": ["aheadSec", "minAheadM", "dist", "height", "seeSec", "minSeeSec", "stepM", "width", "minSec", "maxSec", "leaveM", "hiddenSec", "maxPlinthM", "penalty"],
+          "properties": {
+            "note": {"type": "string"},
+            "aheadSec": {"type": "array", "minItems": 1, "items": {"type": "number", "exclusiveMinimum": 0, "maximum": 20}},
+            "minAheadM": {"type": "number", "minimum": 5, "maximum": 200},
+            "dist": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 3, "maximum": 60}},
+            "height": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0.5, "maximum": 40}},
+            "seeSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 30},
+            "minSeeSec": {"type": "number", "minimum": 0, "maximum": 30},
+            "stepM": {"type": "number", "minimum": 2, "maximum": 50},
+            "width": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
+            "minSec": {"type": "number", "minimum": 0, "maximum": 30},
+            "maxSec": {"type": "number", "minimum": 1, "maximum": 60},
+            "leaveM": {"type": "number", "minimum": 5, "maximum": 300},
+            "hiddenSec": {"type": "number", "minimum": 0, "maximum": 5},
+            "maxPlinthM": {"type": "number", "minimum": 0, "maximum": 30},
+            "penalty": {"type": "object", "additionalProperties": false, "required": ["distPerM", "heightPerM", "garageSide"], "properties": {"distPerM": {"type": "number", "minimum": 0}, "heightPerM": {"type": "number", "minimum": 0}, "garageSide": {"type": "number", "minimum": 0}}}
+          }
+        },
+        "boxFit": {
+          "type": "object", "additionalProperties": false, "required": ["rise", "distScale", "carHalfM"],
+          "properties": {
+            "note": {"type": "string"},
+            "rise": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0, "maximum": 20}},
+            "distScale": {"type": "array", "minItems": 1, "items": {"type": "number", "exclusiveMinimum": 0, "maximum": 4}},
+            "carHalfM": {"type": "number", "exclusiveMinimum": 0, "maximum": 5}
+          }
+        },
         "fovDeg": {
           "type": "object", "additionalProperties": false, "required": ["min", "max"],
           "properties": {"min": {"type": "number", "exclusiveMinimum": 0, "maximum": 120}, "max": {"type": "number", "exclusiveMinimum": 0, "maximum": 120}}
@@ -658,9 +691,10 @@
     "replay": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["bufferSec", "archiveSize", "sampleHz", "stingSec", "maxSec", "preSec", "postSec", "angles", "onboard", "closeUp", "cooldownSec", "queueMax", "pauseSim", "triggers", "scope", "status"],
+      "required": ["bufferSec", "pit", "archiveSize", "sampleHz", "stingSec", "maxSec", "preSec", "postSec", "angles", "onboard", "closeUp", "cooldownSec", "queueMax", "pauseSim", "triggers", "scope", "status"],
       "properties": {
         "bufferSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 120},
+        "pit": {"type": "object", "additionalProperties": false, "required": ["preSec", "postSec", "leadSec", "tailSec", "minSec", "waitSec"], "properties": {"waitSec": {"type": "number", "minimum": 0, "maximum": 120}, "note": {"type": "string"}, "preSec": {"type": "number", "minimum": 0, "maximum": 30}, "postSec": {"type": "number", "minimum": 0, "maximum": 30}, "leadSec": {"type": "number", "minimum": 0, "maximum": 30}, "tailSec": {"type": "number", "minimum": 0, "maximum": 30}, "minSec": {"type": "number", "minimum": 0, "maximum": 30}}},
         "archiveSize": {"type": "integer", "minimum": 1, "maximum": 48},
         "sampleHz": {"type": "number", "exclusiveMinimum": 0, "maximum": 60},
         "stingSec": {"$ref": "#/definitions/secOrNull"},

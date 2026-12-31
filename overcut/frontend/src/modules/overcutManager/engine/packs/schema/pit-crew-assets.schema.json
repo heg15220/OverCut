@@ -10,12 +10,17 @@
     "lod": {
       "type": "object", "additionalProperties": false, "required": ["name", "file", "bytes", "sha256", "triangles"],
       "properties": {
-        "name": {"enum": ["lod0", "lod1"]},
+        "name": {"enum": ["lod0", "lod1", "lod2"]},
         "file": {"$ref": "#/definitions/file"},
         "bytes": {"type": "integer", "minimum": 1},
         "sha256": {"$ref": "#/definitions/sha"},
         "triangles": {"type": "integer", "minimum": 1}
       }
+    },
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "hand": {
+      "type": "object", "additionalProperties": false, "required": ["along", "across", "palm", "grip"],
+      "properties": {"along": {"$ref": "#/definitions/vec3"}, "across": {"$ref": "#/definitions/vec3"}, "palm": {"$ref": "#/definitions/vec3"}, "grip": {"$ref": "#/definitions/vec3"}}
     },
     "licence": {"enum": ["CC0-1.0", "CC-BY-4.0", "LicenseRef-OverCut"]},
     "component": {
@@ -46,7 +51,19 @@
         "modified": {"type": "boolean"},
         "attribution": {"type": "string"},
         "components": {"type": "array", "items": {"$ref": "#/definitions/component"}},
-        "bones": {"type": "array", "items": {"type": "string"}, "minItems": 15, "maxItems": 15},
+        "bones": {"type": "array", "items": {"type": "string"}, "minItems": 23, "maxItems": 23},
+        "joints": {
+          "type": "object", "minProperties": 23, "maxProperties": 23,
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["head"],
+            "properties": {"head": {"$ref": "#/definitions/vec3"}, "tail": {"$ref": "#/definitions/vec3"}}
+          }
+        },
+        "hands": {
+          "type": "object", "additionalProperties": false, "required": ["L", "R"],
+          "properties": {"L": {"$ref": "#/definitions/hand"}, "R": {"$ref": "#/definitions/hand"}}
+        },
+        "parts": {"type": "array", "items": {"enum": ["body", "head_helmet", "head_bare", "cap", "ears"]}, "minItems": 5, "maxItems": 5, "uniqueItems": true},
         "nominalRadiusM": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
         "riskRipped": {"const": false}
       }
@@ -59,7 +76,7 @@
     "status": {"enum": ["empty", "pending", "measured"]},
     "hash": {"type": "string", "pattern": "^[0-9a-f]+$"},
     "baseUrl": {"type": "string", "pattern": "^/.*/$"},
-    "figure": {"oneOf": [{"type": "null"}, {"allOf": [{"$ref": "#/definitions/piece"}, {"required": ["components", "bones", "attribution"]}]}]},
+    "figure": {"oneOf": [{"type": "null"}, {"allOf": [{"$ref": "#/definitions/piece"}, {"required": ["components", "bones", "joints", "hands", "parts", "attribution"]}]}]},
     "tools": {"type": "array", "items": {"$ref": "#/definitions/piece"}}
   }
 }

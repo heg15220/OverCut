@@ -39,7 +39,7 @@ import { liveTvCamera, rigType, zoneChoice, zonesFor } from "./cameraZones";
 
 export { buildCameraZones, pickVariant, zoneChoice, zonesFor, zoneIndexAt } from "./cameraZones";
 // CAM-3 (F1M24-GAMEPLAY §2.5 pit-sequence): the pit-lane cameras.
-export { buildPitRig, laneBoxOf, lanePoseAt, pitShot, teamBoxOf } from "./pitCameras";
+export { buildPitRig, laneBoxOf, lanePoseAt, laneShot, pitShot, teamBoxOf } from "./pitCameras";
 
 const TEMPLATE = broadcast.rigTemplate;
 const FRAMING = broadcast.framing;

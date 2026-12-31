@@ -34,14 +34,26 @@ import pitBalance from "../../data/balance/race-pit.json";
 const SEQUENCES = broadcast.sequences;
 const BOX_DECEL = pitBalance.pitLane.boxDecel;
 
+/** Metres of lane left to the car's box (stopPlan.boxS less laneS), null when the pose does not say. */
+const boxLeftOf = (pose) => (Number.isFinite(pose?.stopPlan?.boxS) && Number.isFinite(pose.laneS) && Number.isFinite(pose.v) ? pose.stopPlan.boxS - pose.laneS : null);
+
 /**
- * Seconds before the car stands in its box: 0 once it is there, v / boxDecel while it brakes for
- * it (race-pit.json pitLane.boxDecel, the deceleration engine/sim/pitLane.js stops cars with),
+ * Seconds before the car stands in its box: 0 once it is there, from the metres left of the lane when
+ * the stop's plan names its box, else v / boxDecel while it brakes for it (race-pit.json pitLane.boxDecel, the deceleration engine/sim/pitLane.js stops cars with),
  * Infinity otherwise. For the crew's early shot (`lead`, crewLeadSec).
  */
 export const etaToBox = (pose) => {
   if (!pose || !pose.inPit || pose.garage) return Infinity;
   if (pose.stopped || pose.pitPhase === "STATIONARY" || pose.pitPhase === "QUEUE") return 0;
+  // The engine says where the car stops (stopPlan.boxS, metres of the lane): at this speed up to the braking point,
+  // then braking. Past its box (or without a stop) there is none to wait for.
+  const left = boxLeftOf(pose);
+  if (left !== null && BOX_DECEL > 0) {
+    if (left < 0 || pose.pitPhase === "RELEASE" || pose.pitPhase === "EXIT_ROAD") return Infinity;
+    const v = Math.max(1, pose.v);
+    const braking = (v * v) / (2 * BOX_DECEL);
+    return left > braking ? (left - braking) / v + v / BOX_DECEL : Math.sqrt((2 * left) / BOX_DECEL);
+  }
   if (pose.pitPhase === "BOX_APPROACH" && Number.isFinite(pose.v) && BOX_DECEL > 0) return Math.max(0, pose.v) / BOX_DECEL;
   return Infinity;
 };
@@ -93,13 +105,18 @@ export const phasesOf = (pose, memory = {}) => {
     if (pose.garage) runPhase = "GARAGE";
     else if (memory.fromGarage) runPhase = pose.inPit ? "GARAGE_EXIT" : "OUT_LAP";
   }
-  return { pitPhase, runPhase };
+  const stopT = Number.isFinite(pose.stopT) ? pose.stopT : null;
+  return { pitPhase, runPhase, stopT, stopLeft: stopT !== null && Number.isFinite(pose.stopTotal) ? pose.stopTotal - stopT : null };
 };
 
-/** Does a shot's trigger fire for these phases? */
-export const triggerFires = (trigger, phases) => {
+/**
+ * Does a shot's trigger fire for these phases? "pitPhase:A|B" is any of them; "stopSec:N" a stop that has
+ * already lasted N seconds and has at least the shot's own minSec left (`need`), so nobody misses the release.
+ */
+export const triggerFires = (trigger, phases, need = 0) => {
   const [kind, value] = String(trigger).split(":");
-  if (kind === "pitPhase") return phases.pitPhase === value;
+  if (kind === "pitPhase") return value.split("|").includes(phases.pitPhase);
+  if (kind === "stopSec") return phases.pitPhase === "STATIONARY" && phases.stopT >= Number(value) && phases.stopLeft >= need;
   if (kind === "runPhase") return phases.runPhase === value;
   return false;
 };
@@ -130,6 +147,18 @@ export const stepSequence = (prev, { carId, pose, tau, seed = 0, etaSec = Infini
   if (pose.garage || phases.runPhase === "GARAGE") memory.fromGarage = true;
   const now = Number.isFinite(tau) ? tau : 0;
   const wasActive = same && prev.active;
+  // How long the car has been in this phase (a shot's delaySec: the crew's camera sees the car leave before the cut).
+  if (memory.phase !== phases.pitPhase || !(memory.phaseAt <= now)) {
+    memory.phase = phases.pitPhase;
+    memory.phaseAt = now;
+  }
+  // A shot fires on its trigger, or early (lead); never one that the crew's shot would cut before `needSec`.
+  const fires = (shot, sequence) => {
+    if (leadDue(shot, sequence, etaSec)) return true;
+    if (!triggerFires(shot.trigger, phases, shot.minSec ?? 0)) return false;
+    if (Number.isFinite(shot.needSec) && Number.isFinite(etaSec) && etaSec - (sequence.crewLeadSec ?? 0) < shot.needSec) return false;
+    return !(shot.delaySec > 0) || now - memory.phaseAt >= shot.delaySec;
+  };
 
   if (!wasActive) {
     // Back on the road with nothing on air: the stint is over.
@@ -144,7 +173,7 @@ export const stepSequence = (prev, { carId, pose, tau, seed = 0, etaSec = Infini
     for (const name of order) {
       const sequence = sequences[name];
       const shots = sequence?.shots || [];
-      const index = shots.findIndex((shot) => triggerFires(shot.trigger, phases) || leadDue(shot, sequence, etaSec));
+      const index = shots.findIndex((shot) => fires(shot, sequence));
       if (index >= 0) return { carId, name, index, cam: shots[index].cam, since: now, dur: drawnLength(shots, index, carId, now, seed), active: true, memory };
     }
     return IDLE(carId, memory);
@@ -166,7 +195,7 @@ export const stepSequence = (prev, { carId, pose, tau, seed = 0, etaSec = Infini
   // A later shot whose trigger fires (the latest of them: a car that skipped a phase skips its shot).
   let later = -1;
   for (let k = shots.length - 1; k > prev.index; k -= 1) {
-    if (triggerFires(shots[k].trigger, phases) || leadDue(shots[k], sequence, etaSec)) {
+    if (fires(shots[k], sequence)) {
       later = k;
       break;
     }
@@ -177,7 +206,7 @@ export const stepSequence = (prev, { carId, pose, tau, seed = 0, etaSec = Infini
   const last = prev.index === shots.length - 1;
   if (last && elapsed >= (current.maxSec ?? current.minSec ?? 0)) return end();
   // On the road again with no later shot for it (a chain cut short): the sequence ends once held.
-  if (!last && !pose.inPit && later < 0 && prev.dur === null && held && !shots.slice(prev.index + 1).some((shot) => /:(TRACK|OUT_LAP)$/.test(shot.trigger))) return end();
+  if (!last && !pose.inPit && later < 0 && prev.dur === null && held && !shots.slice(prev.index + 1).some((shot) => /(TRACK|OUT_LAP)$/.test(shot.trigger))) return end();
   return { ...prev, memory };
 };
 

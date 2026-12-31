@@ -12,6 +12,8 @@
  * Regenerated on purpose (WRITE_GOLDEN=1) when the quick mode's model changes, never to make a
  * refactor pass. 2026-12-24 · RF-SIM-03/13. Replan stints for traffic, forecast, wear and SC track position.
  * 2026-12-26 · RF-STF-03. Packs 2.3.1: driver-model.json results.carDiscount 0.3 to 0.6 moves the driver ratings.
+ * 2026-12-31 · RF-SIM-12, SRS §6.2. A planned stop of 2005 is fuel only again (race.js pitStopTime passed undefined and
+ * planStop took it for a tyre stop): only the 2005 races move.
  * 2026-12-26 · RF-CAR-02, RF-3D-03. Former venues and layouts drive the surveyed Atlas path (atlasGrandPrix.js). Only
  * the 8 races of 1976 (interlagos-1) and 1988 (jacarepagua-1) move; the other 40 keep their fingerprint.
  * Earlier updates follow.

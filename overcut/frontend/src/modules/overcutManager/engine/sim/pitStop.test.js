@@ -17,7 +17,7 @@ import { eraProfileFor } from "../../../overcutTrayectoria/engine/eras";
 import { reference } from "../../data/reference";
 import pitBalance from "../../data/balance/race-pit.json";
 import { createCareer, createContext, currentRace, entrantsFor, runPractice, runQualifyingSession, seasonWorld } from "../career";
-import { createRace, runToFinish } from "../race";
+import { createRace, pitStopTime, runToFinish } from "../race";
 import { rulesFor } from "../rules";
 import { eraWithRegulations } from "../packs/packWorld";
 import { loadSeasonPack, seasonPackYears } from "../packs/seasonPacks";
@@ -258,5 +258,23 @@ describe("PIT-C2 · stages for the pose and the sound, deterministic (RF-SIM-12,
     expect(JSON.stringify(stopEvents(a))).toBe(JSON.stringify(stopEvents(b)));
     const sample = (plan) => Array.from({ length: 50 }, (_, k) => stageInfoAt(plan, (k * plan.stationary) / 50));
     expect(JSON.stringify(sample(a))).toBe(JSON.stringify(sample(b)));
+  });
+});
+
+describe("RF-SIM-12, SRS §6.2 · 2005: a planned stop is fuel only", () => {
+  const rules = rulesFor(2005);
+  const car = { id: "a", crew: 60, compound: "hard", damage: 0, puncture: null };
+  const names = (decision, state = car) => {
+    const stop = pitStopTime(state, decision, { rules, stream: createStream("2005") });
+    return { tyres: stop.tyresChanged, stages: stop.stages.map((stage) => stage.stage) };
+  };
+
+  it("has no jacks and no wheels, and says so with a boolean", () => {
+    expect(names({ compound: "hard", planned: true, fuel: 19 })).toEqual({ tyres: false, stages: ["marks", "refuel", "release"] });
+  });
+
+  it("changes tyres for the weather or a puncture", () => {
+    expect(names({ compound: "wet", fuel: 19 }).stages).toContain("wheels");
+    expect(names({ compound: "hard", repair: true, fuel: 19 }, { ...car, puncture: { corner: 1 } }).stages).toContain("wheels");
   });
 });

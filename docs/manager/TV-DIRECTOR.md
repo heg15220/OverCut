@@ -189,3 +189,43 @@ guion de salida conservan su colocación propia.
 
 De paso: un coche que casi no se mueve conserva el rumbo de la pista (`drawnYaw.js drawnYawAtRest`). En una horquilla
 lenta se quedaba girado hasta 50°.
+
+## 10. Entrada al pit lane, parada y salida (2026-12-31, RF-3D-04, RF-SIM-12, RF-CMD-04, RNF-05, RNF-07)
+
+Petición del usuario: mejorar la realización de TV de las entradas a boxes, las paradas y las salidas.
+
+**Defectos medidos** en el juego a ×1, fotograma a fotograma, en Baréin 2024 y Melbourne 2005:
+
+- La entrada no se veía: seguía la cámara de pista, con el coche alejándose hasta 218-294 m.
+- La salida del box era un solo plano de hasta 15 s, con el coche yéndose hasta 334 m.
+- Las cámaras de boxes no comprobaban la malla. En Melbourne el muro tapaba el coche en la parada y en la salida.
+- La repetición de la parada de un rival usaba cámaras de pista y una a bordo del coche parado.
+
+**Cambios** (valores en `broadcast.json`: `pitRig.lane`, `pitRig.boxFit`, `sequences.pitStop`, `replay.pit`):
+
+- **Cámara de la calle** (`three/pitCameras.js laneShot`). Se coloca por delante del coche, en el sitio que más tiempo lo
+  va a ver según la malla. El coche llega, pasa y se corta a la siguiente antes de que se aleje. Sirve para la entrada, la
+  salida y la incorporación, y también para la salida del garaje en las sesiones.
+- Si ningún sitio lo ve `minSeeSec`, entra la cámara de persecución durante `minSec` como mínimo.
+- **Mecánicos a tiempo.** El plan de la parada dice en qué metro para el coche (`stopPlan.boxS`). El plano entra unos
+  `crewLeadSec` antes y puede cortar al anterior a los `punctualMinSec`. Se queda hasta ver arrancar al coche.
+- **Parada larga** (repostaje, alerón, sanción): segundo ángulo de los mecánicos si queda tiempo antes de la salida.
+- **Cámara del box** ajustada a la malla: sube o se acerca hasta ver el coche entero.
+- **Repeticiones de paradas:** llegada, mecánicos y salida con las mismas cámaras. Esperan a tener grabada la parada.
+
+**Medición** en el juego a ×1 con Leclerc en Baréin 2024 (antes y después son dos paradas distintas):
+
+| | Antes | Después |
+| --- | --- | --- |
+| Entrada | cámara de pista, 54-218 m | cámara de la calle, unos 25 m, tras 1,5 s de cámara de pista |
+| Mecánicos en pantalla antes de parar | 1,8 s | 2,5 s |
+| Salida del box | un plano de 15 s, hasta 334 m | planos encadenados, coche a la vista, 7-40 m |
+
+En Melbourne 2005 e Interlagos 1994 la parada se vio entera, en directo y en repetición.
+
+**Sin medir en el juego** (la última medición se interrumpió):
+
+- La persecución de respaldo. En la medición anterior el plano saltaba varias veces por segundo en la salida de
+  Melbourne 2005 e Interlagos 1994. El cambio que lo corrige solo está probado con tests.
+- El plano del box en Baréin 2024 tras corregir su posición: antes de parar el coche salía desde detrás de la valla.
+- La secuencia a ×4 y más, el segundo ángulo de las paradas largas y la salida del garaje en sesiones.

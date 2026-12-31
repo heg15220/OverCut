@@ -102,9 +102,6 @@ const VERTEX_HEAD = "#include <common>\nattribute vec3 kitBody;\nattribute vec2 
 const VERTEX = "#include <begin_vertex>\nvKitBody = kitBody;\nvKitArm = kitArm;";
 const FRAGMENT_HEAD = `#include <common>
 uniform sampler2D kitSheet;
-uniform vec4 kitGloves;
-uniform vec4 kitNeck;
-float kitPast(float cut) { return clamp(cut / max(fwidth(cut), 1e-5) + 0.5, 0.0, 1.0); }
 varying vec3 vKitBody;
 varying vec2 vKitArm;
 vec2 kitUv(vec2 cols, float across, float down) {
@@ -121,30 +118,15 @@ vec3 kitCloth() {
   vec3 armR = texture2D(kitSheet, kitUv(${column(S.columns.sleeveRight)}, 0.5, abs(vKitArm.y))).rgb;
   vec3 torso = vKitBody.z >= 0.0 ? front : back;
   vec3 arm = vKitArm.y < 0.0 ? armL : armR;
-  // Glove and balaclava begin level round the sleeve and the neck: the figure splits its body by whole triangles.
-  arm = mix(arm, kitGloves.rgb, kitPast(abs(vKitArm.y) - kitGloves.w));
-  torso = mix(torso, kitNeck.rgb, kitPast(vKitBody.y - kitNeck.w));
   return mix(torso, arm, smoothstep(${f(S.armBlend[0])}, ${f(S.armBlend[1])}, vKitArm.x));
 }`;
 const FRAGMENT = "#include <map_fragment>\ndiffuseColor.rgb *= kitCloth();";
 
-/**
- * Teach a standard material to wear `texture` through the geometry's kit attributes. `ends` ({ gloves, gloveFrom,
- * neck, neckFromM }): the colour of the glove from that share of the sleeve and of the balaclava from that height;
- * without it the cloth reaches the hands and the head.
- */
-export const wearSheet = (material, texture, ends = null) => {
-  const limit = (colour, from) => {
-    const { r, g, b } = new THREE.Color(colour || "#000000");
-    return new THREE.Vector4(r, g, b, ends ? from : 9);
-  };
-  const gloves = limit(ends?.gloves, ends?.gloveFrom);
-  const neck = limit(ends?.neck, ends?.neckFromM);
+/** Teach a standard material to wear `texture` through the geometry's kit attributes. */
+export const wearSheet = (material, texture) => {
   material.color.set("#ffffff");
   material.onBeforeCompile = (shader) => {
     shader.uniforms.kitSheet = { value: texture };
-    shader.uniforms.kitGloves = { value: gloves };
-    shader.uniforms.kitNeck = { value: neck };
     shader.vertexShader = shader.vertexShader.replace("#include <common>", VERTEX_HEAD).replace("#include <begin_vertex>", VERTEX);
     shader.fragmentShader = shader.fragmentShader.replace("#include <common>", FRAGMENT_HEAD).replace("#include <map_fragment>", FRAGMENT);
   };
@@ -163,16 +145,16 @@ export const suitSheet = (brand, year, { short = "", name = "", closeUp = false 
  * Dress one mesh of a figure. `slot` names the material: "suit" wears the sheet, "trim" the trim colour, any other
  * null. Returns the material, or null when the mesh cannot wear it (the caller tints it plainly).
  */
-export const suitMaterialFor = ({ mesh, frame, material, slot, brand, year, short, name, closeUp, ends = null }) => {
+export const suitMaterialFor = ({ mesh, frame, material, slot, brand, year, short, name, closeUp }) => {
   const suit = suitOf(brand, year);
   const sheet = suitSheet(brand, year, { short, name, closeUp });
   const geometry = slot === "suit" && sheet.texture ? kitGeometry(mesh, frame) : null;
   if (geometry) mesh.geometry = geometry;
   const wears = Boolean(geometry);
-  return kitMaterial(sheet, `${slot}|${wears}|${ends ? "ends" : ""}|${material.uuid}`, (texture) => {
+  return kitMaterial(sheet, `${slot}|${wears}|${material.uuid}`, (texture) => {
     const copy = material.clone();
     copy.roughness = S.roughness;
-    if (wears) return wearSheet(copy, texture, ends);
+    if (wears) return wearSheet(copy, texture);
     copy.color.set(slot === "suit" ? suit.base : suit.trim);
     return copy;
   });

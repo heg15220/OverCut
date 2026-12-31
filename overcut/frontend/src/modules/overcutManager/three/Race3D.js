@@ -77,7 +77,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { buildCar } from "./carModel";
 import { buildTrack } from "./trackScene";
-import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, reliefTowers, followTv, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryCorrection, gantryShareOf, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
+import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, reliefTowers, followTv, frame, garageShot, isOnboard, laneShot, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryCorrection, gantryShareOf, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
 import { layoutTags, tagPolicyOf } from "./nameTags";
 import { shiftRpmFor, wheelFrameOf } from "./wheelDisplay";
 import { boostEffectOf } from "../engine/turboBoost";
@@ -148,7 +148,7 @@ import { VIEW_STEER_RATE, viewSteerFallback } from "../engine/sim/steering";
 import { viewWheelAngle } from "./steeringRig";
 import driverFigure from "../data/balance/driver-figure.json";
 // HUD-PIT HP-0 (§7 pre-commit 2): the pit-lane offset and the pit crew behind one hook each (HP-4 and HP-5 fill them).
-import { pitLanePose } from "./pitLanePose";
+import { pitBoxPoseOf, pitLanePose } from "./pitLanePose";
 import { createPitCrewRig } from "./pitCrewRig";
 
 /** Milliseconds a frame may give to looking for relief towers (RNF-02). */
@@ -217,6 +217,18 @@ const unwrap = (from, to) => {
 };
 
 const SC_VIEW = broadcast.scView;
+/**
+ * The box a car on its way to it is filmed at (CAM-3, RF-SIM-12): where it stands once stopped, its garage on the working
+ * lane before that (the crew's shot comes before it brakes), its braking distance ahead without that geometry. null on
+ * its way out: the box stays where the car stopped.
+ */
+const stopBoxOf = (circuit, car, pose) => {
+  if (!pose.inPit || pose.garage || pose.pitPhase === "RELEASE" || pose.pitPhase === "EXIT_ROAD") return null;
+  if (pose.stopped || pose.pitPhase === "STATIONARY") return boxPointOf(pose);
+  if (Number.isFinite(pose.stopPlan?.boxS) && Number.isFinite(pose.laneS) && pose.laneS > pose.stopPlan.boxS + 1) return null;
+  const own = pose.stopPlan && car ? pitBoxPoseOf(circuit, car) : null;
+  return own ? { x: own.x, y: own.y, heading: own.heading } : boxPointOf(pose);
+};
 
 /**
  * INCIDENTS INC-5: a car's axles and half tracks in its own frame (+x forward from the middle of the wheelbase), for the
@@ -837,6 +849,7 @@ function step(state, props, dt) {
   if (replayed) {
     const angle = replayed.angle;
     if (angle.kind === "onboard") mode = angle.cam;
+    else if (angle.kind === "pit") mode = "tv"; // the pit cameras, below (seqCam)
     else {
       const key = `${plan.at}|${angle.from}`;
       if (state.replayAngle?.key !== key) {
@@ -1300,13 +1313,22 @@ function step(state, props, dt) {
       const was = state.pitSeq;
       state.pitSeq = stepSequence(was, { carId: subjectId, pose: subjectPose, tau: tau ?? state.viewTime ?? 0, seed: state.camState.seed, etaSec: etaToBox(subjectPose) });
       if (state.pitBox && state.pitBox.carId !== subjectId) state.pitBox = null;
-      const box = subjectPose?.inPit ? boxPointOf(subjectPose) : null;
+      const box = subjectPose ? stopBoxOf(circuit, focus.item.car, subjectPose) : null;
       if (box) state.pitBox = { ...box, carId: subjectId };
       else if (!subjectPose?.inPit && !state.pitSeq.active) state.pitBox = null;
       if (state.pitSeq.active) seqCam = state.pitSeq.cam;
       // Out of the sequence the trackside director chooses afresh (and cuts).
       else if (was?.active) state.camState.tvCam = null;
-    } else state.pitSeq = null;
+    } else {
+      state.pitSeq = null;
+      // A replay of a stop: the same pit cameras, on the box of the car it shows.
+      if (replayed?.angle.kind === "pit") {
+        seqCam = replayed.angle.cam;
+        const box = subjectPose ? stopBoxOf(circuit, focus.item.car, subjectPose) : null;
+        if (box) state.pitBox = { ...box, carId: subjectId };
+        else if (state.pitBox?.carId !== subjectId) state.pitBox = null;
+      }
+    }
     state.camState.lockCam = lockCam;
     // CAM-4 start-finish-scripts and onboard-inserts: on TV (not on a camera the viewer picked, not in
     // a replay) the director's script or insert shot (`director`, the directorState result) takes the air.
@@ -1440,7 +1462,7 @@ function step(state, props, dt) {
       state.wallSec = (state.wallSec || 0) + dt;
       const was = state.onAir || null;
       // The garage (a car parked in it) is no switch to wait for: it is taken at once.
-      let paced = want.kind === "garage" ? { key: want.key, kind: want.kind, since: state.wallSec, lastTopAt: was?.lastTopAt ?? -Infinity, held: false, holdable: false } : paceCut(was, { key: want.key, kind: want.kind, now: state.wallSec, top: isTopCut(want.kind) && was?.kind !== want.kind, holdable: want.holdable !== false, age: was?.key === "tv" ? state.camState.shotSec : null });
+      let paced = want.kind === "garage" ? { key: want.key, kind: want.kind, since: state.wallSec, lastTopAt: was?.lastTopAt ?? -Infinity, held: false, holdable: false } : paceCut(was, { key: want.key, kind: want.kind, now: state.wallSec, top: isTopCut(want.kind) && was?.kind !== want.kind, punctual: want.kind === "pit" && (want.key === "pit:garage" || simDt < dt * broadcast.zonesPolicy.fastForward.enterX), holdable: want.holdable !== false, age: was?.key === "tv" ? state.camState.shotSec : null });
       let draw = want.draw;
       if (paced.held) {
         const d = was.draw;
@@ -1482,9 +1504,21 @@ function step(state, props, dt) {
     if (inGarage) shot = garageShot(focus);
     else if (scriptShotOn) shot = scriptShotOn;
     else if (seqCam === "chase") shot = frame("chase", focus, circuit, state.rig, state.camState, dt, world);
-    else if (seqCam) shot = pitShot(seqCam, focus, circuit, state.pitRig || [], state.pitBox, world);
+    else if (seqCam === "lane") {
+      // The camera that goes with the car along the lane, on a clock that stands still with the race.
+      state.laneClock = (state.laneClock || 0) + Math.min(dt, simDt);
+      const laneFor = `${subjectId}|${replayed ? replayed.angle.from : "live"}`;
+      if (state.laneFor !== laneFor) state.laneCam = null;
+      state.laneFor = laneFor;
+      const lane = laneShot(state.laneCam, { focus, pose: subjectPose, circuit, world, tau: state.laneClock });
+      state.laneCam = lane.state;
+      shot = lane.shot || frame("chase", focus, circuit, state.rig, state.camState, dt, world);
+      if (lane.state && lane.state.n !== state.laneShotN) shot.snap = true;
+      state.laneShotN = lane.state?.n;
+    } else if (seqCam) shot = pitShot(seqCam, focus, circuit, state.pitRig || [], state.pitBox, world);
     if (shot && seqCam && state.lastSeqCam !== seqCam) shot.snap = true;
     state.lastSeqCam = seqCam;
+    if (seqCam !== "lane") state.laneCam = null;
     if (!shot) shot = frame(mode, focus, circuit, state.rig, state.camState, dt, world);
     if (pacedSnap) shot.snap = true;
     if (!replayed) state.lastReplayKey = null;
@@ -1508,7 +1542,7 @@ function step(state, props, dt) {
       const label = scriptKey ? `script:${scriptKey.split("|")[0]}` : seqCam ? `pit:${seqCam}` : tvCam && mode === "tv" ? `tv:${tvCam.type}${cs.fastForward ? ":ff" : ""}` : cs.fallback && mode === "tv" ? fallback : mode;
       // The same camera with only the fast-forward tag changed (the speed crossed fastForward.enterX) is
       // no cut on screen: the key leaves the tag out.
-      const key = `${label.replace(/:ff$/, "")}|${scriptKey ? "" : tvCam?.id ?? ""}`;
+      const key = `${label.replace(/:ff$/, "")}|${scriptKey ? "" : seqCam === "lane" ? state.laneCam?.n : tvCam?.id ?? ""}`;
       if (key !== state.cutKey) {
         state.cutKey = key;
         state.cuts = (state.cuts || 0) + 1;
@@ -1592,7 +1626,7 @@ function step(state, props, dt) {
     // Development QA (start-procedure.md §2): window.__ocDebugCam = { pos: [x, y, z], look: [x, y, z], fov, up: [x, y, z] }
     // overrides the camera, and window.__ocView reads the drawn cars (never in a production build).
     if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") {
-      window.__ocView = { cars: state.carObjects, circuit, heightAt: state.heightAt, safetyCar: state.safetyCar };
+      window.__ocView = { cars: state.carObjects, circuit, heightAt: state.heightAt, safetyCar: state.safetyCar, camera, field: state.field, pitRig: state.pitRig, shotOf: () => state.host?.dataset.shot ?? "", focusId: focus.item?.car?.id ?? null };
       const debug = window.__ocDebugCam;
       if (debug) {
         camera.position.set(...debug.pos);

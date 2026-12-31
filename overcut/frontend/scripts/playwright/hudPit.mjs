@@ -108,7 +108,12 @@ const CAREER = [
 const TO_WEEKEND = [
   { click: "A trabajar|Get to work", label: "welcome" },
   { wait: 2000 },
+  // The days to the race (docs/manager gestión viva): the calendar stops at every date that matters.
+  { click: "Avanzar calendario|Advance calendar", label: "calendar", optional: true, repeat: 30 },
   { click: "^Ir al |^Go to the ", label: "weekend" },
+  // What lapses during the race asks once more, on a sheet over the page.
+  { wait: 800 },
+  { eval: "[...document.querySelectorAll('[role=dialog] button, .mn-sheet button')].reverse().find((b) => /^Ir al |^Go to the /.test(b.textContent))?.click()" },
   { wait: 2500 },
   { shot: "weekend" },
 ];

@@ -15,7 +15,7 @@ import { liveCarAt } from "../raceClock";
 import broadcast from "../../data/balance/broadcast.json";
 import cameraData from "../../data/balance/cameras.json";
 import {
-  REPLAY, createReplayBuffer, createReplayQueue, enqueueReplay, nextReplay, planReplay, recordReplay, replayFrameAt, replayPoseAt, replaySpan, replayTriggerOf, tracksideFor,
+  REPLAY, createReplayBuffer, createReplayQueue, enqueueReplay, nextReplay, planReplay, recordReplay, recordedStop, replayFrameAt, replayPoseAt, replaySpan, replayTriggerOf, tracksideFor,
 } from "./replayBuffer";
 
 /** What the finished race says, compared byte for byte (as raceWorker.test.js does). */
@@ -46,6 +46,45 @@ describe("broadcast.json replay block (RNF-07)", () => {
     const ids = cameraData.onboard.map((cam) => cam.id);
     expect(ids).toContain(REPLAY.onboard);
     expect(cameraData.onboard.find((cam) => cam.id === REPLAY.closeUp).replayOnly).toBe(true);
+  });
+});
+
+describe("a rival's pit stop (replay.pit; RF-3D-04, RF-SIM-12)", () => {
+  // In the box from 20 s to 20 + length.
+  const recorded = (length, until = 20 + length + 6) => {
+    const buffer = createReplayBuffer();
+    for (let tau = 0; tau <= until; tau += 0.1) recordReplay(buffer, tau, ["r"], (id, t) => ({ x: t, y: 0, heading: 0, progress: 1, inPit: true, stopped: t >= 20 && t < 20 + length }));
+    return buffer;
+  };
+  const item = (stationary) => ({ trigger: "pitOther", at: 20, event: { type: "pit", carId: "r", stationary } });
+
+  it("shows the car coming, its crew at work and the car leaving, with the pit cameras", () => {
+    const buffer = recorded(2.5);
+    expect(recordedStop(buffer, "r", 20).from).toBeCloseTo(20, 1);
+    const plan = planReplay(item(2.5), buffer, { year: 2024 });
+    expect(plan.angles.map((angle) => `${angle.kind}:${angle.cam}`)).toEqual(["pit:lane", "pit:garage", "pit:lane"]);
+    const crew = plan.angles[1];
+    expect(crew.from).toBeCloseTo(20 - REPLAY.pit.leadSec, 1);
+    expect(crew.to).toBeCloseTo(22.5 + REPLAY.pit.tailSec, 0);
+    expect(plan.contentSec).toBeLessThanOrEqual(REPLAY.maxSec);
+  });
+
+  it("a long refuelling stop keeps the crew and the release inside maxSec", () => {
+    const plan = planReplay(item(9), recorded(9), { year: 2005 });
+    expect(plan.contentSec).toBeLessThanOrEqual(REPLAY.maxSec + 1e-9);
+    expect(plan.angles.some((angle) => angle.cam === "garage")).toBe(true);
+    expect(plan.to).toBeGreaterThan(29 + REPLAY.pit.minSec);
+  });
+
+  it("waits for the car to leave the box; without the stop on record it is filmed as before", () => {
+    const queue = { items: [item(9)], lastAt: -Infinity };
+    expect(nextReplay(queue, { tau: 26, buffer: recorded(9, 26) }).item).toBeNull();
+    expect(nextReplay(queue, { tau: 35, buffer: recorded(9) }).item).toBeTruthy();
+    // The event of a step race comes at the lane's entry: the stop is still to be recorded.
+    const early = { items: [{ ...item(9), at: 8 }], lastAt: -Infinity };
+    expect(nextReplay(early, { tau: 14, buffer: recorded(9, 14) }).item).toBeNull();
+    expect(nextReplay(early, { tau: 8 + REPLAY.pit.waitSec, buffer: recorded(0, 30) }).item).toBeTruthy();
+    expect(planReplay(item(2.5), recorded(0), { year: 2024 }).angles.every((angle) => angle.kind !== "pit")).toBe(true);
   });
 });
 

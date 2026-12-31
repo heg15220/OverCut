@@ -93,7 +93,7 @@ const unwrapAngle = (from, to) => {
   return target;
 };
 // RF-SIM-01 / RF-3D-05: the engine's steering angles (rad) ease too, so a replayed wheel turns as smoothly as the live one.
-const EASED = ["x", "y", "progress", "lateral", "v", "rpm", "throttle", "steerRoad", "steerWheel"];
+const EASED = ["x", "y", "progress", "lateral", "v", "rpm", "throttle", "steerRoad", "steerWheel", "laneS", "stopT"];
 
 /** Car `id` at race time `t` from the buffer: linear between the two frames around it (heading the short way), the rest from the nearer. */
 export const replayPoseAt = (buffer, id, t) => {
@@ -184,7 +184,9 @@ export const nextReplay = (queue, { tau, buffer, blocked = false, config = REPLA
       items.shift();
       continue;
     }
-    if (!Number.isFinite(tau) || tau < item.at + config.postSec) return { queue: { ...queue, items }, item: null };
+    // A stop is shown whole: its replay waits until the car has left the box (config.pit.waitSec at most).
+    const whole = item.trigger !== "pitOther" || !config.pit || tau >= item.at + config.pit.waitSec || stopOver(saved ? item.event.recording : buffer, item.event.carId, item.at, config);
+    if (!Number.isFinite(tau) || tau < item.at + config.postSec || !whole) return { queue: { ...queue, items }, item: null };
     items.shift();
     return { queue: { ...queue, items, lastAt: item.at }, item };
   }
@@ -199,6 +201,48 @@ const inEra = (id, year, replayOnly) => {
   return !Number.isFinite(year) || entry.eras.some((era) => year >= era.from && year <= era.to);
 };
 
+/** The stop of car `id` nearest to `at` in the buffer: { from, to } race time standing in its box, or null. */
+export const recordedStop = (buffer, id, at) => {
+  let best = null;
+  let run = null;
+  const gap = (stop) => Math.max(stop.from - at, at - stop.to, 0);
+  buffer.frames.forEach(({ tau, poses }) => {
+    if (!(poses[id]?.stopped || poses[id]?.pitPhase === "STATIONARY") || poses[id].garage) {
+      run = null;
+      return;
+    }
+    if (run) run.to = tau;
+    else run = { from: tau, to: tau };
+    if (!best || run === best || gap(run) < gap(best)) best = run;
+  });
+  return best;
+};
+
+/** Is the whole stop on record, with the car leaving its box (pit.postSec)? The engine's event comes at the lane's entry or with the wheels on. */
+export const stopOver = (buffer, id, at, config = REPLAY) => {
+  const stop = buffer?.frames.length ? recordedStop(buffer, id, at) : null;
+  return Boolean(stop) && buffer.frames[buffer.frames.length - 1].tau >= stop.to + config.pit.postSec;
+};
+
+/** A rival's stop (config.pit): the car coming down the lane, its crew at work, the car leaving. null without the stop on record. */
+const planPitReplay = (item, buffer, span, config) => {
+  const cfg = config.pit;
+  const id = item.event.carId ?? null;
+  const stop = cfg ? recordedStop(buffer, id, item.at) : null;
+  if (!stop) return null;
+  const to = Math.min(span.to, stop.to + cfg.postSec);
+  const from = Math.max(span.from, stop.from - cfg.preSec, to - (config.maxSec ?? Infinity));
+  let crewFrom = Math.max(from, stop.from - cfg.leadSec);
+  let crewTo = Math.min(to, stop.to + cfg.tailSec);
+  if (crewFrom - from < cfg.minSec) crewFrom = from;
+  if (to - crewTo < cfg.minSec) crewTo = to;
+  const angles = [{ kind: "pit", cam: "lane", from, to: crewFrom }, { kind: "pit", cam: "garage", from: crewFrom, to: crewTo }, { kind: "pit", cam: "lane", from: crewTo, to }].filter((angle) => angle.to > angle.from);
+  const stingSec = config.stingSec ?? 0;
+  const contentSec = to - from;
+  if (!angles.length) return null;
+  return { trigger: item.trigger, subjectId: id, otherId: null, lap: item.event.lap, at: item.at, from, to, contentSec, stingSec, totalSec: contentSec + 2 * stingSec, angles };
+};
+
 /**
  * The replay of `item` ({ trigger, event, at }) from what `buffer` holds: { trigger, subjectId,
  * otherId, at, from, to, contentSec, stingSec, totalSec, angles: [{ kind, cam, slot, from, to }] }.
@@ -211,6 +255,10 @@ const inEra = (id, year, replayOnly) => {
 export const planReplay = (item, buffer, { year = null, seed = 0, config = REPLAY } = {}) => {
   const span = replaySpan(buffer);
   if (!span || !item || !Number.isFinite(item.at) || item.at < span.from || item.at > span.to) return null;
+  if (item.trigger === "pitOther") {
+    const stop = planPitReplay(item, buffer, span, config);
+    if (stop) return stop;
+  }
   const to = Math.min(span.to, item.at + config.postSec);
   const from = Math.max(span.from, item.at - config.preSec, to - (config.maxSec ?? Infinity));
   const contentSec = to - from;

@@ -7,7 +7,6 @@ import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import CREW_ASSETS from "../../data/pit-crew-assets.json";
-import PIT_CREW from "../../data/balance/pit-crew.json";
 import { normalizeBrand } from "../../engine/ownTeam/brand";
 import { t } from "../../components/texts";
 import { createHelmetLod, helmetMaterialFor, visorMaterialFor, helmetPrimitive } from "../assets/helmets";
@@ -16,27 +15,16 @@ import { loadGltfUrl } from "../assets/loader";
 import { crewAssetUrl, crewCacheFamily, boneNodeName } from "../pitCrewRig";
 import { createRenderer, studioEnvironmentFor } from "../studio";
 import { canRender3D } from "../support";
-import { crewMaterialFor } from "./crewKit";
+import { dressCrew } from "../crewLook";
 import { KIT } from "./kit";
 
 const V = KIT.preview;
 
 /** The pit crew's own figure, in the brand's kit. A driver takes off the crew helmet for the one he races in. */
-export const dressFigure = (source, kit) => {
-  const figure = cloneSkinned(source);
+export const dressFigure = (source, kit, who = "") => {
+  const figure = dressCrew(cloneSkinned(source), { ...kit, closeUp: true }, { head: "helmet" }, who);
   const meshes = [];
   figure.traverse((node) => node.isMesh && meshes.push(node));
-  meshes.forEach((mesh) => {
-    const colour = PIT_CREW.tint[mesh.material.name];
-    const dressed = crewMaterialFor({ mesh, frame: figure, material: mesh.material, closeUp: true, ...kit });
-    if (dressed) mesh.material = dressed;
-    else if (colour) {
-      mesh.material = mesh.material.clone();
-      mesh.material.color.set(colour);
-      mesh.userData.ownMaterial = true;
-    }
-    mesh.frustumCulled = false;
-  });
   // Arms closer to the body than the rest pose of the rig.
   [["upperArm.L", 1], ["upperArm.R", -1]].forEach(([bone, side]) => {
     figure.getObjectByName(boneNodeName(bone))?.rotateZ((side * V.armsInDeg * Math.PI) / 180);
@@ -195,8 +183,8 @@ export default function KitPreview({ brand, year = 2026, short = "", name = "", 
     loadGltfUrl(crewAssetUrl(file), s.renderer, { family: crewCacheFamily(), label: file }).then((gltf) => {
       if (!live || stage.current !== s) return;
       s.clear?.();
-      const driver = dressFigure(gltf.scene, kit);
-      const mechanic = dressFigure(gltf.scene, kit);
+      const driver = dressFigure(gltf.scene, kit, "driver");
+      const mechanic = dressFigure(gltf.scene, kit, "mechanic");
       const lod = putHelmet(driver, kit, s.renderer);
       [[driver, -1], [mechanic, 1]].forEach(([{ figure }, side]) => {
         const stand = new THREE.Group();
@@ -210,7 +198,6 @@ export default function KitPreview({ brand, year = 2026, short = "", name = "", 
         if (lod) lod.userData.disposed = true;
         [...driver.meshes, ...mechanic.meshes].forEach((mesh) => {
           mesh.skeleton?.dispose();
-          if (mesh.userData.ownMaterial) mesh.material.dispose();
         });
         s.table.clear();
         s.clear = null;

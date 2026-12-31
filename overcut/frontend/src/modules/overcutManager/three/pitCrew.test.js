@@ -4,6 +4,9 @@
  * RNF-02, RNF-03, RNF-04, RNF-05, RNF-07, ADR-001; SRS §6 (nothing outside its era).
  */
 
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CrewCredit } from "./HelmetCredits";
 import Ajv from "ajv";
 import * as THREE from "three";
 import CREW from "../data/balance/pit-crew.json";
@@ -70,7 +73,7 @@ describe("pitCrew data (§6.4) and schemas", () => {
     });
     expect(CREW.poses.gunner[CREW.mistake.gunner.pose]).toBeTruthy();
     // Every role of every era and of the refuelling rig has its keyframes and a post.
-    [...CREW.eras, CREW.refuelRig].forEach((era) => era.roles.forEach((role) => {
+    [...CREW.eras, CREW.refuelRig, CREW.wingRig].forEach((era) => era.roles.forEach((role) => {
       expect(CREW.keyframes[role.kind]).toBeTruthy();
       expect(era.positions[role.kind]).toBeTruthy();
     }));
@@ -86,9 +89,10 @@ describe("pitCrew data (§6.4) and schemas", () => {
       const hits = CREW.eras.filter((e) => year >= e.from && year <= e.to);
       expect(hits).toHaveLength(1);
       const kinds = kindsOf(year, { rules: { ...rulesFor(year), refuelling: false } });
-      // The three-per-wheel crew, stabilisers and wing men only from 2010; the single wheel changer only before.
-      ["wheelOff", "wheelOn", "stabiliser", "frontWing"].forEach((k) => expect(kinds.has(k)).toBe(year >= 2010));
-      expect(kinds.has("wheelChanger")).toBe(year < 2010);
+      // One wheel changer until 1981, two men per wheel besides the gunner from 1982; stabilisers and wing men from 2010.
+      ["stabiliser", "frontWing"].forEach((k) => expect(kinds.has(k)).toBe(year >= 2010));
+      ["wheelOff", "wheelOn"].forEach((k) => expect(kinds.has(k)).toBe(year >= 1982));
+      expect(kinds.has("wheelChanger")).toBe(year < 1982);
       expect(kinds.has("gunner") && kinds.has("jackFront") && kinds.has("jackRear")).toBe(true);
       // Lollipop or lights per year: the lollipop man exists exactly in lollipop years.
       const mode = releaseModeFor(year);
@@ -477,12 +481,11 @@ describe("pitCrewRig: capsule fallback, procedural car (§6.5 test 5)", () => {
 
   it("keeps every post apart and clear of the car at every instant of the stop (no pile of figures), 1976-2026", () => {
     const MIN_APART = 0.5;
-    [1976, 1995, 2005, 2012, 2024, 2026].forEach((year) => {
+    [1976, 1983, 1990, 1995, 2005, 2012, 2024, 2026].flatMap((year) => [null, "change"].map((wing) => [year, wing])).forEach(([year, wing]) => {
       const object = buildCar({ year, shadows: false });
-      const ws = object.userData.wheels.map((w) => w.pivot.position);
-      const geometry = { frontX: Math.max(...ws.map((p) => p.x)), rearX: Math.min(...ws.map((p) => p.x)), trackHalf: Math.max(...ws.map((p) => Math.abs(p.z))), wheelRadius: Math.max(...object.userData.wheels.map((w) => w.radius)) };
+      const geometry = carGeometryOf(object);
       const body = new THREE.Box3().setFromObject(object);
-      const p = planFor(year, { refuelLaps: rulesFor(year).refuelling ? 10 : 0 });
+      const p = planFor(year, { refuelLaps: rulesFor(year).refuelling ? 10 : 0, wing });
       const layout = crewLayoutFor(p, { year, geometry });
       const state = crewStateFor(layout);
       const instants = [null];
@@ -494,11 +497,11 @@ describe("pitCrewRig: capsule fallback, procedural car (§6.5 test 5)", () => {
         for (let i = 0; i < m.length; i += 1) {
           for (let j = i + 1; j < m.length; j += 1) {
             const d = Math.hypot(m[i].x - m[j].x, m[i].z - m[j].z);
-            if (d < MIN_APART) throw new Error(`${year} t=${t}: ${m[i].id} and ${m[j].id} ${d.toFixed(2)} m apart`);
+            if (d < MIN_APART) throw new Error(`${year} ${wing} t=${t}: ${m[i].id} and ${m[j].id} ${d.toFixed(2)} m apart`);
           }
           // Nobody stands inside the car's footprint (between its wheels' outer faces and its nose and tail).
           const inside = m[i].x > body.min.x && m[i].x < body.max.x && Math.abs(m[i].z) < geometry.trackHalf;
-          if (inside) throw new Error(`${year} t=${t}: ${m[i].id} inside the car at ${m[i].x.toFixed(2)}, ${m[i].z.toFixed(2)}`);
+          if (inside) throw new Error(`${year} ${wing} t=${t}: ${m[i].id} inside the car at ${m[i].x.toFixed(2)}, ${m[i].z.toFixed(2)}`);
         }
       });
     });
@@ -570,8 +573,7 @@ describe("no mechanic inside the car or the onboard camera (07/12/2026)", () => 
     const cameraList = CAMERAS.onboard.filter((c) => c.mount.anchor === "head");
     [1976, 1988, 1995, 2005, 2009, 2012, 2017, 2024, 2026].forEach((year) => {
       const object = buildCar({ year, shadows: false });
-      const ws = object.userData.wheels.map((w) => w.pivot.position);
-      const geometry = { frontX: Math.max(...ws.map((p) => p.x)), rearX: Math.min(...ws.map((p) => p.x)), trackHalf: Math.max(...ws.map((p) => Math.abs(p.z))), wheelRadius: Math.max(...object.userData.wheels.map((w) => w.radius)) };
+      const geometry = carGeometryOf(object);
       const body = new THREE.Box3().setFromObject(object);
       const head = object.userData.spec.head || [0.1, 0.72];
       const cams = cameraList.map((c) => ({ id: c.id, x: head[0] + c.mount.ahead, y: head[1] + c.mount.up }));
@@ -598,8 +600,13 @@ describe("no mechanic inside the car or the onboard camera (07/12/2026)", () => 
                 const gap = outside(w.x, w.z, geometry.rearX, geometry.frontX, geometry.trackHalf - C.coreInsetM) - C.handRadiusM;
                 if (gap < 0) throw new Error(`${where}: hand ${gap.toFixed(2)} m inside the monocoque`);
               } else {
-                const gap = outside(w.x, w.z, body.min.x, body.max.x, body.max.z) - C.bodyRadiusM;
-                if (gap < 0 && w.y < body.max.y + C.bodyRadiusM) throw new Error(`${where}: ${gap.toFixed(2)} m inside the car`);
+                // Over the wheels and over the front wing there is only air: who leans above them is not inside the car.
+                const bodyHalf = geometry.trackHalf - C.coreInsetM;
+                const radius = bone.startsWith("shin") ? C.handRadiusM : C.bodyRadiusM;
+                const overWheels = w.y > geometry.wheelRadius * 2 + radius && Math.abs(w.z) > bodyHalf + radius;
+                const overWing = w.y > geometry.wheelRadius * 1.5 + radius && w.x > geometry.frontX + geometry.wheelRadius && Math.abs(w.z) > 0.3;
+                const gap = outside(w.x, w.z, body.min.x, body.max.x, body.max.z) - radius;
+                if (gap < 0 && !overWheels && !overWing && w.y < body.max.y + radius) throw new Error(`${where}: ${gap.toFixed(2)} m inside the car`);
               }
             });
           });
@@ -638,5 +645,12 @@ describe("no mechanic inside the car or the onboard camera (07/12/2026)", () => 
       const layout = crewLayoutFor(plan, { year: 2005, garageSide });
       ["refuelNozzle", "refuelHose", "extinguisher"].forEach((kind) => expect(Math.sign(layout.members.find((m) => m.kind === kind).z)).toBe(garageSide));
     });
+  });
+});
+
+describe("RF-3D-06, criterion 7.2 · the crew's credit", () => {
+  it("shows author, licence and that the model is modified", () => {
+    const markup = renderToStaticMarkup(<CrewCredit />);
+    ["Miopass", "MakeHuman", "CC-BY-4.0", "sketchfab.com"].forEach((text) => expect(markup).toContain(text));
   });
 });

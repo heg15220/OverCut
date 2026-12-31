@@ -2103,7 +2103,8 @@ export const pitStopTime = (car, decision, { rules, stream, crew = stream, kgPer
   // weather changed (wet <-> dry) or the car is damaged.
   const weatherSwitch = isWetTyre(decision.compound) !== isWetTyre(car.compound) || (isWetTyre(decision.compound) && decision.compound !== car.compound);
   // A rain set worn out is changed in any year (2005 allowed it for safety).
-  const tyresChanged = rules.tyres.changesInRace || weatherSwitch || Boolean(decision.worn) || (decision.repair && (car.damage > 0 || Boolean(car.puncture)));
+  // A real boolean: undefined would fall back to planStop's default, a full tyre stop.
+  const tyresChanged = Boolean(rules.tyres.changesInRace || weatherSwitch || decision.worn || (decision.repair && (car.damage > 0 || car.puncture)));
   const wing = decision.repair && car.damage > 0 ? "change" : null;
   const plan = planStop({ rules, crew: car.crew, tyres: tyresChanged, refuelLaps: refuelLoad, wing, stream: crew, kgPerLap });
   return { stationary: plan.stationary, slow: plan.slow, tyresChanged, refuelLoad, stages: plan.stages, mistake: plan.mistake };

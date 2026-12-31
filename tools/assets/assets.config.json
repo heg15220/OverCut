@@ -1318,453 +1318,474 @@
     }
   ],
   "crew": {
-    "$comment": "HUD-PIT HP-5 (§6.2; RF-SIM-12, RF-STF-07, RF-3D-02, RF-3D-06, RNF-02, RNF-03, RNF-07, ADR-001): mecánicos de boxes y sus herramientas, generados con blender/build_pit_crew.py (lo lanza `build_assets.py crew`). Figura: humano MakeHuman hm08 (CC0) creado con MPFB solo en el pipeline (BLENDER_USER_RESOURCES de la instalación de setup_mpfb.py en la caché), de pie con los brazos caídos, mono y guantes propios (piel inflada por material), casco de la base 'F1 Helmet ZhouGuanyu 24' de Miopass (CC-BY 4.0, modificado: solo la forma, la base ya preparada para los pilotos en <caché>/helmet-base/<shell>.<lod>.blend) y esqueleto de 15 huesos con rotación de reposo identidad (pit_crew_poses.py). Herramientas modeladas en el propio script. Salidas de Blender en <caché>/crew/ (OVERCUT_ASSETS_CACHE: la del checkout principal desde un worktree) y GLB comprimidos en public/manager-assets/crew/; manifiesto data/pit-crew-assets.json (generado) y poses en data/balance/pit-crew.json `poses` (generado). `poses`: Euler XYZ en grados por hueso en el marco glTF de la figura (X derecha, Y arriba, Z atrás; convenios en pit_crew_poses.py). Todo pending hasta revisarlo en el juego.",
+    "$comment": "HUD-PIT §6.2 y §11 (RF-SIM-12, RF-STF-07, RF-3D-02, RF-3D-06, RNF-02, RNF-03, RNF-07, ADR-001): mecánicos de boxes, herramientas y equipamiento. `build_assets.py crew` lanza blender/build_crew_figure.py (cuerpo MakeHuman hm08 CC0 con MPFB solo en el pipeline, mono con tela simulada y relieve horneado, guantes, botas y cabezas por época; casco de la base de Miopass, CC-BY 4.0, modificada) y blender/build_crew_tools.py (modelado propio). Salidas de Blender en <caché>/crew/ y GLB comprimidos en public/manager-assets/crew/; manifiesto data/pit-crew-assets.json (generado) y poses en data/balance/pit-crew.json `poses` (generado). `poses` se escribe por contactos: ver pit_crew_poses.solve_pose.",
     "figure": {
-      "macrosFrom": "helmet-shells.json driver.macros",
       "restArmDir": [0.16, 0.0, -1.0],
       "restArmNote": "Dirección (Blender: X derecha, Y adelante, Z arriba) del brazo derecho en la postura de reposo; el izquierdo, en espejo. MakeHuman sale en A: se bajan los brazos antes de hornear.",
-      "suitOffsetM": {
-        "suit_primary": 0.006,
-        "suit_secondary": 0.006,
-        "gloves": 0.004,
-        "boots": 0.008
-      },
-      "bootsBelowM": 0.14,
-      "cullHeadAboveNeckM": 0.05,
-      "contact": {
-        "soleM": 0.075,
-        "kneeM": 0.055
-      },
+      "contact": { "kneeM": 0.075, "toeM": 0.195 },
       "lods": [
         {
           "name": "lod0",
-          "bodyTriangles": 5200,
-          "helmetTriangles": 1400
+          "triangles": { "suit": 9000, "belt": 700, "collar": 420, "glove": 1500, "boot": 1000, "face": 3600 },
+          "parts": { "body": 15500, "head_helmet": 4200, "head_bare": 5200, "cap": 900, "ears": 600 }
         },
         {
           "name": "lod1",
-          "bodyTriangles": 1700,
-          "helmetTriangles": 500
+          "parts": { "body": 5200, "head_helmet": 1500, "head_bare": 1700, "cap": 400, "ears": 260 }
+        },
+        {
+          "name": "lod2",
+          "parts": { "body": 1700, "head_helmet": 500, "head_bare": 600, "cap": 160, "ears": 90 }
         }
       ],
-      "budgetBytes": {
-        "lod0": 307200,
-        "lod1": 153600
-      }
+      "budgetBytes": { "lod0": 1900000, "lod1": 620000, "lod2": 220000 },
+      "garmentPose": {
+        "note": "Direcciones (Blender) del brazo derecho en la postura A en la que se modela la ropa; el izquierdo en espejo. En el GLB la figura queda con los brazos caídos (restArmDir): el marco de las poses.",
+        "upperArm": [0.62, 0.05, -0.78],
+        "foreArm": [0.6, 0.2, -0.78],
+        "hand": [0.6, 0.2, -0.78]
+      },
+      "suit": {
+        "note": "Mono: holgura por zona (m), tela sobrante (parte de cada arista) y simulación (crew_garment.drape).",
+        "hemZ": 0.07,
+        "waistAbovePelvisM": 0.085,
+        "beltM": 0.03,
+        "looseM": { "torso": 0.022, "arm": 0.018, "leg": 0.024 },
+        "smoothRounds": 26,
+        "hemRadiusM": 0.082,
+        "hemForwardM": 0.012,
+        "friction": 8,
+        "quality": 10,
+        "massKg": 0.25,
+        "stiffness": 18,
+        "bending": 0.35,
+        "excess": { "body": 0.075, "leg": 0.035 },
+        "frames": 70,
+        "settleRounds": 1
+      },
+      "belt": { "heightM": 0.034, "outM": 0.007, "around": 56, "buckleM": [0.05, 0.038] },
+      "collar": { "around": 40, "radiusM": 0.069, "levels": [ [-0.006, 0.0, 0.003], [0.006, 0.35, 0.005], [0.022, 0.8, 0.004], [0.036, 1.0, 0.003], [0.036, 1.0, -0.002], [0.01, 1.0, -0.006] ] },
+      "glove": { "cuffFrom": 0.8, "smoothRounds": 2, "thickM": 0.0028, "cuffM": 0.004, "raiseM": 0.0022 },
+      "boot": {
+        "around": 44,
+        "levels": [
+          [0.0, 0.014, 0.007],
+          [0.004, 0.014, 0.0105],
+          [0.017, 0.016, 0.0105],
+          [0.02, 0.018, 0.0065],
+          [0.032, 0.028, 0.0065],
+          [0.047, 0.044, 0.0065],
+          [0.064, 0.062, 0.007],
+          [0.082, 0.08, 0.008],
+          [0.105, 0.102, 0.009],
+          [0.13, 0.128, 0.009],
+          [0.16, 0.16, 0.009],
+          [0.19, 0.19, 0.009]
+        ]
+      },
+      "relief": { "seamM": 0.0028, "seamWidthM": 0.0045, "raiseM": 0.0028, "zipM": 0.014, "yokeM": [1.32, 1.35] },
+      "heads": {
+        "irisM": 0.0058,
+        "hairM": 0.007,
+        "hairline": { "frontM": 0.055, "templeM": 0.035, "dropM": 0.045 },
+        "cap": { "fromM": 0.045, "rings": 7, "around": 40, "outM": 0.011, "brimM": 0.07, "brimDropM": 0.018, "brimCurveM": 0.016, "brimDeg": 58, "brimCols": 12 },
+        "ears": { "backM": 0.012, "aboveEyeM": -0.018, "cupM": 0.031, "bandAboveM": 0.02 }
+      },
+      "bake": { "size": 1024, "islandMargin": 0.004, "marginPx": 6, "cageM": 0.012, "aoDistanceM": 0.09, "aoSamples": 48, "shadeFloor": 0.42, "shadeGamma": 1.15 },
+      "budgetNote": "RNF-03: una sola figura para toda la parrilla, con mapas de 1024, 512 y 256. Sube de 300 KB a 1,9 MB por el relieve horneado de la ropa; se descarga una vez por versión.",
+      "textureSize": { "lod0": 1024, "lod1": 512, "lod2": 256 }
     },
     "helmet": {
       "baseShell": "1980",
       "baseLod": "lod1",
-      "keepParts": ["shell", "visor", "visor_frame"],
-      "visorParts": ["visor"],
-      "note": "Base ya preparada por prepare_helmet_base.py para los cascos de los pilotos (data/helmet-base.json): la época sin HANS ni Zylon, reducida más. Tinte: ranura crew_helmet (color del equipo en three.js) y visera oscura."
+      "keepParts": [
+        "shell",
+        "visor",
+        "visor_frame"
+      ],
+      "visorParts": [
+        "visor"
+      ],
+      "note": "Base ya preparada por prepare_helmet_base.py para los cascos de los pilotos (data/helmet-base.json): la época sin HANS ni Zylon. Solo la forma; el color lo pone three.js en crew_helmet."
     },
-    "tools": {
-      "ids": ["gun", "jackFront", "jackRear", "wheel", "lollipop", "lightsGantry", "refuelNozzle", "refuelHose", "extinguisher"],
-      "wheelNominalRadiusM": 0.33,
-      "wheelNominalWidthM": 0.36,
-      "budgetBytes": 61440
-    },
+    "tools": { "budgetBytes": 160000, "wheelNominalRadiusM": 0.33, "wheelNominalWidthM": 0.36 },
     "poses": {
       "gunner": {
         "wait": {
-          "thigh.L": [85, 0, 0],
-          "shin.L": [-85, 0, 0],
-          "thigh.R": [5, 0, 0],
-          "shin.R": [-95, 0, 0],
-          "upperArm.L": [55, 0, -8],
-          "upperArm.R": [55, 0, 8],
-          "foreArm.L": [35, 0, 0],
-          "foreArm.R": [35, 0, 0],
-          "spine": [-15, 0, 0],
-          "head": [-10, 0, 0]
+          "kneel": { "R": 8 },
+          "feet": { "L": [-0.17, 0.36] },
+          "lean": [10, 8, 6, -4],
+          "hands": { "L": [-0.12, 0.62, 0.42], "R": [0.14, 0.58, 0.3] }
         },
         "loosen": {
-          "thigh.L": [85, 0, 0],
-          "shin.L": [-85, 0, 0],
-          "thigh.R": [5, 0, 0],
-          "shin.R": [-95, 0, 0],
-          "upperArm.L": [72, 0, -6],
-          "upperArm.R": [72, 0, 6],
-          "foreArm.L": [25, 0, 0],
-          "foreArm.R": [25, 0, 0],
-          "spine": [-28, 0, 0],
-          "head": [-15, 0, 0]
+          "kneel": { "R": 14 },
+          "feet": { "L": [-0.19, 0.4] },
+          "lean": [20, 12, 8, -6],
+          "hands": { "L": [-0.08, 0.5, 0.62], "R": [0.1, 0.42, 0.42] }
+        },
+        "clear": {
+          "kneel": { "R": 2 },
+          "feet": { "L": [-0.2, 0.36] },
+          "lean": [2, 4, 4, 6],
+          "turn": [0, -8, -10, 6],
+          "hands": { "L": [-0.1, 0.72, 0.32], "R": [0.16, 0.62, 0.16] }
         },
         "tighten": {
-          "thigh.L": [85, 0, 0],
-          "shin.L": [-85, 0, 0],
-          "thigh.R": [5, 0, 0],
-          "shin.R": [-95, 0, 0],
-          "upperArm.L": [76, 0, -4],
-          "upperArm.R": [76, 0, 4],
-          "foreArm.L": [22, 0, 0],
-          "foreArm.R": [22, 0, 0],
-          "spine": [-32, 0, 0],
-          "head": [-18, 0, 0]
+          "kneel": { "R": 14 },
+          "feet": { "L": [-0.19, 0.4] },
+          "lean": [20, 12, 8, -6],
+          "hands": { "L": [-0.08, 0.5, 0.62], "R": [0.1, 0.42, 0.42] }
         },
         "armUp": {
-          "thigh.L": [85, 0, 0],
-          "shin.L": [-85, 0, 0],
-          "thigh.R": [5, 0, 0],
-          "shin.R": [-95, 0, 0],
-          "upperArm.L": [60, 0, -6],
-          "foreArm.L": [25, 0, 0],
-          "upperArm.R": [165, 0, 12],
-          "foreArm.R": [5, 0, 0],
-          "spine": [-10, 0, 0]
+          "kneel": { "R": 0 },
+          "feet": { "L": [-0.19, 0.36] },
+          "lean": [0, 2, 2, -6],
+          "hands": { "L": [-0.24, 0.5, 0.24], "R": [0.27, 1.5, 0.1] }
         }
       },
       "wheelOff": {
         "wait": {
-          "thigh.L": [45, 0, 0],
-          "thigh.R": [45, 0, 0],
-          "shin.L": [-60, 0, 0],
-          "shin.R": [-60, 0, 0],
-          "upperArm.L": [50, 0, -12],
-          "upperArm.R": [50, 0, 12],
-          "foreArm.L": [30, 0, 0],
-          "foreArm.R": [30, 0, 0],
-          "spine": [-25, 0, 0],
-          "head": [-10, 0, 0]
+          "hip": 0.56,
+          "feet": { "L": [-0.24, 0.12], "R": [0.24, -0.12] },
+          "knees": 0.16,
+          "lean": [24, 14, 8, -14],
+          "hands": { "L": [-0.24, 0.52, 0.42], "R": [0.24, 0.52, 0.42] }
         },
         "grab": {
-          "thigh.L": [70, 0, 0],
-          "thigh.R": [70, 0, 0],
-          "shin.L": [-85, 0, 0],
-          "shin.R": [-85, 0, 0],
-          "upperArm.L": [72, 0, -10],
-          "upperArm.R": [72, 0, 10],
-          "foreArm.L": [18, 0, 0],
-          "foreArm.R": [18, 0, 0],
-          "spine": [-35, 0, 0],
-          "head": [-15, 0, 0]
+          "hip": 0.5,
+          "feet": { "L": [-0.26, 0.16], "R": [0.26, -0.08] },
+          "knees": 0.18,
+          "lean": [30, 16, 10, -14],
+          "hands": { "L": [-0.33, 0.42, 0.55], "R": [0.33, 0.42, 0.55] }
         },
         "pull": {
-          "thigh.L": [38, 0, 0],
-          "thigh.R": [38, 0, 0],
-          "shin.L": [-50, 0, 0],
-          "shin.R": [-50, 0, 0],
-          "upperArm.L": [48, 0, -12],
-          "upperArm.R": [48, 0, 12],
-          "foreArm.L": [12, 0, 0],
-          "foreArm.R": [12, 0, 0],
-          "spine": [-8, 0, 0]
+          "hip": 0.56,
+          "feet": { "L": [-0.26, 0.12], "R": [0.26, -0.18] },
+          "knees": 0.18,
+          "lean": [18, 10, 8, -6],
+          "hands": { "L": [-0.33, 0.5, 0.45], "R": [0.33, 0.5, 0.45] }
         },
         "aside": {
-          "thigh.L": [8, 0, 0],
-          "thigh.R": [8, 0, 0],
-          "shin.L": [-10, 0, 0],
-          "shin.R": [-10, 0, 0],
-          "upperArm.L": [38, 0, -16],
-          "upperArm.R": [38, 0, 16],
-          "foreArm.L": [62, 0, 0],
-          "foreArm.R": [62, 0, 0],
-          "spine": [-5, 0, 0]
+          "hip": 0.66,
+          "feet": { "L": [-0.24, 0.1], "R": [0.24, -0.16] },
+          "knees": 0.16,
+          "lean": [14, 10, 6, -4],
+          "hands": { "L": [-0.33, 0.55, 0.4], "R": [0.33, 0.55, 0.4] }
         }
       },
       "wheelOn": {
         "waitWheel": {
-          "thigh.L": [18, 0, 0],
-          "thigh.R": [18, 0, 0],
-          "shin.L": [-24, 0, 0],
-          "shin.R": [-24, 0, 0],
-          "upperArm.L": [32, 0, -16],
-          "upperArm.R": [32, 0, 16],
-          "foreArm.L": [70, 0, 0],
-          "foreArm.R": [70, 0, 0],
-          "spine": [-10, 0, 0]
+          "kneel": { "L": 4 },
+          "feet": { "R": [0.22, 0.36] },
+          "lean": [10, 10, 6, -8],
+          "hands": { "L": [-0.33, 0.45, 0.42], "R": [0.33, 0.45, 0.42] }
         },
         "fit": {
-          "thigh.L": [65, 0, 0],
-          "thigh.R": [65, 0, 0],
-          "shin.L": [-82, 0, 0],
-          "shin.R": [-82, 0, 0],
-          "upperArm.L": [74, 0, -10],
-          "upperArm.R": [74, 0, 10],
-          "foreArm.L": [16, 0, 0],
-          "foreArm.R": [16, 0, 0],
-          "spine": [-30, 0, 0],
-          "head": [-12, 0, 0]
+          "hip": 0.5,
+          "feet": { "L": [-0.26, -0.14], "R": [0.26, 0.14] },
+          "knees": 0.18,
+          "lean": [30, 16, 10, -14],
+          "hands": { "L": [-0.33, 0.42, 0.52], "R": [0.33, 0.42, 0.52] }
         },
         "letGo": {
-          "thigh.L": [10, 0, 0],
-          "thigh.R": [10, 0, 0],
-          "shin.L": [-12, 0, 0],
-          "shin.R": [-12, 0, 0],
-          "upperArm.L": [22, 0, -10],
-          "upperArm.R": [22, 0, 10],
-          "foreArm.L": [30, 0, 0],
-          "foreArm.R": [30, 0, 0],
-          "spine": [-4, 0, 0]
-        }
-      },
-      "wheelChanger": {
-        "wait": {
-          "thigh.L": [18, 0, 0],
-          "thigh.R": [18, 0, 0],
-          "shin.L": [-24, 0, 0],
-          "shin.R": [-24, 0, 0],
-          "upperArm.L": [32, 0, -16],
-          "upperArm.R": [32, 0, 16],
-          "foreArm.L": [70, 0, 0],
-          "foreArm.R": [70, 0, 0],
-          "spine": [-10, 0, 0]
-        },
-        "grab": {
-          "thigh.L": [70, 0, 0],
-          "thigh.R": [70, 0, 0],
-          "shin.L": [-85, 0, 0],
-          "shin.R": [-85, 0, 0],
-          "upperArm.L": [72, 0, -10],
-          "upperArm.R": [72, 0, 10],
-          "foreArm.L": [18, 0, 0],
-          "foreArm.R": [18, 0, 0],
-          "spine": [-35, 0, 0],
-          "head": [-15, 0, 0]
-        },
-        "pull": {
-          "thigh.L": [38, 0, 0],
-          "thigh.R": [38, 0, 0],
-          "shin.L": [-50, 0, 0],
-          "shin.R": [-50, 0, 0],
-          "upperArm.L": [48, 0, -12],
-          "upperArm.R": [48, 0, 12],
-          "foreArm.L": [12, 0, 0],
-          "foreArm.R": [12, 0, 0],
-          "spine": [-8, 0, 0]
-        },
-        "fit": {
-          "thigh.L": [65, 0, 0],
-          "thigh.R": [65, 0, 0],
-          "shin.L": [-82, 0, 0],
-          "shin.R": [-82, 0, 0],
-          "upperArm.L": [74, 0, -10],
-          "upperArm.R": [74, 0, 10],
-          "foreArm.L": [16, 0, 0],
-          "foreArm.R": [16, 0, 0],
-          "spine": [-30, 0, 0],
-          "head": [-12, 0, 0]
-        },
-        "letGo": {
-          "thigh.L": [10, 0, 0],
-          "thigh.R": [10, 0, 0],
-          "shin.L": [-12, 0, 0],
-          "shin.R": [-12, 0, 0],
-          "upperArm.L": [22, 0, -10],
-          "upperArm.R": [22, 0, 10],
-          "foreArm.L": [30, 0, 0],
-          "foreArm.R": [30, 0, 0],
-          "spine": [-4, 0, 0]
+          "hip": 0.62,
+          "feet": { "L": [-0.24, -0.14], "R": [0.24, 0.1] },
+          "knees": 0.16,
+          "lean": [12, 8, 4, -6],
+          "hands": { "L": [-0.3, 0.72, 0.26], "R": [0.3, 0.72, 0.26] }
         }
       },
       "jackFront": {
         "wait": {
-          "upperArm.L": [35, 0, -5],
-          "upperArm.R": [35, 0, 5],
-          "foreArm.L": [30, 0, 0],
-          "foreArm.R": [30, 0, 0],
-          "spine": [-5, 0, 0]
+          "hip": 0.84,
+          "feet": { "L": [-0.17, 0.22], "R": [0.17, -0.22] },
+          "lean": [14, 8, 6, -6],
+          "hands": { "L": [-0.17, 0.98, 0.42], "R": [0.17, 0.98, 0.42] }
         },
         "insert": {
-          "thigh.L": [32, 0, 0],
-          "thigh.R": [0, 0, 0],
-          "shin.L": [-24, 0, 0],
-          "shin.R": [0, 0, 0],
-          "upperArm.L": [55, 0, -4],
-          "upperArm.R": [55, 0, 4],
-          "foreArm.L": [10, 0, 0],
-          "foreArm.R": [10, 0, 0],
-          "spine": [-18, 0, 0]
+          "hip": 0.8,
+          "feet": { "L": [-0.18, 0.28], "R": [0.18, -0.24] },
+          "lean": [22, 10, 6, -10],
+          "hands": { "L": [-0.17, 0.94, 0.44], "R": [0.17, 0.94, 0.44] }
         },
         "lift": {
-          "thigh.R": [-20, 0, 0],
-          "shin.R": [-12, 0, 0],
-          "thigh.L": [25, 0, 0],
-          "shin.L": [-20, 0, 0],
-          "upperArm.L": [70, 0, -4],
-          "upperArm.R": [70, 0, 4],
-          "foreArm.L": [0, 0, 0],
-          "foreArm.R": [0, 0, 0],
-          "spine": [4, 0, 0]
+          "hip": 0.74,
+          "feet": { "L": [-0.2, 0.26], "R": [0.2, -0.22] },
+          "lean": [26, 14, 8, -16],
+          "elbows": [0.5, 0.4],
+          "hands": { "L": [-0.17, 0.72, 0.42], "R": [0.17, 0.72, 0.42] }
         },
         "withdraw": {
-          "upperArm.L": [30, 0, -6],
-          "upperArm.R": [30, 0, 6],
-          "foreArm.L": [35, 0, 0],
-          "foreArm.R": [35, 0, 0],
-          "spine": [-3, 0, 0]
-        }
-      },
-      "jackRear": {
-        "wait": {
-          "upperArm.L": [35, 0, -5],
-          "upperArm.R": [35, 0, 5],
-          "foreArm.L": [30, 0, 0],
-          "foreArm.R": [30, 0, 0],
-          "spine": [-5, 0, 0]
-        },
-        "insert": {
-          "thigh.L": [32, 0, 0],
-          "thigh.R": [0, 0, 0],
-          "shin.L": [-24, 0, 0],
-          "shin.R": [0, 0, 0],
-          "upperArm.L": [55, 0, -4],
-          "upperArm.R": [55, 0, 4],
-          "foreArm.L": [10, 0, 0],
-          "foreArm.R": [10, 0, 0],
-          "spine": [-18, 0, 0]
-        },
-        "lift": {
-          "thigh.R": [-20, 0, 0],
-          "shin.R": [-12, 0, 0],
-          "thigh.L": [25, 0, 0],
-          "shin.L": [-20, 0, 0],
-          "upperArm.L": [70, 0, -4],
-          "upperArm.R": [70, 0, 4],
-          "foreArm.L": [0, 0, 0],
-          "foreArm.R": [0, 0, 0],
-          "spine": [4, 0, 0]
-        },
-        "withdraw": {
-          "upperArm.L": [30, 0, -6],
-          "upperArm.R": [30, 0, 6],
-          "foreArm.L": [35, 0, 0],
-          "foreArm.R": [35, 0, 0],
-          "spine": [-3, 0, 0]
+          "hip": 0.87,
+          "feet": { "L": [-0.16, 0.1], "R": [0.16, -0.2] },
+          "lean": [8, 6, 4, -2],
+          "hands": { "L": [-0.17, 0.98, 0.36], "R": [0.17, 0.98, 0.36] }
         }
       },
       "stabiliser": {
         "wait": {
-          "upperArm.L": [20, 0, -8],
-          "upperArm.R": [20, 0, 8],
-          "foreArm.L": [25, 0, 0],
-          "foreArm.R": [25, 0, 0]
+          "hip": 0.88,
+          "feet": { "L": [-0.17, 0.14], "R": [0.17, -0.1] },
+          "lean": [10, 8, 6, 0],
+          "hands": { "L": [-0.24, 0.98, 0.34], "R": [0.24, 0.98, 0.34] }
         },
         "hold": {
-          "thigh.L": [22, 0, 0],
-          "thigh.R": [22, 0, 0],
-          "shin.L": [-22, 0, 0],
-          "shin.R": [-22, 0, 0],
-          "upperArm.L": [80, 0, -6],
-          "upperArm.R": [80, 0, 6],
-          "foreArm.L": [10, 0, 0],
-          "foreArm.R": [10, 0, 0],
-          "spine": [-35, 0, 0],
-          "head": [-5, 0, 0]
+          "hip": 0.84,
+          "feet": { "L": [-0.2, 0.2], "R": [0.2, -0.22] },
+          "lean": [24, 12, 8, -14],
+          "hands": { "L": [-0.24, 0.8, 0.62], "R": [0.24, 0.8, 0.62] }
         }
       },
       "frontWing": {
         "wait": {
-          "thigh.L": [80, 0, 0],
-          "thigh.R": [80, 0, 0],
-          "shin.L": [-110, 0, 0],
-          "shin.R": [-110, 0, 0],
-          "upperArm.L": [45, 0, -10],
-          "upperArm.R": [45, 0, 10],
-          "foreArm.L": [40, 0, 0],
-          "foreArm.R": [40, 0, 0],
-          "spine": [-28, 0, 0],
-          "head": [-10, 0, 0]
+          "kneel": { "R": 6 },
+          "feet": { "L": [-0.18, 0.36] },
+          "lean": [8, 8, 6, 0],
+          "hands": { "L": [-0.16, 0.6, 0.34], "R": [0.18, 0.6, 0.32] }
         },
         "adjust": {
-          "thigh.L": [80, 0, 0],
-          "thigh.R": [80, 0, 0],
-          "shin.L": [-110, 0, 0],
-          "shin.R": [-110, 0, 0],
-          "upperArm.L": [70, 0, -8],
-          "upperArm.R": [70, 0, 8],
-          "foreArm.L": [60, 0, 0],
-          "foreArm.R": [60, 0, 0],
-          "spine": [-32, 0, 0],
-          "head": [-22, 0, 0]
+          "kneel": { "R": 16 },
+          "feet": { "L": [-0.2, 0.42] },
+          "lean": [26, 16, 10, -4],
+          "hands": { "L": [-0.14, 0.34, 0.55], "R": [0.14, 0.32, 0.6] }
+        }
+      },
+      "noseOff": {
+        "wait": {
+          "hip": 0.8,
+          "feet": { "L": [-0.18, 0.1], "R": [0.18, -0.14] },
+          "knees": 0.14,
+          "lean": [18, 10, 8, -8],
+          "hands": { "L": [-0.24, 0.76, 0.36], "R": [0.24, 0.76, 0.36] }
+        },
+        "grab": {
+          "hip": 0.52,
+          "feet": { "L": [-0.24, 0.14], "R": [0.24, -0.14] },
+          "knees": 0.2,
+          "lean": [34, 16, 10, -12],
+          "hands": { "L": [-0.2, 0.3, 0.5], "R": [0.2, 0.3, 0.5] }
+        },
+        "carry": {
+          "hip": 0.82,
+          "feet": { "L": [-0.16, 0.16], "R": [0.16, -0.16] },
+          "lean": [14, 8, 4, -4],
+          "hands": { "L": [-0.2, 0.72, 0.4], "R": [0.2, 0.72, 0.4] }
         }
       },
       "release": {
         "down": {
-          "upperArm.R": [82, 0, 4],
-          "foreArm.R": [8, 0, 0],
-          "upperArm.L": [10, 0, -8],
-          "foreArm.L": [20, 0, 0]
+          "hip": 0.9,
+          "feet": { "L": [-0.16, 0.16], "R": [0.17, -0.12] },
+          "lean": [6, 4, 2, -2],
+          "hands": { "L": [-0.02, 1.08, 0.4], "R": [0.18, 1.06, 0.12] }
         },
         "up": {
-          "upperArm.R": [160, 0, 10],
-          "foreArm.R": [4, 0, 0],
-          "upperArm.L": [10, 0, -8],
-          "foreArm.L": [20, 0, 0]
+          "hip": 0.915,
+          "feet": { "L": [-0.16, 0.08], "R": [0.17, -0.1] },
+          "lean": [0, 0, -2, -6],
+          "hands": { "L": [0.12, 1.22, 0.24], "R": [0.27, 1.55, 0.18] }
         }
       },
       "refuelNozzle": {
         "wait": {
-          "upperArm.L": [58, 0, -10],
-          "upperArm.R": [58, 0, 10],
-          "foreArm.L": [78, 0, 0],
-          "foreArm.R": [78, 0, 0],
-          "spine": [-4, 0, 0]
+          "hip": 0.83,
+          "feet": { "L": [-0.19, 0.26], "R": [0.2, -0.24] },
+          "lean": [10, 8, 6, -2],
+          "hands": { "L": [-0.18, 1.0, 0.44], "R": [0.18, 0.94, 0.24] }
         },
         "engage": {
-          "thigh.L": [35, 0, 0],
-          "thigh.R": [0, 0, 0],
-          "shin.L": [-25, 0, 0],
-          "shin.R": [0, 0, 0],
-          "upperArm.L": [80, 0, -6],
-          "upperArm.R": [80, 0, 6],
-          "foreArm.L": [22, 0, 0],
-          "foreArm.R": [22, 0, 0],
-          "spine": [-20, 0, 0]
+          "hip": 0.76,
+          "feet": { "L": [-0.2, 0.36], "R": [0.22, -0.36] },
+          "lean": [24, 12, 8, -10],
+          "hands": { "L": [-0.18, 0.94, 0.6], "R": [0.18, 0.94, 0.42] }
         },
         "letGo": {
-          "upperArm.L": [58, 0, -10],
-          "upperArm.R": [58, 0, 10],
-          "foreArm.L": [78, 0, 0],
-          "foreArm.R": [78, 0, 0],
-          "spine": [-4, 0, 0]
+          "hip": 0.84,
+          "feet": { "L": [-0.19, 0.16], "R": [0.2, -0.28] },
+          "lean": [4, 6, 4, 0],
+          "hands": { "L": [-0.18, 1.0, 0.4], "R": [0.18, 0.94, 0.22] }
         }
       },
       "refuelHose": {
         "wait": {
-          "upperArm.L": [40, 0, -10],
-          "upperArm.R": [40, 0, 10],
-          "foreArm.L": [60, 0, 0],
-          "foreArm.R": [60, 0, 0]
+          "hip": 0.86,
+          "feet": { "L": [-0.18, 0.2], "R": [0.18, -0.18] },
+          "lean": [10, 8, 4, -2],
+          "hands": { "L": [-0.14, 0.92, 0.38], "R": [0.16, 0.84, 0.26] }
         },
         "engage": {
-          "thigh.L": [25, 0, 0],
-          "thigh.R": [25, 0, 0],
-          "shin.L": [-30, 0, 0],
-          "shin.R": [-30, 0, 0],
-          "upperArm.L": [50, 0, -8],
-          "upperArm.R": [50, 0, 8],
-          "foreArm.L": [40, 0, 0],
-          "foreArm.R": [40, 0, 0],
-          "spine": [-12, 0, 0]
+          "hip": 0.8,
+          "feet": { "L": [-0.2, 0.32], "R": [0.2, -0.3] },
+          "lean": [18, 10, 8, -6],
+          "hands": { "L": [-0.14, 0.94, 0.44], "R": [0.16, 0.86, 0.3] }
         },
         "letGo": {
-          "upperArm.L": [40, 0, -10],
-          "upperArm.R": [40, 0, 10],
-          "foreArm.L": [60, 0, 0],
-          "foreArm.R": [60, 0, 0]
+          "hip": 0.87,
+          "feet": { "L": [-0.18, 0.14], "R": [0.18, -0.2] },
+          "lean": [6, 6, 4, 0],
+          "hands": { "L": [-0.14, 0.92, 0.36], "R": [0.16, 0.84, 0.24] }
         }
       },
       "extinguisher": {
         "wait": {
-          "upperArm.L": [30, 0, -10],
-          "upperArm.R": [30, 0, 10],
-          "foreArm.L": [70, 0, 0],
-          "foreArm.R": [70, 0, 0]
+          "hip": 0.91,
+          "feet": { "L": [-0.16, 0.12], "R": [0.17, -0.12] },
+          "lean": [4, 4, 2, 0],
+          "hands": { "L": [-0.32, 0.8, 0.08], "R": [0.22, 1.0, 0.36] }
         },
         "engage": {
-          "upperArm.L": [60, 0, -6],
-          "upperArm.R": [60, 0, 6],
-          "foreArm.L": [30, 0, 0],
-          "foreArm.R": [30, 0, 0],
-          "spine": [-6, 0, 0]
+          "hip": 0.84,
+          "feet": { "L": [-0.18, 0.24], "R": [0.18, -0.22] },
+          "lean": [14, 8, 6, -6],
+          "hands": { "L": [-0.32, 0.74, 0.1], "R": [0.2, 1.02, 0.46] }
         },
         "letGo": {
-          "upperArm.L": [30, 0, -10],
-          "upperArm.R": [30, 0, 10],
-          "foreArm.L": [70, 0, 0],
-          "foreArm.R": [70, 0, 0]
+          "hip": 0.91,
+          "feet": { "L": [-0.16, 0.08], "R": [0.17, -0.14] },
+          "lean": [4, 4, 2, 0],
+          "hands": { "L": [-0.32, 0.8, 0.08], "R": [0.22, 1.0, 0.36] }
+        }
+      },
+      "wheelChanger": {
+        "wait": {
+          "hip": 0.56,
+          "feet": { "L": [-0.24, 0.12], "R": [0.24, -0.12] },
+          "knees": 0.16,
+          "lean": [24, 14, 8, -14],
+          "hands": { "L": [-0.24, 0.52, 0.42], "R": [0.24, 0.52, 0.42] }
+        },
+        "grab": {
+          "hip": 0.5,
+          "feet": { "L": [-0.26, 0.16], "R": [0.26, -0.08] },
+          "knees": 0.18,
+          "lean": [30, 16, 10, -14],
+          "hands": { "L": [-0.33, 0.42, 0.55], "R": [0.33, 0.42, 0.55] }
+        },
+        "pull": {
+          "hip": 0.56,
+          "feet": { "L": [-0.26, 0.12], "R": [0.26, -0.18] },
+          "knees": 0.18,
+          "lean": [18, 10, 8, -6],
+          "hands": { "L": [-0.33, 0.5, 0.45], "R": [0.33, 0.5, 0.45] }
+        },
+        "drop": {
+          "hip": 0.5,
+          "feet": { "L": [-0.26, 0.16], "R": [0.26, -0.08] },
+          "knees": 0.18,
+          "lean": [30, 16, 10, -14],
+          "hands": { "L": [-0.33, 0.42, 0.55], "R": [0.33, 0.42, 0.55] }
+        },
+        "pick": {
+          "hip": 0.5,
+          "feet": { "L": [-0.26, 0.16], "R": [0.26, -0.08] },
+          "knees": 0.18,
+          "lean": [30, 16, 10, -14],
+          "hands": { "L": [-0.33, 0.42, 0.55], "R": [0.33, 0.42, 0.55] }
+        },
+        "fit": {
+          "hip": 0.5,
+          "feet": { "L": [-0.26, -0.14], "R": [0.26, 0.14] },
+          "knees": 0.18,
+          "lean": [30, 16, 10, -14],
+          "hands": { "L": [-0.33, 0.42, 0.52], "R": [0.33, 0.42, 0.52] }
+        },
+        "letGo": {
+          "hip": 0.62,
+          "feet": { "L": [-0.24, -0.14], "R": [0.24, 0.1] },
+          "knees": 0.16,
+          "lean": [12, 8, 4, -6],
+          "hands": { "L": [-0.3, 0.72, 0.26], "R": [0.3, 0.72, 0.26] }
+        }
+      },
+      "jackRear": {
+        "wait": {
+          "hip": 0.84,
+          "feet": { "L": [-0.17, 0.22], "R": [0.17, -0.22] },
+          "lean": [14, 8, 6, -6],
+          "hands": { "L": [-0.17, 0.98, 0.42], "R": [0.17, 0.98, 0.42] }
+        },
+        "insert": {
+          "hip": 0.8,
+          "feet": { "L": [-0.18, 0.28], "R": [0.18, -0.24] },
+          "lean": [22, 10, 6, -10],
+          "hands": { "L": [-0.17, 0.94, 0.44], "R": [0.17, 0.94, 0.44] }
+        },
+        "lift": {
+          "hip": 0.74,
+          "feet": { "L": [-0.2, 0.26], "R": [0.2, -0.22] },
+          "lean": [26, 14, 8, -16],
+          "elbows": [0.5, 0.4],
+          "hands": { "L": [-0.17, 0.72, 0.42], "R": [0.17, 0.72, 0.42] }
+        },
+        "withdraw": {
+          "hip": 0.87,
+          "feet": { "L": [-0.16, 0.1], "R": [0.16, -0.2] },
+          "lean": [8, 6, 4, -2],
+          "hands": { "L": [-0.17, 0.98, 0.36], "R": [0.17, 0.98, 0.36] }
+        }
+      },
+      "jackSide": {
+        "wait": {
+          "hip": 0.84,
+          "feet": { "L": [-0.17, 0.22], "R": [0.17, -0.22] },
+          "lean": [14, 8, 6, -6],
+          "hands": { "L": [-0.17, 0.98, 0.42], "R": [0.17, 0.98, 0.42] }
+        },
+        "insert": {
+          "hip": 0.8,
+          "feet": { "L": [-0.18, 0.28], "R": [0.18, -0.24] },
+          "lean": [22, 10, 6, -10],
+          "hands": { "L": [-0.17, 0.94, 0.44], "R": [0.17, 0.94, 0.44] }
+        },
+        "lift": {
+          "hip": 0.74,
+          "feet": { "L": [-0.2, 0.26], "R": [0.2, -0.22] },
+          "lean": [26, 14, 8, -16],
+          "elbows": [0.5, 0.4],
+          "hands": { "L": [-0.17, 0.72, 0.42], "R": [0.17, 0.72, 0.42] }
+        },
+        "withdraw": {
+          "hip": 0.87,
+          "feet": { "L": [-0.16, 0.1], "R": [0.16, -0.2] },
+          "lean": [8, 6, 4, -2],
+          "hands": { "L": [-0.17, 0.98, 0.36], "R": [0.17, 0.98, 0.36] }
+        }
+      },
+      "noseOn": {
+        "wait": {
+          "hip": 0.82,
+          "feet": { "L": [-0.16, 0.16], "R": [0.16, -0.16] },
+          "lean": [14, 8, 4, -4],
+          "hands": { "L": [-0.2, 0.72, 0.4], "R": [0.2, 0.72, 0.4] }
+        },
+        "carry": {
+          "hip": 0.82,
+          "feet": { "L": [-0.16, 0.16], "R": [0.16, -0.16] },
+          "lean": [14, 8, 4, -4],
+          "hands": { "L": [-0.2, 0.72, 0.4], "R": [0.2, 0.72, 0.4] }
+        },
+        "fit": {
+          "hip": 0.52,
+          "feet": { "L": [-0.24, 0.14], "R": [0.24, -0.14] },
+          "knees": 0.2,
+          "lean": [34, 16, 10, -12],
+          "hands": { "L": [-0.2, 0.3, 0.5], "R": [0.2, 0.3, 0.5] }
+        },
+        "letGo": {
+          "hip": 0.8,
+          "feet": { "L": [-0.18, 0.1], "R": [0.18, -0.14] },
+          "knees": 0.14,
+          "lean": [18, 10, 8, -8],
+          "hands": { "L": [-0.24, 0.76, 0.36], "R": [0.24, 0.76, 0.36] }
+        }
+      },
+      "rigMan": {
+        "wait": {
+          "hip": 0.91,
+          "feet": { "L": [-0.15, 0.08], "R": [0.16, -0.1] },
+          "lean": [4, 4, 2, 0],
+          "turn": [0, 0, 0, 20],
+          "hands": { "L": [-0.26, 0.86, 0.1], "R": [0.2, 1.2, 0.45] }
         }
       }
     }

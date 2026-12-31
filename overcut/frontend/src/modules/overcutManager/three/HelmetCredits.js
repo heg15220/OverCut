@@ -8,6 +8,7 @@
  */
 
 import React, { useMemo } from "react";
+import crewAssets from "../data/pit-crew-assets.json";
 import { HELMET_MANIFEST, helmetBaseCredit, helmetCredits } from "./assets/helmetPick";
 import { t } from "../components/texts";
 
@@ -66,6 +67,20 @@ export function HelmetBaseCredit({ base }) {
       {licence}
       {base.modified && ` · ${t("modificado (solo la forma; librea y texturas propias)", "modified (shape only; own livery and textures)")}`}
     </li>
+  );
+}
+
+/** The pit crew's figure (RF-3D-06, criterion 7.2): a CC BY helmet, modified, on a CC0 body. */
+export function CrewCredit({ figure = crewAssets.figure }) {
+  if (!figure) return null;
+  return (
+    <p className="mn-helmet-credits mn-helmet-credits__crew" data-licence={figure.license}>
+      {t("Mecánicos: ", "Pit crew: ")}
+      <span title={figure.attribution}>{figure.author}</span>
+      {" · "}
+      {figure.license}
+      {figure.modified && ` · ${t("modificado", "modified")}`}
+    </p>
   );
 }
 

@@ -93,7 +93,7 @@ Etapas (orden de ejecución):
 
   crew      mecánicos de boxes (HUD-PIT HP-5): figura de pie de MakeHuman (MPFB, la instalación de setup_mpfb.py en la
             caché) con mono propio y el casco de la base de Miopass ya preparada para los cascos (CC-BY 4.0,
-            modificada), esqueleto de 15 huesos con reposo identidad, y herramientas (blender/build_pit_crew.py).
+            modificada), esqueleto de 15 huesos con reposo identidad, y herramientas (blender/build_crew_figure.py y build_crew_tools.py).
             Salidas de Blender en <caché>/crew/, GLB en public/manager-assets/crew/, data/pit-crew-assets.json y
             las poses medidas en data/balance/pit-crew.json. Solo con la etapa explícita; --force la repite;
             --review <carpeta> deja la figura de frente y de lado.
@@ -2408,13 +2408,13 @@ def _stage_helmets(o):
 
 # Mecánicos de boxes (HUD-PIT §6.2; RF-SIM-12, RF-STF-07, RF-3D-02, RF-3D-06, RNF-03, RNF-04, RNF-07, ADR-001): figura
 # MakeHuman (CC0, MPFB solo aquí) con mono propio y el casco de la base de Miopass (CC-BY 4.0, modificada) y las
-# herramientas, con blender/build_pit_crew.py. Salidas de Blender en <caché>/crew/ (con OVERCUT_ASSETS_CACHE, la del
+# herramientas, con blender/build_crew_figure.py y build_crew_tools.py. Salidas de Blender en <caché>/crew/ (con OVERCUT_ASSETS_CACHE, la del
 # checkout principal: un worktree no escribe en las carpetas de otros), GLB comprimidos en public/manager-assets/crew/,
 # manifiesto data/pit-crew-assets.json y poses medidas en data/balance/pit-crew.json `poses`.
 CREW = CONFIG.get("crew", {})
 CREW_CACHE = CACHE / "crew"
-CREW_SCRIPTS = [HERE / "blender" / "build_pit_crew.py", HERE / "blender" / "build_driver_human.py", HERE / "blender" / "common.py",
-                HERE / "blender" / "helmet_geometry.py", HERE / "pit_crew_poses.py"]
+CREW_FIGURE_SCRIPTS = [HERE / "blender" / name for name in ("build_crew_figure.py", "crew_garment.py", "build_driver_human.py", "common.py")]
+CREW_TOOLS_SCRIPTS = [HERE / "blender" / "build_crew_tools.py", HERE / "blender" / "common.py"]
 PIT_CREW_JSON = ROOT / "overcut/frontend/src/modules/overcutManager/data/balance/pit-crew.json"
 CREW_MANIFEST = ROOT / "overcut/frontend/src/modules/overcutManager/data/pit-crew-assets.json"
 
@@ -2440,55 +2440,63 @@ def stage_crew(force=False, review=None):
     if not base_blend.exists():
         return [("crew", f"falta la base del casco {base_blend}: `build_assets.py helmets` la prepara (prepare_helmet_base.py)")]
     raw = CREW_CACHE / "raw"
-    report_path = CREW_CACHE / "report.json"
     state_path = CREW_CACHE / "state.json"
     for folder in (raw, CREW_CACHE / "logs"):
         folder.mkdir(parents=True, exist_ok=True)
     base_key_file = HELMET_BASE_DIR / "base-key.txt"
-    key = _digest(CREW, shells_data["driver"], base_key_file.read_text(encoding="utf-8").strip() if base_key_file.exists() else None,
-                  *CREW_SCRIPTS)
+    cloth_key = _digest(CREW["figure"]["garmentPose"], CREW["figure"]["suit"], shells_data["driver"], CREW_FIGURE_SCRIPTS[1], CREW_FIGURE_SCRIPTS[2])
+    keys = {
+        "figure": _digest(CREW["figure"], helmet, shells_data["driver"], pit_crew_poses.BONES + pit_crew_poses.EXTRA_BONES,
+                          base_key_file.read_text(encoding="utf-8").strip() if base_key_file.exists() else None, *CREW_FIGURE_SCRIPTS),
+        "tools": _digest(*CREW_TOOLS_SCRIPTS),
+    }
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
-    figure_files = [raw / f"crew-figure.{lod['name']}.glb" for lod in CREW["figure"]["lods"]]
-    tool_files = [raw / f"crew-tool-{tool}.glb" for tool in CREW["tools"]["ids"]]
-    if review:
-        review = str(Path(review).resolve())
-    if force or review or state.get("key") != key or not report_path.exists() or not all(p.exists() for p in figure_files + tool_files):
-        log("crew: mecánico y herramientas con Blender (build_pit_crew.py)")
-        job = CREW_CACHE / "job.json"
-        job.write_text(json.dumps({"shells": str(shells_path), "config": str(HERE / "assets.config.json"), "helmetBase": str(base_blend),
-                                   "out": str(raw), "report": str(report_path), "review": review}, indent=1), encoding="utf-8")
-        blender("build_pit_crew.py", job, logfile=str(CREW_CACHE / "build.log"), strict=True, extra_env=crew_mpfb_env())
-        state = {"key": key}
-        state_path.write_text(json.dumps(state, indent=1), encoding="utf-8")
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    reports = {name: CREW_CACHE / f"{name}-report.json" for name in keys}
+    job = CREW_CACHE / "job.json"
+    # La tela simulada se guarda por su receta: cambiar un color o un nivel de detalle no la repite.
+    job.write_text(json.dumps({"shells": str(shells_path), "config": str(HERE / "assets.config.json"), "helmetBase": str(base_blend), "out": str(raw),
+                               "figureReport": str(reports["figure"]), "toolsReport": str(reports["tools"]), "drapeCache": str(CREW_CACHE / f"drape-{cloth_key[:16]}.npz"),
+                               "review": str(Path(review).resolve()) if review else None}, indent=1), encoding="utf-8")
+
+    def model(name, script, env=None):
+        if force or (review and name == "figure") or state.get(name) != keys[name] or not reports[name].exists():
+            log(f"crew: {name} con Blender ({script})")
+            blender(script, job, logfile=str(CREW_CACHE / f"{name}.log"), strict=True, extra_env=env)
+            state[name] = keys[name]
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        for done in [pool.submit(model, "figure", "build_crew_figure.py", crew_mpfb_env()), pool.submit(model, "tools", "build_crew_tools.py")]:
+            done.result()
+    state_path.write_text(json.dumps({name: state[name] for name in keys}, indent=1), encoding="utf-8")
+    report = {**json.loads(reports["figure"].read_text(encoding="utf-8")), "tools": json.loads(reports["tools"].read_text(encoding="utf-8"))}
     out_dir = PUBLIC / "crew"
     out_dir.mkdir(parents=True, exist_ok=True)
     failures = []
+    sizes = {info["file"]: CREW["figure"]["textureSize"][name] for name, info in report["lods"].items()}
+    budgets = {info["file"]: CREW["figure"]["budgetBytes"][name] for name, info in report["lods"].items()}
 
-    def squeeze(src):
-        dst = out_dir / src.name
-        # Sin prune ni join: los 15 huesos y los nodos de la manta y las lámparas tienen que llegar al juego.
-        compress(src, dst, 256, keep_nodes=True, extra=["--prune", "false"], logfile=CREW_CACHE / "logs" / (src.name + ".log"))
+    def squeeze(file):
+        dst = out_dir / file
+        # Sin prune ni join: los huesos, las cabezas y los nodos que mueve la vista tienen que llegar al juego.
+        compress(raw / file, dst, sizes.get(file, 256), keep_nodes=True, extra=["--prune", "false"], logfile=CREW_CACHE / "logs" / (file + ".log"))
         return dst
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        outs = list(pool.map(squeeze, figure_files + tool_files))
-    by_name = {p.name: p for p in outs}
-    budget = CREW["figure"]["budgetBytes"]
-    for lod in CREW["figure"]["lods"]:
-        path = by_name[f"crew-figure.{lod['name']}.glb"]
-        if path.stat().st_size > budget[lod["name"]]:
-            failures.append((path.name, f"{path.stat().st_size} bytes > {budget[lod['name']]} (RNF-03)"))
-    for tool in CREW["tools"]["ids"]:
-        path = by_name[f"crew-tool-{tool}.glb"]
-        if path.stat().st_size > CREW["tools"]["budgetBytes"]:
-            failures.append((path.name, f"{path.stat().st_size} bytes > {CREW['tools']['budgetBytes']} (RNF-03)"))
+    files = list(sizes) + [info["file"] for info in report["tools"].values()]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        by_name = {p.name: p for p in pool.map(squeeze, files)}
+    for old in out_dir.glob("crew-*.glb"):
+        if old.name not in by_name:
+            old.unlink()   # piezas de versiones anteriores de esta misma etapa
+    for file, path in by_name.items():
+        limit = budgets.get(file, CREW["tools"]["budgetBytes"])
+        if path.stat().st_size > limit:
+            failures.append((file, f"{path.stat().st_size} bytes > {limit} (RNF-03)"))
     failures += write_crew_manifest(report, by_name, shells_data)
     gen = shells_data["driver"]["generator"]
-    pit_crew_poses.write_poses(PIT_CREW_JSON, CREW["poses"], report["figure"]["joints"], CREW["figure"]["contact"],
+    pit_crew_poses.write_poses(PIT_CREW_JSON, CREW["poses"], report["joints"], CREW["figure"]["contact"],
                                {"joints": "measured", "status": "pending", "figure": "crew-figure.lod0.glb",
-                                "note": f"Articulaciones medidas en la figura (build_pit_crew.py, MPFB {gen['version']}); poses de diseño propio en assets.config.json crew.poses, pendientes de revisar en el juego."})
-    log(f"crew: {len(outs)} GLB en {out_dir}, manifiesto {CREW_MANIFEST.name} y poses en {PIT_CREW_JSON.name}")
+                                "note": f"Articulaciones medidas en la figura (build_crew_figure.py, MPFB {gen['version']}); poses de diseño propio en assets.config.json crew.poses."})
+    log(f"crew: {len(by_name)} GLB en {out_dir}, manifiesto {CREW_MANIFEST.name} y poses en {PIT_CREW_JSON.name}")
     return failures
 
 
@@ -2504,33 +2512,33 @@ def write_crew_manifest(report, by_name, shells_data):
         path = by_name[file]
         return {"name": name, "file": file, "bytes": path.stat().st_size, "sha256": sha256(path), "triangles": tris}
 
-    lods = [lod_entry(name, info["file"], info["triangles"]) for name, info in sorted(report["figure"]["lods"].items())]
+    lods = [lod_entry(name, info["file"], info["triangles"]) for name, info in sorted(report["lods"].items())]
     attribution = (f"Mecánico de OverCut: cuerpo basado en MakeHuman (malla base hm08, CC0, MakeHuman Community; generado con MPFB "
                    f"{gen['version']}, GPL-3.0-or-later, solo en el pipeline); casco basado en \"{base['title']}\" de {base['author']} "
                    f"({base['url']}), CC-BY 4.0, modificado; mono, guantes y herramientas propios.")
     figure = {
         "id": "figure", "file": lods[0]["file"], "lod": lods, "sha256": lods[0]["sha256"], "license": "CC-BY-4.0",
-        "author": f"OverCut; {base['author']} (casco); MakeHuman Community (cuerpo)", "source": "tools/assets/blender/build_pit_crew.py",
+        "author": f"OverCut; {base['author']} (casco); MakeHuman Community (cuerpo)", "source": "tools/assets/blender/build_crew_figure.py",
         "modified": True, "attribution": attribution, "riskRipped": False,
-        "bones": ["root", "pelvis", "spine", "chest", "head", "upperArm.L", "upperArm.R", "foreArm.L", "foreArm.R", "hand.L", "hand.R",
-                  "thigh.L", "thigh.R", "shin.L", "shin.R"],
+        "bones": report["bones"], "joints": report["joints"], "hands": report["hands"],
+        "parts": sorted(next(iter(report["lods"].values()))["parts"]),
         "components": [
             {"part": "body", "title": "MakeHuman base mesh hm08 (vía MPFB " + gen["version"] + ")", "license": "CC0-1.0",
              "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "author": gen["author"], "authorUrl": gen["authorUrl"],
-             "source": gen["sourceUrl"], "modified": True, "modifications": "De pie con los brazos caídos, sin cráneo bajo el casco ni ojos, mono inflado por material y esqueleto reducido a 15 huesos."},
+             "source": gen["sourceUrl"], "modified": True, "modifications": "Ropa propia encima, mallas de guantes y botas a partir de manos y pies, cabeza en nodo aparte y esqueleto reducido a 23 huesos."},
             {"part": "helmet", "title": base["title"], "license": "CC-BY-4.0", "licenseUrl": base["licenseUrl"], "author": base["author"],
              "authorUrl": base["authorUrl"], "source": base["url"], "modified": True,
              "modifications": "La base ya preparada para los cascos de los pilotos (solo la forma, sin ninguna textura del original), reducida y teñida con el color del equipo.",
              "attribution": f"\"{base['title']}\" de {base['author']} ({base['url']}), CC-BY 4.0, modificado."},
-            {"part": "suit", "title": "Mono, guantes y botas de OverCut", "license": "LicenseRef-OverCut", "author": "OverCut",
-             "source": "tools/assets/blender/build_pit_crew.py", "modified": False},
+            {"part": "suit", "title": "Mono con tela simulada, guantes, botas, gorra y orejeras de OverCut", "license": "LicenseRef-OverCut", "author": "OverCut",
+             "source": "tools/assets/blender/build_crew_figure.py", "modified": False},
         ],
     }
     tools = []
     for tool_id, info in report["tools"].items():
         entry = lod_entry("lod0", info["file"], info["triangles"])
         piece = {"id": tool_id, "file": info["file"], "lod": [entry], "sha256": entry["sha256"], "license": "LicenseRef-OverCut",
-                 "author": "OverCut", "source": "tools/assets/blender/build_pit_crew.py", "modified": False, "riskRipped": False}
+                 "author": "OverCut", "source": "tools/assets/blender/build_crew_tools.py", "modified": False, "riskRipped": False}
         if tool_id == "wheel":
             piece["nominalRadiusM"] = CREW["tools"]["wheelNominalRadiusM"]
         tools.append(piece)

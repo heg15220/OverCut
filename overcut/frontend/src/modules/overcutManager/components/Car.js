@@ -38,6 +38,7 @@ import "./styles/car.css";
 
 // RF-3D-06: the helmets of the season's drivers with their sources; fetched only when opened (designs data).
 const HelmetCredits = React.lazy(() => import("../three/HelmetCredits"));
+const CrewCredit = React.lazy(() => import("../three/HelmetCredits").then((module) => ({ default: module.CrewCredit })));
 
 const CONDITION_TONE = { perfect: "pos", light: "warn", heavy: "neg", destroyed: "neg" };
 
@@ -185,6 +186,7 @@ function SeasonHelmets() {
       {open && (
         <React.Suspense fallback={null}>
           <HelmetCredits year={career.year} drivers={drivers} />
+          <CrewCredit />
         </React.Suspense>
       )}
     </details>

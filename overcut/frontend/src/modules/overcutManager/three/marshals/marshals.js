@@ -7,7 +7,7 @@
  * retired car) others push it from the track side towards the barrier, and when it burns (smoke kind fire) one holds
  * the extinguisher at its rear. A post stands from its event until one with flag "none" closes it, or lingerSec.
  *
- * The figure is the pit crew's (data/pit-crew-assets.json, built by tools/assets/build_pit_crew.py: MakeHuman CC0 body,
+ * The figure is the pit crew's (data/pit-crew-assets.json, built by tools/assets/build_assets.py crew: MakeHuman CC0 body,
  * Miopass CC-BY helmet, own overalls), tinted with fx.marshals.suit and posed by hand from data/balance/pit-crew.json
  * poses (release.up for the flag arm, stabiliser.hold to push, extinguisher.engage), like three/pitCrewRig.js; without
  * the crew files, capsules in the same colours (RF-3D-02). The flag's swing and the cloth's ripple are functions of the
@@ -21,13 +21,13 @@ import LOOK from "../../data/balance/view-look.json";
 import CREW_ASSETS from "../../data/pit-crew-assets.json";
 import { PIT_CREW } from "../pitCrew";
 import { boneNodeName, crewAssetUrl, crewCacheFamily } from "../pitCrewRig";
+import { wearHead } from "../crewLook";
 import { loadGltfUrl } from "../assets/loader";
 import { eventTimeOf, shareOf } from "../fx/debris";
 
 export const MARSHALS = LOOK.fx.marshals;
 const BONES = ["root", "pelvis", "spine", "chest", "head", "upperArm.L", "upperArm.R", "foreArm.L", "foreArm.R", "hand.L", "hand.R", "thigh.L", "thigh.R", "shin.L", "shin.R"];
 const ARM_R = BONES.indexOf("upperArm.R");
-const HAND_R = BONES.indexOf("hand.R");
 const DEG = Math.PI / 180;
 const STOPPED_MOTIONS = new Set([3, 4, 6]);
 
@@ -38,6 +38,17 @@ const poseQ = (kind, name) => {
   return BONES.map((bone) => new THREE.Quaternion().fromArray((pose && pose.bones[bone]) || [0, 0, 0, 1]));
 };
 const POSES = { flag: poseQ("release", "up"), push: poseQ("stabiliser", "hold"), extinguisher: poseQ("extinguisher", "engage"), stand: poseQ("release", "down") };
+
+const TO_HAND = { L: ["root", "pelvis", "spine", "chest", "upperArm.L", "foreArm.L", "hand.L"], R: ["root", "pelvis", "spine", "chest", "upperArm.R", "foreArm.R", "hand.R"] };
+/** Put `object` in a hand of the figure so that in `pose` it stands as `turn` says, its point `at` in the grip. */
+const holdIn = (object, side, pose, turn, at, rig) => {
+  const hand = TO_HAND[side].reduce((q, bone) => q.multiply(pose[BONES.indexOf(bone)]), new THREE.Quaternion());
+  object.quaternion.copy(hand.invert()).multiply(turn);
+  const grip = rig ? new THREE.Vector3().fromArray(rig.hands[side].grip) : new THREE.Vector3();
+  object.position.copy(at).negate().applyQuaternion(object.quaternion).add(grip);
+};
+const FLAG_TURN = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.35, 0, -0.45));
+const UPRIGHT = new THREE.Quaternion();
 
 /**
  * The posts on duty at `tau` from the event list (pure): Map post → { post, s, side, flag, carId, t }, the latest
@@ -132,6 +143,7 @@ export const createMarshals = ({ quality = "medium", renderer = null, manifest =
   // Shared materials and geometries (RNF-02).
   const suit = new THREE.MeshStandardMaterial({ color: MARSHALS.suit, roughness: 0.75 });
   const helmet = new THREE.MeshStandardMaterial({ color: MARSHALS.helmet, roughness: 0.4 });
+  const dark = new THREE.MeshStandardMaterial({ color: PIT_CREW.tint.boots, roughness: 0.6 });
   const pole = new THREE.MeshStandardMaterial({ color: "#d8d6cf", roughness: 0.5 });
   const flagMaterials = Object.fromEntries(Object.entries(MARSHALS.flagColours).map(([name, colour]) => [name, new THREE.MeshStandardMaterial({ color: colour, roughness: 0.8, side: THREE.DoubleSide })]));
   const capsule = new THREE.CapsuleGeometry(0.22, 1.0, 4, 8);
@@ -143,12 +155,14 @@ export const createMarshals = ({ quality = "medium", renderer = null, manifest =
   const clothRest = Float32Array.from(cloth.attributes.position.array);
 
   const tint = (root) => {
+    wearHead(root, { head: "helmet" });
     root.traverse((node) => {
       if (!node.isMesh) return;
       const swap = (material) => {
         const name = material.name || "";
-        if (name === "suit_primary" || name === "suit_secondary") return suit;
+        if (name === "suit_primary") return suit;
         if (name === "crew_helmet") return helmet;
+        if (name === "gloves" || name === "boots" || name === "visor") return dark;
         return material;
       };
       node.material = Array.isArray(node.material) ? node.material.map(swap) : swap(node.material);
@@ -188,14 +202,21 @@ export const createMarshals = ({ quality = "medium", renderer = null, manifest =
     const sheet = new THREE.Mesh(cloth, flagMaterials.yellow);
     flag.add(stick, sheet);
     flag.userData.sheet = sheet;
-    if (member.bones) member.bones[HAND_R].add(flag);
+    const rig = manifest?.figure?.hands ? manifest.figure : null;
+    if (member.bones) {
+      member.bones[BONES.indexOf("hand.R")].add(flag);
+      holdIn(flag, "R", POSES.flag, FLAG_TURN, new THREE.Vector3(0, -0.1, 0), rig);
+    }
     else {
       flag.position.set(0.3, 1.35, 0);
       member.root.add(flag);
     }
     member.flag = flag;
     member.ext = extinguisherSource ? extinguisherSource.clone(true) : new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.45, 8), new THREE.MeshStandardMaterial({ color: "#c81e1e", roughness: 0.5 }));
-    if (member.bones) member.bones[HAND_R].add(member.ext);
+    if (member.bones) {
+      member.bones[BONES.indexOf("hand.L")].add(member.ext);
+      holdIn(member.ext, "L", POSES.extinguisher, UPRIGHT, new THREE.Vector3().fromArray(PIT_CREW.toolPoints.extinguisher.grips.L.at), rig);
+    }
     else {
       member.ext.position.set(0.3, 0.9, 0.2);
       member.root.add(member.ext);
@@ -279,6 +300,7 @@ export const createMarshals = ({ quality = "medium", renderer = null, manifest =
     suit.dispose();
     helmet.dispose();
     pole.dispose();
+    dark.dispose();
     Object.values(flagMaterials).forEach((m) => m.dispose());
     capsule.dispose();
     head.dispose();

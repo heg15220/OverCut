@@ -1025,3 +1025,55 @@ Respuestas del 07/12/2026 (segunda tanda):
 
 No queda ninguna pregunta abierta: se lanzan las olas de §8.1.
 
+---
+
+## 11. Mecánicos, puesto de boxes y parada por época (31/12/2026)
+
+RF-SIM-12, RF-SIM-04, RF-3D-01/02/04/05/06, RF-DEV-08, RF-CAR-06, RF-FIN-05, RNF-02/03/05/07, SRS §6. Sustituye los
+modelos y la vista de §6. Las etapas y los tiempos siguen saliendo del motor (`planStop`).
+
+| Pieza | Dónde |
+| --- | --- |
+| Puesto, marcas del suelo, brazos y mangueras | `three/pitBox.js` |
+| Cuerpo: pies apoyados y manos en la herramienta | `three/pitCrewBody.js`, `three/pitCrewWork.js` |
+| Vestuario con los colores del equipo, sin patrocinadores | `three/crewLook.js`, `three/ownKit/` |
+| Quién hace qué y cuándo | `three/pitCrew.js`, `three/pitCrewRig.js` |
+| Puestos, épocas, distancias y niveles de detalle | `data/balance/pit-crew.json` y su esquema |
+
+- **Ruedas.** La vieja sale con quien la quita y la nueva entra en manos de quien la trae. Hasta 1981 lo hace una persona por rueda.
+- **Alerón delantero.** Solo cuando el plan trae `wing: "change"`: se retira el dañado y se monta el nuevo.
+- **Combustible.** Solo si el reglamento del año permite repostar (1982-1983 y 1994-2009). La manguera va del equipo a la boca del coche.
+- **2005.** `pitStopTime` pasaba `undefined` a `planStop`, que lo tomaba por un cambio de ruedas. Las paradas previstas
+  vuelven a ser solo de combustible. Cambian las cuatro carreras de 2005 de la referencia (`quickRace.golden.json`); las
+  otras 44 no. Validación 7.2 de 2005 con 400 simulaciones: Renault campeón más probable (82 %), Spearman 0,942.
+
+### 11.1 Comprobado
+
+En el juego: 1983 (Brasil), 2005 y 2008 (Melbourne) y 2024 (Baréin). En el banco: 1976, 1978, 1983, 1990, 2005 y 2024, con
+cambio de alerón y repostaje. La vista marcó entre 45 y 60 fps a 1600×900 en el equipo de desarrollo, con varias
+partidas abiertas a la vez.
+
+Los 23 GLB están en la release privada `crew-20261231` de `heg15220/overcut-manager-assets`, con `SHA256SUMS.txt`. La
+realización de TV de la parada está en [TV-DIRECTOR §10](TV-DIRECTOR.md).
+
+### 11.2 Pendiente
+
+- Sin verificar (NV): número de mecánicos en 1976-1980 y 1982-1993, lado de la boca de llenado, año de entrada del gato
+  giratorio, de los brazos, de las marcas pintadas y de los semáforos, año en que se generalizó el casco y
+  reparto del gato lateral con repostaje.
+- Cambio de alerón y paradas de 1976-1980 y 1984-1993 sin ver dentro del juego.
+
+### 11.3 Fuentes
+
+- https://www.motorsportmagazine.com/archive/article/january-1981/35/formula-one-trend-design/
+- https://www.motorsportmagazine.com/archive/article/march-1980/57/formula-one-trend-design/
+- https://automobilist.com/blogs/stories/the-pit-stop-revolution
+- https://silodrome.com/history-of-the-pit-stop-interview-with-gordon-murray
+- https://jalopnik.com/1949825/formula-1-in-race-refueling-ban
+- https://www.crash.net/f1/feature/45644/1/pit-stop-equipment
+- https://media.toyota.co.uk/?p=37838
+- https://en.wikipedia.org/wiki/Pit_stop
+- https://www.formula1.com/en/latest/article/anatomy-of-a-pit-stop-how-do-f1-teams-service-their-cars-in-less-than-two.5p9LNdd8XJdvP4mRsXoGsB
+- https://www.crash.net/f1/news/63815/1/ferrari-ditch-traffic-lights-pit-stop-system
+- https://www.autosport.com/f1/news/72621/ferrari-to-bring-light-system-back
+- https://www.autosport.com/f1/news/how-pitstops-evolved-into-an-f1-art-form/6684240/

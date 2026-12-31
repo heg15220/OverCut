@@ -6,7 +6,7 @@
     "$comment": "raceSize: lado máximo de toda textura en carrera (RNF-02); previewSize: vista previa y primeros planos. cacheMax: texturas guardadas a la vez, la más antigua se libera.",
     "raceSize": 512,
     "previewSize": 1024,
-    "cacheMax": 24,
+    "cacheMax": 48,
     "anisotropy": 4
   },
   "suit": {
@@ -61,25 +61,8 @@
     "visorTint": "smoke"
   },
   "crew": {
-    "$comment": "Ranuras del mono de la figura (data/pit-crew-assets.json): suit lleva la lámina, trim el color del ribete; las perneras (suit_secondary) siguen la lámina para que el dibujo no se corte en la rodilla. Herramientas por ranura de material del GLB y color de la marca.",
-    "slots": { "suit_primary": "suit", "suit_secondary": "suit" },
-    "figure": {
-      "$comment": "Botas y sotocasco de la figura (three/ownKit/figureTrim.js). levels: [altura del anillo, altura del corte del cuerpo que envuelve, holgura], en metros de pie; around: puntos por anillo cerca y lejos; nearTriangles: triángulos de las botas de origen que separan los dos niveles de detalle. gloveFrom: parte de la manga (0 hombro, 1 muñeca) desde la que el mono da paso al guante; neckFromM: altura del cuello desde la que se ve el sotocasco.",
-      "nearTriangles": 700,
-      "gloveFrom": 0.93,
-      "neckFromM": 1.512,
-      "boot": {
-        "around": [28, 16],
-        "levels": [[0.0, 0.016, 0.006], [0.018, 0.016, 0.009], [0.022, 0.03, 0.005], [0.045, 0.045, 0.006], [0.065, 0.065, 0.007], [0.09, 0.085, 0.008], [0.12, 0.115, 0.009], [0.16, 0.16, 0.009], [0.2, 0.2, 0.009], [0.236, 0.236, 0.011], [0.236, 0.236, -0.006]],
-        "sole": true
-      },
-      "balaclava": {
-        "around": [24, 14],
-        "levels": [[1.5, 1.5, -0.012], [1.52, 1.52, -0.001], [1.535, 1.525, 0.003], [1.56, 1.525, 0.003], [1.6, 1.525, 0], [1.64, 1.525, -0.004]],
-        "sole": false
-      }
-    },
-    "tools": { "tool_gold": "accent", "blanket": "primary", "lollipop_ring": "primary", "lollipop_face": "accent" }
+    "$comment": "Ranuras del mono de la figura (data/pit-crew-assets.json): suit lleva la lámina del mono.",
+    "slots": { "suit_primary": "suit" }
   },
   "garage": {
     "$comment": "Garaje del equipo propio frente a su puesto de boxes: cartel, pared, banderola, equipo y puesto del muro. Las distancias a la fachada y al muro se miden con rayos sobre el circuito cargado. fallbackFacadeM: sin nada a menos de maxFacadeM, una estructura propia a esa distancia del puesto. reachM: alcance de los rayos; levelsM: desnivel que se mira por encima y por debajo de la calle. frontRays (impar): rayos a lo ancho de la fachada; frontShare: parte que tiene que coincidir, con una diferencia menor que frontLevelM, para ser una fachada y no postes. postClearM: hueco entre la estructura propia y un poste suelto. minFacadeM: más cerca no cabe el equipo de mecánicos y no se monta. equipmentFacadeM: mínimo para dejar carros y neumáticos.",

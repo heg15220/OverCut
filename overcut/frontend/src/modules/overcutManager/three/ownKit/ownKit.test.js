@@ -14,12 +14,12 @@ import { helmetMaterialFor, prepareHelmetScene, suitColorOf, tintSuit } from "..
 import { createPitCrewRig } from "../pitCrewRig";
 import { pitBoxPoseOf } from "../pitLanePose";
 import { circuitFor } from "../../engine/venue";
-import { crewMaterialFor, crewToolColour } from "./crewKit";
+import { crewMaterialFor } from "./crewKit";
 import { buildOwnGarage, createOwnGarages, surveyBox, trianglesIn } from "./garageKit";
 import { inkOn, kitBrandOf, kitKey, ownHelmetDesign, suitEraOf, suitOf } from "./kit";
 import { kitGeometry } from "./suitMaterial";
 import { paintOwnHelmet } from "./helmetPaint";
-import { paintSuit } from "./suitPaint";
+import { paintSuit, sleeveAt } from "./suitPaint";
 import { disposeOwnKit, kitCacheSize, kitMaterial, kitTexture } from "./textures";
 
 jest.mock("./logo", () => ({ drawBrandLogo: jest.fn(), loadBrandLogo: () => Promise.resolve(false) }));
@@ -81,7 +81,7 @@ describe("own-kit.json (RNF-07)", () => {
   });
   it("names only slots and materials of the crew figure", () => {
     expect(crewAssets.figure.lod.length).toBeGreaterThan(0);
-    expect(Object.keys(KIT.crew.slots)).toEqual(["suit_primary", "suit_secondary"]);
+    expect(Object.keys(KIT.crew.slots)).toEqual(["suit_primary"]);
   });
 });
 
@@ -160,6 +160,18 @@ describe("the overalls (SRS §6)", () => {
   });
 });
 
+it("carries the hoops of the body on across the armpit at the same height", () => {
+  expect(KIT.suit.sleeveM.map(sleeveAt)).toEqual([0, 0.5, 1]);
+  const fills = [];
+  const g = new Proxy({}, {
+    get: (target, key) => (key in target ? target[key] : (...args) => { if (key === "fillRect") fills.push([target.fillStyle, ...args]); }),
+    set: (target, key, value) => { target[key] = value; return true; },
+  });
+  paintSuit(g, 512, normalizeBrand({ ...brand, suit: { style: "hoops", base: "primary", trim: "secondary" } }), 2020, {});
+  const low = sleeveAt(KIT.suit.patterns.hoopFromM);
+  expect(fills.some(([fill, , y, , h]) => fill === "#102030" && Math.abs((y + h) / 512 - low) < 1e-6)).toBe(true);
+});
+
 describe("the helmet (RF-3D-02, RF-3D-05)", () => {
   const real = { id: "real-1", driverId: "real", from: 2010, to: 2012, base: "#FFFFFF", layers: [], sources: [{ url: "x" }] };
   const flag = { ...real, id: "flag-1", driverId: "flag", fallback: true };
@@ -214,8 +226,6 @@ describe("the crew (RF-SIM-12)", () => {
     expect(ask("suit_primary")).not.toBeNull();
     expect(ask("crew_helmet")).not.toBeNull();
     expect(ask("gloves")).toBeNull();
-    expect(crewToolColour(brand, "blanket")).toBe("#ff6600");
-    expect(crewToolColour(brand, "tool_metal")).toBeNull();
   });
   it("builds no garage for a grid of real teams", () => {
     const scene = new THREE.Scene();

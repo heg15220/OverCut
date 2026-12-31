@@ -4090,6 +4090,8 @@ export const stopPlanOf = (state, i) => {
     wing: stages.some((stage) => stage.stage === "wing") ? "change" : null,
     compound: plan.tyresChanged ? sim.lane.cars.prof[i].flow?.booking?.decision.compound ?? car.compound : car.compound,
     stationary: plan.stationary,
+    // RF-3D-04: the metre of the lane the car stops at (laneGeometry), so the TV and the crew know it from the entry.
+    boxS: Number.isFinite(sim.lane.cars.boxS[i]) ? sim.lane.cars.boxS[i] : null,
     events: stopEvents(plan),
   };
 };

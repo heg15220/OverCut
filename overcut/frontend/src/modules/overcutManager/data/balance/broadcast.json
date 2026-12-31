@@ -148,6 +148,7 @@
       "hiddenHoldSec": 0.5,
       "events": {
         "minShotSec": 4.5,
+        "punctualMinSec": 1.5,
         "cooldownSec": 12,
         "top": ["start", "finish", "sc", "incident"]
       },
@@ -192,11 +193,35 @@
       { "id": "pitEntry", "anchor": "trackEntry", "alongM": 60, "side": "outside", "dist": 22, "height": 5, "width": 26, "aim": "car" },
       { "id": "pitLaneHigh", "anchor": "limitFrom", "alongM": 40, "side": "garage", "dist": 10, "height": 14, "width": 44, "aim": "car" },
       { "id": "pitWall", "anchor": "line", "alongM": 0, "side": "wall", "dist": 3, "height": 1.2, "width": 18, "aim": "car" },
-      { "id": "garage", "anchor": "box", "alongM": 7, "side": "wall", "dist": 5, "height": 2.4, "width": 14, "aim": "box" },
+      { "id": "garage", "anchor": "box", "alongM": 6.4, "side": "wall", "dist": 4.6, "height": 2.3, "width": 11, "aim": "box" },
+      { "id": "crewBack", "anchor": "box", "alongM": -5.8, "side": "wall", "dist": 4.8, "height": 3, "width": 10, "aim": "box" },
       { "id": "boxExit", "anchor": "box", "alongM": -12, "side": "wall", "dist": 4, "height": 1.6, "width": 18, "aim": "car" },
       { "id": "pitExit", "anchor": "limitTo", "alongM": 25, "side": "wall", "dist": 6, "height": 5.5, "width": 22, "aim": "car" },
       { "id": "merge", "anchor": "trackExit", "alongM": 40, "side": "outside", "dist": 45, "height": 20, "width": 55, "aim": "car" }
     ],
+    "lane": {
+      "note": "RF-3D-04, diseño propio, pending. Cámara de la calle de boxes: se coloca por delante del coche, a aheadSec segundos de su velocidad (minAheadM como mínimo), a dist metros del centro del carril y height sobre el suelo, a un lado o al otro. Gana la que ve el coche más tiempo seguido (hasta seeSec, comprobado en la malla cada stepM metros) menos penalty. Se cambia cuando el coche se aleja más de leaveM, lleva hiddenSec tapado o cumple maxSec; nunca antes de minSec salvo que esté tapado. maxPlinthM: no se sube a un tejado. width: encuadre vertical en metros. minSeeSec: si ningún sitio ve el coche al menos ese tiempo, entra la cámara de persecución, minSec como mínimo.",
+      "aheadSec": [2, 3, 4, 5.5],
+      "minAheadM": 25,
+      "dist": [5, 8, 13],
+      "height": [1.8, 4, 8],
+      "seeSec": 5,
+      "minSeeSec": 2,
+      "stepM": 8,
+      "width": 11,
+      "minSec": 2.5,
+      "maxSec": 9,
+      "leaveM": 45,
+      "hiddenSec": 0.4,
+      "maxPlinthM": 3,
+      "penalty": { "distPerM": 0.008, "heightPerM": 0.015, "garageSide": 0.05 }
+    },
+    "boxFit": {
+      "note": "Las cámaras del box suben (rise) o se acercan (distScale) lo justo para ver el coche entero, carHalfM a cada lado de su centro.",
+      "rise": [0, 0.8, 1.6, 2.6],
+      "distScale": [1, 0.8, 1.2],
+      "carHalfM": 2
+    },
     "fovDeg": { "min": 8, "max": 70 },
     "critDamp": 10
   },
@@ -243,15 +268,14 @@
   "sequences": {
     "pitStop": {
       "status": "pending",
-      "note": "CAM-3 (pit-sequence). Plano del coche enfocado en una parada, con prioridad sobre las zonas y sobre los eventos de otros coches (no la cortan; las repeticiones esperan a que acabe). trigger 'pitPhase:X' = la fase de boxes del motor (engine/sim/pitLane.js PHASE; TRACK = de vuelta en pista). La secuencia solo avanza: una fase que vuelve (LIMITER tras el box) no la hace retroceder. minSec: tiempo mínimo en el aire antes de cortar al siguiente; maxSec del último plano: cuando acaba, vuelve la TV por zonas. lead: el plano de los mecánicos se adelanta; crewLeadSec: segundos de reloj de carrera antes de que el coche pare (estimados con su velocidad y race-pit.json boxDecel) en que los mecánicos ya esperan en el box. Duraciones de diseño propio en tiempo de carrera (la referencia, ~40 s en 5-7 planos, cameras.md §8, solo para el orden). HUD-PIT HP-5: el plano de BOX_APPROACH (cámara garage, que encuadra el box) es el de los mecánicos de three/pitCrewRig.js: entra crewLeadSec antes de que el coche pare y sigue sin corte durante toda la parada (gatos, ruedas, piruleta o semáforo) hasta RELEASE. No se añade un plano STATIONARY aparte: cambiaría la secuencia fijada por los tests de CAM-3 (pitSequence.test.js).",
-      "crewLeadSec": 1.5,
+      "note": "31/12/2026 (HUD-PIT §12, medido en la app): la cámara «lane» acompaña al coche por la calle (pitRig.lane), entrada y salida. needSec: el plano no entra si los mecánicos lo cortarían antes. delaySec: segundos en la fase antes de cortar (se ve arrancar al coche). stopSec:N: parada que ya dura N s y a la que le queda al menos minSec. crewLeadSec 1,5 -> 2,5, contados con los metros que faltan al box (stopPlan.boxS). El corte a los mecánicos es puntual (zonesPolicy.pacing.events.punctualMinSec). CAM-3 (pit-sequence). Plano del coche enfocado en una parada, con prioridad sobre las zonas y sobre los eventos de otros coches (no la cortan; las repeticiones esperan a que acabe). trigger 'pitPhase:X' = la fase de boxes del motor (engine/sim/pitLane.js PHASE; TRACK = de vuelta en pista). La secuencia solo avanza: una fase que vuelve (LIMITER tras el box) no la hace retroceder. minSec: tiempo mínimo en el aire antes de cortar al siguiente; maxSec del último plano: cuando acaba, vuelve la TV por zonas. lead: el plano de los mecánicos se adelanta; crewLeadSec: segundos de reloj de carrera antes de que el coche pare (estimados con su velocidad y race-pit.json boxDecel) en que los mecánicos ya esperan en el box. Duraciones de diseño propio en tiempo de carrera (la referencia, ~40 s en 5-7 planos, cameras.md §8, solo para el orden). ",
+      "crewLeadSec": 2.5,
       "shots": [
-        { "trigger": "pitPhase:ENTRY_ROAD", "cam": "pitEntry", "minSec": 2, "maxSec": 6 },
-        { "trigger": "pitPhase:LIMITER", "cam": "pitLaneHigh", "minSec": 2, "maxSec": 8 },
-        { "trigger": "pitPhase:BOX_APPROACH", "cam": "garage", "minSec": 2, "lead": true },
-        { "trigger": "pitPhase:RELEASE", "cam": "boxExit", "minSec": 1.5, "maxSec": 8 },
-        { "trigger": "pitPhase:EXIT_ROAD", "cam": "pitExit", "minSec": 1.5, "maxSec": 7 },
-        { "trigger": "pitPhase:TRACK", "cam": "merge", "minSec": 1, "maxSec": 3 }
+        { "trigger": "pitPhase:ENTRY_ROAD|LIMITER|BOX_APPROACH", "cam": "lane", "minSec": 2, "needSec": 2 },
+        { "trigger": "pitPhase:QUEUE|STATIONARY", "cam": "garage", "minSec": 2, "lead": true },
+        { "trigger": "stopSec:4.5", "cam": "crewBack", "minSec": 2.5 },
+        { "trigger": "pitPhase:RELEASE|EXIT_ROAD", "cam": "lane", "minSec": 2, "delaySec": 1 },
+        { "trigger": "pitPhase:TRACK", "cam": "lane", "minSec": 3, "maxSec": 5 }
       ]
     },
     "garageExit": {
@@ -261,8 +285,8 @@
         { "trigger": "runPhase:GARAGE_EXIT", "cam": "garage", "minSec": 1.5, "maxSec": 3 },
         { "trigger": "next", "cam": "pitWall", "minSec": 1, "maxSec": 2.5 },
         { "trigger": "next", "cam": "chase", "minSec": 1.5, "maxSec": 3 },
-        { "trigger": "next", "cam": "pitExit", "minSec": 1, "maxSec": 2.5 },
-        { "trigger": "runPhase:OUT_LAP", "cam": "merge", "minSec": 1, "maxSec": 3 }
+        { "trigger": "next", "cam": "lane", "minSec": 1, "maxSec": 2.5 },
+        { "trigger": "runPhase:OUT_LAP", "cam": "lane", "minSec": 1, "maxSec": 3 }
       ]
     },
     "preRace": {
@@ -359,6 +383,15 @@
     "angles": { "min": 1, "max": 3, "minSec": 3 },
     "onboard": "tcam",
     "closeUp": "closeUp",
+    "pit": {
+      "note": "Parada de un rival (RF-3D-04, RF-SIM-12, pending): la repetición se centra en la parada grabada. Llegada con la cámara de la calle (hasta preSec antes), los mecánicos desde leadSec antes de parar hasta tailSec después de salir, y salida (postSec). Un tramo de menos de minSec no se muestra.",
+      "preSec": 6,
+      "postSec": 4,
+      "leadSec": 2.5,
+      "tailSec": 1,
+      "minSec": 2,
+      "waitSec": 40
+    },
     "cooldownSec": 40,
     "queueMax": 3,
     "pauseSim": true,

@@ -1,12 +1,12 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$comment": "Esquema de data/balance/pit-crew.json (HUD-PIT HP-5 §6.4; RF-SIM-12, RF-STF-07, RF-3D-02, RNF-07): plantilla de mecánicos por era, puestos en el marco del coche, keyframes por rol sobre las etapas de planStop, herramientas, LOD de la vista y la tabla de poses que genera tools/assets/blender/build_pit_crew.py (15 huesos, cuaterniones locales [x, y, z, w]). Lo comprueban three/pitCrew.test.js y engine/packs/dataSchemas.hudPit.test.js.",
+  "$comment": "Esquema de data/balance/pit-crew.json (HUD-PIT HP-5 §6.4; RF-SIM-12, RF-STF-07, RF-3D-02, RNF-07): plantilla de mecánicos por era, puestos en el marco del coche, keyframes por rol sobre las etapas de planStop, herramientas, LOD de la vista y la tabla de poses que genera tools/assets/pit_crew_poses.py (15 huesos, cuaterniones locales [x, y, z, w]). Lo comprueban three/pitCrew.test.js y engine/packs/dataSchemas.hudPit.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "version", "status", "frame", "defaultGeometry", "eras", "refuelRig", "release", "lift", "wheelSwap", "offsets", "transitionSec", "keyframes", "mistake", "tools", "tint", "lod", "retreat", "clearance", "capsule", "poses"],
+  "required": ["$comment", "version", "status", "frame", "defaultGeometry", "eras", "refuelRig", "wingRig", "refuelTools", "release", "lift", "wheelSwap", "wingSwap", "offsets", "transitionSec", "gait", "reach", "curl", "keyframes", "mistake", "tools", "toolPoints", "hands", "box", "crewLook", "tint", "lod", "retreat", "clearance", "capsule", "poses"],
   "definitions": {
     "status": {"enum": ["pending", "measured", "source"]},
-    "kind": {"enum": ["jackFront", "jackRear", "gunner", "wheelOff", "wheelOn", "wheelChanger", "stabiliser", "frontWing", "release", "refuelNozzle", "refuelHose", "extinguisher"]},
+    "kind": {"enum": ["jackFront", "jackRear", "gunner", "wheelOff", "wheelOn", "wheelChanger", "stabiliser", "frontWing", "release", "refuelNozzle", "refuelHose", "extinguisher", "rigMan", "noseOff", "noseOn", "jackSide"]},
     "bone": {"enum": ["root", "pelvis", "spine", "chest", "head", "upperArm.L", "upperArm.R", "foreArm.L", "foreArm.R", "hand.L", "hand.R", "thigh.L", "thigh.R", "shin.L", "shin.R"]},
     "name": {"type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$"},
     "hex": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
@@ -19,7 +19,7 @@
     "position": {
       "type": "object", "additionalProperties": false, "required": ["anchor", "dx", "dz", "yawDeg"],
       "properties": {
-        "anchor": {"enum": ["front", "rear", "mid", "wheel", "side"]},
+        "anchor": {"enum": ["front", "rear", "mid", "wheel", "side", "nose", "tail", "wing"]},
         "dx": {"type": "number", "minimum": -6, "maximum": 6},
         "dz": {"type": "number", "minimum": -4, "maximum": 4},
         "yawDeg": {"type": "number", "minimum": -180, "maximum": 180},
@@ -33,18 +33,51 @@
         "stage": {"enum": ["stop", "corner", "jackUp", "wheels", "wing", "refuel", "jackDown", "release"]},
         "at": {"type": "number", "minimum": 0, "maximum": 1},
         "pose": {"$ref": "#/definitions/name"},
-        "offset": {"$ref": "#/definitions/name"}
+        "offset": {"$ref": "#/definitions/name"},
+        "towards": {"const": "garage"},
+        "idle": {"type": "boolean"}
       }
+    },
+    "toolPose": {
+      "type": "object", "additionalProperties": false, "required": ["at"],
+      "properties": {
+        "at": {"enum": ["member", "nut", "nose", "tail", "sill", "filler"]},
+        "pos": {"$ref": "#/definitions/vec3"},
+        "rotDeg": {"$ref": "#/definitions/vec3"},
+        "leverDeg": {"type": "number", "minimum": 0, "maximum": 60},
+        "free": {"type": "array", "items": {"enum": ["L", "R"]}, "uniqueItems": true}
+      },
+      "if": {"properties": {"at": {"const": "member"}}},
+      "then": {"required": ["pos", "rotDeg"]}
     },
     "tool": {
-      "type": "object", "additionalProperties": false, "required": ["tool", "attach", "offset", "rotDeg"],
+      "type": "object", "additionalProperties": false, "required": ["tool", "poses"],
       "properties": {
-        "tool": {"$ref": "#/definitions/name"},
-        "attach": {"enum": ["member", "hand.L", "hand.R"]},
-        "offset": {"$ref": "#/definitions/vec3"},
-        "rotDeg": {"$ref": "#/definitions/vec3"}
+        "tool": {"type": "string", "pattern": "^([a-zA-Z][a-zA-Z0-9]*|look\\.(gun|jackFront|jackRear)|rig\\.(nozzle|rig))$"},
+        "poses": {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/definitions/name"}, "additionalProperties": {"$ref": "#/definitions/toolPose"}}
       }
     },
+    "grip": {
+      "type": "object", "additionalProperties": false, "required": ["at", "axis", "palm", "curl"],
+      "properties": {
+        "at": {"$ref": "#/definitions/vec3"},
+        "axis": {"$ref": "#/definitions/vec3"},
+        "palm": {"$ref": "#/definitions/vec3"},
+        "curl": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "phase": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+    "place": {"type": "array", "items": {"type": "number", "minimum": -4, "maximum": 4}, "minItems": 2, "maxItems": 2},
+    "stand": {
+      "type": "object", "additionalProperties": false, "required": ["x", "z", "turnDeg"],
+      "properties": {
+        "tool": {"$ref": "#/definitions/name"},
+        "x": {"type": "number", "minimum": -6, "maximum": 6},
+        "z": {"type": "number", "minimum": 2.5, "maximum": 6},
+        "turnDeg": {"type": "number", "minimum": -180, "maximum": 180}
+      }
+    },
+    "degrees3": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 110}, "minItems": 3, "maxItems": 3},
     "yearValue": {
       "type": "object", "additionalProperties": false, "required": ["from", "to", "value", "status"],
       "properties": {
@@ -71,10 +104,14 @@
     "status": {"$ref": "#/definitions/status"},
     "frame": {"type": "string"},
     "defaultGeometry": {
-      "type": "object", "additionalProperties": false, "required": ["frontX", "rearX", "trackHalf", "wheelRadius", "status"],
+      "type": "object", "additionalProperties": false, "required": ["frontX", "rearX", "noseX", "tailX", "wingHalf", "trackHalf", "tyreHalf", "wheelRadius", "status"],
       "properties": {
         "frontX": {"type": "number", "minimum": 0.5, "maximum": 3},
         "rearX": {"type": "number", "minimum": -3, "maximum": -0.5},
+        "noseX": {"type": "number", "minimum": 1, "maximum": 4.5},
+        "tailX": {"type": "number", "minimum": -4.5, "maximum": -1},
+        "wingHalf": {"type": "number", "minimum": 0.4, "maximum": 1.2},
+        "tyreHalf": {"type": "number", "minimum": 0.08, "maximum": 0.3},
         "trackHalf": {"type": "number", "minimum": 0.4, "maximum": 1.2},
         "wheelRadius": {"type": "number", "minimum": 0.2, "maximum": 0.5},
         "status": {"$ref": "#/definitions/status"},
@@ -84,7 +121,7 @@
     "eras": {
       "type": "array", "minItems": 1,
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["from", "to", "status", "source", "crewSize", "roles", "positions"],
+        "type": "object", "additionalProperties": false, "required": ["from", "to", "status", "source", "crewSize", "roles", "positions", "look"],
         "properties": {
           "from": {"type": "integer", "minimum": 1950, "maximum": 2100},
           "to": {"type": "integer", "minimum": 1950, "maximum": 2100},
@@ -92,7 +129,19 @@
           "source": {"type": "string"},
           "crewSize": {"type": "integer", "minimum": 1, "maximum": 40},
           "roles": {"type": "array", "items": {"$ref": "#/definitions/role"}, "minItems": 1},
-          "positions": {"$ref": "#/definitions/positions"}
+          "positions": {"$ref": "#/definitions/positions"},
+          "wingPositions": {"$ref": "#/definitions/positions"},
+          "look": {
+            "type": "object", "additionalProperties": false, "required": ["head", "ears", "gun", "jackFront", "jackRear", "box"],
+            "properties": {
+              "head": {"enum": ["cap", "helmet"]},
+              "ears": {"type": "boolean"},
+              "gun": {"enum": ["gun", "gunClassic"]},
+              "jackFront": {"enum": ["jackFront", "jackLever"]},
+              "jackRear": {"enum": ["jackLever"]},
+              "box": {"enum": ["bottles", "gantry"]}
+            }
+          }
         }
       }
     },
@@ -105,6 +154,32 @@
         "side": {"enum": ["l", "r", "garage"]},
         "roles": {"type": "array", "items": {"$ref": "#/definitions/role"}, "minItems": 1},
         "positions": {"$ref": "#/definitions/positions"}
+      }
+    },
+    "wingRig": {
+      "type": "object", "additionalProperties": false, "required": ["requires", "status", "roles", "positions", "replaces"],
+      "properties": {
+        "requires": {"const": "plan.wing"},
+        "status": {"$ref": "#/definitions/status"},
+        "note": {"type": "string"},
+        "roles": {"type": "array", "items": {"$ref": "#/definitions/role"}, "minItems": 1},
+        "positions": {"$ref": "#/definitions/positions"},
+        "replaces": {"type": "array", "items": {"$ref": "#/definitions/kind"}, "uniqueItems": true}
+      }
+    },
+    "refuelTools": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["from", "to", "nozzle", "rig", "hoseM"],
+        "properties": {
+          "from": {"type": "integer", "minimum": 1950, "maximum": 2100},
+          "to": {"type": "integer", "minimum": 1950, "maximum": 2100},
+          "nozzle": {"$ref": "#/definitions/name"},
+          "rig": {"$ref": "#/definitions/name"},
+          "hoseM": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.12},
+          "status": {"$ref": "#/definitions/status"},
+          "note": {"type": "string"}
+        }
       }
     },
     "release": {
@@ -128,15 +203,16 @@
       }
     },
     "wheelSwap": {
-      "type": "object", "additionalProperties": false, "required": ["status", "wheelPullM", "phases", "spareDx", "carry", "holdM", "carryLiftM", "useProxy"],
+      "type": "object", "additionalProperties": false, "required": ["status", "wheelPullM", "phases", "spareDx", "carry", "holdM", "carryLiftM", "single"],
       "properties": {
         "status": {"$ref": "#/definitions/status"},
         "wheelPullM": {"type": "number", "minimum": 0, "maximum": 2},
         "phases": {
-          "type": "object", "additionalProperties": false, "required": ["loosen", "pull", "fit"],
+          "type": "object", "additionalProperties": false, "required": ["loosen", "pull", "hand", "fit"],
           "properties": {
             "loosen": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
             "pull": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+            "hand": {"$ref": "#/definitions/phase"},
             "fit": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
           }
         },
@@ -150,7 +226,29 @@
         },
         "holdM": {"type": "number", "minimum": 0, "maximum": 1},
         "carryLiftM": {"type": "number", "minimum": 0, "maximum": 1},
-        "useProxy": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "single": {
+          "type": "object", "additionalProperties": false, "required": ["pull", "drop", "pick", "fit", "old", "spare"],
+          "properties": {
+            "pull": {"$ref": "#/definitions/phase"},
+            "drop": {"$ref": "#/definitions/phase"},
+            "pick": {"$ref": "#/definitions/phase"},
+            "fit": {"$ref": "#/definitions/phase"},
+            "old": {"$ref": "#/definitions/place"},
+            "spare": {"$ref": "#/definitions/place"}
+          }
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "wingSwap": {
+      "type": "object", "additionalProperties": false, "required": ["status", "offAt", "onAt", "carryM", "halfM", "gripM"],
+      "properties": {
+        "status": {"$ref": "#/definitions/status"},
+        "offAt": {"$ref": "#/definitions/phase"},
+        "onAt": {"$ref": "#/definitions/phase"},
+        "carryM": {"type": "number", "minimum": 0.1, "maximum": 1.2},
+        "halfM": {"type": "number", "minimum": 0.4, "maximum": 1.2},
+        "gripM": {"type": "number", "minimum": 0, "maximum": 0.6},
         "note": {"type": "string"}
       }
     },
@@ -160,6 +258,32 @@
       "additionalProperties": {"type": "array", "items": {"type": "number", "minimum": -4, "maximum": 4}, "minItems": 2, "maxItems": 2}
     },
     "transitionSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 2},
+    "gait": {
+      "type": "object", "additionalProperties": false, "required": ["status", "speedMps", "strideM", "liftM", "toesOutDeg"],
+      "properties": {
+        "status": {"$ref": "#/definitions/status"},
+        "speedMps": {"type": "number", "exclusiveMinimum": 0, "maximum": 8},
+        "strideM": {"type": "number", "exclusiveMinimum": 0, "maximum": 1.5},
+        "liftM": {"type": "number", "minimum": 0, "maximum": 0.4},
+        "toesOutDeg": {"type": "number", "minimum": 0, "maximum": 45},
+        "note": {"type": "string"}
+      }
+    },
+    "reach": {
+      "type": "object", "additionalProperties": false, "required": ["status", "maxLeanDeg", "shareOfArm", "forearmTwist", "elbowOut"],
+      "properties": {
+        "status": {"$ref": "#/definitions/status"},
+        "maxLeanDeg": {"type": "number", "minimum": 0, "maximum": 90},
+        "shareOfArm": {"type": "number", "minimum": 0.5, "maximum": 1},
+        "forearmTwist": {"type": "number", "minimum": 0, "maximum": 1},
+        "elbowOut": {"type": "number", "minimum": 0, "maximum": 2},
+        "note": {"type": "string"}
+      }
+    },
+    "curl": {
+      "type": "object", "additionalProperties": false, "required": ["relaxedDeg", "fullDeg", "status"],
+      "properties": {"relaxedDeg": {"$ref": "#/definitions/degrees3"}, "fullDeg": {"$ref": "#/definitions/degrees3"}, "status": {"$ref": "#/definitions/status"}}
+    },
     "keyframes": {
       "type": "object",
       "properties": {"$comment": {"type": "string"}},
@@ -178,25 +302,131 @@
       }
     },
     "tools": {
-      "type": "object", "required": ["handFallback"],
-      "properties": {"$comment": {"type": "string"}, "handFallback": {"$ref": "#/definitions/vec3"}},
-      "propertyNames": {"anyOf": [{"$ref": "#/definitions/kind"}, {"enum": ["$comment", "handFallback"]}]},
-      "additionalProperties": {"$ref": "#/definitions/tool"}
+      "type": "object",
+      "properties": {"$comment": {"type": "string"}},
+      "propertyNames": {"anyOf": [{"$ref": "#/definitions/kind"}, {"const": "$comment"}]},
+      "additionalProperties": {"type": "array", "items": {"$ref": "#/definitions/tool"}, "minItems": 1}
+    },
+    "toolPoints": {
+      "type": "object",
+      "properties": {"$comment": {"type": "string"}},
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["tip"],
+        "properties": {
+          "tip": {"$ref": "#/definitions/vec3"},
+          "tail": {"$ref": "#/definitions/vec3"},
+          "pivot": {"$ref": "#/definitions/vec3"},
+          "grips": {"type": "object", "additionalProperties": false, "properties": {"L": {"$ref": "#/definitions/grip"}, "R": {"$ref": "#/definitions/grip"}}}
+        }
+      }
+    },
+    "hands": {
+      "type": "object",
+      "properties": {"$comment": {"type": "string"}},
+      "propertyNames": {"anyOf": [{"$ref": "#/definitions/kind"}, {"const": "$comment"}]},
+      "additionalProperties": {"type": "object", "propertyNames": {"$ref": "#/definitions/name"}, "additionalProperties": {"enum": ["wheel", "wing", "flap", "flank", "hose", "rig"]}}
+    },
+    "box": {
+      "type": "object", "additionalProperties": false, "required": ["status", "marks", "markM", "gantry", "hose", "fuelHose", "equipment", "rig", "noseStand"],
+      "properties": {
+        "status": {"$ref": "#/definitions/status"},
+        "note": {"type": "string"},
+        "marks": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["from", "to", "style", "color"],
+            "properties": {
+              "from": {"type": "integer", "minimum": 1950, "maximum": 2100},
+              "to": {"type": "integer", "minimum": 1950, "maximum": 2100},
+              "style": {"enum": ["none", "tape", "painted"]},
+              "color": {"$ref": "#/definitions/hex"},
+              "status": {"$ref": "#/definitions/status"},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "markM": {
+          "type": "object", "additionalProperties": false, "required": ["line", "sideGap", "wheelTee", "ahead", "behind", "chevrons", "name"],
+          "properties": {
+            "line": {"type": "number", "minimum": 0.02, "maximum": 0.3},
+            "sideGap": {"type": "number", "minimum": 0, "maximum": 1},
+            "wheelTee": {"type": "number", "minimum": 0, "maximum": 2},
+            "ahead": {"type": "number", "minimum": 0, "maximum": 4},
+            "behind": {"type": "number", "minimum": 0, "maximum": 4},
+            "chevrons": {"type": "integer", "minimum": 0, "maximum": 10},
+            "name": {"$ref": "#/definitions/place"}
+          }
+        },
+        "gantry": {
+          "type": "object", "additionalProperties": false, "required": ["postM", "heightM", "overM", "armM", "hookM", "dx"],
+          "properties": {
+            "postM": {"type": "number", "minimum": 2.5, "maximum": 6},
+            "heightM": {"type": "number", "minimum": 2, "maximum": 4},
+            "overM": {"type": "number", "minimum": 0, "maximum": 2},
+            "armM": {"type": "number", "minimum": 0.03, "maximum": 0.3},
+            "hookM": {"type": "number", "minimum": 0, "maximum": 1},
+            "dx": {"$ref": "#/definitions/place"}
+          }
+        },
+        "hose": {
+          "type": "object", "additionalProperties": false, "required": ["radiusM", "segments", "sides", "colors"],
+          "properties": {
+            "radiusM": {"type": "number", "minimum": 0.004, "maximum": 0.05},
+            "segments": {"type": "integer", "minimum": 6, "maximum": 80},
+            "sides": {"type": "integer", "minimum": 3, "maximum": 16},
+            "colors": {"type": "array", "items": {"$ref": "#/definitions/hex"}, "minItems": 2, "maxItems": 2}
+          }
+        },
+        "fuelHose": {
+          "type": "object", "additionalProperties": false, "required": ["segments", "sides", "color", "hands"],
+          "properties": {
+            "segments": {"type": "integer", "minimum": 6, "maximum": 80},
+            "sides": {"type": "integer", "minimum": 3, "maximum": 20},
+            "color": {"$ref": "#/definitions/hex"},
+            "hands": {"type": "array", "items": {"$ref": "#/definitions/vec3"}, "minItems": 2, "maxItems": 2}
+          }
+        },
+        "equipment": {
+          "type": "object", "additionalProperties": false, "required": ["gantry", "bottles"],
+          "properties": {
+            "gantry": {"type": "array", "items": {"allOf": [{"$ref": "#/definitions/stand"}, {"required": ["tool"]}]}},
+            "bottles": {"type": "array", "items": {"allOf": [{"$ref": "#/definitions/stand"}, {"required": ["tool"]}]}}
+          }
+        },
+        "rig": {"$ref": "#/definitions/stand"},
+        "noseStand": {"$ref": "#/definitions/stand"}
+      }
+    },
+    "crewLook": {
+      "type": "object", "additionalProperties": false, "required": ["status", "styles", "helmetStyles", "scale"],
+      "properties": {
+        "status": {"$ref": "#/definitions/status"},
+        "note": {"type": "string"},
+        "styles": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "helmetStyles": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "scale": {"type": "number", "minimum": 0, "maximum": 0.1}
+      }
     },
     "tint": {
-      "type": "object", "additionalProperties": false, "required": ["gloves", "boots", "visor", "secondaryFromColor2", "status"],
+      "type": "object", "additionalProperties": false, "required": ["gloves", "boots", "visor", "secondaryFromColor2", "skin", "hair", "balaclava", "ears", "status"],
       "properties": {
         "gloves": {"$ref": "#/definitions/hex"},
         "boots": {"$ref": "#/definitions/hex"},
         "visor": {"$ref": "#/definitions/hex"},
         "secondaryFromColor2": {"type": "boolean"},
+        "skin": {"type": "array", "items": {"$ref": "#/definitions/hex"}, "minItems": 1},
+        "hair": {"type": "array", "items": {"$ref": "#/definitions/hex"}, "minItems": 1},
+        "balaclava": {"$ref": "#/definitions/hex"},
+        "ears": {"$ref": "#/definitions/hex"},
         "status": {"$ref": "#/definitions/status"}
       }
     },
     "lod": {
-      "type": "object", "additionalProperties": false, "required": ["fullCrewM", "silhouetteM", "lingerM", "status"],
+      "type": "object", "additionalProperties": false, "required": ["fullCrewM", "midM", "farM", "silhouetteM", "lingerM", "status"],
       "properties": {
         "fullCrewM": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
+        "midM": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
+        "farM": {"type": "number", "exclusiveMinimum": 0, "maximum": 300},
         "silhouetteM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
         "lingerM": {"type": "number", "minimum": 0, "maximum": 100},
         "status": {"$ref": "#/definitions/status"},

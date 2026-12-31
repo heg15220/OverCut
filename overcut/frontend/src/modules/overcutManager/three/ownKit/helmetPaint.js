@@ -182,6 +182,13 @@ export const ownHelmetSlot = (design, slot, material, closeUp = false) => {
       copy.map = map;
       copy.color.set(map ? "#ffffff" : design.base);
     }
+    if (slot === "crew") {
+      // The crew's shell is one skin: its lining is dark, seen from behind under the chin.
+      copy.onBeforeCompile = (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\nif (!gl_FrontFacing) diffuseColor.rgb *= 0.05;");
+      };
+      copy.customProgramCacheKey = () => "crew-helmet";
+    }
     return copy;
   });
 };

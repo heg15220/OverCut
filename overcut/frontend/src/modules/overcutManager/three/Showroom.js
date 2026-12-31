@@ -20,7 +20,7 @@ import { createOwnCar } from "./ownCar/ownCar";
 import { ownCarAssetFor } from "./ownCar/ownCarAsset";
 import { frameTurntable } from "./showroomFraming";
 import { dressDriver } from "./assets/helmets";
-import { HelmetCredits } from "./HelmetCredits";
+import { CrewCredit, HelmetCredits } from "./HelmetCredits";
 import { modifiedOf } from "./assets/carFlaps";
 import { t } from "../components/texts";
 import { safetyCarAsset } from "./assets/safetyCarAsset";
@@ -291,6 +291,7 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
         </p>
       )}
       {Array.isArray(drivers) && drivers.length > 0 && <HelmetCredits year={year} drivers={drivers.map((driver) => ({ ...driver, team: { id: teamRef, color, color2, ...(own ? { brand, short, name } : {}) } }))} />}
+      <CrewCredit />
       <SafetyCarCredit year={year} />
       </details>
     </figure>

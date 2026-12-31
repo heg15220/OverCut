@@ -3,7 +3,7 @@
  "version": 1,
  "generatedBy": "tools/assets/build_assets.py crew",
  "status": "pending",
- "hash": "dc7bf1905961792e",
+ "hash": "9d4db57bd40aa074",
  "baseUrl": "/manager-assets/crew/",
  "figure": {
   "id": "figure",
@@ -12,22 +12,29 @@
    {
     "name": "lod0",
     "file": "crew-figure.lod0.glb",
-    "bytes": 71812,
-    "sha256": "0edcc39767cf734a3352aaf3ac376a9a9f87de7f4f90c79eae96611d8196e9e4",
-    "triangles": 6597
+    "bytes": 1303408,
+    "sha256": "7b7de1e168eea2d64c5f010ce84e6473c673a55a963562a79d9397e6dd9f8db4",
+    "triangles": 25051
    },
    {
     "name": "lod1",
     "file": "crew-figure.lod1.glb",
-    "bytes": 39244,
-    "sha256": "9d74809a7e3a52340087d819e5239c85f9c21650ea109bdf776276b15b76c331",
-    "triangles": 2200
+    "bytes": 438576,
+    "sha256": "f2127270b12ff4d32d47e55edc4c761bdca7e9e32936706aa5ca2e2b380761b9",
+    "triangles": 9058
+   },
+   {
+    "name": "lod2",
+    "file": "crew-figure.lod2.glb",
+    "bytes": 162688,
+    "sha256": "fd4e06b12c0467aad18581355b54b1377dd827a5b19b08ff0d1ec17719414223",
+    "triangles": 3045
    }
   ],
-  "sha256": "0edcc39767cf734a3352aaf3ac376a9a9f87de7f4f90c79eae96611d8196e9e4",
+  "sha256": "7b7de1e168eea2d64c5f010ce84e6473c673a55a963562a79d9397e6dd9f8db4",
   "license": "CC-BY-4.0",
   "author": "OverCut; Miopass (casco); MakeHuman Community (cuerpo)",
-  "source": "tools/assets/blender/build_pit_crew.py",
+  "source": "tools/assets/blender/build_crew_figure.py",
   "modified": true,
   "attribution": "Mecánico de OverCut: cuerpo basado en MakeHuman (malla base hm08, CC0, MakeHuman Community; generado con MPFB 2.0.18, GPL-3.0-or-later, solo en el pipeline); casco basado en \"F1 Helmet ZhouGuanyu 24\" de Miopass (https://sketchfab.com/3d-models/f1-helmet-zhouguanyu-24-1124fa1f754645d7b9d54de84009d463), CC-BY 4.0, modificado; mono, guantes y herramientas propios.",
   "riskRipped": false,
@@ -46,7 +53,266 @@
    "thigh.L",
    "thigh.R",
    "shin.L",
-   "shin.R"
+   "shin.R",
+   "foot.L",
+   "fingersA.L",
+   "fingersB.L",
+   "thumb.L",
+   "foot.R",
+   "fingersA.R",
+   "fingersB.R",
+   "thumb.R"
+  ],
+  "joints": {
+   "root": {
+    "head": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "pelvis": {
+    "head": [
+     0.0,
+     0.9423,
+     -0.0105
+    ]
+   },
+   "spine": {
+    "head": [
+     -0.0,
+     1.0285,
+     0.0214
+    ]
+   },
+   "chest": {
+    "head": [
+     -0.0,
+     1.1526,
+     0.0202
+    ]
+   },
+   "head": {
+    "head": [
+     0.0,
+     1.4972,
+     -0.0187
+    ],
+    "tail": [
+     0.0,
+     1.7482,
+     -0.0493
+    ]
+   },
+   "upperArm.L": {
+    "head": [
+     -0.2036,
+     1.3935,
+     -0.0254
+    ]
+   },
+   "upperArm.R": {
+    "head": [
+     0.2036,
+     1.3935,
+     -0.0254
+    ]
+   },
+   "foreArm.L": {
+    "head": [
+     -0.2435,
+     1.1442,
+     -0.0254
+    ]
+   },
+   "foreArm.R": {
+    "head": [
+     0.2435,
+     1.1442,
+     -0.0254
+    ]
+   },
+   "hand.L": {
+    "head": [
+     -0.2851,
+     0.8839,
+     -0.0254
+    ],
+    "tail": [
+     -0.2795,
+     0.69,
+     -0.0352
+    ]
+   },
+   "hand.R": {
+    "head": [
+     0.2851,
+     0.8839,
+     -0.0254
+    ],
+    "tail": [
+     0.2795,
+     0.69,
+     -0.0352
+    ]
+   },
+   "thigh.L": {
+    "head": [
+     -0.1094,
+     0.9365,
+     0.0
+    ]
+   },
+   "thigh.R": {
+    "head": [
+     0.1094,
+     0.9365,
+     0.0
+    ]
+   },
+   "shin.L": {
+    "head": [
+     -0.1484,
+     0.5115,
+     -0.0344
+    ],
+    "tail": [
+     -0.197,
+     0.0719,
+     -0.0224
+    ]
+   },
+   "shin.R": {
+    "head": [
+     0.1484,
+     0.5115,
+     -0.0344
+    ],
+    "tail": [
+     0.197,
+     0.0719,
+     -0.0224
+    ]
+   },
+   "foot.L": {
+    "head": [
+     -0.197,
+     0.0719,
+     -0.0224
+    ],
+    "tail": [
+     -0.1959,
+     0.014,
+     -0.2213
+    ]
+   },
+   "fingersA.L": {
+    "head": [
+     -0.3021,
+     0.7778,
+     -0.0254
+    ]
+   },
+   "fingersB.L": {
+    "head": [
+     -0.297,
+     0.7483,
+     -0.0226
+    ]
+   },
+   "thumb.L": {
+    "head": [
+     -0.2684,
+     0.8306,
+     -0.0783
+    ]
+   },
+   "foot.R": {
+    "head": [
+     0.197,
+     0.0719,
+     -0.0224
+    ],
+    "tail": [
+     0.1959,
+     0.014,
+     -0.2213
+    ]
+   },
+   "fingersA.R": {
+    "head": [
+     0.3021,
+     0.7778,
+     -0.0254
+    ]
+   },
+   "fingersB.R": {
+    "head": [
+     0.297,
+     0.7483,
+     -0.0226
+    ]
+   },
+   "thumb.R": {
+    "head": [
+     0.2684,
+     0.8306,
+     -0.0783
+    ]
+   }
+  },
+  "hands": {
+   "L": {
+    "along": [
+     -0.158,
+     -0.9874,
+     0.0
+    ],
+    "across": [
+     0.0239,
+     -0.0038,
+     0.9997
+    ],
+    "palm": [
+     0.9872,
+     -0.1579,
+     -0.0242
+    ],
+    "grip": [
+     0.019,
+     -0.0967,
+     -0.0008
+    ]
+   },
+   "R": {
+    "along": [
+     0.158,
+     -0.9874,
+     0.0
+    ],
+    "across": [
+     -0.0239,
+     -0.0038,
+     0.9997
+    ],
+    "palm": [
+     -0.9872,
+     -0.1579,
+     -0.0242
+    ],
+    "grip": [
+     -0.019,
+     -0.0967,
+     -0.0008
+    ]
+   }
+  },
+  "parts": [
+   "body",
+   "cap",
+   "ears",
+   "head_bare",
+   "head_helmet"
   ],
   "components": [
    {
@@ -58,7 +324,7 @@
     "authorUrl": "https://www.makehumancommunity.org",
     "source": "https://github.com/makehumancommunity/mpfb2",
     "modified": true,
-    "modifications": "De pie con los brazos caídos, sin cráneo bajo el casco ni ojos, mono inflado por material y esqueleto reducido a 15 huesos."
+    "modifications": "Ropa propia encima, mallas de guantes y botas a partir de manos y pies, cabeza en nodo aparte y esqueleto reducido a 23 huesos."
    },
    {
     "part": "helmet",
@@ -74,10 +340,10 @@
    },
    {
     "part": "suit",
-    "title": "Mono, guantes y botas de OverCut",
+    "title": "Mono con tela simulada, guantes, botas, gorra y orejeras de OverCut",
     "license": "LicenseRef-OverCut",
     "author": "OverCut",
-    "source": "tools/assets/blender/build_pit_crew.py",
+    "source": "tools/assets/blender/build_crew_figure.py",
     "modified": false
    }
   ]
@@ -90,15 +356,34 @@
     {
      "name": "lod0",
      "file": "crew-tool-gun.glb",
-     "bytes": 5740,
-     "sha256": "27e2c8aa2b96037df4ff9abf6037a8d4b6ae1353ced0d8f7dd206a7e6a9193f8",
-     "triangles": 136
+     "bytes": 28892,
+     "sha256": "1d482566bc200b1410974d9681ac729a147b24d89b91bc0460c6e0881d9e7b52",
+     "triangles": 3364
     }
    ],
-   "sha256": "27e2c8aa2b96037df4ff9abf6037a8d4b6ae1353ced0d8f7dd206a7e6a9193f8",
+   "sha256": "1d482566bc200b1410974d9681ac729a147b24d89b91bc0460c6e0881d9e7b52",
    "license": "LicenseRef-OverCut",
    "author": "OverCut",
-   "source": "tools/assets/blender/build_pit_crew.py",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "gunClassic",
+   "file": "crew-tool-gunClassic.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-gunClassic.glb",
+     "bytes": 15216,
+     "sha256": "b7a23a66cb7da7dbd44d3fed4f91474dbfd15265c1557120663f1a7973e93aed",
+     "triangles": 1232
+    }
+   ],
+   "sha256": "b7a23a66cb7da7dbd44d3fed4f91474dbfd15265c1557120663f1a7973e93aed",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
    "modified": false,
    "riskRipped": false
   },
@@ -109,56 +394,55 @@
     {
      "name": "lod0",
      "file": "crew-tool-jackFront.glb",
-     "bytes": 6060,
-     "sha256": "158c4ae7d53cad10e3af78c7bdab01566b23bc896f8c6134bce77c7c01e46f6e",
-     "triangles": 160
+     "bytes": 34640,
+     "sha256": "fc9a31db53be351be6774f4658b8b9d50a93dd5d09fc45568d05c07cdf8d73af",
+     "triangles": 3732
     }
    ],
-   "sha256": "158c4ae7d53cad10e3af78c7bdab01566b23bc896f8c6134bce77c7c01e46f6e",
+   "sha256": "fc9a31db53be351be6774f4658b8b9d50a93dd5d09fc45568d05c07cdf8d73af",
    "license": "LicenseRef-OverCut",
    "author": "OverCut",
-   "source": "tools/assets/blender/build_pit_crew.py",
+   "source": "tools/assets/blender/build_crew_tools.py",
    "modified": false,
    "riskRipped": false
   },
   {
-   "id": "jackRear",
-   "file": "crew-tool-jackRear.glb",
+   "id": "jackLever",
+   "file": "crew-tool-jackLever.glb",
    "lod": [
     {
      "name": "lod0",
-     "file": "crew-tool-jackRear.glb",
-     "bytes": 6080,
-     "sha256": "963d9613177f6b8d9c790fd9ec07a9dab85a212993c8b76af823fc3996056b7b",
-     "triangles": 160
+     "file": "crew-tool-jackLever.glb",
+     "bytes": 22828,
+     "sha256": "5e682d8c8f75b4243038f46ff95bf37057c5a4e201c65e7d2bde02cf58909a02",
+     "triangles": 2792
     }
    ],
-   "sha256": "963d9613177f6b8d9c790fd9ec07a9dab85a212993c8b76af823fc3996056b7b",
+   "sha256": "5e682d8c8f75b4243038f46ff95bf37057c5a4e201c65e7d2bde02cf58909a02",
    "license": "LicenseRef-OverCut",
    "author": "OverCut",
-   "source": "tools/assets/blender/build_pit_crew.py",
+   "source": "tools/assets/blender/build_crew_tools.py",
    "modified": false,
    "riskRipped": false
   },
   {
-   "id": "wheel",
-   "file": "crew-tool-wheel.glb",
+   "id": "jackSide",
+   "file": "crew-tool-jackSide.glb",
    "lod": [
     {
      "name": "lod0",
-     "file": "crew-tool-wheel.glb",
-     "bytes": 11248,
-     "sha256": "f0bb89a54ccf8dfaa80f501b30357ec25005cdcca14132d94468e202b8e3636c",
-     "triangles": 676
+     "file": "crew-tool-jackSide.glb",
+     "bytes": 15864,
+     "sha256": "11a9f5a73c507b844dbdab6ac447d41a5ab287ece0b157155cd53bcc4000753b",
+     "triangles": 1232
     }
    ],
-   "sha256": "f0bb89a54ccf8dfaa80f501b30357ec25005cdcca14132d94468e202b8e3636c",
+   "sha256": "11a9f5a73c507b844dbdab6ac447d41a5ab287ece0b157155cd53bcc4000753b",
    "license": "LicenseRef-OverCut",
    "author": "OverCut",
-   "source": "tools/assets/blender/build_pit_crew.py",
+   "source": "tools/assets/blender/build_crew_tools.py",
    "modified": false,
-   "riskRipped": false,
-   "nominalRadiusM": 0.33
+   "riskRipped": false
   },
   {
    "id": "lollipop",
@@ -167,34 +451,34 @@
     {
      "name": "lod0",
      "file": "crew-tool-lollipop.glb",
-     "bytes": 7096,
-     "sha256": "59e40640d6a93b3fdb528be969a019c7a63181aa0cf0cc20cabd6e5c0ea6341e",
-     "triangles": 312
+     "bytes": 12960,
+     "sha256": "a1ce4004197507f93f178c66a3e78752a7a6ebda22c27c251f3320a9e5c0cc59",
+     "triangles": 1080
     }
    ],
-   "sha256": "59e40640d6a93b3fdb528be969a019c7a63181aa0cf0cc20cabd6e5c0ea6341e",
+   "sha256": "a1ce4004197507f93f178c66a3e78752a7a6ebda22c27c251f3320a9e5c0cc59",
    "license": "LicenseRef-OverCut",
    "author": "OverCut",
-   "source": "tools/assets/blender/build_pit_crew.py",
+   "source": "tools/assets/blender/build_crew_tools.py",
    "modified": false,
    "riskRipped": false
   },
   {
-   "id": "lightsGantry",
-   "file": "crew-tool-lightsGantry.glb",
+   "id": "lightsPod",
+   "file": "crew-tool-lightsPod.glb",
    "lod": [
     {
      "name": "lod0",
-     "file": "crew-tool-lightsGantry.glb",
-     "bytes": 5308,
-     "sha256": "0194befe0b8e155cfcf61db76c99263f7cf9be50539bb6a210d4f03e3165e09d",
-     "triangles": 172
+     "file": "crew-tool-lightsPod.glb",
+     "bytes": 18744,
+     "sha256": "f9d5d5f76e6bd65263e1a1ea35f1e824623494a58a2a5000243f41abaa0ea0a7",
+     "triangles": 2108
     }
    ],
-   "sha256": "0194befe0b8e155cfcf61db76c99263f7cf9be50539bb6a210d4f03e3165e09d",
+   "sha256": "f9d5d5f76e6bd65263e1a1ea35f1e824623494a58a2a5000243f41abaa0ea0a7",
    "license": "LicenseRef-OverCut",
    "author": "OverCut",
-   "source": "tools/assets/blender/build_pit_crew.py",
+   "source": "tools/assets/blender/build_crew_tools.py",
    "modified": false,
    "riskRipped": false
   },
@@ -205,34 +489,72 @@
     {
      "name": "lod0",
      "file": "crew-tool-refuelNozzle.glb",
-     "bytes": 7120,
-     "sha256": "c73b2c86c06dce9805bd5aa2a7df0adf3d292d7a0f36b40d950878e03f7d2739",
-     "triangles": 152
+     "bytes": 34460,
+     "sha256": "04f12330feb805e5b0f22c7c719b8e5fbfca71b873dd9165c75c037c0c56e27b",
+     "triangles": 4972
     }
    ],
-   "sha256": "c73b2c86c06dce9805bd5aa2a7df0adf3d292d7a0f36b40d950878e03f7d2739",
+   "sha256": "04f12330feb805e5b0f22c7c719b8e5fbfca71b873dd9165c75c037c0c56e27b",
    "license": "LicenseRef-OverCut",
    "author": "OverCut",
-   "source": "tools/assets/blender/build_pit_crew.py",
+   "source": "tools/assets/blender/build_crew_tools.py",
    "modified": false,
    "riskRipped": false
   },
   {
-   "id": "refuelHose",
-   "file": "crew-tool-refuelHose.glb",
+   "id": "refuelNozzleEarly",
+   "file": "crew-tool-refuelNozzleEarly.glb",
    "lod": [
     {
      "name": "lod0",
-     "file": "crew-tool-refuelHose.glb",
-     "bytes": 3564,
-     "sha256": "ce1d8f4a0885750e1c93e8258f5be721ea0c05bbc3f42541ddeb59fe0f3029f4",
-     "triangles": 144
+     "file": "crew-tool-refuelNozzleEarly.glb",
+     "bytes": 19744,
+     "sha256": "19365e0a30d4158747a783b0f9fcaa69e9bff8d4eb6305fdadd792796343a271",
+     "triangles": 2400
     }
    ],
-   "sha256": "ce1d8f4a0885750e1c93e8258f5be721ea0c05bbc3f42541ddeb59fe0f3029f4",
+   "sha256": "19365e0a30d4158747a783b0f9fcaa69e9bff8d4eb6305fdadd792796343a271",
    "license": "LicenseRef-OverCut",
    "author": "OverCut",
-   "source": "tools/assets/blender/build_pit_crew.py",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "fuelRig",
+   "file": "crew-tool-fuelRig.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-fuelRig.glb",
+     "bytes": 31272,
+     "sha256": "e70ce711147f36b7d960ec1f02a75c45e54815456a099ec68f0fa22a3da4ccf6",
+     "triangles": 3698
+    }
+   ],
+   "sha256": "e70ce711147f36b7d960ec1f02a75c45e54815456a099ec68f0fa22a3da4ccf6",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "fuelKeg",
+   "file": "crew-tool-fuelKeg.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-fuelKeg.glb",
+     "bytes": 23808,
+     "sha256": "a91895c98b244b8012d01f99e86d305897143bc3422083eb2eac3993523b9222",
+     "triangles": 2680
+    }
+   ],
+   "sha256": "a91895c98b244b8012d01f99e86d305897143bc3422083eb2eac3993523b9222",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
    "modified": false,
    "riskRipped": false
   },
@@ -243,17 +565,170 @@
     {
      "name": "lod0",
      "file": "crew-tool-extinguisher.glb",
-     "bytes": 5612,
-     "sha256": "f132920223e881048e81be007794f6d487b686a15a63d5a1f72d42f06ae16978",
-     "triangles": 124
+     "bytes": 14588,
+     "sha256": "93873553096d63051a6b1be09af1a4064cee5e122cd96ada524825d88321817a",
+     "triangles": 1088
     }
    ],
-   "sha256": "f132920223e881048e81be007794f6d487b686a15a63d5a1f72d42f06ae16978",
+   "sha256": "93873553096d63051a6b1be09af1a4064cee5e122cd96ada524825d88321817a",
    "license": "LicenseRef-OverCut",
    "author": "OverCut",
-   "source": "tools/assets/blender/build_pit_crew.py",
+   "source": "tools/assets/blender/build_crew_tools.py",
    "modified": false,
    "riskRipped": false
+  },
+  {
+   "id": "extinguisherLance",
+   "file": "crew-tool-extinguisherLance.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-extinguisherLance.glb",
+     "bytes": 5780,
+     "sha256": "b7c442371af6a2dd45c9a2d078a03349d6ea300755519c0a731d6923c8585472",
+     "triangles": 360
+    }
+   ],
+   "sha256": "b7c442371af6a2dd45c9a2d078a03349d6ea300755519c0a731d6923c8585472",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "fireBoard",
+   "file": "crew-tool-fireBoard.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-fireBoard.glb",
+     "bytes": 6520,
+     "sha256": "4897312fc9ee555baca6f9dcad9b6cd8bfde8ac4db84fc23eb567ccb00205150",
+     "triangles": 620
+    }
+   ],
+   "sha256": "4897312fc9ee555baca6f9dcad9b6cd8bfde8ac4db84fc23eb567ccb00205150",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "airBottles",
+   "file": "crew-tool-airBottles.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-airBottles.glb",
+     "bytes": 33444,
+     "sha256": "b0f5cd18a566b1529e727fa5b603f378cbfbb2016dc7b0cf80edbb523fd8f3a3",
+     "triangles": 3800
+    }
+   ],
+   "sha256": "b0f5cd18a566b1529e727fa5b603f378cbfbb2016dc7b0cf80edbb523fd8f3a3",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "noseStand",
+   "file": "crew-tool-noseStand.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-noseStand.glb",
+     "bytes": 10864,
+     "sha256": "6381e0daeb0c3b2415696cb4fa6fd4295456b593a65c945432ce574f96cf55e0",
+     "triangles": 1224
+    }
+   ],
+   "sha256": "6381e0daeb0c3b2415696cb4fa6fd4295456b593a65c945432ce574f96cf55e0",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "wheelRack",
+   "file": "crew-tool-wheelRack.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-wheelRack.glb",
+     "bytes": 50588,
+     "sha256": "048c8b1ecb6a7dff401bb11ee8b674001dfca4b8c1fb3cf38a3e49fa7708dab2",
+     "triangles": 6584
+    }
+   ],
+   "sha256": "048c8b1ecb6a7dff401bb11ee8b674001dfca4b8c1fb3cf38a3e49fa7708dab2",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "coolingFan",
+   "file": "crew-tool-coolingFan.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-coolingFan.glb",
+     "bytes": 23584,
+     "sha256": "830c4e06272c96bc2062308511ee3c7d84dab5d7877494aaaa2abbed19834bf3",
+     "triangles": 2530
+    }
+   ],
+   "sha256": "830c4e06272c96bc2062308511ee3c7d84dab5d7877494aaaa2abbed19834bf3",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "toolCabinet",
+   "file": "crew-tool-toolCabinet.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-toolCabinet.glb",
+     "bytes": 22440,
+     "sha256": "05ebc35b9402275d31a3fea9f7269e3229962fe4abce0b94cdb966ccb042693a",
+     "triangles": 2588
+    }
+   ],
+   "sha256": "05ebc35b9402275d31a3fea9f7269e3229962fe4abce0b94cdb966ccb042693a",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "wheel",
+   "file": "crew-tool-wheel.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-wheel.glb",
+     "bytes": 33260,
+     "sha256": "6e26c2e1c4192354ce4b51f386600ad6c6103529eb090e5f0815b9bb75576d15",
+     "triangles": 4424
+    }
+   ],
+   "sha256": "6e26c2e1c4192354ce4b51f386600ad6c6103529eb090e5f0815b9bb75576d15",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_crew_tools.py",
+   "modified": false,
+   "riskRipped": false,
+   "nominalRadiusM": 0.33
   }
  ]
 }

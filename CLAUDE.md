@@ -121,6 +121,8 @@ Reglas:
 
 - Cámaras de TV sin obstáculos (2026-12-26): el director lee qué tramo ve cada cámara (`three/cameras.js viewOf`) y hay torres de apoyo (`reliefTowers`), con valores en `broadcast.json zonesPolicy.view` y `relief`. Medición en [TV-DIRECTOR §9](docs/manager/TV-DIRECTOR.md).
 
+- Mecánicos y puesto de boxes por época (2026-12-31): modelos propios, ruedas, alerón y repostaje según las etapas de `planStop`. Estado, fuentes y pendientes en [HUD-PIT §11](docs/manager/HUD-PIT.md). Modelos en la release privada `crew-20261231`. Realización de TV de la entrada, la parada y la salida en [TV-DIRECTOR §10](docs/manager/TV-DIRECTOR.md).
+
 - Para preparar la integración del Manager en `BackUp-OverCutServer`, consultar la [especificación de despliegue y capacidad del VPS](docs/manager/SPEC-VPS-MANAGER.md). Mantener el coste adicional en 0 €, verificar las condiciones de cada servicio y registrar los resultados de las pruebas en el acta de la especificación.
 
 - Manager · punto de reanudación del 13/12/2026 en `wp/overtake-ai`. El objetivo es que la IA aproveche el coche en vuelta lanzada y que los cambios, la posición y el cronómetro coincidan. Los [resultados y el trabajo pendiente](docs/manager/QUALI-DRIVERS.md#dónde-retomar) incluyen la comparación con 40 curvas de OpenF1. El aviso de repetición con cascos ofrece 15 s reales y se ha corregido la vista desde el casco. La entrega de modelos del Atlas sigue en `atlas-20261213-grand-prix`.

@@ -3,19 +3,16 @@
  * `pitCrewRig.update(entry, pose, stopPlan, ctx)`, called by three/Race3D.js once per car and frame. RF-SIM-12,
  * RF-STF-07, RF-3D-02, RF-3D-04, RF-3D-06, RNF-02, RNF-04, RNF-05, RNF-07.
  *
- * What it draws, all from three/pitCrew.js crewPoseAt on the engine's stop clock (trail `stopT`, the stop plan
- * `stopPlan` of planStop; the quick replay, without either, gets pitCrew.genericStopPlan stretched to the stop):
- *  - the crew of the era at its posts around the car's box (data/balance/pit-crew.json), each in the pose of its
- *    role for this instant - the generated mechanic of data/pit-crew-assets.json (a skinned GLB with 15 bones, posed
- *    by hand like three/steeringRig.js: no AnimationMixer) with its tool on its hand, or, when that file or its GLB is
- *    missing (public/manager-assets is not in git), the capsules of before (shared geometry) at the same posts, at
- *    the pose's height (RF-3D-02);
- *  - the car lifted by the jacks and each wheel coming off and going back on inside its own window (the procedural
- *    car's `userData.wheels` pivots or the GLB's wheel nodes; a generic tyre for the cars listed in
- *    wheelSwap.useProxy), the old compound held from the moment the live race fits the new one until the last gun is
- *    on (syncCompound; car-wide on the procedural car and on the GLB's compound rings), the spare wheels in the hands
- *    of the men who fit them and the old ones carried away by the men who take them off (wheelSwap.carry);
- *  - the lollipop raised, or the lights gantry turning green, on release.
+ * What it draws, all from three/pitCrew.js on the engine's stop clock (trail `stopT`, the stop plan `stopPlan` of
+ * planStop; the quick replay, without either, gets pitCrew.genericStopPlan stretched to the stop):
+ *  - the crew of the era at its posts (data/balance/pit-crew.json): the generated mechanic of data/pit-crew-assets.json,
+ *    dressed by three/crewLook.js and posed by three/pitCrewBody.js (feet planted, hands on what they hold), or the
+ *    capsules at the same posts when the files are missing (public/manager-assets is not in git; RF-3D-02);
+ *  - their tools, put where they work on this car (three/pitCrewWork.js), and the place around them (three/pitBox.js);
+ *  - the car lifted, its own wheels coming off and copies of them, on the new compound, going on inside each corner's
+ *    window; the old compound held until the last gun is on (syncCompound);
+ *  - a nose change with the car's own front wing: the old one carried away, the new one brought and fitted;
+ *  - the lollipop raised, or the lights turning green, on release.
  * Every team's crew waits at its box on the lane's path `crewLeadSec` before its car arrives (CAM-3, broadcast.json
  * sequences.pitStop) and stays there after the release until the car is `lod.lingerM` away.
  *
@@ -28,6 +25,7 @@
 
 import * as THREE from "three";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { damageLookOf } from "./fx/carDamage";
 import { own } from "./fx/strays";
 import { boxPointOf, etaToBox } from "../components/director/pitSequence";
 import { pitPoseAtMetres } from "../engine/trackGeometry";
@@ -35,31 +33,22 @@ import { pitBoxPoseOf } from "./pitLanePose";
 import broadcast from "../data/balance/broadcast.json";
 import pitBalance from "../data/balance/race-pit.json";
 import CREW_ASSETS from "../data/pit-crew-assets.json";
-import { COMPOUND_COLORS } from "./carModel";
 import { crewLayoutFor, crewPoseInto, crewStateFor, genericStopPlan, PIT_CREW } from "./pitCrew";
 import { WHEELS } from "../engine/sim/pitStop";
 import { loadGltfUrl } from "./assets/loader";
 import { kitBrandOf, suitOf } from "./ownKit/kit";
-import { crewMaterialFor, crewToolColour } from "./ownKit/crewKit";
+import { dressCrew, paintTool, sharedMaterial, steady, teamKitOf } from "./crewLook";
+import { createPitBox } from "./pitBox";
+import { createBodySolver, createGrip, EXTRA_BONES, FIGURE_BONES, POSES } from "./pitCrewBody";
+import { copyWheels, copyWing, gripsInto, levelsOf, poseTool, surveyCar, toolsOf, wingNodesOf } from "./pitCrewWork";
 import { createOwnGarages } from "./ownKit/garageKit";
 
 const CREW_LEAD_SEC = broadcast.sequences.pitStop.crewLeadSec;
 const BOX_DECEL = pitBalance.pitLane.boxDecel;
 const CAPSULE = PIT_CREW.capsule;
 const LOD = PIT_CREW.lod;
-const BONES = ["root", "pelvis", "spine", "chest", "head", "upperArm.L", "upperArm.R", "foreArm.L", "foreArm.R", "hand.L", "hand.R", "thigh.L", "thigh.R", "shin.L", "shin.R"];
-const DEG = Math.PI / 180;
-
 /** glTF node names as three's GLTFLoader keeps them (PropertyBinding.sanitizeNodeName drops the dots). */
 export const boneNodeName = (bone) => THREE.PropertyBinding.sanitizeNodeName(bone);
-
-/** The poses as quaternions, once (RNF-02): POSE_Q[kind][pose] = Quaternion[15] in BONES order. */
-const POSE_Q = Object.fromEntries(
-  Object.entries(PIT_CREW.poses || {}).map(([kind, table]) => [
-    kind,
-    Object.fromEntries(Object.entries(table).map(([name, pose]) => [name, BONES.map((bone) => new THREE.Quaternion().fromArray(pose.bones[bone] || [0, 0, 0, 1]))])),
-  ]),
-);
 
 /** The URL of a file of the crew manifest, versioned by its hash (RNF-04). */
 export const crewAssetUrl = (file, manifest = CREW_ASSETS) => `${process.env.PUBLIC_URL || ""}${manifest.baseUrl || "/manager-assets/crew/"}${file}?v=${manifest.hash || "0"}`;
@@ -70,58 +59,21 @@ export const crewCacheFamily = (manifest = CREW_ASSETS) => ({ prefix: "overcut-m
 
 let capsuleGeometry = null;
 let headGeometry = null;
-let tyreGeometry = null;
-const materialCache = new Map();
-const sharedMaterial = (key, make) => {
-  if (!materialCache.has(key)) materialCache.set(key, make());
-  return materialCache.get(key);
-};
 const capsuleMaterial = (color) => sharedMaterial(`capsule|${color}`, () => new THREE.MeshStandardMaterial({ color, roughness: 0.7 }));
 const helmetMaterial = () => sharedMaterial("capsule|helmet", () => new THREE.MeshStandardMaterial({ color: CAPSULE.helmetColor, roughness: 0.4 }));
-const tyreMaterial = (compound) => sharedMaterial(`tyre|${compound || "none"}`, () => new THREE.MeshStandardMaterial({ color: "#151515", roughness: 0.85, emissive: new THREE.Color(COMPOUND_COLORS[compound] || "#151515"), emissiveIntensity: compound ? 0.12 : 0 }));
-const bandMaterial = (compound) => sharedMaterial(`band|${compound || "none"}`, () => new THREE.MeshStandardMaterial({ color: COMPOUND_COLORS[compound] || "#e8e4d8", roughness: 0.6 }));
-
 const geometries = () => {
   if (!capsuleGeometry) {
     capsuleGeometry = new THREE.CapsuleGeometry(CAPSULE.radiusM, CAPSULE.lengthM, 4, 8);
     headGeometry = new THREE.SphereGeometry(CAPSULE.headM, 10, 8);
-    // A generic tyre of radius 1 (scaled to the car's wheel), axle along z (the car frame's lateral axis).
-    tyreGeometry = new THREE.CylinderGeometry(1, 1, 0.9, 20, 1, false).rotateX(Math.PI / 2);
   }
-  return { capsule: capsuleGeometry, head: headGeometry, tyre: tyreGeometry };
+  return { capsule: capsuleGeometry, head: headGeometry };
 };
 
 // ------------------------------------------------------------------ the GLB of the figure and the tools
 
 /**
- * Tint a cloned figure for a team: suit slots in the team colours, gloves and boots dark (pit-crew.json tint). `own`
- * ({ brand, year, short, name }): an own team's overalls and helmet instead (RF-CAR-06, three/ownKit).
- */
-const tintFigure = (root, color, color2, own = null) => {
-  const tint = PIT_CREW.tint;
-  root.traverse((node) => {
-    if (!node.isMesh) return;
-    const swap = (material) => {
-      const name = material.name || "";
-      const kit = own && crewMaterialFor({ mesh: node, frame: root, material, ...own });
-      if (kit) return kit;
-      const colour =
-        name === "suit_primary" || name === "crew_helmet" ? color : name === "suit_secondary" ? (tint.secondaryFromColor2 && color2) || color : name === "gloves" ? tint.gloves : name === "boots" ? tint.boots : name === "visor" ? tint.visor : null;
-      if (!colour) return material;
-      return sharedMaterial(`figure|${name}|${colour}`, () => {
-        const copy = material.clone();
-        copy.color?.set(colour);
-        return copy;
-      });
-    };
-    node.material = Array.isArray(node.material) ? node.material.map(swap) : swap(node.material);
-    node.frustumCulled = false;
-  });
-};
-
-/**
  * The parsed crew files of `manifest` (figure by LOD, tools by id), loaded once per rig on first need. Resolves to
- * { figure: { lod0, lod1 }, tools: { id: Object3D } }; a missing manifest or file leaves its slot null (capsules,
+ * { figure: { lod0, lod1, lod2 }, tools: { id: Object3D } }; a missing manifest or file leaves its slot null (capsules,
  * no tool) - never throws (RF-3D-02).
  */
 const loadCrewAssets = (manifest, renderer, load) => {
@@ -136,6 +88,23 @@ const loadCrewAssets = (manifest, renderer, load) => {
 };
 
 // ------------------------------------------------------------------ the car: lift, wheels, compound
+
+/** Nose, tail and half width of the procedural car, from its own meshes. */
+const endsOf = (car) => {
+  if (!car.isObject3D) return {};
+  const body = car.userData.placeholder || car;
+  body.updateWorldMatrix(true, true);
+  const inverse = new THREE.Matrix4().copy(car.matrixWorld).invert();
+  const box = new THREE.Box3();
+  const part = new THREE.Box3();
+  const matrix = new THREE.Matrix4();
+  body.traverse((mesh) => {
+    if (!mesh.isMesh || mesh.isSkinnedMesh) return;
+    if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+    box.union(part.copy(mesh.geometry.boundingBox).applyMatrix4(matrix.multiplyMatrices(inverse, mesh.matrixWorld)));
+  });
+  return box.isEmpty() ? {} : { noseX: box.max.x, tailX: box.min.x, wingHalf: Math.min(1, box.max.z) };
+};
 
 /**
  * The car's geometry for the crew posts (car frame): axles, half track and wheel radius.
@@ -154,9 +123,14 @@ const carGeometryOf = (object) => {
     const tracks = [metrics.trackFrontM, metrics.trackRearM].filter(Number.isFinite);
     const radii = Object.values(metrics.wheelRadiusM || {}).filter(Number.isFinite);
     const middle = metrics.wheelHubs?.wheel_ml;
+    const tyre = Object.values(metrics.wheelWidthM || {}).filter(Number.isFinite);
     return {
       frontX: half,
       rearX: -half,
+      ...(Number.isFinite(metrics.noseZ) && { noseX: -metrics.noseZ - half }),
+      ...(Number.isFinite(metrics.tailZ) && { tailX: -metrics.tailZ - half }),
+      ...(Number.isFinite(metrics.widthM) && { wingHalf: metrics.widthM / 2 }),
+      ...(tyre.length && { tyreHalf: Math.max(...tyre) / 2 }),
       ...(middle && { tandem: { x: -middle[2] - half, trackHalf: Math.abs(middle[0]), radius: metrics.wheelRadiusM.wheel_ml } }),
       trackHalf: tracks.length ? Math.max(...tracks) / 2 : PIT_CREW.defaultGeometry.trackHalf,
       wheelRadius: radii.length ? Math.max(...radii) : PIT_CREW.defaultGeometry.wheelRadius,
@@ -180,11 +154,12 @@ const carGeometryOf = (object) => {
     radius = Math.max(radius, w.radius || 0);
   });
   if (!(front - rear > 1) || !(half > 0.3)) return fromSpec();
-  return { frontX: front, rearX: rear, trackHalf: half, wheelRadius: radius || PIT_CREW.defaultGeometry.wheelRadius };
+  const ends = endsOf(object);
+  return { frontX: front, rearX: rear, trackHalf: half, wheelRadius: radius || PIT_CREW.defaultGeometry.wheelRadius, ...ends };
 };
 export { carGeometryOf };
 
-/** The wheels the view can move, by corner: [{ wheel, node, axis, sign, rest }] (procedural pivots or GLB nodes). */
+/** The wheels the view can move, by corner: [{ wheel, node, axis, sign, rest, unit, hub }] (procedural pivots or GLB nodes). */
 const movableWheelsOf = (object) => {
   const out = [];
   if (!object) return out;
@@ -227,7 +202,11 @@ export const retreatInto = (state, k, garageSide) => {
   const t = Math.max(0, Math.min(1, k));
   const shift = PIT_CREW.retreat.walkM * t * t * (3 - 2 * t) * garageSide;
   if (!shift) return state;
-  for (let i = 0; i < state.members.length; i += 1) state.members[i].z += shift;
+  for (let i = 0; i < state.members.length; i += 1) {
+    state.members[i].z += shift;
+    state.members[i].walk = shift;
+  }
+  state.wing.old.dz += state.wing.old.visible ? shift : 0;
   for (let w = 0; w < WHEELS.length; w += 1) {
     const slot = state.wheels[WHEELS[w]];
     if (slot && slot.old.visible) slot.old.out += (WHEELS[w][1] === "l" ? -1 : 1) * shift;
@@ -239,7 +218,7 @@ const createRecord = (scene) => {
   const group = own(new THREE.Group(), "crew");
   group.visible = false;
   if (scene) scene.add(group);
-  return { group, members: [], layout: null, state: null, plan: null, tier: null, built: null, active: false, anchor: { x: 0, z: 0, heading: 0, ground: 0 }, wheels: null, wheelsOf: null, quick: { total: 0 }, spares: null, gantry: null };
+  return { group, members: [], layout: null, state: null, plan: null, near: false, built: null, active: false, anchor: { x: 0, z: 0, heading: 0, ground: 0, pitch: 0, roll: 0 }, wheels: null, quick: { total: 0 }, loose: [], wings: null, wingFitted: false, box: null, survey: null, work: { survey: null, lift: 0, out: { fl: 0, fr: 0, rl: 0, rr: 0 } } };
 };
 
 /**
@@ -261,8 +240,8 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
   const tyres = new Map();
   // Per team: where its box is (seen at a stop of one of its cars) and which car its crew is serving.
   const boxes = new Map();
-  const wheelTool = manifest && Array.isArray(manifest.tools) ? manifest.tools.find((tool) => tool.id === "wheel") : null;
-  const wheelToolRadius = (wheelTool && wheelTool.nominalRadiusM) || PIT_CREW.defaultGeometry.wheelRadius;
+  const figureRig = manifest && manifest.figure && manifest.figure.joints && manifest.figure.hands ? manifest.figure : null;
+  const solver = figureRig ? createBodySolver(figureRig) : null;
   const camera = new THREE.Vector3();
   let cameraSeen = false;
   // The own teams' garages (RF-CAR-06): nothing is built for a grid of real teams.
@@ -295,162 +274,169 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
   // was drawn as capsules while its figures loaded.
   if (hasFiles) ensureAssets();
 
-  // The figures at every distance they are drawn at (LOD0 near, LOD1 further); the capsules only stand in for missing
-  // crew files (build), never for distance: a crew waiting far from the camera used to be capsules that turned into
-  // figures as the camera came closer.
-  const tierFor = (record) => {
-    if (!cameraSeen) return "full1";
-    const d = camera.distanceTo(record.group.position);
-    if (d > LOD.silhouetteM) return "none";
-    return d > LOD.fullCrewM / 2 ? "full1" : "full0";
+  /** Metres from the camera to a point of `record`'s crew; near everything before the first frame is drawn. */
+  const at = new THREE.Vector3();
+  const distanceTo = (record, x = 0, z = 0) => {
+    if (!cameraSeen) return LOD.farM - 1;
+    const cos = Math.cos(record.anchor.heading);
+    const sin = Math.sin(record.anchor.heading);
+    return camera.distanceTo(at.set(record.anchor.x + x * cos - z * sin, record.anchor.ground, record.anchor.z + x * sin + z * cos));
   };
+  const levelAt = (d) => (d < LOD.midM ? "lod0" : d < LOD.farM ? "lod1" : "lod2");
 
-  const toolObject = (id, brand = null) => {
+  const toolObject = (id, brand) => {
     const source = assets.tools[id];
+    return source ? paintTool(source.clone(true), brand) : null;
+  };
+
+  /** The figure of a member at one level of detail, made when it is first that near (RNF-02). */
+  const figureAt = (member, level) => {
+    const source = assets.figure[level] || assets.figure.lod0 || assets.figure.lod1 || assets.figure.lod2;
     if (!source) return null;
-    const tool = source.clone(true);
-    if (brand) {
-      tool.traverse((node) => {
-        const colour = node.isMesh ? crewToolColour(brand, node.material.name) : null;
-        if (!colour) return;
-        const { material } = node;
-        node.material = sharedMaterial(`own-tool|${material.name}|${colour}`, () => {
-          const copy = material.clone();
-          copy.color.set(colour);
-          return copy;
-        });
+    if (!member.figures[level]) {
+      const figure = dressCrew(cloneSkinned(source), member.kit, member.look, member.who);
+      figure.scale.setScalar(member.scale);
+      if (level !== "lod2") figure.traverse((node) => {
+        node.castShadow = node.isMesh === true;
       });
+      const bones = FIGURE_BONES.map((bone) => figure.getObjectByName(boneNodeName(bone)) || null);
+      member.figures[level] = { object: figure, bones: bones.slice(0, FIGURE_BONES.length - EXTRA_BONES.length).every(Boolean) ? bones : null };
+      member.root.add(figure);
     }
-    return tool;
+    Object.entries(member.figures).forEach(([name, figure]) => {
+      figure.object.visible = name === level;
+    });
+    return member.figures[level];
   };
 
-  const attachTool = (member, kind, figureBones, brand) => {
-    const spec = PIT_CREW.tools[kind];
-    if (!spec) return;
-    const tool = toolObject(spec.tool, brand);
-    if (!tool) return;
-    tool.position.fromArray(spec.offset);
-    tool.rotation.set(spec.rotDeg[0] * DEG, spec.rotDeg[1] * DEG, spec.rotDeg[2] * DEG);
-    const hand = spec.attach !== "member" && figureBones ? figureBones[BONES.indexOf(spec.attach)] : null;
-    if (hand) hand.add(tool);
-    else {
-      if (spec.attach !== "member") tool.position.add(new THREE.Vector3().fromArray(PIT_CREW.tools.handFallback));
-      member.root.add(tool);
-    }
-    member.tool = tool;
-  };
-
-  /** Build the members of `record` for its layout and LOD tier (figures or capsules), the spares and the gantry. */
-  const build = (record, car, year, brand) => {
+  /** Build the crew of `record` for its layout: the men, their tools, the loose wheels and wings, and the place. */
+  const build = (record, object, car, year, brand) => {
+    record.box?.dispose();
     record.group.clear();
     record.members = [];
     const geo = geometries();
-    const tier = record.tier;
-    if (tier === "none") {
-      record.built = tier;
-      return;
-    }
-    const lodName = tier === "full1" ? "lod1" : "lod0";
-    const figureSource = tier === "capsule" ? null : assets.figure[lodName] || assets.figure.lod0 || assets.figure.lod1 || null;
-    record.layout.members.forEach((m) => {
+    const { layout } = record;
+    const kit = { brand: brand || teamKitOf(car), year, short: car.teamShort || car.short || "", name: car.teamName || "" };
+    const hasFigure = Boolean(assets.figure.lod0 || assets.figure.lod1 || assets.figure.lod2);
+    layout.members.forEach((m) => {
       const root = new THREE.Group();
       root.name = `crew-${m.id}`;
-      const member = { root, bones: null, kind: m.kind, tool: null };
-      if (figureSource) {
-        const figure = cloneSkinned(figureSource);
-        tintFigure(figure, car.color, car.color2, brand && { brand, year, short: car.teamShort || car.short, name: car.teamName });
-        const bones = BONES.map((bone) => figure.getObjectByName(boneNodeName(bone)) || null);
-        member.bones = bones.every(Boolean) ? bones : null;
-        root.add(figure);
-      } else {
+      const who = `${car.teamRef || car.teamId || car.id}|${m.id}`;
+      const member = { root, figures: {}, kind: m.kind, who, kit, look: layout.look, scale: 1 + (steady(who) * 2 - 1) * PIT_CREW.crewLook.scale, tools: [], grips: [createGrip(), createGrip()] };
+      if (!hasFigure) {
         const body = new THREE.Mesh(geo.capsule, capsuleMaterial(brand ? suitOf(brand, year).base : car.color));
         body.position.y = CAPSULE.centreM;
         const head = new THREE.Mesh(geo.head, helmetMaterial());
         head.position.y = CAPSULE.headHeightM;
         root.add(body, head);
       }
-      attachTool(member, m.kind, member.bones, brand);
+      toolsOf(m.kind, layout).forEach(({ id, spec, points }) => {
+        const tool = { id, spec, points, object: toolObject(id, kit.brand), pos: new THREE.Vector3(), rot: new THREE.Quaternion(), lever: 0, arm: null, armAt: null };
+        if (tool.object) {
+          tool.arm = tool.object.getObjectByName("lever") || null;
+          tool.armAt = tool.arm ? tool.arm.position.clone() : null;
+          record.group.add(tool.object);
+        }
+        member.tools.push(tool);
+      });
       record.group.add(root);
       record.members.push(member);
     });
-    // Spare and old wheels per corner (a generic tyre, or the wheel tool of the manifest), and the lights gantry.
-    record.spares = [];
-    if (record.layout.tyres) {
-      const g = record.layout.geometry;
-      const hubs = g.tandem ? [...WHEELS, "ml", "mr"] : WHEELS;
-      hubs.forEach((hub) => {
-        const wheel = hub.replace(/^m/, "f");
-        const front = wheel[0] === "f";
-        const small = front && g.tandem;
-        const axle = hub[0] === "m" ? g.tandem.x : front ? g.frontX : g.rearX;
-        const radius = small ? g.tandem.radius : g.wheelRadius;
-        const halfTrack = small ? g.tandem.trackHalf : g.trackHalf;
-        const make = (compound) => {
-          const tool = toolObject("wheel", brand);
-          if (tool) {
-            tool.traverse((node) => {
-              if (node.isMesh && node.material && node.material.name === "tyre_band") node.material = bandMaterial(compound);
-            });
-            return tool;
-          }
-          return new THREE.Mesh(geo.tyre, tyreMaterial(compound));
-        };
-        const spare = make(record.plan.compound || car.compound || null);
-        const before = tyres.get(car.id);
-        const old = make((before && before.before) || null);
-        // The tyre blanket only on the new wheel (the old one comes off bare).
-        old.traverse((node) => {
-          if (node.name === "blanket") node.visible = false;
-        });
-        spare.visible = false;
-        old.visible = false;
-        record.group.add(spare, old);
-        record.spares.push({ wheel, spare, old, axle, radius, halfTrack });
+    const toolBy = (kind, wheel = null) => {
+      const k = layout.members.findIndex((m) => m.kind === kind && (!wheel || m.wheel === wheel));
+      return k >= 0 ? record.members[k].tools[0] : null;
+    };
+    const guns = Object.fromEntries(WHEELS.map((w) => [w, toolBy("gunner", w)]).filter(([, tool]) => tool && tool.object));
+    const nozzle = toolBy("refuelNozzle");
+    record.box = createPitBox({ layout, geometry: record.layout.geometry, brand: kit.brand, tool: (id) => toolObject(id, kit.brand), guns, nozzle: nozzle?.object ? nozzle : null, hoseHands: record.hose, own: Boolean(brand), dressed: Object.keys(assets.tools).length > 0 });
+    record.group.add(record.box.group);
+    copyLoose(record, object, car);
+    record.built = layout;
+    record.loadedLevels = object?.userData?.loaded || 0;
+  };
+
+  /**
+   * The wheels and front wings that leave or join the car, as copies of its own: the old ones as they are now, the new
+   * ones with this stop's compound and no damage. The car lends each look for a moment and gets its own back.
+   */
+  const copyLoose = (record, object, car) => {
+    record.loose = [];
+    record.wings = null;
+    if (!object || !object.isObject3D) return;
+    restoreCar(record);
+    const near = record.near ? 0 : 1;
+    if (record.layout.tyres && object.userData.setCompound) {
+      record.wheels = movableWheelsOf(object);
+      const now = tyres.get(car.id)?.shown || car.compound || null;
+      const next = record.plan.compound || car.compound || null;
+      const old = copyWheels(object, record.wheels, near);
+      if (next) object.userData.setCompound(next);
+      const spare = copyWheels(object, record.wheels, near);
+      if (now) object.userData.setCompound(now);
+      old.forEach((o, k) => {
+        record.group.add(o.group, spare[k].group);
+        record.loose.push({ wheel: o.wheel, hub: o.hub, old: o.group, spare: spare[k].group });
       });
     }
-    record.gantry = null;
-    if (record.layout.release.mode === "lights") {
-      const gantry = toolObject("lightsGantry");
-      if (gantry) {
-        const place = record.layout.release.place;
-        gantry.position.set(place.x, record.layout.release.heightM, place.z);
-        gantry.rotation.y = -place.yaw - Math.PI / 2;
-        const red = [];
-        const green = [];
-        gantry.traverse((node) => {
-          if (node.isMesh && node.material && node.material.name === "lamp_red") red.push(node);
-          if (node.isMesh && node.material && node.material.name === "lamp_green") green.push(node);
-        });
-        record.group.add(gantry);
-        record.gantry = { object: gantry, red, green };
+    if (record.layout.wing) {
+      const old = copyWing(object, near);
+      object.userData.setDamage?.(damageLookOf(null));
+      const spare = copyWing(object, near);
+      const look = record.entry?.damageLook;
+      if (look) object.userData.setDamage?.(look);
+      if (old && spare) {
+        record.group.add(old, spare);
+        record.wings = { old, spare };
       }
     }
-    record.built = tier;
   };
 
-  /** Put the car's wheels back where they were (end of a stop, a jump out of it). */
+  /** Put the car's wheels and its front wing back where they were (end of a stop, a jump out of it). */
   const restoreCar = (record) => {
-    if (record.wheels) {
-      record.wheels.forEach((w) => {
-        w.node.position[w.axis] = w.rest;
-        if (w.proxyHidden) w.node.visible = true;
-      });
-      record.wheels = null;
-    }
+    record.wheels?.forEach((w) => {
+      w.node.position[w.axis] = w.rest;
+      w.node.visible = true;
+    });
+    record.wheels = null;
+    record.wingNodes?.forEach(({ node, shown }) => {
+      node.visible = shown;
+    });
+    record.wingNodes = null;
   };
 
-  const applyCar = (record, object, state, stopping) => {
-    if (!object || !stopping) return;
+  const applyCar = (record, object, state, stopping, fresh) => {
+    if (!object || !stopping) {
+      if (record.wheels || record.wingNodes) restoreCar(record);
+      return;
+    }
     object.position.y += state.lift;
     if (!record.wheels) record.wheels = movableWheelsOf(object);
-    const proxy = PIT_CREW.wheelSwap.useProxy.includes(object.userData?.asset?.id);
     for (let k = 0; k < record.wheels.length; k += 1) {
       const w = record.wheels[k];
-      const out = state.wheels[w.wheel] ? state.wheels[w.wheel].out : 0;
-      if (proxy) {
-        w.node.visible = out <= 0;
-        w.proxyHidden = true;
-      } else w.node.position[w.axis] = w.rest + w.sign * out * w.unit;
+      const ws = state.wheels[w.wheel];
+      w.node.position[w.axis] = w.rest + w.sign * (ws ? ws.out : 0) * w.unit;
+      // From the hand-over the copies are what is seen, until the whole car wears the new compound.
+      w.node.visible = !(ws && ws.old.visible && record.loose.length) || fresh;
+    }
+    if (!record.wings) return;
+    if (state.wing.state === "off") {
+      if (!record.wingNodes) {
+        record.wingNodes = levelsOf(object).flatMap((level) => wingNodesOf(level, object)).map((node) => ({ node, shown: node.visible }));
+      }
+      record.wingNodes.forEach(({ node }) => {
+        node.visible = false;
+      });
+    } else if (record.wingNodes) {
+      record.wingNodes.forEach(({ node, shown }) => {
+        node.visible = shown;
+      });
+      record.wingNodes = null;
+    }
+    // The new nose is whole; the engine repairs the car at the pit exit (stepRace.js syncParts).
+    const fitted = state.wing.state === "on";
+    if (fitted !== record.wingFitted) {
+      record.wingFitted = fitted;
+      object.userData.setDamage?.(fitted ? damageLookOf(null) : record.entry?.damageLook || damageLookOf(null));
     }
   };
 
@@ -461,11 +447,11 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
    * So the compound fitted before the stop (`before`, taken while the car is out of the lane with no stop planned) is
    * held from that moment until the new tyres are on: once every gun is on (car-wide, the procedural car and the GLB's
    * compound rings paint the whole car), or the car is past its box (RELEASE / EXIT_ROAD, the crew lingering).
-   * Before 07/12/2026 the rig took `before` from car.compound whenever the pose was out of the lane, so it was already
+   * Returns whether the car wears the tyres of this stop. Before 07/12/2026 the rig took `before` from car.compound whenever the pose was out of the lane, so it was already
    * the new compound when the stop began and the colour never changed in the box.
    */
   const syncCompound = (entry, object, car, pose, record) => {
-    if (!object || !object.userData || !object.userData.setCompound) return;
+    if (!object || !object.userData || !object.userData.setCompound) return true;
     let tyre = tyres.get(car.id);
     if (!tyre) {
       tyre = { before: null, shown: undefined, seen: undefined, done: false };
@@ -492,44 +478,131 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
       object.userData.setCompound(want);
       tyre.shown = want;
     }
+    return tyre.done;
   };
 
-  const paint = (record, state) => {
-    const L = record.layout;
+  /** Where a wheel slot of the state is in the car frame: its hub, the slot's offsets and the lift while it is there. */
+  const placeSlot = (out, loose, slot, layout, lift) => {
+    const g = layout.geometry;
+    const home = Math.max(0, 1 - (Math.abs(slot.dx) + Math.abs(slot.out - PIT_CREW.wheelSwap.wheelPullM)) / 0.4);
+    return out.set(loose.hub.x + slot.dx, slot.y + loose.hub.y - g.wheelRadius + lift * home, Math.sign(loose.hub.z) * (Math.abs(loose.hub.z) + slot.out));
+  };
+  const placeFitted = (out, loose, ws, lift) => out.set(loose.hub.x, loose.hub.y + lift, Math.sign(loose.hub.z) * (Math.abs(loose.hub.z) + ws.out));
+  const placeWing = (out, slot, survey) => out.set(slot.dx, slot.up * Math.max(0, PIT_CREW.wingSwap.carryM - (survey.wing?.y || 0)), slot.dz);
+
+  /** What the hands of a member find in this instant (three/pitCrewWork.js gripsInto). */
+  const heldOf = (record, state) => ({
+    hose: record.layout.refuelCrew ? record.hose : null,
+    wheelAt(m, out) {
+      const loose = record.loose.find((l) => l.wheel === m.wheel);
+      const ws = state.wheels[m.wheel];
+      if (!loose || !ws) return 0;
+      const pose = m.w > 0.5 ? m.poseB : m.poseA;
+      const takes = m.kind === "wheelOff" || (m.kind === "wheelChanger" && (pose === "grab" || pose === "pull" || pose === "drop"));
+      if (takes && ws.old.visible) placeSlot(out, loose, ws.old, record.layout, state.lift);
+      else if (!takes && ws.spare.visible) placeSlot(out, loose, ws.spare, record.layout, state.lift);
+      else placeFitted(out, loose, ws, state.lift);
+      return record.layout.geometry.wheelRadius;
+    },
+    wingAt(m, out) {
+      if (!record.wings || !record.survey.wing) return false;
+      const slot = m.kind === "noseOff" ? state.wing.old : state.wing.spare;
+      placeWing(out, slot, record.survey);
+      out.x += record.survey.wing.edgeX;
+      out.y += record.survey.wing.y;
+      return true;
+    },
+  });
+
+  const job = { a: null, b: null, w: 0, ax: 0, az: 0, bx: 0, bz: 0, walk: 0, wx: 0, wz: 0, grips: null };
+  const paint = (record, state, fresh) => {
+    const { layout, survey } = record;
+    const near = record.near;
+    const { work, held } = record;
+    work.survey = survey;
+    work.lift = state.lift;
+    WHEELS.forEach((w) => {
+      work.out[w] = state.wheels[w].out;
+    });
+    if (near && layout.refuelCrew) {
+      // The hose goes through the hands of the man behind the nozzle.
+      const m = state.members.find((member) => member.kind === "refuelHose");
+      if (m) {
+        const cos = Math.cos(m.yaw);
+        const sin = Math.sin(m.yaw);
+        ["front", "back"].forEach((end, k) => {
+          const [x, y, z] = PIT_CREW.box.fuelHose.hands[k];
+          record.hose[end].set(m.x - x * sin - z * cos, y, m.z + x * cos - z * sin);
+        });
+      }
+    }
     for (let k = 0; k < record.members.length; k += 1) {
       const member = record.members[k];
       const m = state.members[k];
+      const d = distanceTo(record, m.x, m.z);
+      const drawn = d < LOD.silhouetteM;
+      member.root.visible = drawn;
       member.root.position.set(m.x, m.rootY, m.z);
       member.root.rotation.y = -Math.PI / 2 - m.yaw;
-      if (member.bones && m.poseA) {
-        const table = POSE_Q[member.kind];
-        const qa = table && table[m.poseA];
-        const qb = (table && table[m.poseB]) || qa;
-        if (qa) for (let b = 0; b < BONES.length; b += 1) member.bones[b].quaternion.copy(qa[b]).slerp(qb[b], m.w);
+      member.tools.forEach((tool) => {
+        poseTool(tool, m, work);
+        if (!tool.object) return;
+        tool.object.visible = drawn;
+        tool.object.position.copy(tool.pos);
+        tool.object.quaternion.copy(tool.rot);
+        if (tool.arm) {
+          const pivot = tool.points.pivot;
+          const y = tool.armAt.y - pivot[1];
+          const z = tool.armAt.z - pivot[2];
+          const cos = Math.cos(tool.lever);
+          const sin = Math.sin(tool.lever);
+          tool.arm.position.set(tool.armAt.x, pivot[1] + y * cos - z * sin, pivot[2] + y * sin + z * cos);
+          tool.arm.rotation.x = tool.lever;
+        }
+      });
+      if (!drawn) continue;
+      const figure = figureAt(member, levelAt(d));
+      const table = POSES[member.kind];
+      const a = table && table[m.poseA];
+      if (!figure || !figure.bones || !a) continue;
+      const b = table[m.poseB] || a;
+      if (solver && near) {
+        // Where the poses before and after stand, in the member's own frame (x right, z behind him).
+        const cos = Math.cos(m.yaw);
+        const sin = Math.sin(m.yaw);
+        const inFrame = (dx, dz) => [-dx * sin + dz * cos, -dx * cos - dz * sin];
+        job.a = a;
+        job.b = b;
+        job.w = m.w;
+        [job.ax, job.az] = inFrame(m.ax - m.x, m.az - (m.z - m.walk));
+        [job.bx, job.bz] = inFrame(m.bx - m.x, m.bz - (m.z - m.walk));
+        job.walk = Math.abs(m.walk);
+        [job.wx, job.wz] = inFrame(0, Math.sign(m.walk));
+        job.grips = gripsInto(member.grips, m, member.tools, work, held);
+        const { q } = solver.solve(job);
+        for (let i = 0; i < FIGURE_BONES.length; i += 1) if (figure.bones[i]) figure.bones[i].quaternion.copy(q[FIGURE_BONES[i]]);
+        member.root.position.y = solver.rootY();
+      } else {
+        for (let i = 0; i < FIGURE_BONES.length - EXTRA_BONES.length; i += 1) figure.bones[i].quaternion.copy(a.q[FIGURE_BONES[i]]).slerp(b.q[FIGURE_BONES[i]], m.w);
       }
     }
-    if (record.spares && L.tyres) {
-      const g = L.geometry;
-      record.spares.forEach(({ wheel, spare, old, axle, radius, halfTrack }) => {
-        const ws = state.wheels[wheel];
-        const side = wheel[1] === "l" ? -1 : 1;
-        const place = (obj, slot) => {
-          obj.visible = slot.visible;
-          obj.position.set(axle + slot.dx, slot.y + (radius - g.wheelRadius), side * (halfTrack + slot.out));
-          obj.scale.setScalar(obj.isMesh && obj.geometry === tyreGeometry ? radius : radius / wheelToolRadius);
-        };
-        place(spare, ws.spare);
-        place(old, ws.old);
-      });
+    record.loose.forEach((loose) => {
+      const ws = state.wheels[loose.wheel];
+      loose.old.visible = ws.old.visible;
+      if (ws.old.visible) placeSlot(loose.old.position, loose, ws.old, layout, state.lift);
+      loose.spare.visible = ws.spare.visible || (ws.fitted && !fresh);
+      if (ws.spare.visible) placeSlot(loose.spare.position, loose, ws.spare, layout, state.lift);
+      else if (ws.fitted) placeFitted(loose.spare.position, loose, ws, state.lift);
+    });
+    if (record.wings) {
+      const { old, spare } = record.wings;
+      old.visible = state.wing.old.visible;
+      spare.visible = state.wing.spare.visible;
+      placeWing(old.position, state.wing.old, survey);
+      placeWing(spare.position, state.wing.spare, survey);
     }
-    if (record.gantry) {
-      record.gantry.red.forEach((node) => {
-        node.visible = !state.release.up;
-      });
-      record.gantry.green.forEach((node) => {
-        node.visible = state.release.up;
-      });
-    }
+    record.box.group.visible = near;
+    if (near) record.box.update(state.release.up);
   };
 
   /**
@@ -551,6 +624,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
 
   const update = (entry, pose, stopPlan, { car, x, z, ground, circuit = null }) => {
     let record = records.get(car.id);
+    if (record) record.entry = entry;
     const object = entry ? entry.object : null;
     const brand = kitBrandOf(car) || kitBrandOf(object?.userData?.driver?.team);
     if (brand) garages.sync(brand, car, circuit, x, z, ground, object?.userData?.spec?.year);
@@ -562,7 +636,8 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     const box = boxes.get(teamKey) || null;
     const early = Boolean(box && !stopped && pose.inPit && !pose.garage && (stopPlan || car.stopPlan) && Number.isFinite(pose.laneS) && pose.laneS < box.laneS && pose.pitPhase !== "RELEASE" && pose.pitPhase !== "EXIT_ROAD" && (!box.busy || box.busy === car.id));
     const waiting = !stopped && (early || etaToBox(pose) <= CREW_LEAD_SEC);
-    const lingering = Boolean(record && record.active && pose.inPit && !pose.garage && !stopped && Math.hypot(x - record.anchor.x, z - record.anchor.z) < LOD.lingerM);
+    // (Not while it still comes in: a waiting crew holds its waiting poses until the car is on its marks.)
+    const lingering = Boolean(record && record.active && pose.inPit && !pose.garage && !stopped && !waiting && Math.hypot(x - record.anchor.x, z - record.anchor.z) < LOD.lingerM);
     if (!stopped && !waiting && !lingering) {
       if (box && box.busy === car.id) box.busy = null;
       if (record) {
@@ -576,6 +651,8 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     }
     if (!record) {
       record = createRecord(scene);
+      record.entry = entry;
+      record.hose = { front: new THREE.Vector3(), back: new THREE.Vector3() };
       records.set(car.id, record);
       crews.set(car.id, record.group);
       ensureAssets();
@@ -587,6 +664,8 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
       record.anchor.z = early ? box.z : at ? at.y : z;
       record.anchor.heading = early ? box.heading : at ? at.heading : pose.heading;
       record.anchor.ground = early ? box.ground : ground;
+      record.anchor.pitch = box ? box.pitch : 0;
+      record.anchor.roll = box ? box.roll : 0;
       record.quick.total = 0;
     }
     if (stopped) {
@@ -594,14 +673,19 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
       record.anchor.z = z;
       record.anchor.heading = pose.heading;
       record.anchor.ground = ground;
+      // The floor of the lane as the car stands on it (Race3D.js pit surface): the crew and the marks lie on it too.
+      record.anchor.pitch = object?.rotation?.z || 0;
+      record.anchor.roll = object?.rotation?.x || 0;
       // The team's box, for its crews to wait at from the lane entry on the next stops (once per stop, RNF-02).
       if (Number.isFinite(pose.laneS) && (!box || box.busy !== car.id)) {
-        const own = box || { x: 0, z: 0, heading: 0, ground: 0, laneS: 0, busy: null };
+        const own = box || { x: 0, z: 0, heading: 0, ground: 0, pitch: 0, roll: 0, laneS: 0, busy: null };
         own.x = x;
         own.z = z;
         own.heading = pose.heading;
         own.ground = ground;
         own.laneS = pose.laneS;
+        own.pitch = record.anchor.pitch;
+        own.roll = record.anchor.roll;
         boxes.set(teamKey, own);
       }
     }
@@ -610,7 +694,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     const group = record.group;
     group.visible = true;
     group.position.set(record.anchor.x, record.anchor.ground, record.anchor.z);
-    group.rotation.y = -record.anchor.heading;
+    group.rotation.set(record.anchor.roll, -record.anchor.heading, record.anchor.pitch, "YXZ");
 
     // The stop's clock: the engine's (step race), or the quick replay's time left in the box.
     let stopT = Number.isFinite(pose.stopT) ? pose.stopT : null;
@@ -634,24 +718,26 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     // A new stop (or the first frame): resolve it once (RNF-02) with this car's geometry.
     if (plan !== record.plan) {
       record.plan = plan;
-      record.layout = crewLayoutFor(plan, { year, team: car.teamRef || car.teamId || null, geometry: carGeometryOf(object), garageSide: garageSideOf(circuit) });
+      const geometry = { ...PIT_CREW.defaultGeometry, ...carGeometryOf(object) };
+      if (record.wheels || record.wingNodes) restoreCar(record);
+      record.survey = surveyCar(object?.isObject3D ? object : null, geometry, garageSideOf(circuit));
+      if (record.survey.wing) geometry.wingHalf = record.survey.wing.half;
+      record.layout = crewLayoutFor(plan, { year, team: car.teamRef || car.teamId || null, geometry, garageSide: garageSideOf(circuit) });
       record.state = crewStateFor(record.layout);
+      record.held = heldOf(record, record.state);
+      record.wingFitted = false;
       record.built = null;
     }
-    const tier = tierFor(record);
-    if (tier !== record.tier) {
-      record.tier = tier;
-      record.built = null;
-    }
-    if (record.built !== record.tier) build(record, car, year, brand);
+    record.near = distanceTo(record) < LOD.fullCrewM;
+    if (record.built !== record.layout || record.loadedLevels !== (object?.userData?.loaded || 0)) build(record, object, car, year, brand);
     crewPoseInto(record.state, record.layout, stopT);
     // HP-5 (07/12/2026): once the car is released the crew goes back to the garage - walking towards it
     // (pit-crew.json retreat.walkM) as the car pulls away, gone when it is lod.lingerM off - instead of standing in
     // the lane with the old wheels. A function of the car's drawn distance from its box (RNF-05).
     if (lingering) retreatInto(record.state, Math.hypot(x - record.anchor.x, z - record.anchor.z) / Math.max(1e-6, LOD.lingerM), garageSideOf(circuit));
-    paint(record, record.state);
-    applyCar(record, object, record.state, stopped && Number.isFinite(stopT));
-    syncCompound(entry, object, car, pose, record);
+    const fresh = syncCompound(entry, object, car, pose, record);
+    paint(record, record.state, fresh);
+    applyCar(record, object, record.state, stopped && Number.isFinite(stopT), fresh);
     return group;
   };
   return { update, crews, garages, get ready() { return ensureAssets(); } };

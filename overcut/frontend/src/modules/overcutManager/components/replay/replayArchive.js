@@ -1,7 +1,7 @@
 /** RF-SIM-09/10, RF-3D-04. Record from engine time, independently of the TV
  * director, banner queue and rendering cadence. A late steward decision must
  * point back to the original action, never to the lap of the verdict. */
-import { REPLAY, createReplayBuffer, recordReplay, replaySpan } from "./replayBuffer";
+import { REPLAY, createReplayBuffer, recordReplay, replaySpan, stopOver } from "./replayBuffer";
 
 const incidentTypes = new Set(["impact", "contact", "partLost", "failure", "dnf"]);
 const supported = new Set([...incidentTypes, "pass", "mistake", "pit", "finished", "fastest", "flag"]);
@@ -17,7 +17,9 @@ export const createReplayArchive = (source, config = REPLAY) => {
   const clips = [];
   const pending = new Map();
   const links = new WeakMap();
-  const tail = Math.max(config.postSec, config.incidentPostSec || 0);
+  const usualTail = Math.max(config.postSec, config.incidentPostSec || 0);
+  // A pit stop is kept until the car has left its box (replay.pit), waitSec at most.
+  const tailOf = (event) => (event.type === "pit" && config.pit ? config.pit.waitSec : usualTail);
   const keep = Math.max(config.preSec, config.incidentPreSec || 0);
   const record = (tau, seek = false) => {
     if (seek) {
@@ -41,7 +43,7 @@ export const createReplayArchive = (source, config = REPLAY) => {
           break;
         }
       }
-      clip.sealed = tau >= clip.at + tail;
+      clip.sealed = tau >= clip.at + clip.tail || (clip.tail > usualTail && tau >= clip.at + usualTail && stopOver(clip, clip.carId, clip.at, config));
     }
   };
 
@@ -75,9 +77,10 @@ export const createReplayArchive = (source, config = REPLAY) => {
     const moment = Number.isFinite(event.t) && event.t >= 0 ? event.t : at;
     const span = replaySpan(ring);
     if (!span || moment < span.from || moment > span.to + 1 / ring.hz) return null;
-    const frames = ring.frames.filter((frame) => frame.tau >= moment - keep - 1 / ring.hz && frame.tau <= moment + tail + 1 / ring.hz);
+    const tail = tailOf(event);
+    const frames = ring.frames.filter((frame) => frame.tau >= moment - keep - (tail > usualTail && Number.isFinite(event.stationary) ? event.stationary : 0) - 1 / ring.hz && frame.tau <= moment + tail + 1 / ring.hz);
     const clip = {
-      type: event.type, carId: event.carId, otherId: other, lap: event.lap, at: moment, frames,
+      type: event.type, carId: event.carId, otherId: other, lap: event.lap, at: moment, tail, frames,
       sealed: span.to >= moment + tail,
     };
     clips.push(clip);
