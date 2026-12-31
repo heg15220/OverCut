@@ -566,13 +566,6 @@
   gap: var(--mn-s-4);
 }
 
-.wk-podium__stage {
-  overflow: hidden;
-  border: 1px solid var(--mn-hairline);
-  border-radius: var(--mn-r-2);
-  background: var(--mn-surface-0);
-}
-
 .wk-winner {
   display: flex;
   align-items: center;

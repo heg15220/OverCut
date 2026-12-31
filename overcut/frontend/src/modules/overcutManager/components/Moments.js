@@ -180,17 +180,7 @@ export default function Moments() {
         kicker={t(`Ronda ${moment.index + 1} de ${career.world.races.length} · Resultado`, `Round ${moment.index + 1} of ${career.world.races.length} · Result`)}
         title={raceName(race.name || "")}
         poster={<RacePoster summary={summary} name={race.name} teams={career.world.teams} />}
-        stage={
-          <PodiumStage
-            year={career.year}
-            cars={teamCars(
-              career,
-              podium.map((row) => row.teamId),
-            )}
-            label={t("Podio", "Podium")}
-            fallback={fallback}
-          />
-        }
+        stage={fallback}
         actions={
           <>
             <button

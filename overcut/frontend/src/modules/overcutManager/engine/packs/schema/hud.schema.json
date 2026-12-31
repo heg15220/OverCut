@@ -1022,9 +1022,10 @@
         "radio": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["enabled", "showSec", "bars", "widthPx", "heightPx", "chatHeightPx", "compactWidthPx", "compactHeightPx", "toggleHeightPx", "speakSecPerChar", "speakMinSec", "speakMaxSec"],
+          "required": ["untilFlag", "enabled", "showSec", "bars", "widthPx", "heightPx", "chatHeightPx", "compactWidthPx", "compactHeightPx", "toggleHeightPx", "speakSecPerChar", "speakMinSec", "speakMaxSec"],
           "properties": {
             "enabled": { "type": "boolean" },
+            "untilFlag": { "type": "array", "items": { "type": "string" } },
             "showSec": { "type": "number", "minimum": 1, "maximum": 60 },
             "bars": { "type": "integer", "minimum": 4, "maximum": 48 },
             "widthPx": { "$ref": "#/definitions/px" },

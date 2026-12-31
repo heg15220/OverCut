@@ -614,7 +614,10 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
     const parked = lateral(poseAt(circuit, frac(progressNow)), roll.lateral);
     return { ...parked, progress: progressNow, laps: done, parked: true, retiredRoll: roll.share, gone: roll.gone };
   }
-  if (car.status === "finished" && last && !last.retired && last.end <= tau && done >= history.length) {
+  const over = car.status === "finished" && last && !last.retired && last.end <= tau && done >= history.length;
+  // SIM-3 / RF-3D-04: past the flag the engine drives the car round one more lap (stepRace.js coolStep: its own speed, the
+  // pit wall, the weave) and its places are in the trail; without them (an older trail) it rolls on along the line.
+  if (over && !(b.p[index] >= done)) {
     const d = Math.min(0.55, (tau - last.end) / (lapRef * 1.8));
     return { ...poseAt(circuit, d), progress: done + d, laps: done, finished: true };
   }
@@ -690,6 +693,7 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
       (sim.surface === 0 || sim.surface === 1);
     if (tau - last.end > (blocking ? RETIRED.blockedSec : RETIRED.hideAfterSec)) sim.gone = true;
   }
+  if (over) sim.finished = true;
   return { ...lateral(centre, lat), roadHeading: centre.heading, progress, laps: done, lateral: lat, duel: b.duel[index], ...sim };
 };
 

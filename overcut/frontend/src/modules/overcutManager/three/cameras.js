@@ -1809,6 +1809,31 @@ const startEndShot = (cam, focus, circuit, { gridCount, world, aspect }) => {
 };
 
 /**
+ * The finish from the end of the straight (RF-3D-04; broadcast.json sequences.finish.line): one fixed camera on the
+ * axis of the straight looking back at the line, the flag and the pit wall. The lens closes from zoom.wideM to
+ * `width` metres across at the line while the car on air covers zoom.fromM to zoom.toM before it, and stays there: a
+ * car past the line changes nothing, so the next ones cross in the same picture. The line sits at zoom.lineY of the
+ * picture's half-height.
+ */
+const flagEndShot = (cam, focus, circuit, { gridCount, world, aspect }) => {
+  const real = Boolean(world?.field);
+  const place = startEndPlacement(circuit, cam, { world, gridCount });
+  const share = gantryShareOf(circuit);
+  const line = poseAt(circuit, share);
+  const roadY = real && world.heightAt ? world.heightAt(share) : 0;
+  const pos = new THREE.Vector3(place.x, (real ? place.ground : 0) + cam.height, place.z);
+  const far = Math.max(2, Math.hypot(line.x - pos.x, line.y - pos.z));
+  const L = circuit.length;
+  const left = wrap(share - (focus.share || 0)) * L;
+  const close = left > L / 2 ? 1 : 1 - THREE.MathUtils.smoothstep(left, cam.zoom.toM, cam.zoom.fromM);
+  const width = cam.zoom.wideM + (cam.width - cam.zoom.wideM) * close;
+  const fov = THREE.MathUtils.clamp(vfovOf((2 * Math.atan(width / 2 / far)) / RAD, aspect), SCRIPT_RIG.fovDeg.min, SCRIPT_RIG.fovDeg.max);
+  const tilt = Math.atan2(roadY - pos.y, far) - cam.zoom.lineY * (fov / 2) * RAD;
+  const look = new THREE.Vector3(line.x, pos.y + Math.tan(tilt) * far, line.y);
+  return { pos, look, fov, critDamp: SCRIPT_RIG.critDamp, lookLag: SCRIPT_RIG.critDamp, cameraId: cam.id, camType: "script", abs: real };
+};
+
+/**
  * The shot from a scriptRig camera: { pos, look, fov, critDamp, cameraId, camType: "script", abs }.
  * `focus` is Race3D's { x, y, z, heading } of the car on air; `opts` { gridCount (cars on the grid),
  * world ({ field } on a real circuit), aspect (the view's, for the head-on start's lens) }. A camera with
@@ -1818,6 +1843,7 @@ const startEndShot = (cam, focus, circuit, { gridCount, world, aspect }) => {
 export const scriptShot = (id, focus, circuit, { gridCount = 20, world = null, aspect = REF_ASPECT } = {}) => {
   const cam = SCRIPT_RIG.cams.find((entry) => entry.id === id);
   if (!cam || !circuit?.length) return null;
+  if (cam.zoom) return flagEndShot(cam, focus, circuit, { gridCount, world, aspect });
   if (cam.placement === "straightEnd") return startEndShot(cam, focus, circuit, { gridCount, world, aspect });
   const L = circuit.length;
   const sign = circuit.pit?.side || 1;
@@ -1827,6 +1853,8 @@ export const scriptShot = (id, focus, circuit, { gridCount = 20, world = null, a
       const y = focus.z + Math.sin(focus.heading) * alongM;
       return { x, y, heading: focus.heading };
     }
+    // On the middle of the road ahead of the subject: the road stands still and the car goes from side to side.
+    if (anchor === "road") return poseAt(circuit, wrap((focus.share || 0) + alongM / L));
     return poseAt(circuit, wrap((scriptAnchorM(anchor, gridCount, circuit) + alongM) / L));
   };
   const base = at(cam.anchor, cam.alongM);
@@ -1834,10 +1862,12 @@ export const scriptShot = (id, focus, circuit, { gridCount = 20, world = null, a
   const pz = base.y + Math.cos(base.heading) * sign * cam.sideM;
   const real = Boolean(world?.field);
   const level = real ? focus.y || 0 : 0;
-  const floor = real ? world.field.floorNear(px, pz, level) ?? level : 0;
+  // A camera by the line stands on the road there, not at the height of a car already far round the lap.
+  const stand = real && cam.anchor !== "subject" && cam.anchor !== "road" && world.heightAt ? world.heightAt(gantryShareOf(circuit)) ?? level : level;
+  const floor = real ? world.field.floorNear(px, pz, stand) ?? stand : 0;
   const pos = new THREE.Vector3(px, floor + cam.height, pz);
   // aimAnchor/aimAlongM: a look point of its own on the grid (startFront looks back down it from past the line).
-  const aimAt = cam.aim === "subject" ? { x: focus.x, y: focus.z } : cam.aimAnchor ? at(cam.aimAnchor, cam.aimAlongM || 0) : at(cam.aim === "gridMid" ? "gridMid" : cam.anchor);
+  const aimAt = cam.aim === "subject" ? { x: focus.x, y: focus.z } : cam.aim === "road" ? poseAt(circuit, wrap(focus.share || 0)) : cam.aimAnchor ? at(cam.aimAnchor, cam.aimAlongM || 0) : at(cam.aim === "gridMid" ? "gridMid" : cam.anchor);
   const look = new THREE.Vector3(aimAt.x, level + FRAMING.aimUpM, aimAt.y);
   // CAM-C4 (VIEW-10): aim 'gantry' looks gantryShare of the way from the anchor to the lights, so the
   // pole sitter and the gantry share the frame.
@@ -1852,7 +1882,8 @@ export const scriptShot = (id, focus, circuit, { gridCount = 20, world = null, a
   }
   const distance = pos.distanceTo(look);
   const fov = THREE.MathUtils.clamp((2 * Math.atan(cam.width / 2 / Math.max(2, distance)) * 180) / Math.PI, SCRIPT_RIG.fovDeg.min, SCRIPT_RIG.fovDeg.max);
-  return { pos, look, fov, critDamp: SCRIPT_RIG.critDamp, lookLag: SCRIPT_RIG.critDamp, cameraId: id, camType: "script", abs: real };
+  // `rigid` (the lap of honour): the camera goes with its car, with no lag behind it.
+  return { pos, look, fov, critDamp: SCRIPT_RIG.critDamp, lookLag: SCRIPT_RIG.critDamp, cameraId: id, camType: "script", abs: real, ...(cam.rigid ? { held: true } : {}) };
 };
 
 /** A script's `rig:<type>` shot: the fixed trackside camera of that type nearest the car (null if the rig has none). */

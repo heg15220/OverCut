@@ -236,6 +236,9 @@
       { "id": "startHeadOn", "anchor": "pole", "alongM": 160, "sideM": 3, "height": 10, "width": 70, "aim": "subject", "label": ["Frontal de la salida", "Start head-on"] },
       { "id": "lineHigh", "anchor": "line", "alongM": 70, "sideM": 16, "height": 15, "width": 40, "aim": "subject", "label": ["Meta desde arriba", "Finish from above"] },
       { "id": "lineSide", "anchor": "line", "alongM": 45, "sideM": 9, "height": 1.8, "width": 16, "aim": "subject", "label": ["Meta a ras de pista", "Finish line, low"] },
+      { "id": "flagEnd", "anchor": "line", "alongM": 0, "sideM": 0, "height": 8, "width": 19, "aim": "anchor", "placement": "straightEnd", "straight": { "stepM": 6, "maxDeviationDeg": 3, "maxOffAxisM": 3, "minM": 130, "maxM": 260, "backoffM": 15, "overheadM": 1 }, "zoom": { "wideM": 40, "fromM": 420, "toM": 120, "lineY": -0.12 }, "label": ["Meta de frente desde el final de la recta", "Finish head-on from the end of the straight"] },
+      { "id": "honour", "anchor": "subject", "alongM": 6.4, "sideM": -2.9, "height": 1.75, "width": 3.7, "aim": "subject", "rigid": true, "label": ["Vuelta de honor", "Lap of honour"] },
+      { "id": "weaveRun", "anchor": "road", "alongM": 26, "sideM": 0, "height": 3.2, "width": 12, "aim": "road", "rigid": true, "label": ["Zigzag de celebración", "Celebration weave"] },
       { "id": "startLightsLow", "anchor": "pole", "alongM": -18, "sideM": 7, "height": 1.0, "width": 34, "aim": "gantry", "gantryShare": 0.45, "label": ["Luces de salida a ras de pista", "Start lights, low"] },
       { "id": "startHigh", "anchor": "line", "alongM": 40, "sideM": 30, "height": 32, "width": 150, "aim": "subject", "label": ["Salida desde lo alto", "Start from above"] },
       { "id": "startEnd", "anchor": "line", "alongM": 0, "sideM": 0, "height": 4, "width": 12, "aim": "gantry", "placement": "straightEnd", "straight": { "stepM": 6, "maxDeviationDeg": 3, "maxOffAxisM": 3, "minM": 120, "maxM": 420, "backoffM": 15, "overheadM": 1 }, "frame": { "topAboveLightsM": 3, "lightsY": 0.5, "rowY": -0.72, "carHalfWidthM": 1.0, "rowPadM": 1.2, "fovMinDeg": 0.8 }, "label": ["Salida de frente desde el final de la recta", "Head-on start from the end of the straight"] },
@@ -318,11 +321,15 @@
     },
     "finish": {
       "status": "pending",
-      "note": "CAM-4: la meta. Con el evento finished del ganador (pos 1, §1.7, SIM-3) el realizador se queda con él (subject: winner) y luego da a cada coche que cruza la línea un plano corto (finisherShots: cámara cam de scriptRig, duración sacada con la semilla entre minSec y maxSec; un cruce de hace más de maxLagSec ya no se filma; sin nadie más en idleEndSec, o con todos fuera o con la bandera, se acaba y vuelve la TV por zonas al coche enfocado). La repetición del cruce con primer plano es de la repetición (replay.triggers.finish, CAM-3). Duraciones de diseño propio: la referencia (1,3-7 s por coche, cameras.md §7 y race-2 §6) solo para el orden de magnitud.",
-      "finisherShots": { "minSec": 1.5, "maxSec": 4, "cam": "lineSide", "maxLagSec": 6, "idleEndSec": 30 },
+      "note": "CAM-4: la meta. Con el evento finished del ganador (pos 1, §1.7, SIM-3) el realizador se queda con él (subject: winner) y luego da a cada uno de los maxPos primeros un plano de su celebración (finisherShots; 31/12/2026: a los demás no, tras el último vuelve al coche elegido por el usuario: cámara cam de scriptRig, duración sacada con la semilla entre minSec y maxSec; un cruce de hace más de maxLagSec ya no se filma; sin nadie más en idleEndSec, o con todos fuera o con la bandera, se acaba y vuelve la TV por zonas al coche enfocado). La repetición del cruce con primer plano es de la repetición (replay.triggers.finish, CAM-3). Duraciones de diseño propio: la referencia (1,3-7 s por coche, cameras.md §7 y race-2 §6) solo para el orden de magnitud.",
+      "approachM": 420,
+      "replayAfterSec": 45,
+      "line": { "cam": "flagEnd", "maxPos": 3, "holdGapSec": 10, "tailSec": 3, "takeM": 160, "note": "31/12/2026, a petición del usuario y con el GP de Australia de 2012 como referencia: la llegada se ve desde una sola cámara fija al final de la recta (scriptRig flagEnd), que cierra el zoom sobre la línea y la bandera mientras llega el líder (zoom.wideM a width metros de encuadre en la línea, de fromM a toM antes de ella; la línea a lineY de la altura de la imagen) y ve pasar a los maxPos primeros sin cambiar de plano si el siguiente viene a menos de holdGapSec; si viene a más, tailSec después del último se corta a los planos de celebración y se vuelve a esta cámara approachM antes de que llegue; takeM: metros antes de la línea a los que el rótulo pasa al siguiente. holdGapSec lo pide el usuario; el resto es diseño, pending." },
+      "finisherShots": { "maxPos": 3, "minSec": 4, "maxSec": 6, "cam": "honour", "maxLagSec": 45, "idleEndSec": 30 },
       "shots": [
-        { "trigger": "finished:winner", "cam": "lineHigh", "subject": "winner", "minSec": 3, "maxSec": 5 },
-        { "trigger": "next", "cam": "chase", "subject": "winner", "minSec": 3, "maxSec": 5 }
+        { "trigger": "finished:winner", "cam": "flagEnd", "subject": "winner" },
+        { "trigger": "next", "cam": "weaveRun", "subject": "winner", "minSec": 4, "maxSec": 5 },
+        { "trigger": "next", "cam": "honour", "subject": "winner", "minSec": 4, "maxSec": 5 }
       ]
     },
     "scDeploy": {

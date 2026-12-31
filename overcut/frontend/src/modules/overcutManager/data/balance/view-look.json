@@ -490,7 +490,7 @@
       "puncture": { "dropM": 0.05, "squash": 0.85, "rimSparksPerSec": 9, "minSpeedKmh": 35 }
     },
     "marshals": {
-      "$comment": "INCIDENTS INC-5 §5 (RF-3D-04, RF-SIM-10, RNF-02, RNF-05, RNF-07): comisarios de three/marshals/marshals.js con la figura del mecánico (data/pit-crew-assets.json, mono suit), en el puesto de un evento marshals (s, side) detrás del borde de la pista a postBehindEdgeM (sin anchura medida, roomM de media pista), perPost por puesto; la bandera (flagColours, flagSizeM) se agita a waveHz; con un coche (carId) parado o estrellado, pushers lo empujan desde el lado de la pista y, si hay fuego, uno con el extintor a extinguisherM. lingerSec: el puesto se queda sin un evento de cierre (flag none). bluePostEveryM: puestos fijos de bandera azul a lo largo de la vuelta; la enseña el primero por delante del doblado (pose.blueFlag). maxFigures: figuras por calidad; lodM: más lejos no se dibujan. Diseño propio (NV).",
+      "$comment": "INCIDENTS INC-5 §5 (RF-3D-04, RF-SIM-10, RNF-02, RNF-05, RNF-07): comisarios de three/marshals/marshals.js con la figura del mecánico (data/pit-crew-assets.json, mono suit), en el puesto de un evento marshals (s, side) detrás del borde de la pista a postBehindEdgeM (sin anchura medida, roomM de media pista), perPost por puesto; la bandera (flagColours, flagSizeM) se agita a waveHz; con un coche (carId) parado o estrellado, pushers lo empujan desde el lado de la pista y, si hay fuego, uno con el extintor a extinguisherM. Con bandera verde no queda nadie en la pista: el puesto dura lo que la amarilla de su curva (yellow.until) o la neutralización, y su gente se va en leaveSec segundos hasta quedar detrás de la barrera (barrier: primer obstáculo de más de heightM en la malla, buscado cada stepM hasta searchM; clearM por detrás; openGroundM desde el borde donde no hay). La bandera azul se enseña siempre desde ahí. bluePostEveryM: puestos fijos de bandera azul a lo largo de la vuelta; la enseña el primero por delante del doblado (pose.blueFlag). maxFigures: figuras por calidad; lodM: más lejos no se dibujan. Diseño propio (NV).",
       "status": "design",
       "source": "NV: valor de diseño sin medir (INCIDENTS §5), ajustado a ojo contra las referencias de F1M24 (trompo de OCO en Baréin, toque GAS-Sauber, choque múltiple de China) y la F1 real (vapor, aceite, fuego); verificar en la app",
       "suit": "#ff6d12",
@@ -506,7 +506,9 @@
       "pushers": 2,
       "extinguisherM": 1.6,
       "carGapM": 1.7,
-      "lingerSec": 120,
+      "leaveSec": 6,
+      "calledInPhases": ["IN_THIS_LAP", "RESTART"],
+      "barrier": { "stepM": 0.5, "searchM": 45, "heightM": 0.6, "depthM": 6, "clearM": 0.6, "openGroundM": 14 },
       "maxFigures": { "low": 4, "medium": 12, "high": 24 },
       "lodM": 220
     },
@@ -728,6 +730,7 @@
       "nightFrom": 0.5,
       "strength": { "day": 0.12, "night": 0.6, "rain": 0.3 },
       "threshold": 1,
+      "maxInput": 4,
       "radius": 0.4,
       "resolutionScale": 0.5
     },

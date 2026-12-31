@@ -1077,7 +1077,7 @@
         "marshals": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["$comment", "status", "source", "suit", "helmet", "perPost", "postBehindEdgeM", "roomM", "waveHz", "waveDeg", "flagSizeM", "flagColours", "pushers", "extinguisherM", "carGapM", "lingerSec", "maxFigures", "lodM", "bluePostEveryM"],
+          "required": ["$comment", "status", "source", "suit", "helmet", "perPost", "postBehindEdgeM", "roomM", "waveHz", "waveDeg", "flagSizeM", "flagColours", "pushers", "extinguisherM", "carGapM", "leaveSec", "calledInPhases", "barrier", "maxFigures", "lodM", "bluePostEveryM"],
           "properties": {
             "bluePostEveryM": { "$ref": "#/definitions/positive" },
             "$comment": { "type": "string" },
@@ -1110,7 +1110,21 @@
             "pushers": { "type": "integer", "minimum": 0, "maximum": 4 },
             "extinguisherM": { "$ref": "#/definitions/nonNegative" },
             "carGapM": { "$ref": "#/definitions/nonNegative" },
-            "lingerSec": { "$ref": "#/definitions/positive" },
+            "leaveSec": { "$ref": "#/definitions/positive" },
+            "calledInPhases": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "barrier": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["stepM", "searchM", "heightM", "depthM", "clearM", "openGroundM"],
+              "properties": {
+                "stepM": { "$ref": "#/definitions/positive" },
+                "searchM": { "$ref": "#/definitions/positive" },
+                "heightM": { "$ref": "#/definitions/positive" },
+                "depthM": { "$ref": "#/definitions/positive" },
+                "clearM": { "$ref": "#/definitions/nonNegative" },
+                "openGroundM": { "$ref": "#/definitions/positive" }
+              }
+            },
             "maxFigures": { "$ref": "#/definitions/byQuality" },
             "lodM": { "$ref": "#/definitions/positive" }
           }
@@ -1455,7 +1469,7 @@
         "bloom": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["$comment", "status", "byQuality", "nightFrom", "strength", "threshold", "radius", "resolutionScale"],
+          "required": ["$comment", "status", "byQuality", "nightFrom", "strength", "threshold", "maxInput", "radius", "resolutionScale"],
           "properties": {
             "$comment": { "type": "string" },
             "status": { "$ref": "#/definitions/status" },
@@ -1477,6 +1491,7 @@
               "properties": { "day": { "$ref": "#/definitions/nonNegative" }, "night": { "$ref": "#/definitions/nonNegative" }, "rain": { "$ref": "#/definitions/nonNegative" } }
             },
             "threshold": { "$ref": "#/definitions/nonNegative" },
+            "maxInput": { "type": "number", "exclusiveMinimum": 0 },
             "radius": { "$ref": "#/definitions/share" },
             "resolutionScale": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
           }

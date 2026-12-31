@@ -116,18 +116,20 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // 26/12/2026: all six re-recorded after 553b01b67 (RF-SIM-03/04/09/10: race control by incident, worn tyres, empty
   // tank; deliberate). The own-team mode (RF-CAR-06) gives the same six as that commit's engine.
   // 27/12/2026: all six re-recorded after the held blue flag (RF-SIM-01/10; stepRace.js blueFlagStep: new state arrays).
+  // 31/12/2026: all six re-recorded after the celebration at the flag (RF-3D-04; stepRace.js approachStep, celebrateStep:
+  // new state arrays and race-sim.json cooldown.follow*). Compared field by field with 19475498b: nothing else changes.
   const RECORDED = {
-    2024: "ea8cbed172fbe4d8eb2ae2e22479e6512d956e7a9b91959ad3d854d2cd683aad",
-    2012: "3a7d34876d74a5b4d347e93b09d9fc2c67d13955fcc3c4dd3054d5189fc12da9",
-    2026: "b144d4906fc780a3858167721cc858c9a6eb8566cd7fe52067622808f7582f6c",
+    2024: "3f450407937dcccf46c0840448d77a12b7a673006ee8bfd933df5b06f71bc75f",
+    2012: "2cc1c505ab4374d67616b8b7f322764394d926d6eeb6e264e6173bf786176581",
+    2026: "81a41a5246bf289ff7ac87a2a3be6d431381f8f8ac218ed4dd066e29d73caec0",
   };
   // RF-SIM-11 (12/12/2026). The new _sim.field and per-car fieldGrip
   // are part of the engine state, even in a dry race. Keep the legacy hashes
   // above and test both modes with the exact same sequence of commands.
   const LIVE = {
-    2024: "672f0d06be0fbee6a559d45266ab069194eaaf64419f0e5080c48df8b7e81f4a",
-    2012: "c22633d7007a5ccb9600ce4cb18a2ca4bd117e2b0e7b9d9a06dc1990bbd59aa3",
-    2026: "fa5baeff6d9e80e92e55c39b9d6ff7af6d357b425d10f7185110ccb89845f6c2",
+    2024: "86f1d7308f9e238db79f33086f471b2d9e57553d37b9ebe9a502de0b18fd80cf",
+    2012: "9ad5cc299709fc16d27020edcf70f047c7d627e4fe3869879bc0c5af62354aa4",
+    2026: "ae9800ac4a056552a69562a23fcedb7b9c8e9042dea8418275e91f2e2b9dbe3a",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {

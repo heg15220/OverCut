@@ -158,6 +158,17 @@ export const untilFires = (until, { start = null, outAt = null, now = 0, hold = 
   return false;
 };
 
+/** The leader's id on the last metres before the flag (`approachM`), else null. `laps` = the race's; `lapM` = the lap. */
+const flagApproach = ({ rows = [], laps, lapM }, cfg, onAir) => {
+  const lead = rows[0];
+  const left = (laps - lead?.pose?.progress) * lapM;
+  // Already on air: held over the line too, for the frames until the `finished` event arrives (else TV cuts in there).
+  return cfg?.approachM && left > (onAir ? -cfg.approachM : 0) && left < cfg.approachM && !lead.out && !lead.pose.inPit ? lead.car?.id ?? null : null;
+};
+
+/** Metres to the car's next crossing of the line: after the winner's flag, its last one (a lapped car's too). */
+const metresToLine = (row, lapM) => (Number.isFinite(row?.pose?.progress) && Number.isFinite(lapM) ? (1 - frac(row.pose.progress)) * lapM : Infinity);
+
 const isPre = (start) => Boolean(start) && (start.phase === "formation" || start.phase === "grid") && !(start.lights > 0);
 
 /** Who a shot films: the director's subject, the winner, the pole sitter (first row of the timing). */
@@ -202,24 +213,52 @@ export const stepScript = (prev, input = {}, scripts = SCRIPTS) => {
     return -1;
   };
 
-  // --- the finish: the winner's shots, then a short one per car that crosses the line.
+  // --- the finish: the winner's shots, then the celebration of the others in the first maxPos; after them the TV
+  // is the followed car's again.
+  const ahead = winner ? null : flagApproach(input, scripts.finish, prev?.name === "finish");
+  if (ahead !== null && !done.finish) {
+    // The leader comes up to the line: already on the shot that sees the car, the wall and the team on it.
+    const first = nextIndex("finish", 0);
+    if (first >= 0) return prev?.name === "finish" ? { ...prev, subjectId: ahead, scParked, done, ...keep } : cutTo("finish", first, { since: null, dur: null, subjectId: ahead });
+  }
   if (winner && !done.finish) {
     const cfg = scripts.finish;
     // The flag is on the race clock: the `finished` events carry race time (§1.7).
     const rt = Number.isFinite(input.tau) ? input.tau : now;
-    if (!prev || prev.name !== "finish") {
+    if (!prev || prev.name !== "finish" || prev.since === null) {
       // Whatever else was on air gives way to the flag.
       const first = nextIndex("finish", 0);
       if (first >= 0) return cutTo("finish", first, { since: rt, finisher: { seen: [winner.carId], last: winner.t } });
     } else {
       const fin = prev.finisher || { seen: [winner.carId], last: winner.t };
       const elapsed = rt - prev.since;
+      // Straight on to the others in the same step: not a frame of another camera in between.
+      const celebrations = (finisher) => stepScript({ ...IDLE(done, keep), name: "finish", active: true, since: rt, finisher }, input, scripts);
+      const wire = cfg.line;
+      if (wire) {
+        // The first ones cross in one picture from the end of the straight: held while the next is close enough, else
+        // left for the celebrations and taken again when that car comes up to the line.
+        const home = new Set(finished.map((event) => event.carId));
+        const crossed = finished.filter((event) => event.pos <= wire.maxPos).pop() || winner;
+        const next = (input.rows || []).find((row, k) => k < wire.maxPos && !row.out && !row.pose?.gone && !row.pose?.inPit && !row.pose?.finished && !home.has(row.car?.id)) || null;
+        const near = next !== null && metresToLine(next, input.lapM) < (cfg.approachM || 0);
+        const onLine = prev.cam === wire.cam;
+        if (onLine) {
+          const tail = rt - crossed.t < wire.tailSec;
+          const close = next !== null && !(next.lapsDown > 0) && next.interval < wire.holdGapSec && rt - crossed.t < wire.holdGapSec;
+          if (tail || near || close) return { ...prev, subjectId: near && metresToLine(next, input.lapM) < wire.takeM ? next.car.id : prev.subjectId, scParked, done, ...keep, finisher: fin };
+          const after = nextIndex("finish", fin.next ?? 1);
+          if (after >= 0) return cutTo("finish", after, { since: rt, finisher: { ...fin, next: after + 1 } });
+          return celebrations(fin);
+        }
+        if (near) return { ...cutTo("finish", 0, { since: rt, dur: null, finisher: fin }), subjectId: next.car.id };
+      }
       if (prev.index >= 0 && prev.cam && prev.subject !== "finisher") {
         // Still on the winner's shots.
         if (prev.dur !== null && elapsed >= prev.dur) {
           const next = nextIndex("finish", prev.index + 1);
-          if (next >= 0) return cutTo("finish", next, { since: rt, finisher: fin });
-          return { ...IDLE(done, keep), name: "finish", active: true, since: rt, finisher: fin };
+          if (next >= 0) return cutTo("finish", next, { since: rt, finisher: { ...fin, next: next + 1 } });
+          return celebrations(fin);
         }
         return { ...prev, scParked, done, ...keep, finisher: fin };
       }
@@ -228,7 +267,7 @@ export const stepScript = (prev, input = {}, scripts = SCRIPTS) => {
       if (onAir || !fs) return { ...prev, done, ...keep };
       // The next car that crossed the line and is still near it (an old crossing is not filmed late).
       const seen = new Set(fin.seen);
-      const fresh = finished.filter((event) => !seen.has(event.carId));
+      const fresh = finished.filter((event) => !seen.has(event.carId) && event.pos <= fs.maxPos);
       const stale = fresh.filter((event) => rt - event.t > fs.maxLagSec);
       const due = fresh.find((event) => rt - event.t <= fs.maxLagSec && event.t <= rt + 1e-9);
       const seenNow = [...fin.seen, ...stale.map((event) => event.carId)];
@@ -236,13 +275,13 @@ export const stepScript = (prev, input = {}, scripts = SCRIPTS) => {
         const lo = fs.minSec;
         const hi = Math.max(lo, fs.maxSec);
         const dur = lo + (hi - lo) * hash01(fnv(`${seed}|finish|${due.carId}|finisher`), due.pos);
-        return { name: "finish", index: -1, cam: fs.cam, subject: "finisher", subjectId: due.carId, since: rt, dur, active: true, scParked: false, done, finisher: { seen: [...seenNow, due.carId], last: due.t }, ...keep };
+        return { name: "finish", index: -1, cam: fs.cam, subject: "finisher", subjectId: due.carId, since: rt, dur, active: true, scParked: false, done, finisher: { ...fin, seen: [...seenNow, due.carId], last: due.t }, ...keep };
       }
       const last = Math.max(fin.last, ...finished.map((event) => event.t));
-      const everyone = (input.rows || []).every((row) => row.out || row.pose?.gone || row.pose?.finished);
+      const everyone = (input.rows || []).slice(0, fs.maxPos).every((row) => row.out || row.pose?.gone || row.pose?.finished);
       // Nobody left to film: the director goes back to the zones and the script is over.
       if ((everyone && (input.rows || []).length > 0) || rt - last > fs.idleEndSec) return IDLE({ ...done, finish: true }, keep);
-      return { ...IDLE(done, keep), name: "finish", active: true, since: prev.since, finisher: { seen: seenNow, last } };
+      return { ...IDLE(done, keep), name: "finish", active: true, since: prev.since, finisher: { ...fin, seen: seenNow, last } };
     }
   }
   if (done.finish || winner) return IDLE(done, keep);

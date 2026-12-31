@@ -146,18 +146,18 @@ describe("finish script", () => {
     return shots;
   };
 
-  test("the winner first, then a short shot per car that crosses; a late one is not filmed after the fact", () => {
+  test("the winner first, then the second and the third celebrating; after them the TV goes back to the followed car", () => {
     const shots = runFinish(11);
-    expect(shots[0].key).toBe("lineHigh|c0");
-    expect(shots[1].key).toBe("chase|c0");
-    const finishers = shots.filter((shot) => shot.key.startsWith("lineSide|")).map((shot) => shot.key.split("|")[1]);
-    // Every car is filmed once, in crossing order (c4 crosses on its own, later).
-    expect(finishers).toEqual(finishers.slice().sort());
-    expect(new Set(finishers).size).toBe(finishers.length);
-    expect(finishers).toContain("c4");
+    // The line from the end of the straight, then the weave and their shoulder.
+    expect(shots.slice(0, 3).map((shot) => shot.key)).toEqual(["flagEnd|c0", "weaveRun|c0", "honour|c0"]);
+    // The second and the third are filmed celebrating (celebration.json); nobody else takes the picture from the followed car.
+    expect(shots.filter((shot) => shot.key.startsWith("honour|")).map((shot) => shot.key)).toEqual(["honour|c0", "honour|c1", "honour|c2"]);
+    expect(shots.map((shot) => shot.key.split("|")[1])).not.toEqual(expect.arrayContaining(["c3"]));
+    expect(shots.map((shot) => shot.key.split("|")[1])).not.toEqual(expect.arrayContaining(["c4"]));
     expect(shots[shots.length - 1].key).toBe("tv");
+    expect(shots.filter((shot) => shot.key === "tv")).toHaveLength(1);
     const { minSec, maxSec } = SEQ.finish.finisherShots;
-    const lengths = shots.slice(0, -1).map((shot, k) => ({ shot, length: shots[k + 1].tau - shot.tau })).filter(({ shot }) => shot.key.startsWith("lineSide|"));
+    const lengths = shots.slice(0, -1).map((shot, k) => ({ shot, length: shots[k + 1].tau - shot.tau })).filter(({ shot }) => shot.key.startsWith("honour|") && shot.key !== "honour|c0");
     expect(lengths.length).toBeGreaterThan(0);
     lengths.forEach(({ length }) => {
       expect(length).toBeGreaterThanOrEqual(minSec - 0.11);
@@ -165,15 +165,59 @@ describe("finish script", () => {
     });
   });
 
-  test("a crossing older than maxLagSec is not filmed late", () => {
-    const events = finishedAt([["c0", 100, 1], ["c1", 100.5, 2]]);
+  test("a car outside the first maxPos is not filmed", () => {
+    const events = finishedAt([["c0", 100, 1], ["c1", 100.5, 4]]);
     const input = (tau) => ({ start: { phase: "out", lights: 0, t: 15 }, events, tau, seed: 4, year: 2024, subjectId: "c3", rows: rowsOf(4) });
     let state = stepScript(null, input(100));
-    [106, 112, 112.1].forEach((tau) => {
+    [101.6, 110.6, 116, 122, 122.1].forEach((tau) => {
       state = stepScript(state, input(tau));
     });
     expect(state.cam).toBeNull();
-    expect(state.finisher.seen).toContain("c1");
+  });
+
+  test("RF-3D-04: the shot along the wall is already on air when the leader comes up to the line", () => {
+    const rows = (progress) => rowsOf(3).map((row, k) => ({ ...row, pose: { ...row.pose, progress: progress - k * 0.01 } }));
+    const at = (state, progress, events = [], tau = 100) => stepScript(state, { start: { phase: "out", lights: 0, t: 15 }, events, tau, seed: 3, year: 2024, subjectId: "c1", rows: rows(progress), laps: 5, lapM: 5000 });
+    expect(at(null, 4.8).cam).toBeNull();
+    const coming = at(null, 4.96);
+    expect(coming).toMatchObject({ cam: "flagEnd", subjectId: "c0" });
+    // Over the line a few frames before the engine says so: no other camera cuts in.
+    expect(at(coming, 5.0002)).toMatchObject({ cam: "flagEnd", subjectId: "c0" });
+    const over = at(coming, 5.0001, finishedAt([["c0", 104, 1]]), 104);
+    expect(over).toMatchObject({ cam: "flagEnd", subjectId: "c0" });
+    expect(at(over, 5.03, finishedAt([["c0", 104, 1]]), 114.1).cam).toBe("weaveRun");
+  });
+
+  // Three cars at 60 m/s on a 5000 m lap, `gaps` seconds apart; what is on air until 45 s after the flag.
+  const comeHome = (gaps) => {
+    const lapM = 5000;
+    const v = 60;
+    const flags = [100, 100 + gaps[0], 100 + gaps[0] + gaps[1]];
+    let state = null;
+    const shots = [];
+    for (let k = 0; k <= 1000; k += 1) {
+      const tau = 95 + k / 20;
+      const rows = flags.map((t, i) => ({ car: { id: `c${i}` }, position: i + 1, interval: i ? gaps[i - 1] : undefined, lapsDown: 0, pose: { progress: 5 + ((tau - t) * v) / lapM, finished: tau >= t } }));
+      const events = finishedAt(flags.map((t, i) => [`c${i}`, t, i + 1]).filter((entry) => entry[1] <= tau));
+      state = stepScript(state, { start: { phase: "out", lights: 0, t: 15 }, events, tau, seed: 3, year: 2024, subjectId: "c0", rows, laps: 5, lapM });
+      if (shots[shots.length - 1]?.cam !== state.cam) shots.push({ cam: state.cam, tau });
+      flags.forEach((t, i) => Math.abs(tau - t) < 0.02 && expect(state).toMatchObject({ cam: "flagEnd", subjectId: `c${i}` }));
+    }
+    return shots.filter((shot) => shot.cam);
+  };
+
+  test("RF-3D-04: the first three less than holdGapSec apart cross in one shot, with no cut", () => {
+    const shots = comeHome([4, 9]);
+    expect(shots[0].cam).toBe("flagEnd");
+    expect(shots[1].tau).toBeGreaterThan(113 + SEQ.finish.line.tailSec - 0.1);
+    expect(shots.slice(1).map((shot) => shot.cam)).not.toContain("flagEnd");
+  });
+
+  test("RF-3D-04: further apart, the celebrations in between and back to the line for the next one", () => {
+    const shots = comeHome([20, 3]);
+    const cams = shots.map((shot) => shot.cam);
+    expect(cams.slice(0, 2)).toEqual(["flagEnd", "weaveRun"]);
+    expect(cams.filter((cam) => cam === "flagEnd")).toHaveLength(2);
   });
 
   test("deterministic by seed", () => {
@@ -247,8 +291,13 @@ describe("the director with scripts and inserts (CAM-4)", () => {
     let prev = directorState("c3", rows, events, [], { start: startAt(16), tau: 100, seed: 2, year: 2024 });
     expect(prev).toMatchObject({ shotKind: "script", subjectIds: ["c0"] });
     const more = [...events, { type: "finished", carId: "c1", t: 110, pos: 2 }];
-    for (let tau = 100; tau <= 111; tau += 0.5) prev = directorState("c3", rows, more, [], { start: startAt(16), tau, seed: 2, year: 2024, prev });
-    expect(prev).toMatchObject({ shotKind: "script", cameraId: "lineSide", subjectIds: ["c1"], reason: "finish" });
+    for (let tau = 100; tau <= 132; tau += 0.5) prev = directorState("c3", rows, more, [], { start: startAt(16), tau, seed: 2, year: 2024, prev });
+    expect(prev).toMatchObject({ shotKind: "script", cameraId: "honour", subjectIds: ["c1"], reason: "finish" });
+    // Then the TV is the followed car's again, not the next one to cross.
+    const all = rowsOf(4, { finished: ["c0", "c1", "c2", "c3"] });
+    for (let tau = 132; tau <= 150; tau += 0.5) prev = directorState("c3", all, [...more, { type: "finished", carId: "c2", t: 112, pos: 3 }, { type: "finished", carId: "c3", t: 112.5, pos: 4 }], [], { start: startAt(16), tau, seed: 2, year: 2024, prev });
+    expect(prev.subjectIds).toEqual(["c3"]);
+    expect(prev.shotKind).not.toBe("script");
   });
 
   test("an insert cuts to the driver's view on a chosen straight zone", () => {

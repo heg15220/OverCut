@@ -115,6 +115,7 @@ import DriverCard, { pitFuelDefault } from "./DriverCard";
 import { createCardRadio, mirrorBattle, pitCardOf, radioOf, sayOrder } from "./driverCardModel";
 import { tvShotOf } from "./tvDirector";
 import { PACING } from "../three/cutPacing";
+import BROADCAST_DATA from "../data/balance/broadcast.json";
 import { countdownReplacesBanners, createSectorClock, hasSectorTimes, incidentOf, lapCountdownOf, lapSectorsOf, lastLapOf, raceInLap, raceOutLap, sectorClockBest, sectorClockSectors, stepSectorClock, stopsOf, towerModeName, towerModesFor, yellowFlag } from "./tower";
 import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, engineChunk, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, raceTriggers, rateOf, reasonText, segmentName, speedsOf, stepCar, viewName, viewsOf } from "./playback";
 import useAutoSpeed from "./useAutoSpeed";
@@ -152,6 +153,7 @@ import { radioLine, worded } from "./radioLines";
 import { createDriverChannel, teamCalls } from "./driverRadio";
 import { useDriverVoice } from "./useDriverVoice";
 import driverRadioConfig from "../data/balance/driver-radio.json";
+import { soberRace } from "../engine/celebration";
 import { installHudPreview, previewCar, previewCountdown, previewEvents, previewFrame } from "./hudPreview";
 import { BROADCAST, battleTrendOf, broadcastViewOf, lapClockOf, radioNowOf, rpmScaleOf, showsIn, telemetryFrameOf } from "./broadcastModel";
 // HUD-R2: the pit-board skin of the zoned HUD, last so it dresses what the blocks' own sheets lay out.
@@ -867,6 +869,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
       start: startNow,
       sc: source.safetyCar(tau.current),
       year: current.year,
+      laps: current.laps,
+      lapM: circuit?.length,
       // INC-6: the replay's moment too, so the incident sequence knows its own replay (incidentSequence.js).
       replay: replay ? { trigger: replay.plan.trigger, subjectId: replay.plan.subjectId ?? null, otherId: replay.plan.otherId ?? null, at: replay.plan.at } : null,
       userIds: userCars.map((car) => car.id),
@@ -947,7 +951,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
         return;
       }
     }
-    const next = nextReplay(replayQueue.current, { tau: tau.current, buffer: replayBuffer, blocked: pitOnAir || replayGap || Boolean(incidentNow?.active) });
+    const next = nextReplay(replayQueue.current, { tau: tau.current, buffer: replayBuffer, blocked: pitOnAir || replayGap || Boolean(incidentNow?.active) || (cameraMode === "tv" && winnerFlagAt !== null && tau.current < winnerFlagAt + BROADCAST_DATA.sequences.finish.replayAfterSec) });
     replayQueue.current = next.queue;
     if (next.item) {
       const item = next.item;
@@ -1306,7 +1310,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
       ],
       tau.current,
     );
-    if (!replay && (!leaderFinished || (bannerQueue.current.offer && realNow < bannerQueue.current.until))) {
+    // Past the flag the picture is for who celebrates: nothing over it.
+    if (!replay && !leaderFinished) {
       banner = currentBanner(bannerQueue.current, realNow, tau.current);
     }
   }
@@ -1401,7 +1406,9 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   const airClock = showPlate ? lapClockOf(airRow.car.history || [], tau.current, BROADCAST.plate.lastLapHoldSec) : null;
   const airBest = showPlate ? (airRow.car.history || []).filter((lap) => lap.end <= tau.current && !lap.retired && !lap.deleted && !lap.pit && lap.lap > 1).reduce((best, lap) => Math.min(best, lap.end - lap.start), Infinity) : null;
   const radioOn = hudLive && !replay && BROADCAST.radio.enabled
-    ? radioNowOf(teamRadio.filter((message) => userCars.some((car) => car.id === message.carId) || !message.carId), source.radioTime, tau.current, BROADCAST.radio.showSec)
+    ? radioNowOf(teamRadio.filter((message) => (userCars.some((car) => car.id === message.carId) || !message.carId)
+      // No engine or tyre advice for a driver whose race is over: past the flag the radio is for the celebration.
+      && !(BROADCAST.radio.untilFlag.includes(message.kind) && flagOf[message.carId]?.t <= source.radioTime(message))), source.radioTime, tau.current, BROADCAST.radio.showSec)
     : null;
   const voice = useDriverVoice(radioOn?.message, audio, !replay && playing && !auto.held, speed, userCars);
 
@@ -1535,6 +1542,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
               crowd={{ country: current.race?.country ?? null, session: "race", events: visibleEvents, lightsOut: Boolean(introDone.current) || startNow.phase === "out", lastLap: displayLap >= current.laps }}
               // INCIDENTS INC-5 §3.2: the engine's impact, partLost, debris and marshals events for the debris and marshals.
               incidents={visibleEvents}
+              // RF-SIM-10: the marshals work under a neutralisation or a yellow, never under green.
+              neutralWindows={source.scWindows(leader?.car.id)}
+              // RF-3D-04 / RF-HIS-00: the first three celebrate past the flag, unless a real death was that weekend's news.
+              finish={{ laps: current.laps, sober: soberRace(current.race, current.year) }}
             />
         )}
         {!in3D && (

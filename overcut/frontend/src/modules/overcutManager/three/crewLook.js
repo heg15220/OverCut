@@ -61,12 +61,12 @@ export const wearHead = (figure, { head = "helmet", ears = false } = {}) => {
   return figure;
 };
 
-/** Dress a cloned figure: `kit` = { brand, year, short, name }, `who` a steady id for the skin and the hair. */
-export const dressCrew = (figure, kit, look, who) => {
+/** Dress a cloned figure: `kit` = { brand, year, short, name }, `who` a steady id for the skin and the hair; `tone` = colours by slot that win. */
+export const dressCrew = (figure, kit, look, who, tone = {}) => {
   wearHead(figure, look);
   const skin = pick(TINT.skin, `${who}|skin`);
   const hair = pick(TINT.hair, `${who}|hair`);
-  const plain = { gloves: TINT.gloves, boots: TINT.boots, visor: TINT.visor, balaclava: TINT.balaclava, ear_cups: TINT.ears, skin, hair, cap: kit.brand.colors.primary };
+  const plain = { gloves: TINT.gloves, boots: TINT.boots, visor: TINT.visor, balaclava: TINT.balaclava, ear_cups: TINT.ears, skin, hair, cap: kit.brand.colors.primary, ...tone };
   figure.traverse((node) => {
     if (!node.isMesh) return;
     const { material } = node;

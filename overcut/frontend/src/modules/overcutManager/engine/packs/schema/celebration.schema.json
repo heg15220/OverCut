@@ -1,0 +1,1064 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "celebration.json (RF-3D-04, RF-WKD-07, RF-HIS-00, RNF-07)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "$comment",
+    "status",
+    "sources",
+    "sober",
+    "lateral",
+    "weave",
+    "routines",
+    "after",
+    "cockpit",
+    "wall"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "$comment": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "source",
+        "derived",
+        "pending"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fact",
+          "status"
+        ],
+        "properties": {
+          "fact": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "source",
+              "derived",
+              "pending"
+            ]
+          }
+        }
+      }
+    },
+    "sober": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "withinDays"
+      ],
+      "properties": {
+        "withinDays": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "lateral": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edgeM",
+        "hugUntilM",
+        "clearM",
+        "maxWetness",
+        "gain",
+        "maxLatMps",
+        "latAccelMps2",
+        "lookSec",
+        "straightKappa",
+        "approach"
+      ],
+      "properties": {
+        "edgeM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hugUntilM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "clearM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxWetness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "gain": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxLatMps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "latAccelMps2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lookSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "straightKappa": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "approach": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fromM",
+            "behindSec",
+            "aheadM",
+            "maxLatMps"
+          ],
+          "properties": {
+            "fromM": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "behindSec": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "aheadM": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maxLatMps": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "weave": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amplitudeM",
+        "periodSec",
+        "aheadSec",
+        "easeSec"
+      ],
+      "properties": {
+        "amplitudeM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "periodSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "aheadSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "easeSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "routines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "1",
+        "2",
+        "3"
+      ],
+      "properties": {
+        "1": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "hug",
+              "weaveSec",
+              "gestures"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "hug": {
+                "type": "boolean"
+              },
+              "weaveSec": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "gestures": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": [
+                    {
+                      "enum": [
+                        "fist",
+                        "finger",
+                        "wave",
+                        "both",
+                        "clapHigh"
+                      ]
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -2
+                    },
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "2": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "hug",
+              "weaveSec",
+              "gestures"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "hug": {
+                "type": "boolean"
+              },
+              "weaveSec": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "gestures": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": [
+                    {
+                      "enum": [
+                        "fist",
+                        "finger",
+                        "wave",
+                        "both",
+                        "clapHigh"
+                      ]
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -2
+                    },
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "hug",
+              "weaveSec",
+              "gestures"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "hug": {
+                "type": "boolean"
+              },
+              "weaveSec": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "gestures": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": [
+                    {
+                      "enum": [
+                        "fist",
+                        "finger",
+                        "wave",
+                        "both",
+                        "clapHigh"
+                      ]
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -2
+                    },
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "after": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gesture",
+        "everySec",
+        "forSec"
+      ],
+      "properties": {
+        "gesture": {
+          "enum": [
+            "fist",
+            "finger",
+            "wave",
+            "both",
+            "clapHigh"
+          ]
+        },
+        "everySec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "forSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "cockpit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxDistanceM",
+        "easeSec",
+        "bothMaxWheelRad",
+        "palmTurnDeg",
+        "gestures",
+        "head"
+      ],
+      "properties": {
+        "maxDistanceM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "easeSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "glove": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "chainSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "handRate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bothMaxWheelRad": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "palmTurnDeg": {
+          "type": "number"
+        },
+        "gestures": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fist",
+            "finger",
+            "wave",
+            "both",
+            "clapHigh"
+          ],
+          "properties": {
+            "fist": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "hands",
+                "at",
+                "beatHz",
+                "shape"
+              ],
+              "properties": {
+                "hands": {
+                  "enum": [
+                    1,
+                    2
+                  ]
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "beatM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "swingM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "openM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "beatHz": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "shape": {
+                  "enum": [
+                    "punch",
+                    "sway"
+                  ]
+                }
+              }
+            },
+            "finger": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "hands",
+                "at",
+                "beatHz",
+                "shape"
+              ],
+              "properties": {
+                "hands": {
+                  "enum": [
+                    1,
+                    2
+                  ]
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "beatM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "swingM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "openM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "beatHz": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "shape": {
+                  "enum": [
+                    "punch",
+                    "sway"
+                  ]
+                }
+              }
+            },
+            "wave": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "hands",
+                "at",
+                "beatHz",
+                "shape"
+              ],
+              "properties": {
+                "hands": {
+                  "enum": [
+                    1,
+                    2
+                  ]
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "beatM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "swingM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "openM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "beatHz": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "shape": {
+                  "enum": [
+                    "punch",
+                    "sway"
+                  ]
+                }
+              }
+            },
+            "both": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "hands",
+                "at",
+                "beatHz",
+                "shape"
+              ],
+              "properties": {
+                "hands": {
+                  "enum": [
+                    1,
+                    2
+                  ]
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "beatM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "swingM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "openM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "beatHz": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "shape": {
+                  "enum": [
+                    "punch",
+                    "sway"
+                  ]
+                }
+              }
+            },
+            "clapHigh": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "hands",
+                "at",
+                "beatHz",
+                "shape"
+              ],
+              "properties": {
+                "hands": {
+                  "enum": [
+                    1,
+                    2
+                  ]
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "beatM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "swingM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "openM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "beatHz": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "shape": {
+                  "enum": [
+                    "punch",
+                    "sway"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "head": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wallDeg",
+            "standsDeg",
+            "upDeg",
+            "nodDeg",
+            "wallUntilSec",
+            "easeRate"
+          ],
+          "properties": {
+            "wallDeg": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "standsDeg": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "upDeg": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "nodDeg": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "wallUntilSec": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "easeRate": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "wall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spacingM",
+        "photoSpacingM",
+        "teamGapM",
+        "maxWallM",
+        "maxTopM",
+        "drawM",
+        "nearM",
+        "arriveLaps",
+        "untilSec",
+        "wakeM",
+        "partyM",
+        "railY",
+        "railAheadM",
+        "flagRiseM",
+        "uprightDeg",
+        "overDeg",
+        "turnDeg",
+        "headTurnDeg",
+        "easeRate",
+        "teamFromM",
+        "photoFromM",
+        "perTeam",
+        "photographers",
+        "marshal",
+        "bendShare",
+        "acts",
+        "after",
+        "capFrom",
+        "capShare",
+        "earsShare",
+        "glovedShare",
+        "plainClothes",
+        "plainTrim",
+        "flag"
+      ],
+      "properties": {
+        "spacingM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "photoSpacingM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "teamGapM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxWallM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxTopM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "drawM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "nearM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "arriveLaps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "untilSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wakeM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "partyM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railY": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railAheadM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "flagRiseM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "uprightDeg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "overDeg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "turnDeg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "headTurnDeg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "easeRate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "teamToM": {
+          "type": "number"
+        },
+        "flagReachM": {
+          "type": "number"
+        },
+        "teamFromM": {
+          "type": "number"
+        },
+        "photoFromM": {
+          "type": "number"
+        },
+        "perTeam": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "properties": {
+            "low": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "medium": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "high": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "photographers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "properties": {
+            "low": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "medium": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "high": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "marshal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "properties": {
+            "low": {
+              "type": "boolean"
+            },
+            "medium": {
+              "type": "boolean"
+            },
+            "high": {
+              "type": "boolean"
+            }
+          }
+        },
+        "bendShare": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "acts": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "hang",
+              "reach",
+              "punch",
+              "up",
+              "clap",
+              "film",
+              "wait"
+            ]
+          },
+          "minItems": 1
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "hang",
+              "reach",
+              "punch",
+              "up",
+              "clap",
+              "film",
+              "wait"
+            ]
+          },
+          "minItems": 1
+        },
+        "capFrom": {
+          "type": "integer"
+        },
+        "capShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "earsShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "glovedShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "plainClothes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "minItems": 1
+        },
+        "plainTrim": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "flag": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sizeM",
+            "poleM",
+            "swingDeg",
+            "swingHz",
+            "reachOut",
+            "lagSec",
+            "checks"
+          ],
+          "properties": {
+            "sizeM": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "poleM": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "swingDeg": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "swingHz": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "reachOut": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "lagSec": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

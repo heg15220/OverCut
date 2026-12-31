@@ -5,7 +5,12 @@
  * behind the edge of the road on its side (engine/trackData.js roadRoomAt, fx.marshals.postBehindEdgeM) - marshals in
  * orange overalls wave their flag; with a car stopped there (carId, the engine's motion STOPPED / CRASHED / PARKED or a
  * retired car) others push it from the track side towards the barrier, and when it burns (smoke kind fire) one holds
- * the extinguisher at its rear. A post stands from its event until one with flag "none" closes it, or lingerSec.
+ * the extinguisher at its rear.
+ *
+ * Nobody is on the circuit under green (RF-SIM-10): a post works only while its corner is under a yellow (the `yellow`
+ * events' `until`) or the race is neutralised (SC, VSC, red), and its people walk off behind the barrier leaveSec
+ * before the yellow clears, or from the moment the safety car is called in. The blue flags, shown under green, are
+ * always waved from behind the barrier.
  *
  * The figure is the pit crew's (data/pit-crew-assets.json, built by tools/assets/build_assets.py crew: MakeHuman CC0 body,
  * Miopass CC-BY helmet, own overalls), tinted with fx.marshals.suit and posed by hand from data/balance/pit-crew.json
@@ -51,10 +56,43 @@ const FLAG_TURN = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.35, 0, 
 const UPRIGHT = new THREE.Quaternion();
 
 /**
- * The posts on duty at `tau` from the event list (pure): Map post → { post, s, side, flag, carId, t }, the latest
- * event of each post at or before `tau`; a post whose latest flag is "none", or older than lingerSec, is off.
+ * RF-SIM-10: until when the post at `corner` may have people out at `tau` (pure): the end of the yellow there, or of the
+ * neutralisation (`windows` [{ from, to }], the race clock's; over leaveSec after the safety car is called in, or at the
+ * VSC's announced green) - the later one. null under green. A log without yellow times (the quick mode's) has only the windows.
  */
-export const postsAt = (events, tau, cfg = MARSHALS) => {
+export const dutyEndOf = (corner, events, tau, windows = [], cfg = MARSHALS) => {
+  let end = null;
+  const until = (t) => {
+    if (t > tau && (end === null || t > end)) end = t;
+  };
+  let red = -Infinity;
+  let calledIn = -Infinity;
+  (events || []).forEach((event) => {
+    const t = event ? eventTimeOf(event) : null;
+    if (t === null || t > tau) return;
+    if (event.type === "red") red = t;
+    if (event.type === "vsc-ending") calledIn = Math.max(t, (Number.isFinite(event.greenAt) ? event.greenAt : t) - cfg.leaveSec);
+    if (event.type === "sc-phase" && cfg.calledInPhases.includes(event.phase)) calledIn = t;
+  });
+  (events || []).forEach((event) => {
+    if (!event || event.type !== "yellow" || String(event.corner) !== String(corner) || !Number.isFinite(event.until)) return;
+    const t = eventTimeOf(event);
+    // The red flag clears the local yellows: from there on the stoppage's window counts.
+    if (t !== null && t <= tau && t >= red) until(event.until);
+  });
+  (windows || []).forEach((w) => {
+    if (tau < w.from || tau >= w.to) return;
+    until(calledIn >= w.from ? Math.min(w.to, calledIn + cfg.leaveSec) : w.to);
+  });
+  return end;
+};
+
+/**
+ * The posts on duty at `tau` from the event list (pure): Map post → { post, s, side, flag, carId, t }, the latest
+ * event of each post at or before `tau`; a post whose latest flag is "none", or whose corner is green again
+ * (dutyEndOf), is off. `leave` 0..1: how far its people have walked off to be behind the barrier by then.
+ */
+export const postsAt = (events, tau, windows = [], cfg = MARSHALS) => {
   const latest = new Map();
   (events || []).forEach((event) => {
     if (!event || event.type !== "marshals") return;
@@ -65,7 +103,9 @@ export const postsAt = (events, tau, cfg = MARSHALS) => {
     if (!prev || t >= prev.t) latest.set(key, { ...event, t, key });
   });
   latest.forEach((post, key) => {
-    if (post.flag === "none" || tau - post.t > cfg.lingerSec) latest.delete(key);
+    const end = post.flag === "none" ? null : dutyEndOf(post.post, events, tau, windows, cfg);
+    if (end === null) latest.delete(key);
+    else post.leave = Math.min(1, Math.max(0, 1 - (end - tau) / cfg.leaveSec));
   });
   return latest;
 };
@@ -81,23 +121,52 @@ export const bluePostsAt = (shares, length, cfg = MARSHALS) => {
 };
 
 /**
+ * RF-SIM-10: metres from the road's edge to the far side of the barrier, seen on the circuit's own mesh (pure): going out
+ * from the edge, the first thing that stands barrierM above the ground there, and past it. `profile(d)` = the height (m)
+ * of what is `d` metres out over the road, or null off the mesh. Without a barrier in searchM, openGroundM.
+ */
+export const behindBarrierM = (profile, cfg = MARSHALS) => {
+  const { stepM, searchM, heightM, clearM, openGroundM } = cfg.barrier;
+  let ground = 0;
+  for (let d = stepM; d <= searchM; d += stepM) {
+    const h = profile(d);
+    if (h === null || !Number.isFinite(h)) continue;
+    if (h - ground < heightM) {
+      ground = h;
+      continue;
+    }
+    // Past it: where the ground is down again, or right behind its face when something tall goes on (a stand).
+    for (let far = d + stepM; far <= d + cfg.barrier.depthM; far += stepM) {
+      const y = profile(far);
+      if (y !== null && Number.isFinite(y) && y - ground < heightM) return far + clearM;
+    }
+    return null;
+  }
+  return openGroundM;
+};
+
+/**
  * Where the figures of a post stand (pure): [{ role: "flag" | "push" | "extinguisher", x, z, face }] in the world
  * (`face` = the angle in the xz plane they look along). `place` = { x, z, heading } of the post's lap point on the
  * centreline, `edge` the road's edge on the post's side (m from the centreline, signed), `car` the stopped car
- * ({ x, z, yaw, fire }) or null.
+ * ({ x, z, yaw, fire }) or null, `safeM` the metres from the edge to behind the barrier (behindBarrierM): where a blue
+ * flag is shown and where everybody is once `post.leave` is 1.
  */
-export const postLayout = (post, place, edge, car, cfg = MARSHALS) => {
+export const postLayout = (post, place, edge, car, cfg = MARSHALS, safeM = cfg.barrier.openGroundM) => {
   const side = post.side < 0 ? -1 : 1;
   const nx = -Math.sin(place.heading);
   const nz = Math.cos(place.heading);
   const out = [];
-  const lat = edge + side * cfg.postBehindEdgeM;
+  const leave = post.leave || 0;
+  const out0 = post.flag === "blue" ? safeM : cfg.postBehindEdgeM + (Math.max(safeM, cfg.postBehindEdgeM) - cfg.postBehindEdgeM) * leave;
+  const lat = edge + side * out0;
   const towardTrack = Math.atan2(-nz * side, -nx * side);
   for (let k = 0; k < cfg.perPost; k += 1) {
     const along = (k - (cfg.perPost - 1) / 2) * 1.4;
     out.push({ role: "flag", x: place.x + nx * lat + Math.cos(place.heading) * along, z: place.y + nz * lat + Math.sin(place.heading) * along, face: towardTrack });
   }
-  if (car) {
+  // The car is left behind when they walk off: nobody pushes it with the green about to come.
+  if (car && leave === 0) {
     // Pushers on the track side of the car, facing it (pushing it towards the barrier on the post's side).
     const half = 1.0 + cfg.carGapM;
     const cx = Math.cos(car.yaw);
@@ -118,6 +187,7 @@ export const waveAngle = (tau, k = 0, cfg = MARSHALS) => cfg.waveDeg * DEG * Mat
 /**
  * The marshals: `{ object, update(input), ready, dispose(), stats }`.
  *   update({ tau, events, circuit, poseAt(share) → {x, y, heading}, roomAt(share) → {lo, hi} | null,
+ *            heightAt(share, x, z) → m over the road | null, windows [{ from, to }] (the neutralisations),
  *            groundAt(share, lat, x, z) → y, carAt(carId) → { x, y, z, yaw, motion, fire, retired } | null, camera })
  */
 export const createMarshals = ({ quality = "medium", renderer = null, manifest = CREW_ASSETS, load = loadGltfUrl } = {}) => {
@@ -224,6 +294,26 @@ export const createMarshals = ({ quality = "medium", renderer = null, manifest =
     member.built = true;
   };
 
+  // Behind the barrier at each place, read once on the circuit's mesh (again when the mesh arrives).
+  const safe = new Map();
+  let safeOf = null;
+  const safeAt = (circuit, heightAt, share, side, edge, place) => {
+    if (safeOf !== heightAt) {
+      safe.clear();
+      safeOf = heightAt;
+    }
+    if (!heightAt) return MARSHALS.barrier.openGroundM;
+    const key = `${Math.round(share * circuit.length)}|${side}`;
+    if (!safe.has(key)) {
+      const nx = -Math.sin(place.heading) * side;
+      const nz = Math.cos(place.heading) * side;
+      const x0 = place.x - Math.sin(place.heading) * edge;
+      const z0 = place.y + Math.cos(place.heading) * edge;
+      safe.set(key, behindBarrierM((d) => heightAt(share, x0 + nx * d, z0 + nz * d)));
+    }
+    return safe.get(key);
+  };
+
   const camPos = new THREE.Vector3();
   const swing = new THREE.Quaternion();
   const axis = new THREE.Vector3(0, 0, 1);
@@ -239,7 +329,7 @@ export const createMarshals = ({ quality = "medium", renderer = null, manifest =
     cloth.attributes.position.needsUpdate = true;
   };
 
-  const update = ({ tau, events = [], circuit = null, poseAt = null, roomAt = null, groundAt = null, carAt = null, camera = null, blue = [] } = {}) => {
+  const update = ({ tau, events = [], circuit = null, poseAt = null, roomAt = null, groundAt = null, carAt = null, camera = null, blue = [], windows = [], heightAt = null } = {}) => {
     if (!Number.isFinite(tau) || !circuit || !poseAt) {
       pool.forEach((m) => {
         m.root.visible = false;
@@ -247,7 +337,7 @@ export const createMarshals = ({ quality = "medium", renderer = null, manifest =
       return;
     }
     // The incidents' posts first: with the figures pool full, a yellow is never lost to a blue.
-    const posts = [...postsAt(events, tau).values(), ...bluePostsAt(blue, circuit.length)];
+    const posts = [...postsAt(events, tau, windows).values(), ...bluePostsAt(blue, circuit.length)];
     stats.posts = posts.length;
     if (camera) camPos.setFromMatrixPosition(camera.matrixWorld);
     let used = 0;
@@ -261,7 +351,11 @@ export const createMarshals = ({ quality = "medium", renderer = null, manifest =
       const edge = room ? (side > 0 ? room.hi : room.lo) : side * MARSHALS.roomM;
       const carInfo = post.carId !== undefined && post.carId !== null && carAt ? carAt(post.carId) : null;
       const stoppedCar = carInfo && (STOPPED_MOTIONS.has(carInfo.motion) || carInfo.retired) ? carInfo : null;
-      const layout = postLayout(post, place, edge, stoppedCar);
+      const safeM = safeAt(circuit, heightAt, share, side, edge, place);
+      // No room behind it (a stand or a building against the barrier): no blue flag from there.
+      if (safeM === null && post.flag === "blue") return;
+      const layout = postLayout(post, place, edge, stoppedCar, MARSHALS, safeM ?? MARSHALS.postBehindEdgeM);
+      if (safeM === null && post.leave >= 1) return;
       layout.forEach((slot, k) => {
         if (used >= capacity) return;
         const y = groundAt ? groundAt(share, edge, slot.x, slot.z) : place.y || 0;

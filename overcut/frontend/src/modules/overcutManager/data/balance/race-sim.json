@@ -411,11 +411,15 @@
     "pendingNote": "abortChance (salida abortada y vuelta de formación extra, art. 45, la carrera se acorta una vuelta) y pitStart (salida desde el pit lane, art. 44.2) no se simulan hasta tener frecuencia por era (f1db no la guarda): null = no ocurre. La vuelta de formación no cambia la temperatura del neumático: el modo rápido ya sale con la goma de después de la formación (race.js tyreTemp); se enganchará a engine/tyres/thermal.js (SIM-6) cuando exista."
   },
   "cooldown": {
-    "$comment": "SIM-3 vuelta-enfriamiento (RF-WKD-07, RF-3D-04, RNF-07; FIA 2024 art. 59.3: tras la bandera los coches van por el circuito directamente al parc fermé). El coche que termina sigue una vuelta como fantasma (fuera del anillo: sin duelos, sin tráfico, sin pit lane, sin tiradas) a lapFactor × la vuelta base y se aparta hacia el lado del pit lane; luego se para. No cambia ningún resultado. lapFactor de OpenF1 car_data, Baréin 2024: la última vuelta de 5412 m antes de parar dura 176,7 s (1, con celebración), 158,8 s (11) y 158,2 s (55); mediana 158,8 / 96,57 s = 1,64. slowDownSec (constante de tiempo de la frenada desde el ritmo de carrera y del desplazamiento lateral) y lateralMetres son comportamiento sin medir: pending.",
+    "$comment": "SIM-3 vuelta-enfriamiento (RF-WKD-07, RF-3D-04, RNF-07; FIA 2024 art. 59.3: tras la bandera los coches van por el circuito directamente al parc fermé). El coche que termina sigue una vuelta como fantasma (fuera del anillo: sin duelos, sin tráfico, sin pit lane, sin tiradas) a lapFactor × la vuelta base y se aparta hacia el lado del pit lane; luego se para. No cambia ningún resultado. lapFactor de OpenF1 car_data, Baréin 2024: la última vuelta de 5412 m antes de parar dura 176,7 s (1, con celebración), 158,8 s (11) y 158,2 s (55); mediana 158,8 / 96,57 s = 1,64. slowDownSec (constante de tiempo de la frenada desde el ritmo de carrera y del desplazamiento lateral) y lateralMetres son comportamiento sin medir: pending. followM: distancia que guarda con el fantasma de delante, a la que tiende en followSec segundos sin bajar de followSlowest × su velocidad de crucero ni frenar más de followDecelMps2 (tras un coche de seguridad el grupo se abre en vez de superponerse); diseño, pending.",
     "lapFactor": 1.64,
     "slowDownSec": 8,
     "lateralMetres": 3,
-    "pending": ["slowDownSec", "lateralMetres"]
+    "followM": 16,
+    "followSec": 1.5,
+    "followSlowest": 0.4,
+    "followDecelMps2": 9,
+    "pending": ["slowDownSec", "lateralMetres", "followM", "followSec", "followSlowest", "followDecelMps2"]
   },
   "radio": {
     "$comment": "SIM-4 eventos-duelo (RF-CMD-03, F1M24-GAMEPLAY §2.7): la radio del ingeniero a los pilotos del jugador en el modo por pasos, atada a los eventos de duelo y a los huecos en la línea (engine/sim/duel.js battleRadio, lineRadio; state.radio, tipos battle-*). gaining: el de delante a menos de withinSec y le recortas al menos minGainSecPerLap desde la línea anterior; closing: lo mismo con el de detrás. attackFailed / passed / defended / lost: al resolverse un duelo en el que está el coche del jugador. quietSec: segundos de carrera antes de repetir el mismo mensaje al mismo piloto. Umbrales de comportamiento de diseño propio (no son hechos de la F1 ni valores del juego de referencia, del que solo se toma la idea del ciclo «le recortas, no ha salido, conseguido»); el modo rápido conserva su radio por vuelta (golden sin cambios).",

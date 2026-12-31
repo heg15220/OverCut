@@ -252,7 +252,7 @@ const filmed = (focusId, rows, events, rig, clock, config) => {
   const tau = Number.isFinite(clock.tau) ? clock.tau : now;
   // CAM-4: the pre-race, the start and the finish scripts (snapshot.start and the `finished` events,
   // §1.7); with neither the script stays idle and the director films as before.
-  const script = stepScript(prev?.script ?? null, { start: clock.start ?? null, events, tau, viewSec: clock.viewSec, seed: clock.seed ?? 0, year: clock.year, subjectId, rows, skipPreRace: clock.skipPreRace, zones: clock.zones });
+  const script = stepScript(prev?.script ?? null, { start: clock.start ?? null, events, tau, viewSec: clock.viewSec, seed: clock.seed ?? 0, year: clock.year, subjectId, rows, skipPreRace: clock.skipPreRace, zones: clock.zones, laps: clock.laps, lapM: clock.lapM });
   const sequence = stepSequence(prev?.sequence ?? null, { carId: subjectId, pose: subject.pose, tau, seed: clock.seed ?? 0, etaSec: etaToBox(subject.pose) });
   // CAM-5: the safety car leaving the pits (`clock.sc`, snapshot.sc of §1.7; absent = nothing) takes the
   // air over the pit sequence and the zones - the start and finish scripts keep theirs. The subject

@@ -40,12 +40,26 @@
         "status": {"$ref": "#/definitions/status"},
         "note": {"type": "string"},
         "crewLeadSec": {"$ref": "#/definitions/secOrNull"},
+        "approachM": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
+        "replayAfterSec": {"type": "number", "minimum": 0, "maximum": 120},
+        "line": {
+          "type": "object", "additionalProperties": false, "required": ["cam", "maxPos", "holdGapSec", "tailSec", "takeM"],
+          "properties": {
+            "cam": {"$ref": "#/definitions/cameraId"},
+            "maxPos": {"type": "integer", "minimum": 1, "maximum": 10},
+            "holdGapSec": {"type": "number", "minimum": 0, "maximum": 60},
+            "tailSec": {"type": "number", "minimum": 0, "maximum": 20},
+            "takeM": {"type": "number", "minimum": 0, "maximum": 1000},
+            "note": {"type": "string"}
+          }
+        },
         "finisherShots": {
           "oneOf": [
             {"type": "null"},
             {
               "type": "object", "additionalProperties": false, "required": ["minSec", "maxSec"],
               "properties": {
+                "maxPos": {"type": "integer", "minimum": 1, "maximum": 30},
                 "minSec": {"type": "number", "minimum": 0},
                 "maxSec": {"type": "number", "minimum": 0},
                 "cam": {"$ref": "#/definitions/cameraId"},
@@ -125,16 +139,26 @@
       "required": ["id", "anchor", "alongM", "sideM", "height", "width", "aim", "label"],
       "properties": {
         "id": {"$ref": "#/definitions/cameraId"},
-        "anchor": {"enum": ["pole", "gridMid", "gridBack", "scParked", "line", "subject"]},
+        "anchor": {"enum": ["pole", "gridMid", "gridBack", "scParked", "line", "subject", "road"]},
         "alongM": {"type": "number", "minimum": -500, "maximum": 500},
         "sideM": {"type": "number", "minimum": -200, "maximum": 200},
         "height": {"type": "number", "minimum": 0, "maximum": 200},
         "width": {"type": "number", "exclusiveMinimum": 0, "maximum": 500},
-        "aim": {"enum": ["anchor", "subject", "gridMid", "gantry"]},
+        "aim": {"enum": ["anchor", "subject", "road", "gridMid", "gantry"]},
         "gantryShare": {"type": "number", "minimum": 0, "maximum": 1},
+        "rigid": {"type": "boolean"},
         "aimAnchor": {"enum": ["pole", "gridMid", "gridBack", "scParked", "line"]},
         "aimAlongM": {"type": "number", "minimum": -500, "maximum": 500},
         "placement": {"enum": ["straightEnd"]},
+        "zoom": {
+          "type": "object", "additionalProperties": false, "required": ["wideM", "fromM", "toM", "lineY"],
+          "properties": {
+            "wideM": {"type": "number", "exclusiveMinimum": 0, "maximum": 500},
+            "fromM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
+            "toM": {"type": "number", "minimum": 0, "maximum": 2000},
+            "lineY": {"type": "number", "minimum": -1, "maximum": 1}
+          }
+        },
         "straight": {
           "type": "object", "additionalProperties": false, "required": ["stepM", "maxDeviationDeg", "maxOffAxisM", "minM", "maxM", "backoffM", "overheadM"],
           "properties": {

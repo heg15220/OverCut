@@ -1560,12 +1560,16 @@
     "cooldown": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["lapFactor", "slowDownSec", "lateralMetres", "pending"],
+      "required": ["lapFactor", "slowDownSec", "lateralMetres", "followM", "followSec", "followSlowest", "followDecelMps2", "pending"],
       "properties": {
         "$comment": { "type": "string" },
         "lapFactor": { "type": "number", "minimum": 1 },
         "slowDownSec": { "$ref": "#/definitions/positive" },
         "lateralMetres": { "$ref": "#/definitions/nonNegative" },
+        "followM": { "$ref": "#/definitions/positive" },
+        "followSec": { "$ref": "#/definitions/positive" },
+        "followSlowest": { "type": "number", "minimum": 0, "maximum": 1 },
+        "followDecelMps2": { "$ref": "#/definitions/positive" },
         "pending": { "type": "array", "items": { "type": "string" } }
       }
     },

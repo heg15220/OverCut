@@ -470,6 +470,7 @@
     },
     "radio": {
       "enabled": true,
+      "untilFlag": ["battery", "fuel", "fuel-dry"],
       "showSec": 8,
       "bars": 18,
       "widthPx": 452,

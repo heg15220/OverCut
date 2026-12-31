@@ -1,0 +1,593 @@
+{
+  "version": 1,
+  "$comment": "RF-3D-04, RF-WKD-07, RNF-05, RNF-07: lo que se ve en la bandera a cuadros. lateral (engine/sim/stepRace.js): approach = en los últimos fromM metros el coche de los tres primeros que llega solo (nadie a menos de behindSec por detrás ni de aheadM por delante) se va al lado del muro de boxes antes de la línea, solo en lo que se dibuja; pasada la línea sigue a edgeM del borde del asfalto hasta hugUntilM y después hace zigzag (weave) mientras haya recta durante aheadSec, weaveSec segundos en total. Nunca con otro coche a menos de clearM, ni en mojado por encima de maxWetness, siempre dentro del asfalto. No cambia ningún resultado. routines: por puesto, gestos [gesto, desde, hasta] en segundos desde la línea (negativo: antes de cruzarla). cockpit: dónde van las manos respecto al centro del casco (m: delante, arriba, hacia su lado) y cómo laten; dos manos fuera del volante solo con el volante casi recto. wall: la gente del muro (three/celebration): el equipo de cada uno subido a la valla y doblado sobre ella, fotógrafos y el comisario con la bandera a cuadros. Con una muerte en esos días (sober, RF-HIS-00) no hay celebración.",
+  "status": "derived",
+  "sources": [
+    {
+      "fact": "El coche cruza junto al muro de boxes y el equipo, asomado por encima de la valla y por los huecos, estira los brazos hacia él; el piloto lleva un brazo vertical junto al casco (Vettel, Sepang 2010, foto aportada por el usuario)",
+      "status": "source"
+    },
+    {
+      "fact": "El brazo ya está en alto unos metros antes de la línea, y hay fotógrafos detrás del muro (Vettel, Sepang 2010, foto aportada por el usuario)",
+      "status": "source"
+    },
+    {
+      "fact": "Una docena de mecánicos hombro con hombro, subidos a la valla y doblados por la cintura, con los brazos colgando y los puños cerrados; el coche con la rueda junto a la línea blanca del muro (Alonso, Yeda 2023, foto aportada por el usuario)",
+      "status": "source"
+    },
+    {
+      "fact": "El comisario se asoma desde un puesto elevado y ondea la bandera a cuadros a brazo estirado (Hockenheim 2019, foto aportada por el usuario)",
+      "status": "source"
+    },
+    {
+      "fact": "El ganador cruza junto al muro de boxes, con el equipo asomado a la valla, y levanta un brazo (Norris, Abu Dabi 2025)",
+      "url": "https://www.youtube.com/watch?v=8QkugFzZKV4",
+      "status": "source"
+    },
+    {
+      "fact": "Coches junto al muro con el equipo en la valla (China 2005, Hungría 2014, Australia 2019) y puño en alto en el cockpit (Bottas, Australia 2019)",
+      "url": "https://www.youtube.com/watch?v=SWk_g7EWZjQ",
+      "status": "source"
+    },
+    {
+      "fact": "El equipo asomado al muro con los brazos fuera (Malasia 2017) y el coche pegado al muro (España 2016)",
+      "url": "https://www.youtube.com/watch?v=qvJ0JDnLK6M",
+      "status": "source"
+    },
+    {
+      "fact": "Un dedo levantado y los dos brazos en alto (Vettel)",
+      "url": "https://www.youtube.com/watch?v=4PNHHiuCWyI",
+      "status": "source"
+    },
+    {
+      "fact": "Las dos manos fuera del volante al ganar (Brambilla, Austria 1975)",
+      "url": "https://racingnews365.com/f1-driver-crashes-car-moments-after-first-grand-prix-win",
+      "status": "source"
+    },
+    {
+      "fact": "Zigzag, aplauso por encima del casco, saludo a las gradas y qué hacen el segundo y el tercero: petición del usuario, sin fuente encontrada",
+      "status": "pending"
+    },
+    {
+      "fact": "Tiempos, distancias y amplitudes: comportamiento de diseño propio, sin medir",
+      "status": "pending"
+    }
+  ],
+  "lateral": {
+    "edgeM": 0.2,
+    "hugUntilM": 270,
+    "clearM": 16,
+    "maxWetness": 0.25,
+    "gain": 3,
+    "maxLatMps": 8,
+    "latAccelMps2": 14,
+    "lookSec": 0.9,
+    "straightKappa": 0.0022,
+    "approach": {
+      "fromM": 430,
+      "behindSec": 1.2,
+      "aheadM": 45,
+      "maxLatMps": 4
+    }
+  },
+  "weave": {
+    "amplitudeM": 2.9,
+    "periodSec": 3.1,
+    "aheadSec": 1.7,
+    "easeSec": 0.7
+  },
+  "routines": {
+    "1": [
+      {
+        "id": "finger-wall",
+        "hug": true,
+        "weaveSec": 22,
+        "gestures": [
+          [
+            "finger",
+            -0.7,
+            2.6
+          ],
+          [
+            "fist",
+            2.9,
+            6.2
+          ],
+          [
+            "finger",
+            6.5,
+            9.2
+          ],
+          [
+            "both",
+            9.6,
+            13
+          ],
+          [
+            "wave",
+            13.6,
+            20
+          ],
+          [
+            "clapHigh",
+            21,
+            26
+          ],
+          [
+            "fist",
+            27,
+            31
+          ],
+          [
+            "wave",
+            33,
+            44
+          ]
+        ]
+      },
+      {
+        "id": "fist-wall",
+        "hug": true,
+        "weaveSec": 22,
+        "gestures": [
+          [
+            "fist",
+            -0.6,
+            3.4
+          ],
+          [
+            "finger",
+            3.7,
+            6.6
+          ],
+          [
+            "wave",
+            7,
+            10.4
+          ],
+          [
+            "both",
+            10.9,
+            14.4
+          ],
+          [
+            "clapHigh",
+            15.2,
+            19.5
+          ],
+          [
+            "wave",
+            21,
+            29
+          ],
+          [
+            "finger",
+            31,
+            35
+          ],
+          [
+            "wave",
+            37,
+            46
+          ]
+        ]
+      },
+      {
+        "id": "both-wall",
+        "hug": true,
+        "weaveSec": 22,
+        "gestures": [
+          [
+            "finger",
+            -0.7,
+            1.2
+          ],
+          [
+            "both",
+            1.6,
+            4.8
+          ],
+          [
+            "fist",
+            5.1,
+            9.4
+          ],
+          [
+            "wave",
+            10,
+            16
+          ],
+          [
+            "clapHigh",
+            17,
+            22
+          ],
+          [
+            "both",
+            24,
+            28
+          ],
+          [
+            "wave",
+            30,
+            42
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "id": "wall-wave",
+        "hug": true,
+        "weaveSec": null,
+        "gestures": [
+          [
+            "fist",
+            0.2,
+            3
+          ],
+          [
+            "wave",
+            3.4,
+            8.2
+          ],
+          [
+            "clapHigh",
+            8.5,
+            11.6
+          ],
+          [
+            "wave",
+            11.9,
+            15.5
+          ],
+          [
+            "fist",
+            15.8,
+            19
+          ],
+          [
+            "wave",
+            21,
+            29
+          ],
+          [
+            "fist",
+            30,
+            33
+          ],
+          [
+            "wave",
+            34,
+            44
+          ]
+        ]
+      },
+      {
+        "id": "clap",
+        "hug": false,
+        "weaveSec": null,
+        "gestures": [
+          [
+            "wave",
+            0.6,
+            4.6
+          ],
+          [
+            "clapHigh",
+            4.9,
+            8.4
+          ],
+          [
+            "fist",
+            8.7,
+            11.8
+          ],
+          [
+            "wave",
+            12.1,
+            17
+          ],
+          [
+            "clapHigh",
+            17.3,
+            20
+          ],
+          [
+            "wave",
+            22,
+            29
+          ],
+          [
+            "clapHigh",
+            30,
+            33
+          ],
+          [
+            "wave",
+            34,
+            44
+          ]
+        ]
+      }
+    ],
+    "3": [
+      {
+        "id": "fist-wave",
+        "hug": true,
+        "weaveSec": 7,
+        "gestures": [
+          [
+            "fist",
+            0.1,
+            3.6
+          ],
+          [
+            "wave",
+            3.9,
+            9
+          ],
+          [
+            "clapHigh",
+            9.3,
+            12.4
+          ],
+          [
+            "wave",
+            12.7,
+            17
+          ],
+          [
+            "fist",
+            17.3,
+            21
+          ],
+          [
+            "wave",
+            23,
+            30
+          ],
+          [
+            "fist",
+            31,
+            34
+          ],
+          [
+            "wave",
+            35,
+            44
+          ]
+        ]
+      },
+      {
+        "id": "wave",
+        "hug": false,
+        "weaveSec": null,
+        "gestures": [
+          [
+            "wave",
+            0.4,
+            5.5
+          ],
+          [
+            "fist",
+            5.8,
+            9.4
+          ],
+          [
+            "wave",
+            9.7,
+            14.6
+          ],
+          [
+            "clapHigh",
+            14.9,
+            18
+          ],
+          [
+            "wave",
+            18.3,
+            22
+          ],
+          [
+            "fist",
+            23,
+            27
+          ],
+          [
+            "wave",
+            28,
+            38
+          ]
+        ]
+      }
+    ]
+  },
+  "after": {
+    "gesture": "wave",
+    "everySec": 14,
+    "forSec": 6
+  },
+  "cockpit": {
+    "maxDistanceM": 90,
+    "easeSec": 0.28,
+    "chainSec": 0.8,
+    "glove": [
+      "#17181b",
+      "#c9c4b6"
+    ],
+    "handRate": 13,
+    "bothMaxWheelRad": 0.35,
+    "palmTurnDeg": 80,
+    "gestures": {
+      "fist": {
+        "hands": 1,
+        "at": [
+          0.09,
+          0.25,
+          0.25
+        ],
+        "beatM": 0.13,
+        "beatHz": 1.9,
+        "shape": "punch"
+      },
+      "finger": {
+        "hands": 1,
+        "at": [
+          0.05,
+          0.35,
+          0.2
+        ],
+        "beatM": 0.03,
+        "beatHz": 1.2,
+        "shape": "punch"
+      },
+      "wave": {
+        "hands": 1,
+        "at": [
+          0.0,
+          0.34,
+          0.27
+        ],
+        "swingM": 0.13,
+        "beatHz": 1.5,
+        "shape": "sway"
+      },
+      "both": {
+        "hands": 2,
+        "at": [
+          0.02,
+          0.3,
+          0.27
+        ],
+        "beatM": 0.08,
+        "beatHz": 1.7,
+        "shape": "punch"
+      },
+      "clapHigh": {
+        "hands": 2,
+        "at": [
+          0.08,
+          0.35,
+          0.03
+        ],
+        "openM": 0.15,
+        "beatHz": 2.5,
+        "shape": "sway"
+      }
+    },
+    "head": {
+      "wallDeg": 24,
+      "standsDeg": 30,
+      "upDeg": 7,
+      "nodDeg": 4,
+      "wallUntilSec": 3.2,
+      "easeRate": 5
+    }
+  },
+  "sober": {
+    "withinDays": 3
+  },
+  "wall": {
+    "perTeam": {
+      "low": [
+        0,
+        0,
+        0
+      ],
+      "medium": [
+        8,
+        4,
+        4
+      ],
+      "high": [
+        13,
+        7,
+        6
+      ]
+    },
+    "photographers": {
+      "low": 0,
+      "medium": 3,
+      "high": 5
+    },
+    "marshal": {
+      "low": true,
+      "medium": true,
+      "high": true
+    },
+    "teamFromM": 24,
+    "teamToM": 90,
+    "flagReachM": 12,
+    "photoFromM": -13,
+    "spacingM": 0.5,
+    "photoSpacingM": 1.7,
+    "teamGapM": 1.5,
+    "maxWallM": 14,
+    "maxTopM": 4.2,
+    "drawM": 420,
+    "nearM": 60,
+    "arriveLaps": 0.2,
+    "untilSec": 32,
+    "wakeM": 190,
+    "partyM": 55,
+    "railY": 1.02,
+    "railAheadM": 0.2,
+    "flagRiseM": 0.55,
+    "uprightDeg": 6,
+    "overDeg": 72,
+    "bendShare": [
+      0.55,
+      0.28,
+      0.17
+    ],
+    "turnDeg": 24,
+    "headTurnDeg": 58,
+    "easeRate": 11,
+    "acts": [
+      "hang",
+      "reach",
+      "hang",
+      "punch",
+      "hang",
+      "film",
+      "reach",
+      "hang",
+      "punch"
+    ],
+    "after": [
+      "up",
+      "clap",
+      "up",
+      "punch",
+      "up"
+    ],
+    "capFrom": 1985,
+    "capShare": 0.3,
+    "earsShare": 0.3,
+    "glovedShare": 0.45,
+    "plainClothes": [
+      "#23272e",
+      "#5b6470",
+      "#d9d6cd",
+      "#7a3b46",
+      "#2f4a3a"
+    ],
+    "plainTrim": "#c8c4b8",
+    "flag": {
+      "sizeM": [
+        1.05,
+        0.8
+      ],
+      "poleM": 1.35,
+      "swingDeg": 58,
+      "swingHz": 0.95,
+      "reachOut": 0.42,
+      "lagSec": 0.17,
+      "checks": [
+        8,
+        6
+      ]
+    }
+  }
+}

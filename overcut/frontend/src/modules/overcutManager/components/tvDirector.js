@@ -16,7 +16,7 @@
 import { directorState } from "./director/directorState";
 import { t } from "./texts";
 
-export const tvShotOf = ({ focusId, rows = [], events = [], battle = null, cars = [], rig = [], prev = null, now = 0, tau, seed, start = null, config, sc, year, userLock, replay, userIds } = {}) => {
+export const tvShotOf = ({ focusId, rows = [], events = [], battle = null, cars = [], rig = [], prev = null, now = 0, tau, seed, start = null, config, sc, year, userLock, replay, userIds, laps, lapM } = {}) => {
   const directorRows = Array.isArray(battle) ? rows.map((row) => ({ ...row, battle: battle[cars.indexOf(row.car)] })) : rows;
   // HUD-4 (start-finish-scripts, the hook): the race clock and seed for the pit sequences (CAM-3) and the
   // start (§1.7 snapshot.start) for CAM-4's start sequence; `events` already carries each car's `finished`.
@@ -26,6 +26,8 @@ export const tvShotOf = ({ focusId, rows = [], events = [], battle = null, cars 
   const extra = {
     ...(sc !== undefined ? { sc } : {}),
     ...(Number.isFinite(year) ? { year } : {}),
+    // RF-3D-04: how far the leader is from the flag, for the shot that waits for them there.
+    ...(Number.isFinite(laps) && Number.isFinite(lapM) ? { laps, lapM } : {}),
     ...(userLock ? { userLock } : {}),
     ...(replay ? { replay } : {}),
     ...(Array.isArray(userIds) ? { userIds } : {}),

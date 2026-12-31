@@ -39,9 +39,6 @@ import { gridModels, worthIt } from "../three/assets/prefetch";
 import { circuitAssetFor } from "../three/assets/manifest";
 import "./styles/weekend.css";
 
-// The 3D podium brings three.js with it; fetched only when a result is shown in a browser that can draw it.
-const Podium = React.lazy(() => import("../three/Podium"));
-
 const STAGES = ["practice", "qualifying", "strategy", "race", "result"];
 const SPRINT_STAGES = ["practice", "qualifying", "sprint", "strategy", "race", "result"];
 
@@ -880,18 +877,6 @@ function Result({ onContinue }) {
       <div className="wk-c12"><TiaDecisions summary={summary} /></div>
       <div className="wk-c7">
         <Panel icon={IconFlagWave} title={t("Bandera a cuadros", "Chequered flag")} meta={teams[career.teamId].name} className="wk-podium">
-          {podium.length === 3 && canRender3D() && (
-            <div className="wk-podium__stage">
-              <React.Suspense fallback={<div className="oc-podium-loading"><IconTrophy size={30} />{t("Podio", "Podium")}</div>}>
-                <Podium
-                  year={career.year}
-                  height={240}
-                  label={t("Podio", "Podium")}
-                  cars={podium.map((row) => ({ color: teams[row.teamId]?.color, color2: teams[row.teamId]?.color2, name: teams[row.teamId]?.name, teamRef: teams[row.teamId]?.custom ? null : row.teamId }))}
-                />
-              </React.Suspense>
-            </div>
-          )}
           <ul className="wk-own" aria-label={t("Tus pilotos", "Your drivers")}>
             {own.map((row) => (
               <li key={row.driverId} className={row.points > 0 ? "is-points" : ""}>

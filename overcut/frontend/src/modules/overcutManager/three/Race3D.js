@@ -136,6 +136,8 @@ import { createSmokeSystem, emittersOf, smokeLightOf, windOf, SMOKE } from "./fx
 import { createDebrisSystem } from "./fx/debris";
 import { damageLookOf } from "./fx/carDamage";
 import { createMarshals } from "./marshals/marshals";
+import { createPitWallTeams } from "./celebration/pitWallTeam";
+import { CELEBRATION, gestureAt, routineOf } from "../engine/celebration";
 import { applyInjected, installInjectHook } from "./fx/incidentInject";
 import { offRoadMotion } from "./racingLine";
 import { hideStrays, own, roadTopOf } from "./fx/strays";
@@ -262,11 +264,40 @@ const partCopyOf = (state, id, part) => {
   return copy;
 };
 
-export default function Race3D({ active = true, onPhase, onFailure, circuit, year, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null, incidents = null }) {
+const frac01 = (x) => ((x % 1) + 1) % 1;
+
+/** RF-3D-04: the cars about to take the flag in the first three places: { [carId]: { pos, sec (negative) } }. */
+const partyComing = (items, flagged, laps, length) => {
+  const taken = Object.keys(flagged).length;
+  const out = {};
+  items.filter((item) => !flagged[item.car.id] && !item.pose.gone && !item.pose.finished && !item.pose.inPit && item.pose.progress < laps && item.pose.progress > laps - 0.1)
+    .sort((a, b) => b.pose.progress - a.pose.progress)
+    .slice(0, Math.max(0, 3 - taken))
+    .forEach((item, k) => {
+      if (item.pose.v > 5) out[item.car.id] = { pos: taken + k + 1, sec: (-(laps - item.pose.progress) * length) / item.pose.v };
+    });
+  return out;
+};
+
+/** RF-SIM-10: the mesh's height over the road beside it, for the marshals' barrier (one function per height field). */
+const marshalHeightOf = (state) => {
+  const { field } = state;
+  if (!field) return null;
+  if (state.marshalHeight?.field !== field) {
+    const read = (share, x, z) => {
+      const y = field.topNear(x, z);
+      return y === null ? null : y - (state.heightAt ? state.heightAt(share) : 0);
+    };
+    state.marshalHeight = { field, read };
+  }
+  return state.marshalHeight.read;
+};
+
+export default function Race3D({ active = true, onPhase, onFailure, circuit, year, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null, incidents = null, neutralWindows = null, finish = null }) {
   const ownTeams = useManager()?.career?.world?.teams;
   const mount = useRef(null);
   const props = useRef({});
-  props.current = { active, onPhase, onFailure, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd, incidents };
+  props.current = { active, onPhase, onFailure, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd, incidents, neutralWindows, finish };
   const world = useRef(null);
 
   // Renderer, sky, sun and camera: once.
@@ -324,6 +355,10 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     const marshals = createMarshals({ quality: level, renderer });
     own(marshals.object, "marshals");
     scene.add(marshals.object);
+    // RF-3D-04: the teams of the first three on the pit wall for the flag (three/celebration/pitWallTeam.js).
+    const wallTeams = createPitWallTeams({ quality: level, renderer, year });
+    own(wallTeams.object, "pit-wall-teams");
+    scene.add(wallTeams.object);
     if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") installInjectHook(window);
     // LOOK-C4 (VIEW-07): rain streaks in a box around the camera, as many as the rain rate asks for at this
     // quality (three/rain/fog.js), placed from the race seed and clock each frame.
@@ -352,7 +387,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
       lightRig: null, envKey: null, envTarget: null, envPending: false, envBaker: createEnvironmentBaker(renderer), flood: null, floodlit: false, shadowSetup,
       wetPaint: createWetPaint(), sunLit: null, pitLimitKmh: null,
       raining: false, assetScene: null, detail: null,
-      quality: level, qualityLevel: LOOK.quality.levels[level], sparks, smoke, debris, marshals, smokeLight: new THREE.Color(1, 1, 1), exposure: createExposure(), post: null, dome: null, look: null, lookCtx: null,
+      quality: level, qualityLevel: LOOK.quality.levels[level], sparks, smoke, debris, marshals, wallTeams, smokeLight: new THREE.Color(1, 1, 1), exposure: createExposure(), post: null, dome: null, look: null, lookCtx: null,
       track: null, carObjects: new Map(), tags: new Map(), pitCrew: null, safetyCar: null, rig: [], camState: {},
       cam: { pos: new THREE.Vector3(0, 50, 0), look: new THREE.Vector3(), heading: 0 }, last: performance.now(),
     };
@@ -471,6 +506,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
       smoke.dispose();
       debris.dispose();
       marshals.dispose();
+      wallTeams.dispose();
       nightDome.dispose();
       state.envTarget?.dispose();
       state.envBaker.dispose();
@@ -875,6 +911,14 @@ function step(state, props, dt) {
   // Development only (INCIDENTS INC-5 QA): synthetic §3 poses and events (three/fx/incidentInject.js).
   const injectedEvents = process.env.NODE_ENV !== "production" && !replayed ? applyInjected(rawItems, tau, circuit) : [];
   const items = rawItems.map((item) => ({ ...item, pose: onRacingLine(circuit, item.pose) }));
+  // RF-3D-04 (engine/celebration.js): who crossed the line in the first three places, and how long ago.
+  const flagged = {};
+  const { finish } = props;
+  if (finish && !finish.sober) (props.incidents || []).forEach((event) => {
+    if (event.type === "finished" && event.pos <= 3 && event.t <= tau) flagged[event.carId] = { pos: event.pos, sec: tau - event.t };
+  });
+  // And who is about to: the arm goes up before the line (celebration.json routines, negative seconds).
+  const coming = finish && !finish.sober ? partyComing(items, flagged, finish.laps, circuit.length) : {};
 
   // Side by side: a car right behind another pulls out of its wake.
   const length = circuit.length;
@@ -1042,7 +1086,17 @@ function step(state, props, dt) {
     if (object.userData.setSteer && Number.isFinite(entry.steerWheel)) {
       const driverDistance = camera.position.distanceTo(object.position);
       object.userData.driver?.setBodyDistance?.(driverDistance);
-      object.userData.setSteer(entry.steerWheel, driverDistance < IK_MAX_DISTANCE);
+      const party = flagged[car.id] || coming[car.id];
+      const cheer = party && !pose.inPit ? gestureAt(routineOf({ pos: party.pos, carId: car.id }), party.sec) : null;
+      if (party || entry.partied) {
+        entry.partied = Boolean(party);
+        const { wallDeg, standsDeg, wallUntilSec } = CELEBRATION.cockpit.head;
+        const pits = circuit.pit?.side > 0 ? 1 : -1;
+        // At their team on the wall, then at the stands they wave to. The hand is the one away from the pits.
+        const look = !party || pose.inPit ? 0 : party.sec > -1 && party.sec < wallUntilSec ? pits * wallDeg : cheer?.id === "wave" ? -pits * standsDeg : 0;
+        object.userData.driver?.cheer?.(cheer && { ...cheer, hand: pits > 0 ? 0 : 1 }, look, simDt);
+      }
+      object.userData.setSteer(entry.steerWheel, driverDistance < (party ? CELEBRATION.cockpit.maxDistanceM : IK_MAX_DISTANCE));
     }
     // RF-3D-05 / RF-SIM-08 (three/aeroFlaps.js): the DRS / active-aero flaps follow the engine's opening
     // in this frame's pose (live or replayed), eased over race time so they travel as the real ones do
@@ -1907,10 +1961,33 @@ function step(state, props, dt) {
       });
     }
     if (state.marshals) {
-      state.marshals.update({ tau, events: incidentEvents, circuit, poseAt: (share) => poseAt(circuit, share), roomAt: (share) => roadRoomAt(circuit, share), groundAt, carAt, camera, blue: items.filter((item) => item.pose.blueFlag && !item.pose.gone && !item.pose.inPit).map((item) => item.pose.progress) });
+      state.marshals.update({ tau, events: incidentEvents, circuit, poseAt: (share) => poseAt(circuit, share), roomAt: (share) => roadRoomAt(circuit, share), groundAt, carAt, camera, windows: props.neutralWindows || [], heightAt: marshalHeightOf(state), blue: items.filter((item) => item.pose.blueFlag && !item.pose.gone && !item.pose.inPit).map((item) => item.pose.progress) });
+    }
+    if (state.wallTeams) {
+      const running = items.filter((item) => !item.pose.gone && Number.isFinite(item.pose.progress));
+      const first = running.slice().sort((a, b) => (flagged[a.car.id]?.pos ?? 9) - (flagged[b.car.id]?.pos ?? 9) || b.pose.progress - a.pose.progress).slice(0, 3);
+      // The car the marshal and the photographers look at: the next one to the line, or the last one over it.
+      const toLine = running.filter((item) => !item.pose.finished).map((item) => ({ id: item.car.id, left: 1 - frac01(item.pose.progress) })).sort((a, b) => a.left - b.left)[0];
+      const roadOf = (share) => (state.heightAt ? state.heightAt(share) : 0);
+      state.wallTeams.update({
+        tau, camera, sober: !finish || finish.sober, cars: first.map((item) => item.car), dt: simDt,
+        lapsLeft: first.length && finish ? finish.laps - first[0].pose.progress : Infinity,
+        finished: Object.fromEntries(Object.entries(flagged).map(([id, entry]) => [id, entry.sec])),
+        shares: Object.fromEntries(running.map((item) => [item.car.id, frac01(item.pose.progress)])),
+        at: Object.fromEntries(running.map((item) => [item.car.id, state.carObjects.get(item.car.id)?.object.position])),
+        next: toLine?.id ?? first[0]?.car.id ?? null,
+        place: {
+          circuit, heightAt: marshalHeightOf(state), line: gantryShareOf(circuit), poseAt: (share) => poseAt(circuit, share),
+          edgeAt: (share, side) => {
+            const room = roadRoomAt(circuit, share);
+            return room ? (side > 0 ? room.hi : -room.lo) : (circuit.width || 12) / 2;
+          },
+          floorAt: Object.assign((share, x, z) => state.field?.floorNear(x, z, roadOf(share), 3) ?? roadOf(share), { road: roadOf }),
+        },
+      });
     }
     if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") {
-      window.__ocFx = { smoke: state.smoke?.stats, debris: state.debris?.stats, marshals: state.marshals?.stats, sparks: state.sparks?.stats };
+      window.__ocFx = { smoke: state.smoke?.stats, debris: state.debris?.stats, marshals: state.marshals?.stats, wallTeams: state.wallTeams?.stats, flag: { lapsLeft: finish ? finish.laps - Math.max(0, ...items.map((item) => item.pose.progress || 0)) : null, first: flagged, cam: props.cameraBus?.current?.id ?? null }, sparks: state.sparks?.stats };
     }
   }
 

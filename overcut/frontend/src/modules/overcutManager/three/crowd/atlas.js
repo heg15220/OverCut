@@ -215,6 +215,36 @@ const flagInk = (code, u, v, band) => {
       }
       return crescent || mark || (!turkey && v >= 0.5) ? 1 : 0;
     }
+    // Three equal bands with something over them (their other inks come after the third).
+    case "pt":
+      if ((u - 0.4) ** 2 * 2.56 + y * y < 0.03) return (u - 0.4) ** 2 * 2.56 + y * y < 0.008 ? 4 : 3;
+      return u < 0.4 ? 0 : 1;
+    case "ar": return r < 0.0075 ? 3 : Math.floor(v * 3);
+    case "in": return r < 0.02 && (r > 0.0145 || r < 0.0008 || Math.cos(12 * Math.atan2(y, x)) > 0.8) ? 3 : Math.floor(v * 3);
+    case "co":
+    case "ve": return v < 0.5 && code === "co" ? 0 : code === "co" ? (v < 0.75 ? 1 : 2) : Math.floor(v * 3);
+    // Crosses: the Nordic ones towards the hoist, the Swiss one in the middle.
+    case "fi":
+    case "se":
+    case "dk": {
+      const arm = code === "dk" ? 0.07 : code === "se" ? 0.1 : 0.135;
+      return Math.abs(y) < arm || Math.abs((u - 0.36) * 1.6) < arm ? 1 : 0;
+    }
+    case "ch": return (Math.abs(x) < 0.1 && Math.abs(y) < 0.31) || (Math.abs(y) < 0.1 && Math.abs(x) < 0.31) ? 1 : 0;
+    case "nz": {
+      if (u < 0.5 && v < 0.5) return unionJack(2 * u, 2 * v);
+      const star = Math.min(...[[0.38, -0.3], [0.38, 0.29], [0.2, -0.05], [0.54, -0.1]].map(([sx, sy]) => (x - sx) ** 2 + (y - sy) ** 2));
+      return star < 0.0022 ? 1 : star < 0.0042 ? 2 : 0;
+    }
+    case "za": {
+      const wedge = 0.5 - Math.abs(y) - x - 0.8;
+      if (wedge > 0.14) return 5;
+      if (wedge > 0.07) return 4;
+      const from = Math.abs(Math.abs(y) - Math.max(0, 0.5 - (x + 0.8) * 1));
+      if (Math.abs(y) < 0.1 || from < 0.12) return 1;
+      if (Math.abs(y) < 0.165 || from < 0.18) return 3;
+      return y < 0 ? 0 : 2;
+    }
     default: return band;
   }
 };

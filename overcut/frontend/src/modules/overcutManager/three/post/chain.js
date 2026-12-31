@@ -154,6 +154,9 @@ export const createPostChain = async ({ renderer, scene, camera, quality = "medi
       const setSize = pass.setSize.bind(pass);
       pass.setSize = (w, h) => setSize(Math.max(1, Math.round(w * B.resolutionScale)), Math.max(1, Math.round(h * B.resolutionScale)));
       pass.enabled = false;
+      // One pixel of a floodlight's glint on the paint is worth hundreds: unclamped it blooms into a white square that jumps about.
+      const bright = pass.materialHighPassFilter;
+      if (bright?.fragmentShader) bright.fragmentShader = bright.fragmentShader.replace("texture2D( tDiffuse, vUv )", `min( texture2D( tDiffuse, vUv ), vec4( ${B.maxInput.toFixed(1)} ) )`);
       passes.bloom = pass;
     }
     if (id === "output") passes.output = new OutputPass();

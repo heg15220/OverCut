@@ -25,7 +25,10 @@ import { paintDesign, painterFrame } from "./helmetPainter";
 import { carSpec, proceduralWheelFrame } from "../carBody";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils";
 import { loadGltfUrl } from "./loader";
-import { createBodyIk, createWheelPivot, gripMatrices, gripsTurned, wheelFrameOf } from "../steeringRig";
+import { createBodyIk, createWheelPivot, frameQuaternion, gripMatrices, gripsTurned, turnQuaternion, wheelFrameOf } from "../steeringRig";
+import { CELEBRATION } from "../../engine/celebration";
+import { createGlove } from "../celebration/glove";
+import { punch } from "../celebration/wallMoves";
 import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf } from "./steering";
 import { FIGURE, baseMaterialName, bodyFor, glbDriverOf, helmetCacheFamily, helmetFor, helmetUrl, HELMET_MANIFEST } from "./helmetPick";
 import cockpitData from "../../data/car-cockpit.json";
@@ -573,6 +576,107 @@ const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load, 
   return { figure, slot: { group: head, helmet, lod: null }, seat, rig };
 };
 
+const CHEER = CELEBRATION.cockpit;
+const PALM_UP = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), (CHEER.palmTurnDeg * Math.PI) / 180);
+const _place = new THREE.Vector3();
+const _turned = new THREE.Quaternion();
+const _size = new THREE.Vector3();
+const _wrist = new THREE.Vector3();
+const _elbow = new THREE.Vector3();
+const _along = new THREE.Vector3();
+const _palm = new THREE.Vector3();
+const smoothK = (k) => k * k * (3 - 2 * k);
+
+/** Where hand `index` (0 left, 1 right) goes in a gesture: [ahead, up, right] from the helmet's centre (m). */
+const cheerPoint = (spec, index, at) => {
+  const side = index ? 1 : -1;
+  // A punch goes up fast, holds and comes down slower; a wave and a clap swing.
+  const beat = spec.shape === "punch" ? punch(at * spec.beatHz) : Math.sin(at * spec.beatHz * Math.PI * 2);
+  return [spec.at[0], spec.at[1] + (spec.beatM || 0) * beat, side * (spec.at[2] + (spec.swingM || 0) * beat + (spec.openM || 0) * (0.5 + 0.5 * beat))];
+};
+
+/**
+ * RF-3D-04 (celebration.json cockpit): the hands of a driver who celebrates, off the wheel and back on it. `rig.cheer` =
+ * { id, at, k (0-1), hand (the one used alone: 0 left, 1 right) } or null. True when it posed the arms.
+ */
+const cheerRig = (rig, turning) => {
+  const { cheer } = rig;
+  const frame = rig.frame || rig.restFrame;
+  if (!cheer || !frame) {
+    if (rig.cheering) {
+      rig.cheering = false;
+      rig.hands = null;
+      rig.angle = null;
+      rig.ik?.sides?.forEach((side) => side.bones[3].scale.setScalar(1));
+      rig.gloves?.forEach((glove) => glove.hide());
+    }
+    return false;
+  }
+  rig.cheering = true;
+  const spec = CHEER.gestures[cheer.id];
+  // Both hands only with the wheel nearly straight: else one stays on it.
+  const two = spec.hands === 2 && Math.abs(turning) < CHEER.bothMaxWheelRad;
+  const k = smoothK(Math.max(0, Math.min(1, cheer.k)));
+  const grips = gripsTurned(frame, rig.seat.grips, turning);
+  // Eased: a hand joins the other, or goes from one gesture to the next, at the speed of an arm.
+  const hands = rig.hands || (rig.hands = { up: [0, 0], at: [null, null] });
+  const ease = rig.cheerEase ?? 1;
+  const up = hands.up.map((was, index) => {
+    const want = two || index === cheer.hand ? k : 0;
+    hands.up[index] = Math.abs(want - was) < 0.01 ? want : was + (want - was) * ease;
+    return hands.up[index];
+  });
+  const goals = grips.map((grip, index) => {
+    if (!up[index]) return grip;
+    const aim = cheerPoint(spec, index, cheer.at);
+    const to = hands.at[index] ? hands.at[index].map((value, axis) => value + (aim[axis] - value) * Math.min(1, ease * 1.6)) : aim;
+    hands.at[index] = to;
+    return grip.map((value, axis) => value + (rig.seat.head[axis] + to[axis] - value) * up[index]);
+  });
+  rig.reserveWheel?.userData.turn(turning);
+  if (rig.arms?.visible) rig.arms.userData.setGrips(goals);
+  if (rig.ik && rig.owner) {
+    rig.owner.updateWorldMatrix(true, false);
+    const matrices = gripMatrices(frame, rig.seat.grips, turning, rig.owner.matrixWorld);
+    const base = frameQuaternion(frame).premultiply(turnQuaternion(frame, turning));
+    rig.ik.sides.forEach((side) => side.bones[3].scale.setScalar(1));
+    rig.ik.solve(matrices.map((matrix, index) => {
+      if (!up[index]) return matrix;
+      _turned.copy(base).slerp(PALM_UP.clone().multiply(base), up[index]);
+      return matrix.compose(_place.fromArray(goals[index]), _turned, _size.set(1, 1, 1)).premultiply(rig.owner.matrixWorld);
+    }));
+  }
+  if (!rig.gloves && rig.arms?.parent) {
+    rig.gloves = [0, 1].map((index) => createGlove(index));
+    rig.gloves.forEach((glove) => rig.arms.parent.add(glove.mesh));
+  }
+  rig.gloves?.forEach((glove, index) => {
+    // Off the rim the hand lets go of its shape: the glove takes the place of the one closed round the wheel.
+    if (!(up[index] > 0.12)) {
+      glove.hide();
+      return;
+    }
+    const side = rig.ik?.sides?.[index];
+    _wrist.fromArray(goals[index]);
+    _along.set(0, 1, 0);
+    if (side && rig.owner) {
+      const [, , fore, palm] = side.bones;
+      const { parent } = glove.mesh;
+      parent.updateWorldMatrix(true, false);
+      palm.updateWorldMatrix(true, false);
+      parent.worldToLocal(_wrist.setFromMatrixPosition(palm.matrixWorld));
+      parent.worldToLocal(_elbow.setFromMatrixPosition(fore.matrixWorld));
+      // The hand goes on from the forearm, a little more upright.
+      _along.addScaledVector(_elbow.subVectors(_wrist, _elbow).normalize(), 1.2).normalize();
+      palm.scale.setScalar(0.001);
+    }
+    // The palm to the front; to the other hand in a clap.
+    _palm.set(cheer.id === "clapHigh" ? 0.15 : 1, 0, cheer.id === "clapHigh" ? (index ? -1 : 1) : 0);
+    glove.pose(cheer.id === "finger" ? "finger" : cheer.id === "fist" ? "fist" : "open", _wrist, _along, _palm);
+  });
+  return true;
+};
+
 /**
  * Turn a rig's hands to the wheel at `angle` (rad, + clockwise from the driver): the grips turn about the column of
  * `rig.frame` (the wheel that turns; none: the hands stay at rest on `rig.seat.wheel`), the primitive arms follow,
@@ -580,6 +684,7 @@ const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load, 
  */
 const poseRig = (rig, angle) => {
   const turning = rig.frame ? angle : 0;
+  if (cheerRig(rig, turning)) return;
   if (rig.angle !== null && rig.angle !== undefined && Math.abs(turning - rig.angle) < (FIGURE.steer?.minDeltaRad ?? 0.002)) return;
   rig.angle = turning;
   rig.reserveWheel?.userData.turn(turning);
@@ -645,6 +750,7 @@ export const dressDriver = (car, context, { index, manifest = HELMET_MANIFEST, l
   rigs.forEach((rig) => {
     if (!rig.restFrame) rig.restFrame = rig.frame || wheelFrameOf(rig.seat.wheel);
   });
+  const headTurn = { yaw: 0, pitch: 0, on: false };
   const controller = {
     // The pit crew and the garage of an own team dress as its drivers do (three/pitCrewRig.js; RF-CAR-06).
     team: ctx.team,
@@ -661,6 +767,29 @@ export const dressDriver = (car, context, { index, manifest = HELMET_MANIFEST, l
       rigs.forEach((rig) => {
         rig.lastAngle = angle;
         if (near && rig.visible()) poseRig(rig, angle);
+      });
+    },
+    /**
+     * RF-3D-04: the gesture of a driver who celebrates past the flag (cheerRig), null = both hands on the wheel. The head goes
+     * with it: `look` = degrees to the right (the wall, the stands), eased over `dt`, up and nodding with the arm.
+     */
+    cheer(gesture, look = 0, dt = 0) {
+      const { upDeg, nodDeg, easeRate } = CHEER.head;
+      const spec = gesture ? CHEER.gestures[gesture.id] : null;
+      const beat = spec ? (spec.shape === "punch" ? punch(gesture.at * spec.beatHz) : 0.5 + 0.5 * Math.sin(gesture.at * spec.beatHz * Math.PI * 2)) * gesture.k : 0;
+      const ease = 1 - Math.exp(-easeRate * dt);
+      headTurn.yaw += ((-look * Math.PI) / 180 - headTurn.yaw) * ease;
+      headTurn.pitch += (((spec ? upDeg * gesture.k : 0) + nodDeg * beat) * Math.PI / 180 - headTurn.pitch) * ease;
+      if (gesture || look || headTurn.on) {
+        headTurn.on = Boolean(gesture || look) || Math.abs(headTurn.yaw) + Math.abs(headTurn.pitch) > 0.002;
+        heads.forEach((head) => {
+          head.rotation.y = headTurn.on ? headTurn.yaw : 0;
+          head.rotation.z = headTurn.on ? headTurn.pitch : 0;
+        });
+      }
+      rigs.forEach((rig) => {
+        rig.cheer = gesture;
+        rig.cheerEase = 1 - Math.exp(-CHEER.handRate * dt);
       });
     },
     setBodyDistance(distance) {

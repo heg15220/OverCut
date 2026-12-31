@@ -77,7 +77,7 @@ import { calibrationFor, damageOf, RELIABILITY, turnOnePlan } from "../incidents
 import { circuitFor } from "../venue";
 import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, confirmContact, contactClaim, contactConfirmed, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, insideOverlapStep, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
 import { forgetLane, LANE, alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, naturalSetup, smoothSetup, stepLateral } from "./lateral";
-import { gridSlotOf, positionAt } from "../trackData";
+import { gridSlotOf, positionAt, roadRoomAt } from "../trackData";
 import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
 import physicsData from "../../data/balance/race-physics.json";
@@ -87,6 +87,7 @@ import { stageAt, stageInfoAt, stopEvents } from "./pitStop";
 import { contactDepth, fieldReport, planFieldGrip, raceField, stepRaceField } from "./raceField";
 import { approachTrail, contactEvidence, trailPush } from "../tia";
 import { penaltyCrossing } from "../race";
+import { CELEBRATION, routineOf, soberRace } from "../celebration";
 import { STATES, WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
 import { NO_STEER, laneCurvature, steerSnapshotAt, steeringSetup } from "./steering";
@@ -396,6 +397,18 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     coolP: new Float64Array(n),
     coolLat: new Float64Array(n),
     coolV: new Float64Array(n),
+    // RF-3D-04: the celebration of the first three (engine/celebration.js): its routine, seconds past the line, the metres off the
+    // race's own line shown before the flag, the sideways speed, acceleration and place, and the weave.
+    coolRoutine: new Array(n).fill(null),
+    coolSec: new Float64Array(n),
+    coolFrom: new Float64Array(n),
+    partyLat: new Float64Array(n),
+    partyV: new Float64Array(n),
+    partyA: new Float64Array(n),
+    partyAxis: new Float64Array(n),
+    partySwing: new Float64Array(n),
+    partyPhase: new Float64Array(n),
+    partyWoven: new Float64Array(n),
     cooling: 0,
     finishedCount: 0,
     // SIM-4 (F1M24-GAMEPLAY §1.7): battle states, duel events and the battle radio (duel.js); the timing lines
@@ -1367,8 +1380,11 @@ const endLap = (state, i, lap, tc) => {
     sim.cool[i] = 1;
     sim.coolEnd[i] = lap + 1;
     sim.coolP[i] = sim.P[i];
-    sim.coolLat[i] = sim.lat[i];
+    sim.coolLat[i] = sim.lat[i] + sim.partyLat[i];
     sim.coolV[i] = sim.v[i];
+    sim.coolFrom[i] = sim.P[i];
+    if (sim.side?.track) sim.partyAxis[i] = positionAt(sim.side.track, sim.P[i], sim.coolLat[i]).axisOffset;
+    sim.coolRoutine[i] = sim.finishedCount <= 3 ? routineOf({ pos: sim.finishedCount, carId: car.id, sober: soberRace(state.race, state.year) }) : null;
     sim.cooling += 1;
     return false;
   }
@@ -3363,6 +3379,112 @@ const settleDuels = (state) => {
   }
 };
 
+/** Is the road straight from `P` for the next `metres` (celebration.json lateral.straightKappa)? */
+const straightFrom = ({ tables, kappaBin }, P, metres) => {
+  for (let m = 0; m <= metres; m += 25) {
+    if (Math.abs(kappaBin[Math.min(tables.M - 1, (frac(P + m / tables.length) * tables.M) | 0)]) >= CELEBRATION.lateral.straightKappa) return false;
+  }
+  return true;
+};
+
+/**
+ * RF-3D-04 (celebration.json lateral): one step of a car across the road towards the wall's side (`mode` "hug", at edgeM from
+ * the measured asphalt) or to `want` from the racing line, from `lat` (m from the line). Kept in `sim.party*` of car `i`:
+ * its sideways speed and acceleration. Returns the new `lat`, inside the road and ready for a narrower one ahead.
+ */
+const partySlide = (sim, i, P, v, lat, want, hug, maxMps) => {
+  const { dt, tables } = sim;
+  const C = CELEBRATION.lateral;
+  const G = sim.side;
+  // Along the wall the car keeps its distance to the edge (the racing line sweeps from side to side, the wall does not).
+  const line = positionAt(G.track, P, 0).lineOffset;
+  const base = hug ? line : 0;
+  const from = hug ? sim.partyAxis[i] : lat;
+  const roomOf = (Q) => {
+    const road = hug ? roadRoomAt(G.track, Q) : null;
+    const shift = hug ? positionAt(G.track, Q, 0).lineOffset - line : 0;
+    return road ? [road.lo - line, road.hi - line] : [roomAt(G, Q, -1) + shift, roomAt(G, Q, 1) + shift];
+  };
+  const [edgeLo, edgeHi] = roomOf(P);
+  let [lo, hi] = [edgeLo, edgeHi];
+  for (let k = 1; k <= 4; k += 1) {
+    const [l, h] = roomOf(P + (v * C.lookSec * k) / (4 * tables.length));
+    lo = Math.max(lo, l);
+    hi = Math.min(hi, h);
+  }
+  const to = base + clamp(hug ? (G.pitSide > 0 ? hi - C.edgeM : lo + C.edgeM) : want, Math.min(lo, hi), Math.max(lo, hi));
+  const speed = clamp((to - from) * C.gain, -maxMps, maxMps);
+  const change = clamp(speed - sim.partyV[i], -C.latAccelMps2 * dt, C.latAccelMps2 * dt);
+  sim.partyV[i] += change;
+  sim.partyA[i] = change / dt;
+  const next = clamp(from + sim.partyV[i] * dt - base, Math.min(edgeLo, lat + maxMps * dt), Math.max(edgeHi, lat - maxMps * dt));
+  sim.partyAxis[i] = next + line;
+  return next;
+};
+
+/**
+ * RF-3D-04 / RNF-05 (celebration.json lateral.approach): the first three on their last straight, with nobody near, go over to
+ * the pit wall before the line. Only what the view draws moves (`partyLat`, added to the snapshot's `weave`): the race keeps
+ * its own line, times and gaps.
+ */
+const approachStep = (state) => {
+  const sim = state._sim;
+  if (!sim.side?.track || sim.finishedCount >= 3) return;
+  const C = CELEBRATION.lateral;
+  const { tables } = sim;
+  for (let i = 0; i < sim.n; i += 1) {
+    const left = (state.laps - sim.P[i]) * tables.length;
+    if (!sim.active[i] || sim.inPit[i] !== 0 || !(left > 0 && left < C.approach.fromM)) continue;
+    if (sim.coolWet === undefined) sim.coolWet = wetnessAt(state, state.laps);
+    if (sim.partySober === undefined) sim.partySober = soberRace(state.race, state.year);
+    let place = sim.finishedCount + 1;
+    let near = false;
+    for (let k = 0; k < sim.n; k += 1) {
+      if (k === i || !sim.active[k] || sim.inPit[k] !== 0) continue;
+      if (sim.P[k] > sim.P[i]) place += 1;
+      const ahead = (sim.P[k] - sim.P[i] - Math.round(sim.P[k] - sim.P[i])) * tables.length;
+      if (ahead > -C.approach.behindSec * sim.v[i] && ahead < C.approach.aheadM) near = true;
+    }
+    const routine = place <= 3 ? routineOf({ pos: place, carId: state.cars[i].id, sober: sim.partySober }) : null;
+    const go = Boolean(routine?.hug) && !near && !state.safetyCar && !sim.incident[i] && sim.coolWet <= C.maxWetness && straightFrom(sim, sim.P[i], 0);
+    if (!go && Math.abs(sim.partyLat[i]) < 0.02) {
+      sim.partyLat[i] = 0;
+      sim.partyV[i] = 0;
+      continue;
+    }
+    const shown = sim.lat[i] + sim.partyLat[i];
+    sim.partyAxis[i] = positionAt(sim.side.track, sim.P[i], shown).axisOffset;
+    sim.partyLat[i] = partySlide(sim, i, sim.P[i], sim.v[i], shown, sim.lat[i], go, C.approach.maxLatMps) - sim.lat[i];
+  }
+};
+
+/**
+ * RF-3D-04 / RNF-05 (celebration.json lateral, weave): one of the first three past the flag - along the pit wall as far as
+ * hugUntilM, then from side to side while the road is straight - inside the road, with no other cooling car within clearM
+ * and never in the wet. Only the ghost's own arrays move.
+ */
+const celebrateStep = (state, i, calm) => {
+  const sim = state._sim;
+  const { dt, tables } = sim;
+  const { lateral: C, weave: W } = CELEBRATION;
+  const routine = sim.coolRoutine[i];
+  const P = sim.coolP[i];
+  const v = sim.coolV[i];
+  const alone = sim.coolWet <= C.maxWetness && !sim.cool.some((on, k) => k !== i && on === 1 && Math.abs(sim.coolP[k] - P) * tables.length < C.clearM);
+  const hug = alone && routine.hug && (P - sim.coolFrom[i]) * tables.length < C.hugUntilM && straightFrom(sim, P, 0);
+  const weave = alone && !hug && sim.partyWoven[i] < (routine.weaveSec || 0) && straightFrom(sim, P, v * W.aheadSec);
+  sim.partySwing[i] = clamp(sim.partySwing[i] + (weave ? dt : -dt) / W.easeSec, 0, 1);
+  if (weave) sim.partyWoven[i] += dt;
+  let want = calm;
+  if (sim.partySwing[i] > 0) {
+    // About the middle of the road, starting away from the wall.
+    const mid = (roomAt(sim.side, P, -1) + roomAt(sim.side, P, 1)) / 2;
+    sim.partyPhase[i] += (dt * 2 * Math.PI) / W.periodSec;
+    want = calm + (mid - sim.side.pitSide * W.amplitudeM * Math.sin(sim.partyPhase[i]) - calm) * sim.partySwing[i];
+  } else sim.partyPhase[i] = 0;
+  sim.coolLat[i] = partySlide(sim, i, P, v, sim.coolLat[i], want, hug, C.maxLatMps);
+};
+
 /**
  * SIM-3 vuelta-enfriamiento (RF-WKD-07, RF-3D-04; FIA art. 59.3): every car past the flag drives one more lap
  * as a ghost - out of the ring (no duels, no traffic, no pit lane), no stream drawn - easing from its speed at
@@ -3371,6 +3493,7 @@ const settleDuels = (state) => {
  * leader), so nothing the race or its classification reads moves (RNF-05).
  */
 const coolStep = (state) => {
+  if (state._sim.finishedCount > 0 && state._sim.coolWet === undefined) state._sim.coolWet = wetnessAt(state, state.laps);
   const sim = state._sim;
   const { dt, tables } = sim;
   const cfg = sim.balance.cooldown;
@@ -3380,6 +3503,12 @@ const coolStep = (state) => {
   for (let i = 0; i < sim.n; i += 1) {
     if (sim.cool[i] !== 1) continue;
     let v = sim.coolV[i] + (vTarget - sim.coolV[i]) * ease;
+    // Never into the car in front, on its own lap of honour too: a field bunched by the safety car opens up.
+    for (let k = 0; k < sim.n; k += 1) {
+      if (k === i || sim.cool[k] !== 1) continue;
+      const gap = frac(sim.coolP[k] - sim.coolP[i]) * tables.length;
+      if (gap > 0 && gap < cfg.followM * 3) v = Math.min(v, Math.max(sim.coolV[i] - cfg.followDecelMps2 * dt, vTarget * cfg.followSlowest, sim.coolV[k] + (gap - cfg.followM) / cfg.followSec));
+    }
     let P = sim.coolP[i] + (v * dt) / tables.length;
     if (P >= sim.coolEnd[i]) {
       P = sim.coolEnd[i];
@@ -3392,7 +3521,9 @@ const coolStep = (state) => {
     const lo = roomAt(G, P, -1);
     const hi = roomAt(G, P, 1);
     const want = clamp(G.pitSide * cfg.lateralMetres, lo, hi);
-    sim.coolLat[i] += (want - sim.coolLat[i]) * ease;
+    sim.coolSec[i] += dt;
+    if (sim.coolRoutine[i] && v > 0) celebrateStep(state, i, want);
+    else sim.coolLat[i] += (want - sim.coolLat[i]) * ease;
     const bin = Math.min(tables.M - 1, (frac(P) * tables.M) | 0);
     updateDrive(sim.pt, sim.drive, i, v, sim.kappaBin[bin], dt, { coast: true, stopped: v === 0, full: false });
   }
@@ -3788,6 +3919,7 @@ export const stepOnce = (state) => {
   battleStep(state);
   driveStep(state);
   if (sim.field) stepRaceField(state);
+  approachStep(state);
   if (sim.cooling > 0) coolStep(state);
   sortOrder(state);
   state.clock = sim.clock;
@@ -4170,7 +4302,8 @@ export const snapshot = (state) => {
     // SIM-C4 (F1M24-CHINA AUD-C9, §1.6; RF-SIM-10): the weave behind the safety car (m, + right), for the view to add to
     // `lateral` (safetyCar.js weaveOf; 0 elsewhere). The view only: the simulation's line, boxes and fuel stay as
     // they were (SRS 4.2, RNF-05); the engine tone behind the SC already moves through the corners (AUD-C9 test).
-    weave: weaveLatOf(state, i),
+    // RF-3D-04: and the first three going over to the pit wall for the flag (approachStep).
+    weave: weaveLatOf(state, i) + (sim.active[i] && !sim.cool[i] ? Math.round(sim.partyLat[i] * 1000) / 1000 : 0),
     // RF-SIM-08 / RF-SIM-05 (aero.js; contract with three/): rear flap `wingOpen` (DRS open or 2026 straight mode) and
     // front flap `frontWingOpen` (2026 straight mode only), 0 or 1; 0 in every season without either (SRS §6.2).
     ...wingsOf(sim, i, Math.min(sim.tables.M - 1, (frac(sim.tau[i]) * sim.tables.M) | 0), Boolean(state.safetyCar) || Boolean(sim.red)),
@@ -4240,7 +4373,7 @@ const steerOf = (sim, i, motion) => {
   // Read only the bounded acceleration after separation. Never steer towards a speculative target.
   const lane = sim.latState[i];
   const moving = sim.started && !cool && !motion && !sim.incident[i] && lane !== LANE.PIT && lane !== LANE.PIT_EXIT;
-  const extra = moving ? laneCurvature(sim.steer, sim.v[i], sim.side.smooth?.aL[i], sim.dt) : 0;
+  const extra = moving ? laneCurvature(sim.steer, sim.v[i], sim.side.smooth?.aL[i], sim.dt) : cool && sim.coolRoutine[i] ? laneCurvature(sim.steer, sim.coolV[i], sim.partyA[i], sim.dt) : 0;
   return steerSnapshotAt(sim.steer, sim.side.track, cool ? sim.coolP[i] : sim.P[i], cool ? sim.coolLat[i] : sim.lat[i], cool ? sim.coolV[i] : sim.v[i], sim.incident[i], extra);
 };
 
