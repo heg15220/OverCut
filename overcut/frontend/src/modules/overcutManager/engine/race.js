@@ -3046,7 +3046,28 @@ export const weatherStopGain = (state, car, target, { wetness, lap, rules = stat
   return saved - (lap + horizon === state.laps ? pit : PIT_CALLS.outLapLossSec);
 };
 
+/**
+ * RF-SIM-09 / RF-SIM-12: does a new nose pay for itself at a stop the car makes anyway? What the wing would cost to the
+ * flag against the extra time in the box (race-pit.json wing.change beside the wheels and the fuel). Pure.
+ */
+export const wingRepairPays = (state, car, { fuel = 0 } = {}, { lap = state.lap, rules = stateRules(state) } = {}) => {
+  if (!(car.damage > 0)) return false;
+  const box = { rules, crew: car.crew, refuelLaps: fuel, kgPerLap: state.fuelSpec?.kgPerLap ?? null, errors: false };
+  const extra = expectedStationary({ ...box, tyres: true, wing: true }) - expectedStationary({ ...box, tyres: rules.tyres.changesInRace });
+  return car.damage * (state.laps - lap) > extra;
+};
+
+/**
+ * The pit wall's call at pit entry (stopCallOf), with a damaged nose changed at any stop where it pays - planned, for
+ * the weather or strategic, rivals and the player's own. A stop the player called says itself whether to change it.
+ */
 export const pitDecision = (state, car, wetness, stream, { lap = state.lap, order } = {}) => {
+  const decision = stopCallOf(state, car, wetness, stream, { lap, order });
+  if (!decision || decision.repair !== undefined || !wingRepairPays(state, car, decision, { lap })) return decision;
+  return { ...decision, repair: true };
+};
+
+const stopCallOf = (state, car, wetness, stream, { lap, order }) => {
   const remaining = state.laps - lap;
   if (remaining <= 0) return null;
   // SIM-C4 (GS-12, FIA 2024 art. 30.5 o): behind the wet-start safety car the rain tyres are compulsory until it
@@ -3086,23 +3107,25 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
   const gamble = clamp((car.position - 8) / 12, -0.4, 0.6);
   const wanted = tyreForWetness(wetness + (car.isUser ? 0 : gamble * 0.06));
   if (!car.isUser) {
+    const brokenWing = car.damage >= REL.contact.repairAbove && remaining > REL.contact.repairLapsLeft;
+    const sameKind = isWetTyre(car.compound) ? car.compound : nextPlannedCompound(car, rules);
+    const wingStop = (compound) => ({ ...unplannedStop(car, lap, compound), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0, repair: true });
     const reactsNow = stream.chance(clamp(0.45 + car.strategist / 160 + gamble * 0.2, 0.3, 0.98));
     if (wanted !== (isWetTyre(car.compound) ? car.compound : null)) {
       const target = wanted || dryCompoundFor(remaining, rules, stintWearOf(state, car));
       if (reactsNow && weatherStopGain(state, car, target, { wetness, lap, rules }) > 0) {
         return { compound: target, planned: car.plan.stops.includes(lap), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
       }
+      if (brokenWing) return wingStop(weatherStopGain(state, car, target, { wetness, lap, rules }) > 0 ? target : sameKind);
       // Do not spend a speculative stop on another slick during a shower.
       if (wanted) return null;
     }
+    // RF-SIM-09: a broken front wing costing more than contact.repairAbove s a lap is changed, on any tyre.
+    if (brokenWing) return wingStop(sameKind);
     if (isWetTyre(car.compound)) {
       // RF-SIM-03: rain tyres wear out too - a fresh set of the ones the track asks for before they let go.
       if (tyreLifeUsed(car, rules) > WORN.changeAt && remaining > WORN.changeLapsLeft) return { ...unplannedStop(car, lap, wanted || car.compound), worn: true, fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
       return null;
-    }
-    // RF-SIM-09: a broken front wing costing more than contact.repairAbove s a lap is changed.
-    if (car.damage >= REL.contact.repairAbove && remaining > 5) {
-      return { ...unplannedStop(car, lap, nextPlannedCompound(car, rules)), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0, repair: true };
     }
     // A car with a problem comes in to have it looked at.
     if (car.issue > 1.4 && remaining > 6 && stream.chance(0.35)) {

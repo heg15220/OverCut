@@ -165,8 +165,9 @@ export const planStop = ({ rules, crew = 60, tyres = true, refuelLaps = 0, wing 
  * (race.js stationaryTime). Same formula as planStop at z = 0, plus the mean error cost.
  * `errors: false` leaves the error cost out: the typical (median) stop, since an error is the
  * rare case - what the pit-stop preview shows as `stopMedian` (pitLane.js previewPit, PIT-1).
+ * `wing`: a new nose, beside the wheels and the fuel (as planStop's `wing: "change"`).
  */
-export const expectedStationary = ({ rules, crew = 60, tyres = true, refuelLaps = 0, kgPerLap = null, errors = true }) => {
+export const expectedStationary = ({ rules, crew = 60, tyres = true, refuelLaps = 0, kgPerLap = null, errors = true, wing = false }) => {
   const era = stopEraFor(rules);
   const factor = crewFactor(crew);
   const litres = refuelLaps > 0 ? refuelLaps * litresPerLapOf(kgPerLap) : 0;
@@ -178,7 +179,7 @@ export const expectedStationary = ({ rules, crew = 60, tyres = true, refuelLaps 
   const errorCost = !errors ? 0 : [era.marks, tyres ? era.jackUp : null, tyres ? era.wheel : null, tyres ? era.wheel : null, tyres ? era.wheel : null, tyres ? era.wheel : null, era.release]
     .reduce((sum, spec) => sum + (spec && spec.errorChance ? spec.errorChance * errorFactor * (spec.delay[0] + spec.delay[1]) * 0.5 : 0), 0);
   if (!tyres) return mean(era.marks) + refuel + mean(era.release) + errorCost;
-  return mean(era.marks) + mean(era.jackUp) + Math.max(wheels, refuel) + mean(era.jackDown) + mean(era.release) + errorCost;
+  return mean(era.marks) + mean(era.jackUp) + Math.max(wheels, refuel, wing && era.wing ? era.wing.change * factor : 0) + mean(era.jackDown) + mean(era.release) + errorCost;
 };
 
 /** The stage a stop is in `t` seconds after the car stopped (for the view: `pitStage`). */

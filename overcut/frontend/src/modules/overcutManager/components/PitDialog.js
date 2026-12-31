@@ -69,6 +69,7 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
   const initial = car?.pitRequest?.compound || (compounds.includes(planned) ? planned : compounds[0]) || car?.compound;
   const [compound, setCompound] = useState(initial);
   const [fuel, setFuel] = useState(defaultFuel);
+  const [wing, setWing] = useState(true);
   const [strategy, setStrategy] = useState(false);
   const refuel = Boolean(commands.pit.fuel);
   useEffect(() => {
@@ -76,14 +77,19 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
       setCompound(initial);
       setStrategy(false);
       setFuel(car?.pitRequest?.fuel ?? defaultFuel);
+      setWing(car?.pitRequest?.frontWing !== false);
     }
     // Only when it opens: the race goes on underneath only while it is closed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
+  // RF-CMD-02: a damaged nose is changed unless the player says no (race.js requestPit `frontWing: false`).
+  const wingDamaged = Boolean(commands.pit.frontWing && car?.damage > 0);
+  const changeWing = wingDamaged && wing;
+
   const preview = useMemo(
-    () => (open && car ? safePreview(state, car.id, { circuit, share: Number.isFinite(share) ? share : undefined, tyres: commands.pit.tyres, refuelLaps: refuel ? fuel : undefined }) : null),
-    [open, car, state, circuit, share, commands.pit.tyres, refuel, fuel],
+    () => (open && car ? safePreview(state, car.id, { circuit, share: Number.isFinite(share) ? share : undefined, tyres: commands.pit.tyres, refuelLaps: refuel ? fuel : undefined, wing: changeWing }) : null),
+    [open, car, state, circuit, share, commands.pit.tyres, refuel, fuel, changeWing],
   );
   if (!car) return null;
 
@@ -162,6 +168,13 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
           </div>
         )}
 
+        {wingDamaged && (
+          <label className="lv-pitdlg__note">
+            <input type="checkbox" checked={wing} onChange={(event) => setWing(event.target.checked)} />{" "}
+            {t(`Cambiar el alerón delantero (pierdes ${car.damage.toFixed(1)} s por vuelta)`, `Change the front wing (it costs you ${car.damage.toFixed(1)} s a lap)`)}
+          </label>
+        )}
+
         <section className="lv-pitdlg__cost" aria-label={t("Lo que te cuesta parar", "What the stop costs you")}>
           <div>
             <span>{neutralLoss ? t("Con la carrera neutralizada pierdes", "With the race neutralised you lose") : t("Parando pierdes", "Stopping costs you")}</span>
@@ -234,7 +247,7 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
           <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={onClose}>
             {t("Cerrar", "Close")}
           </button>
-          <button type="button" className="mn-btn mn-btn--sm" onClick={() => onConfirm(compounds.length ? compound : car.compound, refuel ? { fuel, replace: true } : { replace: true }, preview)}>
+          <button type="button" className="mn-btn mn-btn--sm" onClick={() => onConfirm(compounds.length ? compound : car.compound, { ...(refuel ? { fuel } : {}), replace: true, ...(wingDamaged && !wing ? { frontWing: false } : {}) }, preview)}>
             {t("Pedir la parada", "Call the stop")}
           </button>
         </div>

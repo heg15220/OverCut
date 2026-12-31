@@ -955,7 +955,7 @@ const shareOfCar = (state, circuit, index, given) => {
  *               a circuit: the quick mode passes `opts.circuit`)
  *
  * Options: `lap` (the in-lap; default the lap being run, state.lap + 1, as requestPit), `tyres`
- * (default: the era's rule), `refuelLaps` (default the strategist's load), `crew`, `circuit`,
+ * (default: the era's rule), `wing` (a damaged nose is changed), `refuelLaps` (default the strategist's load), `crew`, `circuit`,
  * `share` (the car's distance share of the lap; default the step simulator's own, or the line).
  * A missing car returns null; a race without a lane loss gives null losses and positions.
  */
@@ -971,7 +971,11 @@ export const previewPit = (state, carId, opts = {}) => {
   const fuelFor = (who) => (rules.refuelling ? refuelLapsFor(state, who, lap) : 0);
   const refuelLaps = rules.refuelling && Number.isFinite(opts.refuelLaps) ? opts.refuelLaps : fuelFor(car);
   const kgPerLap = state.fuelSpec?.kgPerLap ?? null;
-  const stopOf = (who, laps) => expectedStationary({ rules, crew: (who === car ? opts.crew : undefined) ?? who.crew ?? undefined, tyres, refuelLaps: laps, kgPerLap, errors: false });
+  const stopOf = (who, laps) => {
+    // RF-SIM-12: a new nose (opts.wing) is only changed on a damaged car, and its tyres with it (race.js pitStopTime).
+    const wing = who === car && Boolean(opts.wing) && car.damage > 0;
+    return expectedStationary({ rules, crew: (who === car ? opts.crew : undefined) ?? who.crew ?? undefined, tyres: tyres || wing, refuelLaps: laps, kgPerLap, errors: false, wing });
+  };
   const stopMedian = stopOf(car, refuelLaps);
 
   // The double stack (PIT-C2, GS-09): this car waits only while the team-mate is still in the box

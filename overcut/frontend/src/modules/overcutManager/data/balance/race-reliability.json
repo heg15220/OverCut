@@ -171,7 +171,7 @@
     "scFactor": 0.4
   },
   "contact": {
-    "$comment": "RF-SIM-09 / RF-SIM-07: un toque entre dos coches (primera curva, adelantamiento o duelo). Cada coche implicado tira una consecuencia: retire (abandono en el sitio, f1db Collision), suspension (llega a la línea de esa vuelta y abandona, f1db Collision damage), puncture (vuelve a boxes con un pinchazo: pierde limpLoss × vuelta y para), wing (alerón: wingLoss s por vuelta hasta cambiarlo; los rivales paran si pasa de repairAbove), loss (solo tiempo, lossSeconds). Las probabilidades de cada consecuencia son NV; el total de abandonos lo fija calibration contra measured.",
+    "$comment": "RF-SIM-09 / RF-SIM-07: un toque entre dos coches (primera curva, adelantamiento o duelo). Cada coche implicado tira una consecuencia: retire (abandono en el sitio, f1db Collision), suspension (llega a la línea de esa vuelta y abandona, f1db Collision damage), puncture (vuelve a boxes con un pinchazo: pierde limpLoss × vuelta y para), wing (alerón: wingLoss s por vuelta hasta cambiarlo; los rivales paran si pasa de repairAbove y quedan más de repairLapsLeft vueltas; en cualquier otra parada se cambia si compensa el tiempo extra en el cajón), loss (solo tiempo, lossSeconds). Las probabilidades de cada consecuencia son NV; el total de abandonos lo fija calibration contra measured.",
     "status": "NV",
     "outcomes": {
       "retire": 0.36,
@@ -193,6 +193,7 @@
       2.2
     ],
     "repairAbove": 0.9,
+    "repairLapsLeft": 5,
     "passContact": 0.012,
     "wetGain": 0.6,
     "crowd": {

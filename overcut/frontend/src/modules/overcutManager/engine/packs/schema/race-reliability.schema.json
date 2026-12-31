@@ -175,7 +175,7 @@
     "contact": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "outcomes", "lossSeconds", "limpLoss", "wingLoss", "repairAbove", "passContact", "debris", "confirmMetres", "confirmMetresNote", "stepRiskScale", "stepRiskNote"],
+      "required": ["$comment", "status", "outcomes", "lossSeconds", "limpLoss", "wingLoss", "repairAbove", "repairLapsLeft", "passContact", "debris", "confirmMetres", "confirmMetresNote", "stepRiskScale", "stepRiskNote"],
       "properties": {
         "$comment": {"type": "string"},
         "status": {"$ref": "#/definitions/status"},
@@ -189,6 +189,7 @@
         "limpLoss": {"$ref": "#/definitions/range"},
         "wingLoss": {"$ref": "#/definitions/range"},
         "repairAbove": {"$ref": "#/definitions/positive"},
+        "repairLapsLeft": {"$ref": "#/definitions/nonNegative"},
         "passContact": {"$ref": "#/definitions/share"},
         "crowd": {
           "$comment": "SIM-C3 (F1M24-CHINA GS-05): toques del duelo por número de coches en la frenada (engine/incidents.js crowdFactor). Opcional.",
