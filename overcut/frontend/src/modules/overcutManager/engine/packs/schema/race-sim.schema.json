@@ -326,7 +326,12 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "lineUpTimeoutLaps"
+        "lineUpTimeoutLaps",
+        "approachMetres",
+        "brakeRoomMetres",
+        "columnMetres",
+        "closeMetres",
+        "gridDecel"
       ],
       "properties": {
         "$comment": {
@@ -334,6 +339,21 @@
         },
         "lineUpTimeoutLaps": {
           "$ref": "#/definitions/nonNegative"
+        },
+        "approachMetres": {
+          "$ref": "#/definitions/positive"
+        },
+        "brakeRoomMetres": {
+          "$ref": "#/definitions/nonNegative"
+        },
+        "columnMetres": {
+          "$ref": "#/definitions/nonNegative"
+        },
+        "closeMetres": {
+          "$ref": "#/definitions/nonNegative"
+        },
+        "gridDecel": {
+          "$ref": "#/definitions/positive"
         }
       }
     },
