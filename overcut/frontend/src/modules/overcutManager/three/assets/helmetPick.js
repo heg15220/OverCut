@@ -13,7 +13,8 @@
  *   - Files: data/manager-helmets.json (written by the asset pipeline, tools/assets): the helmet shell of
  *     each era with its features (HANS posts, Zylon strip...), the generic driver body of each era, and one
  *     GLB per (design, shell). A helmet GLB is used only when its shell is the shell of the year shown, so
- *     a design that spans two shells never shows the wrong era's shell (SRS §6). Public builds leave out
+ *     a design that spans two shells never shows the wrong era's shell (SRS §6). The one exception is a driver
+ *     signed for a season he did not race: he keeps the GLB of his last active season. Public builds leave out
  *     anything not known to be safe (manifest.js allowed, SRS §7.3).
  *   - Base model: every helmet GLB is the shape of one third-party CC BY 4.0 model, modified (geometry
  *     only, its textures replaced by our livery; data/helmet-base.json). The manifest's `base` carries
@@ -247,6 +248,22 @@ export const helmetAssetFor = (designId, year, manifest = HELMET_MANIFEST, optio
 };
 
 /**
+ * RF-STF-04, RF-3D-02: the GLB of a driver signed for a season he did not race (retired, or away that year). He
+ * wears the helmet of his last active season, so its years never hold `year` and its shell may be of an earlier
+ * era: the year's shell when the design has it, else the latest one built. The view still hides the parts the
+ * year's shell lacks (helmets.js prepareHelmetScene).
+ */
+export const lastHelmetAssetFor = (designId, year, manifest = HELMET_MANIFEST, options = {}) => {
+  const shell = shellFor(year, manifest);
+  const eraOf = (helmet) => manifest.shells.findIndex((entry) => entry.id === helmet.shell);
+  return (
+    manifest.helmets
+      .filter((helmet) => helmet.designId === designId && helmet.lods?.length > 0 && allowed(helmet, options))
+      .sort((a, b) => (b.shell === shell?.id) - (a.shell === shell?.id) || eraOf(b) - eraOf(a))[0] || null
+  );
+};
+
+/**
  * RF-CAR-06, RF-3D-02: the helmet GLB that lends its shell to an own team's design - any of the year's shell, as they
  * differ only in their livery, which three/ownKit/helmetPaint.js repaints. Before the first shell (1980), the oldest.
  */
@@ -272,7 +289,8 @@ export const helmetFor = (context, { index = defaultDesignIndex(), manifest = HE
   }
   const shell = shellFor(context.year, manifest);
   // A data design marked fallback (flag colours, no source) has its own GLB; only the team-colour pick has none.
-  const asset = match === "fallback" ? null : helmetAssetFor(design.id, context.year, manifest, options);
+  const assetOf = match === "earlier" ? lastHelmetAssetFor : helmetAssetFor;
+  const asset = match === "fallback" ? null : assetOf(design.id, context.year, manifest, options);
   return { design, match, shell, asset, key: helmetKeyOf({ design, shell, asset }, manifest) };
 };
 

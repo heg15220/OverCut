@@ -609,6 +609,31 @@ describe("the pipeline's manifest with the era design files", () => {
     expect(unknown.asset).toBeNull();
   });
 
+  it("gives a signed driver who did not race that year the GLB of his last active season (RF-STF-04)", () => {
+    const wears = (driverId, year) => helmetFor({ driverId, year, team: { id: "renault", color: "#123456" } }, { index: eraIndex, manifest });
+    // Same shell, two years after; and the next era's shell, which his 2018 helmet was never built on.
+    [["michael-schumacher", 2008, 2006], ["fernando-alonso", 2019, 2018], ["kimi-raikkonen", 2024, 2021], ["ayrton-senna", 1998, 1994]].forEach(([driverId, year, last]) => {
+      const pick = wears(driverId, year);
+      expect([driverId, pick.match, pick.design.to]).toEqual([driverId, "earlier", last]);
+      expect(pick.design.race).toBeUndefined();
+      expect(pick.asset?.designId).toBe(pick.design.id);
+    });
+    // Back in a year he did race: that season's own helmet.
+    expect(wears("fernando-alonso", 2021)).toMatchObject({ match: "season", design: { from: 2021 } });
+    // Every driver, every year after his last design: never the painted stand-in.
+    eraIndex.forEach((driver, driverId) => {
+      const last = Math.max(...driver.designs.filter((design) => !design.race).map((design) => design.to));
+      for (let year = last + 1; year <= 2026; year += 1) expect([driverId, year, Boolean(wears(driverId, year).asset)]).toEqual([driverId, year, true]);
+    });
+  });
+
+  it("finds the helmets of drivers the market lists under another id", () => {
+    [["carlos-sainz", 2019], ["alessandro-zanardi", 1999], ["jyrki-jarvilehto", 1993], ["jerome-d-ambrosio", 2015], ["massimiliano-papis", 1996]].forEach(([driverId, year]) => {
+      const pick = helmetFor({ driverId, year, team: { color: "#123456" } }, { index: eraIndex, manifest });
+      expect([driverId, pick.match === "fallback", Boolean(pick.asset)]).toEqual([driverId, false, true]);
+    });
+  });
+
   it("seats the body by its head socket and keeps every body inside its era", () => {
     manifest.bodies.forEach((body) => {
       expect(body.headSocketNode || body.headSocketM).toBeTruthy();
