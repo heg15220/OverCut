@@ -21,6 +21,7 @@ import { requestPit, runningOrder, setMode, stepLap, suggestPlan, tyreTime } fro
 import { enginesFor } from "./identity";
 import { validateCareer } from "./save";
 import { carRatingOf } from "./car";
+import { outOfReachDrivers } from "./ownTeam";
 
 const context = createContext(fallbackBootstrap, reference);
 
@@ -90,12 +91,13 @@ describe("a custom team", () => {
 
   it("can take a real driver off another team, which fills the seat", () => {
     const base = createCareer(context, { year: 2016, teamId: "ferrari", seed: "t4" });
-    const star = base.world.drivers["lewis-hamilton"];
-    expect(star).toBeTruthy();
+    const star = Object.values(base.world.drivers)
+      .filter((driver) => driver.status === "grid" && !outOfReachDrivers(base.world).has(driver.id)).sort((a, b) => b.rating - a.rating)[0];
+    const from = star.teamId;
     const career = createCareer(context, { year: 2016, seed: "t4", custom: { name: "Garage 16", backer: "manufacturer", driverIds: [star.id] } });
     expect(career.world.teams[career.teamId].drivers).toContain(star.id);
-    expect(career.world.teams.mercedes.drivers).toHaveLength(2);
-    expect(career.world.teams.mercedes.drivers).not.toContain(star.id);
+    expect(career.world.teams[from].drivers).toHaveLength(2);
+    expect(career.world.teams[from].drivers).not.toContain(star.id);
   });
 });
 

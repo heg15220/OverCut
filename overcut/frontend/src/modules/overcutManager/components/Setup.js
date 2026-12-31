@@ -21,7 +21,7 @@ import { eraFeaturesFor, pointsTableFor } from "../../overcutTrayectoria/engine/
 import { driversOf, teamsByPace } from "../engine/world";
 import { AREAS, carRatingOf, fieldBestOf } from "../engine/car";
 import { enginesFor } from "../engine/identity";
-import { foundingSalary, buildCustomTeam, nameTaken } from "../engine/ownTeam";
+import { foundingSalary, buildCustomTeam, nameTaken, outOfReachDrivers } from "../engine/ownTeam";
 import { DEFAULT_MODE, MODES, seasonWorld, startableYears } from "../engine/career";
 import { ensureSeasonPack, hasSeasonPack, seasonPackYears } from "../engine/packs/seasonPacks";
 import { importCareer, importFile } from "../engine/save";
@@ -757,6 +757,8 @@ function DriversStep({ world, custom, setCustom, year }) {
     .sort((a, b) => b.rating - a.rating);
   // What the founder's name saves on wages is already in the figure (RF-CAR-06).
   const team = useMemo(() => buildCustomTeam({ world, custom, year }), [world, custom, year]);
+  // The stars of the grid do not sign for a team that has yet to race (RF-CAR-06, engine/ownTeam/build.js).
+  const closed = useMemo(() => outOfReachDrivers(world), [world]);
   const toggle = (id) =>
     setCustom((current) => {
       const has = current.driverIds.includes(id);
@@ -768,7 +770,7 @@ function DriversStep({ world, custom, setCustom, year }) {
     <section className="mn-su-step mn-su-pick">
       <header className="mn-su-step__head">
         <h2>{t("Elige a tus dos pilotos", "Choose your two drivers")}</h2>
-        <p>{t("Los libres y las promesas firman sin coste. Un piloto de otro equipo cuesta su cláusula y su equipo buscará sustituto.", "Free agents and prospects sign at no cost. A driver from another team costs his release fee and his team will find a replacement.")}</p>
+        <p>{t("Los libres y las promesas firman sin coste. Un piloto de otro equipo cuesta su cláusula y su equipo buscará sustituto. Las estrellas de la parrilla no firman con un equipo recién creado.", "Free agents and prospects sign at no cost. A driver from another team costs his release fee and his team will find a replacement. The stars of the grid will not sign for a brand-new team.")}</p>
       </header>
       <div className="mn-su-pick__bar">
         <Tabs
@@ -788,9 +790,10 @@ function DriversStep({ world, custom, setCustom, year }) {
         {pool.map((driver) => {
           const isPicked = custom.driverIds.includes(driver.id);
           const from = driver.teamId ? world.teams[driver.teamId] : null;
+          const locked = closed.has(driver.id);
           return (
             <li key={driver.id}>
-              <button type="button" className={`mn-su-driver${isPicked ? " is-active" : ""}`} onClick={() => toggle(driver.id)} aria-pressed={isPicked}>
+              <button type="button" className={`mn-su-driver${isPicked ? " is-active" : ""}`} disabled={locked} onClick={() => toggle(driver.id)} aria-pressed={isPicked}>
                 <Rating value={driver.rating} size="sm" />
                 <Flag code={driver.nat} width={16} />
                 <span className="mn-su-driver__name">
@@ -800,12 +803,14 @@ function DriversStep({ world, custom, setCustom, year }) {
                   </small>
                 </span>
                 <span className="mn-su-driver__money">
-                  {money(foundingSalary(team, driver, year))}
-                  {from && <small>+{money(driver.contract.salary * 0.8)}</small>}
+                  {locked ? <small>{t("Fuera de tu alcance", "Out of your reach")}</small> : money(foundingSalary(team, driver, year))}
+                  {!locked && from && <small>+{money(driver.contract.salary * 0.8)}</small>}
                 </span>
-                <i className="mn-su-choice__mark" aria-hidden="true">
-                  {isPicked && <IconCheck size={12} />}
-                </i>
+                {locked ? <IconLock size={16} /> : (
+                  <i className="mn-su-choice__mark" aria-hidden="true">
+                    {isPicked && <IconCheck size={12} />}
+                  </i>
+                )}
               </button>
             </li>
           );

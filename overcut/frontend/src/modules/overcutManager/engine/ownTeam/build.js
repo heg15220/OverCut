@@ -195,6 +195,23 @@ export const foundingSalary = (team, driver, year) => {
   return factor === 1 ? salary : roundMoney(salary * factor);
 };
 
+/**
+ * RF-CAR-06, RF-STF-04: the race drivers who will not join a team with no results behind it - the best rated and the
+ * best paid of the grid (own-team.json drivers.outOfReach). Asked of the grid before the new team signs anyone.
+ */
+export const outOfReachDrivers = (world) => {
+  const grid = Object.values(world.drivers).filter((driver) => driver.status === "grid");
+  const count = Math.ceil(grid.length * balance.drivers.outOfReach);
+  const topBy = (value) => [...grid].sort((a, b) => value(b) - value(a) || a.id.localeCompare(b.id)).slice(0, count);
+  return new Set([...topBy((driver) => driver.rating), ...topBy((driver) => driver.contract?.salary ?? 0)].map((driver) => driver.id));
+};
+
+/** The drivers a founding team really signs, of those it asked for: two at most, none out of its reach. */
+export const foundingDrivers = (world, driverIds) => {
+  const closed = outOfReachDrivers(world);
+  return [...new Set(driverIds || [])].slice(0, 2).map((id) => world.drivers[id]).filter((driver) => driver && !closed.has(driver.id));
+};
+
 // ------------------------------------------------------- what the budget buys
 
 /** Building levels after the budget (RF-HQ-01..03), and the levels a small base did not have to give up. */
@@ -271,7 +288,7 @@ export const shortTaken = (world, short, exceptId = null) => Object.values(world
 
 /**
  * What the form should fix before the entry is sent: [{ id, level }], "error" stops it, "warning" only tells.
- * name-short, name-taken, short-taken, engine-era, founded-future, budget-over, budget-left, drivers-missing.
+ * name-short, name-taken, short-taken, engine-era, founded-future, budget-over, budget-left, drivers-reach, drivers-missing.
  */
 export const ownTeamIssues = ({ world, year, custom }) => {
   const issues = [];
@@ -286,6 +303,8 @@ export const ownTeamIssues = ({ world, year, custom }) => {
   if (spent > BUDGET_TOTAL) add("budget-over");
   if (spent < BUDGET_TOTAL) add("budget-left", "warning");
   const picked = [...new Set(custom.driverIds || [])].map((id) => world.drivers[id]).filter(Boolean);
+  const closed = outOfReachDrivers(world);
+  if (picked.some((driver) => closed.has(driver.id))) add("drivers-reach");
   if (picked.length < 2) add("drivers-missing", "warning"); // an empty seat is filled from the market
   return issues;
 };
@@ -302,7 +321,7 @@ export const ownTeamPreview = ({ world, year, custom }) => {
   const sponsors = sponsorIncome(team.prestige, year);
   const prize = prizeMoney(teamCount, teamCount, year);
   const seasonIncome = sponsors + prize;
-  const drivers = [...new Set(custom.driverIds || [])].slice(0, 2).map((id) => world.drivers[id]).filter(Boolean);
+  const drivers = foundingDrivers(world, custom.driverIds);
   const signing = drivers.reduce((sum, driver) => sum + (driver.status === "grid" && driver.contract ? roundMoney(driver.contract.salary * 0.8) : 0), 0);
   const { levels, missing } = foundingLevels(team, year);
   const base = startingStaffRating({ prestige: team.prestige, headquarters: HEADQUARTERS.find((entry) => entry.id === team.hq)?.staff ?? 0 });

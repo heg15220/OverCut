@@ -9,6 +9,7 @@
   "budget",
   "investors",
   "limits",
+  "drivers",
   "ambitions",
   "fans",
   "rebrand",
@@ -446,6 +447,23 @@
     "nameMin": {
      "type": "integer",
      "minimum": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "drivers": {
+   "type": "object",
+   "required": [
+    "outOfReach"
+   ],
+   "properties": {
+    "$comment": {
+     "type": "string"
+    },
+    "outOfReach": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
     }
    },
    "additionalProperties": false

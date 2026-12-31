@@ -102,6 +102,7 @@ export const ISSUE = {
   "budget-over": { section: "project", text: () => t("Has repartido más puntos de los que tienes.", "You have spent more points than you have.") },
   "budget-left": { section: "project", text: () => t("Te quedan puntos de presupuesto por repartir.", "You still have budget points to spend.") },
   "drivers-missing": { section: "drivers", text: () => t("Te faltan pilotos.", "You still need drivers.") },
+  "drivers-reach": { section: "drivers", text: () => t("Uno de los pilotos no firma con un equipo recién creado.", "One of the drivers will not sign for a brand-new team.") },
   "drivers-age": { section: "drivers", text: () => t("Uno de los pilotos es demasiado joven.", "One of the drivers is too young.") },
 };
 

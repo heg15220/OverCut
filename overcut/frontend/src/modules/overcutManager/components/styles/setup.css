@@ -1059,7 +1059,12 @@
   transition: background-color var(--mn-dur-1) var(--mn-ease), border-color var(--mn-dur-1) var(--mn-ease);
 }
 
-.mn-su-driver:hover {
+.mn-su-driver:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mn-su-driver:hover:not(:disabled) {
   background: var(--mn-surface-2);
 }
 

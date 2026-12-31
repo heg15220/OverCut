@@ -9,7 +9,7 @@
 export { brandKey, brandOf, catalog, colorOf, eraIdFor, normalizeBrand } from "./brand";
 export {
   BUDGET_ITEMS, BUDGET_TOTAL, FOUNDERS, PHILOSOPHIES, balance as OWN_TEAM_BALANCE, budgetOf, budgetSpent, buildCustomTeam, founderOf, foundingCash,
-  foundingConfidence, foundingReputation, foundingSalary, nameTaken, overallOf, ownTeamIssues, ownTeamPreview, ownTeamSkills, philosophyCar, shortTaken, staffShiftOf,
+  foundingConfidence, foundingDrivers, foundingReputation, foundingSalary, nameTaken, outOfReachDrivers, overallOf, ownTeamIssues, ownTeamPreview, ownTeamSkills, philosophyCar, shortTaken, staffShiftOf,
 } from "./build";
 export { AMBITIONS, AMBITION_PICKS, ambitionTerms, ambitionsFor, takeAmbition } from "./ambitions";
 export { merchandisingFor } from "./fans";

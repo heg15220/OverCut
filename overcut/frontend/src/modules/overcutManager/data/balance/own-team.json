@@ -41,6 +41,10 @@
     "$comment": "nameMin = letras mínimas del nombre.",
     "nameMin": 3
   },
+  "drivers": {
+    "$comment": "RF-CAR-06, RF-STF-04: a quién no puede fichar un equipo recién fundado. outOfReach = parte de la parrilla, la mejor valorada y la mejor pagada, que no firma con él antes de la primera carrera.",
+    "outOfReach": 0.33
+  },
   "ambitions": {
     "$comment": "Objetivos del propietario: se eligen pick. seasons = temporadas de plazo y target = meta, por inversor (garagiste, corporate, manufacturer). perPoint: la meta son puntos del campeonato y se escala con los que da una victoria en la época (25 = la cifra tal cual). reward: cash = parte de los ingresos de temporada, confidence y reputation en puntos, fans = miles de aficionados. penalty = confianza al fallar. repeatReward = parte del premio que queda cada vez que se repite un objetivo ya cumplido.",
     "pick": 3,

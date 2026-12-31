@@ -18,7 +18,7 @@ import { validateCareer } from "../save";
 import { recordRace } from "../standings";
 import { createRaceSession } from "../worker/raceSession";
 import {
-  AMBITIONS, BUDGET_ITEMS, BUDGET_TOTAL, FOUNDERS, PHILOSOPHIES, ambitionsFor, brandOf, budgetSpent, normalizeBrand, overallOf, ownTeamIssues, ownTeamPreview,
+  AMBITIONS, OWN_TEAM_BALANCE, outOfReachDrivers, BUDGET_ITEMS, BUDGET_TOTAL, FOUNDERS, PHILOSOPHIES, ambitionsFor, brandOf, budgetSpent, normalizeBrand, overallOf, ownTeamIssues, ownTeamPreview,
   designOpen, previewRebrandCost, rebrandTeam, takeAmbition,
 } from ".";
 
@@ -110,6 +110,30 @@ describe("founding the team (RF-CAR-06)", () => {
     const driverIds = Object.values(base.world.drivers).filter((driver) => driver.status === "free").slice(0, 2).map((driver) => driver.id);
     const pay = (founder) => own(start({ founder, driverIds })).drivers.length && start({ founder, driverIds }).world.drivers[driverIds[0]].contract.salary;
     expect(pay("driver")).toBeLessThan(pay(null));
+  });
+
+  it("the best rated and best paid of the grid do not sign for a new team (RF-STF-04)", () => {
+    YEARS.forEach((year) => {
+      const world = worlds[year];
+      const grid = Object.values(world.drivers).filter((driver) => driver.status === "grid").sort((a, b) => b.rating - a.rating);
+      const closed = outOfReachDrivers(world);
+      const count = Math.ceil(grid.length * OWN_TEAM_BALANCE.drivers.outOfReach);
+      grid.slice(0, count).forEach((driver) => expect([driver.id, closed.has(driver.id)]).toEqual([driver.id, true]));
+      [...grid].sort((a, b) => b.contract.salary - a.contract.salary).slice(0, count).forEach((driver) => expect(closed.has(driver.id)).toBe(true));
+      // Most of the grid can still be had, and so can everyone without a seat.
+      expect(closed.size).toBeLessThan(grid.length / 2);
+      closed.forEach((id) => expect(world.drivers[id].status).toBe("grid"));
+
+      const star = grid[0];
+      const driverIds = [star.id, grid[grid.length - 1].id];
+      expect(ownTeamIssues({ world, year, custom: custom({ driverIds }) })).toContainEqual({ id: "drivers-reach", level: "error" });
+      // Asked for anyway (an import, an old form): he stays where he is, at no cost, and the seat is filled.
+      const career = start({ driverIds }, year);
+      expect(career.world.drivers[star.id].teamId).toBe(star.teamId);
+      expect(own(career).drivers).toHaveLength(2);
+      expect(own(career).drivers).toContain(driverIds[1]);
+      expect(career.finances.balance).toBe(ownTeamPreview({ world, year, custom: custom({ driverIds }) }).cash.balance);
+    });
   });
 
   it("the preview is what the career starts with, and changes nothing", () => {

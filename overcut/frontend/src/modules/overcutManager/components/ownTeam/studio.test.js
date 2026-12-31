@@ -294,6 +294,10 @@ test("RF-CAR-06 the wizard goes from the studio to the drivers and the entry wit
   fireEvent.click(button(/^(Identidad|Identity)$/));
   expect(screen.getByLabelText(/^(Nombre del equipo|Team name)$/)).toHaveValue("Lince Motorsport");
   fireEvent.click(button(/^(Ir a los pilotos|Go to the drivers)$/));
+  fireEvent.click(screen.getByRole("tab", { name: /^(Parrilla de 2024|2024 grid)$/ }));
+  expect(button(/Max Verstappen/)).toBeDisabled();
+  expect(button(/Logan Sargeant/)).toBeEnabled();
+  fireEvent.click(screen.getByRole("tab", { name: /^(Libres y promesas|Free agents and prospects)$/ }));
   const drivers = screen.getAllByRole("button", { pressed: false });
   fireEvent.click(drivers[0]);
   fireEvent.click(drivers[1]);
