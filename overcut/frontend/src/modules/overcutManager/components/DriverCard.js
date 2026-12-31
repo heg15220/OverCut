@@ -24,7 +24,7 @@
  */
 
 import React, { useEffect, useRef, useState } from "react";
-import { mixEffect, nextPitPenalty, rulesOf, strategyOutlook, tyreSpec } from "../engine/race";
+import { maxRefuelLaps, mixEffect, nextPitPenalty, rulesOf, strategyOutlook, tyreSpec } from "../engine/race";
 import { lifePercent, tyresAt } from "./raceReadouts";
 import { DEFENCE_KEYS, RISK_KEYS } from "../engine/sim";
 import RACE_ERAS from "../data/balance/race-eras.json";
@@ -87,6 +87,9 @@ export const pitFuelDefault = (state, car) => {
   const after = car.plan.stops.find((lap) => lap > (nextPlannedStop(car.plan, state.lap, car.lastPitLap) ?? state.lap));
   return Math.max(1, Math.min(remaining + 1, (after ?? state.laps) - state.lap));
 };
+
+/** The least a stop can leave with (laps): what is still in the tank there; the rig takes nothing out. */
+export const pitFuelLeast = (car, pitThisLap) => Math.max(1, Math.ceil((car.fuel ?? 0) - (pitThisLap ? 0 : 1)));
 
 const signed = (value, digits = 1) => `${value >= 0 ? "+" : "−"}${Math.abs(value).toFixed(digits)}`;
 const seconds = (value) => (Number.isFinite(value) ? `${value.toFixed(1)} s` : "—");
@@ -261,7 +264,9 @@ export default function DriverCard({
   const kgPerLap = state.fuelSpec?.kgPerLap ?? null;
   const mixKeys = commands.fuelMix.filter((key) => MIX[key]);
   const fuel = fuelOf({ refuel, car, kgPerLap, lapsLeft, burn: mixEffect(car.fuelMode).burn });
-  const defaultFuel = pitFuelDefault(state, car);
+  const leastFuel = refuel ? pitFuelLeast(car, pitThisLap) : 1;
+  const defaultFuel = Math.max(leastFuel, pitFuelDefault(state, car));
+  const mostFuel = refuel ? Math.min(lapsLeft + 1, maxRefuelLaps(state, car)) : lapsLeft + 1;
 
   // ---- energy or boost (energyModel: one source with the onboard band)
   const gauge = energyGaugeOf(rules, car, pose);
@@ -510,11 +515,11 @@ export default function DriverCard({
       return (
         <OrderPopover title={cardWord("col.fuel")} onClose={close}>
           <div className="lv-step dc-load" role="group" aria-label={t("Combustible a cargar", "Fuel to load")}>
-            <button type="button" className="mn-icon-btn" onClick={() => setFuelLoad(Math.max(1, (fuelLoad ?? defaultFuel) - 1))} aria-label={t("Menos combustible", "Less fuel")}>
+            <button type="button" className="mn-icon-btn" onClick={() => setFuelLoad(Math.max(leastFuel, (fuelLoad ?? defaultFuel) - 1))} aria-label={t("Menos combustible", "Less fuel")}>
               −
             </button>
             <b>{cardWord("fuel.laps", { laps: fuelLoad ?? defaultFuel })}</b>
-            <button type="button" className="mn-icon-btn" onClick={() => setFuelLoad(Math.min(lapsLeft + 1, (fuelLoad ?? defaultFuel) + 1))} aria-label={t("Más combustible", "More fuel")}>
+            <button type="button" className="mn-icon-btn" onClick={() => setFuelLoad(Math.min(mostFuel, (fuelLoad ?? defaultFuel) + 1))} aria-label={t("Más combustible", "More fuel")}>
               +
             </button>
           </div>

@@ -609,8 +609,16 @@ const isRunning = (car) => Boolean(car) && car.status === "running";
 /** Does `car` stop at the end of `lap`: a planned stop on that lap, or a call for the next entry (race.js requestPit). */
 const stopsOn = (car, lap) => Boolean(car.pitRequest && (car.pitRequest.lap === undefined || car.pitRequest.lap === lap)) || Boolean(car.plan?.stops?.includes(lap));
 
-/** Laps of fuel a stop on `lap` adds in a refuelling era, as race.js pitDecision loads a called stop. */
+/** Laps of fuel left when `car` stops at the end of `lap`: what it has now less the laps not booked yet. */
+const fuelAtStop = (state, car, lap) => {
+  const sim = state._sim;
+  const booked = sim?.laps ? sim.laps[state.cars.indexOf(car)] + 1 : state.lap ?? 0;
+  return Math.max(0, (car.fuel ?? 0) - Math.max(0, lap - booked));
+};
+
+/** Laps of fuel a car leaves with after a stop on `lap` in a refuelling era, as race.js pitDecision loads it: a planned stop to the next one, a called stop an even share. */
 const refuelLapsFor = (state, car, lap) => {
+  if (!car.pitRequest && car.plan?.stops?.includes(lap)) return (car.plan.stops.find((stop) => stop > lap) ?? state.laps) - lap;
   const remaining = Math.max(0, state.laps - lap);
   const stintsLeft = Math.max(1, (car.plan?.stops || []).filter((stop) => stop > lap).length + 1);
   return Math.ceil(remaining / stintsLeft);
@@ -970,11 +978,13 @@ export const previewPit = (state, carId, opts = {}) => {
   const tyres = opts.tyres ?? rules.tyres?.changesInRace !== false;
   const fuelFor = (who) => (rules.refuelling ? refuelLapsFor(state, who, lap) : 0);
   const refuelLaps = rules.refuelling && Number.isFinite(opts.refuelLaps) ? opts.refuelLaps : fuelFor(car);
+  // RF-SIM-04/12: the rig only adds what the tank lacks when the car gets there (race.js fuelToAdd).
+  const pumped = (who, laps) => (rules.refuelling ? Math.max(0, laps - fuelAtStop(state, who, lap)) : laps);
   const kgPerLap = state.fuelSpec?.kgPerLap ?? null;
   const stopOf = (who, laps) => {
     // RF-SIM-12: a new nose (opts.wing) is only changed on a damaged car, and its tyres with it (race.js pitStopTime).
     const wing = who === car && Boolean(opts.wing) && car.damage > 0;
-    return expectedStationary({ rules, crew: (who === car ? opts.crew : undefined) ?? who.crew ?? undefined, tyres: tyres || wing, refuelLaps: laps, kgPerLap, errors: false, wing });
+    return expectedStationary({ rules, crew: (who === car ? opts.crew : undefined) ?? who.crew ?? undefined, tyres: tyres || wing, refuelLaps: pumped(who, laps), kgPerLap, errors: false, wing });
   };
   const stopMedian = stopOf(car, refuelLaps);
 

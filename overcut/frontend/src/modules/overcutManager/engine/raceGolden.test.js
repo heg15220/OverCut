@@ -12,8 +12,13 @@
  * Regenerated on purpose (WRITE_GOLDEN=1) when the quick mode's model changes, never to make a
  * refactor pass. 2026-12-24 · RF-SIM-03/13. Replan stints for traffic, forecast, wear and SC track position.
  * 2026-12-26 · RF-STF-03. Packs 2.3.1: driver-model.json results.carDiscount 0.3 to 0.6 moves the driver ratings.
+ * 2026-12-31 · RF-SIM-04/10/12/13. Refuelling years: the rig adds only what the tank lacks, stops left and loads are laid
+ * again in the race (refuelPlansFrom), also behind the SC and in 2005, and the lane closed in 2007-08 no longer loses a
+ * stop. Only the 16 races of 1994, 2005, 2008 and 2009 move; the other 32 keep their fingerprint.
  * 2026-12-31 · RF-SIM-12, SRS §6.2. A planned stop of 2005 is fuel only again (race.js pitStopTime passed undefined and
  * planStop took it for a tyre stop): only the 2005 races move.
+ * 2026-12-31 · RF-SIM-09/12. A broken front wing is changed on any tyre and at any stop where it pays (commit 9c12ce75c),
+ * regenerated from that code: the selectable race length (raceLength.js) gives the same 48 fingerprints at full distance.
  * 2026-12-26 · RF-CAR-02, RF-3D-03. Former venues and layouts drive the surveyed Atlas path (atlasGrandPrix.js). Only
  * the 8 races of 1976 (interlagos-1) and 1988 (jacarepagua-1) move; the other 40 keep their fingerprint.
  * Earlier updates follow.

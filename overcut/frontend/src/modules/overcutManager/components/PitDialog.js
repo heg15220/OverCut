@@ -63,7 +63,7 @@ export const compoundRuleOf = (rules, car, compound) => {
   return { mandatory, before, after: used.size };
 };
 
-export default function PitDialog({ open, onClose, car, state, rules, commands, circuit, share = null, position = null, tyreLife = null, pitThisLap = false, defaultFuel = 1, maxFuel = 1, onConfirm, onStrategy, strategyLap, progress, onCancelCall, neutralised = null }) {
+export default function PitDialog({ open, onClose, car, state, rules, commands, circuit, share = null, position = null, tyreLife = null, pitThisLap = false, defaultFuel = 1, minFuel = 1, maxFuel = 1, onConfirm, onStrategy, strategyLap, progress, onCancelCall, neutralised = null }) {
   const compounds = commands.pit.tyres ? commands.pit.compounds : [];
   const planned = car ? car.plan?.compounds?.[Math.min((car.plan?.compounds?.length ?? 1) - 1, (car.stint ?? 0) + 1)] : null;
   const initial = car?.pitRequest?.compound || (compounds.includes(planned) ? planned : compounds[0]) || car?.compound;
@@ -76,7 +76,7 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
     if (open) {
       setCompound(initial);
       setStrategy(false);
-      setFuel(car?.pitRequest?.fuel ?? defaultFuel);
+      setFuel(Math.max(minFuel, car?.pitRequest?.fuel ?? defaultFuel));
       setWing(car?.pitRequest?.frontWing !== false);
     }
     // Only when it opens: the race goes on underneath only while it is closed.
@@ -153,9 +153,9 @@ export default function PitDialog({ open, onClose, car, state, rules, commands, 
         )}
 
         {refuel && (
-          <div className="lv-step" role="group" aria-label={t("Combustible a cargar", "Fuel to load")}>
-            <span>{t("Combustible", "Fuel")}</span>
-            <button type="button" className="mn-icon-btn" onClick={() => setFuel((value) => Math.max(1, value - 1))} aria-label={t("Menos combustible", "Less fuel")}>
+          <div className="lv-step" role="group" aria-label={t("Combustible al salir", "Fuel on leaving")}>
+            <span>{t("Combustible al salir", "Fuel on leaving")}</span>
+            <button type="button" className="mn-icon-btn" onClick={() => setFuel((value) => Math.max(minFuel, value - 1))} aria-label={t("Menos combustible", "Less fuel")}>
               −
             </button>
             <b>

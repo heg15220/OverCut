@@ -788,7 +788,8 @@ function Strategy({ rules, onStart }) {
       <div className="wk-c12 wk-tiles wk-tiles--4">
         <StatTile label={t("Mejor salida", "Best grid slot")} value={best ? ordinal(best.index + 1) : "—"} hint={best ? career.world.drivers[best.id]?.name : ""} accent />
         <StatTile label={t("Lluvia el domingo", "Rain on Sunday")} value={forecast ?? "—"} unit="%" hint={quali.wetness > 0.2 ? t("clasificación en mojado", "wet qualifying") : t("previsión del equipo", "team forecast")} />
-        <StatTile label={t("Carrera", "Race")} value={race.laps} unit={t("vueltas", "laps")} hint={lapTime(race.baseLap)} />
+        <StatTile label={t("Carrera", "Race")} value={race.laps} unit={t("vueltas", "laps")}
+          hint={race.fullLaps ? t(`de ${race.fullLaps} reales`, `of the real ${race.fullLaps}`) : lapTime(race.baseLap)} />
         <StatTile label={t("Paradas", "Stops")} value={`${fewestStops}–${Math.max(1, rules.strategy.maxStops)}`} hint={rules.refuelling ? t("con repostaje", "with refuelling") : t("sin repostaje", "no refuelling")} />
       </div>
       <div className="wk-c9">

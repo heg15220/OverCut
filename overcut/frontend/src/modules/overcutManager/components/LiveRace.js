@@ -111,7 +111,7 @@ import { createBannerQueue, currentBanner, dismissBanner, drsBanners, drsCalls, 
 import { createPitClock, setPitEstimate, stepPitClock } from "./pitTimer";
 import PitDialog, { pitEstimateOf } from "./PitDialog";
 import { engineSupports, mirrorDamage } from "./tacticsHud";
-import DriverCard, { pitFuelDefault } from "./DriverCard";
+import DriverCard, { pitFuelDefault, pitFuelLeast } from "./DriverCard";
 import { createCardRadio, mirrorBattle, pitCardOf, radioOf, sayOrder } from "./driverCardModel";
 import { tvShotOf } from "./tvDirector";
 import { PACING } from "../three/cutPacing";
@@ -1510,6 +1510,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
               }}
               circuit={circuit}
               year={current.year}
+              fullTank={Boolean(raceRules.fullTank)}
               round={current.race?.round ?? null}
               cars={stageCars}
               focusId={tvSubjectId}
@@ -1728,7 +1729,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
           tyreLife={tyresAt(pitCar, pitRow?.pose, towerRules).life}
           pitThisLap={(((pitRow?.pose?.progress ?? 0) % 1) + 1) % 1 < circuit.pit.entry}
           defaultFuel={pitFuelDefault(current, pitCar)}
-          maxFuel={Math.max(1, current.laps - current.lap + 1)}
+          minFuel={pitFuelLeast(pitCar, (((pitRow?.pose?.progress ?? 0) % 1) + 1) % 1 < circuit.pit.entry)}
+          maxFuel={Math.max(1, Math.min(current.laps - current.lap + 1, RACE.maxRefuelLaps(current, pitCar)))}
           neutralised={scWindow && !scWindow.red ? (scWindow.virtual ? "vsc" : "sc") : null}
           onConfirm={(compound, options, preview) => {
             command("requestPit", pitCar.id, compound, options);

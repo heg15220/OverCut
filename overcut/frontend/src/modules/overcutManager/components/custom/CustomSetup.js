@@ -2,11 +2,15 @@ import React, { useEffect, useState } from "react";
 import { seasonWorld } from "../../engine/career";
 import { ensureSeasonPack, seasonPackYears } from "../../engine/packs/seasonPacks";
 import { baseCalendar, baseGrid, basePoints, byDriver, byTrack, maxLaps, prepareCustomSeason, validPoints } from "../../engine/customSeason";
-import { t } from "../texts";
+import { RACE_LENGTH, REFUELLING_NAME, t } from "../texts";
+import { FULL_LENGTH } from "../../engine/raceLength";
+import { REAL_REFUELLING, refuellingAhead } from "../../engine/refuelling";
 import { TeamBadge } from "../atoms";
 import { IconCalendar, IconHelmet, IconTrophy, IconFlag, IconArrowLeft, IconArrowRight } from "../icons";
 import { ContractButton } from "../Contract";
 import SetupModeChoice from "../SetupModeChoice";
+import RaceLengthChoice from "../RaceLengthChoice";
+import RefuellingChoice from "../RefuellingChoice";
 import { Schedule, Lineup, Scoring } from "./Editors";
 import "./custom.css";
 
@@ -28,6 +32,9 @@ export default function CustomSetup({engine, seed, onBack, onStart, summary}) {
   const [points, setPoints] = useState(null);
   const [step, setStep] = useState(0);
   const [setupMode, setSetupMode] = useState("open");
+  const [raceLength, setRaceLength] = useState(FULL_LENGTH);
+  const [refuelling, setRefuelling] = useState(REAL_REFUELLING);
+  const canRefuel = refuellingAhead(Number(year), years, { single: true });
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -66,7 +73,7 @@ export default function CustomSetup({engine, seed, onBack, onStart, summary}) {
     setError(false);
     try {
       const personalized = await prepareCustomSeason(engine,{world,seed,teamId,grid,calendar,points:scoring,name});
-      onStart({year,teamId,seed,managerName,personalized,setupMode});
+      onStart({year,teamId,seed,managerName,personalized,setupMode,raceLength,...(canRefuel ? {refuelling} : {})});
     } catch {
       setError(true);
       setBusy(false);
@@ -84,6 +91,8 @@ export default function CustomSetup({engine, seed, onBack, onStart, summary}) {
     {!world && (error ? <button className="mn-btn" onClick={()=>setRetry(retry+1)}>{t("Reintentar carga","Retry loading")}</button>
       : <p role="status">{t("Cargando la temporada…","Loading season…")}</p>)}
     {world && <fieldset disabled={busy}>
+      {step===0 && <RaceLengthChoice value={raceLength} onChange={setRaceLength} />}
+      {step===0 && canRefuel && <RefuellingChoice value={refuelling} onChange={setRefuelling} />}
       {step===0 && <SetupModeChoice value={setupMode} onChange={setSetupMode} />}
       {step===0 && <div className="mc-split">
         <section>
@@ -123,6 +132,8 @@ export default function CustomSetup({engine, seed, onBack, onStart, summary}) {
               terms={[
                 [t("Temporada", "Season"), year],
                 [t("Grandes Premios", "Grands Prix"), calendar.length],
+                [t("Carreras", "Races"), RACE_LENGTH[raceLength]()],
+                ...(canRefuel ? [[t("Repostaje", "Refuelling"), REFUELLING_NAME[refuelling]()]] : []),
                 [t("Pilotos", "Drivers"), roster.seats.map(s=>byDriver[s.id].name).join(" · ")],
               ]}
               onSign={start} action={t("Firmar y empezar", "Sign and start")} disabled={problem>=0 || busy}>

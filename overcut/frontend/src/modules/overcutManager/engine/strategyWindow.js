@@ -139,10 +139,12 @@ export function simulateWindow(state, car, options, model) {
     base.compounds.push(car.plan.compounds[(car.stint || 0) + base.stops.length] ?? car.plan.compounds[i + 1] ?? dry[dry.length - 1]);
   });
   const next = base.stops[0];
+  const tank = grid ? Infinity : Math.max(model.tankLapsOf(state, rules), ...base.stops.map((stop, i) => (base.stops[i + 1] ?? laps) - stop));
   const plans = new Map();
   const add = (p) => {
     if (!p || (fuelLocked && p.stops[0] !== next) || (grid && firstCompound && !wet(car.compound) && p.compounds[0] !== firstCompound)) return;
-    if (rules.refuelling && !grid && (p.stops[0] ?? laps) - lap > car.fuel) return;
+    if (rules.refuelling && !grid && (p.stops[0] ?? laps) - lap > car.fuel + 1e-6) return;
+    if (rules.refuelling && !grid && p !== base && p.stops.some((stop, i) => (p.stops[i + 1] ?? laps) - stop > tank)) return;
     if (!validSequence(p, rules, earliest, laps, grid ? p.compounds[0] : car.compound, used, mandatory)) return;
     plans.set(key(p), { stops: p.stops, compounds: p.compounds });
   };
@@ -156,6 +158,20 @@ export function simulateWindow(state, car, options, model) {
       if (seen.has(type)) continue;
       seen.add(type);
       add({ stops: p.stops.map((n, i) => !i && fuelLocked ? next : n), compounds: [wet(car.compound) ? car.compound : p.compounds[0], ...p.compounds.slice(1)] });
+    }
+  }
+  // Where cars refuel, how many stops are left and how much goes in at each are open again at every stop: the best of
+  // each count, stopping now or running on. A stint the tank cannot hold is left out.
+  const rival = ai && rules.refuelling;
+  const priced = rival ? state.stopScale ?? 1 : 1;
+  if (!grid && rules.refuelling && !wet(car.compound)) {
+    const replan = model.refuelPlansFrom(state, car, { lap, rules, paceWear, stopScale: priced });
+    if (replan) {
+      // The desk shows the best of every count; a rival weighs the two best and those that keep its number of stops.
+      const left = base.stops.length;
+      const of = (plans, best, count) => (ai ? [best, plans.find((p) => p.stops.length === count)].filter(Boolean) : plans);
+      of(replan.stays, replan.stay, left).forEach(add);
+      of(replan.nows, replan.now, left - 1).forEach((now) => add({ stops: [lap, ...now.stops], compounds: [car.compound, ...now.compounds] }));
     }
   }
   if (!grid && !rules.refuelling && rules.tyres.changesInRace && !wet(car.compound) && (!ai || !next || next - lap > W.lookAhead)) {
@@ -206,6 +222,9 @@ export function simulateWindow(state, car, options, model) {
     if (grid && rules.refuelling) d.fuel = first;
     let traffic = null;
     let elapsed = 0;
+    // What a rival that refuels charges beyond the seconds: a stop's worth (stopScale), the risk of a worn set and the
+    // doubt of leaving its number of stops. It ranks plans, it is never shown as time.
+    let charged = rival && stops.length !== base.stops.length ? strategy.refuel.countMarginSec : 0;
     let blocked = 0;
     let exitLoss = 0;
     let atStop = life(d);
@@ -228,6 +247,7 @@ export function simulateWindow(state, car, options, model) {
         elapsed += time;
         if (stints) stints[stints.length - 1].life.push(life(d));
         if (tyreLifeUsed(d, rules) > 1 && !wet(d.compound)) atRisk++;
+        if (rival && !wet(d.compound)) charged += model.wornCost(d);
         if (n === first) atStop = life(d);
         if (chase && n <= Math.min(ahead.box, first + strategy.pitCalls.undercutLookLaps)) {
           undercut += path(chase, n, null, rivalWorld) - time;
@@ -242,9 +262,10 @@ export function simulateWindow(state, car, options, model) {
       }
       if (n !== stops[index]) continue;
       const fuel = (stops[index + 1] ?? laps) - n;
-      const service = serviceFor(fuel);
+      const service = serviceFor(rules.refuelling ? model.fuelToAdd(d.fuel, fuel) : fuel);
       const lane = laneAt(n);
       elapsed += lane + service;
+      charged += (priced - 1) * (lane + service);
       if (grid || index > 0 || !field.length || n - lap > W.lookAhead) elapsed += trafficAllowance(race.profile);
       gap = null;
       if (!index) {
@@ -257,7 +278,7 @@ export function simulateWindow(state, car, options, model) {
         }
       }
       index++;
-      if (rules.refuelling) d.fuel = fuel;
+      if (rules.refuelling) d.fuel = Math.max(d.fuel, fuel);
       if (rules.tyres.changesInRace || compounds[index] !== d.compound) {
         d.compound = compounds[index];
         d.tyreAge = d.tyreWear = 0;
@@ -290,7 +311,7 @@ export function simulateWindow(state, car, options, model) {
     const positionGain = target ? W.positionValueSec : 0;
     // The rank protects viable sets. Never present the safety penalty as time.
     const reserve = rules.refuelling ? null : d.fuel;
-    return { plan, stints, elapsed, score: elapsed - positionGain + model.riskCost * atRisk, reserve, reason, target, margin, atStop, atRisk, exitLoss, trafficTime,
+    return { plan, stints, elapsed, charged, score: elapsed + charged - positionGain + (rival ? 0 : model.riskCost * atRisk), reserve, reason, target, margin, atStop, atRisk, exitLoss, trafficTime,
       exit: traffic && { position: traffic.position, gap: traffic.gap, name: traffic.ahead?.car.name, train: traffic.train, queue: traffic.queue } };
   };
   const existing = key(base);
@@ -299,7 +320,7 @@ export function simulateWindow(state, car, options, model) {
   choices.forEach((item) => {
     item.current = item === reference;
     item.delta = item.elapsed - reference.elapsed;
-    item.gain = reference.elapsed - item.elapsed + (item.target ? W.positionValueSec : 0) - (reference.target ? W.positionValueSec : 0);
+    item.gain = reference.elapsed + reference.charged - item.elapsed - item.charged + (item.target ? W.positionValueSec : 0) - (reference.target ? W.positionValueSec : 0);
     if (item.reason === "pace" && item.exit && reference.trafficTime - item.trafficTime > W.marginSec) item.reason = "traffic";
   });
   choices.sort((a, b) => a.score - b.score);

@@ -1,0 +1,33 @@
+{
+  "$comment": "Duración de las carreras elegida al crear la partida (petición del usuario del 31/12/2026; RF-CAR-01/02/06, RF-SIM-01/03/04/12/13, RNF-07). Lo lee engine/raceLength.js. Con la distancia completa nada de esto se aplica. Todos los valores son diseño propio (NV), no medidas.",
+  "version": 1,
+  "status": "design",
+  "default": "full",
+  "options": {
+    "five": { "laps": 5 },
+    "quarter": { "share": 0.25 },
+    "half": { "share": 0.5 },
+    "full": { "share": 1 }
+  },
+  "minLaps": 5,
+  "minLapsNote": "Ninguna carrera se recorta por debajo de minLaps; una que ya tenga esas vueltas o menos (calendario editado) se corre entera.",
+  "sprintMinLaps": 3,
+  "tyreWear": {
+    "$comment": "El desgaste por vuelta se multiplica por (vueltas corridas / vueltas reales)^-exponent, hasta max. Al 50 % son 1,48 y al 25 %, 2,2: el neumático pesa en la estrategia sin exigir tantas paradas como la carrera entera, porque la calle de boxes cuesta lo mismo.",
+    "exponent": 0.57,
+    "max": 2.2
+  },
+  "twoCompounds": {
+    "$comment": "Regla de los dos compuestos: solo en carreras recortadas de al menos minLaps vueltas. Por debajo no hay parada obligatoria.",
+    "minLaps": 8
+  },
+  "refuelStop": {
+    "$comment": "Eras con repostaje: por debajo de esta parte de la distancia real el depósito basta para toda la carrera y se puede correr sin parar.",
+    "minShare": 0.4
+  },
+  "cleanup": {
+    "$comment": "La limpieza tras un incidente (duración del SC y del VSC) se multiplica por parte^exponent, como mínimo min, para que una neutralización no ocupe casi toda la carrera.",
+    "exponent": 0.5,
+    "min": 0.4
+  }
+}

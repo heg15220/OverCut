@@ -33,6 +33,7 @@ import { pitBoxPoseOf } from "./pitLanePose";
 import broadcast from "../data/balance/broadcast.json";
 import pitBalance from "../data/balance/race-pit.json";
 import CREW_ASSETS from "../data/pit-crew-assets.json";
+import { rulesFor } from "../engine/rules";
 import { crewLayoutFor, crewPoseInto, crewStateFor, genericStopPlan, PIT_CREW } from "./pitCrew";
 import { WHEELS } from "../engine/sim/pitStop";
 import { loadGltfUrl } from "./assets/loader";
@@ -224,7 +225,7 @@ const createRecord = (scene) => {
 /**
  * The race's pit-crew rig on `scene`: one crew per car, built the first time the car needs it.
  *
- *   update(entry, pose, stopPlan, ctx)  ctx = { car, x, z, ground, circuit? }: Race3D's per-car record (its `object`
+ *   update(entry, pose, stopPlan, ctx)  ctx = { car, x, z, ground, circuit?, fullTank? }: Race3D's per-car record (its `object`
  *                                       is the car), the pose this frame, the engine's stop plan (or null), where the
  *                                       car is drawn and the circuit (its pit lane path places the waiting crew).
  *                                       Returns the crew group, or null.
@@ -233,6 +234,9 @@ const createRecord = (scene) => {
  *
  * Options: { manifest (data/pit-crew-assets.json), renderer, load (loader.loadGltfUrl) }.
  */
+/** The rules the crew works to: the season's, or those of a career on full tanks (no hose; engine/refuelling.js). */
+const crewRules = (year, fullTank) => (fullTank ? { ...rulesFor(Number.isFinite(year) ? year : 2024), refuelling: false } : null);
+
 export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = null, load = loadGltfUrl } = {}) => {
   const crews = new Map();
   const records = new Map();
@@ -622,7 +626,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     return boxPointOf(pose);
   };
 
-  const update = (entry, pose, stopPlan, { car, x, z, ground, circuit = null }) => {
+  const update = (entry, pose, stopPlan, { car, x, z, ground, circuit = null, fullTank = false }) => {
     let record = records.get(car.id);
     if (record) record.entry = entry;
     const object = entry ? entry.object : null;
@@ -702,16 +706,16 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     const year = object?.userData?.spec?.year;
     if (!plan && stopped && typeof pose.pitPhase === "string") {
       // The step race stopped the car without a plan: a stop-go penalty, no crew work (stopPlanOf is null for it).
-      if (!record.plan || !record.plan.penalty) plan = { ...genericStopPlan({ year, stopTotal: pose.stopTotal || 0, tyres: false, fuel: false }), penalty: true };
+      if (!record.plan || !record.plan.penalty) plan = { ...genericStopPlan({ year, rules: crewRules(year, fullTank), stopTotal: pose.stopTotal || 0, tyres: false, fuel: false }), penalty: true };
       else plan = record.plan;
     } else if (!plan && stopped) {
       if (Number.isFinite(pose.stopTotal) && pose.stopTotal > 0) record.quick.total = pose.stopTotal;
       else if (Number.isFinite(pose.stopLeft)) record.quick.total = Math.max(record.quick.total, pose.stopLeft);
       if (stopT === null && Number.isFinite(pose.stopLeft)) stopT = Math.max(0, record.quick.total - pose.stopLeft);
-      if (!record.plan || !record.plan.generic || Math.abs(record.plan.stationary - record.quick.total) > 1e-6) plan = genericStopPlan({ year, stopTotal: record.quick.total || 0 });
+      if (!record.plan || !record.plan.generic || Math.abs(record.plan.stationary - record.quick.total) > 1e-6) plan = genericStopPlan({ year, rules: crewRules(year, fullTank), stopTotal: record.quick.total || 0 });
       else plan = record.plan;
     }
-    if (!plan) plan = record.plan || genericStopPlan({ year, stopTotal: 0 });
+    if (!plan) plan = record.plan || genericStopPlan({ year, rules: crewRules(year, fullTank), stopTotal: 0 });
     if (lingering) stopT = Infinity;
     else if (!stopped) stopT = null;
 
@@ -722,7 +726,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
       if (record.wheels || record.wingNodes) restoreCar(record);
       record.survey = surveyCar(object?.isObject3D ? object : null, geometry, garageSideOf(circuit));
       if (record.survey.wing) geometry.wingHalf = record.survey.wing.half;
-      record.layout = crewLayoutFor(plan, { year, team: car.teamRef || car.teamId || null, geometry, garageSide: garageSideOf(circuit) });
+      record.layout = crewLayoutFor(plan, { year, rules: crewRules(year, fullTank), team: car.teamRef || car.teamId || null, geometry, garageSide: garageSideOf(circuit) });
       record.state = crewStateFor(record.layout);
       record.held = heldOf(record, record.state);
       record.wingFitted = false;

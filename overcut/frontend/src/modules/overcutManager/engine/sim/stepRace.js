@@ -79,6 +79,7 @@ import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep,
 import { forgetLane, LANE, alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, naturalSetup, smoothSetup, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt, roadRoomAt } from "../trackData";
 import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
+import { holdStop } from "../race";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
 import physicsData from "../../data/balance/race-physics.json";
 import { buildTrackTables, dAt, dirtyAt, fullBinsOf, inCorner, isStreetCircuit, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
@@ -2578,7 +2579,11 @@ const callPit = (state, i, lap) => {
     sim.pitCallOf[i].penalty = penalty;
     return;
   }
-  if (pitClosedFor(state, car, sim.rules, lap)) return;
+  if (pitClosedFor(state, car, sim.rules, lap)) {
+    // Asked again at the entry: it may open meanwhile.
+    sim.pitCallOf[i] = null;
+    return;
+  }
   const decision = pitDecision(state, car, lap, runningCars(state), sim.streams.pits);
   if (!decision) return;
   sim.pitCall[i] = 1;
@@ -2592,8 +2597,11 @@ const enterPit = (state, i, lap) => {
   const called = sim.pitCallOf[i] && sim.pitCallOf[i].lap === lap ? sim.pitCallOf[i] : null;
   sim.pitCall[i] = 0;
   sim.pitCallOf[i] = null;
-  // Under the red flag the field comes round to line up; nobody stops on the way.
-  if (sim.red) return;
+  // Under the red flag the field comes round to line up; nobody stops on the way. A fuel stop due now is still owed.
+  if (sim.red) {
+    if (sim.rules.refuelling) holdStop(state, car, lap);
+    return;
+  }
   const stream = sim.streams.pits;
   // The moment the car crossed the entry inside this step.
   const tau0 = sim.tau0[i];
@@ -2618,7 +2626,10 @@ const enterPit = (state, i, lap) => {
   }
 
   // SIM-5 (era-defaults.json scPitClosed): the pit lane closed until the train has formed.
-  if (pitClosedFor(state, car, sim.rules, lap)) return;
+  if (pitClosedFor(state, car, sim.rules, lap)) {
+    holdStop(state, car, lap);
+    return;
+  }
   const decision = called ? called.decision || (car.pitRequest ? pitDecision(state, car, lap, runningCars(state), stream) : null) : pitDecision(state, car, lap, runningCars(state), stream);
   if (!decision) return;
   const L = sim.lane;

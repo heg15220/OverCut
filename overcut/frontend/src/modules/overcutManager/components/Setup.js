@@ -12,6 +12,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SetupModeChoice from "./SetupModeChoice";
+import RaceLengthChoice from "./RaceLengthChoice";
+import RefuellingChoice from "./RefuellingChoice";
+import { FULL_LENGTH } from "../engine/raceLength";
+import { REAL_REFUELLING, refuellingAhead } from "../engine/refuelling";
 import { tyreName } from "../tyreIdentity";
 import { eraFeaturesFor, pointsTableFor } from "../../overcutTrayectoria/engine/eras";
 import { driversOf, teamsByPace } from "../engine/world";
@@ -25,7 +29,7 @@ import { Bar, Flag, Livery, Rating, Sheet, Tabs, TeamBadge, readableOn, seatedDr
 import { IconCheck, IconFlag, IconPlay, IconTyre, IconSave, IconCalendar } from "./icons";
 import { IconArrowLeft, IconArrowRight, IconBranch, IconLock, IconPlus, IconShuffle, IconTrash, IconUpload, IconWrench,
   IconFlagWave, IconGauge, IconTrophy, IconHelmet, IconBolt, IconFuel, IconSafetyCar, IconTimer, IconRearWing, IconWallet, IconBook, IconGearbox } from "./icons";
-import { AREA, BACKER, GAME_MODE, SETUP_MODE, locale, money, ordinal, raceName, shortDate, t } from "./texts";
+import { AREA, BACKER, GAME_MODE, RACE_LENGTH, REFUELLING_NAME, SETUP_MODE, locale, money, ordinal, raceName, shortDate, t } from "./texts";
 import "./styles/setup.css";
 import "./styles/wizard.css";
 import { ContractPaper, Pen } from "./Contract";
@@ -80,6 +84,9 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
   const [kind, setKind] = useState("real");
   const [gameMode, setGameMode] = useState(DEFAULT_MODE);
   const [setupMode, setSetupMode] = useState("open");
+  const [raceLength, setRaceLength] = useState(FULL_LENGTH);
+  const [refuelling, setRefuelling] = useState(REAL_REFUELLING);
+  const canRefuel = refuellingAhead(year, years);
   const [calendar, setCalendar] = useState(null);
   const [editingCalendar, setEditingCalendar] = useState(false);
   const [teamId, setTeamId] = useState(null);
@@ -157,7 +164,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
   })();
 
   const begin = () => {
-    const common = { year, managerName: name.trim(), seed, mode: gameMode, setupMode };
+    const common = { year, managerName: name.trim(), seed, mode: gameMode, setupMode, raceLength, ...(canRefuel ? { refuelling } : {}) };
     if (calendar) common.calendar = calendar.races;
     if (kind === "real") onStart({ ...common, teamId });
     else {
@@ -323,7 +330,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
     else setStep(step - 1);
   };
   const chosenTeam = kind === "real" ? (teamId && world?.teams[teamId]?.name) : customName;
-  const trail = [year, GAME_MODE[gameMode].name(), step > 0 && t(`Reglajes ${SETUP_MODE[setupMode]().toLowerCase()}`, `${SETUP_MODE[setupMode]()} setups`), chosenTeam].filter(Boolean).join(" · ");
+  const trail = [year, GAME_MODE[gameMode].name(), step > 0 && t(`Reglajes ${SETUP_MODE[setupMode]().toLowerCase()}`, `${SETUP_MODE[setupMode]()} setups`), step > 0 && RACE_LENGTH[raceLength](), chosenTeam].filter(Boolean).join(" · ");
 
   return (
     <div className={`mn-su mn-su-wizard${inStudio ? " mn-su-wizard--studio" : ""}`}>
@@ -356,6 +363,8 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
               onApply={(races, selection)=>{ setCalendar({races, selection}); setEditingCalendar(false); }}/>
           </React.Suspense>}
         </section>}
+        {step === 1 && <RaceLengthChoice value={raceLength} onChange={setRaceLength} />}
+        {step === 1 && canRefuel && <RefuellingChoice value={refuelling} onChange={setRefuelling} />}
         {step === 1 && <SetupModeChoice value={setupMode} onChange={setSetupMode} />}
         {step === 1 && <div className="oc-seed">
           <div><IconShuffle size={22} />{t("Vuelve a usar esta semilla para repetir las condiciones de partida.", "Reuse this seed to reproduce the starting conditions.")}</div>
@@ -379,7 +388,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
         {step === 3 && kind === "custom" && world && <DriversStep world={world} custom={custom} setCustom={setCustom} year={year} />}
         {step === last && world && (
           <section className="mn-su-step mn-su-you">
-            <ContractCard world={world} kind={kind} teamId={teamId} custom={custom} customName={customName} year={year} name={name} setName={setName} engines={engines} engineId={engineId} gameMode={gameMode} setupMode={setupMode} calendar={calendar} />
+            <ContractCard world={world} kind={kind} teamId={teamId} custom={custom} customName={customName} year={year} name={name} setName={setName} engines={engines} engineId={engineId} gameMode={gameMode} setupMode={setupMode} raceLength={raceLength} refuelling={canRefuel ? refuelling : null} calendar={calendar} />
           </section>
         )}
       </div>
@@ -806,7 +815,7 @@ function DriversStep({ world, custom, setCustom, year }) {
   );
 }
 
-function ContractCard({ world, kind, teamId, custom, customName, year, name, setName, engines, engineId, gameMode, setupMode, calendar }) {
+function ContractCard({ world, kind, teamId, custom, customName, year, name, setName, engines, engineId, gameMode, setupMode, raceLength, refuelling, calendar }) {
   const team = kind === "real" ? world.teams[teamId] : { name: customName, short: shortOf(custom), color: custom.color, color2: custom.color2, country: custom.country, brand: custom.brand, custom: true };
   if (!team) return null;
   const engine = engines.find((entry) => entry.id === engineId);
@@ -814,6 +823,8 @@ function ContractCard({ world, kind, teamId, custom, customName, year, name, set
     [t("Temporada", "Season"), year],
     [t("Modo", "Mode"), GAME_MODE[gameMode].name()],
     [t("Calendario","Calendar"), (calendar ? t("Personalizado","Custom") : t("Real","Real")) + " · " + (calendar || world).races.length + " GP"],
+    [t("Carreras", "Races"), RACE_LENGTH[raceLength]()],
+    refuelling && [t("Repostaje", "Refuelling"), REFUELLING_NAME[refuelling]()],
     [t("Reglajes", "Setups"), SETUP_MODE[setupMode]()],
     kind === "custom" && engine && [t("Motor", "Engine"), engine.name],
     kind === "custom" && [t("Financiación", "Funding"), BACKER[custom.backer].name()],

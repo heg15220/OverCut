@@ -69,10 +69,13 @@ import { changesOf } from "./weather/guidance";
 import { circuitFor } from "./venue";
 import { boostEffectOf, boostLevelsFor } from "./turboBoost";
 import { reviewCase, reviewDelay } from "./tia";
-import { WET_CONTROL, commandsFor, drsControlEvent, drsOpen, drsStatus, penaltyFor, pitLaneSpeedFor, raceBalance as BALANCE, rulesFor, wetDrsClosed } from "./rules";
+import { byYear, WET_CONTROL, commandsFor, drsControlEvent, drsOpen, drsStatus, penaltyFor, pitLaneSpeedFor, raceBalance as BALANCE, rulesFor, wetDrsClosed } from "./rules";
 import { boxQueue, circuitIdOf, pitLaneFor, previewPit, scTrainSpacingSec } from "./sim/pitLane";
 import { expectedStationary, planStop } from "./sim/pitStop";
+import refuellingBalance from "../data/balance/refuelling.json";
+import { fullLapsOf, lengthWearOf, windowLapsOf } from "./raceLength";
 import { TACTICS_ENERGY, battleAssistModeOf, ersEndgameModeOf, fuelReserveKgOf, fuelSpecOf, fuelSpendMixOf } from "./energy";
+import raceEnergy from "../data/balance/race-energy.json";
 import strategyBalance from "../data/balance/race-strategy.json";
 import { simulateWindow, trafficAllowance, validSequence } from "./strategyWindow";
 import {
@@ -82,7 +85,7 @@ import {
 import simBalance from "../data/balance/race-sim.json";
 import physicsBalance from "../data/balance/race-physics.json";
 import { callStream, incidentCallOf, placeOf, raceRiskOf, temperOf } from "./raceControl";
-import { circuitScFactor, deployNeutralisation, extendNeutralisation, pitClosedFor, wetReleaseEvent, wetReleaseOf, wetStartOf } from "./sim/safetyCar";
+import { circuitScFactor, deployNeutralisation, extendNeutralisation, pitClosedFor, pitLaneShut, wetReleaseEvent, wetReleaseOf, wetStartOf } from "./sim/safetyCar";
 import {
   TYRE_THERMAL, airOf, coldForPass, freshSet, gridSet, gripC, heatCost, heatInputs, hotForRadio, hotForSave, lapHeat, legacyIndexOf, windowFor,
 } from "./tyres/thermal";
@@ -473,7 +476,7 @@ export const evaluatePlan = ({ plan, year, era, laps, baseLap, profile, crew, la
  * abrasion at its usual track temperature is counted; createRace plans with that day's own factor (planWear).
  */
 // Custom sprint and race lengths are explicit. Legacy calendars retain their five-lap floor.
-export const raceLaps = race => Math.max(race.personalized ? 1 : 5, race.laps || 60);
+export const raceLaps = race => (race.fullLaps ? race.laps : Math.max(race.personalized ? 1 : 5, race.laps || 60));
 const scaleCache = new Map();
 
 /**
@@ -489,8 +492,20 @@ export const strategyContextOf = ({ race, era, year }) => {
   const trackWear = strategyTrackWearOf({ race, rules, laps, year: rules.year ?? year });
   return { laneLoss: pitLane.stop, fuel, trackWear, ...strategyScales({ race, rules, laps, laneLoss: pitLane.stop, fuel, trackWear }) };
 };
-export const strategyScales = ({ race, rules, laps, baseLap = race.baseLap, laneLoss = null, fuel = null, trackWear = null }) => {
+export const strategyScales = (options) => {
+  const { race, laps, rules, laneLoss = null } = options;
+  if (!race.fullLaps) return realStopScales(options);
+  // A shortened race: the circuit is as hard on tyres as its real distance says, and each lap wears more (raceLength.js).
+  const real = { ...race, laps: race.fullLaps, fullLaps: undefined };
+  const full = rules.full ?? rules;
+  const scales = realStopScales({ race: real, rules: full, laps: real.laps, laneLoss, fuel: raceFuelOf({ race: real, rules: full, laps: real.laps }),
+    trackWear: strategyTrackWearOf({ race: real, rules: full, laps: real.laps }) });
+  return { ...scales, wearScale: scales.wearScale * lengthWearOf(race, laps) };
+};
+const realStopScales = ({ race, rules, laps, baseLap = race.baseLap, laneLoss = null, fuel = null, trackWear = null }) => {
   const neutral = { wearScale: 1, stopScale: 1 };
+  // Full tanks in a refuelling season: its real stops were made for fuel and say nothing of the wear (engine/refuelling.js).
+  if (rules.fullTank) return { ...neutral, wearScale: byYear(refuellingBalance.fullTank.wearScale, rules.year).value };
   const real = race.pitStops;
   const cfg = BALANCE.strategy.realStops;
   if (!real || !(real.median >= 0)) return neutral;
@@ -842,12 +857,15 @@ export const createRace = ({
   // WX-2 (RF-SIM-03, RF-SIM-13): the asphalt's mean factor on the wear over this race - this afternoon's track, the
   // rubber it starts with, the circuit's abrasion that season - which the strategists plan with (suggestPlan
   // trackWear, stintWearOf) as the race charges it (lapBudget trackWearOf).
-  const planWear = meanTrackWearOf({ laps, evolution: rubber, trackTemp, circuitId: pitLane.circuitId, year: rules.year ?? year });
+  const planWear = meanTrackWearOf({ laps, fullLaps: fullLapsOf(race, laps), evolution: rubber, trackTemp, circuitId: pitLane.circuitId, year: rules.year ?? year });
   // The rubber on the track at the start on the weekend's scale (graining, trackRubberOf): a dry Sunday morning keeps
   // Saturday's under the night's loss (sessions.json evolution.days); a washed track its own.
   const rubberStart = rubber < 0 ? 0 : rubberAtSessionStart({ rubber: TRACK_TYRES.graining.saturdayRubber, sameDay: false });
   // Outside refuelling: the race plus a margin, never more than the era's maximum (a car that must save).
   const fuelStart = refuel ? laps : fuelSpec.startLaps;
+  // RF-SIM-04: the reference lap is the real race's, on half its load: a shortened race starts lighter, so it is quicker.
+  // With full tanks in a refuelling season the reference lap stays the one that season is refuelled on: an empty car.
+  const fuelReference = rules.fullTank ? 0 : !refuel && race.fullLaps ? raceFuelOf({ race, rules, laps: race.fullLaps, year }).startLaps : null;
 
   const paceFor = (entrant) => ({
     dry: paceOf({ entrant, race, era, seasonProgress: 0.5, weather: WEATHER.DRY, moments }),
@@ -989,7 +1007,7 @@ export const createRace = ({
   // INC-4 (RF-STF-05, RF-SIM-09): form moves who makes the mistakes and the touches, not how many (field mean 1).
   normaliseFormRisk(cars);
   // RF-SIM-14 / RF-SIM-09: each car's failure and crash hazards for this race (engine/incidents.js, f1db by era).
-  const hazards = raceHazards({ cars, year: rules.year ?? year, laps, attrition: race.profile?.attrition, trackTemp });
+  const hazards = raceHazards({ cars, year: rules.year ?? year, laps: fullLapsOf(race, laps), attrition: race.profile?.attrition, trackTemp });
   cars.forEach((car) => {
     car.hazard = hazards[car.id];
   });
@@ -1000,7 +1018,7 @@ export const createRace = ({
     // RF-3D-03/04 RF-SIM-11. The worker's "created" reply and quick
     // replays rebuild the circuit from this summary. A name alone would
     // select a different track and lose the custom calendar's civil day.
-    race: { name: race.name, round: race.round, country: race.country, laps, baseLap: race.baseLap, profile: race.profile,
+    race: { name: race.name, round: race.round, country: race.country, laps, ...(race.fullLaps ? { fullLaps: race.fullLaps } : {}), baseLap: race.baseLap, profile: race.profile,
       circuit: race.circuit || null, lengthKm: race.lengthKm || circuit.km || null,
       ...(race.atlasId || race.customPath || race.personalized ? Object.fromEntries([
         "date", "sessions", "circuitId", "packCircuitId", "grandPrixId", "layoutId", "layoutYear",
@@ -1022,6 +1040,7 @@ export const createRace = ({
     trackTemps: [trackTemp],
     energy,
     fuelStart,
+    ...(fuelReference !== null ? { fuelReference } : {}),
     fuelSpec,
     // The rubber on the track at the start: a wet Saturday washed some off (race-weather.json rubber).
     evolution: rubber,
@@ -1520,8 +1539,12 @@ export const rivalCalls = (state, car, lap = state.lap) => {
     // as a race short of fuel (lean, the slow mix). A saving pace is projected as it runs (it does burn
     // less, and fuelSpendMixOf puts the rich laps that leaves just before the window). Inside the
     // window the pace it runs is the one to the flag.
-    const projected = remaining <= TACTICS_ENERGY.fuelSpendToTarget.laps ? paceBurn : Math.min(paceBurn, 1);
-    const spend = fuelSpendMixOf({ fuel: car.fuel, remaining, reserve, lapBurn, paceBurn: projected, lapsRun: lap - 1, mixes: MIXES });
+    const spendCfg = state.race.fullLaps
+      ? { ...TACTICS_ENERGY.fuelSpendToTarget, laps: windowLapsOf(state.race, state.laps, TACTICS_ENERGY.fuelSpendToTarget.laps, 2),
+        holdLaps: windowLapsOf(state.race, state.laps, TACTICS_ENERGY.fuelSpendToTarget.holdLaps) }
+      : TACTICS_ENERGY.fuelSpendToTarget;
+    const projected = remaining <= spendCfg.laps ? paceBurn : Math.min(paceBurn, 1);
+    const spend = fuelSpendMixOf({ fuel: car.fuel, remaining, reserve, lapBurn, paceBurn: projected, lapsRun: lap - 1, mixes: MIXES, cfg: spendCfg });
     if (engineerOn(car, "mix")) car.fuelMode = spend.mix;
     car.fuelDelta = Math.round(spend.delta * fuelSpec.kgPerLap * 100) / 100;
     // RF-SIM-04: started short of the race (the era's limit, engine/energy.js) by more than the lean
@@ -1648,7 +1671,7 @@ export const beginLapWorld = (state, lap) => {
     if (weather.solarTrack) {
       state.trackTemp = trackTargetOf(weather, lap);
     } else {
-      const drift = trackDriftAt(lap, state.laps);
+      const drift = trackDriftAt(lap, fullLapsOf(state.race, state.laps));
       const raining = weather.states && weather.states[Math.min(lap, state.laps)] >= WB.states.rainFrom;
       const target = (raining ? Math.min(state.trackTempBase, trackTargetOf(weather, lap)) : weather.states ? state.trackTempBase : state.trackTempBase - wetness * 16) + drift;
       state.trackTemp = Math.round((state.trackTemp + (target - state.trackTemp) * WB.temperature.relaxPerLap) * 10) / 10;
@@ -1658,7 +1681,7 @@ export const beginLapWorld = (state, lap) => {
 
   // Rubber goes down through a dry race and the track quickens; water washes it off (race-weather.json rubber).
   const h = weather.water ? weather.water[Math.min(lap, state.laps)] ?? 0 : depthOfWetness(wetness);
-  state.evolution = nextRubber(state.evolution, h, state.laps);
+  state.evolution = nextRubber(state.evolution, h, fullLapsOf(state.race, state.laps));
 
   // RF-SIM-11/13, RF-HQ-02: a new forecast from what the track and the sky are now.
   refreshOutlook(weather, lap, {
@@ -1715,13 +1738,15 @@ export const trackDriftAt = (lap, laps) => Math.sin((lap / laps) * Math.PI) * 3 
  * afternoon's drift, as the race charges them (lapBudget trackWearOf) - so the plan sees the wear the race will
  * charge. 1 on the mean race at trackRefC (refEvolution).
  */
-export const meanTrackWearOf = ({ laps, evolution = 0, trackTemp = THERMAL.trackRefC, circuitId = null, year = null }) => {
+export const meanTrackWearOf = ({ laps, fullLaps = null, evolution = 0, trackTemp = THERMAL.trackRefC, circuitId = null, year = null }) => {
   const n = Math.max(1, Math.round(laps || 1));
+  // The rubber and the afternoon go at the real race's rate, whatever part of it is run.
+  const real = fullLaps ?? n;
   let rubber = evolution || 0;
   let sum = 0;
   for (let lap = 1; lap <= n; lap += 1) {
-    rubber = rubber < 0 ? rubber : rubberAfterDryLap(rubber, n);
-    sum += trackWearOf({ evolution: rubber, trackTemp: trackTemp + trackDriftAt(lap, n), circuitId, year }).factor;
+    rubber = rubber < 0 ? rubber : rubberAfterDryLap(rubber, real);
+    sum += trackWearOf({ evolution: rubber, trackTemp: trackTemp + trackDriftAt(lap, real), circuitId, year }).factor;
   }
   return sum / n;
 };
@@ -1733,7 +1758,7 @@ export const meanTrackWearOf = ({ laps, evolution = 0, trackTemp = THERMAL.track
  */
 export const strategyTrackWearOf = ({ race, rules, laps, year = rules?.year ?? null }) => {
   const circuitId = circuitIdOf(race, circuitFor(race, year).ref);
-  return meanTrackWearOf({ laps, evolution: 0, trackTemp: climateTrackTempOf(race), circuitId, year });
+  return meanTrackWearOf({ laps, fullLaps: fullLapsOf(race, laps), evolution: 0, trackTemp: climateTrackTempOf(race), circuitId, year });
 };
 
 /**
@@ -1819,7 +1844,7 @@ export const lapBudget = (state, car, { lap = state.lap, wetness, sc = state.saf
 
   // Fuel weight: in the refuelling years the stint's load, otherwise the race's
   // load measured against the half-tank the reference lap was run on.
-  const fuel = fuelTime({ fuel: car.fuel, refuel, fuelStart, perLap: fuelSpec.secPerLap });
+  const fuel = fuelTime({ fuel: car.fuel, refuel, fuelStart: state.fuelReference ?? fuelStart, perLap: fuelSpec.secPerLap });
 
   // The battery (RF-SIM-05).
   let energyTime = 0;
@@ -1961,7 +1986,7 @@ export const judgeTrackLimits = (state, car, corner, { lap = state.lap, raceLap 
 export const rollFloorDamage = (state, car, { lap = state.lap, kind = null, rules = stateRules(state), sc = state.safetyCar, stream = damageStream(state) } = {}) => {
   if (car.status !== "running") return 0;
   const kerbs = kerbsOf(car);
-  const chances = floorDamageChancesOf({ year: rules.year ?? state.year, laps: state.laps, kerbFactor: kerbs ? kerbs.floorDamageFactor : 1 });
+  const chances = floorDamageChancesOf({ year: rules.year ?? state.year, laps: fullLapsOf(state.race, state.laps), kerbFactor: kerbs ? kerbs.floorDamageFactor : 1 });
   const kerbChance = sc ? 0 : chances.perLap;
   const chance = kind && DAMAGE.floor.offTrackKinds.includes(kind) ? 1 - (1 - kerbChance) * (1 - chances.offTrack) : kerbChance;
   if (!(chance > 0) || !stream.chance(chance)) return 0;
@@ -2026,7 +2051,8 @@ export const endLapWear = (state, car, plan, { wetness, sc = state.safetyCar, ru
   car.tyreAge += 1;
   // The tank can run dry: a player's car that misses its fuel stop stops on the road (failureOf, dryShareOf).
   const before = car.fuel;
-  if (rules.refuelling) car.fuel = car.isUser ? car.fuel - 1 : Math.max(0, car.fuel - 1);
+  // Behind the SC a lap burns less in every era: what it saves lets a stint run on.
+  if (rules.refuelling) car.fuel = car.isUser ? car.fuel - (sc ? SC_BURN : 1) : Math.max(0, car.fuel - (sc ? SC_BURN : 1));
   else car.fuel -= plan.mix.burn * boostOfCar(state, car, rules).burn * (MODES[car.mode]?.burn ?? MODE_BURN[car.mode] ?? 1) * (sc ? SC_BURN : 1);
   car.fuelBurn = before - car.fuel;
 
@@ -2083,11 +2109,17 @@ export const dryShareOf = (car) => (car.fuelBurn > 0 ? clamp((car.fuel + car.fue
 
 /** Hazards for a race state that lost them (an old save, a postMessage copy): computed again from its cars. */
 export const ensureHazards = (state) => {
-  const hazards = raceHazards({ cars: state.cars, year: stateRules(state).year ?? state.year, laps: state.laps, attrition: state.race.profile?.attrition, trackTemp: state.trackTempBase ?? null });
+  const hazards = raceHazards({ cars: state.cars, year: stateRules(state).year ?? state.year, laps: fullLapsOf(state.race, state.laps), attrition: state.race.profile?.attrition, trackTemp: state.trackTempBase ?? null });
   state.cars.forEach((car) => {
     car.hazard = hazards[car.id];
   });
 };
+
+/** A problem that loses this much a lap (s) is looked at in the box. */
+const ISSUE_STOP = 1.4;
+
+/** RF-SIM-04/12: `decision.fuel` is what the car leaves with (laps); the rig only adds what the tank lacks, and never takes any out. */
+export const fuelToAdd = (onBoard, target) => Math.max(0, (target || 0) - Math.max(0, onBoard || 0));
 
 /**
  * RF-SIM-12, RF-STF-07 (WP7): the time a stop takes in the box, stage by stage
@@ -2098,7 +2130,7 @@ export const ensureHazards = (state) => {
  * crewStream(state), the step mode its `crew` stream), never from the race's.
  */
 export const pitStopTime = (car, decision, { rules, stream, crew = stream, kgPerLap = null }) => {
-  const refuelLoad = rules.refuelling ? decision.fuel : 0;
+  const refuelLoad = rules.refuelling ? fuelToAdd(car.fuel, decision.fuel) : 0;
   // 2005: no tyre changes in the race - a planned stop is fuel only, unless the
   // weather changed (wet <-> dry) or the car is damaged.
   const weatherSwitch = isWetTyre(decision.compound) !== isWetTyre(car.compound) || (isWetTyre(decision.compound) && decision.compound !== car.compound);
@@ -2130,7 +2162,7 @@ const fitStopSetup = (state, car, decision, stop, lap, rules) => {
     car.puncture = false;
     car.issue = car.issue > 1.2 ? car.issue * 0.5 : 0;
   }
-  if (rules.refuelling) car.fuel = decision.fuel;
+  if (rules.refuelling) car.fuel = Math.max(car.fuel, decision.fuel);
 };
 
 /**
@@ -2173,10 +2205,12 @@ export const applyPitStop = (state, car, decision, stop, { lap = state.lap, queu
   car.stops += 1;
   if (car.waitingForRain) delete car.waitingForRain;
   if (decision.call) pushEvent(state, { type: "call", carId: car.id, call: decision.call }, lap);
+  // RF-SIM-10: in with the pit lane closed (2007-08) because the tank was dry. The stewards see it.
+  if (decision.laneClosed) investigate(state, car, "pitLaneClosed", null, lap, { source: "simulation" });
   if (!booking) car.pitRequest = null;
   pushEvent(state, {
     type: "pit", carId: car.id, compound: car.compound, stationary: Math.round((stationary + queue) * 10) / 10, slow: slow > 0, stacked: queue > 0,
-    ...(refuel ? { refuel: refuelLoad } : {}),
+    ...(refuel ? { refuel: Math.round(refuelLoad * 10) / 10 } : {}),
     ...(tyresChanged ? {} : { tyres: false }),
     ...(repaired ? { repair: repaired } : {}),
     ...(served ? { penalty: served } : {}),
@@ -2296,7 +2330,10 @@ export const stepLap = (state) => {
   running.forEach((car) => {
     if (car.pit?.penalty) return;
     // SIM-5 (era-defaults.json scPitClosed): no stop on the lap the safety car came out in the eras that closed the lane.
-    if (pitClosedFor(state, car, rules, lap)) return;
+    if (pitClosedFor(state, car, rules, lap)) {
+      holdStop(state, car, lap);
+      return;
+    }
     const decision = pitDecision(state, car, wetness, stream);
     if (!decision) return;
     const laneLoss = pitLaneLoss(state, sc);
@@ -2979,6 +3016,158 @@ export const replanFrom = (state, car, { lap = state.lap, rules = stateRules(sta
   return stay && now ? { stay, now, green } : null;
 };
 
+/** A lap of fuel, less the rounding of the ledger: a car with less cannot run another. */
+const ONE_LAP = 1 - 1e-6;
+
+/** RF-SIM-09/13: seconds a lap at `used` life risks - the chance the set lets go, times the limp home and the stop it forces. */
+export const wornCostOf = (state, used, mode) =>
+  blowoutChanceOf(used, mode) * (((WORN.limpLoss[0] + WORN.limpLoss[1]) / 2) * (state.race.baseLap || 90) + pitLaneLoss(state));
+
+/** RF-SIM-04: laps of fuel the era's tank holds (race-strategy.json refuel.tank); Infinity where cars do not refuel. */
+export const tankLapsOf = (state, rules = stateRules(state)) => {
+  if (!rules.refuelling) return Infinity;
+  const year = rules.year ?? state.year;
+  const tank = strategyBalance.refuel.tank.find((row) => year >= row.from && year <= row.to);
+  return tank ? Math.max(1, Math.floor((tank.litres * raceEnergy.fuel.densityKgL) / fuelOfState(state).kgPerLap)) : Infinity;
+};
+
+/** The most a stop may load (laps): the tank, or the longest stint the car's own plan still has when that is more. */
+export const maxRefuelLaps = (state, car) => {
+  const marks = [state.lap, ...car.plan.stops.filter((stop) => stop > state.lap), state.laps];
+  return Math.max(tankLapsOf(state), ...marks.slice(1).map((mark, i) => mark - marks[i]));
+};
+
+/**
+ * RF-SIM-04/12/13: the rest of the race laid again where cars refuel - how many stops are left, on which laps, on
+ * which sets and with how much fuel each. The costs are the grid strategist's (planCost): the tyre, the fuel carried,
+ * and each stop's lane, service (the longer of the wheels and the fuel for the stint after it) and traffic, with
+ * `stopScale` on lane and service. What is on board counts: `stay` cannot run past it, and `now` only pumps the
+ * difference. No stint after a stop is longer than the tank.
+ *
+ * Returns `{ stay, now, stays, nows }`: the cheapest of each, and the cheapest by number of later stops. Each plan is
+ * `{ cost, stops, compounds, fuel }` as in replanFrom; a `now` holds its own service but not the lane it pays, which the
+ * caller knows (green, SC or VSC), and `fuel` is what it leaves the box with. Where tyres are not changed (2005)
+ * `fitted` stays on in every plan and costs the same in all; so does a rain tyre, laid for its fuel alone, with the dry
+ * set each later stint would take. `strict` charges a lap
+ * past a set's life as the desk does (overLifePenalty); otherwise what it is worth: the chance it blows (wornCostOf). Pure.
+ */
+export const refuelPlansFrom = (state, car, { lap = state.lap, rules = stateRules(state), paceWear = 1, stopScale = 1, fitted = car.compound, strict = car.isUser } = {}) => {
+  const remaining = state.laps - lap;
+  if (remaining < 1 || !rules.refuelling) return null;
+  const rain = isWetTyre(fitted);
+  const changes = rules.tyres.changesInRace && !rain;
+  const spec = fuelOfState(state);
+  const options = changes ? rules.tyres.compounds : [fitted];
+  const minLen = Math.min(remaining, BALANCE.strategy.minStintLaps);
+  const wf = stintWearOf(state, car) * paceWear;
+  const onBoard = Math.max(0, car.fuel);
+  const reach = Math.min(remaining, Math.floor(onBoard + 1e-6));
+  const tank = Math.max(minLen, tankLapsOf(state, rules));
+  // The era's count, or the stops the tank forces when an early one leaves too much race for them.
+  const most = Math.min(3, Math.max(rules.strategy.maxStops - (car.stint ?? 0), Math.ceil(remaining / tank)));
+  const used = new Set([...(car.compoundsUsed || []), car.compound]);
+  const owed = changes && rules.tyres.mandatoryDryCompounds >= 2 && ![...used].some(isWetTyre) && used.size < 2;
+  const lane = pitLaneLoss(state);
+  const service = Array.from({ length: remaining + 1 }, (_, laps) => stopScale * stationaryTime({ era: rules, crew: car.crew, refuel: laps, fuelOnly: !rules.tyres.changesInRace, kgPerLap: spec.kgPerLap }));
+  const stopCost = (laps) => stopScale * lane + service[laps] + trafficAllowance(state.race.profile);
+  // Running totals: tyre[c][n], n laps on a set from wear `age`.
+  const tyreCosts = (compound, age) => {
+    const out = new Float64Array(remaining + 1);
+    if (!changes) return out;
+    const tyre = tyreSpec(compound, rules);
+    let sum = 0;
+    for (let n = 1; n <= remaining; n += 1) {
+      const wear = age + (n - 1) * wf;
+      sum += tyre.offset + tyre.wear * wear + wornTimeOf(wear / tyre.life) + (strict ? 0 : wornCostOf(state, wear / tyre.life));
+      const over = wear - tyre.life * BALANCE.strategy.maxLifeShare;
+      out[n] = sum + (strict && over > 0 ? over * BALANCE.strategy.overLifePenalty : 0);
+    }
+    return out;
+  };
+  const fresh = Object.fromEntries(options.map((compound) => [compound, tyreCosts(compound, 0)]));
+  const carried = (load, laps) => spec.secPerLap * (laps * load - (laps * (laps - 1)) / 2);
+  // tail[k][debt][L]: the last L laps in exactly k stints, each after a green stop; `debt` = a second compound is still owed.
+  const tail = [[0, 1].map((debt) => ({ cost: Float64Array.from({ length: remaining + 1 }, (_, L) => (L || debt ? Infinity : 0)), pick: [] }))];
+  for (let k = 1; k <= most; k += 1) {
+    tail[k] = (owed ? [0, 1] : [0]).map((debt) => {
+      const cost = new Float64Array(remaining + 1).fill(Infinity);
+      const pick = [];
+      for (let L = k * minLen; L <= remaining; L += 1) {
+        for (let laps = minLen; laps <= Math.min(L, tank); laps += 1) {
+          for (const compound of options) {
+            const next = debt && used.has(compound) ? 1 : 0;
+            const total = stopCost(laps) + fresh[compound][laps] + carried(laps, laps) + tail[k - 1][next].cost[L - laps];
+            if (total < cost[L]) {
+              cost[L] = total;
+              pick[L] = { laps, compound, next };
+            }
+          }
+        }
+      }
+      return { cost, pick };
+    });
+  }
+  const layout = (first, compound, cost, count, debt, fuel) => {
+    const stops = [];
+    const compounds = [compound];
+    let at = lap + first;
+    let left = remaining - first;
+    let owing = debt;
+    for (let k = count; k > 0; k -= 1) {
+      const step = tail[k][owing].pick[left];
+      stops.push(at);
+      compounds.push(step.compound);
+      at += step.laps;
+      left -= step.laps;
+      owing = step.next;
+    }
+    if (rain) stops.forEach((stop, i) => (compounds[i + 1] = dryCompoundFor((stops[i + 1] ?? state.laps) - stop, rules, stintWearOf(state, car))));
+    return { cost, stops, compounds, fuel };
+  };
+  const worn = isWetTyre(car.compound) && !rain ? null : tyreCosts(car.compound, car.tyreWear ?? 0);
+  const stays = [];
+  const nows = [];
+  for (let count = 0; count <= most; count += 1) {
+    let stay = null;
+    let now = null;
+    for (let laps = 1; worn && laps <= reach; laps += 1) {
+      const cost = worn[laps] + carried(onBoard, laps) + tail[count][owed ? 1 : 0].cost[remaining - laps];
+      if (cost < (stay?.cost ?? Infinity)) stay = { cost, laps };
+    }
+    for (let laps = minLen; laps <= Math.min(remaining, Math.max(tank, reach)); laps += 1) {
+      for (const compound of options) {
+        const debt = owed && used.has(compound) ? 1 : 0;
+        const cost = service[Math.ceil(fuelToAdd(onBoard, laps))] + fresh[compound][laps] + carried(Math.max(onBoard, laps), laps) + tail[count][debt].cost[remaining - laps];
+        if (cost < (now?.cost ?? Infinity)) now = { cost, laps, compound, debt };
+      }
+    }
+    if (stay) stays.push(layout(stay.laps, car.compound, stay.cost, count, owed ? 1 : 0, onBoard));
+    if (now) nows.push(layout(now.laps, now.compound, now.cost, count, now.debt, now.laps));
+  }
+  const cheapest = (plans) => plans.reduce((best, plan) => (!best || plan.cost < best.cost ? plan : best), null);
+  return { stay: cheapest(stays), now: cheapest(nows), stays, nows };
+};
+
+/**
+ * RF-SIM-12/13: a stop nobody planned (a puncture, a nose, worn tyres, a dry tank, a drying track). Without refuelling it
+ * is unplannedStop. Where cars refuel a rival uses it: the rest of the race is laid again from this box
+ * (refuelPlansFrom), so it may save a later stop. The player's own plan is never rewritten.
+ */
+const forcedStop = (state, car, lap, compound, rules) => {
+  const plan = rules.refuelling && !car.isUser ? refuelPlansFrom(state, car, { lap, rules, stopScale: state.stopScale ?? 1, fitted: compound })?.now : null;
+  if (plan) {
+    adoptPlan(car, lap, plan);
+    return { compound: plan.compounds[0], planned: true, fuel: plan.fuel };
+  }
+  return { ...unplannedStop(car, lap, compound), fuel: rules.refuelling ? fuelToNextStop(car, lap, state.laps) : 0 };
+};
+
+/** SIM-5: the pit lane is closed (2007-08) on the lap of a planned stop - it waits for the next one instead of being missed. */
+export const holdStop = (state, car, lap) => {
+  if (!car.plan.stops.includes(lap) || lap + 1 >= state.laps) return;
+  car.plan = { ...car.plan, stops: [...new Set(car.plan.stops.map((stop) => (stop === lap ? lap + 1 : stop)))] };
+};
+
 /**
  * A cheap stop under the SC/VSC (SIM-C5 / GS-09), decided by re-planning the rest of the race (replanFrom, 08/12/2026):
  * stop now if running the race from a fresh set, paying this stop at the neutralised loss (previewPit lossSc/lossVsc),
@@ -2994,34 +3183,48 @@ export const scStopCall = (state, car, stream, { lap = state.lap, remaining = st
   car.scSpell = memo;
   if (memo.decided) return null;
   // A set fitted a few laps ago is not given up (race-strategy.json minTyreAge).
-  if ((car.tyreAge ?? Infinity) < SC_STOP.minTyreAge || remaining < 2) return null;
+  const stintAge = rules.tyres.changesInRace ? car.tyreAge ?? Infinity : lap - Math.max(0, car.lastPitLap ?? 0);
+  if (stintAge < SC_STOP.minTyreAge / lengthWearOf(state.race, state.laps) || remaining < 2) return null;
   const call = scStopGain(state, car, { lap, rules });
   if (!call || !(call.gain > SC_STOP.minGainSec)) return null;
   memo.decided = true;
   const chance = clamp(SC_STOP.takeChance + (((car.strategist ?? 50) - 50) / 100) * SC_STOP.strategistSlope, SC_STOP.minChance, SC_STOP.maxChance);
   if (!stream.chance(chance)) return null;
-  // The new plan from here: the stops already made, then the re-planned ones; the sets from the next stint on.
+  adoptPlan(car, lap, call.plan);
+  return { compound: call.plan.compounds[0], planned: true, fuel: call.plan.fuel ?? 0 };
+};
+
+/** The new plan from a stop at the end of `lap`: the stops already made, then the re-planned ones; the sets from the next stint on. */
+const adoptPlan = (car, lap, plan) => {
   const done = car.plan.stops.filter((stop) => stop < lap);
   const kept = car.plan.compounds.slice(0, (car.stint ?? 0) + 1);
-  car.plan = { ...car.plan, stops: [...done, ...call.plan.stops], compounds: [...kept, ...call.plan.compounds] };
-  return { compound: call.plan.compounds[0], planned: true, fuel: 0 };
+  car.plan = { ...car.plan, stops: [...done, ...plan.stops], compounds: [...kept, ...plan.compounds] };
 };
 
 /** What stopping now under the neutralisation gains over running on (s), and the plan it gives (replanFrom). Pure. */
 export const scStopGain = (state, car, { lap = state.lap, rules = stateRules(state) } = {}) => {
   const sc = state.safetyCar;
   if (!sc) return null;
-  const plans = replanFrom(state, car, { lap, rules });
-  if (!plans) return null;
-  const preview = previewPit(state, car.id, { lap, sc: true });
+  const refuel = rules.refuelling;
+  // Rivals weigh a refuelling stop as they did on the grid (stopScale, from the real stops); the player's desk, in real seconds.
+  const scale = refuel && !car.isUser ? state.stopScale ?? 1 : 1;
+  const plans = refuel ? refuelPlansFrom(state, car, { lap, rules, stopScale: scale }) : replanFrom(state, car, { lap, rules });
+  if (!plans?.stay || !plans.now) return null;
+  // One stop more than the plan has left needs the same doubt as in green (race-strategy.json refuel.countMarginSec).
+  const left = car.plan.stops.filter((stop) => stop >= lap).length;
+  const doubt = (plan) => (refuel && !car.isUser && plan.stops.length + 1 > left ? strategyBalance.refuel.countMarginSec : 0);
+  const now = refuel ? plans.nows.reduce((best, plan) => (plan.cost + doubt(plan) < best.cost + doubt(best) ? plan : best)) : plans.now;
+  const preview = previewPit(state, car.id, { lap, sc: true, ...(refuel ? { refuelLaps: now.fuel } : {}) });
   const loss = preview ? (sc.virtual ? preview.lossVsc : preview.lossSc) : null;
   // previewPit's losses already hold the stationary time (its stopMedian); the fallback adds it.
-  const paid = Number.isFinite(loss) ? loss : pitLaneLoss(state, sc) + stationaryTime({ era: rules, crew: car.crew });
+  // A refuelling plan's own cost already holds this stop's service (its load decides it): only the lane and the queue are left.
+  const service = refuel ? 0 : stationaryTime({ era: rules, crew: car.crew });
+  const paid = scale * (Number.isFinite(loss) ? loss - (refuel ? preview.stopMedian : 0) : pitLaneLoss(state, sc) + service);
   // The train bunches up under SC. A cheap lane can still cost several
   // places that cannot be recovered on a circuit with few passing zones.
   const places = Math.max(0, (preview?.exitPos ?? car.position) - car.position);
   const traffic = trafficAllowance(state.race.profile) * (1 + places / strategyBalance.window.trafficLaps);
-  return { gain: plans.stay.cost - (plans.now.cost + paid + traffic), plan: plans.now, stay: plans.stay, paid, traffic };
+  return { gain: plans.stay.cost - (now.cost + doubt(now) + paid + traffic), plan: now, stay: plans.stay, paid, traffic };
 };
 
 /** RF-HQ-02: a rival reads its own weather service, the player's cars read the player's. */
@@ -3052,7 +3255,7 @@ export const weatherStopGain = (state, car, target, { wetness, lap, rules = stat
  */
 export const wingRepairPays = (state, car, { fuel = 0 } = {}, { lap = state.lap, rules = stateRules(state) } = {}) => {
   if (!(car.damage > 0)) return false;
-  const box = { rules, crew: car.crew, refuelLaps: fuel, kgPerLap: state.fuelSpec?.kgPerLap ?? null, errors: false };
+  const box = { rules, crew: car.crew, refuelLaps: fuelToAdd(car.fuel, fuel), kgPerLap: state.fuelSpec?.kgPerLap ?? null, errors: false };
   const extra = expectedStationary({ ...box, tyres: true, wing: true }) - expectedStationary({ ...box, tyres: rules.tyres.changesInRace });
   return car.damage * (state.laps - lap) > extra;
 };
@@ -3063,6 +3266,7 @@ export const wingRepairPays = (state, car, { fuel = 0 } = {}, { lap = state.lap,
  */
 export const pitDecision = (state, car, wetness, stream, { lap = state.lap, order } = {}) => {
   const decision = stopCallOf(state, car, wetness, stream, { lap, order });
+  if (decision && !car.puncture && pitLaneShut(state, stateRules(state), lap)) decision.laneClosed = true;
   if (!decision || decision.repair !== undefined || !wingRepairPays(state, car, decision, { lap })) return decision;
   return { ...decision, repair: true };
 };
@@ -3072,15 +3276,21 @@ const stopCallOf = (state, car, wetness, stream, { lap, order }) => {
   if (remaining <= 0) return null;
   // SIM-C4 (GS-12, FIA 2024 art. 30.5 o): behind the wet-start safety car the rain tyres are compulsory until it
   // returns to the pits - nobody stops to change them (era-defaults.json wetStart.wetTyresMandatory).
-  if (state.safetyCar && state.safetyCar.wetStart && state.wetStart && state.wetStart.mandatory) return null;
   const rules = stateRules(state);
   const refuel = rules.refuelling;
+  if (state.safetyCar && state.safetyCar.wetStart && state.wetStart && state.wetStart.mandatory) {
+    if (!refuel) return null;
+    // A fuel stop planned for these laps waits for the green; a dry tank is filled on the same tyres.
+    if (car.fuel < ONE_LAP) return { compound: car.compound, planned: true, fuel: fuelToNextStop(car, lap, state.laps) };
+    holdStop(state, car, lap);
+    return null;
+  }
   const tyreChanges = rules.tyres.changesInRace;
 
   if (car.pitRequest) {
     const compound = car.pitRequest.compound || nextPlannedCompound(car, rules);
     const stintsLeft = Math.max(1, car.plan.stops.filter((stop) => stop > lap).length + 1);
-    const fuel = refuel ? (Number.isFinite(car.pitRequest.fuel) ? Math.min(remaining + 1, car.pitRequest.fuel) : Math.ceil(remaining / stintsLeft)) : 0;
+    const fuel = refuel ? (Number.isFinite(car.pitRequest.fuel) ? Math.min(remaining + 1, maxRefuelLaps(state, car), car.pitRequest.fuel) : Math.ceil(remaining / stintsLeft)) : 0;
     const planned = car.plan.stops.some((stop) => stop >= lap);
     // RF-CMD-02 (`replace`): the player's stop takes the place of the next planned one, not one more on top of it.
     const next = car.pitRequest.replace ? car.plan.stops.find((stop) => stop >= lap) : undefined;
@@ -3093,13 +3303,23 @@ const stopCallOf = (state, car, wetness, stream, { lap, order }) => {
 
   // RF-SIM-09: a puncture is not a strategy question either - the car comes in on this lap.
   if (car.puncture) {
-    return { ...unplannedStop(car, lap, isWetTyre(car.compound) ? car.compound : nextPlannedCompound(car, rules)), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0, repair: true };
+    return { ...forcedStop(state, car, lap, isWetTyre(car.compound) ? car.compound : nextPlannedCompound(car, rules), rules), repair: true };
   }
 
   // Out of fuel is not a strategy question.
   // The player's car only stops by itself where its plan says so: past that it is the player's call, and it can run dry.
-  if (refuel && car.fuel <= 0 && (!car.isUser || car.plan.stops.includes(lap)) && !(car.plan.weatherPlan && car.plan.stops.includes(lap))) {
-    return { compound: isWetTyre(car.compound) ? car.compound : nextPlannedCompound(car, rules), planned: true, fuel: fuelToNextStop(car, lap, state.laps) };
+  // On rain tyres a planned stop is a fuel stop, even with a lap saved behind the safety car still in the tank.
+  const planned = car.plan.stops.includes(lap);
+  if (refuel && (car.fuel < ONE_LAP ? !car.isUser || planned : planned && isWetTyre(car.compound)) && !(car.plan.weatherPlan && planned)) {
+    // A rival leaves on what the track asks for now, not on the set the dry plan had for this stop.
+    const asked = car.isUser ? (isWetTyre(car.compound) ? car.compound : null) : tyreForWetness(wetness);
+    if (!asked && isWetTyre(car.compound)) return forcedStop(state, car, lap, dryCompoundFor(remaining, rules, stintWearOf(state, car)), rules);
+    const compound = asked || nextPlannedCompound(car, rules);
+    // Caught short off its plan, it lays the rest of the race again; on a planned stop strategyCall already has.
+    if (!planned) return forcedStop(state, car, lap, compound, rules);
+    // 2005: with no set to change, a problem is looked at while the fuel goes in, not on a stop of its own.
+    const look = !tyreChanges && !car.isUser && car.issue > ISSUE_STOP ? { repair: true } : {};
+    return { compound, planned: true, fuel: fuelToNextStop(car, lap, state.laps), ...look };
   }
 
   // Players make their own wet-weather calls; the engineer only advises.
@@ -3109,12 +3329,13 @@ const stopCallOf = (state, car, wetness, stream, { lap, order }) => {
   if (!car.isUser) {
     const brokenWing = car.damage >= REL.contact.repairAbove && remaining > REL.contact.repairLapsLeft;
     const sameKind = isWetTyre(car.compound) ? car.compound : nextPlannedCompound(car, rules);
-    const wingStop = (compound) => ({ ...unplannedStop(car, lap, compound), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0, repair: true });
+    const wingStop = (compound) => ({ ...forcedStop(state, car, lap, compound, rules), repair: true });
     const reactsNow = stream.chance(clamp(0.45 + car.strategist / 160 + gamble * 0.2, 0.3, 0.98));
     if (wanted !== (isWetTyre(car.compound) ? car.compound : null)) {
       const target = wanted || dryCompoundFor(remaining, rules, stintWearOf(state, car));
       if (reactsNow && weatherStopGain(state, car, target, { wetness, lap, rules }) > 0) {
-        return { compound: target, planned: car.plan.stops.includes(lap), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
+        if (refuel) return forcedStop(state, car, lap, target, rules);
+        return { compound: target, planned: car.plan.stops.includes(lap), fuel: 0 };
       }
       if (brokenWing) return wingStop(weatherStopGain(state, car, target, { wetness, lap, rules }) > 0 ? target : sameKind);
       // Do not spend a speculative stop on another slick during a shower.
@@ -3124,12 +3345,13 @@ const stopCallOf = (state, car, wetness, stream, { lap, order }) => {
     if (brokenWing) return wingStop(sameKind);
     if (isWetTyre(car.compound)) {
       // RF-SIM-03: rain tyres wear out too - a fresh set of the ones the track asks for before they let go.
-      if (tyreLifeUsed(car, rules) > WORN.changeAt && remaining > WORN.changeLapsLeft) return { ...unplannedStop(car, lap, wanted || car.compound), worn: true, fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
-      return null;
+      if (tyreLifeUsed(car, rules) > WORN.changeAt && remaining > WORN.changeLapsLeft / lengthWearOf(state.race, state.laps)) return { ...forcedStop(state, car, lap, wanted || car.compound, rules), worn: true };
+      // In the rain a cheap stop under the safety car is still a cheap tankful.
+      return refuel && state.safetyCar ? scStopCall(state, car, stream, { lap, remaining, rules }) : null;
     }
     // A car with a problem comes in to have it looked at.
-    if (car.issue > 1.4 && remaining > 6 && stream.chance(0.35)) {
-      return { ...unplannedStop(car, lap, nextPlannedCompound(car, rules)), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0, repair: true };
+    if (tyreChanges && car.issue > ISSUE_STOP && remaining > 6 && stream.chance(0.35)) {
+      return { ...forcedStop(state, car, lap, nextPlannedCompound(car, rules), rules), repair: true };
     }
   } else if (car.plan.weatherPlan && car.plan.stops.includes(lap)) {
     const compound = car.plan.compounds[car.stint + 1];
@@ -3155,14 +3377,14 @@ const stopCallOf = (state, car, wetness, stream, { lap, order }) => {
   }
 
   // A cheap stop under the safety car, if one was coming within the window (SIM-C5 / GS-09).
-  if (state.safetyCar && !car.isUser && !refuel && tyreChanges) {
+  if (state.safetyCar && !car.isUser && !isWetTyre(car.compound) && (refuel || tyreChanges)) {
     const call = scStopCall(state, car, stream, { lap, remaining, rules });
     if (call) return call;
   }
 
   // Tyres off the cliff with a long way to go: an unplanned stop (only where tyres may be changed).
-  if (tyreChanges && !car.isUser && !isWetTyre(car.compound) && tyreLifeUsed(car, rules) > WORN.changeAt && remaining > WORN.changeLapsLeft) {
-    return { ...unplannedStop(car, lap, dryCompoundFor(remaining, rules, stintWearOf(state, car))), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
+  if (tyreChanges && !car.isUser && !isWetTyre(car.compound) && tyreLifeUsed(car, rules) > WORN.changeAt && remaining > WORN.changeLapsLeft / lengthWearOf(state.race, state.laps)) {
+    return forcedStop(state, car, lap, dryCompoundFor(remaining, rules, stintWearOf(state, car)), rules);
   }
 
   return null;
@@ -3222,8 +3444,8 @@ export const strategyOutlook = (state, car, opts = {}) => {
   const earliest = !opts.grid && pitClosedFor(state, car, rules, lap) ? Math.max(lap + 1, opts.earliest ?? 0) : opts.earliest;
   return simulateWindow(state, car, { ...opts, lap, earliest }, {
     rules, modes: MODE_KEYS, fitFreshSet, lapBudget, endLapWear, restoreKers, airOf, tyreForWetness, tyreLifeUsed,
-    pitLaneLoss, stationaryTime, replanFrom, overcutGainOf, dryCompoundFor, minStint: BALANCE.strategy.minStintLaps,
-    nextRubber: (value, water, laps) => nextRubber(value, depthOfWetness(water), laps),
+    pitLaneLoss, stationaryTime, replanFrom, refuelPlansFrom, fuelToAdd, tankLapsOf, wornCost: (d) => wornCostOf(state, tyreLifeUsed(d, rules), d.mode), overcutGainOf, dryCompoundFor, minStint: BALANCE.strategy.minStintLaps,
+    nextRubber: (value, water, laps) => nextRubber(value, depthOfWetness(water), fullLapsOf(state.race, laps)),
     modeEffect, riskCost: BALANCE.strategy.overLifePenalty, wornFrom: WORN.fromLeft,
     ranked: (paceWear) => rankPlans({ year: state.year, era: rules, laps: state.laps, profile: state.race.profile,
       baseLap: state.race.baseLap, firstCompound: opts.firstCompound, crew: car.crew, fuel: state.fuelSpec,
@@ -3262,7 +3484,7 @@ export const setStrategy = (state, id, plan) => {
 export const strategyCall = (state, car, stream, { lap = state.lap, wetness } = {}) => {
   const remaining = state.laps - lap;
   const rules = stateRules(state);
-  if (car.isUser || state.safetyCar || !rules.tyres.changesInRace) return null;
+  if (car.isUser || state.safetyCar || !(rules.tyres.changesInRace || rules.refuelling)) return null;
   const sees = (chance) => stream.chance(clamp(chance * (0.5 + car.strategist / 100), 0, 0.95));
   const nextStop = car.plan.stops.find((stop) => stop >= lap);
   const lane = pitLaneLoss(state) + stationaryTime({ era: rules, crew: car.crew });
@@ -3276,7 +3498,7 @@ export const strategyCall = (state, car, stream, { lap = state.lap, wetness } = 
   }
   const cfg = strategyBalance.window;
   const due = (nextStop ?? Infinity) - lap;
-  const worn = tyreLifeUsed(car, rules) >= BALANCE.strategy.maxLifeShare;
+  const worn = rules.tyres.changesInRace && tyreLifeUsed(car, rules) >= BALANCE.strategy.maxLifeShare;
   if (lap - car.lastPitLap < BALANCE.strategy.minStintLaps || remaining < BALANCE.strategy.minStintLaps) return null;
   const forecast = expectedWater(state, car);
   if (nextStop && due <= cfg.lookAhead && !rules.refuelling && !worn && forecast) {
@@ -3301,7 +3523,7 @@ export const strategyCall = (state, car, stream, { lap = state.lap, wetness } = 
   const view = strategyOutlook(state, car, { ai: true, lap, wetness });
   const pick = view.best;
   const threshold = cfg.marginSec + cfg.skillMarginSec * (1 - (car.strategist ?? 50) / 100);
-  if (!pick || pick.current || (view.valid && pick.atRisk >= view.reference.atRisk && pick.gain < threshold)) return null;
+  if (!pick || pick.current || (view.valid && (rules.refuelling || pick.atRisk >= view.reference.atRisk) && pick.gain < threshold)) return null;
   const stop = pick.plan.stops[0];
   if (stop > nextStop && car.extendedStint === car.stint) return null;
   if (stop > nextStop) car.extendedStint = car.stint;

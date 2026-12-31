@@ -138,6 +138,7 @@ export const OFFENCE = {
   collision: () => t("provocar una colisión", "causing a collision"),
   pitSpeeding: () => t("exceso de velocidad en el pit lane", "speeding in the pit lane"),
   unsafeRelease: () => t("salida insegura del box", "unsafe release"),
+  pitLaneClosed: () => t("entrar en boxes con el pit lane cerrado", "entering a closed pit lane"),
   jumpStart: () => t("salida en falso", "a jump start"),
   trackLimits: () => t("exceder los límites de pista", "exceeding track limits"),
   pitExitLine: () => t("cruzar la línea de salida del pit lane", "crossing the pit-exit line"),
@@ -1252,11 +1253,26 @@ const tyreArchive = {
   }),
 };
 
+/** Rule announcements a career on full tanks tells without the refuelling. */
+const fullTankArchive = {
+  "1994-aids-banned": () => ({
+    title: t("Sin ayudas electrónicas", "No electronic aids"),
+    body: t("Quedan prohibidas la suspensión activa, el control de tracción y el ABS. En tu partida se corre con depósito completo. Senna llega a Williams.",
+      "Active suspension, traction control and ABS are banned. Your career runs on full tanks. Senna joins Williams."),
+  }),
+  "2003-new-points-qualifying": () => ({
+    body: t("El reparto pasa a 10-8-6-5-4-3-2-1, la clasificación es a una vuelta y hay parque cerrado.", "Points go to 10-8-6-5-4-3-2-1, qualifying is a single lap and parc fermé applies."),
+  }),
+  "2010-no-refuelling": () => ({
+    title: t("Nuevo reparto de puntos y tres equipos nuevos", "A new points system and three new teams"),
+  }),
+};
+
 /** The curated event behind a "history-event" item, in the player's language. */
-const historyText = (item) => {
+const historyText = (item, career = null) => {
   const event = findHistoryEvent(item.eventYear ?? item.year, item.eventId);
   const pick = (text) => (text ? text[locale] || text.es || text.en : "");
-  return { title: pick(event?.title), body: pick(event?.body), source: event?.source || null, ...tyreArchive[event?.id]?.() };
+  return { title: pick(event?.title), body: pick(event?.body), source: event?.source || null, ...tyreArchive[event?.id]?.(), ...(career?.refuelling === "fullTank" ? fullTankArchive[event?.id]?.() : null) };
 };
 
 /** RF-HIS-00. A real result never describes the outcome of the user's race. */
@@ -1264,9 +1280,9 @@ export const historyLabel = (item) =>
   item.sensitive ? t("En memoria", "In memoriam") : t("Archivo histórico", "Historical archive");
 
 FINANCE_INBOX["history-event"] = {
-  title: (career, item) => `${historyLabel(item)} · ${historyText(item).title || item.eventId}`,
+  title: (career, item) => `${historyLabel(item)} · ${historyText(item, career).title || item.eventId}`,
   body: (career, item) => {
-    const { body } = historyText(item);
+    const { body } = historyText(item, career);
     const event = findHistoryEvent(item.eventYear ?? item.year, item.eventId);
     // Some rule announcements also recap the real Sunday. Keep that recap
     // out of the pre-race brief, including when reopening an older save.
@@ -1283,7 +1299,7 @@ FINANCE_INBOX["history-event"] = {
 const NEWS_EXTRA = {
   // RF-CAR-06: the player's own team.
   ...Object.fromEntries(Object.keys(ownTeamNews).map((kind) => [kind, (career, item) => ownTeamNews[kind](teamName(career, item.teamId), item, item.race ? raceName(item.race) : "")])),
-  "history-event": (career, item) => `${historyLabel(item)}: ${historyText(item).title || item.eventId}`,
+  "history-event": (career, item) => `${historyLabel(item)}: ${historyText(item, career).title || item.eventId}`,
   // RF-INB-05, RF-INB-06: what was said in the paddock, and what was said to the press.
   "rumour-loud": (career, item) => t(`Todo el paddock lo comenta: ${claimHeadline(career, item.claim, "es")}`, `The whole paddock is talking about it: ${claimHeadline(career, item.claim, "en")}`),
   "rumour-true": (career, item) => t(`El rumor era cierto: ${claimHeadline(career, item.claim, "es")}`, `The rumour was true: ${claimHeadline(career, item.claim, "en")}`),
@@ -1299,6 +1315,18 @@ const NEWS_EXTRA = {
 /** The two historical modes of a career, as the wizard and the desk name them. */
 /** Can the cars be tuned (RF-WKD-04)? Of "los reglajes": libres or fijos. */
 export const SETUP_MODE = { open: () => t("Libres", "Open"), fixed: () => t("Fijos", "Fixed") };
+/** Refuelling in a new career (engine/refuelling.js). */
+export const REFUELLING_NAME = {
+  real: () => t("Según el reglamento real", "As the real rules"),
+  fullTank: () => t("Depósito completo", "Full tank"),
+};
+/** The race lengths of a new career (engine/raceLength.js). */
+export const RACE_LENGTH = {
+  five: () => t("5 vueltas", "5 laps"),
+  quarter: () => t("25 % de la distancia", "25% distance"),
+  half: () => t("50 % de la distancia", "50% distance"),
+  full: () => t("Distancia completa", "Full distance"),
+};
 export const GAME_MODE = {
   strict: {
     name: () => t("Histórico estricto", "Strict history"),
@@ -1384,7 +1412,7 @@ export const CARD_WORDS = {
   "fuel.short": ["de menos", "short"],
   "fuel.even": ["justo", "on target"],
   "fuel.lapKg": ["{kg} kg/v", "{kg} kg/lap"],
-  "fuel.load": ["Cargar", "Load"],
+  "fuel.load": ["Salir con", "Leave with"],
   "fuel.onboard": ["{kg} kg a bordo", "{kg} kg on board"],
   "fuel.laps": ["{laps} v", "{laps} laps"],
   "energy.lap": ["vuelta: −{deploy} / +{harvest} MJ", "lap: −{deploy} / +{harvest} MJ"],

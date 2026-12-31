@@ -40,6 +40,7 @@ import dynamics from "../../data/balance/safety-car-dynamics.json";
 import pitBalance from "../../data/balance/race-pit.json";
 import { clamp, createStream } from "../../../overcutTrayectoria/engine/rng";
 import { cornerNoiseSigmaOf } from "../drivers/skills";
+import { lengthCleanupOf } from "../raceLength";
 import { trackDataFor } from "../trackData";
 import { roomAt } from "./lateral";
 import { crossed } from "./trackTables";
@@ -105,7 +106,7 @@ export const quickLapsOf = ({ cleanupSec, virtual, rules, baseLap }) => {
  */
 export const deployNeutralisation = (state, { virtual, reason = null, share = null, corner = null, rules, lap, debris = false }) => {
   const severity = severityOf(reason, debris);
-  const cleanupSec = cleanupOf(neutralStream(state), { virtual, severity });
+  const cleanupSec = cleanupOf(neutralStream(state), { virtual, severity }) * lengthCleanupOf(state.race, state.laps);
   state.safetyCar = {
     laps: quickLapsOf({ cleanupSec, virtual, rules, baseLap: state.race.baseLap }),
     virtual: Boolean(virtual),
@@ -122,7 +123,7 @@ export const deployNeutralisation = (state, { virtual, reason = null, share = nu
  */
 export const extendNeutralisation = (state, { virtual, reason, rules }) => {
   const sc = state.safetyCar;
-  const cleanupSec = cleanupOf(neutralStream(state), { virtual, severity: severityOf(reason) });
+  const cleanupSec = cleanupOf(neutralStream(state), { virtual, severity: severityOf(reason) }) * lengthCleanupOf(state.race, state.laps);
   sc.laps = Math.max(sc.laps || 0, quickLapsOf({ cleanupSec, virtual, rules, baseLap: state.race.baseLap }));
   const N = state._sim && state._sim.neutral;
   if (N && N.ref === sc) N.cleanupUntil = Math.max(N.cleanupUntil, state._sim.clock + cleanupSec);
@@ -140,8 +141,15 @@ export const neutralEnding = (sim) => {
  * out (quick mode); a punctured car may always come in.
  */
 export const pitClosedFor = (state, car, rules, lap) => {
+  // A dry tank comes in all the same, and is penalised for it (Rosberg and Kubica, Singapore 2008: race.js pitDecision).
+  if (car.puncture || (rules.refuelling && car.fuel < 1 - 1e-6)) return false;
+  return pitLaneShut(state, rules, lap);
+};
+
+/** Is the pit lane closed, whoever asks? */
+export const pitLaneShut = (state, rules, lap) => {
   const sc = state.safetyCar;
-  if (!sc || sc.virtual || sc.red || !rules.raceControl.sc || !rules.raceControl.sc.pitClosed || car.puncture) return false;
+  if (!sc || sc.virtual || sc.red || !rules.raceControl.sc || !rules.raceControl.sc.pitClosed) return false;
   const N = state._sim && state._sim.neutral;
   if (N && N.ref === sc) return !N.groupedOnce;
   return sc.deployedLap === lap;

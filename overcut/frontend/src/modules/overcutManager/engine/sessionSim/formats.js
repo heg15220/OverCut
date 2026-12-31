@@ -17,6 +17,7 @@
 
 import balance from "../../data/balance/sessions.json";
 import { byYear, rulesFor } from "../rules";
+import { fullLapsOf, sprintLapsAt } from "../raceLength";
 import { knockoutSplit } from "../race";
 
 export const SESSION_BALANCE = balance;
@@ -128,9 +129,13 @@ export const tyreAllocation = (era) => {
   return sets;
 };
 
-/** Sprint distance in laps (2021-): about 100 km. */
-export const sprintLaps = (race) => {
+/** Sprint distance in laps (2021-): about 100 km, at the real Grand Prix's length. */
+export const fullSprintLaps = (race) => {
   if (Number.isInteger(race.sprintLaps) && race.sprintLaps > 0) return race.sprintLaps;
-  const km = race.km || race.lengthKm || (race.laps ? 305 / race.laps : 5);
+  const laps = fullLapsOf(race);
+  const km = race.km || race.lengthKm || (laps ? 305 / laps : 5);
   return Math.max(5, Math.ceil(balance.sprint.distanceKm / km));
 };
+
+/** The sprint as it is run: shortened with its Grand Prix (engine/raceLength.js). */
+export const sprintLaps = (race) => sprintLapsAt(race, fullSprintLaps(race));

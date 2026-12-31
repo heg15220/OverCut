@@ -32,6 +32,8 @@ import { constructorStandings, emptySeason, driverStandings } from "./standings"
 import { developmentNewSeason, pendingNextGains, regulationCutCar } from "./development";
 import { realWorldFor } from "./seasonMarket";
 import { applyCareerCalendar, checkCareerCalendar } from "./careerCalendar";
+import { applyRaceLength, raceLengthOf } from "./raceLength";
+import { applyRefuelling, refuellingOf } from "./refuelling";
 import { financeNewSeason } from "./finance";
 import { deliverHistoryEvents } from "./history";
 import { addInventedJuniors, fillEmptySeats, prestigeFor, refreshRating, teamsByPace } from "./world";
@@ -339,6 +341,8 @@ export const startNextSeason = (context, career, { teamId = career.teamId, inter
     world.races = previous.races.map((race) => ({ ...race, date: `${year}${race.date.slice(4)}` }));
     if (previous.customCalendar) applyCareerCalendar(world, world.races);
   }
+  applyRaceLength(world, raceLengthOf(career));
+  applyRefuelling(world, refuellingOf(career));
   world.order = Object.keys(teams);
   if (!real) addInventedJuniors(world, year, career.seed, 3);
   else {

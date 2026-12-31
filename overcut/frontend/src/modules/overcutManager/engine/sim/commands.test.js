@@ -134,11 +134,14 @@ describe("RF-CMD-02 in a refuelling era (2008)", () => {
     // since the fuel's real weight (RF-SIM-04) changed the plans, and on "refuel-c" the short-fill one
     // since SIM-C1 (F1M24-CHINA ola 1), leaving nothing to compare.
     const { args, user } = sunday(2008, "refuel-d");
-    const short = play(args, [[200, "requestPit", user[0], null, { fuel: 6 }]]);
+    // Both above what the car still has on board: a stop never takes fuel out.
+    const short = play(args, [[200, "requestPit", user[0], null, { fuel: 16 }]]);
     const long = play(args, [[200, "requestPit", user[0], null, { fuel: 30 }]]);
     const stopOf = (state) => state.events.find((event) => event.type === "pit" && event.carId === user[0]);
-    expect(stopOf(short).refuel).toBeLessThan(stopOf(long).refuel);
-    // A short fill brings the car back sooner.
-    expect(pitLaps(short, user[0])[1]).toBeLessThan(pitLaps(long, user[0])[1]);
+    // Same lap, same tank: the rig puts in exactly the fourteen laps more that were asked for.
+    expect(stopOf(short).lap).toBe(stopOf(long).lap);
+    expect(stopOf(long).refuel - stopOf(short).refuel).toBeCloseTo(14, 5);
+    expect(stopOf(short).refuel).toBeGreaterThan(0);
+    expect(stopOf(short).refuel).toBeLessThan(16);
   });
 });

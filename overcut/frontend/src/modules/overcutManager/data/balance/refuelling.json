@@ -1,0 +1,14 @@
+{
+  "$comment": "Repostaje elegido al crear la partida (petición del usuario del 31/12/2026; RF-CAR-01/02/06, RF-SIM-04/12/13, RF-WKD-01, RNF-07). Lo lee engine/refuelling.js. Con \"real\" nada de esto se aplica.",
+  "version": 1,
+  "status": "design",
+  "default": "real",
+  "options": ["real", "fullTank"],
+  "fullTank": {
+    "wearScale": [
+      { "from": 1950, "to": 2006, "value": 1 },
+      { "from": 2007, "to": 2100, "value": 0.55 }
+    ],
+    "wearScaleNote": "Diseño propio (NV). Con repostaje, las paradas reales del GP miden lo que valía parar, no el desgaste del circuito, así que no pueden calibrarlo. Cada circuito se queda con el desgaste de su perfil y su asfalto. 2007-2009: ajustado para que las paradas se acerquen a las reales de 2010 (1,41 de media en seco, f1db), el primer año sin repostaje y con el mismo proveedor."
+  }
+}

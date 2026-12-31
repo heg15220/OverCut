@@ -3,7 +3,7 @@
  * formats by era (formats.js) and the session state machine (session.js).
  */
 
-export { SESSION_BALANCE, qualifyingFormatOf, sessionFormat, sprintLaps, tyreAllocation } from "./formats";
+export { SESSION_BALANCE, qualifyingFormatOf, fullSprintLaps, sessionFormat, sprintLaps, tyreAllocation } from "./formats";
 export {
   COMMANDS, RUN_PHASES, advanceTo, carStatus, command, createSession, defaultCompound, nextSegment, rankOf, replaySession, runSegmentToEnd, runSessionToEnd, sanitisePlan, sessionBestSectors,
   sessionResult, sessionYellows, stepOnce, yellowEraOf, exitTrafficOf, sessionWingsAt, sessionPlaceAt,

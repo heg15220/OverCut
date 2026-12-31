@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "race-length",
+  "type": "object",
+  "required": ["version", "status", "default", "options", "minLaps", "sprintMinLaps", "tyreWear", "twoCompounds", "refuelStop", "cleanup"],
+  "additionalProperties": false,
+  "properties": {
+    "$comment": { "type": "string" },
+    "version": { "type": "integer" },
+    "status": { "type": "string" },
+    "default": { "enum": ["full"] },
+    "options": {
+      "type": "object",
+      "required": ["five", "quarter", "half", "full"],
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "maxProperties": 1,
+        "properties": {
+          "laps": { "type": "integer", "minimum": 1 },
+          "share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "minLaps": { "type": "integer", "minimum": 5 },
+    "minLapsNote": { "type": "string" },
+    "sprintMinLaps": { "type": "integer", "minimum": 1 },
+    "tyreWear": {
+      "type": "object",
+      "required": ["exponent", "max"],
+      "additionalProperties": false,
+      "properties": { "$comment": { "type": "string" }, "exponent": { "type": "number", "minimum": 0, "maximum": 1 }, "max": { "type": "number", "minimum": 1 } }
+    },
+    "twoCompounds": {
+      "type": "object",
+      "required": ["minLaps"],
+      "additionalProperties": false,
+      "properties": { "$comment": { "type": "string" }, "minLaps": { "type": "integer", "minimum": 1 } }
+    },
+    "refuelStop": {
+      "type": "object",
+      "required": ["minShare"],
+      "additionalProperties": false,
+      "properties": { "$comment": { "type": "string" }, "minShare": { "type": "number", "minimum": 0, "maximum": 1 } }
+    },
+    "cleanup": {
+      "type": "object",
+      "required": ["exponent", "min"],
+      "additionalProperties": false,
+      "properties": { "$comment": { "type": "string" }, "exponent": { "type": "number", "minimum": 0 }, "min": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 } }
+    }
+  }
+}

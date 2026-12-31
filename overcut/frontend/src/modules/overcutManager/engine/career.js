@@ -34,7 +34,9 @@ import { eraWithRegulations, roundLineup, worldForSeason } from "./packs/packWor
 import { applyCareerCalendar, checkCareerCalendar } from "./careerCalendar";
 import { classificationOf, createRace, evaluatePlan, MODE_KEYS, plannedStopsFor, raceLaps, runQualifying, runToFinish, strategyContextOf, suggestPlan, weatherTimeline } from "./race";
 import { createStepRace, runStepToFinish } from "./sim";
-import { createSession, sessionFormat, sprintLaps } from "./sessionSim";
+import { createSession, fullSprintLaps, sessionFormat, sprintLaps } from "./sessionSim";
+import { FULL_LENGTH, applyRaceLength, eraAtLength, raceLengthOf, windowLapsOf } from "./raceLength";
+import { FULL_TANK, REAL_REFUELLING, applyRefuelling } from "./refuelling";
 import { circuitFor } from "./venue";
 import { timeShareAtDistance } from "./trackGeometry";
 import { rulesFor } from "./rules";
@@ -121,7 +123,7 @@ export { buildCustomTeam };
  * a rival, and no board, books, events or mail are processed. `interactive` opens the preseason
  * diary (RF-CAR-03); without it its two steps run at once.
  */
-export const createCareer = (context, { year, teamId = null, custom = null, personalized = null, calendar = null, managerName = "", seed = null, mode = DEFAULT_MODE, setupMode = "open", spectator = false, interactive = false }) => {
+export const createCareer = (context, { year, teamId = null, custom = null, personalized = null, calendar = null, managerName = "", seed = null, mode = DEFAULT_MODE, setupMode = "open", raceLength = FULL_LENGTH, refuelling = REAL_REFUELLING, spectator = false, interactive = false }) => {
   const careerSeed = seed || `M${year}-${teamId || "custom"}-${Date.now().toString(36)}`;
   const world = seasonWorld(context, year, careerSeed);
   checkCareerCalendar(year, calendar);
@@ -150,6 +152,8 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
       }
     }
   }
+  applyRaceLength(world, raceLength);
+  applyRefuelling(world, refuelling);
   let team = teamId ? world.teams[teamId] : null;
   // A team that did not enter every Grand Prix of the year cannot be run (fixed anchor, SRS 6.1).
   if (team?.partial) team = null;
@@ -183,6 +187,8 @@ export const createCareer = (context, { year, teamId = null, custom = null, pers
     v: MANAGER_VERSION,
     seed: careerSeed,
     setupMode: setupModeOf({ setupMode }),
+    ...(raceLengthOf({ raceLength }) !== FULL_LENGTH ? { raceLength } : {}),
+    ...(refuelling === FULL_TANK ? { refuelling } : {}),
     mode: personalized || mode === MODES.FREE ? MODES.FREE : MODES.STRICT,
     ...(personalized ? { customSeason: { name:personalized.name } } : {}),
     ...(spectator ? { spectator: true } : {}),
@@ -256,7 +262,7 @@ export const eraOf = (career) => {
   if ((career.customSeason || career.world.customCalendar) && regulations && career.world.races[career.round]?.laps === 1) {
     return eraWithRegulations(career.year, { ...regulations, mandatoryDryCompounds:0, refuelling:false });
   }
-  return eraWithRegulations(career.year, regulations);
+  return eraAtLength(eraWithRegulations(career.year, regulations), career.world.races[career.round]);
 };
 
 export const currentRace = (career) => career.world.races[career.round] || null;
@@ -747,11 +753,14 @@ export const sessionOptions = (career, kind) => {
   if (kind === "qualifying" && rules.qualifying.raceFuel) {
     const base = defaultPlan(career);
     const first = base.stops[0] ?? Math.round(race.laps / 3);
+    // A short race can be run on one load: then that is what every car declares.
+    const oneLoad = race.fullLaps && !base.stops.length;
+    const reach = planSpread(race);
     const stream = substream(seed, "quali-fuel");
     entrants.forEach((entrant) => {
-      const spread = stream.int(-3, 3);
+      const spread = stream.int(-reach, reach);
       // Rivals declare their strategist's first stint; the player starts from the plain one and may change it.
-      raceFuel[entrant.id] = clamp(first + (entrant.isUser ? 0 : spread), 4, race.laps - 2);
+      raceFuel[entrant.id] = oneLoad ? race.laps : clamp(first + (entrant.isUser ? 0 : spread), Math.min(4, race.laps - 2), race.laps - 2);
     });
   }
   const last = career.season.results[career.season.results.length - 1];
@@ -897,7 +906,7 @@ export const sprintRaceArgs = (career) => {
   if (sprintHasShootout(career) && !weekend.shootout) runShootout(career);
   const base = currentRace(career);
   const laps = sprintLaps(base);
-  const race = { ...base, laps };
+  const race = { ...base, laps, ...(base.fullLaps ? { fullLaps: fullSprintLaps(base) } : {}) };
   const era = eraOf(career);
   const rules = rulesFor(era);
   const entrants = raceStarters(career, entrantsFor(career));
@@ -948,6 +957,9 @@ export const completeSprint = (career, state) => {
   reviewSession(weekend, "sprint");
   return weekend.sprint;
 };
+
+/** How far a rival's stop moves from the strategist's lap: three laps of a full race. */
+const planSpread = (race) => windowLapsOf(race, race.laps, 3);
 
 export const defaultPlan = (career) => {
   const race = currentRace(career);
@@ -1017,12 +1029,13 @@ export const weekendRaceArgs = (career) => {
   const stream = substream(weekendSeed(career), "plans");
   const base = defaultPlan(career);
   const plans = {};
+  const reach = planSpread(race);
   entrants.forEach((entrant) => {
     if (entrant.isUser && weekend.plans[entrant.id]) {
       plans[entrant.id] = weekend.plans[entrant.id];
       return;
     }
-    plans[entrant.id] = { stops: base.stops.map((lap) => clamp(lap + stream.int(-3, 3), 2, race.laps - 2)), compounds: base.compounds };
+    plans[entrant.id] = { stops: base.stops.map((lap) => clamp(lap + stream.int(-reach, reach), 2, race.laps - 2)), compounds: base.compounds };
     // A played qualifying on race fuel: the rival's first stop is the fuel it declared (parc fermé).
     const declared = weekend.qualifying.fuel?.[entrant.id];
     if (Number.isFinite(declared) && plans[entrant.id].stops.length) {
@@ -1175,6 +1188,7 @@ export const completeRace = (career, state) => {
     weather: state.weather.kind,
     wet: Math.round(Math.max(...state.weather.wetness) * 100) / 100,
     laps: state.laps,
+    ...(state.race.fullLaps ? { fullLaps: state.race.fullLaps } : {}),
     rows,
     fastestLap,
     pole: weekend.qualifying?.order?.[0] || null,

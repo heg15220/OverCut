@@ -29,8 +29,17 @@
     "overcutSeeChance": 0.6,
     "status": "pending"
   },
+  "refuel": {
+    "$comment": "RF-SIM-04/13: capacidad del depósito en las eras con repostaje. Limita cuánto puede cargar una parada cuando race.js refuelPlansFrom vuelve a repartir la carrera, y lo que el jugador puede pedir. No recorta los planes de la parrilla. countMarginSec: ventaja (s) que un rival exige para cambiar en carrera su número de paradas.",
+    "countMarginSec": 4,
+    "countMarginStatus": "pending",
+    "tank": [
+      { "from": 1982, "to": 1983, "litres": 250, "status": "pending", "note": "De memoria: 250 l como máximo reglamentario. La búsqueda del 31/12/2026 no lo confirma; están por leer los reglamentos técnicos de 1982 y 1983 (historicdb.fia.com)." },
+      { "from": 1994, "to": 2009, "litres": 120, "status": "pending", "note": "Las fuentes no coinciden: 80-100 l (https://www.auto123.com/en/news/amp/f1-how-the-size-of-fuel-tanks-will-greatly-influence-grand-prix-racing-in-2010/33552/, https://www.autosport.com/f1/news/no-fuelling-about-5080378/5080378/) o 85-90 kg a bordo (https://www.motorsportmagazine.com/archive/article/april-2010/72/return-of-the-slick-pitstop/), que son unos 120 l. Se toma la mayor para no descartar estrategias que existieron." }
+    ]
+  },
   "scStop": {
-    "$comment": "Parada barata bajo SC/VSC fuera del repostaje y donde se cambian neumáticos. Desde el 08/12/2026 un coche de la IA re-planifica el resto de la carrera (race.js replanFrom) y para si ganar con un juego nuevo pagando ahora la pérdida neutralizada (previewPit lossSc, o lossVsc bajo VSC) supera minGainSec frente a seguir fuera. La decisión se tira una vez por neutralización y coche (stream de la carrera), con probabilidad takeChance + (estratega − 50) / 100 × strategistSlope, recortada a [minChance, maxChance].",
+    "$comment": "Parada barata bajo SC/VSC. Con repostaje (desde el 31/12/2026) la carrera se reparte de nuevo con refuelPlansFrom: paradas que quedan y carga de cada una. Desde el 08/12/2026 un coche de la IA re-planifica el resto de la carrera (race.js replanFrom) y para si ganar con un juego nuevo pagando ahora la pérdida neutralizada (previewPit lossSc, o lossVsc bajo VSC) supera minGainSec frente a seguir fuera. La decisión se tira una vez por neutralización y coche (stream de la carrera), con probabilidad takeChance + (estratega − 50) / 100 × strategistSlope, recortada a [minChance, maxChance].",
     "windowLaps": 15,
     "windowSource": "Criterio de aceptación de GS-09 (F1M24-CHINA §3.1: coches con la ventana a ≤ 15 vueltas)",
     "takeChance": 0.75,

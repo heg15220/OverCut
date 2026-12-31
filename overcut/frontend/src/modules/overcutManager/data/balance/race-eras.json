@@ -68,7 +68,7 @@
       "push": 1.02
     },
     "scBurn": 0.62,
-    "scBurnNote": "Consumo relativo detrás del SC/VSC (fuera del repostaje). Valor de comportamiento que ya tenía el código; pendiente de contrastar con OpenF1 car_data bajo neutralización (2023+)."
+    "scBurnNote": "Consumo relativo detrás del SC/VSC (también con repostaje desde el 31/12/2026). Valor de comportamiento que ya tenía el código; pendiente de contrastar con OpenF1 car_data bajo neutralización (2023+)."
   },
   "mistake": {
     "$comment": "RF-SIM-09 (rnf07-race, SIM-1): error de pilotaje por vuelta en el modo rápido (race.js mistakeChanceOf y rollMistake; el modo por pasos lo reparte por la vuelta). Probabilidad = clamp(chancePerLap × piloto × modo × (1 + mojado/aquaplaning + frío × coldGain), min, max). Coste uniforme en [costSec[0], costSec[1]] s; tipo por coste: > spinAboveSec trompo, > wideAboveSec salida de pista, si no bloqueo, que suma lockupWearLaps vueltas de desgaste (plano). Comportamiento calibrado contra los errores por carrera del modo por pasos (mistakes.test.js); mismos valores que tenía el código.",
@@ -258,6 +258,11 @@
       "yellowPass": { "from": 2026, "penalties": ["time10", "driveThrough", "stopGo"] },
       "collision": { "from": 1950, "penalties": ["time10", "time5", "driveThrough", "stopGo"] },
       "pitSpeeding": { "from": 1994, "chancePerStop": 0.005, "penalties": ["time5", "driveThrough", "stopGo"] },
+      "pitLaneClosed": {
+        "$comment": "Entrar en boxes con el pit lane cerrado tras el SC (2007-08, era-defaults.json scPitClosed) por falta de gasolina. S: Rosberg, Singapur 2008, 'ten-second stop-and-go' (https://www.autosport.com/f1/news/70976/rosberg-thought-penalty-had-ruined-race); otras crónicas hablan de drive-through. Artículo del reglamento sin leer.",
+        "from": 2007,
+        "penalties": ["stopGo"]
+      },
       "unsafeRelease": { "from": 2011, "chancePerStop": 0.003, "chanceStacked": 0.06, "penalties": ["time5", "time10", "driveThrough"] },
       "jumpStart": { "from": 1950, "chancePerCar": 0.002, "penalties": ["time5", "driveThrough", "postRaceTime"], "postRaceSeconds": 60 },
       "pitExitLine": {

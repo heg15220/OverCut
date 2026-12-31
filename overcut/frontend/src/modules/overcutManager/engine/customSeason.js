@@ -31,7 +31,7 @@ export const maxRounds = tracks.filter(track => !track.disabled).length;
 export const closestYear = (id, year) => byDriver[id].years.reduce((a,b) => Math.abs(b-year) < Math.abs(a-year) ? b : a);
 // Older offline saves can contain rounds without a catalog layout.
 export const baseCalendar = world => world.races.filter(r => byTrack[r.layoutId]?.id)
-  .map(r => ({ id:r.layoutId, laps:r.laps, sprint:!!r.sprint }));
+  .map(r => ({ id:r.layoutId, laps:r.fullLaps ?? r.laps, sprint:!!r.sprint }));
 export function baseGrid(world) {
   // One-car entrants can be filled from the generated junior pool by
   // fillEmptySeats. Use a real, unassigned contemporary instead in this editor.
@@ -114,6 +114,7 @@ async function makeRound({id, laps, sprint}, index, world, count, fetchSite) {
     laps, sprint:!!sprint, round:index+1, qualifyingFormat:world.regulations?.qualifyingFormats.find(f=>f !== "SPRINT_RACE"),
     date:new Date(Date.UTC(year, 1, 1 + Math.round(320 * index / Math.max(1,count-1)))).toISOString().slice(0,10) };
   race.personalized = true;
+  delete race.fullLaps; // the length of the career is applied to the finished calendar
   delete race.entries;
   if (!historical && track.gp) {
     const { overtaking, power, aero, attrition, rain, prestige } = circuitProfile(track.gp);

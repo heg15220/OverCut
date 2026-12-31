@@ -24,6 +24,7 @@ import balance from "../data/balance/race-eras.json";
 import simBalance from "../data/balance/race-sim.json";
 import { eraProfileFor } from "../../overcutTrayectoria/engine/eras";
 import { boostLevelsFor } from "./turboBoost";
+import { rulesAtLength } from "./raceLength";
 
 export const RULES_YEAR_MIN = 1950;
 export const RULES_YEAR_MAX = 2026;
@@ -141,7 +142,7 @@ const wetStartOf = (regs) => {
   };
 };
 
-const resolve = (eraOrYear) => {
+const resolveFull = (eraOrYear) => {
   const year = yearOf(eraOrYear);
   // A bare year reads as its era profile (no pack).
   const era = typeof eraOrYear === "object" && eraOrYear ? eraOrYear : eraProfileFor(year);
@@ -170,6 +171,8 @@ const resolve = (eraOrYear) => {
     source: pack ? "pack" : "era-defaults",
     regulations: regs,
     refuelling: Boolean(regs.refuelling),
+    // The career took refuelling out of a season that had it (engine/refuelling.js).
+    ...(regs.fullTank ? { fullTank: true } : {}),
     energy: {
       system: energySystem,
       kers: energySystem === "kers",
@@ -265,6 +268,14 @@ const resolve = (eraOrYear) => {
     enumerable: false,
   });
   return resolved;
+};
+
+// RF-CAR-02 / RF-SIM-12: a shortened race (career raceLength) has no compulsory stop it cannot fit (engine/raceLength.js).
+const resolve = (eraOrYear) => {
+  const rules = resolveFull(eraOrYear);
+  const short = rulesAtLength(rules, eraOrYear?.distance, balance.strategy.minStintLaps);
+  if (short !== rules) Object.defineProperty(short, "full", { enumerable: false });
+  return short;
 };
 
 /**

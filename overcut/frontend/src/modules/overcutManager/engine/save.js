@@ -20,6 +20,8 @@ import { closeUnavailable } from "./availability";
 import { ensureFinance } from "./finance";
 import { ensureHq } from "./hq";
 import { rescaleSkills } from "./drivers/skills";
+import { FULL_LENGTH, raceLengthOf } from "./raceLength";
+import { REAL_REFUELLING, refuellingOf } from "./refuelling";
 import { ensureForm } from "./drivers/form";
 import { initPaddock } from "./paddock";
 import { migrateOwnTeam } from "./ownTeam";
@@ -108,6 +110,8 @@ export const validateCareer = (career) => {
   sanitizeGestion(career); // a save may come from anywhere
   closeUnavailable(career); // RF-HIS-00: a save from before that rule
   if (career.setupMode !== "fixed") career.setupMode = "open";
+  if (raceLengthOf(career) === FULL_LENGTH) delete career.raceLength; // saves from before the option run the full distance
+  if (refuellingOf(career) === REAL_REFUELLING) delete career.refuelling; // and refuel as each season did
   return career;
 };
 

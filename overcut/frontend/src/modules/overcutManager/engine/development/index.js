@@ -490,7 +490,7 @@ export const developmentAfterRace = (career) => {
   const team = userTeamOf(career);
   const summary = career.weekend?.result;
   // INC-3 (INCIDENTS §4.5): every team's fitted parts mature with the race's laps.
-  if (summary?.laps) Object.values(career.world.teams).forEach((entry) => matureAfterRace(entry, summary.laps));
+  if (summary?.laps) Object.values(career.world.teams).forEach((entry) => matureAfterRace(entry, summary.fullLaps ?? summary.laps));
   progressBuilds(career, team);
   progressUserDesigns(career, team);
   if (summary) applyDamage(career, team);

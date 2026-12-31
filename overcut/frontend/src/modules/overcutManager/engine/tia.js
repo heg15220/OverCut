@@ -204,7 +204,7 @@ export function reviewCase(item, rules, spec) {
     if (!e?.traffic || !(e.metres > 0) || !Number.isFinite(e.distance)) return dismiss("insufficient");
     if (e.distance <= 0 || e.distance >= e.metres) return dismiss("clear");
     result = { reason: "release", type: baseline(offence, year, "time5") };
-  } else if (e?.source === "simulation" && ["jumpStart", "unsafeRelease", "pitSpeeding"].includes(offence)) {
+  } else if (e?.source === "simulation" && ["jumpStart", "unsafeRelease", "pitSpeeding", "pitLaneClosed"].includes(offence)) {
     result = { reason: "detected", type: baseline(offence, year, spec.penalties[0]) };
   } else return dismiss("insufficient");
   if (!result.type) return result;

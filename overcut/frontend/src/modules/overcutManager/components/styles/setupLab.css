@@ -8,6 +8,7 @@
 .oc-tune-choice { margin: 20px auto; }
 .oc-tune-choice > h3 { padding-bottom: 12px; font-size: 17px; }
 .oc-tune-choice > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.oc-tune-choice--four > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .oc-tune-choice > div > label {
   position: relative; display: grid; grid-template-columns: 26px 1fr 18px; align-items: center;
   gap: 14px; padding: 18px; margin: 0; cursor: pointer; color: var(--ice); border-radius: 14px;
@@ -88,6 +89,7 @@
 @media (max-width: 990px) {
   .oc-lab { grid-template-columns: minmax(245px,1fr) minmax(345px,1.3fr); }
   .oc-lab-driver { grid-column: 1/-1; }
+  .oc-tune-choice--four > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .oc-lab-bar button { padding: 10px; font-size: 13px; }
 }
 @media (max-width: 690px) {
