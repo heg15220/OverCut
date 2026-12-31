@@ -8,13 +8,21 @@
  */
 
 import { postTransaction } from "../finance/ledger";
-import { brandForYear, emphasiseParts, foundTeam, foundingFans, balance } from "./build";
+import { brandForYear, emphasiseParts, foundTeam, foundingFans, outOfReachDrivers, balance } from "./build";
 import { ambitionsAfterRace, ambitionsAtSeasonEnd, startAmbitions } from "./ambitions";
 import { fansAfterRace, gainFans, merchandisingFor } from "./fans";
 import { emptyHistory, historyAfterRace, historyAtSeasonEnd, historyNewSeason } from "./history";
 
 /** The record, while the player runs the team he founded; null otherwise. */
 export const ownTeamOf = (career) => (career?.ownTeam && career.ownTeam.teamId === career.teamId ? career.ownTeam : null);
+
+/**
+ * RF-CAR-06, RF-STF-04: a driver without a race seat who would not sign at the founding does not negotiate either until
+ * the team's first season is over; from that winter on, the market's own rules decide.
+ */
+export const refusesNewTeam = (career, driver) =>
+  ownTeamOf(career)?.entered === career.year && !["review", "offseason"].includes(career.phase) &&
+  driver.status !== "grid" && driver.contract?.teamId !== career.teamId && outOfReachDrivers(career.world).has(driver.id);
 
 const emptyState = (team, entered) => ({ teamId: team.id, entered, fans: foundingFans(team), merchandising: 0, ambitions: [], pastAmbitions: [], rebrands: [], history: emptyHistory() });
 

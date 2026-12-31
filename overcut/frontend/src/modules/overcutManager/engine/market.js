@@ -36,6 +36,7 @@ import { logPaddock, recordSigning } from "./paddockLog";
 import { ambitionOf, hasPromise } from "./paddockDialogue";
 import { leverage } from "./marketIntelligence";
 import { addInbox } from "./inbox";
+import { refusesNewTeam } from "./ownTeam";
 import paddock from "../data/balance/paddock.json";
 
 export const ROLES = ["first", "equal", "second"];
@@ -81,7 +82,8 @@ export const userDesirability = (career) => careerDesirability(career)[career.te
 /**
  * What a driver wants from you, and whether they will talk at all (RF-STF-04).
  * `reason` says why not: "protected" (his team will not sell a top driver under
- * contract, or your team is not worth his time), "precontract" (signed elsewhere)
+ * contract, or your team is not worth his time), "precontract" (signed elsewhere),
+ * "unproven" (a star without a seat, and your own team has yet to finish a season)
  * or "interest".
  */
 export const askingTerms = (career, driver) => {
@@ -127,6 +129,7 @@ export const askingTerms = (career, driver) => {
   let reason = null;
   if (status === "precontract") reason = "precontract";
   else if (top && (status === "contracted" || desirability < MARKET.protected.minDesirability)) reason = "protected";
+  else if (refusesNewTeam(career, driver)) reason = "unproven";
   // RF-HIS-00: nobody opens talks for a season he will not race.
   else if ((!own && interest < A.minInterest) || !availableNextSeason(career, driver)) reason = "interest";
   return { salary, role, years, interest, desirability, patience, willing: !reason, reason, protected: top, premium };

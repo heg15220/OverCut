@@ -11,6 +11,7 @@ import { MANAGER_VERSION, closeWeekend, createCareer, createContext, entrantsFor
 import { auditFinances } from "../finance";
 import { rawAreasOf } from "../development/parts";
 import { HQ_BUILDINGS } from "../hq";
+import { askingTerms, makeOffer } from "../market";
 import { boardPlaceOf, setObjectives } from "../board";
 import { expectedRankOf } from "../world";
 import { startNextSeason } from "../offseason";
@@ -140,6 +141,26 @@ describe("founding the team (RF-CAR-06)", () => {
       expect(own(career).drivers).toContain(driverIds[1]);
       expect(career.finances.balance).toBe(ownTeamPreview({ world, year, custom: custom({ driverIds }) }).cash.balance);
     });
+  });
+
+  it("a star without a seat does not negotiate either until the first season is over (RF-STF-04)", () => {
+    const career = start({ backer: "manufacturer" });
+    const [star, other] = Object.values(career.world.drivers).filter((driver) => driver.status !== "grid").sort((a, b) => b.rating - a.rating);
+    star.rating = 95;
+    other.rating = 55;
+    expect(askingTerms(career, star)).toMatchObject({ willing: false, reason: "unproven" });
+    expect(askingTerms(career, other).reason).not.toBe("unproven");
+    const offer = { salary: 9e7, years: 1, role: "first", seat: "race", start: "now" };
+    expect(makeOffer(JSON.parse(JSON.stringify(career)), star.id, offer).status).toBe("not-interested");
+    // The winter after it, the second season and a real team follow the market's own rules.
+    const reasonWith = (patch) => askingTerms({ ...career, ...patch }, star).reason;
+    expect(reasonWith({ phase: "offseason" })).not.toBe("unproven");
+    expect(reasonWith({ year: career.year + 1 })).not.toBe("unproven");
+    expect(reasonWith({ teamId: "williams" })).not.toBe("unproven");
+    // His own driver talks to him whatever he is worth.
+    const mine = career.world.drivers[own(career).drivers[0]];
+    mine.rating = 95;
+    expect(askingTerms(career, mine).reason).not.toBe("unproven");
   });
 
   it("the preview is what the career starts with, and changes nothing", () => {

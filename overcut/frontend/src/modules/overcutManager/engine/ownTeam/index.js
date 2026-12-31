@@ -15,4 +15,4 @@ export { AMBITIONS, AMBITION_PICKS, ambitionTerms, ambitionsFor, takeAmbition } 
 export { merchandisingFor } from "./fans";
 export { MILESTONES } from "./history";
 export { REBRAND_GROUPS, designOpen, previewRebrandCost, rebrandTeam } from "./rebrand";
-export { createOwnTeam, migrateOwnTeam, ownTeamAfterRace, ownTeamNewSeason, ownTeamOf, ownTeamSeasonEnd } from "./state";
+export { createOwnTeam, migrateOwnTeam, ownTeamAfterRace, ownTeamNewSeason, ownTeamOf, ownTeamSeasonEnd, refusesNewTeam } from "./state";

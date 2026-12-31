@@ -8,6 +8,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import { ATTRIBUTE_KEYS } from "../../overcutTrayectoria/engine/attributes";
 import { buyoutDeal, buyoutFee, marketStatusOf, seatsFor } from "../engine/market";
+import { refusesNewTeam } from "../engine/ownTeam";
 import { dealError, findDeal } from "../engine/gestion/deals";
 import { businessOf } from "../engine/gestion/parties/rival";
 import { isProtected } from "../engine/marketAI";
@@ -263,6 +264,7 @@ function DriverCard({ career, driver, best, onTalk, onStar }) {
   const deal = career.market.precontracts?.[driver.id];
   const dealTeam = deal ? career.world.teams[deal.teamId] : null;
   const top = status !== "own" && isProtected(career.world, driver.id);
+  const unproven = refusesNewTeam(career, driver);
   return (
     <Panel icon={IconBriefcase} title={t("Ficha", "Profile")} action={<Badge tone={STATUS_TONE[status] || "neutral"} dot>{STATUS_LABEL[status] ? STATUS_LABEL[status]() : status}</Badge>}>
       <div className="mn-mk-card">
@@ -293,6 +295,7 @@ function DriverCard({ career, driver, best, onTalk, onStar }) {
             driver.contract?.salary ? [t("Salario actual", "Current salary"), <span className="mn-ds-mono">{money(driver.contract.salary)}</span>] : null,
             fee > 0 && !top ? [buyoutDeal(career, driver) ? t("Traspaso pactado", "Agreed transfer") : t("Cláusula de salida", "Release fee"), <span className="mn-ds-mono">{money(fee)}</span>] : null,
             top ? [t("Protegido", "Protected"), status === "contracted" ? t("Su equipo no vende el contrato", "His team will not sell the contract") : t("Exige ser piloto n.º 1 y un proyecto competitivo","Requires number one status and a competitive project")] : null,
+            unproven ? [t("Fuera de tu alcance", "Out of your reach"), t("No negocia con un equipo en su primera temporada", "Will not negotiate with a team in its first season")] : null,
             dealTeam ? [t("Precontrato", "Pre-contract"), t(`${dealTeam.name}, hasta ${deal.until}`, `${dealTeam.name}, until ${deal.until}`)] : null,
             [t("Techo", "Ceiling"), driver.scouted ? Math.round(driver.talent) : t("sin ojear", "not scouted")],
             talks?.agreed ? [t("Negociación", "Talks"), <Badge tone="warn">{t("Pendiente de firma", "Awaiting signature")}</Badge>] : null,
@@ -300,7 +303,7 @@ function DriverCard({ career, driver, best, onTalk, onStar }) {
           ]}
         />
         <div className="mn-mk-card__actions">
-          <button type="button" className="mn-btn mn-btn--primary" onClick={() => onTalk(driver.id)} disabled={talks?.walked || status === "precontract"}>
+          <button type="button" className="mn-btn mn-btn--primary" onClick={() => onTalk(driver.id)} disabled={talks?.walked || status === "precontract" || (unproven && !talks?.agreed)}>
             {talks?.agreed ? t("Revisar preacuerdo","Review terms") : t("Negociar", "Negotiate")}
           </button>
           <TransferButton career={career} driver={driver} />
