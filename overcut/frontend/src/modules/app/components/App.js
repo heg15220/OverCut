@@ -17,15 +17,17 @@ const FULLSCREEN_GAME_PATHS = new Set([
 ]);
 
 const AppShell = () => {
-  const [width, setWidth] = React.useState(window.innerWidth);
+  const [viewport, setViewport] = React.useState(() => ({width: window.innerWidth, height: window.innerHeight}));
   React.useEffect(() => {
-    const onResize = () => setWidth(window.innerWidth);
+    const onResize = () => setViewport({width: window.innerWidth, height: window.innerHeight});
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
-  const isMobile = width <= 768;
   const location = useLocation();
-  const isFullscreenGame = FULLSCREEN_GAME_PATHS.has(location.pathname);
+  const practice = location.pathname === "/quiz/ai";
+  const isMobile = viewport.width <= (practice ? 991 : 768);
+  const isFullscreenGame = FULLSCREEN_GAME_PATHS.has(location.pathname) ||
+      (practice && viewport.height <= 540 && viewport.width > viewport.height);
 
   return (
     <div className={`App${isFullscreenGame ? " App--fullscreen" : ""}`}>

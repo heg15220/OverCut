@@ -1,0 +1,1651 @@
+{
+  "original_snapshot_sha256": "3e5502c57b62c8c4df3c56934c90d273ee2372f55364ae27bf787f7c805c7693",
+  "initial": {
+    "by_file": {
+      "archive": {
+        "supported": 607,
+        "incorrect": 11,
+        "ambiguous": 6
+      },
+      "official": {
+        "supported": 522,
+        "incorrect": 8,
+        "ambiguous": 7
+      },
+      "press": {
+        "supported": 661,
+        "ambiguous": 9,
+        "incorrect": 11
+      },
+      "technical": {
+        "supported": 530,
+        "ambiguous": 1,
+        "incorrect": 1
+      }
+    },
+    "reviewed_ids": 2319,
+    "reviews": 2374,
+    "review_documents": 1860,
+    "disputed_ids": 54,
+    "corrected_ids": 164,
+    "corrected_answers": 8,
+    "fields_updated": {
+      "corroboration": 62,
+      "en.explanation": 45,
+      "en.options": 10,
+      "en.question": 37,
+      "es.explanation": 44,
+      "es.options": 10,
+      "es.question": 36,
+      "published": 91,
+      "source": 7
+    },
+    "unresolved": 0
+  },
+  "new": {
+    "by_file": {
+      "period-1950-1979": {
+        "supported": 90
+      },
+      "period-1980-2009": {
+        "supported": 90
+      },
+      "period-2010-2019": {
+        "supported": 60
+      },
+      "period-2020-2026": {
+        "supported": 84
+      }
+    },
+    "reviewed_ids": 324,
+    "reviews": 324,
+    "review_documents": 324,
+    "disputed_ids": 0,
+    "corrected_ids": 0,
+    "corrected_answers": 0,
+    "fields_updated": {},
+    "unresolved": 0
+  },
+  "contemporary_training": {
+    "by_file": {
+      "features-1950-1970": {
+        "supported": 216
+      },
+      "features-1971-1990": {
+        "supported": 204
+      },
+      "features-1991-2009": {
+        "supported": 168
+      },
+      "features-2010-2026": {
+        "supported": 156
+      }
+    },
+    "reviewed_ids": 744,
+    "reviews": 744,
+    "review_documents": 671,
+    "disputed_ids": 0,
+    "corrected_ids": 0,
+    "corrected_answers": 0,
+    "fields_updated": {},
+    "unresolved": 0,
+    "by_year": {
+      "1950": 12,
+      "1951": 12,
+      "1952": 12,
+      "1953": 12,
+      "1954": 12,
+      "1955": 12,
+      "1956": 12,
+      "1957": 12,
+      "1959": 12,
+      "1960": 12,
+      "1962": 12,
+      "1963": 12,
+      "1964": 12,
+      "1965": 12,
+      "1966": 12,
+      "1967": 12,
+      "1968": 12,
+      "1970": 12,
+      "1971": 12,
+      "1972": 12,
+      "1974": 12,
+      "1975": 12,
+      "1977": 12,
+      "1978": 12,
+      "1979": 12,
+      "1980": 12,
+      "1981": 12,
+      "1982": 12,
+      "1983": 12,
+      "1984": 12,
+      "1986": 12,
+      "1987": 12,
+      "1988": 12,
+      "1989": 12,
+      "1990": 12,
+      "1991": 12,
+      "1992": 12,
+      "1994": 12,
+      "1995": 12,
+      "1996": 12,
+      "1999": 12,
+      "2000": 12,
+      "2001": 12,
+      "2002": 12,
+      "2003": 12,
+      "2004": 12,
+      "2005": 12,
+      "2007": 12,
+      "2008": 12,
+      "2010": 12,
+      "2011": 12,
+      "2012": 12,
+      "2013": 12,
+      "2015": 12,
+      "2016": 12,
+      "2017": 12,
+      "2019": 12,
+      "2021": 12,
+      "2022": 12,
+      "2023": 12,
+      "2025": 12,
+      "2026": 12
+    },
+    "unique_primary": 678,
+    "new_primary": 678
+  },
+  "result_urls_checked": 93,
+  "result_references_checked": 96,
+  "published_relative_to_event": {
+    "retrospective": 791,
+    "undated": 661,
+    "same_year": 1908,
+    "advance": 27
+  },
+  "totals": {
+    "cards": 3387,
+    "unique_primary_documents": 2829,
+    "unique_documents_by_host": {
+      "24h-lemans.com": 6,
+      "abc.net.au": 1,
+      "advanced-television.com": 1,
+      "aljazeera.com": 2,
+      "aostasera.it": 1,
+      "api.fia.com": 1,
+      "apple.com": 1,
+      "archivio.unita.news": 2,
+      "argent.fia.com": 2,
+      "asmonzaracing.com": 1,
+      "astonmartin.com": 1,
+      "atlasf1.autosport.com": 10,
+      "atlasf1.com": 3,
+      "auto123.com": 1,
+      "autocarindia.com": 1,
+      "autoentusiastas.com.br": 1,
+      "automobilia-ladenburg.de": 1,
+      "autosport.com": 259,
+      "autosportworld.info": 1,
+      "autoweek.com": 3,
+      "brdc.co.uk": 2,
+      "britishmotormuseum.co.uk": 1,
+      "britishracingmotors.co.uk": 1,
+      "brmassociation.org": 1,
+      "ca.investing.com": 1,
+      "carenthusiast.com": 1,
+      "caymancompass.com": 2,
+      "cdn.ferrari.com": 1,
+      "cdn.group.renault.com": 1,
+      "channel4.com": 1,
+      "china.org.cn": 1,
+      "cincodias.elpais.com": 1,
+      "circuitricardotormo.com": 1,
+      "classicdriver.com": 1,
+      "classicteamlotus.co.uk": 4,
+      "cliorally.com": 1,
+      "cloud.updates.lotuscars.com": 1,
+      "colotti.com": 1,
+      "corp.formula1.com": 22,
+      "cosworth.com": 1,
+      "crash.net": 4,
+      "cvc.com": 1,
+      "derekwarwick.com": 1,
+      "diariodejerez.es": 1,
+      "donington-park.co.uk": 1,
+      "elpais.com": 125,
+      "en.nhandan.vn": 1,
+      "evo.co.uk": 1,
+      "f1-1000.veloce.co.uk": 1,
+      "f1grandprix.it": 1,
+      "f1i.com": 1,
+      "f1technical.net": 2,
+      "femalesinmotorsport.com": 1,
+      "fia.com": 136,
+      "fiaformula2.com": 2,
+      "fiaformula3.com": 1,
+      "fiaformulae.com": 4,
+      "fiawec.com": 4,
+      "flyinglap.com.br": 1,
+      "fondazionepirelli.org": 1,
+      "forix.autosport.com": 3,
+      "formula1.com": 756,
+      "formule1nieuws.nl": 1,
+      "fortune.com": 1,
+      "foxsports.com": 1,
+      "foxsports.com.au": 1,
+      "franceracing.fr": 1,
+      "ft.lk": 1,
+      "ge.globo.com": 5,
+      "gettyimages.co.uk": 1,
+      "gettyimages.com.au": 1,
+      "github.com": 29,
+      "global.honda": 52,
+      "global.nissannews.com": 1,
+      "global.toyota": 1,
+      "global.yamaha-motor.com": 2,
+      "goodwood.com": 8,
+      "gpracingstats.com": 1,
+      "gpx.it": 1,
+      "grandepremio.com": 1,
+      "grandprix.com": 263,
+      "grandprixengines.co.uk": 2,
+      "haasf1team.com": 6,
+      "hemeroteca-paginas.mundodeportivo.com": 2,
+      "historicdb.fia.com": 17,
+      "historyracingpedia.com": 1,
+      "hodinkee.com": 1,
+      "honda.racing": 2,
+      "hondanews.com": 1,
+      "humansideofracing.com": 2,
+      "hwmastonmartin.co.uk": 1,
+      "independent.co.uk": 34,
+      "indianapolismotorspeedway.com": 1,
+      "indycar.com": 4,
+      "iol.co.za": 1,
+      "irishtimes.com": 1,
+      "itv.com": 1,
+      "jaguarheritage.com": 2,
+      "josiffert.com": 1,
+      "juanmanuelfangio.org": 3,
+      "ksl.com": 1,
+      "lamleygroup.com": 1,
+      "latimes.com": 4,
+      "lemonde.fr": 5,
+      "livegp.it": 1,
+      "livemint.com": 1,
+      "lola-cars.co.uk": 1,
+      "lotuscars.com": 4,
+      "lse.co.uk": 1,
+      "mag.autocar.co.uk": 1,
+      "malagahoy.es": 1,
+      "maserati.com": 1,
+      "matra-passion.com": 1,
+      "mclaren.com": 52,
+      "media.alpinecars.com": 3,
+      "media.mercedes-benz.com": 4,
+      "media.stellantis.com": 6,
+      "media.toyota.co.uk": 1,
+      "mercedesamgf1.com": 6,
+      "meti.gov.sg": 1,
+      "minardi.it": 4,
+      "moneycontrol.com": 1,
+      "motorsport.com": 510,
+      "motorsportmagazine.com": 949,
+      "motorsportweek.com": 1,
+      "ms.bridgestone.co.jp": 1,
+      "museoalfaromeo.com": 1,
+      "museofangio.com": 1,
+      "museum.revsinstitute.org": 1,
+      "nationalmotormuseum.org.uk": 1,
+      "news.microsoft.com": 1,
+      "news.verstappen.com": 1,
+      "newsclassicracing.com": 1,
+      "newswire.ca": 1,
+      "nikilauda.org": 2,
+      "nl.media.renaultgroup.com": 1,
+      "nordschleife1927.de": 1,
+      "nss-sports.com": 1,
+      "oldracingcars.com": 48,
+      "osservatoresportivo.com": 1,
+      "pitpass.com": 1,
+      "planetf1.com": 1,
+      "press.bmwgroup.com": 3,
+      "press.pirelli.com": 42,
+      "primotipo.com": 1,
+      "prmaximus.de": 1,
+      "progcovers.com": 1,
+      "prtimes.jp": 1,
+      "racecar-engineering.com": 1,
+      "racer.com": 4,
+      "racetechmag.com": 1,
+      "racingnews365.com": 1,
+      "racingsportscars.com": 4,
+      "rangedesvoitures.wordpress.com": 1,
+      "redbullracing.com": 1,
+      "renaultgroup.com": 1,
+      "rmsothebys.com": 3,
+      "roadandtrack.com": 1,
+      "royalautomobileclub.co.uk": 1,
+      "rte.ie": 1,
+      "sbs.com.au": 1,
+      "si.com": 1,
+      "silverstone.co.uk": 1,
+      "skysports.com": 10,
+      "speedcafe.com": 1,
+      "sportauto-heritage.fr": 1,
+      "srwanderstorp.se": 1,
+      "standard.co.uk": 1,
+      "statsf1.com": 30,
+      "stefan-bellof.de": 1,
+      "supercarnostalgia.com": 1,
+      "supercars.net": 1,
+      "tcct.com": 1,
+      "the-fastlane.co.uk": 1,
+      "the-race.com": 346,
+      "theguardian.com": 30,
+      "toyotagazooracing.com": 2,
+      "tracinginsights.com": 1,
+      "ultimatecarpage.com": 5,
+      "upi.com": 10,
+      "vodafone.com": 1,
+      "walterhayes.co.uk": 1,
+      "williamianson.com": 1,
+      "williamsf1.com": 7,
+      "winfieldracingschool.com": 1,
+      "wklondon.com": 1
+    },
+    "additional_citations": 1501,
+    "issue_months": 905,
+    "event_years": [
+      1950,
+      1951,
+      1952,
+      1953,
+      1954,
+      1955,
+      1956,
+      1957,
+      1958,
+      1959,
+      1960,
+      1961,
+      1962,
+      1963,
+      1964,
+      1965,
+      1966,
+      1967,
+      1968,
+      1969,
+      1970,
+      1971,
+      1972,
+      1973,
+      1974,
+      1975,
+      1976,
+      1977,
+      1978,
+      1979,
+      1980,
+      1981,
+      1982,
+      1983,
+      1984,
+      1985,
+      1986,
+      1987,
+      1988,
+      1989,
+      1990,
+      1991,
+      1992,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "by_category": {
+      "stories": 811,
+      "engineering": 651,
+      "teams": 338,
+      "brands": 219,
+      "news": 570,
+      "drivers": 121,
+      "races": 163,
+      "qualifying": 80,
+      "tracks": 52,
+      "regulations": 369,
+      "championships": 13
+    },
+    "by_publication_year": {
+      "1950": 16,
+      "1951": 16,
+      "1952": 16,
+      "1953": 16,
+      "1954": 16,
+      "1955": 16,
+      "1956": 16,
+      "1957": 17,
+      "1958": 6,
+      "1959": 16,
+      "1960": 17,
+      "1961": 8,
+      "1962": 16,
+      "1963": 18,
+      "1964": 17,
+      "1965": 16,
+      "1966": 18,
+      "1967": 18,
+      "1968": 17,
+      "1969": 7,
+      "1970": 20,
+      "1971": 22,
+      "1972": 21,
+      "1973": 5,
+      "1974": 21,
+      "1975": 16,
+      "1976": 7,
+      "1977": 16,
+      "1978": 23,
+      "1979": 21,
+      "1980": 19,
+      "1981": 23,
+      "1982": 21,
+      "1983": 21,
+      "1984": 18,
+      "1985": 7,
+      "1986": 25,
+      "1987": 20,
+      "1988": 17,
+      "1989": 17,
+      "1990": 21,
+      "1991": 18,
+      "1992": 16,
+      "1993": 7,
+      "1994": 18,
+      "1995": 17,
+      "1996": 16,
+      "1997": 10,
+      "1998": 17,
+      "1999": 22,
+      "2000": 30,
+      "2001": 39,
+      "2002": 34,
+      "2003": 34,
+      "2004": 38,
+      "2005": 36,
+      "2006": 21,
+      "2007": 46,
+      "2008": 33,
+      "2009": 28,
+      "2010": 44,
+      "2011": 53,
+      "2012": 49,
+      "2013": 43,
+      "2014": 70,
+      "2015": 86,
+      "2016": 81,
+      "2017": 63,
+      "2018": 65,
+      "2019": 94,
+      "2020": 141,
+      "2021": 139,
+      "2022": 113,
+      "2023": 140,
+      "2024": 111,
+      "2025": 142,
+      "2026": 128,
+      "unknown": 661
+    }
+  },
+  "hosts": {
+    "24h-lemans.com": {
+      "primary_cards": 4,
+      "documents": 6,
+      "subject_years": 5,
+      "publication_years": 4
+    },
+    "abc.net.au": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "advanced-television.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "aljazeera.com": {
+      "primary_cards": 2,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 2
+    },
+    "aostasera.it": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "api.fia.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "apple.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "archivio.unita.news": {
+      "primary_cards": 0,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "argent.fia.com": {
+      "primary_cards": 0,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "asmonzaracing.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "astonmartin.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "atlasf1.autosport.com": {
+      "primary_cards": 7,
+      "documents": 10,
+      "subject_years": 7,
+      "publication_years": 3
+    },
+    "atlasf1.com": {
+      "primary_cards": 0,
+      "documents": 3,
+      "subject_years": 3,
+      "publication_years": 0
+    },
+    "auto123.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "autocarindia.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "autoentusiastas.com.br": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "automobilia-ladenburg.de": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "autosport.com": {
+      "primary_cards": 200,
+      "documents": 259,
+      "subject_years": 47,
+      "publication_years": 20
+    },
+    "autosportworld.info": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "autoweek.com": {
+      "primary_cards": 4,
+      "documents": 3,
+      "subject_years": 3,
+      "publication_years": 1
+    },
+    "brdc.co.uk": {
+      "primary_cards": 1,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 1
+    },
+    "britishmotormuseum.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "britishracingmotors.co.uk": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "brmassociation.org": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "ca.investing.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "carenthusiast.com": {
+      "primary_cards": 2,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "caymancompass.com": {
+      "primary_cards": 0,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "cdn.ferrari.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "cdn.group.renault.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "channel4.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "china.org.cn": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "cincodias.elpais.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "circuitricardotormo.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "classicdriver.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "classicteamlotus.co.uk": {
+      "primary_cards": 2,
+      "documents": 4,
+      "subject_years": 3,
+      "publication_years": 0
+    },
+    "cliorally.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "cloud.updates.lotuscars.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "colotti.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "corp.formula1.com": {
+      "primary_cards": 22,
+      "documents": 22,
+      "subject_years": 7,
+      "publication_years": 7
+    },
+    "cosworth.com": {
+      "primary_cards": 3,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "crash.net": {
+      "primary_cards": 1,
+      "documents": 4,
+      "subject_years": 4,
+      "publication_years": 1
+    },
+    "cvc.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "derekwarwick.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "diariodejerez.es": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "donington-park.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "elpais.com": {
+      "primary_cards": 115,
+      "documents": 125,
+      "subject_years": 34,
+      "publication_years": 33
+    },
+    "en.nhandan.vn": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "evo.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "f1-1000.veloce.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "f1grandprix.it": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "f1i.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "f1technical.net": {
+      "primary_cards": 1,
+      "documents": 2,
+      "subject_years": 3,
+      "publication_years": 0
+    },
+    "femalesinmotorsport.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "fia.com": {
+      "primary_cards": 107,
+      "documents": 136,
+      "subject_years": 27,
+      "publication_years": 22
+    },
+    "fiaformula2.com": {
+      "primary_cards": 1,
+      "documents": 2,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "fiaformula3.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "fiaformulae.com": {
+      "primary_cards": 3,
+      "documents": 4,
+      "subject_years": 5,
+      "publication_years": 1
+    },
+    "fiawec.com": {
+      "primary_cards": 3,
+      "documents": 4,
+      "subject_years": 2,
+      "publication_years": 2
+    },
+    "flyinglap.com.br": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "fondazionepirelli.org": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "forix.autosport.com": {
+      "primary_cards": 0,
+      "documents": 3,
+      "subject_years": 3,
+      "publication_years": 0
+    },
+    "formula1.com": {
+      "primary_cards": 548,
+      "documents": 756,
+      "subject_years": 77,
+      "publication_years": 13
+    },
+    "formule1nieuws.nl": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "fortune.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "foxsports.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "foxsports.com.au": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "franceracing.fr": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "ft.lk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "ge.globo.com": {
+      "primary_cards": 5,
+      "documents": 5,
+      "subject_years": 5,
+      "publication_years": 5
+    },
+    "gettyimages.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "gettyimages.com.au": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "github.com": {
+      "primary_cards": 0,
+      "documents": 29,
+      "subject_years": 23,
+      "publication_years": 0
+    },
+    "global.honda": {
+      "primary_cards": 70,
+      "documents": 52,
+      "subject_years": 32,
+      "publication_years": 3
+    },
+    "global.nissannews.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "global.toyota": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "global.yamaha-motor.com": {
+      "primary_cards": 0,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "goodwood.com": {
+      "primary_cards": 3,
+      "documents": 8,
+      "subject_years": 8,
+      "publication_years": 3
+    },
+    "gpracingstats.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "gpx.it": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "grandepremio.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "grandprix.com": {
+      "primary_cards": 131,
+      "documents": 263,
+      "subject_years": 45,
+      "publication_years": 21
+    },
+    "grandprixengines.co.uk": {
+      "primary_cards": 1,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "haasf1team.com": {
+      "primary_cards": 5,
+      "documents": 6,
+      "subject_years": 4,
+      "publication_years": 2
+    },
+    "hemeroteca-paginas.mundodeportivo.com": {
+      "primary_cards": 0,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "historicdb.fia.com": {
+      "primary_cards": 16,
+      "documents": 17,
+      "subject_years": 15,
+      "publication_years": 0
+    },
+    "historyracingpedia.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "hodinkee.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "honda.racing": {
+      "primary_cards": 2,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 1
+    },
+    "hondanews.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "humansideofracing.com": {
+      "primary_cards": 0,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "hwmastonmartin.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "independent.co.uk": {
+      "primary_cards": 31,
+      "documents": 34,
+      "subject_years": 8,
+      "publication_years": 7
+    },
+    "indianapolismotorspeedway.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "indycar.com": {
+      "primary_cards": 3,
+      "documents": 4,
+      "subject_years": 4,
+      "publication_years": 3
+    },
+    "iol.co.za": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "irishtimes.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "itv.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "jaguarheritage.com": {
+      "primary_cards": 0,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "josiffert.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "juanmanuelfangio.org": {
+      "primary_cards": 0,
+      "documents": 3,
+      "subject_years": 3,
+      "publication_years": 0
+    },
+    "ksl.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "lamleygroup.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "latimes.com": {
+      "primary_cards": 0,
+      "documents": 4,
+      "subject_years": 4,
+      "publication_years": 0
+    },
+    "lemonde.fr": {
+      "primary_cards": 1,
+      "documents": 5,
+      "subject_years": 5,
+      "publication_years": 1
+    },
+    "livegp.it": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "livemint.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "lola-cars.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "lotuscars.com": {
+      "primary_cards": 8,
+      "documents": 4,
+      "subject_years": 5,
+      "publication_years": 0
+    },
+    "lse.co.uk": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "mag.autocar.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "malagahoy.es": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "maserati.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "matra-passion.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "mclaren.com": {
+      "primary_cards": 69,
+      "documents": 52,
+      "subject_years": 36,
+      "publication_years": 14
+    },
+    "media.alpinecars.com": {
+      "primary_cards": 1,
+      "documents": 3,
+      "subject_years": 3,
+      "publication_years": 1
+    },
+    "media.mercedes-benz.com": {
+      "primary_cards": 5,
+      "documents": 4,
+      "subject_years": 2,
+      "publication_years": 2
+    },
+    "media.stellantis.com": {
+      "primary_cards": 5,
+      "documents": 6,
+      "subject_years": 6,
+      "publication_years": 1
+    },
+    "media.toyota.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "mercedesamgf1.com": {
+      "primary_cards": 5,
+      "documents": 6,
+      "subject_years": 8,
+      "publication_years": 0
+    },
+    "meti.gov.sg": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "minardi.it": {
+      "primary_cards": 3,
+      "documents": 4,
+      "subject_years": 3,
+      "publication_years": 1
+    },
+    "moneycontrol.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "motorsport.com": {
+      "primary_cards": 462,
+      "documents": 510,
+      "subject_years": 77,
+      "publication_years": 26
+    },
+    "motorsportmagazine.com": {
+      "primary_cards": 1060,
+      "documents": 949,
+      "subject_years": 71,
+      "publication_years": 77
+    },
+    "motorsportweek.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "ms.bridgestone.co.jp": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "museoalfaromeo.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "museofangio.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "museum.revsinstitute.org": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "nationalmotormuseum.org.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "news.microsoft.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "news.verstappen.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "newsclassicracing.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "newswire.ca": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "nikilauda.org": {
+      "primary_cards": 0,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "nl.media.renaultgroup.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "nordschleife1927.de": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "nss-sports.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "oldracingcars.com": {
+      "primary_cards": 0,
+      "documents": 48,
+      "subject_years": 23,
+      "publication_years": 0
+    },
+    "osservatoresportivo.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "pitpass.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "planetf1.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "press.bmwgroup.com": {
+      "primary_cards": 1,
+      "documents": 3,
+      "subject_years": 3,
+      "publication_years": 1
+    },
+    "press.pirelli.com": {
+      "primary_cards": 46,
+      "documents": 42,
+      "subject_years": 13,
+      "publication_years": 10
+    },
+    "primotipo.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "prmaximus.de": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "progcovers.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "prtimes.jp": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "racecar-engineering.com": {
+      "primary_cards": 2,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "racer.com": {
+      "primary_cards": 1,
+      "documents": 4,
+      "subject_years": 3,
+      "publication_years": 1
+    },
+    "racetechmag.com": {
+      "primary_cards": 2,
+      "documents": 1,
+      "subject_years": 2,
+      "publication_years": 1
+    },
+    "racingnews365.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "racingsportscars.com": {
+      "primary_cards": 0,
+      "documents": 4,
+      "subject_years": 4,
+      "publication_years": 0
+    },
+    "rangedesvoitures.wordpress.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "redbullracing.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "renaultgroup.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "rmsothebys.com": {
+      "primary_cards": 1,
+      "documents": 3,
+      "subject_years": 3,
+      "publication_years": 0
+    },
+    "roadandtrack.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "royalautomobileclub.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "rte.ie": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "sbs.com.au": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "si.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "silverstone.co.uk": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "skysports.com": {
+      "primary_cards": 3,
+      "documents": 10,
+      "subject_years": 6,
+      "publication_years": 1
+    },
+    "speedcafe.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "sportauto-heritage.fr": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "srwanderstorp.se": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "standard.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "statsf1.com": {
+      "primary_cards": 0,
+      "documents": 30,
+      "subject_years": 15,
+      "publication_years": 0
+    },
+    "stefan-bellof.de": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "supercarnostalgia.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "supercars.net": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "tcct.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "the-fastlane.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "the-race.com": {
+      "primary_cards": 354,
+      "documents": 346,
+      "subject_years": 20,
+      "publication_years": 7
+    },
+    "theguardian.com": {
+      "primary_cards": 26,
+      "documents": 30,
+      "subject_years": 9,
+      "publication_years": 6
+    },
+    "toyotagazooracing.com": {
+      "primary_cards": 0,
+      "documents": 2,
+      "subject_years": 2,
+      "publication_years": 0
+    },
+    "tracinginsights.com": {
+      "primary_cards": 1,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 1
+    },
+    "ultimatecarpage.com": {
+      "primary_cards": 0,
+      "documents": 5,
+      "subject_years": 5,
+      "publication_years": 0
+    },
+    "upi.com": {
+      "primary_cards": 8,
+      "documents": 10,
+      "subject_years": 7,
+      "publication_years": 6
+    },
+    "vodafone.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "walterhayes.co.uk": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "williamianson.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "williamsf1.com": {
+      "primary_cards": 6,
+      "documents": 7,
+      "subject_years": 7,
+      "publication_years": 3
+    },
+    "winfieldracingschool.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    },
+    "wklondon.com": {
+      "primary_cards": 0,
+      "documents": 1,
+      "subject_years": 1,
+      "publication_years": 0
+    }
+  }
+}

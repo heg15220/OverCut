@@ -3,14 +3,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import * as actions from '../actions';
 import { FormattedMessage } from 'react-intl';
 import * as UserSelector from '../../users/selectors';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Stars } from 'react-bootstrap-icons';
 import './quizStyles.css';
 import { motion } from 'framer-motion';
 import { sourceImages } from '../../../helpers/sourceImages';
 import GameCooldownScreen from '../../cooldown/components/GameCooldownScreen';
 import { fetchCooldown } from "../../cooldown/actions";
 import { getCooldownForGame } from "../../cooldown/selectors";
-import { getUser } from "../../users/selectors";
 import QuizLoadingScreen from '../../common/components/QuizLoadingScreen';
 
 const backgroundImages = [
@@ -18,6 +18,17 @@ const backgroundImages = [
     './salida-gp-bahrein-2024-f1.png',
     './mundial-f1.png'
 ];
+
+const PracticeLink = ({ lang }) => (
+    <Link className="quiz-answer-btn oc-quiz-launch" to="/quiz/ai">
+        <Stars aria-hidden="true" size={22} />
+        <span>
+            <strong>{lang === 'es' ? 'Quiz IA' : 'AI Quiz'}</strong>
+            <small>{lang === 'es' ? 'Historia de la F1 · Práctica libre' : 'F1 history · Free practice'}</small>
+        </span>
+        <ArrowRight aria-hidden="true" size={18} />
+    </Link>
+);
 
 const Quiz = () => {
     const dispatch = useDispatch();
@@ -75,23 +86,15 @@ const Quiz = () => {
 
 
 
-    if (!canPlay) {
+    if (!canPlay || quizCooldown !== null) {
       return (
         <GameCooldownScreen
-          seconds={secondsRemaining}
-          onBack={() => navigate("/")}
-        />
-      );
-    }
-
-
-    if (quizCooldown !== null) {
-      return (
-        <GameCooldownScreen
-          seconds={quizCooldown}
+          seconds={quizCooldown ?? secondsRemaining}
           loading={loading}
           onBack={() => navigate("/")}
-        />
+        >
+          <PracticeLink lang={lang} />
+        </GameCooldownScreen>
       );
     }
 
@@ -171,6 +174,7 @@ const Quiz = () => {
                         >
                             <FormattedMessage id="quiz.intro.play" />
                         </motion.button>
+                        <PracticeLink lang={lang} />
                     </motion.div>
                 )}
             </div>

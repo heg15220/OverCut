@@ -8,8 +8,6 @@ import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import CssBaseline from '@mui/material/CssBaseline';
 import TextField from '@mui/material/TextField';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
@@ -19,7 +17,7 @@ import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 const defaultTheme = createTheme();
 
-const Login = () => {
+const Login = ({ returnTo = '/' }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
@@ -33,7 +31,7 @@ const Login = () => {
             dispatch(actions.login(
                 email.trim(),
                 password,
-                () => navigate('/'),
+                () => navigate(returnTo),
                 errors => setBackendErrors(errors),
                 () => {
                     navigate('/users/login');

@@ -1,0 +1,1309 @@
+{
+  "revision": null,
+  "corpus_sha256": "8feebf09049cfd4caf42c5624f0c57bfc0a684b7df3f02fd9c51ac47733532cf",
+  "cards": {
+    "history": 30234,
+    "editorial": 3387
+  },
+  "comparisons": {
+    "es": 65943,
+    "en": 65943
+  },
+  "dates": {
+    "retrospective": 791,
+    "unknown": 661,
+    "period": 1908,
+    "preview": 27
+  },
+  "period_cards_by_event_year": {
+    "1950": 16,
+    "1951": 16,
+    "1952": 16,
+    "1953": 16,
+    "1954": 16,
+    "1955": 16,
+    "1956": 16,
+    "1957": 16,
+    "1958": 6,
+    "1959": 16,
+    "1960": 17,
+    "1961": 8,
+    "1962": 16,
+    "1963": 17,
+    "1964": 17,
+    "1965": 16,
+    "1966": 17,
+    "1967": 18,
+    "1968": 17,
+    "1969": 5,
+    "1970": 20,
+    "1971": 22,
+    "1972": 21,
+    "1973": 5,
+    "1974": 19,
+    "1975": 16,
+    "1976": 7,
+    "1977": 16,
+    "1978": 21,
+    "1979": 19,
+    "1980": 19,
+    "1981": 21,
+    "1982": 19,
+    "1983": 20,
+    "1984": 17,
+    "1985": 7,
+    "1986": 20,
+    "1987": 18,
+    "1988": 16,
+    "1989": 17,
+    "1990": 19,
+    "1991": 17,
+    "1992": 16,
+    "1993": 5,
+    "1994": 18,
+    "1995": 17,
+    "1996": 16,
+    "1997": 5,
+    "1998": 5,
+    "1999": 17,
+    "2000": 24,
+    "2001": 29,
+    "2002": 26,
+    "2003": 27,
+    "2004": 27,
+    "2005": 27,
+    "2006": 12,
+    "2007": 24,
+    "2008": 25,
+    "2009": 22,
+    "2010": 32,
+    "2011": 32,
+    "2012": 29,
+    "2013": 36,
+    "2014": 34,
+    "2015": 50,
+    "2016": 41,
+    "2017": 39,
+    "2018": 31,
+    "2019": 51,
+    "2020": 63,
+    "2021": 86,
+    "2022": 77,
+    "2023": 91,
+    "2024": 59,
+    "2025": 76,
+    "2026": 65
+  },
+  "domains_by_distinct_evidence": {
+    "motorsportmagazine.com": {
+      "documents": 949,
+      "event_years": 71,
+      "first_event": 1950,
+      "last_event": 2021
+    },
+    "formula1.com": {
+      "documents": 756,
+      "event_years": 77,
+      "first_event": 1950,
+      "last_event": 2026
+    },
+    "motorsport.com": {
+      "documents": 510,
+      "event_years": 77,
+      "first_event": 1950,
+      "last_event": 2026
+    },
+    "the-race.com": {
+      "documents": 346,
+      "event_years": 20,
+      "first_event": 1981,
+      "last_event": 2026
+    },
+    "grandprix.com": {
+      "documents": 263,
+      "event_years": 45,
+      "first_event": 1952,
+      "last_event": 2015
+    },
+    "autosport.com": {
+      "documents": 259,
+      "event_years": 47,
+      "first_event": 1950,
+      "last_event": 2023
+    },
+    "fia.com": {
+      "documents": 136,
+      "event_years": 27,
+      "first_event": 1973,
+      "last_event": 2026
+    },
+    "elpais.com": {
+      "documents": 125,
+      "event_years": 34,
+      "first_event": 1977,
+      "last_event": 2026
+    },
+    "global.honda": {
+      "documents": 52,
+      "event_years": 32,
+      "first_event": 1964,
+      "last_event": 2021
+    },
+    "mclaren.com": {
+      "documents": 52,
+      "event_years": 36,
+      "first_event": 1963,
+      "last_event": 2025
+    },
+    "oldracingcars.com": {
+      "documents": 48,
+      "event_years": 23,
+      "first_event": 1950,
+      "last_event": 1982
+    },
+    "press.pirelli.com": {
+      "documents": 42,
+      "event_years": 13,
+      "first_event": 2010,
+      "last_event": 2026
+    },
+    "independent.co.uk": {
+      "documents": 34,
+      "event_years": 8,
+      "first_event": 1992,
+      "last_event": 2000
+    },
+    "statsf1.com": {
+      "documents": 30,
+      "event_years": 15,
+      "first_event": 1953,
+      "last_event": 1987
+    },
+    "theguardian.com": {
+      "documents": 30,
+      "event_years": 9,
+      "first_event": 2008,
+      "last_event": 2019
+    },
+    "github.com": {
+      "documents": 29,
+      "event_years": 23,
+      "first_event": 1961,
+      "last_event": 2019
+    },
+    "corp.formula1.com": {
+      "documents": 22,
+      "event_years": 7,
+      "first_event": 2017,
+      "last_event": 2026
+    },
+    "historicdb.fia.com": {
+      "documents": 17,
+      "event_years": 15,
+      "first_event": 1966,
+      "last_event": 1998
+    },
+    "atlasf1.autosport.com": {
+      "documents": 10,
+      "event_years": 7,
+      "first_event": 1996,
+      "last_event": 2004
+    },
+    "skysports.com": {
+      "documents": 10,
+      "event_years": 6,
+      "first_event": 2010,
+      "last_event": 2020
+    },
+    "upi.com": {
+      "documents": 10,
+      "event_years": 7,
+      "first_event": 1981,
+      "last_event": 1990
+    },
+    "goodwood.com": {
+      "documents": 8,
+      "event_years": 8,
+      "first_event": 1952,
+      "last_event": 1974
+    },
+    "williamsf1.com": {
+      "documents": 7,
+      "event_years": 7,
+      "first_event": 1969,
+      "last_event": 2020
+    },
+    "24h-lemans.com": {
+      "documents": 6,
+      "event_years": 5,
+      "first_event": 1986,
+      "last_event": 2023
+    },
+    "haasf1team.com": {
+      "documents": 6,
+      "event_years": 4,
+      "first_event": 2015,
+      "last_event": 2021
+    },
+    "media.stellantis.com": {
+      "documents": 6,
+      "event_years": 6,
+      "first_event": 1950,
+      "last_event": 2017
+    },
+    "mercedesamgf1.com": {
+      "documents": 6,
+      "event_years": 8,
+      "first_event": 1951,
+      "last_event": 2024
+    },
+    "ge.globo.com": {
+      "documents": 5,
+      "event_years": 5,
+      "first_event": 1972,
+      "last_event": 2016
+    },
+    "lemonde.fr": {
+      "documents": 5,
+      "event_years": 5,
+      "first_event": 1978,
+      "last_event": 1997
+    },
+    "ultimatecarpage.com": {
+      "documents": 5,
+      "event_years": 5,
+      "first_event": 1953,
+      "last_event": 1966
+    },
+    "classicteamlotus.co.uk": {
+      "documents": 4,
+      "event_years": 3,
+      "first_event": 1959,
+      "last_event": 1982
+    },
+    "crash.net": {
+      "documents": 4,
+      "event_years": 4,
+      "first_event": 1999,
+      "last_event": 2023
+    },
+    "fiaformulae.com": {
+      "documents": 4,
+      "event_years": 5,
+      "first_event": 2015,
+      "last_event": 2024
+    },
+    "fiawec.com": {
+      "documents": 4,
+      "event_years": 2,
+      "first_event": 2014,
+      "last_event": 2015
+    },
+    "indycar.com": {
+      "documents": 4,
+      "event_years": 4,
+      "first_event": 1969,
+      "last_event": 2022
+    },
+    "latimes.com": {
+      "documents": 4,
+      "event_years": 4,
+      "first_event": 1987,
+      "last_event": 1994
+    },
+    "lotuscars.com": {
+      "documents": 4,
+      "event_years": 5,
+      "first_event": 1962,
+      "last_event": 1987
+    },
+    "media.mercedes-benz.com": {
+      "documents": 4,
+      "event_years": 2,
+      "first_event": 1954,
+      "last_event": 1955
+    },
+    "minardi.it": {
+      "documents": 4,
+      "event_years": 3,
+      "first_event": 1985,
+      "last_event": 1996
+    },
+    "racer.com": {
+      "documents": 4,
+      "event_years": 3,
+      "first_event": 1983,
+      "last_event": 2018
+    },
+    "racingsportscars.com": {
+      "documents": 4,
+      "event_years": 4,
+      "first_event": 1954,
+      "last_event": 1979
+    },
+    "atlasf1.com": {
+      "documents": 3,
+      "event_years": 3,
+      "first_event": 1997,
+      "last_event": 2003
+    },
+    "autoweek.com": {
+      "documents": 3,
+      "event_years": 3,
+      "first_event": 1958,
+      "last_event": 2013
+    },
+    "forix.autosport.com": {
+      "documents": 3,
+      "event_years": 3,
+      "first_event": 1979,
+      "last_event": 1988
+    },
+    "juanmanuelfangio.org": {
+      "documents": 3,
+      "event_years": 3,
+      "first_event": 1951,
+      "last_event": 1954
+    },
+    "media.alpinecars.com": {
+      "documents": 3,
+      "event_years": 3,
+      "first_event": 2016,
+      "last_event": 2026
+    },
+    "press.bmwgroup.com": {
+      "documents": 3,
+      "event_years": 3,
+      "first_event": 1986,
+      "last_event": 2007
+    },
+    "rmsothebys.com": {
+      "documents": 3,
+      "event_years": 3,
+      "first_event": 1955,
+      "last_event": 1980
+    },
+    "aljazeera.com": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 2012,
+      "last_event": 2013
+    },
+    "archivio.unita.news": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 1980,
+      "last_event": 1984
+    },
+    "argent.fia.com": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 2008,
+      "last_event": 2009
+    },
+    "brdc.co.uk": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 1954,
+      "last_event": 2010
+    },
+    "caymancompass.com": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 1982,
+      "last_event": 1992
+    },
+    "f1technical.net": {
+      "documents": 2,
+      "event_years": 3,
+      "first_event": 1952,
+      "last_event": 1992
+    },
+    "fiaformula2.com": {
+      "documents": 2,
+      "event_years": 1,
+      "first_event": 2024,
+      "last_event": 2024
+    },
+    "global.yamaha-motor.com": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 1983,
+      "last_event": 1988
+    },
+    "grandprixengines.co.uk": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 1956,
+      "last_event": 1989
+    },
+    "hemeroteca-paginas.mundodeportivo.com": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 1986,
+      "last_event": 1988
+    },
+    "honda.racing": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 1965,
+      "last_event": 1967
+    },
+    "humansideofracing.com": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 1972,
+      "last_event": 1984
+    },
+    "jaguarheritage.com": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 1965,
+      "last_event": 1999
+    },
+    "nikilauda.org": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 1977,
+      "last_event": 1978
+    },
+    "toyotagazooracing.com": {
+      "documents": 2,
+      "event_years": 2,
+      "first_event": 2005,
+      "last_event": 2009
+    },
+    "abc.net.au": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2005,
+      "last_event": 2005
+    },
+    "advanced-television.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2011,
+      "last_event": 2011
+    },
+    "aostasera.it": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1982,
+      "last_event": 1982
+    },
+    "api.fia.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2022,
+      "last_event": 2022
+    },
+    "apple.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2025,
+      "last_event": 2025
+    },
+    "asmonzaracing.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1972,
+      "last_event": 1972
+    },
+    "astonmartin.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2017,
+      "last_event": 2017
+    },
+    "auto123.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2010,
+      "last_event": 2010
+    },
+    "autocarindia.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2013,
+      "last_event": 2013
+    },
+    "autoentusiastas.com.br": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1977,
+      "last_event": 1977
+    },
+    "automobilia-ladenburg.de": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1981,
+      "last_event": 1981
+    },
+    "autosportworld.info": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1960,
+      "last_event": 1960
+    },
+    "britishmotormuseum.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1963,
+      "last_event": 1963
+    },
+    "britishracingmotors.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1962,
+      "last_event": 1962
+    },
+    "brmassociation.org": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1950,
+      "last_event": 1950
+    },
+    "ca.investing.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2015,
+      "last_event": 2015
+    },
+    "carenthusiast.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2003,
+      "last_event": 2003
+    },
+    "cdn.ferrari.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1988,
+      "last_event": 1988
+    },
+    "cdn.group.renault.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1988,
+      "last_event": 1988
+    },
+    "channel4.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2015,
+      "last_event": 2015
+    },
+    "china.org.cn": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2002,
+      "last_event": 2002
+    },
+    "cincodias.elpais.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2002,
+      "last_event": 2002
+    },
+    "circuitricardotormo.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1987,
+      "last_event": 1987
+    },
+    "classicdriver.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1989,
+      "last_event": 1989
+    },
+    "cliorally.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1975,
+      "last_event": 1975
+    },
+    "cloud.updates.lotuscars.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1970,
+      "last_event": 1970
+    },
+    "colotti.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1959,
+      "last_event": 1959
+    },
+    "cosworth.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1967,
+      "last_event": 1967
+    },
+    "cvc.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2016,
+      "last_event": 2016
+    },
+    "derekwarwick.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1990,
+      "last_event": 1990
+    },
+    "diariodejerez.es": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1986,
+      "last_event": 1986
+    },
+    "donington-park.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1993,
+      "last_event": 1993
+    },
+    "en.nhandan.vn": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2018,
+      "last_event": 2018
+    },
+    "evo.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1989,
+      "last_event": 1989
+    },
+    "f1-1000.veloce.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1980,
+      "last_event": 1980
+    },
+    "f1grandprix.it": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2002,
+      "last_event": 2002
+    },
+    "f1i.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2015,
+      "last_event": 2015
+    },
+    "femalesinmotorsport.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2014,
+      "last_event": 2014
+    },
+    "fiaformula3.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2022,
+      "last_event": 2022
+    },
+    "flyinglap.com.br": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1952,
+      "last_event": 1952
+    },
+    "fondazionepirelli.org": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1954,
+      "last_event": 1954
+    },
+    "formule1nieuws.nl": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2003,
+      "last_event": 2003
+    },
+    "fortune.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2016,
+      "last_event": 2016
+    },
+    "foxsports.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2018,
+      "last_event": 2018
+    },
+    "foxsports.com.au": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2012,
+      "last_event": 2012
+    },
+    "franceracing.fr": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1990,
+      "last_event": 1990
+    },
+    "ft.lk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2010,
+      "last_event": 2010
+    },
+    "gettyimages.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1979,
+      "last_event": 1979
+    },
+    "gettyimages.com.au": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1974,
+      "last_event": 1974
+    },
+    "global.nissannews.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2013,
+      "last_event": 2013
+    },
+    "global.toyota": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2001,
+      "last_event": 2001
+    },
+    "gpracingstats.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1979,
+      "last_event": 1979
+    },
+    "gpx.it": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1950,
+      "last_event": 1950
+    },
+    "grandepremio.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1990,
+      "last_event": 1990
+    },
+    "historyracingpedia.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1988,
+      "last_event": 1988
+    },
+    "hodinkee.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2012,
+      "last_event": 2012
+    },
+    "hondanews.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2013,
+      "last_event": 2013
+    },
+    "hwmastonmartin.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1950,
+      "last_event": 1950
+    },
+    "indianapolismotorspeedway.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1952,
+      "last_event": 1952
+    },
+    "iol.co.za": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2002,
+      "last_event": 2002
+    },
+    "irishtimes.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1998,
+      "last_event": 1998
+    },
+    "itv.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2015,
+      "last_event": 2015
+    },
+    "josiffert.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1961,
+      "last_event": 1961
+    },
+    "ksl.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2016,
+      "last_event": 2016
+    },
+    "lamleygroup.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1974,
+      "last_event": 1974
+    },
+    "livegp.it": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1987,
+      "last_event": 1987
+    },
+    "livemint.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2011,
+      "last_event": 2011
+    },
+    "lola-cars.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1962,
+      "last_event": 1962
+    },
+    "lse.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2013,
+      "last_event": 2013
+    },
+    "mag.autocar.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1989,
+      "last_event": 1989
+    },
+    "malagahoy.es": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1984,
+      "last_event": 1984
+    },
+    "maserati.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1953,
+      "last_event": 1953
+    },
+    "matra-passion.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1972,
+      "last_event": 1972
+    },
+    "media.toyota.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1996,
+      "last_event": 1996
+    },
+    "meti.gov.sg": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2017,
+      "last_event": 2017
+    },
+    "moneycontrol.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2012,
+      "last_event": 2012
+    },
+    "motorsportweek.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2011,
+      "last_event": 2011
+    },
+    "ms.bridgestone.co.jp": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2010,
+      "last_event": 2010
+    },
+    "museoalfaromeo.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1988,
+      "last_event": 1988
+    },
+    "museofangio.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1954,
+      "last_event": 1954
+    },
+    "museum.revsinstitute.org": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1987,
+      "last_event": 1987
+    },
+    "nationalmotormuseum.org.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1952,
+      "last_event": 1952
+    },
+    "news.microsoft.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2008,
+      "last_event": 2008
+    },
+    "news.verstappen.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1999,
+      "last_event": 1999
+    },
+    "newsclassicracing.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1952,
+      "last_event": 1952
+    },
+    "newswire.ca": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2015,
+      "last_event": 2015
+    },
+    "nl.media.renaultgroup.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1984,
+      "last_event": 1984
+    },
+    "nordschleife1927.de": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1956,
+      "last_event": 1956
+    },
+    "nss-sports.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1975,
+      "last_event": 1975
+    },
+    "osservatoresportivo.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1996,
+      "last_event": 1996
+    },
+    "pitpass.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2012,
+      "last_event": 2012
+    },
+    "planetf1.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1987,
+      "last_event": 1987
+    },
+    "primotipo.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1965,
+      "last_event": 1965
+    },
+    "prmaximus.de": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2011,
+      "last_event": 2011
+    },
+    "progcovers.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1972,
+      "last_event": 1972
+    },
+    "prtimes.jp": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2018,
+      "last_event": 2018
+    },
+    "racecar-engineering.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2010,
+      "last_event": 2010
+    },
+    "racetechmag.com": {
+      "documents": 1,
+      "event_years": 2,
+      "first_event": 2012,
+      "last_event": 2016
+    },
+    "racingnews365.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1958,
+      "last_event": 1958
+    },
+    "rangedesvoitures.wordpress.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1953,
+      "last_event": 1953
+    },
+    "redbullracing.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2009,
+      "last_event": 2009
+    },
+    "renaultgroup.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2019,
+      "last_event": 2019
+    },
+    "roadandtrack.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1966,
+      "last_event": 1966
+    },
+    "royalautomobileclub.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1980,
+      "last_event": 1980
+    },
+    "rte.ie": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2002,
+      "last_event": 2002
+    },
+    "sbs.com.au": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2017,
+      "last_event": 2017
+    },
+    "si.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2016,
+      "last_event": 2016
+    },
+    "silverstone.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2019,
+      "last_event": 2019
+    },
+    "speedcafe.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2002,
+      "last_event": 2002
+    },
+    "sportauto-heritage.fr": {
+      "documents": 1,
+      "event_years": 2,
+      "first_event": 1964,
+      "last_event": 1968
+    },
+    "srwanderstorp.se": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1979,
+      "last_event": 1979
+    },
+    "standard.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2012,
+      "last_event": 2012
+    },
+    "stefan-bellof.de": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1982,
+      "last_event": 1982
+    },
+    "supercarnostalgia.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1955,
+      "last_event": 1955
+    },
+    "supercars.net": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1959,
+      "last_event": 1959
+    },
+    "tcct.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1971,
+      "last_event": 1971
+    },
+    "the-fastlane.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1959,
+      "last_event": 1959
+    },
+    "tracinginsights.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2023,
+      "last_event": 2023
+    },
+    "vodafone.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2013,
+      "last_event": 2013
+    },
+    "walterhayes.co.uk": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1967,
+      "last_event": 1967
+    },
+    "williamianson.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1959,
+      "last_event": 1959
+    },
+    "winfieldracingschool.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 1975,
+      "last_event": 1975
+    },
+    "wklondon.com": {
+      "documents": 1,
+      "event_years": 1,
+      "first_event": 2017,
+      "last_event": 2017
+    }
+  },
+  "heuristics": {
+    "all_en": {
+      "n": 33621,
+      "longest": 0.24631,
+      "shortest": 0.25043,
+      "name_overlap": 0.24954,
+      "solution_chars": 11.57125,
+      "alternative_chars": 11.62109
+    },
+    "all_es": {
+      "n": 33621,
+      "longest": 0.24604,
+      "shortest": 0.25022,
+      "name_overlap": 0.24955,
+      "solution_chars": 11.73282,
+      "alternative_chars": 11.79456
+    },
+    "editorial_en": {
+      "n": 3387,
+      "longest": 0.25079,
+      "shortest": 0.25905,
+      "name_overlap": 0.24547,
+      "solution_chars": 14.88603,
+      "alternative_chars": 14.97451
+    },
+    "editorial_es": {
+      "n": 3387,
+      "longest": 0.24574,
+      "shortest": 0.25386,
+      "name_overlap": 0.24663,
+      "solution_chars": 16.17124,
+      "alternative_chars": 16.35833
+    },
+    "history_en": {
+      "n": 30234,
+      "longest": 0.24581,
+      "shortest": 0.24946,
+      "name_overlap": 0.24999,
+      "solution_chars": 11.19991,
+      "alternative_chars": 11.24542
+    },
+    "history_es": {
+      "n": 30234,
+      "longest": 0.24608,
+      "shortest": 0.24981,
+      "name_overlap": 0.24988,
+      "solution_chars": 11.2356,
+      "alternative_chars": 11.2833
+    }
+  },
+  "historical_peer_distance": {
+    "all": {
+      "n": 21162,
+      "near_choices": 3.0,
+      "all_three": 1.0,
+      "one_closest": 1.0,
+      "random_near": 1.66497
+    },
+    "choice_of_more_than_three": {
+      "n": 21162,
+      "near_choices": 3.0,
+      "all_three": 1.0,
+      "one_closest": 1.0,
+      "random_near": 1.66497
+    },
+    "dev": {
+      "n": 916,
+      "near_choices": 3.0,
+      "all_three": 1.0,
+      "one_closest": 1.0,
+      "random_near": 1.64072
+    },
+    "selection": {
+      "n": 1363,
+      "near_choices": 3.0,
+      "all_three": 1.0,
+      "one_closest": 1.0,
+      "random_near": 1.68738
+    },
+    "test": {
+      "n": 2268,
+      "near_choices": 3.0,
+      "all_three": 1.0,
+      "one_closest": 1.0,
+      "random_near": 1.66556
+    },
+    "train": {
+      "n": 16615,
+      "near_choices": 3.0,
+      "all_three": 1.0,
+      "one_closest": 1.0,
+      "random_near": 1.66438
+    }
+  }
+}

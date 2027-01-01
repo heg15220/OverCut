@@ -1,0 +1,10 @@
+# Isolated Python 3.13 environment used for local training and inference.
+# Install torch 2.8.0 from the PyTorch CUDA 12.8 index first (see README).
+torch==2.8.0
+accelerate==1.16.0
+transformers==5.27.1
+peft==0.22.0
+safetensors==0.8.0
+tokenizers==0.23.3
+huggingface-hub==2.8.0
+numpy==2.5.5

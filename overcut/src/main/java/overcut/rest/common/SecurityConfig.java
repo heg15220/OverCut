@@ -61,6 +61,7 @@ public class SecurityConfig {
                         .requestMatchers(mvc.pattern("/api/overcutRacing/**")).permitAll()
                         .requestMatchers(mvc.pattern("/api/overcutTrayectoria/**")).permitAll()
                         .requestMatchers(mvc.pattern("/api/careerMode/saves/**")).permitAll()
+                        .requestMatchers(mvc.pattern("/api/quiz/ai/**")).authenticated()
                         .requestMatchers(mvc.pattern("/api/quiz/**")).permitAll()
                         .requestMatchers(mvc.pattern(HttpMethod.OPTIONS, "/api/consent")).permitAll()
                         .requestMatchers(mvc.pattern(HttpMethod.GET,     "/api/consent")).permitAll()

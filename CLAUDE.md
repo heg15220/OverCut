@@ -1,5 +1,7 @@
 # OverCut — instrucciones para Claude
 
+Para retomar Quiz IA, consultar [el estado del entrenamiento y la entrega del 1 de enero de 2027](tools/quiz-ai/REANUDAR.md).
+
 ## OverCut Manager: la especificación manda
 
 Para retomar el trabajo del mánager, leer [el cierre de TIA, publicidad y HUD del 18 de diciembre de 2026](docs/manager/REANUDAR.md).

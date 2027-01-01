@@ -16,9 +16,7 @@ import AboutOvercut from './AboutOvercut';
 import Overcut from './Overcut';
 
 import Home from "./Home";
-import {Quiz} from "../../quiz";
-import QuizList from "../../quiz/components/QuizList";
-import QuestionDetails from "../../quiz/components/QuestionDetails";
+import { Quiz as QuizWrapper, QuizList, QuestionDetails } from "../../quiz";
 import Awards from "../../quiz/components/Awards";
 import AwardsList from "../../quiz/components/AwardsList";
 import AwardsUserList from "../../quiz/components/AwardsUserList";
@@ -26,7 +24,6 @@ import MinigamesHome from "../../tictactoe/components/MinigamesHome";
 import TicTacToe from "../../tictactoe/components/TicTacToe";
 import TicTacToeGame from "../../tictactoe/components/TicTacToeGame";
 import GridGamePage from "../../gridgame/components/GridGamePage";
-import QuizWrapper from "../../quiz/components/Quiz";
 import OvercutGamesInfo from '../../common/components/OvercutGamesInfo';
 import AdVignetteLayout from '../../common/components/AdVignetteLayout';
 
@@ -63,7 +60,7 @@ import WordSearchGame from '../../wordSearch/components/WordSearchGame';
 import OvercutRacing from "../../overcutRacing/components/OvercutRacing";
 import CareerModeHome from "../../careerMode/components/CareerModeHome";
 
-import { AddImage, CreatePost, ModifyPost, PostDetails, UserPostList, PostSectionEditor,
+import { AddImage, CreatePost, PostDetails, UserPostList, PostSectionEditor,
  PostSectionModifier } from "../../posts";
 import {
     Circuits,
@@ -75,10 +72,8 @@ import {
     PodiumList
 } from '../../historic';
 
-import {MyCalendar} from "../../events";
-import EventDetails from "../../events/components/EventDetails";
+import { EventDetails, EventsList } from "../../events";
 import CreateEventForm from "../../events/components/CreateEventForm";
-import EventsList from "../../events/components/EventsList";
 import MyCustomCalendar from "../../events/components/MyCustomCalendar";
 import TeamsPage from "../../historic/components/TeamsPage";
 import TeamsVictoriesCircuitBarChart from "../../historic/components/TeamsVictoriesCircuitBarChart";
@@ -100,6 +95,7 @@ const loadCareerMode = () => import(/* webpackChunkName: "career-deep" */ "../..
 const loadTrayectoria = () => import(/* webpackChunkName: "career-trayectoria" */ "../../overcutTrayectoria/components/OvercutTrayectoria");
 const loadOvercutManager = () => import(/* webpackChunkName: "overcut-manager" */ "../../overcutManager/components/OvercutManager");
 const CareerMode = React.lazy(loadCareerMode);
+const AiQuiz = React.lazy(() => import("../../quiz/components/AiQuiz"));
 const OvercutTrayectoria = React.lazy(loadTrayectoria);
 const OvercutManager = React.lazy(loadOvercutManager);
 
@@ -147,6 +143,9 @@ const Body = () => {
                     {loggedIn && <Route path="/posts/:id" element={<PostSectionModifier/>}/>}
                     {loggedIn && <Route path="/posts/:id/add-image" element={<AddImage/>}/>}
                     {loggedIn && <Route path="/category/2" element={withAdVignettes(<QuizWrapper />, "quiz")} />}
+                    <Route path="/quiz/ai" element={loggedIn
+                        ? withAdVignettes(lazyRoute(<AiQuiz />), "quiz")
+                        : <Login returnTo="/quiz/ai" />} />
                     {loggedIn && <Route path="/quiz/quiz-list/:id" element={withAdVignettes(<QuizList />, "quiz")} />}
                     {loggedIn && <Route path="/question/question-details/:id" element={<QuestionDetails />} />}
                     {loggedIn && <Route path="/user/awards-user" element={<AwardsList />} />}

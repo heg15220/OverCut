@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { sourceImages } from '../../../helpers/sourceImages';
 import './GameCooldownScreen.css';
@@ -10,7 +9,7 @@ const backgroundImages = [
   './mundial-f1.png'
 ];
 
-const GameCooldownScreen = ({ seconds, loading, onBack })  => {
+const GameCooldownScreen = ({ seconds, loading, onBack, children })  => {
   const [bgIndex, setBgIndex] = useState(0);
   const [prevBgIndex, setPrevBgIndex] = useState(null);
   const [timeLeft, setTimeLeft] = useState(seconds);
@@ -98,6 +97,7 @@ const GameCooldownScreen = ({ seconds, loading, onBack })  => {
             <h2>{translations[lang].title}</h2>
             <p>{translations[lang].description}</p>
             <div className="countdown-timer">{formatTime(timeLeft)}</div>
+            {children}
             <button className="cooldown-back-button" onClick={onBack}>
               {translations[lang].back}
             </button>

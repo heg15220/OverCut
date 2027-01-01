@@ -19,6 +19,7 @@
 }
 
 .quiz-content {
+    position: relative;
     width: 100%;
     padding: 3rem 1rem;
     color: white;
@@ -189,6 +190,47 @@
 
 .intro-card {
     padding: 2rem;
+}
+
+.quiz-answer-btn.oc-quiz-launch {
+    margin: 1rem auto 0;
+    width: fit-content;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(.55rem, 3vw, 1rem);
+    padding: .8rem 1.2rem;
+    background: rgba(0,0,0,.7);
+    border-color: #ffcc00;
+    color: #ffcc00;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(255,204,0,.2);
+}
+
+.quiz-answer-btn.oc-quiz-launch:is(:hover, :focus-visible) {
+    background-color: rgba(255,204,0,.15);
+    box-shadow: 0 0 18px rgba(255,204,0,.4);
+    color: #ffda51;
+    border-color: currentColor;
+    text-decoration: none;
+}
+
+.quiz-answer-btn.oc-quiz-launch strong {
+    display: block;
+    font: 700 1.1rem/1.35 'Orbitron', sans-serif;
+}
+
+.quiz-answer-btn.oc-quiz-launch small {
+    display: block;
+    color: #fff;
+    font: 500 .85rem/1.45 system-ui, sans-serif;
+}
+
+@media (max-width: 480px) {
+    .quiz-content .intro-card { padding: 1.2rem 0; }
+    .quiz-answer-btn.oc-quiz-launch { padding: .75rem; }
 }
 
 .f1-car {
