@@ -47,9 +47,14 @@ export const defaultSpeedOf = (kind, config = LIVE_VIEW) => {
  * Step race: the race seconds to ask the worker for now (0 = enough is coming), so the
  * engine stays a little ahead of the clock at every speed.
  */
-export const engineChunk = (requested, tau, speed, config = LIVE_VIEW) => {
+export const engineChunk = (requested, tau, speed, config = LIVE_VIEW, reservedStep = 0) => {
   const chunk = Math.max(config.engineLead.minChunkSec, speed * config.engineLead.chunkPerSpeedSec);
-  if (requested - tau > chunk / 2) return 0;
+  // The last step belongs to the interpolation stencil and cannot be
+  // shown yet. Refill halfway through the *playable* part. Otherwise at
+  // ×1 the 0.25 s reserve and the half-chunk threshold coincide and
+  // every other quarter-second holds the picture waiting for the worker.
+  const reserve = Math.max(0, Math.min(chunk, reservedStep));
+  if (requested - tau > reserve + (chunk - reserve) / 2) return 0;
   return Math.max(requested, tau) + chunk - requested;
 };
 

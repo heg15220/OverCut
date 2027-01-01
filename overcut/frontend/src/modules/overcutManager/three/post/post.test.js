@@ -7,12 +7,76 @@
  *   - post apagado en calidad baja (enmienda propuesta 10, F1M24-CHINA §4).
  */
 
+import * as THREE from "three";
 import LOOK from "../../data/balance/view-look.json";
 import { gradeColour, gradeFor, GradeShader, applyGrade } from "./grade";
 import { createExposure, stepExposure, cutExposure, evOf, targetEvFor, exposureMultiplier, meanLuminanceOf, sceneLuminanceFrom } from "./exposure";
 import { blurParams, blurImage, blurTapsFor, flowAt, MotionBlurShader, applyBlur } from "./motionBlur";
-import { postPlanFor, createPostChain, livePixelRatio, meterFor, qualityFor } from "./chain";
+import { postPlanFor, createPostChain, livePixelRatio, meterFor, qualityFor, renderMask, updateOnboardPasses } from "./chain";
 import { exposureFor } from "../studio";
+import { LensDropShader } from "../rain/lens";
+
+it("primes onboard shaders once under the loader with a neutral image", () => {
+  const passes = {
+    motionBlur: { uniforms: THREE.UniformsUtils.clone(MotionBlurShader.uniforms) },
+    lens: { uniforms: THREE.UniformsUtils.clone(LensDropShader.uniforms) },
+  };
+  const maskTexture = {};
+  const frame = {
+    maskTexture, blur: blurParams({ speedMps: 0, quality: "medium" }),
+    lens: { drops: [], aspect: 16 / 9 },
+  };
+  updateOnboardPasses(passes, { ...frame, primeOnboard: true });
+  expect(passes.lens.enabled && passes.motionBlur.enabled).toBe(true);
+  expect(passes.motionBlur.uniforms.taps.value).toBe(0);
+  expect(passes.lens.uniforms.dropCount.value).toBe(0);
+  updateOnboardPasses(passes, frame);
+  expect(passes.lens.enabled || passes.motionBlur.enabled).toBe(false);
+  updateOnboardPasses(passes, { ...frame, blur: blurParams({ speedMps: 72, quality: "medium" }) });
+  expect(passes.motionBlur.enabled).toBe(true);
+  expect(passes.motionBlur.uniforms.taps.value).toBeGreaterThan(1);
+  expect(passes.motionBlur.uniforms.tMask.value).toBe(maskTexture);
+  expect(() => updateOnboardPasses({}, frame)).not.toThrow();
+});
+
+it("masks one onboard subject per frame and releases the previous car, even on context loss", () => {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera();
+  const cars = [new THREE.Group(), new THREE.Group()];
+  const children = cars.map(() => new THREE.Object3D());
+  cars.forEach((car, i) => { car.add(children[i]); scene.add(car); });
+  cars[0].layers.enable(6);
+  scene.background = new THREE.Color("#ff6600");
+  const original = {};
+  const view = {
+    target: original, color: new THREE.Color("#0000cc"), alpha: 0.3,
+    getRenderTarget() { return this.target; },
+    setRenderTarget(t) { this.target = t; },
+    getClearColor(c) { return c.copy(this.color); },
+    getClearAlpha() { return this.alpha; },
+    setClearColor(c, a) { this.color.set(c); this.alpha = a; },
+    clear() {},
+    render(s, cam) {
+      expect(s.matrixWorldAutoUpdate).toBe(false);
+      expect(children.map(child => child.layers.test(cam.layers))).toEqual(this.expected);
+      if (this.fail) throw new Error("context lost");
+    },
+  };
+  const mask = i => renderMask(THREE, view, scene, camera, {}, {}, cars[i]);
+  view.expected = [true, false];
+  mask(0);
+  view.expected = [false, true];
+  view.fail = true;
+  expect(() => mask(1)).toThrow("context lost");
+  expect(cars[0].layers.isEnabled(6)).toBe(true);
+  expect(children.some(child => child.layers.isEnabled(LOOK.blur.maskLayer))).toBe(false);
+  expect(scene.matrixWorldAutoUpdate).toBe(true);
+  expect(scene.background.getHexString()).toBe("ff6600");
+  expect(camera.layers.mask).toBe(1);
+  expect(view.target).toBe(original);
+  expect(view.color.getHexString()).toBe("0000cc");
+  expect(view.alpha).toBe(0.3);
+});
 
 const luma = (rgb) => LOOK.grade.lumaWeights.reduce((sum, w, k) => sum + w * rgb[k], 0);
 const percentile = (values, p) => {

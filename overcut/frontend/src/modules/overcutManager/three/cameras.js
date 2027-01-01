@@ -29,6 +29,7 @@
  */
 
 import * as THREE from "three";
+import { critDampStep } from "./damping";
 import { poseAt } from "../engine/trackGeometry";
 import { gridOf, gridSlotOf, positionAt, startLineShareOf, trackDataFor } from "../engine/trackData";
 import cameraData from "../data/balance/cameras.json";
@@ -122,7 +123,11 @@ const hash01 = (seed, n) => {
  * `shake.perMs` of race time, amplitude growing with speed up to `shake.max`; the same
  * range as the Math.random() it replaces. Zero for a camera without shake, or slow.
  */
-export const shakeOffset = (shake, speed, tSec, seed) => {
+// Taper each vibration to zero by Nyquist. A rapid vibration sampled at
+// ×4 or on a slow device would otherwise become a slow, visible lurch.
+const bandGain = (hz, step) => 1 - THREE.MathUtils.smoothstep(hz * step, 0.25, 0.5);
+
+export const shakeOffset = (shake, speed, tSec, seed, step = 0) => {
   if (!shake || !(speed > shake.minSpeed) || !Number.isFinite(tSec)) return 0;
   const amp = Math.min(shake.max, speed * shake.perSpeed);
   const cell = (tSec * 1000) / shake.perMs;
@@ -130,7 +135,7 @@ export const shakeOffset = (shake, speed, tSec, seed) => {
   const f = cell - i;
   const k = f * f * (3 - 2 * f);
   const value = hash01(seed, i) * (1 - k) + hash01(seed, i + 1) * k;
-  return (value - 0.5) * amp;
+  return (value - 0.5) * amp * bandGain(500 / shake.perMs, step);
 };
 
 // ------------------------------------------------- CAM-C2 (VIEW-04): onboards ride the chassis
@@ -152,14 +157,14 @@ export const angularShake = (shake) => Boolean(shake) && (wobbleOn(shake.hf) || 
  * frequency) with phases drawn from the seed, scaled so its rms is `rms` degrees: a tone with a
  * few overtones, never a single sine, never white noise. Same seed and time, same value (RNF-05).
  */
-const partialsAt = (rms, hz, tSec, seed, salt) => {
+const partialsAt = (rms, hz, tSec, seed, salt, step) => {
   const partials = SHAKE_MODEL.partials;
   const power = partials.reduce((sum, p) => sum + (p.w * p.w) / 2, 0);
   const a = rms / Math.sqrt(power);
   let value = 0;
   partials.forEach((p, k) => {
     const phase = hash01(seed, salt * 31 + k) * 2 * Math.PI;
-    value += a * p.w * Math.sin(2 * Math.PI * hz * p.k * tSec + phase);
+    value += a * p.w * bandGain(hz * p.k, step) * Math.sin(2 * Math.PI * hz * p.k * tSec + phase);
   });
   return value;
 };
@@ -186,7 +191,7 @@ const driftAt = (hz, tSec, seed, salt) => {
  * too: a car standing still has nothing to shake). `opts`: { speed m/s, tSec race clock, seed
  * (seedOf car|camera), kerb (bool), rough (1/m) }. Pure and seeded: the same race time films the same.
  */
-export const onboardWobble = (shake, { speed = 0, tSec = 0, seed = 0, kerb = false, rough = 0 } = {}) => {
+export const onboardWobble = (shake, { speed = 0, tSec = 0, seed = 0, kerb = false, rough = 0, step = 0 } = {}) => {
   const out = { pitch: 0, yaw: 0, roll: 0 };
   if (!angularShake(shake) || !(speed > shake.minSpeed) || !Number.isFinite(tSec)) return out;
   const level = isNum(shake.fullSpeedMs) && shake.fullSpeedMs > 0 ? Math.min(1, speed / shake.fullSpeedMs) : 1;
@@ -194,7 +199,7 @@ export const onboardWobble = (shake, { speed = 0, tSec = 0, seed = 0, kerb = fal
     if (!wobbleOn(w)) return;
     (w.axes || ["pitch"]).forEach((axis) => {
       const index = AXES.indexOf(axis);
-      out[axis] += partialsAt(w.deg * rmsScale * level, w.hz, tSec, seed, salt * 7 + index);
+      out[axis] += partialsAt(w.deg * rmsScale * level, w.hz, tSec, seed, salt * 7 + index, step);
     });
   };
   add(shake.hf, 1);
@@ -477,16 +482,7 @@ export const buildZoneRig = (circuit, zones = zonesFor(circuit)) => {
   return rig;
 };
 
-/**
- * One step of a critically damped spring towards `target` (exact, stable for any step):
- * the TV lens follows its car without overshoot (framing.byType critDamp, CAM-2).
- */
-export const critDampStep = (x, v, target, omega, h) => {
-  const d = x - target;
-  const e = Math.exp(-omega * h);
-  const j = v + omega * d;
-  return { x: target + (d + j * h) * e, v: (v - omega * j * h) * e };
-};
+export { critDampStep };
 
 /** The framing of a camera type (broadcast.json framing.byType, 'default' when it has none). */
 export const framingFor = (type) => FRAMING.byType[type] || FRAMING.byType.default;
@@ -890,9 +886,16 @@ const heliShot = (car, dir, y0, field, abs, focus, state, dt, key) => {
   state.heli = { key, tick: state.frameNo, bearing, rate };
   const pos = car.clone().add(v3(Math.cos(bearing), 0, Math.sin(bearing)).multiplyScalar(geo.ground)).setY(y0 + geo.height);
   const below = field ? field.topNear(pos.x, pos.z, 2) : null;
-  if (below !== null && below + heli.clearanceM > pos.y) pos.y = below + heli.clearanceM;
+  const floor = below === null ? pos.y : Math.max(pos.y, below + heli.clearanceM);
+  const h = Math.max(0, state.simDt ?? dt ?? 0);
+  const blend = fresh ? 1 : -Math.expm1(-FOLLOW.chase.lag * h);
   const lead = Math.min(heli.lookAhead.maxM, Math.max(0, focus.speed || 0) * heli.lookAhead.perSpeed);
-  return { pos, look: car.clone().add(dir.clone().multiplyScalar(lead)).setY(y0), fov: geo.vfov, held: true, snap: fresh, abs };
+  const next = state.heli;
+  // Retain clearance over an obstruction, easing back down after it.
+  next.height = pos.y = fresh ? floor : Math.max(floor, last.height + (floor - last.height) * blend);
+  next.leadX = fresh ? dir.x * lead : last.leadX + (dir.x * lead - last.leadX) * blend;
+  next.leadZ = fresh ? dir.z * lead : last.leadZ + (dir.z * lead - last.leadZ) * blend;
+  return { pos, look: v3(car.x + next.leadX, y0, car.z + next.leadZ), fov: geo.vfov, held: true, snap: fresh, abs };
 };
 
 /** The garage shot: a fixed camera in front of the car in its box. */
@@ -963,7 +966,7 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   state.coverSec = underRoof ? (state.coverSec || 0) + Math.max(0, Number.isFinite(dt) ? dt : 0) : 0;
   const covered = underRoof && state.coverSec >= ZONES.coverMinSec;
   const chase = FOLLOW.chase;
-  const chaseShot = () => ({ pos: car.clone().add(dir.clone().multiplyScalar(-chase.back)).setY(road(-chase.back) + chase.up), look: car.clone().add(dir.clone().multiplyScalar(chase.lookAhead)).setY(road(chase.lookAhead) + chase.lookUp), fov: chase.fovDeg, lag: chase.lag, abs });
+  const chaseShot = () => ({ boom: true, pos: car.clone().add(dir.clone().multiplyScalar(-chase.back)).setY(road(-chase.back) + chase.up), look: car.clone().add(dir.clone().multiplyScalar(chase.lookAhead)).setY(road(chase.lookAhead) + chase.lookUp), fov: chase.fovDeg, lag: chase.lag, abs });
 
   // Onboards: a mount and an aim point in car axes (cameras.json), on the road profile.
   const onboard = ONBOARD_BY_ID.get(mode);
@@ -998,7 +1001,12 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   if (mode === "drone") {
     // A drone flying low behind and to one side, swinging round in the corners.
     const d = FOLLOW.drone;
-    state.droneSide = (state.droneSide ?? 1) * (1 - d.swing) + Math.sign(focus.turn || 0) * -d.swing;
+    // swing is the original fraction per 60 Hz frame. Follow sustained
+    // cornering without flipping side at every tiny steering correction.
+    const delta = Math.max(0, state.simDt ?? dt ?? 0);
+    const swing = 1 - (1 - d.swing) ** (60 * delta);
+    const target = -Math.tanh((focus.turn || 0) * d.lag);
+    state.droneSide = (state.droneSide ?? 1) * (1 - swing) + target * swing;
     const offset = side.clone().multiplyScalar(d.side * state.droneSide);
     const pos = car.clone().add(dir.clone().multiplyScalar(-d.back)).add(offset).setY(road(-d.back) + d.up);
     if (underRoof) {
@@ -1009,13 +1017,16 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       const below = field.topNear(pos.x, pos.z, 1);
       if (below !== null && below > pos.y - d.fenceClearance && below < road(-d.back) + d.fenceMaxAbove) pos.y = below + d.fenceClearance;
     }
-    return { pos, look: car.clone().add(dir.clone().multiplyScalar(d.lookAhead)).setY(road(d.lookAhead) + d.lookUp), fov: d.fovDeg, lag: d.lag, abs };
+    return { boom: true, ceiling: underRoof ? pos.y : undefined, pos, look: car.clone().add(dir.clone().multiplyScalar(d.lookAhead)).setY(road(d.lookAhead) + d.lookUp), fov: d.fovDeg, lag: d.lag, abs };
   }
   // The helicopter cannot see a car under cover: the chase camera follows it in.
   if (mode === "heli") {
-    const shot = underRoof ? chaseShot() : heliShot(car, dir, y0, field, abs, focus, state, dt, "heli");
-    if (state.heliCovered !== undefined && state.heliCovered !== underRoof) shot.snap = true;
-    state.heliCovered = underRoof;
+    // Start below a roof when selected there. An isolated gantry on a
+    // continuous aerial shot must not cause two cuts in a few frames.
+    const low = covered || (underRoof && state.heliCovered !== false);
+    const shot = low ? chaseShot() : heliShot(car, dir, y0, field, abs, focus, state, dt, "heli");
+    if (state.heliCovered !== undefined && state.heliCovered !== low) shot.snap = true;
+    state.heliCovered = low;
     return shot;
   }
   if (mode === "chase") return chaseShot();
@@ -1222,11 +1233,17 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     // ...unless something hides the car from it (a replay, an incident, the start script): the tower that holds the
     // car longest takes over, and keeps the shot while it sees it (no swapping back and forth).
     const stood = state.lockSub?.cam && state.lockSub.for === current ? state.lockSub.cam : null;
-    if (field && current.view && !covered && (stood || clearRunM(current, share) === 0)) {
+    // A bridge hides every tower. Keep the one already on air while the
+    // car crosses it, including the first covered frame. Reverting to the
+    // scripted anchor here cut back and forth in 0.1 s at Singapore T1.
+    if (covered && stood) current = stood;
+    else if (field && current.view && !covered && (stood || clearRunM(current, share) === 0)) {
       const seeing = (cam) => !cam.view || clearRunM(cam, share) > 0;
       const other = stood && seeing(stood) ? stood : towerAhead({ rig, posOf: camPos, points: aheadOf(ff.aheadMinM), reachM: ZONES.nearRadiusM, sight: sightOf, heading: dir, approachBonus: ff.approachBonus, visible: seeing })?.cam;
-      state.lockSub = other ? { for: current, cam: other } : null;
-      current = other || current;
+      // If no tower can see the car yet, a cut cannot improve the view.
+      const keep = other || (stood && !seeing(current) ? stood : null);
+      state.lockSub = keep && keep !== current ? { for: current, cam: keep } : null;
+      current = keep || current;
     }
     state.fallback = false;
     state.cut = state.tvCam !== current;
@@ -1373,7 +1390,7 @@ export function followTv(cam, shot, focus, h) {
     cam.pos.copy(shot.pos);
     cam.look.copy(shot.look);
     cam.lookVel = null;
-    cam.pan = { camera: shot.cameraId, id, x, z, width, zoom: 0, speed: v3(0, 0, 0) };
+    cam.pan = { camera: shot.cameraId, id, x, z, width, zoom: 0, speed: v3(0, 0, 0), leadX, leadZ, vx: 0, vz: 0 };
     return shot.fov;
   }
   if (id === pan.id) {
@@ -1397,7 +1414,15 @@ export function followTv(cam, shot, focus, h) {
   const zoom = critDampStep(pan.width, pan.zoom, width, shot.critDamp, h);
   pan.width = zoom.x;
   pan.zoom = zoom.v;
-  const distance = Math.hypot(cam.pos.x - cam.look.x + leadX, cam.pos.y - cam.look.y, cam.pos.z - cam.look.z + leadZ);
+  // Zoom around the *same* centre as the damped pan. Subtracting the
+  // instantaneous lead here made speed changes pump the telephoto lens.
+  const lx = critDampStep(pan.leadX, pan.vx, leadX, shot.critDamp, h);
+  const lz = critDampStep(pan.leadZ, pan.vz, leadZ, shot.critDamp, h);
+  pan.leadX = lx.x;
+  pan.leadZ = lz.x;
+  pan.vx = lx.v;
+  pan.vz = lz.v;
+  const distance = Math.hypot(cam.pos.x - cam.look.x + lx.x, cam.pos.y - cam.look.y, cam.pos.z - cam.look.z + lz.x);
   return tvFov(pan.width, distance, aspect);
 }
 
@@ -1883,7 +1908,7 @@ export const scriptShot = (id, focus, circuit, { gridCount = 20, world = null, a
   const distance = pos.distanceTo(look);
   const fov = THREE.MathUtils.clamp((2 * Math.atan(cam.width / 2 / Math.max(2, distance)) * 180) / Math.PI, SCRIPT_RIG.fovDeg.min, SCRIPT_RIG.fovDeg.max);
   // `rigid` (the lap of honour): the camera goes with its car, with no lag behind it.
-  return { pos, look, fov, critDamp: SCRIPT_RIG.critDamp, lookLag: SCRIPT_RIG.critDamp, cameraId: id, camType: "script", abs: real, ...(cam.rigid ? { held: true } : {}) };
+  return { pos, look, fov, critDamp: SCRIPT_RIG.critDamp, lookLag: SCRIPT_RIG.critDamp, cameraId: id, camType: "script", abs: real, panWithCar: cam.aim === "subject", ...(cam.rigid ? { held: true } : {}) };
 };
 
 /** A script's `rig:<type>` shot: the fixed trackside camera of that type nearest the car (null if the rig has none). */

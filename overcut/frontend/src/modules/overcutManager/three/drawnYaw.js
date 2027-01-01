@@ -49,4 +49,22 @@ export const drawnYawTarget = (pose, motionYaw, maxSlip = MAX_SLIP) => {
 export const drawnYawAtRest = (pose, yaw) => (pose.garage || pose.stopped ? yaw : drawnYawTarget(pose, yaw));
 
 /** The maximum slip in radians (data). */
+// RF-3D-04. At launch and near a stop the direction of a few mm of
+// travel is noisy. Fade it in by speed (the old 5 cm/frame at 60 Hz), so
+// a slow-motion replay or 144 Hz display doesn't freeze and release the yaw.
+const reliableSpeed = 0.05 * 60;
+export function stepDrawnYaw(pose, yaw, motion, travelled, dt, align = false) {
+  if (!(dt > 0)) return yaw;
+  const incident = engineYawOf(pose);
+  const gain = incident ? 40 : 14;
+  const target = align && !incident ? pose.heading : drawnYawTarget(pose, motion);
+  if (!incident && !align && travelled < reliableSpeed * dt) {
+    const t = travelled / (reliableSpeed * dt);
+    const rest = drawnYawAtRest(pose, yaw);
+    const rate = gain * t * t * (3 - 2 * t);
+    return yaw + angleBetween(yaw, rest) * -Math.expm1(-gain * dt) + angleBetween(rest, target) * -Math.expm1(-rate * dt);
+  }
+  return yaw + angleBetween(yaw, target) * -Math.expm1(-gain * dt);
+}
+
 export const MAX_DRAWN_SLIP = MAX_SLIP;

@@ -5,10 +5,30 @@
  */
 
 import broadcast from "../data/balance/broadcast.json";
-import { MAX_DRAWN_SLIP, angleBetween, drawnYawTarget } from "./drawnYaw";
+import { MAX_DRAWN_SLIP, angleBetween, drawnYawTarget, stepDrawnYaw } from "./drawnYaw";
 import { boxPenetration, overlapPass } from "./viewOverlap";
 
 const box = { width: 1.8, length: 5, clearance: 0.3, tolerance: 0.05, maxPush: 2.5, passes: 8 };
+
+describe("stepDrawnYaw", () => {
+  it("steers equally at low speed at 24 and 144 Hz and in half-speed clips", () => {
+    const drive = (hz, rate) => {
+      let yaw = 0;
+      const dt = rate / hz;
+      for (let i = 0; i < hz / rate; i++) yaw = stepDrawnYaw({ heading: 0 }, yaw, 0.09, 2 * dt, dt);
+      return yaw;
+    };
+    expect(drive(24, 1)).toBeGreaterThan(0.08);
+    expect(drive(24, 1)).toBeCloseTo(drive(144, 0.5), 4);
+  });
+
+  it("keeps the garage alignment, pause and the engine's full spin at zero speed", () => {
+    const spin = { heading: 0, motion: 1, yaw: Math.PI / 2 };
+    expect(stepDrawnYaw(spin, 0.1, 0, 0, 0)).toBe(0.1);
+    expect(stepDrawnYaw(spin, 0, 0, 0, 0.2)).toBeCloseTo(Math.PI / 2, 2);
+    expect(stepDrawnYaw({ heading: 0, stopped: true }, 0.4, 2, 0, 0.5, true)).toBeCloseTo(0, 3);
+  });
+});
 
 describe("drawnYawTarget", () => {
   test("the slip comes from data", () => {

@@ -6,7 +6,7 @@
 
 import broadcast from "../data/balance/broadcast.json";
 import { LATERAL, lateralSpecFor } from "../engine/sim/lateral";
-import { QUICK_REPLAY, boxPenetration, boxSpecFor, countOverlap, overlapPass, resetViewOverlapStats, viewOverlapStats } from "./viewOverlap";
+import { QUICK_REPLAY, createSafetyPass, boxPenetration, boxSpecFor, countOverlap, overlapPass, resetViewOverlapStats, viewOverlapStats } from "./viewOverlap";
 
 const box = boxSpecFor(2024);
 
@@ -31,6 +31,41 @@ describe("oriented boxes", () => {
     const turned = boxPenetration(a, { x: 0, z: box.width / 2 + box.length / 2 - 0.2, heading: Math.PI / 2 }, box.width, box.length);
     expect(turned.depth).toBeCloseTo(0.2, 9);
     expect(Math.abs(turned.axis.z)).toBeCloseTo(1, 9);
+  });
+});
+
+describe("camera focus during overlap correction", () => {
+  const duel = [{ id: "a", x: 0, z: 0, heading: 0 }, { id: "b", x: -1, z: box.width - 0.4, heading: 0 }];
+  const apart = [duel[0], { ...duel[1], z: box.width + 2 }];
+
+  it("eases to the same point at 10, 30 and 60 Hz and does not drift on pause", () => {
+    const sample = (hz) => {
+      const pass = createSafetyPass(6, 18, Infinity);
+      let prev = 0;
+      for (let i = 0; i < hz / 5; i++) {
+        const push = pass.frame(duel, box, 1 / hz).get("b").dz;
+        expect(push).toBeGreaterThan(prev);
+        expect(push).toBeLessThan(0.4 + box.clearance);
+        prev = push;
+      }
+      expect(pass.frame(duel, box, 0).get("b").dz).toBeCloseTo(prev, 12);
+      return prev;
+    };
+    expect(sample(10)).toBeCloseTo(sample(60), 10);
+    expect(sample(30)).toBeCloseTo(sample(60), 10);
+  });
+
+  it("releases a correction without rebound after a slow frame or a clip seek", () => {
+    const pass = createSafetyPass();
+    let prev = pass.frame(duel, box, null).get("b").dz;
+    for (const step of [0.1, 0.05, 0.083, 0.016, 0.1]) {
+      const push = pass.frame(apart, box, step).get("b")?.dz ?? 0;
+      expect(push).toBeGreaterThanOrEqual(0);
+      expect(push).toBeLessThanOrEqual(prev);
+      prev = push;
+    }
+    pass.reset();
+    expect(pass.frame(apart, box, null).size).toBe(0);
   });
 });
 

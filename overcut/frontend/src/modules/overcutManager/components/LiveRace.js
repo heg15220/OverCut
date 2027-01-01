@@ -133,6 +133,7 @@ import { battlesIn, carAt, clockModeOf, computedUntil, createContinuity, eventTi
 import { ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
 import { cardOpenOf, foldKeyOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
 import { SC_HUD, scInThisLap, scMapPose, scPhaseLabel, scPhaseOf, vscDeltaOf, vscEnding } from "./hudSafetyCar";
+import { createPlaybackFrames } from "./playbackFrames";
 import { lightsOutOf, procedureLimit, replayTimelineOf, startProcedureOf, startStateAt, startTimelineOf } from "./startLights";
 import { clockLabel, frameWeatherOf, raceConditionsOf, raceStartOf } from "./hudConditions";
 import { controlBanners, engineHasDrsControl, raceControlLabel, raceControlState } from "./hudRaceControl";
@@ -193,13 +194,6 @@ const worthTelling = (event, carsById, positions) => {
   if (event.type === "pass") return (positions[event.otherId] ?? 99) <= 8;
   if (event.type === "mistake") return event.kind === "spin" || (positions[event.carId] ?? 99) <= 5;
   return event.type === "fastest" && event.lap > 5;
-};
-
-const unwrap = (from, to) => {
-  let target = to;
-  while (target - from > Math.PI) target -= Math.PI * 2;
-  while (target - from < -Math.PI) target += Math.PI * 2;
-  return target;
 };
 
 const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
@@ -368,8 +362,8 @@ const stepSource = (client, mirror) => {
     limit: (tau) => (mirror.finished ? tau : Math.min(tau, mirror.clock - (mirror.dt || 0))),
     advance: (tau, speed) => {
       if (mirror.finished || client.busy || jumps.size) return;
-      // Ask for a chunk of race once less than half a chunk is left ahead of the clock (live-view.json engineLead).
-      const ask = engineChunk(source.requested, tau, speed);
+      // Reserve the same trailing snapshot that limit() keeps for interpolation.
+      const ask = engineChunk(source.requested, tau, speed, LIVE_VIEW, mirror.dt || 0);
       if (ask <= 0) return;
       client.step(ask);
       source.requested += ask;
@@ -606,6 +600,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   const audio = useRaceAudio({ seed: current.seed ?? `${current.year}`, year: current.year });
 
   const tau = useRef(0);
+  const frames = useMemo(() => createPlaybackFrames(), []);
   // HUD-4: the start procedure's clock (seconds since it began: the formation lap, the grid, the lights);
   // the race clock `tau` starts at lights out.
   const procedureClock = useRef(0);
@@ -633,7 +628,6 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   const sectorSeek = useRef(false);
   const guardedSample = useCallback((car, at) => continuity.pose(car, at, source.sample(car, at)), [continuity, source]);
   const rowsAt = (at) => standingsAt(current.cars, at, circuit, lapRef, guardedSample);
-  const camera = useRef(null);
   // The director's last shot (directorState keeps its camera and its follow-the-action hold).
   const director = useRef(null);
   const finishedRef = useRef(false);
@@ -685,6 +679,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
     introDone.current = true;
     tau.current = Math.max(tau.current, time);
     // GS-01: a skip is a seek - the cars are placed where the engine has them, at once.
+    frames.seek();
     continuity.frame(tau.current, "seek");
     archive.record(tau.current, true);
     seeking.current = false;
@@ -696,19 +691,9 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   // The clock: real time times the playback speed, after the start procedure; the engine
   // is asked for what the clock is about to need (RF-CMD-04).
   useEffect(() => {
-    let last = now();
-    let handle = null;
     let lastPaint = 0;
-    const raf = typeof requestAnimationFrame !== "undefined" ? requestAnimationFrame : (fn) => setTimeout(() => fn(now()), 50);
-    const cancel = typeof cancelAnimationFrame !== "undefined" ? cancelAnimationFrame : clearTimeout;
-    const tick = () => {
-      const time = now();
-      const dt = Math.min(0.1, (time - last) / 1000);
-      last = time;
-      if (playRef.current.loading) {
-        handle = raf(tick);
-        return;
-      }
+    return frames.onAdvance((time, dt) => {
+      if (playRef.current.loading) return;
       const { auto: playback } = playRef.current;
       const isPlaying = playRef.current.playing && !replayRef.current;
       // HUD-4: a replay runs on its own clock, in real time, while the race clock is held.
@@ -753,11 +738,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
         lastPaint = time;
         repaint();
       }
-      handle = raf(tick);
-    };
-    handle = raf(tick);
-    return () => cancel(handle);
-  }, [source, procedure, continuity, archive]);
+    });
+  }, [frames, source, procedure, continuity, archive]);
 
   const raceEnd = raceEndTime(current);
   // HUD-4: the view stays on after the last car's flag (live-view.json finish), then hands the race back.
@@ -882,19 +864,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
       directorLabel = tv.label;
     }
   }
-  if (target) {
-    // Locked to the car's position at any playback speed; only the turn of the
-    // camera is eased, so it swings through a corner instead of snapping.
-    const cam = camera.current;
-    if (!cam) camera.current = { x: target.x, y: target.y, heading: target.heading };
-    else {
-      cam.x = target.x;
-      cam.y = target.y;
-      const wanted = unwrap(cam.heading, target.heading);
-      cam.heading += (wanted - cam.heading) * (Math.abs(wanted - cam.heading) > 1.2 ? 1 : 0.18);
-    }
-  }
-  const cam = camera.current || { x: 0, y: 0, heading: 0 };
+  const cam = target || { x: 0, y: 0, heading: 0 };
   const viewWidth = cameraMode === "tv" ? ZOOMS[2] : ZOOMS[zoom];
 
   // ---- auto-speed (HUD-1): what has just happened, read from the engine's events and your
@@ -1519,6 +1489,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
               lights={lightsOn}
               safetyCarOn={Boolean(scWindow && !scWindow.virtual && !scWindow.red)}
               clock={tau}
+              frames={frames}
               sample={guardedSample}
               teams={teams}
               onPick={setFocusId}
@@ -1554,6 +1525,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
             circuit={circuit}
             year={current.year}
             cars={stageCars}
+            frameTime={tau.current} epoch={frames.epoch}
             camera={{ mode: cameraMode === "map" ? "map" : cameraMode === "tv" ? "tv" : "follow", x: cam.x, y: cam.y, heading: cam.heading, rotate: cameraMode !== "tv", view: viewWidth }}
             wet={wetness > 0.2}
             teams={teams}
@@ -1591,7 +1563,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
             paused={replay.paused} rate={replay.rate} onSkip={endReplay}
             onPause={() => setReplay((prev) => prev && { ...prev, paused: !prev.paused })}
             onRate={() => setReplay((prev) => prev && { ...prev, rate: prev.rate === 1 ? 0.5 : 1 })}
-            onSeek={(seconds) => { replayClock.current = replay.plan.stingSec + Math.max(0, Math.min(replay.plan.contentSec - 0.001, seconds)); }}
+            onSeek={(seconds) => { frames.seek(); replayClock.current = replay.plan.stingSec + Math.max(0, Math.min(replay.plan.contentSec - 0.001, seconds)); }}
           />
         )}
         {spot.active && <RaceBreak key={spot.active.id} slot={spot.active} unit={spot.unit} device={spot.device}

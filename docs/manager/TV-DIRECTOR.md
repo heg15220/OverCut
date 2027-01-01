@@ -229,3 +229,70 @@ En Melbourne 2005 e Interlagos 1994 la parada se vio entera, en directo y en rep
   Melbourne 2005 e Interlagos 1994. El cambio que lo corrige solo está probado con tests.
 - El plano del box en Baréin 2024 tras corregir su posición: antes de parar el coche salía desde detrás de la valla.
 - La secuencia a ×4 y más, el segundo ángulo de las paradas largas y la salida del garaje en sesiones.
+
+## 11. Fluidez de la realización y las repeticiones (2027-01-01)
+
+RF-3D-04/05, RF-WKD-02/03, RF-SIM-15, RF-CMD-04, RNF-02/05/07/09 y SRS §7.2.
+
+- `playbackFrames` toma una marca de tiempo del navegador, avanza el reloj y después dibuja. Al volver del mapa,
+  cambiar de fuente o buscar un instante se reinician los filtros. En pausa se mantiene el encuadre. Se conserva
+  el límite de 100 ms al reanudar una pestaña. A ×1 el cliente pide el siguiente bloque antes de agotar las dos
+  muestras que necesita para interpolar. El motor conserva su paso y la autoridad sobre la carrera.
+- La cámara de persecución y el dron giran alrededor del coche. La distancia ya no se estira al acelerar ni se
+  comprime al frenar. El helicóptero distingue un pórtico de una cubierta larga. En TV el punto de mira y el
+  zoom se amortiguan juntos. Bajo una cubierta se conserva la torre sustituta hasta recuperar visibilidad.
+- Los clips conservan las muestras originales. La interpolación de Hermite usa la tangente de la trayectoria
+  en planta, respeta las paradas y gira por el arco corto. Los cambios de garaje, calle de boxes y retirada
+  siguen siendo discontinuidades. El giro a baja velocidad y la corrección de solapamientos dependen del tiempo
+  de carrera. La vista cenital sin WebGL usa el mismo reloj.
+- La preparación del render incluye los materiales del público, lluvia, restos y acabados de los alerones cuando
+  el controlador permite enlazar programas en paralelo. Se mantiene el nivel de detalle anterior hasta que el
+  nuevo está listo. La medición de luminancia es asíncrona cuando está disponible. La máscara del desenfoque se
+  limita al coche de la toma actual. El primer fotograma bajo la pantalla de carga prepara la máscara y los
+  efectos de lente a intensidad cero. Los planos sin estos efectos omiten los pases de pantalla completa.
+  Los retratos de radio se codifican en segundo plano y el visor espera a que se complete la última petición
+  antes de liberar su contexto.
+
+### Verificación local
+
+El [informe interactivo de fluidez](TV-FLUIDEZ.html) se puede descargar y abrir en el navegador sin conexión.
+
+Chromium con Playwright en desarrollo, misma parrilla de 22 coches de Melbourne 2026, ×1, 1440 × 864.
+Cada intervalo une dos fotogramas de un mismo piloto, fuente y tipo de plano con el reloj avanzando.
+Se excluyen pausas y cortes de torre. Se tomaron capturas intermedias en ambas versiones. Se obtiene la media de FPS dividiendo el número de intervalos por
+su duración total. Las columnas de tiempo indican el percentil 95 y el máximo entre fotogramas en milisegundos.
+
+| Vista | FPS antes | FPS después | P95 antes y después | Máximo antes y después |
+| --- | ---: | ---: | ---: | ---: |
+| Libres, salida de boxes | 35,3 | 50,7 | 33,4 → 33,4 | 1383,2 → 66,6 |
+| Clasificación, salida de boxes | 35,5 | 51,0 | 33,4 → 33,4 | 1433,3 → 66,6 |
+| Carrera, TV en directo | 43,2 | 52,7 | 33,4 → 33,4 | 266,7 → 66,7 |
+| Repetición | 37,2 | 49,6 | 49,9 → 33,4 | 83,3 → 83,3 |
+
+La diferencia absoluta entre el incremento del reloj a ×1 y el intervalo del navegador limitado a 100 ms
+bajó en el percentil 95 de 17,5 a menos de 0,1 ms en directo y de 15,9 a menos de 0,1 ms en repetición.
+Esto mide la regularidad del movimiento cuando el navegador entrega un fotograma. La GPU aún puede tardar
+más en dibujar un plano complejo.
+
+En la comprobación final a 1920 × 1080 se leyeron los datos al acabar, sin capturas intermedias.
+Se registraron 3041 intervalos en directo (52,9 FPS, P95 de 33,4 ms y máximo de 66,7 ms) y
+651 en repetición (50,2 FPS, P95 de 33,4 ms y máximo de 33,5 ms). Son mediciones locales en desarrollo.
+La resolución, la GPU y el número de coches encuadrados afectan a los resultados.
+
+### Casos de regresión
+
+- Cambiar de seguimiento a dron, helicóptero y cámaras a bordo durante una recta y una frenada.
+  El brazo de persecución mantiene 8,5 m de distancia en planta. Las pruebas incluyen los anclajes
+  por época y las cámaras que solo aparecen en una repetición.
+- Pausar un clip, buscar el 70 %, volver al 25 % y regresar al 70 %. Verificar la misma posición,
+  orientación y distancia focal. Reproducir a ×0,5, saltar al directo y alternar mapa y TV.
+- Salir de boxes en libres y clasificación. Recorrer la vuelta de preparación a ×1, ×4 y ×8 y
+  volver a ×1 para la vuelta lanzada. Ordenar una parada en carrera, entrar a ×4 y volver a ×1.
+- Probar la clasificación sprint en Shanghái y una sprint nocturna en Singapur. Vigilar en especial
+  las cubiertas, el coche de seguridad y el primer incidente. Repetir con el mapa sin WebGL y probar
+  el giro de pantalla en Chromium con emulación táctil de 390 × 844 y 844 × 390.
+- Las pruebas específicas de este cambio están en `playbackFrames.test.js`, `replayMotion.test.js`,
+  `cameraMotion.test.js`, `drawnYaw.test.js`, `viewOverlap.test.js`, `loading.test.js`, `radioPortrait.test.js`
+  y `post.test.js`. Las verificaciones de cámara, dirección, reloj, repeticiones y HUD pasaron en ambos
+  proyectos. En la selección ampliada permanecen tres comparaciones de estado en `raceWorker.hudPit`
+  y un umbral de tráfico en `pistaFluida`, también fallidos en el registro previo al cambio.

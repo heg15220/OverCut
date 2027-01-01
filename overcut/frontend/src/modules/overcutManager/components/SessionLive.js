@@ -49,6 +49,7 @@ import useAutoSpeed from "./useAutoSpeed";
 import { IconCheck, IconExit, IconFlag, IconFuel, IconLock, IconNextEvent, IconPit, IconPlay, IconTimer, IconTyre, IconWrench } from "./icons";
 import { clockModeOf, createContinuity } from "./raceClock";
 import { sessionCarAt } from "./sessionClock";
+import { createPlaybackFrames } from "./playbackFrames";
 import { FoldToggle, ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
 import { LAYOUT, cardOpenOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
 import { QualiBanner, QualiPlate, QualiTower, SectorLights, TyreSets } from "./QualiHud";
@@ -284,6 +285,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   const [plans, setPlans] = useState(() => Object.fromEntries(users.map((user) => [user.id, startPlan(engine, kind)])));
   const [, setFrame] = useState(0);
   const tau = useRef(0);
+  const frames = useMemo(() => createPlaybackFrames(), []);
   const seen = useRef(0);
   const radioSeen = useRef(0);
   const phases = useRef({});
@@ -375,19 +377,9 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
 
   // The session clock: real time times the speed; the engine is run up to it every frame.
   useEffect(() => {
-    let last = performance.now();
     let lastPaint = 0;
-    let handle = 0;
-    const raf = typeof requestAnimationFrame !== "undefined" ? requestAnimationFrame : (fn) => setTimeout(() => fn(performance.now()), 50);
-    const cancel = typeof cancelAnimationFrame !== "undefined" ? cancelAnimationFrame : clearTimeout;
-    const tick = () => {
-      const time = performance.now();
-      const dt = Math.min(0.1, (time - last) / 1000);
-      last = time;
-      if (playRef.current.loading) {
-        handle = raf(tick);
-        return;
-      }
+    return frames.onAdvance((time, dt) => {
+      if (playRef.current.loading) return;
       if (playRef.current.playing && !engine.over) {
         playRef.current.auto.tick(tau.current);
         tau.current += dt * rateOf(playRef.current.auto.machine.speed);
@@ -400,11 +392,8 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
         lastPaint = time;
         repaint();
       }
-      handle = raf(tick);
-    };
-    handle = raf(tick);
-    return () => cancel(handle);
-  }, [engine, digest, continuity]);
+    });
+  }, [frames, engine, digest, continuity]);
 
   const now = tau.current;
   // HUD-4 status-strip-data: the session's local clock, air and track by the hour, and its rubber (engine/sessionSim).
@@ -504,7 +493,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   // free or in its zones, 2026 straight mode) copied onto the pose, as the race's trail does; Race3D eases them.
   const sample = useCallback(
     (car, at) => ({ ...continuity.pose(car, at, sessionCarAt(engineRef.current, car, at, circuit)), ...sessionWingsAt(engineRef.current, car.id, at) }),
-    [circuit, baseLap, continuity],
+    [circuit, continuity],
   );
 
   // RF-3D-04: the same engines and ambience as the race, one frame per repaint.
@@ -535,6 +524,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     if (!lastSegment) {
       nextSegment(engine);
       tau.current = 0;
+      frames.seek();
       continuity.frame(tau.current, "seek");
       seen.current = engine.events.length;
       setPlans(Object.fromEntries(users.map((user) => [user.id, startPlan(engine, kind)])));
@@ -548,6 +538,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     }
     runSegmentToEnd(engine, { autopilot: true });
     tau.current = engine.clock;
+    frames.seek();
     continuity.frame(tau.current, "seek");
     digest();
     repaint();
@@ -557,6 +548,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   const nextEvent = () => {
     runToNextSessionEvent(engine, { userIds: users.map((user) => user.id), from: tau.current });
     tau.current = Math.max(tau.current, engine.clock);
+    frames.seek();
     continuity.frame(tau.current, "seek");
     digest();
     repaint();
@@ -744,13 +736,14 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
                 setMirrorHeld(false);
                 setView("map");
               }}
-              circuit={circuit} year={year} cars={stageCars} focusId={focusId} mode={cameraMode} wet={engine.wetness || 0} weather={sessionWeather} session={lookSession} lights={0} safetyCar={null} teams={teams} onPick={setFocusId} labels={{ near: sessionTitle }} clock={tau} sample={sample} cameraBus={audio.cameraBus} crowd={{ session: kind, country: options.race?.country ?? null }} />
+              circuit={circuit} year={year} cars={stageCars} focusId={focusId} mode={cameraMode} wet={engine.wetness || 0} weather={sessionWeather} session={lookSession} lights={0} safetyCar={null} teams={teams} onPick={setFocusId} labels={{ near: sessionTitle }} clock={tau} frames={frames} sample={sample} cameraBus={audio.cameraBus} crowd={{ session: kind, country: options.race?.country ?? null }} />
         )}
         {!in3D && (
           <RaceStage
             circuit={circuit}
             year={year}
             cars={stageCars}
+            frameTime={now} epoch={frames.epoch}
             camera={{ mode: cameraMode === "map" ? "map" : cameraMode === "tv" ? "tv" : "follow", x: focusPose.x, y: focusPose.y, heading: focusPose.heading, rotate: cameraMode !== "tv", view: 130 }}
             wet={engine.wetness > 0.2}
             teams={teams}

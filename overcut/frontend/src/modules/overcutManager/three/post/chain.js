@@ -56,27 +56,59 @@ export const postPlanFor = (quality = "medium", { lens = false, bloom = false } 
 };
 
 /**
- * Draw the own car alone (camera layer `maskLayer`, view-look.json blur) in white into `target`:
- * the blur's mask. The caller puts the own car's meshes on that layer as well as layer 0.
+ * VIEW-05. Only the current onboard car is sharp. Do not retain the layer
+ * on a past subject when the viewer steps through the grid. The world is
+ * already updated once in the main pass, update only the rider for this one.
  */
-export const renderMask = (THREE, renderer, scene, camera, target, maskMaterial) => {
+export const renderMask = (THREE, renderer, scene, camera, target, maskMaterial, subject) => {
   const layers = camera.layers.mask;
-  const background = scene.background;
-  const override = scene.overrideMaterial;
-  const fog = scene.fog;
-  camera.layers.set(LOOK.blur.maskLayer);
-  scene.background = null;
-  scene.fog = null;
-  scene.overrideMaterial = maskMaterial;
-  renderer.setRenderTarget(target);
-  renderer.setClearColor(new THREE.Color(0, 0, 0), 1);
-  renderer.clear();
-  renderer.render(scene, camera);
-  renderer.setRenderTarget(null);
-  scene.overrideMaterial = override;
-  scene.background = background;
-  scene.fog = fog;
-  camera.layers.mask = layers;
+  const { background, overrideMaterial, fog, matrixWorldAutoUpdate } = scene;
+  const previous = renderer.getRenderTarget();
+  const color = renderer.getClearColor(new THREE.Color());
+  const alpha = renderer.getClearAlpha();
+  const marked = [];
+  const layer = LOOK.blur.maskLayer;
+  try {
+    subject.updateWorldMatrix(true, true);
+    subject.traverse((node) => {
+      if (!node.layers.isEnabled(layer)) {
+        node.layers.enable(layer);
+        marked.push(node);
+      }
+    });
+    camera.layers.set(layer);
+    scene.matrixWorldAutoUpdate = false;
+    scene.background = null;
+    scene.fog = null;
+    scene.overrideMaterial = maskMaterial;
+    renderer.setRenderTarget(target);
+    renderer.setClearColor(0, 1);
+    renderer.clear();
+    renderer.render(scene, camera);
+  } finally {
+    marked.forEach(node => node.layers.disable(layer));
+    scene.matrixWorldAutoUpdate = matrixWorldAutoUpdate;
+    scene.overrideMaterial = overrideMaterial;
+    scene.background = background;
+    scene.fog = fog;
+    camera.layers.mask = layers;
+    renderer.setRenderTarget(previous);
+    renderer.setClearColor(color, alpha);
+  }
+};
+
+// The first submission runs under the loader. Zero taps and zero drops
+// are identity passes, so link both without changing the image or leaving
+// either enabled on subsequent TV frames.
+export const updateOnboardPasses = (passes, { blur, maskTexture, lens, primeOnboard = false }) => {
+  if (passes.lens && lens) {
+    applyLens(passes.lens.uniforms, lens.drops || [], { aspect: lens.aspect });
+    passes.lens.enabled = primeOnboard || passes.lens.uniforms.dropCount.value > 0;
+  }
+  if (passes.motionBlur) {
+    passes.motionBlur.enabled = Boolean(blur && (primeOnboard || blur.enabled));
+    if (passes.motionBlur.enabled) applyBlur(passes.motionBlur.uniforms, blur, maskTexture || null);
+  }
 };
 
 /**
@@ -123,18 +155,31 @@ export const createPostChain = async ({ renderer, scene, camera, quality = "medi
     meter.needsSwap = false;
     meter.frame = 0;
     meter.value = null;
+    let pending = false;
+    let disposed = false;
     meter.render = (r, writeBuffer, readBuffer) => {
       meter.frame += 1;
-      if (meter.frame % every !== 0 && meter.value !== null) return;
+      if (pending || disposed || (meter.frame % every !== 0 && meter.value !== null)) return;
       copy.uniforms.tDiffuse.value = readBuffer.texture;
       const previous = r.getRenderTarget();
       r.setRenderTarget(target);
       quad.render(r);
-      r.readRenderTargetPixels(target, 0, 0, size, size, pixels);
       r.setRenderTarget(previous);
-      meter.value = meanLuminanceOf(pixels);
+      // Meter the last completed frame. A synchronous read every sixth
+      // frame forced the CPU to wait for the GPU in the middle of a pan.
+      if (r.readRenderTargetPixelsAsync) {
+        pending = true;
+        r.readRenderTargetPixelsAsync(target, 0, 0, size, size, pixels)
+          .then(() => { if (!disposed) meter.value = meanLuminanceOf(pixels); })
+          .catch(() => {}) // Keep the last reading across a lost context.
+          .finally(() => { pending = false; });
+      } else {
+        r.readRenderTargetPixels(target, 0, 0, size, size, pixels);
+        meter.value = meanLuminanceOf(pixels);
+      }
     };
     meter.dispose = () => {
+      disposed = true;
       target.dispose();
       copy.dispose();
       quad.dispose();
@@ -175,7 +220,8 @@ export const createPostChain = async ({ renderer, scene, camera, quality = "medi
     /** Mean display luminance of the last metered frame (0..1), null before the first or without a meter. */
     luminance: () => (meter ? meter.value : null),
     setSize: (w, h) => composer.setSize(w, h),
-    update: ({ grade, blur, maskTexture, lens: drops, bloom } = {}) => {
+    update: (params = {}) => {
+      const { grade, bloom } = params;
       // VIEW-19: the rig's bloom (rig.js lightRigFor bloom): on at night (medium) or always (high).
       if (bloom && passes.bloom) {
         passes.bloom.enabled = Boolean(bloom.enabled) && bloom.strength > 0;
@@ -183,13 +229,8 @@ export const createPostChain = async ({ renderer, scene, camera, quality = "medi
         passes.bloom.threshold = bloom.threshold;
         passes.bloom.radius = bloom.radius;
       }
-      // LOOK-C4: the drops of the onboard lens; with none the pass is skipped.
-      if (drops && passes.lens) {
-        applyLens(passes.lens.uniforms, drops.drops || [], { aspect: drops.aspect });
-        passes.lens.enabled = passes.lens.uniforms.dropCount.value > 0;
-      }
       if (grade && passes.grade) applyGrade(passes.grade.uniforms, grade);
-      if (blur && passes.motionBlur) applyBlur(passes.motionBlur.uniforms, blur, maskTexture || null);
+      updateOnboardPasses(passes, params);
     },
     dispose: () => {
       Object.values(passes).forEach((pass) => pass.dispose?.());

@@ -385,7 +385,7 @@ export function fitLevelCompound(level, asset, year, compound) {
  * arrives. Resolves nothing and never throws: if loading fails the
  * placeholder simply stays. `dress(level)` runs on each level as it arrives, still at rest (three/ownCar/ownCar.js).
  */
-export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = false, hero = closeUp, dress = null }) => {
+export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = false, hero = closeUp, dress = null, prepareLevel = null }) => {
   const car = new THREE.Group();
   car.name = "asset-car";
   car.add(placeholder);
@@ -543,9 +543,10 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
 
   const load = ({ entry, distance }) => {
     return loadGltf(entry.file, renderer)
-      .then((gltf) => {
+      .then(async (gltf) => {
         const object = levelFrom(gltf, asset, renderer);
         dress?.(object);
+        if (prepareLevel && levels.length) await prepareLevel(object);
         paintLevel(object);
         if (damageLook) applyDamage(object.userData.damageNodes, damageLook);
         levels.push(object);

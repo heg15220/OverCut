@@ -6,7 +6,7 @@
 import { priorityOf, PREFETCH } from "./cacheStore";
 import { prefetchPlan, gridModels } from "./prefetch";
 import { carAssetFor, circuitAssetFor, assetUrl } from "./manifest";
-import { gateRenderer } from "./compileGate";
+import { compileInBackground, createLevelQueue, gateRenderer } from "./compileGate";
 import { canRender3D, textureSupport, resetRender3DProbe } from "../support";
 import manifest from "../../data/manager-assets.json";
 
@@ -171,6 +171,54 @@ describe("shader compile gate (RNF-02)", () => {
     expect(variants).toEqual([a, b]);
     expect(view.getRenderTarget()).toBeNull();
     expect(view.properties.get(windowGlass).currentProgram).toBeDefined();
+  });
+
+  it("RF-3D-04, RNF-02. Warms the linear output, then restores the previous target even on driver failure", async () => {
+    const view = fakeRenderer({ parallel: true });
+    const output = {};
+    const previous = {};
+    const active = {};
+    const hidden = {};
+    view.finish();
+    view.setRenderTarget(previous);
+    const targets = [];
+    const orig = view.compile;
+    view.compile = (objects) => {
+      targets.push(view.getRenderTarget());
+      orig(objects);
+    };
+    const debris = {};
+    await compileInBackground(view, sceneOf(active), {}, { output, hidden: [sceneOf(hidden), undefined, sceneOf(debris)] });
+    expect(view.properties.get(debris).currentProgram).toBeDefined();
+    expect(targets[0]).toBe(output);
+    expect(view.getRenderTarget()).toBe(previous);
+    expect(view.properties.get(hidden).currentProgram).toBeDefined();
+    view.compile = () => { throw new Error("context closed"); };
+    await compileInBackground(view, sceneOf({}), {}, { output });
+    expect(view.getRenderTarget()).toBe(previous);
+  });
+
+  it("RF-3D-04, RNF-02. Batches new detail levels and cancels work on a closed scene", async () => {
+    const view = fakeRenderer({ parallel: true });
+    const compile = jest.spyOn(view, "compile");
+    const seen = {};
+    const skip = {};
+    view.finish();
+    const scene = sceneOf(skip);
+    const queued = [];
+    const prepare = createLevelQueue(roots => compileInBackground(view, scene, {}, { roots }), (fn) => queued.push(fn));
+    const a = prepare(sceneOf(seen));
+    const b = prepare(sceneOf({}));
+    expect(queued).toHaveLength(1);
+    expect(a).toBe(b);
+    expect(compile).not.toHaveBeenCalled();
+    queued[0]();
+    await a;
+    expect(compile).toHaveBeenCalledTimes(1);
+    expect(view.properties.get(seen).currentProgram).toBeDefined();
+    expect(view.properties.get(skip).currentProgram).toBeUndefined();
+    await compileInBackground(view, scene, {}, { cancelled: () => true });
+    expect(compile).toHaveBeenCalledTimes(1);
   });
 
   it("leaves renderers without parallel compile alone", () => {

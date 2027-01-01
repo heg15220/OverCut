@@ -86,16 +86,32 @@ export const recordReplay = (buffer, tau, ids, sampleAt) => {
   return buffer;
 };
 
-const unwrapAngle = (from, to) => {
-  let target = to;
-  while (target - from > Math.PI) target -= Math.PI * 2;
-  while (target - from < -Math.PI) target += Math.PI * 2;
-  return target;
-};
-// RF-SIM-01 / RF-3D-05: the engine's steering angles (rad) ease too, so a replayed wheel turns as smoothly as the live one.
-const EASED = ["x", "y", "progress", "lateral", "v", "rpm", "throttle", "steerRoad", "steerWheel", "laneS", "stopT"];
+// RF-3D-04/05, RNF-05. Clips stay at their native rate. A straight chord
+// per sample gave the camera a new velocity ten times a second in a turn.
+// Share a Hermite tangent on either side of each recorded pose.
+const PATH = ["progress", "lateral", "lineOffset", "laneS"];
+const ANGLES = ["heading", "roadHeading", "yaw"];
+const EASED = ["v", "rpm", "throttle", "brake", "steerRoad", "steerWheel", "stopT", "pitch", "roll", "lonG", "latG", "wingOpen", "frontWingOpen"];
+const connected = (a, b) => a && b && !!a.inPit === !!b.inPit && !!a.garage === !!b.garage && !!a.gone === !!b.gone &&
+  Math.abs((b.progress ?? 0) - (a.progress ?? 0)) <= 0.5;
+const tangent = (u, v) => u * v > 0 ? (2 * u * v) / (u + v) : 0;
+const arc = (delta) => Math.abs(delta) <= Math.PI ? delta : Math.atan2(Math.sin(delta), Math.cos(delta));
 
-/** Car `id` at race time `t` from the buffer: linear between the two frames around it (heading the short way), the rest from the nearer. */
+// Constrain the tangent along the path, not separately per map axis.
+// A car passing due north between two samples needn't have zero x velocity
+// at either sample. Clamping that component caused a kick in the onboards.
+// Harmonic speed times the mean of the unit vectors. Zero at stops and
+// reversals, at most twice either chord speed, invariant under rotation.
+function pathTangent(ax, ay, bx, by) {
+  if (ax * bx + ay * by <= 0) return { x: 0, y: 0 };
+  const u = Math.hypot(ax, ay);
+  const v = Math.hypot(bx, by);
+  return { x: (v * ax + u * bx) / (u + v), y: (v * ay + u * by) / (u + v) };
+}
+
+const point = (p) => Number.isFinite(p.x) && Number.isFinite(p.y);
+
+/** Draw at the requested instant, keeping event flags on the nearest sample. */
 export const replayPoseAt = (buffer, id, t) => {
   const frames = buffer.frames;
   if (!frames.length) return null;
@@ -114,12 +130,49 @@ export const replayPoseAt = (buffer, id, t) => {
   if (!a || !b) return a ? { ...a } : b ? { ...b } : null;
   const f = (t - frames[lo].tau) / (frames[hi].tau - frames[lo].tau || 1);
   const out = { ...(f < 0.5 ? a : b) };
-  // A car that went into or out of the pit lane, or crossed the line, between the two is not eased across it.
-  if (a.inPit !== b.inPit || Math.abs((b.progress ?? 0) - (a.progress ?? 0)) > 0.5) return out;
-  EASED.forEach((key) => {
+  if (f === 0 || !connected(a, b)) return out;
+  const before = frames[lo - 1];
+  const after = frames[hi + 1];
+  const prev = before?.poses[id];
+  const next = after?.poses[id];
+  const h = frames[hi].tau - frames[lo].tau;
+  const h0 = connected(prev, a) ? frames[lo].tau - before.tau : 0;
+  const h1 = connected(b, next) ? after.tau - frames[hi].tau : 0;
+  const w = f * (1 - f);
+  const offset = (d, m0, m1) => f * d + w * ((1 - f) * (m0 - d) + f * (d - m1));
+  const curve = (key, angle) => {
+    const start = a[key];
+    const end = b[key];
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return;
+    const d = angle ? arc(end - start) : end - start;
+    let m0 = d;
+    let m1 = d;
+    if (h0 > 0 && Number.isFinite(prev[key])) {
+      const diff = start - prev[key];
+      m0 = tangent((angle ? arc(diff) : diff) * h / h0, d);
+    }
+    if (h1 > 0 && Number.isFinite(next[key])) {
+      const diff = next[key] - end;
+      m1 = tangent(d, (angle ? arc(diff) : diff) * h / h1);
+    }
+    out[key] = start + offset(d, m0, m1);
+  };
+  if (point(a) && point(b)) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const left = h0 > 0 && point(prev) ? pathTangent((a.x - prev.x) * h / h0, (a.y - prev.y) * h / h0, dx, dy) : null;
+    const right = h1 > 0 && point(next) ? pathTangent(dx, dy, (next.x - b.x) * h / h1, (next.y - b.y) * h / h1) : null;
+    out.x = a.x + offset(dx, left?.x ?? dx, right?.x ?? dx);
+    out.y = a.y + offset(dy, left?.y ?? dy, right?.y ?? dy);
+  } else {
+    curve("x", false);
+    curve("y", false);
+  }
+  for (const key of PATH) curve(key, false);
+  for (const key of ANGLES) curve(key, true);
+  for (const key of EASED) {
     if (Number.isFinite(a[key]) && Number.isFinite(b[key])) out[key] = a[key] + (b[key] - a[key]) * f;
-  });
-  if (Number.isFinite(a.heading) && Number.isFinite(b.heading)) out.heading = a.heading + (unwrapAngle(a.heading, b.heading) - a.heading) * f;
+  }
   return out;
 };
 

@@ -77,7 +77,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { buildCar } from "./carModel";
 import { buildTrack } from "./trackScene";
-import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, reliefTowers, followTv, frame, garageShot, isOnboard, laneShot, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryCorrection, gantryShareOf, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
+import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, fitRig, reliefTowers, frame, garageShot, isOnboard, laneShot, modeForYear, onboardFor, onboardWobble, pitShot, roadRoughness, gantryCorrection, gantryShareOf, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
 import { layoutTags, tagPolicyOf } from "./nameTags";
 import { shiftRpmFor, wheelFrameOf } from "./wheelDisplay";
 import { boostEffectOf } from "../engine/turboBoost";
@@ -115,6 +115,7 @@ import { createAtlasCrowd } from "./atlas/surroundings";
 import { clearCrowd, publishCrowd } from "./crowd/registry";
 import { pruneOldCaches } from "./assets/loader";
 import { firstFrame } from "./assets/firstFrame";
+import { compileInBackground, createLevelQueue } from "./assets/compileGate";
 import LOOK from "../data/balance/view-look.json";
 import { applySkyDome, circuitIdFor, createSkyDome, lookAt, lookContextFor, lookIsStale } from "./sky";
 import { assetCastsShadow, atlasStemsOf, raceLightingSite, keyFillIntensitiesOf, lightRigFor, materialStemOf, shadowSetupFor } from "./lighting/rig";
@@ -145,7 +146,9 @@ import { carSprayOf, createSprayLayer, frameWeatherFor, isRaining, lensDrops, ra
 import { racingLine } from "./racingLine";
 import { poseAt } from "../engine/trackGeometry";
 import { roadRoomAt } from "../engine/trackData";
-import { drawnYawTarget, drawnYawAtRest, engineYawOf } from "./drawnYaw";
+import { beginCameraFrame, presentShot, scriptTower } from "./cameraMotion";
+import { createPlaybackFrames } from "../components/playbackFrames";
+import { drawnYawTarget, stepDrawnYaw, engineYawOf } from "./drawnYaw";
 import { VIEW_STEER_RATE, viewSteerFallback } from "../engine/sim/steering";
 import { viewWheelAngle } from "./steeringRig";
 import driverFigure from "../data/balance/driver-figure.json";
@@ -156,7 +159,6 @@ import { createPitCrewRig } from "./pitCrewRig";
 /** Milliseconds a frame may give to looking for relief towers (RNF-02). */
 const RELIEF_SLICE_MS = 6;
 
-const MASK_LAYER = LOOK.blur.maskLayer;
 const IK_MAX_DISTANCE = driverFigure.steer.ikMaxDistanceM;
 const SUN_DISTANCE = LOOK.sky.shadow.lightDistanceM;
 // VIEW-19: the steps the light's rain and ahead-dim are rounded to before a relight (lighting.quantise, RNF-07).
@@ -209,13 +211,6 @@ const relightScene = (state, { raining, rainFog, lightRain, aheadDim }) => {
       state.envKey = envKeyOf(now);
     });
   }
-};
-
-const unwrap = (from, to) => {
-  let target = to;
-  while (target - from > Math.PI) target -= Math.PI * 2;
-  while (target - from < -Math.PI) target += Math.PI * 2;
-  return target;
 };
 
 const SC_VIEW = broadcast.scView;
@@ -293,14 +288,14 @@ const marshalHeightOf = (state) => {
   return state.marshalHeight.read;
 };
 
-export default function Race3D({ active = true, onPhase, onFailure, circuit, year, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null, incidents = null, neutralWindows = null, finish = null, fullTank = false }) {
+export default function Race3D({ active = true, onPhase, onFailure, circuit, year, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, teams, onPick, labels, clock, frames, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null, incidents = null, neutralWindows = null, finish = null, fullTank = false }) {
   const ownTeams = useManager()?.career?.world?.teams;
   const mount = useRef(null);
   const props = useRef({});
-  props.current = { active, onPhase, onFailure, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd, incidents, neutralWindows, finish, fullTank };
+  props.current = { active, onPhase, onFailure, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, onPick, clock, frames, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd, incidents, neutralWindows, finish, fullTank };
   const world = useRef(null);
 
-  // Renderer, sky, sun and camera: once.
+  // Renderer, sky, sun and camera survive map switches within the season.
   useEffect(() => {
     const host = mount.current;
     const canvas = document.createElement("canvas");
@@ -389,10 +384,22 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
       raining: false, assetScene: null, detail: null,
       quality: level, qualityLevel: LOOK.quality.levels[level], sparks, smoke, debris, marshals, wallTeams, smokeLight: new THREE.Color(1, 1, 1), exposure: createExposure(), post: null, dome: null, look: null, lookCtx: null,
       track: null, carObjects: new Map(), tags: new Map(), pitCrew: null, safetyCar: null, rig: [], camState: {},
-      cam: { pos: new THREE.Vector3(0, 50, 0), look: new THREE.Vector3(), heading: 0 }, last: performance.now(),
+      cam: { pos: new THREE.Vector3(0, 50, 0), look: new THREE.Vector3(), heading: 0 },
     };
     world.current = state;
     let disposed = false;
+    const parallel = renderer.extensions.has("KHR_parallel_shader_compile");
+    if (parallel) {
+      state.prepareLevel = createLevelQueue((roots) => {
+        if (disposed || state.failed) return undefined;
+        // Splitting out the satin wing creates its own shader variant.
+        // Prepare the final paint before linking, not on the first close-up.
+        for (const root of roots) state.wetPaint.trackCar(root);
+        const boot = state.boot;
+        const output = state.post?.composer?.readBuffer ?? null;
+        return compileInBackground(renderer, scene, camera, { output, roots, cancelled: () => disposed || state.failed || state.boot !== boot });
+      });
+    }
     // The safety car waits behind the grid in the opening shot: asked for before the grid, it is there in time.
     if (scInEra(year)) primeSafetyCar(renderer);
     const skyReady = createSkyDome()
@@ -451,22 +458,19 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     };
     canvas.addEventListener("click", click);
 
-    let frame = 0;
+    let detach = null;
     const fail = (error) => {
       if (disposed || state.failed) return;
       state.failed = true;
+      detach?.();
       if (error) console.error("OverCut WebGL", error);
       props.current.onFailure?.();
     };
     const lostContext = () => fail();
     canvas.addEventListener("webglcontextlost", lostContext);
-    const loop = () => {
-      frame = 0;
+    const loop = (now, dt) => {
       if (disposed || !props.current.active || state.failed) return;
       try {
-        const now = performance.now();
-        const dt = Math.min(0.1, (now - state.last) / 1000);
-        state.last = now;
         const boot = state.boot;
         const action = boot.next(now, props.current.onPhase);
         if (action === "map") {
@@ -474,28 +478,50 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
           return;
         }
         if (action === "draw") {
-          step(state, props.current, dt);
+          if (state.preparing === boot) return;
+          const prepareGrid = state.prepared !== boot && !boot.ready && parallel;
+          step(state, props.current, dt, !boot.ready && !prepareGrid);
+          // RF-3D-04, RNF-02. Post renders into a buffer and bypasses the
+          // canvas compile gate. Link the visible grid (including cars out
+          // of this lens) while the loader is still holding the clocks.
+          if (prepareGrid) {
+            state.preparing = boot;
+            const cancelled = () => disposed || state.failed || state.boot !== boot;
+            const output = state.post?.composer?.readBuffer ?? null;
+            // An incident can reveal all of these mid-pan. In particular
+            // the first instanced shards were stalling the Singapore sprint.
+            const hidden = [state.crowd?.group, debris.object, smoke.object, sparks.object, marshals.object, rain, sprayMesh];
+            compileInBackground(renderer, scene, camera, { output, cancelled, hidden }).finally(() => {
+              if (cancelled()) return;
+              state.prepared = boot;
+              state.preparing = null;
+            });
+            return;
+          }
           const before = renderer.info.render.frame;
           if (state.post) state.post.render(dt);
           else renderer.render(scene, camera);
           if (!boot.ready && renderer.info.render.frame !== before) boot.submitted(renderer.getContext());
         }
-        frame = requestAnimationFrame(loop);
       } catch (error) {
         fail(error);
       }
     };
-    state.resume = () => {
-      if (disposed || frame || state.failed) return;
+    state.resume = (player) => {
+      if (disposed || detach || state.failed) return undefined;
       resize();
-      state.last = performance.now();
-      frame = requestAnimationFrame(loop);
+      state.resumed = true;
+      detach = (player || createPlaybackFrames()).onDraw(loop);
+      return () => {
+        detach?.();
+        detach = null;
+      };
     };
 
     return () => {
       disposed = true;
       state.disposed = true;
-      cancelAnimationFrame(frame);
+      detach?.();
       canvas.removeEventListener("webglcontextlost", lostContext);
       observer?.disconnect();
       canvas.removeEventListener("click", click);
@@ -526,13 +552,11 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
       host.removeChild(overlay);
       world.current = null;
     };
-  }, []);
+  }, [year]);
 
   // Keep the WebGL context, decoded assets, camera grid and shader
   // programs when the map takes over. The loop sleeps until TV returns.
-  useEffect(() => {
-    if (active) world.current?.resume();
-  }, [active]);
+  useEffect(() => (active ? world.current?.resume(frames) : undefined), [active, frames, year]);
 
   // The circuit: rebuilt when it changes.
   useEffect(() => {
@@ -540,6 +564,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     if (!state) return undefined;
     const boot = firstFrame(performance.now());
     state.boot = boot;
+    state.resumed = true;
     state.effectsReady.then(boot.effectsReady);
     // RF-3D-01. Request the mesh before the temporary track, crowd and cars
     // are built. Kick off Basis in parallel with the cache read.
@@ -769,7 +794,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
       const asset = carAssetFor(year, car.teamId);
       const object = own3D
         ? createOwnCar({ ...own3D, year, number: ownNumberOf(own3D.team, mate), compound: car.compound, tcam: mate ? "#f5e400" : "#111318", renderer: state.renderer })
-        : asset ? createAssetCar({ asset, placeholder: procedural, renderer: state.renderer, year }) : procedural;
+        : asset ? createAssetCar({ asset, placeholder: procedural, renderer: state.renderer, year, prepareLevel: state.prepareLevel }) : procedural;
       object.userData.carId = car.id;
       if (object.userData.firstLevel) firstLevels.push(object.userData.firstLevel);
       // The driver in his helmet of this season and the team's suit (three/assets/helmets.js; RF-3D-02, RF-3D-05).
@@ -860,7 +885,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
  * against the corner, dive under braking and squat under power, steering lock
  * from the radius it is turning on and wheels that roll at its speed.
  */
-function step(state, props, dt) {
+function step(state, props, dt, primeOnboard) {
   const { cars = [], wet, lights, sc: scSnapshot, safetyCar, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray: sprayGiven, humidity } = props;
   const { camera, circuit } = state;
   if (!circuit) return;
@@ -877,6 +902,8 @@ function step(state, props, dt) {
     const byId = new Map(cars.map((item) => [item.car.id, item]));
     recordReplay(replayBuffer, liveTau, [...byId.keys()], (id, t) => (sample ? sample(byId.get(id).car, t) : byId.get(id).pose));
   }
+  const tau = replayed ? replayed.tau : liveTau;
+  const { cut: resetMotion, elapsed: simDt } = beginCameraFrame(state, tau, dt, replayed ? plan : null, props.frames?.epoch);
   const focusId = replayed ? plan.subjectId ?? props.focusId : props.focusId;
   // SRS 6.2: an onboard the cars of this season did not carry is filmed by the chase camera
   // (a replay angle may use the replay-only close-up, cameras.json).
@@ -899,9 +926,6 @@ function step(state, props, dt) {
     }
   } else state.replayAngle = null;
   const onboard = isOnboard(mode);
-  const tau = replayed ? replayed.tau : liveTau;
-  const simDt = tau !== null && state.lastTau !== undefined ? Math.max(0, tau - state.lastTau) : dt;
-  if (tau !== null) state.lastTau = tau;
 
   // Poses: live from the clock where the view gave us one, otherwise as handed over; in a replay, from the buffer.
   const rawItems = cars.map((item) => {
@@ -937,14 +961,32 @@ function step(state, props, dt) {
 
   let focus = null;
   const drawn = [];
-  const smooth = (rate) => 1 - Math.exp(-rate * Math.max(simDt, dt * 0.5));
+  const smooth = (rate) => -Math.expm1(-rate * simDt);
   items.forEach((item) => {
     const entry = state.carObjects.get(item.car.id);
     if (!entry) return;
     const { pose, car } = item;
     const object = entry.object;
     object.visible = !pose.gone;
-    if (pose.gone) return;
+    if (pose.gone) {
+      entry.last = null;
+      return;
+    }
+    // A replay, a seek or a return from the map is a new starting pose.
+    // The distance from the abandoned frame is not vehicle motion.
+    if (resetMotion || !entry.last) {
+      entry.last = entry.ride = entry.pitLaneMode = null;
+      entry.pitLaneCarry = false;
+      entry.lateral = lateralTarget.get(car.id) ?? 0;
+      entry.speed = Number.isFinite(pose.v) ? pose.v : 0;
+      entry.turn = entry.latAcc = entry.lonAcc = 0;
+      entry.steer = pose.steerRoad ?? 0;
+      entry.steerWheel = pose.steerWheel ?? 0;
+      entry.pitch = THREE.MathUtils.clamp((-(pose.pitch || 0) * Math.PI) / 180, -0.06, 0.04);
+      entry.roll = 0;
+      entry.yaw = engineYawOf(pose) ? drawnYawTarget(pose, pose.heading) : pose.heading;
+      object.rotation.z = entry.pitch;
+    }
     // HUD-PIT HP-0: the sideways offset, into and out of the pit lane too (three/pitLanePose.js; HP-4 fills it).
     pitLanePose(entry, pose, { target: lateralTarget.get(car.id) ?? 0, blend: Math.min(1, smooth(1.6)), atlas: state.circuit?.pit?.atlas });
     // Development QA (PISTA-FLUIDA PF-1): the pose drawn this frame, for browser checks through window.__ocView.
@@ -960,7 +1002,7 @@ function step(state, props, dt) {
       const speed = Number.isFinite(pose.v) ? pose.v : travelled / simDt;
       // start-procedure.md §1: towards the motion, but on the road never further than viewSafety.yaw.maxSlipDeg from the
       // road's heading (a car crawling sideways in the first-corner jam was drawn across the road, three/drawnYaw.js).
-      const yawWanted = drawnYawTarget(pose, Math.atan2(z - entry.last.z, x - entry.last.x));
+      const motion = Math.atan2(z - entry.last.z, x - entry.last.x);
       // Yaw follows the direction of travel, eased so sample joints never show. INCIDENTS INC-5: the engine's own yaw
       // (a spin, a car stopped across the road) is followed even standing still, and much faster (raceClock already
       // eases it between snapshots by the shortest arc).
@@ -968,9 +1010,8 @@ function step(state, props, dt) {
       // RF-3D-03: align with the garage even after motion falls below the yaw threshold.
       // Otherwise the last diagonal approach can leave the nose across a live Atlas lane.
       const align = !engineYaw && state.circuit?.pit?.atlas && pose.inPit && pose.pitPhase === "STATIONARY";
-      const target = align ? unwrap(entry.yaw, pose.heading) : travelled > 0.05 || engineYaw ? unwrap(entry.yaw, yawWanted) : unwrap(entry.yaw, drawnYawAtRest(pose, entry.yaw));
       const previousYaw = entry.yaw;
-      entry.yaw += (target - entry.yaw) * Math.min(1, smooth(engineYaw ? 40 : 14));
+      entry.yaw = stepDrawnYaw(pose, previousYaw, motion, travelled, simDt, align);
       const yawRate = (entry.yaw - previousYaw) / simDt;
       const accel = (speed - (entry.speed ?? speed)) / simDt;
       entry.speed = speed;
@@ -1010,7 +1051,7 @@ function step(state, props, dt) {
       });
       object.userData.sync?.();
       entry.turn = yawRate;
-    } else if (!entry.last) entry.yaw = pose.heading;
+    }
     entry.last = { x, z };
     // Development only (QUALI-DRIVERS Q-SIM): where the focused car is drawn, frame by frame, for browser checks of its
     // speed (window.__ocDrawTrace: [{tau, x, z, inPit, garage}], the last 3600 frames).
@@ -1139,14 +1180,12 @@ function step(state, props, dt) {
 
   // The safety pass (CAM-3 no-overlap-view): no two silhouettes inside one another, each correction counted.
   if (drawn.length > 1) {
-    // PISTA-FLUIDA PF-4 (a): with its memory between frames, the push eased in and out (createSafetyPass); a replay, a
-    // seek or a jump of the clock starts it again.
+    // PF-4: preserve the correction throughout each live shot and clip. Only reset on a time discontinuity.
     if (!state.safetyPass) state.safetyPass = createSafetyPass();
-    if (replayed || simDt > 0.2) state.safetyPass.reset();
     const box = boxSpecFor(year);
     box.incidents = props.incidents;
     box.time = tau;
-    const fixes = state.safetyPass.frame(drawn, box, replayed ? null : Math.min(simDt, 0.1));
+    const fixes = state.safetyPass.frame(drawn, box, resetMotion ? null : Math.min(simDt, 0.1));
     countOverlap(state.safetyPass.last);
     fixes.forEach((fix, id) => {
       const entry = drawn.find((item) => item.id === id);
@@ -1158,7 +1197,7 @@ function step(state, props, dt) {
         focus.z += fix.dz;
       }
     });
-  }
+  } else state.safetyPass?.reset();
   // RF-3D-03/05. Resolve tyre contact after the overlap pass, at the
   // final displayed coordinates. Pit jacks and incident poses keep their offsets.
   for (const entry of state.carObjects.values()) {
@@ -1345,6 +1384,14 @@ function step(state, props, dt) {
   if (focus) {
     const cam = state.cam;
     const inGarage = focus.item?.pose?.garage && mode !== "heli";
+    const subjectId = focus.item?.car?.id ?? null;
+    const lensDt = simDt > 0 || tau === 0 ? dt : 0;
+    if (state.lensMode !== mode || state.lensSubject !== subjectId) {
+      state.camState = {};
+      state.lensSubject = subjectId;
+      state.lensMode = mode;
+      state.onAir = null;
+    }
     // CAM-2: the zone cameras are drawn with the race seed (the circuit and year when the live view
     // gives none), and the TV frame opens for two when the focused car is racing a rival.
     state.camState.seed = seed ?? seedOf(`${circuit.splineId ?? circuit.id ?? ""}|${year ?? ""}`);
@@ -1352,7 +1399,7 @@ function step(state, props, dt) {
     // onboard lens is the season's, and the helicopter swings round on the race clock.
     state.camState.aspect = camera.aspect;
     state.camState.year = Number.isFinite(year) ? year : null;
-    state.camState.simDt = Math.max(dt, Math.min(simDt, 0.5));
+    state.camState.simDt = simDt;
     if (mode === "tv") {
       const rival = tvRival(ordered, focus.item?.car?.id, state.carObjects);
       focus.rival = rival ? { x: rival.object.position.x, z: rival.object.position.z } : null;
@@ -1361,7 +1408,6 @@ function step(state, props, dt) {
     // CAM-3 pit-sequence / garage exit: on TV (not on a camera the viewer picked, not in a replay)
     // the stop of the car on air is told with the pit cameras, on the race clock (RNF-05).
     const subjectPose = focus.item?.pose;
-    const subjectId = focus.item?.car?.id ?? null;
     let seqCam = null;
     if (mode === "tv" && !replayed && !lockCam) {
       const was = state.pitSeq;
@@ -1393,19 +1439,24 @@ function step(state, props, dt) {
     // A script shot drawn from its camera (also to keep one on air a little longer: TV pacing below).
     const drawScript = (id, kind, rigCam = null) => {
       if (kind === "script") return scriptShot(id, focus, circuit, { gridCount: cars.length, world, aspect: camera.aspect });
-      if (kind === "onboard" || kind === "chase" || kind === "heli") return frame(id, focus, circuit, state.rig, state.camState, dt, world);
+      if (kind === "onboard" || kind === "chase" || kind === "heli") return frame(id, focus, circuit, state.rig, state.camState, lensDt, world);
       if (kind === "rig" && rigCam) {
         state.camState.lockCam = rigCam;
-        const drawn = frame("tv", focus, circuit, state.rig, state.camState, dt, world);
+        const drawn = frame("tv", focus, circuit, state.rig, state.camState, lensDt, world);
         state.camState.lockCam = lockCam;
         return drawn;
       }
       return null;
     };
+    if (!scripted || inGarage || scripted.camType !== "rig") state.camState.scriptTower = null;
     if (scripted && !inGarage) {
       const id = scripted.cameraId;
       const kind = scripted.camType;
-      scriptRigCam = kind === "rig" ? rigCamOfType(state.rig, String(id).slice(4), focus) : null;
+      if (kind === "rig") {
+        // Keep the selected tower for this script beat. Re-selecting the
+        // nearest one per frame fought the occlusion substitute (A-B-A-B).
+        scriptRigCam = scriptTower(state.camState, state.rig, id, focus);
+      }
       scriptShotOn = drawScript(id, kind, scriptRigCam);
       if (scriptShotOn && scriptRigCam) scriptBus = { id: scriptRigCam.id, kind: scriptRigCam.type };
       if (scriptShotOn && !scriptBus) scriptBus = { id, kind: kind === "script" ? "script" : kind === "onboard" ? "onboard" : kind };
@@ -1425,11 +1476,11 @@ function step(state, props, dt) {
         if (shotSc && Math.hypot(shotSc.pos.x - scFocus.x, shotSc.pos.z - scFocus.z) > SC_VIEW.pitCamMaxM) shotSc = null;
         if (shotSc) used = { id: cam, kind: "pit" };
       } else if (cam === "heli" || cam === "chase") {
-        shotSc = frame(cam, scFocus, circuit, state.rig, state.camState, dt, world);
+        shotSc = frame(cam, scFocus, circuit, state.rig, state.camState, lensDt, world);
         used = { id: cam, kind: cam };
       }
       if (!shotSc) {
-        shotSc = frame("chase", scFocus, circuit, state.rig, state.camState, dt, world);
+        shotSc = frame("chase", scFocus, circuit, state.rig, state.camState, lensDt, world);
         used = { id: "chase", kind: "chase" };
       }
       return { shot: shotSc, bus: { ...used, subject: "safetyCar" } };
@@ -1461,7 +1512,7 @@ function step(state, props, dt) {
         incidentDraw = { type: "incident", phase: "live", rigCam, key: `incident:${incidentOn.key}:live` };
         if (rigCam) {
           state.camState.lockCam = rigCam;
-          scriptShotOn = frame("tv", focus, circuit, state.rig, state.camState, dt, world);
+          scriptShotOn = frame("tv", focus, circuit, state.rig, state.camState, lensDt, world);
           state.camState.lockCam = lockCam;
           scriptBus = { id: rigCam.id, kind: rigCam.type };
         }
@@ -1513,7 +1564,7 @@ function step(state, props, dt) {
           : seqCam
             ? { key: `pit:${seqCam}`, kind: "pit", draw: { type: "pit", cam: seqCam } }
             : { key: "tv", kind: "tv", draw: { type: "tv" } };
-      state.wallSec = (state.wallSec || 0) + dt;
+      state.wallSec = (state.wallSec || 0) + lensDt;
       const was = state.onAir || null;
       // The garage (a car parked in it) is no switch to wait for: it is taken at once.
       let paced = want.kind === "garage" ? { key: want.key, kind: want.kind, since: state.wallSec, lastTopAt: was?.lastTopAt ?? -Infinity, held: false, holdable: false } : paceCut(was, { key: want.key, kind: want.kind, now: state.wallSec, top: isTopCut(want.kind) && was?.kind !== want.kind, punctual: want.kind === "pit" && (want.key === "pit:garage" || simDt < dt * broadcast.zonesPolicy.fastForward.enterX), holdable: want.holdable !== false, age: was?.key === "tv" ? state.camState.shotSec : null });
@@ -1537,7 +1588,7 @@ function step(state, props, dt) {
             kept = drawn ? { shot: drawn, bus: { id: d.cam, kind: "pit" }, sc: null, seq: null, key: d.key } : null;
           } else if (d.rigCam) {
             state.camState.lockCam = d.rigCam;
-            const drawn = frame("tv", focus, circuit, state.rig, state.camState, dt, world);
+            const drawn = frame("tv", focus, circuit, state.rig, state.camState, lensDt, world);
             state.camState.lockCam = lockCam;
             kept = drawn ? { shot: drawn, bus: { id: d.rigCam.id, kind: d.rigCam.type }, sc: null, seq: null, key: d.key } : null;
           } else kept = { shot: null, bus: null, sc: null, seq: null, key: null };
@@ -1557,7 +1608,7 @@ function step(state, props, dt) {
     let shot = null;
     if (inGarage) shot = garageShot(focus);
     else if (scriptShotOn) shot = scriptShotOn;
-    else if (seqCam === "chase") shot = frame("chase", focus, circuit, state.rig, state.camState, dt, world);
+    else if (seqCam === "chase") shot = frame("chase", focus, circuit, state.rig, state.camState, lensDt, world);
     else if (seqCam === "lane") {
       // The camera that goes with the car along the lane, on a clock that stands still with the race.
       state.laneClock = (state.laneClock || 0) + Math.min(dt, simDt);
@@ -1566,14 +1617,14 @@ function step(state, props, dt) {
       state.laneFor = laneFor;
       const lane = laneShot(state.laneCam, { focus, pose: subjectPose, circuit, world, tau: state.laneClock });
       state.laneCam = lane.state;
-      shot = lane.shot || frame("chase", focus, circuit, state.rig, state.camState, dt, world);
+      shot = lane.shot || frame("chase", focus, circuit, state.rig, state.camState, lensDt, world);
       if (lane.state && lane.state.n !== state.laneShotN) shot.snap = true;
       state.laneShotN = lane.state?.n;
     } else if (seqCam) shot = pitShot(seqCam, focus, circuit, state.pitRig || [], state.pitBox, world);
     if (shot && seqCam && state.lastSeqCam !== seqCam) shot.snap = true;
     state.lastSeqCam = seqCam;
     if (seqCam !== "lane") state.laneCam = null;
-    if (!shot) shot = frame(mode, focus, circuit, state.rig, state.camState, dt, world);
+    if (!shot) shot = frame(mode, focus, circuit, state.rig, state.camState, lensDt, world);
     if (pacedSnap) shot.snap = true;
     if (!replayed) state.lastReplayKey = null;
     if (replayed && state.lastReplayKey !== `${plan.at}|${replayed.angle.from}`) {
@@ -1590,13 +1641,13 @@ function step(state, props, dt) {
     // RF-3D-04 QA: every cut (the shot on air changes: another script shot, pit shot, tower or mode) counted
     // on the host with the shot's kind, for tests and captures (an onboard snapped every frame is not a cut).
     if (state.host) {
-      const cs = state.camState || {};
+      const cs = state.camState;
       const tvCam = cs.tvCam;
       const fallback = `${mode}:fallback:${cs.fallbackKey ?? "-"}${cs.fallbackCovered ? ":covered" : ""}${cs.fastForward ? ":ff" : ""}`;
       const label = scriptKey ? `script:${scriptKey.split("|")[0]}` : seqCam ? `pit:${seqCam}` : tvCam && mode === "tv" ? `tv:${tvCam.type}${cs.fastForward ? ":ff" : ""}` : cs.fallback && mode === "tv" ? fallback : mode;
       // The same camera with only the fast-forward tag changed (the speed crossed fastForward.enterX) is
       // no cut on screen: the key leaves the tag out.
-      const key = `${label.replace(/:ff$/, "")}|${scriptKey ? "" : seqCam === "lane" ? state.laneCam?.n : tvCam?.id ?? ""}`;
+      const key = `${label.replace(/:ff$/, "")}|${scriptKey ? shot.cameraId ?? "" : seqCam === "lane" ? state.laneCam?.n : tvCam?.id ?? ""}`;
       if (key !== state.cutKey) {
         state.cutKey = key;
         state.cuts = (state.cuts || 0) + 1;
@@ -1607,33 +1658,10 @@ function step(state, props, dt) {
         cs.cutWhy = null;
       }
     }
-    // A shot that comes already smoothed (`held`: the helicopter's damped bearing, CAM-C1) is taken as it is.
-    if (!shot.tracking) cam.pan = null;
-    if (shot.tracking) {
-      camera.fov = followTv(cam, shot, focus, Math.min(simDt, 0.5));
-    } else if (shot.snap || shot.held || cam.pos.distanceTo(shot.pos) > 120) {
-      cam.pos.copy(shot.pos);
-      cam.look.copy(shot.look);
-      cam.lookVel = null;
-    } else {
-      // The camera eases in race time: at 10x the cars cover ten times the road per frame, and a lens
-      // easing in wall-clock time would trail tens of metres behind its car (out of a long-lens TV shot).
-      const ease = Math.max(dt, Math.min(simDt, 0.5));
-      cam.pos.lerp(shot.pos, Math.min(1, ease * (shot.lag ?? 30)));
-      if (shot.critDamp) {
-        // The TV lens on a critically damped spring (framing.byType critDamp): no overshoot.
-        if (!cam.lookVel) cam.lookVel = new THREE.Vector3();
-        ["x", "y", "z"].forEach((axis) => {
-          const next = critDampStep(cam.look[axis], cam.lookVel[axis], shot.look[axis], shot.critDamp, ease);
-          cam.look[axis] = next.x;
-          cam.lookVel[axis] = next.v;
-        });
-      } else {
-        cam.lookVel = null;
-        cam.look.lerp(shot.look, Math.min(1, ease * (shot.lookLag ?? 10)));
-      }
-    }
-    if (!shot.tracking) camera.fov += (shot.fov - camera.fov) * Math.min(1, shot.snap ? 1 : dt * 3);
+    const target = scBus ? state.scFocus : focus;
+    const lensKey = [mode, scBus ? "safetyCar" : subjectId, inGarage ? "garage" : scriptKey ?? seqCam ?? "",
+      shot.cameraId ?? "", shot.boom ? "boom" : "", state.lastReplayKey ?? "", camera.aspect].join("|");
+    camera.fov = presentShot(cam, shot, target, lensKey, simDt);
     camera.near = shot.near ?? 0.3;
     camera.updateProjectionMatrix();
     camera.position.copy(cam.pos);
@@ -1641,6 +1669,8 @@ function step(state, props, dt) {
     // clock (the view's own time when there is none), never Math.random (RNF-05).
     state.viewTime = (state.viewTime || 0) + dt;
     const mount = !inGarage && scriptBus?.kind === "onboard" ? onboardFor(scriptBus.id) : !inGarage && !scriptBus && onboard ? onboardFor(mode) : null;
+    // Hold the filter through a pause; avoid amplitude jumps on alternating short/long frames.
+    if (simDt > 0) state.shakeStep = state.shakeStep == null ? simDt : state.shakeStep + (simDt - state.shakeStep) * smooth(cameraData.follow.chase.lag);
     const shakeSeed = seedOf(`${focus.item?.car?.id ?? ""}|${mode}`);
     const rider = mount && !seqCam ? focus.entry : null;
     // RF-3D-04: an onboard from the driver's own eyes (driver-figure.json hideOwnHeadOnboards) does not see
@@ -1664,8 +1694,8 @@ function step(state, props, dt) {
         const offAxis = Number.isFinite(pose.lateral) ? (pose.lineOffset ?? 0) + pose.lateral : NaN;
         const kerb = onKerb(kerbZonesFor(circuit), focus.share, offAxis, cameraData.shakeModel.kerbReachM);
         const rough = roadRoughness(state.heightAt, focus.share, circuit.length);
-        wobble = onboardWobble(mount.shake, { speed: focus.speed || 0, tSec: tau ?? state.viewTime, seed: shakeSeed, kerb, rough });
-      } else if (mount.shake) lift = shakeOffset(mount.shake, focus.speed || 0, tau ?? state.viewTime, shakeSeed);
+        wobble = onboardWobble(mount.shake, { speed: focus.speed || 0, tSec: tau ?? state.viewTime, seed: shakeSeed, kerb, rough, step: state.shakeStep ?? 0 });
+      } else if (mount.shake) lift = shakeOffset(mount.shake, focus.speed || 0, tau ?? state.viewTime, shakeSeed, state.shakeStep ?? 0);
       const placed = carBodyFrame(cam.pos, cam.look, rider.object.position, { yaw: rider.yaw, pitch: rider.pitch || 0, roll: rider.object.rotation.x }, wobble);
       placed.pos.y += lift;
       placed.look.y += lift;
@@ -1674,7 +1704,7 @@ function step(state, props, dt) {
       camera.lookAt(placed.look);
     } else {
       camera.up.set(0, 1, 0);
-      if (mount?.shake) camera.position.y += shakeOffset(mount.shake, focus.speed || 0, tau ?? state.viewTime, shakeSeed);
+      if (mount?.shake) camera.position.y += shakeOffset(mount.shake, focus.speed || 0, tau ?? state.viewTime, shakeSeed, state.shakeStep ?? 0);
       camera.lookAt(cam.look);
     }
     // Development QA (start-procedure.md §2): window.__ocDebugCam = { pos: [x, y, z], look: [x, y, z], fov, up: [x, y, z] }
@@ -1802,15 +1832,17 @@ function step(state, props, dt) {
       const cloud = state.look ? state.look.cloud : raining ? 1 : 0;
       let blur = blurParams({ speedMps: 0, quality: state.quality });
       let maskTexture = null;
-      if (rider && state.post.passes?.motionBlur) {
-        blur = blurParams({ speedMps: focus.speed || 0, yawRate: focus.turn || 0, aspect: camera.aspect, quality: state.quality });
-        if (blur.enabled) {
+      if (state.post.passes?.motionBlur) {
+        if (rider) blur = blurParams({ speedMps: focus.speed || 0, yawRate: focus.turn || 0, aspect: camera.aspect, quality: state.quality });
+        // Link the mask during the first frame under the loading screen.
+        // On a dry TV grid the first onboard cut would otherwise pay for
+        // both the mask material and the blur shader at racing speed.
+        if (blur.enabled || primeOnboard) {
           if (!state.mask) {
             const size = state.renderer.getSize(new THREE.Vector2());
             state.mask = { target: new THREE.WebGLRenderTarget(Math.max(1, Math.round(size.x / 2)), Math.max(1, Math.round(size.y / 2))), material: new THREE.MeshBasicMaterial({ color: "#ffffff", fog: false }) };
           }
-          rider.object.traverse((node) => node.layers.enable(MASK_LAYER));
-          renderMask(THREE, state.renderer, state.scene, camera, state.mask.target, state.mask.material);
+          renderMask(THREE, state.renderer, state.scene, camera, state.mask.target, state.mask.material, focus.entry.object);
           maskTexture = state.mask.target.texture;
         }
       }
@@ -1827,7 +1859,7 @@ function step(state, props, dt) {
       }
       // VIEW-19: the grade of the moment (day, dusk, night, rain profiles) and the rig's bloom.
       const grade = lightRig ? gradeFor({ cloud, profile: lightRig.grade }) : gradeFor(cloud);
-      state.post.update({ grade, blur, maskTexture, lens: { drops: lens, aspect: camera.aspect }, bloom: lightRig ? lightRig.bloom : { enabled: false, strength: 0, threshold: 1, radius: 0 } });
+      state.post.update({ grade, blur, maskTexture, primeOnboard, lens: { drops: lens, aspect: camera.aspect }, bloom: lightRig ? lightRig.bloom : { enabled: false, strength: 0, threshold: 1, radius: 0 } });
       if (state.qualityLevel?.autoExposure) {
         // A cut keeps the previous shot's exposure (cutExposure); the meter reads the last drawn frame.
         const shotKey = cameraBus?.current?.id ?? mode;

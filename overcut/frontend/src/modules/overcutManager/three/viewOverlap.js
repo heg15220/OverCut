@@ -19,6 +19,7 @@
  * engine bugs, not to hide them (viewOverlap2024/1988.test.js run the 64 races of SIM-2).
  */
 
+import { critDampStep } from "./damping";
 import broadcast from "../data/balance/broadcast.json";
 import raceSim from "../data/balance/race-sim.json";
 import { LATERAL, lateralSpecFor } from "../engine/sim/lateral";
@@ -239,24 +240,32 @@ export const createSafetyPass = (rate = OVERLAP.smoothRateMps, omega = OVERLAP.s
         const want = result.fixes.get(car.id) || { dx: 0, dz: 0 };
         let now;
         if (!smooth) now = { dx: want.dx, dz: want.dz, vx: 0, vz: 0 };
+        else if (!shown.has(car.id) && !result.fixes.has(car.id)) return;
         else {
           // A critically damped spring towards the push this frame asks for, its speed within `rate`: the push comes and
           // goes with a continuous speed (no kink on screen either).
           const was = shown.get(car.id) || { dx: 0, dz: 0, vx: 0, vz: 0 };
-          let vx = was.vx + (omega * omega * (want.dx - was.dx) - 2 * omega * was.vx) * dt;
-          let vz = was.vz + (omega * omega * (want.dz - was.dz) - 2 * omega * was.vz) * dt;
-          const speed = Math.hypot(vx, vz);
-          if (speed > rate) {
-            vx *= rate / speed;
-            vz *= rate / speed;
-          }
-          now = { dx: was.dx + vx * dt, dz: was.dz + vz * dt, vx, vz };
+          // Semi-implicit Euler oscillates at long frame intervals (notably
+          // 50 ms at 18 rad/s). Limit both displacement and final velocity.
+          const x = critDampStep(was.dx, was.vx, want.dx, omega, dt);
+          const z = critDampStep(was.dz, was.vz, want.dz, omega, dt);
+          const dx = x.x - was.dx;
+          const dz = z.x - was.dz;
+          const distance = Math.hypot(dx, dz);
+          const speed = Math.hypot(x.v, z.v);
+          const kPos = distance > rate * dt ? rate * dt / distance : 1;
+          const kVel = speed > rate ? rate / speed : 1;
+          now = { dx: was.dx + kPos * dx, dz: was.dz + kPos * dz, vx: x.v * kVel, vz: z.v * kVel };
           // PF-4 ronda 3: the spring never owes more than maxOwedMetres of a push (two cars never drawn inside each other).
           const gap = Math.hypot(want.dx - now.dx, want.dz - now.dz);
           if (Number.isFinite(maxOwed) && gap > maxOwed) {
             const k = 1 - maxOwed / gap;
             now.dx += (want.dx - now.dx) * k;
             now.dz += (want.dz - now.dz) * k;
+            // Keep the remaining velocity proportional to the residual.
+            // A large forced correction would otherwise slingshot past it.
+            now.vx *= 1 - k;
+            now.vz *= 1 - k;
           }
           const owed = Math.hypot(want.dx - now.dx, want.dz - now.dz);
           if (owed > box.tolerance) {

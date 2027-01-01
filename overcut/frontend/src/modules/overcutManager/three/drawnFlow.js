@@ -33,7 +33,7 @@ import { createContinuity, liveCarAt } from "../components/raceClock";
 import liveView from "../data/balance/live-view.json";
 import { offRoadMotion, onRacingLine } from "./racingLine";
 import * as viewOverlap from "./viewOverlap";
-import { drawnYawTarget } from "./drawnYaw";
+import { stepDrawnYaw } from "./drawnYaw";
 
 const frac = (value) => value - Math.floor(value);
 const unwrap = (from, to) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
@@ -102,7 +102,7 @@ export const watchDrawnFlow = ({ year, teamId = null, seed, circuit: ref = null,
       if (memo) {
         const travelled = Math.hypot(item.pose.x - memo.rx, item.pose.y - memo.ry);
         const motion = Math.atan2(item.pose.y - memo.ry, item.pose.x - memo.rx);
-        if (travelled > 0.05) yaw += (unwrap(yaw, drawnYawTarget(item.pose, motion)) - yaw) * Math.min(1, 1 - Math.exp(-14 * dt));
+        yaw = stepDrawnYaw(item.pose, yaw, motion, travelled, dt);
       }
       item.yaw = yaw;
     });

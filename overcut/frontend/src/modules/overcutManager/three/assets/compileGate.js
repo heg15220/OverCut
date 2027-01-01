@@ -45,20 +45,25 @@ const isDrawable = (object) => object.isMesh || object.isPoints || object.isLine
  * once per object, not per material: deduplicating first turns a 1 s compile of
  * the race grid into a few milliseconds.
  */
-const pendingObjects = (renderer, scene) => {
+const pendingObjects = (renderer, scene, roots, hidden) => {
   const seen = new Set();
   const list = [];
   let transmissive = false;
   // Hidden procedural stand-ins and inactive LODs can outnumber the
   // visible grid. Their own first visible frame will pass this gate.
-  scene.traverseVisible((object) => {
+  const collect = (object) => {
     if (!isDrawable(object)) return;
     if (!transmissive && materialsOf(object).some((material) => material.transmission > 0)) transmissive = true;
     const fresh = materialsOf(object).filter((material) => !seen.has(material) && !renderer.properties.get(material).currentProgram);
     if (!fresh.length) return;
     fresh.forEach((material) => seen.add(material));
     list.push(object);
-  });
+  };
+  if (roots) roots.forEach((root) => root.traverseVisible(collect));
+  else scene.traverseVisible(collect);
+  // Only opt-in groups revealed by a cut, weather or impact. Do not warm
+  // the entire hidden procedural circuit or the spare car levels.
+  hidden?.forEach((root) => root?.traverse(collect));
   return { list, transmissive };
 };
 
@@ -80,27 +85,38 @@ const nextSlice = (fn) => (typeof requestAnimationFrame !== "undefined" ? reques
  * the renderer goes while a program links (three's own version then throws
  * inside a timer and never resolves).
  */
-export const compileInBackground = (renderer, scene, camera) =>
+export const compileInBackground = (renderer, scene, camera, { output = null, cancelled = null, roots = null, hidden = null } = {}) =>
   new Promise((resolve) => {
     const programs = new Set();
+    const deadline = performance.now() + GIVE_UP_MS;
+    const stop = () => cancelled?.() || performance.now() >= deadline;
     let objects;
     let transmissive;
     try {
-      ({ list: objects, transmissive } = pendingObjects(renderer, scene));
+      ({ list: objects, transmissive } = pendingObjects(renderer, scene, roots, hidden));
     } catch {
       resolve();
       return;
     }
-    if (transmissive && !target) target = new WebGLRenderTarget(1, 1);
-    const variantTarget = transmissive ? target : null;
+    if (!output && transmissive && !target) target = new WebGLRenderTarget(1, 1);
+    const variantTarget = !output && transmissive ? target : null;
     // Three gathers lights from the entire target scene on every compile.
     // Amortise that traversal over small batches while keeping RAF slices short.
-    const compileBatch = (batch) => {
-      renderer.compile(subset(batch), camera, scene);
+    const compileBatch = (batch, into) => {
+      // EffectComposer draws the world to a linear buffer. Compiling it
+      // against the final canvas would warm different shader variants.
+      const previous = renderer.getRenderTarget();
+      try {
+        if (into !== previous) renderer.setRenderTarget(into);
+        renderer.compile(subset(batch), camera, scene);
+      } finally {
+        if (into !== previous) renderer.setRenderTarget(previous);
+      }
       batch.forEach((object) => materialsOf(object).forEach((material) => programs.add(renderer.properties.get(material)?.currentProgram)));
     };
     let index = 0;
     const compileSome = () => {
+      if (stop()) return resolve();
       const started = performance.now();
       try {
         while (index < objects.length && performance.now() - started < SLICE_MS) {
@@ -108,17 +124,9 @@ export const compileInBackground = (renderer, scene, camera) =>
           index += batch.length;
           if (variantTarget) {
             const opaque = batch.filter((object) => !materialsOf(object).some((material) => material.transparent || material.transmission > 0));
-            if (opaque.length) {
-              const previous = renderer.getRenderTarget();
-              try {
-                renderer.setRenderTarget(variantTarget);
-                compileBatch(opaque);
-              } finally {
-                renderer.setRenderTarget(previous);
-              }
-            }
+            if (opaque.length) compileBatch(opaque, variantTarget);
           }
-          compileBatch(batch);
+          compileBatch(batch, output);
         }
       } catch {
         index = objects.length;
@@ -127,6 +135,7 @@ export const compileInBackground = (renderer, scene, camera) =>
       else waitReady();
     };
     const waitReady = () => {
+      if (stop()) return resolve();
       try {
         programs.forEach((program) => {
           // A program released meanwhile (material disposed, view closed) has no GL object left to ask.
@@ -140,6 +149,29 @@ export const compileInBackground = (renderer, scene, camera) =>
     };
     compileSome();
   });
+
+/**
+ * Link new detail levels before exposing them to a long lens. Batch team
+ * mates arriving in the same frame and keep the previous LOD on screen.
+ * This is independent of the canvas gate (the world can render offscreen).
+ */
+export function createLevelQueue(compile, schedule = nextSlice) {
+  let batch = null;
+  return (object) => {
+    if (!batch) {
+      const roots = [];
+      const ready = new Promise((resolve) => schedule(resolve))
+        .then(() => {
+          batch = null;
+          return compile(roots);
+        })
+        .catch(() => undefined); // A driver without the extension draws normally.
+      batch = { roots, ready };
+    }
+    batch.roots.push(object);
+    return batch.ready;
+  };
+}
 
 export const gateRenderer = (renderer) => {
   if (!renderer || renderer[GATED] || typeof renderer.compile !== "function") return renderer;

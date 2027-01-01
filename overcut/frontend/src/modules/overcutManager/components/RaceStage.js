@@ -13,7 +13,8 @@
  * the camera transform and the upright labels change.
  */
 
-import React, { useId, useMemo } from "react";
+import React, { useId, useLayoutEffect, useMemo, useRef } from "react";
+import { overheadTurn } from "../three/damping";
 import { offsetSpan, pathOf, poseAt } from "../engine/trackGeometry";
 import { CarTop } from "./carShapes";
 import { readableOn } from "./atoms";
@@ -174,10 +175,15 @@ const SafetyCar = () => (
  * The stage. `cars` is a list of { car, pose, row } already timed by the
  * clock; `camera` is { mode, x, y, heading, zoom }.
  */
-export default function RaceStage({ circuit, year, cars, camera, wet, teams, safetyCar, focusId, onPick, labels }) {
+export default function RaceStage({ circuit, year, cars, camera, frameTime, epoch, wet, teams, safetyCar, focusId, onPick, labels }) {
   const uid = useId().replace(/:/g, "");
   const near = camera.mode !== "map";
   const art = useTrackArt(circuit, near, wet, teams, uid);
+  // Commit only a displayed orientation. Extra HUD renders (including
+  // StrictMode) cannot spin the overhead camera while the clock is held.
+  const lastTurn = useRef(null);
+  const turn = near && camera.rotate ? overheadTurn(lastTurn.current, focusId, epoch, frameTime, camera.heading) : null;
+  useLayoutEffect(() => { lastTurn.current = turn; }, [turn]);
   const { box } = circuit;
   const span = Math.max(box.maxX - box.minX, box.maxY - box.minY);
 
@@ -215,7 +221,7 @@ export default function RaceStage({ circuit, year, cars, camera, wet, teams, saf
   }
 
   // Overhead cameras: world in metres, transformed around the camera point.
-  const rotate = camera.rotate ? -(deg(camera.heading) + 90) : 0;
+  const rotate = turn ? -(deg(turn.yaw) + 90) : 0;
   const scale = VIEW_W / camera.view;
   const anchorY = camera.rotate ? VIEW_H * 0.6 : VIEW_H * 0.5;
   const transform = `translate(${VIEW_W / 2} ${anchorY}) scale(${scale}) rotate(${rotate}) translate(${-camera.x} ${-camera.y})`;

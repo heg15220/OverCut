@@ -213,7 +213,7 @@ export const laneShot = (prev, { focus, pose, circuit, world = null, tau = 0 }) 
   if (!state.cam) return { state, shot: null };
   const pos = new THREE.Vector3(state.cam.x, state.cam.y, state.cam.z);
   const look = new THREE.Vector3(focus.x, (field ? focus.y || 0 : 0) + FRAMING.aimUpM, focus.z);
-  const shot = { pos, look, fov: fovFor(LANE.width, pos.distanceTo(look)), critDamp: RIG.critDamp, lookLag: RIG.critDamp, cameraId: "lane", camType: "pit", abs: Boolean(field) };
+  const shot = { pos, look, fov: fovFor(LANE.width, pos.distanceTo(look)), critDamp: RIG.critDamp, lookLag: RIG.critDamp, cameraId: "lane", camType: "pit", panWithCar: true, abs: Boolean(field) };
   if (state.n !== prev?.n) shot.snap = true;
   return { state, shot };
 };
@@ -260,5 +260,5 @@ export const pitShot = (id, focus, circuit, pitRig, box = null, world = null) =>
   const aimAt = cam.aim === "box" && at ? new THREE.Vector3(at.x, base + FRAMING.aimUpM, at.y) : new THREE.Vector3(focus.x, base + FRAMING.aimUpM, focus.z);
   const distance = pos.distanceTo(aimAt);
   const fov = fovFor(cam.width, distance);
-  return { pos, look: aimAt, fov, critDamp: RIG.critDamp, lookLag: RIG.critDamp, cameraId: id, camType: "pit", abs: real };
+  return { pos, look: aimAt, fov, critDamp: RIG.critDamp, lookLag: RIG.critDamp, cameraId: id, camType: "pit", panWithCar: cam.aim !== "box", abs: real };
 };
