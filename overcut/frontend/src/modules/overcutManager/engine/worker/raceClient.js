@@ -56,6 +56,7 @@ export const applyTick = (mirror, tick) => {
   mirror.yellowZones = tick.yellowZones || [];
   mirror.fastestLap = tick.fastestLap;
   mirror.teamOrders = tick.teamOrders;
+  mirror.teamSwaps = tick.teamSwaps || {};
   mirror.restartLap = tick.restartLap;
   tick.trail.forEach((shot) => {
     const last = mirror.snapshots[mirror.snapshots.length - 1];

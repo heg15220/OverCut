@@ -12,8 +12,7 @@
  *                                   has setTactics and the era's commandsFor allows them; battle assist only
  *                                   in an era with KERS or ERS (SRS §6).
  *   tacticValue(car, key), tacticsPatch(car, toggles, key, value)
- *                                   the car's tactic as the engine has it, and the whole set to send with one
- *                                   changed (§2.8 setTactics(state, carId, {avoidKerbs, cleanAir, battleAssist})).
+ *                                   A linked driver receives just the changed key. The older engine takes a full set.
  *   mirrorDamage(mirror, view)      a worker tick's `snapshot[i].damage` (or `view.damage[i]`) into the
  *                                   mirror's cars as car.damageLive (view data only, RNF-05).
  *   damageOf(car)                   the car's damage now: §1.7 {frontWing, floor, puncture, lossSecPerLap}
@@ -81,8 +80,9 @@ export const tacticsFor = ({ commands, supports, energyModes = [], defenceKeys =
 /** The car's tactic as the engine has it (car.tactics, SIM-7); off until the engine says otherwise. */
 export const tacticValue = (car, key) => Boolean(car && car.tactics && car.tactics[key]);
 
-/** The full set of the era's tactics with one changed, as setTactics takes it. */
+/** Never pin unrelated settings from a potentially older worker frame. */
 export const tacticsPatch = (car, toggles, key, value) => {
+  if (car?.tacticPins) return { [key]: Boolean(value) };
   const patch = Object.fromEntries(toggles.map((name) => [name, tacticValue(car, name)]));
   patch[key] = Boolean(value);
   return patch;

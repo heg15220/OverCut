@@ -13,6 +13,15 @@ test.each([
   expect(radioTurns({ kind: "driver-ai" }, line, "Carlos")).toEqual([{ pilot: true, text: line }]);
 });
 
+test("radio reads back each specific toggle, its cancellation and the return to pace", () => {
+  const messages = ["avoidKerbs", "cleanAir", "battleAssist"].flatMap((key) => [
+    radioOrderText("setTactics", { [key]: true }), radioOrderText("setTactics", { [key]: false }),
+    radioOrderText("followPace", key),
+  ]);
+  expect(messages.every(Boolean)).toBe(true);
+  expect(new Set(messages).size).toBe(messages.length);
+});
+
 test("race control, orders, driver and engineer are separate and keyboard accessible", () => {
   const close = jest.fn();
   const entries = [

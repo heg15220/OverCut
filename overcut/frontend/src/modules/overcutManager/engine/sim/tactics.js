@@ -12,6 +12,7 @@
  */
 
 import physicsData from "../../data/balance/race-physics.json";
+import { teamFightBlocked } from "../teamOrders";
 
 /** OVERTAKE-AI §3.1: the attacks A1..A15 (0 = none). Stored per pair in `tac.tactic[i·n + j]` (Uint8). */
 export const TACTIC = Object.freeze({
@@ -471,6 +472,8 @@ export const defenceStep = (state, ops, spec = tacticsSpec()) => {
     const a = sim.ahead[i];
     if (a < 0 || !sim.active[i] || !sim.active[a] || sim.inPit[i] !== 0 || sim.inPit[a] !== 0 || sim.lapDiff[i] !== 0) continue;
     if (!(sim.gapS[i] <= ops.triggerOf(i) * D.gateFactor)) continue;
+    const team = state.cars[i].teamId;
+    if (state.cars[i].isUser && state.cars[a].teamId === team && teamFightBlocked(state, team)) continue;
     // A cover is made at speed into a braking zone (never off the grid or pulling away: defence.minKmh).
     if (!(sim.v[a] * 3.6 >= D.minKmh)) continue;
     // Already fighting (a claim, a pass, side by side, or the attacker pulling out on a DRS straight): no new move.

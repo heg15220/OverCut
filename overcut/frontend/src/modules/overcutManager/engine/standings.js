@@ -19,7 +19,31 @@ import { adjustConstructorStandings, adjustDriverStandings } from "./history";
 export const emptySeason = (year) => ({ year, results: [], drivers: {}, teams: {} });
 
 export const constructorsTitleAwarded = (year) => year >= 1958;
-const bestCarOnly = (year) => year < 1979;
+export const bestCarOnly = (year) => year < 1979;
+
+// Both the television graphics and the classified result must score the same
+// session. Sprint points belong to this round, outside the GP multiplier.
+export const scoreSprint = (rows, era) => {
+  const driverPoints = {};
+  const teamPoints = {};
+  for (const row of rows) {
+    const points = row.status === "finished" ? era.sprintPoints?.[row.position - 1] : 0;
+    if (!points) continue;
+    driverPoints[row.driverId] = (driverPoints[row.driverId] || 0) + points;
+    teamPoints[row.teamId] = (teamPoints[row.teamId] || 0) + points;
+  }
+  return { driverPoints, teamPoints };
+};
+
+export const scoreWeekend = (race, sprint) => {
+  const scores = scoreRace(race);
+  if (sprint) {
+    for (const key of ["driverPoints", "teamPoints"]) {
+      for (const [id, value] of Object.entries(sprint[key] || {})) scores[key][id] = (scores[key][id] || 0) + value;
+    }
+  }
+  return scores;
+};
 
 /**
  * Points for one classification. `rows` are in finishing order with a status;
@@ -99,20 +123,54 @@ export const recordRace = (season, summary) => {
   return season;
 };
 
-const compare = (a, b) => b.total - a.total || b.wins - a.wins || b.podiums - a.podiums || (a.best ?? 99) - (b.best ?? 99);
+// A second and a third are both podiums, but they are not interchangeable
+// on countback. Keep the aggregate fallback for legacy saves without rows.
+export const finishCounts = (season, key) => {
+  const counts = new Map();
+  for (const race of season.results || []) {
+    for (const row of race.rows || []) {
+      if (row.status !== "finished" || !row.position) continue;
+      const id = row[key];
+      if (!counts.has(id)) counts.set(id, []);
+      const places = counts.get(id);
+      places[row.position] = (places[row.position] || 0) + 1;
+    }
+  }
+  return counts;
+};
+
+export function comparePlaces(a = [], b = []) {
+  for (let i = 1; i < Math.max(a.length, b.length); i++) {
+    const difference = (b[i] || 0) - (a[i] || 0);
+    if (difference) return difference;
+  }
+  return 0;
+}
+
+const byChampionship = (season, key) => {
+  let records;
+  return (a, b) => {
+    const lead = b.total - a.total || b.wins - a.wins;
+    if (lead) return lead;
+    records ||= finishCounts(season, key);
+    return comparePlaces(records.get(a[key]), records.get(b[key])) || b.podiums - a.podiums || (a.best ?? 99) - (b.best ?? 99);
+  };
+};
+
+export const driverScheme = (career) => career.customSeason ? {} : career.world.regulations?.pointsScheme ||
+  { bestResults: countingRoundsFor(career.season.year, career.world.races.length || 1) };
 
 export const driverStandings = (career) => {
   const season = career.season;
   const rounds = career.world.races.length;
-  const scheme = career.customSeason ? {} : career.world.regulations?.pointsScheme ||
-    { bestResults: countingRoundsFor(season.year, rounds || 1) };
+  const scheme = driverScheme(career);
   const rows = Object.values(season.drivers)
     .map((row) => {
       const total = counted(Object.fromEntries(row.points.map((value, i) => [i + 1, value])), scheme, rounds);
       const gross = row.points.reduce((sum, value) => sum + value, 0);
       return { ...row, total, gross, dropped: gross - total };
     })
-    .sort(compare)
+    .sort(byChampionship(season, "driverId"))
     .map((row, index) => ({ ...row, position: index + 1 }));
   // SRS 6.4: real exclusions (1997 Schumacher, only if the situation reproduces; strict mode only).
   return adjustDriverStandings(career, rows);
@@ -129,7 +187,7 @@ export const constructorStandings = (career) => {
         : row.points;
       return { ...row, teamId, total };
     })
-    .sort(compare)
+    .sort(byChampionship(season, "teamId"))
     .map((row, index) => ({ ...row, position: index + 1 }));
   // SRS 6.4: real exclusions (2007 McLaren from the constructors', strict mode only).
   return adjustConstructorStandings(career, rows);

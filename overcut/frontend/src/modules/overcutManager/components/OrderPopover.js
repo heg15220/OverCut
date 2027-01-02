@@ -14,8 +14,8 @@
  * balance (RNF-07).
  */
 
-import React, { useEffect, useRef } from "react";
-import { cardWord } from "./texts";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
+import { cardWord, t } from "./texts";
 import { PANEL } from "./driverCardModel";
 
 const LEVELS = PANEL.effects.levels;
@@ -23,10 +23,18 @@ const LEVELS = PANEL.effects.levels;
 /** The word of an effect: its kind's sense ("more wear", "faster", "charges"…) or "same". */
 export const effectWord = (effect) => (effect.segments === 0 ? cardWord("effect.same") : cardWord(`effect.${effect.kind}.${effect.sense}`));
 
-export const EffectBars = ({ effect }) => {
+const deltaWord = ({ kind, delta }) => {
+  const decimals = kind === "time" ? 2 : 1;
+  const n = Math.abs(delta).toFixed(decimals);
+  const sign = Number(n) === 0 ? "" : delta > 0 ? "+" : "−";
+  return sign + t(n.replace(".", ","), n) + (kind === "time" ? " s" : " pp");
+};
+
+export const EffectBars = ({ effect, numeric = false }) => {
   if (!effect) return null;
   const word = effectWord(effect);
-  const label = cardWord("effect.label", { what: cardWord(`effect.kind.${effect.kind}`), word, n: effect.segments, of: LEVELS });
+  const delta = numeric && Number.isFinite(effect.delta) ? deltaWord(effect) : null;
+  const label = cardWord("effect.label", { what: cardWord(`effect.kind.${effect.kind}`), word, n: effect.segments, of: LEVELS }) + (delta ? " · " + delta : "");
   return (
     <span className="dc-effect" data-kind={effect.kind} data-sense={effect.sense} data-segments={effect.segments} aria-label={label} title={label}>
       <span className="dc-effect__bars" aria-hidden="true">
@@ -34,7 +42,7 @@ export const EffectBars = ({ effect }) => {
           <i key={index} className={index < effect.segments ? "is-on" : ""} />
         ))}
       </span>
-      <span className="dc-effect__word">{word}</span>
+      <span className="dc-effect__word">{delta || word}</span>
     </span>
   );
 };
@@ -43,8 +51,15 @@ export const EffectBars = ({ effect }) => {
  * The orders of one column: `options` are { value, label, effects } (driverCardModel *Options with their words),
  * `value` the order now. Category or scale alike: only the current one is marked (Dots' "category" mode, §3.6 test 4).
  */
-export const OrderList = ({ label, options, value, onPick }) => (
+export const OrderList = ({ label, options, value, onPick, pace = false }) => (
   <div className="dc-orders" role="radiogroup" aria-label={label}>
+    {pace && (
+      <div className="dc-pace-legend" title={t("Estimación por vuelta frente al ritmo normal. Desgaste en puntos porcentuales.", "Estimate per lap vs standard pace. Wear in percentage points.")}>
+        <span>{t("Por vuelta vs. normal", "Per lap vs standard")}</span>
+        <span>{t("Tiempo", "Time")}</span>
+        <span>{t("Desgaste", "Wear")}</span>
+      </div>
+    )}
     {options.map((option) => (
       <button
         type="button"
@@ -61,7 +76,7 @@ export const OrderList = ({ label, options, value, onPick }) => (
         </span>
         <span className="dc-order__effects">
           {option.effects.map((effect) => (
-            <EffectBars key={effect.kind} effect={effect} />
+            <EffectBars key={effect.kind} effect={effect} numeric={pace} />
           ))}
         </span>
       </button>
@@ -69,8 +84,21 @@ export const OrderList = ({ label, options, value, onPick }) => (
   </div>
 );
 
-export const OrderPopover = ({ title, onClose, children, kind = "orders" }) => {
+export const OrderPopover = ({ title, onClose, children, kind = "orders", driver }) => {
   const root = useRef(null);
+  // Keep the keyboard in this driver's dialog across live updates. Do not
+  // steal focus if the user has already moved to another driver or control.
+  useLayoutEffect(() => {
+    if (kind !== "pace") return undefined;
+    const panel = root.current;
+    const opener = document.activeElement;
+    if (!opener?.matches(".dc-col__hit") || !panel?.closest(".dc")?.contains(opener)) return undefined;
+    const target = panel.querySelector('.dc-order[aria-checked="true"]') || panel.querySelector("button");
+    target?.focus({ preventScroll: true });
+    return () => {
+      if (panel.contains(document.activeElement) && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [kind]);
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
     const key = (event) => {
@@ -79,10 +107,18 @@ export const OrderPopover = ({ title, onClose, children, kind = "orders" }) => {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [onClose]);
+  // Escape belongs to the active panel before the immersive race shell.
+  const panelKey = (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    event.stopPropagation();
+    onClose();
+  };
   return (
-    <div ref={root} className="dc-pop" role="dialog" aria-label={title} data-kind={kind}>
+    <div ref={root} className="dc-pop" role="dialog" aria-label={title} data-kind={kind} onKeyDown={panelKey}>
       <header className="dc-pop__head">
         <b>{title}</b>
+        {driver && <span>{driver}</span>}
         <button type="button" className="mn-icon-btn dc-pop__close" onClick={onClose} aria-label={cardWord("close")} title={cardWord("close")}>
           ×
         </button>

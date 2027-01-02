@@ -13,8 +13,8 @@
  *            below it, and a health figure under them. Hover: a passive chart; click: the column's orders,
  *            each with two effects as segment bars with words (driverCardModel *Options), sent on the pick
  *   fight    gap ahead and behind with their trend over the last laps (our own row)
- *   pit      the stop call, the stop plan (delay, drop, window, damage advice, compounds), "More orders" (defence,
- *            risk, the tactics toggles; category pickers) and the pit dialog; while the car is in the pit lane the
+ *   pace     live time and wear deltas, with per-driver tactical exceptions and a link back to pace
+ *   pit      the stop call, the stop plan and the pit dialog. While the car is in the pit lane the
  *            columns give way to the stop's clock (lane time → stop time in gold → both → total dimmed)
  *   radio    each order goes out over the card (the engineer) and the driver answers; the engineer's calls too
  *
@@ -29,10 +29,11 @@ import { lifePercent, tyresAt } from "./raceReadouts";
 import { DEFENCE_KEYS, RISK_KEYS } from "../engine/sim";
 import RACE_ERAS from "../data/balance/race-eras.json";
 import HUD from "../data/balance/hud.json";
-import { Meter, Segmented, TYRE_COLORS, Tyre, readableOn } from "./atoms";
-import { Dots, TyreTemp, stageWord } from "./Broadcast";
+import { Meter, TYRE_COLORS, Tyre, readableOn } from "./atoms";
+import { TyreTemp, stageWord } from "./Broadcast";
 import { TYRE_TEMP, createTempTrend, loadRaceTyres, pushTempSample, tempTrendOf, tyreCOf, tyreTempVerdict, tyreWindowOf } from "./tyreTempHud";
-import { TACTIC_HINT, TACTIC_LABEL, adviceText, damageLines, damageOf, damageVerdict, lossText, tacticValue, tacticsFor, tacticsPatch } from "./tacticsHud";
+import { adviceText, damageLines, damageOf, damageVerdict, lossText, tacticsFor } from "./tacticsHud";
+import { PaceTactics } from "./PaceTactics";
 import { FoldToggle } from "./HudZones";
 import { EnergyGauge } from "./energyGauge";
 import { energyGaugeOf } from "./energyModel";
@@ -43,13 +44,14 @@ import { OrderList, OrderPopover, PeekChart } from "./OrderPopover";
 import { vscDeltaText } from "./hudSafetyCar";
 import {
   IconArrowDown, IconArrowUp, IconBolt, IconCamera, IconClock, IconFlag, IconFrontWing, IconFuel, IconGauge,
-  IconHeadset, IconPit, IconPitBoard, IconPuncture, IconRadio, IconTyre, IconWrench,
+  IconPit, IconPitBoard, IconPuncture, IconRadio, IconTyre, IconWrench,
 } from "./icons";
-import { BOOST, COMPOUND, COMPOUND_LETTER, DEFENCE, ERS, INCIDENT, MIX, MODE, RISK, STATUS, cardWord, lapTime, t } from "./texts";
+import { BOOST, COMPOUND, COMPOUND_LETTER, ERS, INCIDENT, MIX, MODE, STATUS, cardWord, lapTime, t } from "./texts";
 import CarDamageMap from "./CarDamageMap";
 import { damageMapOf, damageWords, hasPartDamage } from "./incidentModel";
 import { TweenNumber } from "./motion";
 import "./styles/driverCard.css";
+import "./styles/paceOrders.css";
 
 /**
  * HUD-R2 (DESIGN.md §6.5; RF-SIM-03, RNF-09): the tyre as an instrument - the compound's ring with its letter and,
@@ -498,8 +500,9 @@ export default function DriverCard({
         return { ...option, effects, label: MODE[option.value]() };
       });
       return (
-        <OrderPopover title={cardWord("pace")} onClose={close}>
-          <OrderList label={cardWord("pace")} options={withAuto("pace", options)} value={valueOf("pace", car.mode)} onPick={(mode) => (mode === "auto" ? order("pace", cardWord("auto.option"), "setAuto", "pace", true) : order("pace", MODE[mode](), "setMode", mode))} />
+        <OrderPopover title={cardWord("pace")} onClose={close} kind="pace" driver={car.name}>
+          <OrderList pace label={cardWord("pace")} options={withAuto("pace", options)} value={valueOf("pace", car.mode)} onPick={(mode) => (mode === "auto" ? order("pace", cardWord("auto.option"), "setAuto", "pace", true) : order("pace", MODE[mode](), "setMode", mode))} />
+          <PaceTactics car={car} tactics={tactics} linked={supports?.("followPace")} command={command} onSaid={onSaid} />
         </OrderPopover>
       );
     }
@@ -539,41 +542,6 @@ export default function DriverCard({
       return (
         <OrderPopover title={cardWord("col.boost")} onClose={close}>
           <OrderList label={cardWord("boost.level")} options={options} value={car.boost || "race"} onPick={(level) => order("boost", BOOST[level](), "setBoost", level)} />
-        </OrderPopover>
-      );
-    }
-    if (open === "more") {
-      return (
-        <OrderPopover title={cardWord("more.title", { name: car.name })} onClose={close} kind="more">
-          {tactics.defence.some((style) => DEFENCE[style]) && (
-            <div className="lv-ctl">
-              <span>{t("Defensa", "Defence")}</span>
-              <Dots mode="category" label={t("Defensa", "Defence")} value={car.defence} onChange={(style) => order("tactic", DEFENCE[style](), "setDefence", style)} options={tactics.defence.filter((style) => DEFENCE[style]).map((style) => ({ value: style, label: DEFENCE[style]() }))} />
-            </div>
-          )}
-          {tactics.overtakeRisk.some((level) => RISK[level]) && (
-            <div className="lv-ctl">
-              <span>{t("Ataque", "Attack")}</span>
-              <Dots mode="category" label={t("Riesgo al adelantar", "Overtaking risk")} value={car.overtakeRisk} onChange={(level) => order("tactic", RISK[level](), "setOvertakeRisk", level)} options={tactics.overtakeRisk.filter((level) => RISK[level]).map((level) => ({ value: level, label: RISK[level]() }))} />
-            </div>
-          )}
-          {tactics.toggles.map((key) => (
-            <div className="lv-ctl" key={key} title={TACTIC_HINT[key]()} data-tactic={key}>
-              <span>{TACTIC_LABEL[key]()}</span>
-              <Segmented
-                label={TACTIC_LABEL[key]()}
-                value={tacticValue(car, key) ? "on" : "off"}
-                onChange={(value) => {
-                  command("setTactics", car.id, tacticsPatch(car, tactics.toggles, key, value === "on"));
-                  if (onSaid) onSaid({ carId: car.id, kind: "tactic", value: `${TACTIC_LABEL[key]()}: ${value === "on" ? t("Sí", "On") : t("No", "Off")}` });
-                }}
-                options={[
-                  { value: "off", label: t("No", "Off") },
-                  { value: "on", label: t("Sí", "On") },
-                ]}
-              />
-            </div>
-          ))}
         </OrderPopover>
       );
     }
@@ -648,6 +616,7 @@ export default function DriverCard({
       className={`lv-card dc${running ? "" : " is-out"}${flag ? " is-folded" : ""}${focused ? " is-focus" : ""}${fold && !fold.open ? " is-collapsed" : ""}`}
       aria-label={car.name}
       data-zone={zone}
+      data-orders={running && open ? open : undefined}
       data-state={running ? title.key : undefined}
       style={{ "--stripe": readableOn(car.color) }}
     >
@@ -718,6 +687,7 @@ export default function DriverCard({
                   <span className="dc-col__name">
                     {column.id === "tyrePace" ? <IconTyre size={15} /> : column.id === "fuel" ? <IconFuel size={15} /> : column.id === "boost" ? <IconGauge size={15} /> : <IconBolt size={15} />}
                     {columnName(column)}
+                    {column.id === "tyrePace" && <span className="dc-col__chevron" aria-hidden="true">⌃</span>}
                   </span>
                   {columnBody(column)}
                   <button
@@ -786,9 +756,6 @@ export default function DriverCard({
                   <IconWrench size={14} />{t("Opciones de parada", "Pit options")}
                 </button>
               )}
-              <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" aria-haspopup="dialog" aria-expanded={open === "more"} onClick={() => toggle("more")}>
-                <IconHeadset size={14} />{cardWord("more")}
-              </button>
             </span>
             {car.issue ? <em className="lv-box__issue">{t("Problema", "Issue")} +{car.issue.toFixed(1)} s</em> : null}
           </div>

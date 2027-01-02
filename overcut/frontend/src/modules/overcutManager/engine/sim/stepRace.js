@@ -67,6 +67,7 @@ import { clamp, createStream } from "../../../overcutTrayectoria/engine/rng";
 import {
   answerIncident, applyContact, applyPitStop, budgetBeforeService, cancelPit as quickCancelPit, createRace, decideInvestigations, investigate, pitStopTime, delayStop as quickDelayStop, skipStop as quickSkipStop, duePitPenalty, energyStep, jumpStartChecks, markPenaltyServed, mixEffect, modeEffect, pitLaneLoss,
   rainRedFlagCheck, redFlagRestart, redFlagTyres, requestPit as quickRequestPit, restartProcedureOf, setErs as quickSetErs, setMix as quickSetMix, setAuto as quickSetAuto, setBoost as quickSetBoost, boostOfCar,
+  followPace as quickFollowPace, refreshPace, setDefence as quickSetDefence, setOvertakeRisk as quickSetOvertakeRisk,
   setMode as quickSetMode, setTeamOrder as quickSetTeamOrder, showRedFlag, spotOn, stateRules, waveYellow,
   activeDebris, applyDebrisPuncture, collisionInvestigation, debrisPass, wornPass, judgeTrackLimits, rollFloorDamage, rollTrackLimits, setTactics as quickSetTactics, tacticTime,
   cleanAirOf, launchLapOf, tyreLifeUsed,
@@ -75,6 +76,8 @@ import { isCrash, placeFrom } from "../raceControl";
 import { byYear, raceBalance } from "../rules";
 import { calibrationFor, damageOf, RELIABILITY, turnOnePlan } from "../incidents";
 import { circuitFor } from "../venue";
+import { confirmTeamSwaps, teamOrderStep } from "./teamSwap";
+import { teamFightBlocked } from "../teamOrders";
 import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, confirmContact, contactClaim, contactConfirmed, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, insideOverlapStep, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
 import { forgetLane, LANE, alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, naturalSetup, smoothSetup, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt, roadRoomAt } from "../trackData";
@@ -95,7 +98,7 @@ import { NO_STEER, laneCurvature, steerSnapshotAt, steeringSetup } from "./steer
 import { aeroSetup, wingsOf } from "./aero";
 import { anyFeatureOn, circuitClassOf, defenceStep, diveStep, featureOn, latRingPush, tacticsBlockOf, tacticsSetup, towPullOutStep } from "./tactics";
 import { cornerRatioOf, downforceCutOf, dragCutOf, towStep, wakePhysicsSetup } from "./wakePhysics";
-import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
+import { ENERGY, battleAssistModeOf, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, gridDue, neutralEnding, releaseToGrid, neutralLeader, neutralLine, neutralStep, pitClosedFor, redRateCap, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
 import { RACE_DAMAGE, anyDamage, extraLossOf, floorStateOf, freshParts, touchWheelOf, wallDamage, wallHitOf, wingStateOf } from "./raceDamage";
@@ -271,6 +274,8 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     trail: approachTrail(n, balance.step.dt),
     tau0: new Float64Array(n),
     budget: new Float64Array(n),
+    paceStart: new Float64Array(n),
+    paceSet: new Int32Array(n),
     // WP3: share of the budget over the physical trace, spent by band (race-physics.json `budget`).
     dev: new Float64Array(n),
     // TYR-1 (RF-SIM-03): the tyre's share of the budget (race.js lapBudget tyreTime), spent by trackTables tyreSens.
@@ -1116,6 +1121,10 @@ const beginLap = (state, i, lap, t) => {
   const stream = sim.streams.laps;
   sim.lapStart[i] = t;
   sim.lapFlags[i] = state.safetyCar ? 1 : 0;
+  if (car.isUser) {
+    sim.paceStart[i] = tyreLifeUsed(car, sim.rules);
+    sim.paceSet[i] = car.tyreSet || 0;
+  }
   rivalCalls(state, car, lap);
   // RF-SIM-04 / RF-SIM-05: the ledgers at the line, before the lap model moves them.
   const batteryBefore = car.battery;
@@ -1931,6 +1940,11 @@ const advance = (state, i) => {
   // racing; budget-neutral, so the lap keeps the quick mode's length (SRS 4.2).
   if (sim.aero && sim.aero.active && !sc && !sim.red && sim.inPit[i] === 0) mult *= sim.aero.active.factor[cell];
   // PISTA-FLUIDA PF-4 (a, b) (race-physics.json trace.pace): the pace against the trace, filtered (pacedMult).
+  const swap = state.teamSwaps?.[car.teamId];
+  if (swap?.frontId === car.id && (swap.stage === "closing" || swap.stage === "passing")) {
+    mult *= 1 - balance.teamOrders.yieldLift;
+    sim.liftBy[i] |= LIFT_BY.DUEL;
+  }
   mult = pacedMult(sim, i, rate, mult < 0 ? 0 : mult, !sc && !sim.red);
   mult = shapeDrive(state, i, cell, rate, Math.max(0, mult), sc);
   // SIM-C2 (GS-04): a pass won on a DRS straight is driven there at the closing speed of its phase (duel.js).
@@ -2397,6 +2411,9 @@ const mayAttack = (state, i) => {
   const sim = state._sim;
   const car = state.cars[i];
   const recovering = sim.incident[i] !== null || sim.recoverUntil[i] > sim.clock || sim.offM[i] > 0;
+  const mate = sim.ahead[i];
+  if (car.isUser && mate >= 0 && sim.lapDiff[i] === 0 && car.teamId === state.cars[mate].teamId &&
+      teamFightBlocked(state, car.teamId)) return false;
   const holding = car.tactics && car.tactics.cleanAir && sim.gapS[i] < cleanAirOf(sprayLevelOf(sim.sprayH[i], sim.rules.year ?? state.year)).targetGapSec;
   // HUD-PIT HP-4 capa 2: a car called in is on its way to the pit side of the road, not attacking.
   const boxing = sim.pitCall[i] === 1;
@@ -3836,6 +3853,17 @@ export const stepOnce = (state) => {
   hazardStep(sim);
   neutralLeader(state);
   blueFlagStep(state);
+  if (sim.mode === SIM_MODE.RACE) teamOrderStep(state);
+  // The worker counts the grid and lights towards playback time. Tactical
+  // reviews start at lights out, even after a skipped formation lap.
+  const racingStep = sim.steps - (sim.pre?.k || 0);
+  if (sim.mode === SIM_MODE.RACE && racingStep % Math.max(1, Math.round(sim.balance.paceTactics.reviewSec / sim.dt)) === 0) {
+    for (let i = 0; i < sim.n; i += 1) {
+      const car = state.cars[i];
+      if (!car.tacticPins || !sim.active[i]) continue;
+      applyPaceOrder(state, car.id, () => refreshPace(state, car, sim.laps[i] + 1));
+    }
+  }
   // RF-SIM-10. Preserve velocities before the following and spacing solvers
   // slow or separate the pair. P0 and side.prev hold the matching positions.
   sim.approachV.set(sim.v);
@@ -3915,6 +3943,7 @@ export const stepOnce = (state) => {
   if (sim.ovt) defenceExitStep(state);
   // SIM-C3 (VIEW-09): the passes made on the road this step are told.
   passTellStep(state);
+  confirmTeamSwaps(state, pushEvent);
   if (state.events.length > firstPassEvent) judgeYellowPasses(state, firstPassEvent);
   raceControl(state);
   // SIM-5: the safety car's phase changes once the field has moved (train grouped, lapped cars through, lights off).
@@ -4493,12 +4522,48 @@ const retimed = (state, carId, apply, termOf) => {
   return state;
 };
 
-export const setMode = (state, carId, mode) => retimed(state, carId, () => quickSetMode(state, carId, mode), (car) => modeEffect(car.mode).time);
+// A battle can start and end between two timing lines. Re-plan the remaining
+// deployment cells only when the effective mode actually changes. Do not
+// refill the store, repeat the lap allowance or change the driver's ERS dial.
+const syncBattleEnergy = (state, i, previous) => {
+  const sim = state._sim;
+  const car = state.cars[i];
+  if (!car.tacticPins || !sim?.started || !sim.ers || car.battery == null || !sim.active[i]) return;
+  const battery = 100 * sim.en.soc[i] / sim.ers.spec.storeMJ;
+  const rear = sim.behind[i];
+  const gapAhead = car.paceContext?.ahead ? sim.gapS[i] : null;
+  const gapBehind = car.paceContext?.behind && rear >= 0 ? sim.gapS[rear] : null;
+  const mode = car.paceContext?.reason === "neutral" ? car.ersMode : battleAssistModeOf(sim.rules, {
+    tactics: car.tactics, ersMode: car.ersMode, gapAhead, gapBehind, battery,
+  });
+  car.ersLap = mode === car.ersMode ? null : mode;
+  if (mode === previous) return;
+  const { time } = energyStep({ rules: sim.rules, mode, battery, gapAhead });
+  const delta = time - sim.en.eTime[i];
+  sim.budget[i] = Math.max(1, sim.budget[i] + delta);
+  car.expected = (car.expected ?? 0) + delta;
+  sim.en.missed[i] = 0;
+  planEnergy(state, i, battery, time);
+};
+
+const applyPaceOrder = (state, carId, apply) => {
+  const i = indexOf(state, carId);
+  if (i < 0) return state;
+  const car = state.cars[i];
+  const previous = car.ersLap || car.ersMode;
+  retimed(state, carId, apply, (driver) => modeEffect(driver.mode).time + tacticTime(driver, state.race.baseLap));
+  syncBattleEnergy(state, i, previous);
+  return state;
+};
+
+export const setMode = (state, carId, mode) => applyPaceOrder(state, carId, () => quickSetMode(state, carId, mode));
+export const followPace = (state, carId, key) => applyPaceOrder(state, carId, () => quickFollowPace(state, carId, key));
 export const setMix = (state, carId, mix) => retimed(state, carId, () => quickSetMix(state, carId, mix), (car) => mixEffect(car.fuelMode).time);
 /** RF-CMD-01 (engine/turboBoost.js): the turbo boost of 1977-1988, felt from now on like the fuel mixture. */
 export const setBoost = (state, carId, level) => retimed(state, carId, () => quickSetBoost(state, carId, level), (car) => boostOfCar(state, car).time);
 /** RF-CMD-01 energy mode (race.js setErs, era-checked): the lap time it is worth on a charged battery (race.js energyStep); 2026's overtake mode is run by distance. */
 export const setErs = (state, carId, mode) => {
+  if (state.cars[indexOf(state, carId)]?.tacticPins) return applyPaceOrder(state, carId, () => quickSetErs(state, carId, mode));
   const termOf = (car) => (car.battery === null || car.battery === undefined ? 0 : energyStep({ rules: stateRules(state), mode: car.ersMode, battery: 100, gapAhead: null }).time);
   const i = indexOf(state, carId);
   const before = i >= 0 ? termOf(state.cars[i]) : 0;
@@ -4513,7 +4578,7 @@ export const setErs = (state, carId, mode) => {
   return state;
 };
 /** RF-CMD-01 (race.js setAuto): a part of a player's car back to its automatic engineer, from the car's next line. */
-export const setAuto = (state, carId, part, on) => quickSetAuto(state, carId, part, on);
+export const setAuto = (state, carId, part, on) => applyPaceOrder(state, carId, () => quickSetAuto(state, carId, part, on));
 export const requestPit = (state, carId, compound, options) => quickRequestPit(state, carId, compound, options);
 /** RF-CMD-02: the next planned stop a lap later, or not at all (read at pit entry, so it holds until the car gets there). */
 export const delayStop = (state, carId) => quickDelayStop(state, carId);
@@ -4522,24 +4587,10 @@ export const cancelPit = (state, carId) => quickCancelPit(state, carId);
 export const setTeamOrder = (state, teamId, order) => quickSetTeamOrder(state, teamId, order);
 
 /** RF-CMD-01 defence style: "holdCarBehind", "block" or "holdRacingLine". */
-export const setDefence = (state, carId, style) => {
-  const car = state.cars.find((entry) => entry.id === carId);
-  if (car && state._sim.balance.defence.styles[style]) car.defence = style;
-  return state;
-};
+export const setDefence = quickSetDefence;
+export const setOvertakeRisk = quickSetOvertakeRisk;
 
-/** RF-CMD-01 overtaking risk: "low", "normal" or "high". */
-export const setOvertakeRisk = (state, carId, level) => {
-  const car = state.cars.find((entry) => entry.id === carId);
-  if (car && state._sim.balance.risk.levels[level]) car.overtakeRisk = level;
-  return state;
-};
-
-/**
- * SIM-7 tacticas (RF-CMD-01, F1M24-GAMEPLAY §2.8): race.js setTactics (era-checked: battleAssist only with
- * KERS/ERS), with the kerbs' time felt from now on rather than from the next line (as setMode).
- */
-export const setTactics = (state, carId, tactics) => retimed(state, carId, () => quickSetTactics(state, carId, tactics), (car) => tacticTime(car, state.race.baseLap));
+export const setTactics = (state, carId, tactics) => applyPaceOrder(state, carId, () => quickSetTactics(state, carId, tactics));
 
 export const DEFENCE_KEYS = Object.keys(balanceData.defence.styles);
 export const RISK_KEYS = Object.keys(balanceData.risk.levels);

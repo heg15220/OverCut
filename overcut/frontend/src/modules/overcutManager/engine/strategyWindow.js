@@ -6,6 +6,8 @@
  */
 import strategy from "../data/balance/race-strategy.json";
 
+import { firstGridChange, gridWeatherPlans, weatherChanges } from "./gridWeather";
+
 const W = strategy.window;
 // Expected time behind a train on tracks with very few passing opportunities.
 // Only used outside the horizon where actual rejoin gaps are available.
@@ -85,12 +87,13 @@ export function simulateWindow(state, car, options, model) {
   const paceWear = model.modeEffect(mode).wear;
   const field = fieldOf(state, car, lap, progress);
   const ahead = field.filter((f) => f.gap < 0).pop();
-  const laneAt = (n) => model.pitLaneLoss(state, n === lap ? safetyCar : null);
-  const serviceFor = (refuel) => model.stationaryTime({ era: rules, crew: car.crew, refuel: rules.refuelling ? refuel : 0,
-    fuelOnly: !rules.tyres.changesInRace, kgPerLap: state.fuelSpec?.kgPerLap });
+  const gridSC = grid && safetyCar?.wetStart ? state.wetStart?.laps ?? 0 : 0;
+  const laneAt = (n) => model.pitLaneLoss(state, n === lap || (gridSC && n <= gridSC) ? safetyCar : null);
+  const serviceFor = (refuel, tyres = rules.tyres.changesInRace) => model.stationaryTime({ era: rules, crew: car.crew, refuel: rules.refuelling ? refuel : 0,
+    fuelOnly: !tyres, kgPerLap: state.fuelSpec?.kgPerLap });
   const loss = laneAt(lap) + serviceFor(laps - lap);
   const path = (driver, n, gap, world) => {
-    const sc = n === lap + 1 ? safetyCar : null;
+    const sc = n === lap + 1 || n <= gridSC ? safetyCar : null;
     const rain = water(n);
     driver.gapAhead = gap;
     model.restoreKers(rules, driver);
@@ -101,8 +104,9 @@ export function simulateWindow(state, car, options, model) {
   };
   const life = (d) => Math.max(0, 1 - tyreLifeUsed(d, rules));
   // Continuous, unchanged set, including the lap that reaches the cliff.
-  const trends = ai ? [] : model.modes.map((value) => {
+  const trends = ai || options.plansOnly ? [] : model.modes.map((value) => {
     const d = { ...car, mode: value };
+    if (options.trendsOnly && d.tacticPins) model.refreshPace(state, d, lap);
     const world = { ...now };
     const curve = [life(d)];
     let time = 0;
@@ -140,16 +144,51 @@ export function simulateWindow(state, car, options, model) {
   });
   const next = base.stops[0];
   const tank = grid ? Infinity : Math.max(model.tankLapsOf(state, rules), ...base.stops.map((stop, i) => (base.stops[i + 1] ?? laps) - stop));
+  const initial = wet(car.compound) ? car.compound : null;
+  const changeFrom = grid ? Math.max(earliest, firstGridChange(state), fuelLocked ? next ?? 0 : 0) : earliest;
+  const cross = weatherChanges({ from: changeFrom, laps, current: initial, water, tyreForWetness });
+  const gridTank = grid && rules.refuelling ? model.tankLapsOf(state, rules) : Infinity;
   const plans = new Map();
   const add = (p) => {
     if (!p || (fuelLocked && p.stops[0] !== next) || (grid && firstCompound && !wet(car.compound) && p.compounds[0] !== firstCompound)) return;
+    if (grid && initial && p.compounds[0] !== initial) return;
+    if (grid && p.stops.some((stop, i) => stop < changeFrom && !(i === 0 && fuelLocked && p.compounds[1] === initial))) return;
+    if (grid && rules.refuelling && p.compounds.some(wet) && [...p.stops, laps].some((stop, i) =>
+      (i || !fuelLocked) && stop - (p.stops[i - 1] ?? 0) > gridTank)) return;
     if (rules.refuelling && !grid && (p.stops[0] ?? laps) - lap > car.fuel + 1e-6) return;
     if (rules.refuelling && !grid && p !== base && p.stops.some((stop, i) => (p.stops[i + 1] ?? laps) - stop > tank)) return;
     if (!validSequence(p, rules, earliest, laps, grid ? p.compounds[0] : car.compound, used, mandatory)) return;
     plans.set(key(p), { stops: p.stops, compounds: p.compounds });
   };
-  add(base);
-  if (grid) {
+  // A dry template with its first tyre replaced is not a rain strategy.
+  if (!grid || !initial || car.plan.weatherPlan) add(base);
+  if (grid && (initial || cross.length)) {
+    for (const margin of ai ? [1] : W.gridWearMargins) {
+      gridWeatherPlans({ state, car, model, changes: cross, initial, firstCompound: initial || firstCompound,
+        fuelStop: fuelLocked ? next : null, water, rate: paceWear * margin, add });
+    }
+  }
+  // In a one-set season ordinary fuel stops do not reset wear. Offer a
+  // safety replacement when the *same* rain set would reach the wear limit.
+  if (grid && initial && !rules.tyres.changesInRace) {
+    const d = { ...car, mode };
+    const world = { ...now };
+    for (let n = 1; n < (cross[0]?.n ?? laps); n++) {
+      path(d, n, null, world);
+      if (n < changeFrom || !model.wetSetWorn(d, rules)) continue;
+      for (const p of [...plans.values()]) {
+        if (p.stops.includes(n)) continue;
+        const i = p.stops.filter((stop) => stop < n).length;
+        const stops = [...p.stops];
+        const compounds = [...p.compounds];
+        stops.splice(i, 0, n);
+        compounds.splice(i, 0, initial);
+        add({ stops, compounds });
+      }
+      break;
+    }
+  }
+  if (grid && !initial) {
     const seen = new Set();
     // The desk also looks at plans laid for harder wear: the heavy first stint costs more than the average lap.
     const laid = (ai ? [1] : W.gridWearMargins).flatMap((margin) => model.ranked(paceWear * margin).map(({ plan: p }) => ({ p, margin })));
@@ -157,7 +196,7 @@ export function simulateWindow(state, car, options, model) {
       const type = margin + "/" + p.stops.length + "/" + p.compounds[0];
       if (seen.has(type)) continue;
       seen.add(type);
-      add({ stops: p.stops.map((n, i) => !i && fuelLocked ? next : n), compounds: [wet(car.compound) ? car.compound : p.compounds[0], ...p.compounds.slice(1)] });
+      add({ stops: p.stops.map((n, i) => !i && fuelLocked ? next : n), compounds: p.compounds });
     }
   }
   // Where cars refuel, how many stops are left and how much goes in at each are open again at every stop: the best of
@@ -193,18 +232,8 @@ export function simulateWindow(state, car, options, model) {
       }
     }
   }
-  // Persistent water crossover. Compare changing a lap early/late, including
-  // a switch back to dry. Do not copy the race's hidden weather timeline.
-  const cross = [];
-  let kind = wet(car.compound) ? car.compound : null;
-  for (let n = earliest; n < laps; n++) {
-    const target = tyreForWetness(water(n + 1));
-    if (target !== kind && (n === laps - 1 || tyreForWetness(water(n + 2)) === target)) {
-      cross.push({ n, target });
-      kind = target;
-    }
-  }
-  if (cross.length && !ai) {
+  // During a race also compare changing a lap early or late.
+  if (!grid && cross.length && !ai) {
     for (const shift of [0, -1, 1]) {
       const stops = cross.map(({ n }, i) => n + (i ? 0 : shift));
       const compounds = [car.compound, ...cross.map(({ target }, i) => target || dryCompoundFor((stops[i + 1] ?? laps) - stops[i], rules, car.wearFactor))];
@@ -230,7 +259,7 @@ export function simulateWindow(state, car, options, model) {
     let atStop = life(d);
     let atRisk = 0;
     // The life of each set, lap by lap, for the desk's chart (RNF-09). The rivals' calls do not need it.
-    const stints = ai ? null : [{ compound: compounds[0], from: lap, life: [atStop] }];
+    const stints = ai || options.plansOnly ? null : [{ compound: compounds[0], from: lap, life: [atStop] }];
     let gap = car.gapAhead;
     let index = 0;
     let margin = null;
@@ -246,7 +275,7 @@ export function simulateWindow(state, car, options, model) {
         const time = path(d, n, gap, world);
         elapsed += time;
         if (stints) stints[stints.length - 1].life.push(life(d));
-        if (tyreLifeUsed(d, rules) > 1 && !wet(d.compound)) atRisk++;
+        if (tyreLifeUsed(d, rules) > 1 && (grid || !wet(d.compound))) atRisk++;
         if (rival && !wet(d.compound)) charged += model.wornCost(d);
         if (n === first) atStop = life(d);
         if (chase && n <= Math.min(ahead.box, first + strategy.pitCalls.undercutLookLaps)) {
@@ -262,7 +291,8 @@ export function simulateWindow(state, car, options, model) {
       }
       if (n !== stops[index]) continue;
       const fuel = (stops[index + 1] ?? laps) - n;
-      const service = serviceFor(rules.refuelling ? model.fuelToAdd(d.fuel, fuel) : fuel);
+      const changeSet = rules.tyres.changesInRace || compounds[index + 1] !== d.compound || model.wetSetWorn(d, rules);
+      const service = serviceFor(rules.refuelling ? model.fuelToAdd(d.fuel, fuel) : fuel, changeSet);
       const lane = laneAt(n);
       elapsed += lane + service;
       charged += (priced - 1) * (lane + service);
@@ -279,7 +309,7 @@ export function simulateWindow(state, car, options, model) {
       }
       index++;
       if (rules.refuelling) d.fuel = Math.max(d.fuel, fuel);
-      if (rules.tyres.changesInRace || compounds[index] !== d.compound) {
+      if (changeSet) {
         d.compound = compounds[index];
         d.tyreAge = d.tyreWear = 0;
         model.fitFreshSet(world, d, rules, n);

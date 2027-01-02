@@ -273,8 +273,24 @@ combustible, batería, neumático, ventana) está repartido en pestañas distint
   mezcla: tiempo y consumo; energía: tiempo y MJ netos por vuelta) leídos del motor (`race-eras.json modes`,
   `fuel.mixes`, `energy.*.modes`, `race-energy.json`), nunca escritos en la vista. La orden se aplica al elegir y la
   ventana se cierra.
-- Tácticas secundarias (defensa, riesgo, aire limpio, evitar pianos, ayuda en la pelea, órdenes de equipo) en una
-  ventana "Más órdenes" con controles de categoría (selector de una opción), no escalas.
+- **Neumático y ritmo** reúne el ritmo y la táctica del piloto. La comparación enseña la variación estimada por
+  vuelta frente al ritmo normal en segundos y en puntos porcentuales de desgaste. Cada fila permite fijar una
+  excepción o volver a **Auto**. **Vincular todas** devuelve las excepciones al ritmo sin tocar el modo del
+  combustible, la selección de energía ni el coche del compañero.
+- En las carreras y sprints dirigidos, los cinco perfiles de `race-sim.json → paceTactics` se revisan con el
+  ritmo vigente, también cuando lo elige el ingeniero. Se consideran el juego montado, el calor, el desgaste,
+  los daños en el fondo, la humedad, la neutralización, el tráfico y el margen con el rival de la misma vuelta.
+  En directo se usa la carga disponible del KERS/ERS. Los años sin sistema de recuperación omiten esa fila.
+  El motor solo recibe la clave que modifica el jugador. Guarda las excepciones en `car.tacticPins` y las
+  libera con `followPace`. La vista previa y la simulación sin dirigir conservan su política automática.
+- **Órdenes de equipo** sigue siendo un control de los dos pilotos y aparece cuando lo permite la temporada.
+  **Libres** permite luchar y cancela el intercambio pendiente. **Mantener** evita la pelea interna y conserva
+  la defensa frente a terceros. **Intercambiar** conserva quién debe ceder aunque la clasificación cambie.
+  La tarjeta indica la espera por tráfico, diferencia de vuelta, distancia, boxes o neutralización.
+  Los umbrales viven en `race-sim.json → teamOrders`. Al quedar juntos y a 2,5 s o menos, el primero puede
+  levantar en recta con espacio. Se reserva una trayectoria de paso al llegar a 0,3 s y solo se anuncia
+  el intercambio una vez que el segundo lidera por al menos 6 m. La orden vuelve a **Libres** al completarse.
+  Si el orden ya se invirtió o se retira un piloto, se cancela sin anunciar un adelantamiento ficticio.
 
 **Pit dentro de la tarjeta:** al cruzar la línea de entrada, el cuerpo pasa a cronómetro (tiempo en el pit → tiempo de
 parada resaltado en oro → saliendo: dos cifras → total apagado unos segundos → tarjeta normal), leyendo `pitPhase`,
@@ -375,6 +391,27 @@ a fin; revisión visual con el script Playwright de §8.3 en 1080p y 1366×768, 
 
 Dependencias: HP-0 (reloj de parada, modelo de energía, `setBoost`, esqueleto de `energyGauge.js` con firma fijada).
 HP-2 importa `energyGauge.js` y no crea ningún sustituto: si HP-1 no ha llegado, se ve el esqueleto de HP-0.
+
+### 3.7 Desenlace del Mundial
+
+[Galería de validación del Mundial](validation/mundial/index.html) · [Previa](validation/mundial/01-previa.png) · [Directo](validation/mundial/03-mundial-pilotos.png) · [Doble corona](validation/mundial/08-doble-corona.png) · [Salida en mojado](validation/mundial/15-australia-lluvia.png) · [Órdenes](validation/ordenes/04-intercambio.png)
+
+La ventana comprende los tres últimos Grandes Premios, incluido el actual, aunque se personalice el calendario. El juego evalúa pilotos y constructores por separado. Muestra la categoría si un candidato del equipo aún puede ganar y evita volver a celebrar un título cerrado en otra prueba. Un sprint y su GP cuentan como una sola ronda.
+
+- En **Estrategia**, «Simular desenlace» toma la parrilla de la sesión. Al mover un coche, desplaza los que quedan entre ambas posiciones. Admite abandonos y vuelta rápida cuando puntúa. Restablecer, cerrar o salir descarta el supuesto. No modifica la semilla, la estrategia ni la clasificación guardada.
+- En **Carrera**, el trofeo abre el Mundial. La tabla compara puntos de partida, incremento neto de la sesión, total y variación de posiciones. Calcula la proyección a partir del orden visible y la vuelta rápida de la retransmisión, sin adelantar el estado del trabajador de simulación. El resultado sigue siendo provisional hasta que se apliquen las decisiones oficiales. Se puede minimizar para recuperar la banda de telemetría.
+- **Objetivos** mueve solo un monoplaza cada vez, de la última plaza posible hacia la primera. Indica el peor puesto suficiente para ganar el título o, si todavía no se puede sentenciar, alcanzar el liderato. Los rivales conservan el orden relativo. Los objetivos de dos pilotos son dos hipótesis independientes. Hay que usar el simulador para modificarlos conjuntamente.
+- En **Resultado**, el sistema relee la clasificación oficial. Si se gana uno o ambos títulos, abre la celebración correspondiente. La secuencia de exhibición usa los modelos disponibles del equipo y del año en una recta nocturna propia. Se salta el giro si el coche no acabó la sesión. Admite pausa, salto a foto y repetición. El modo de movimiento reducido empieza en la foto y los equipos sin WebGL usan una composición estática.
+
+La puntuación se comparte con `engine/standings.js`. Los cálculos de `engine/titleRace.js` y `engine/titleScenario.js` tienen en cuenta la lista de inscritos, el corte de parrilla, bajas, puntos de sprint ya obtenidos, descartes por tramos, reglas de mejor coche, vuelta rápida, pole personalizada y finales de puntuación doble. En igualdad de puntos se comparan las victorias, los segundos puestos y así sucesivamente. Si todo sigue igual, el panel provisional espera el resultado oficial.
+
+Pruebas reproducibles en `engine/titleRace.test.js`, `engine/titleScenario.test.js`, `components/TitleRace.test.js` y `three/celebration/titleMotion.test.js`.
+
+### 3.8 Neumáticos de salida
+
+La previsión inicial de lluvia es informativa. La estrategia de salida usa el agua en pista al formarse la parrilla de esa partida. Los planes se ajustan a las transiciones previstas, el alcance del combustible y el desgaste. Si se exige lluvia extrema detrás del coche de seguridad, se bloquea la elección de salida y se muestra la primera vuelta de cambio prevista. La carrera reevalúa las condiciones reales al reanudarse.
+
+Para validar, comparar la ficha de parrilla, el gráfico de tandas, el editor de estrategia y el compuesto de la primera vuelta en directo y en simulación rápida. Los casos con pista seca, intermedios, lluvia extrema, repostaje y salida neutralizada están en `engine/gridWeather.test.js`.
 
 ---
 

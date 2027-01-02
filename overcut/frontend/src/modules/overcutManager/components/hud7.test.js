@@ -4,7 +4,7 @@
  *   - hud.json (driverPanel.tactics, driverPanel.damage) validates against its schema
  *   - the tactics tab offers only what the engine behind the view takes and the era allows: without setTactics
  *     nothing new (current behaviour); the battle energy assist only with KERS or ERS (SRS §6)
- *   - one changed tactic sends the whole set (setTactics(state, carId, {avoidKerbs, cleanAir, battleAssist}))
+ *   - linked drivers only pin the selected value, legacy engines still receive the full set
  *   - damage in the §1.7 shape (SIM-7) or, before it, the engine's own front-wing loss and puncture; the advice to
  *     change the nose comes from the engine's repair threshold, never a literal in the view
  *   - a worker tick's damage reaches the mirror by car id; without it the mirror is untouched
@@ -44,9 +44,7 @@ jest.mock("../engine/race", () => {
   const actual = jest.requireActual("../engine/race");
   const setTactics = (state, carId, patch) => {
     mockTacticsCalls.push([carId, patch]);
-    const car = state.cars.find((entry) => entry.id === carId);
-    if (car) car.tactics = { ...(car.tactics || {}), ...patch };
-    return state;
+    return actual.setTactics(state, carId, patch);
   };
   return { ...actual, setTactics };
 });
@@ -210,10 +208,31 @@ describe("HUD-7 · the panel in a real race", () => {
     mockTacticsCalls.length = 0;
   });
 
-  // HUD-PIT HP-2 (§3.2): the tactics moved from a tab to the card's "More orders" popover (category pickers).
-  const openTactics = (card) => fireEvent.click(within(card).getByRole("button", { name: "More orders" }));
+  const openTactics = (card) => {
+    expect(within(card).queryByRole("button", { name: "More orders" })).toBeNull();
+    fireEvent.click(within(card).getByRole("button", { name: /tyre and pace orders/i }));
+  };
 
-  it("2013 (KERS): the tab has the three tactics; one click sends the whole set to the engine", () => {
+  it("returns keyboard focus to the same driver's pace button on Escape", () => {
+    const { career, args } = raceFor(2013);
+    const state = createRace(args);
+    const me = state.cars.find((car) => car.isUser);
+    mount(career, state);
+    const card = screen.getByRole("region", { name: me.name });
+    const opener = within(card).getByRole("button", { name: /tyre and pace orders/i });
+    opener.focus();
+    fireEvent.click(opener);
+    const panel = within(card).getByRole("dialog", { name: "Pace" });
+    const modes = within(panel).getByRole("radiogroup", { name: "Pace" });
+    const active = within(modes).getByRole("radio", { checked: true });
+    expect(active).toHaveFocus();
+    const live = screen.getByTestId("live-race");
+    fireEvent.keyDown(active, { key: "Escape" });
+    expect(screen.getByTestId("live-race")).toBe(live);
+    expect(opener).toHaveFocus();
+  });
+
+  it("2013 (KERS): a pace adjustment only pins the tactic the player changed", () => {
     const { career, args } = raceFor(2013);
     const state = createRace({ ...args, seed: `${args.seed}-tactics` });
     const me = state.cars.find((car) => car.isUser);
@@ -223,9 +242,11 @@ describe("HUD-7 · the panel in a real race", () => {
     expect(within(card).getByRole("radiogroup", { name: "Avoid kerbs" })).toBeInTheDocument();
     expect(within(card).getByRole("radiogroup", { name: "Find clean air" })).toBeInTheDocument();
     const assist = within(card).getByRole("radiogroup", { name: "Battle energy assist" });
+    const previous = { ...me.tactics };
     fireEvent.click(within(assist).getByRole("radio", { name: "On" }));
-    expect(mockTacticsCalls).toEqual([[me.id, { avoidKerbs: false, cleanAir: false, battleAssist: true }]]);
-    expect(me.tactics).toEqual({ avoidKerbs: false, cleanAir: false, battleAssist: true });
+    expect(mockTacticsCalls).toEqual([[me.id, { battleAssist: true }]]);
+    expect(me.tactics).toEqual({ ...previous, battleAssist: true });
+    expect(me.tacticPins).toEqual({ battleAssist: true });
     act(() => {
       jest.advanceTimersByTime(60);
     });
@@ -241,6 +262,7 @@ describe("HUD-7 · the panel in a real race", () => {
     openTactics(card);
     expect(within(card).getByRole("radiogroup", { name: "Avoid kerbs" })).toBeInTheDocument();
     expect(within(card).queryByRole("radiogroup", { name: "Battle energy assist" })).toBeNull();
+    expect(screen.queryByRole("radiogroup", { name: /team orders/i })).toBeNull();
     const quick = jest.requireActual("../engine/race");
     expect(Boolean(within(card).queryByRole("radiogroup", { name: "Defence" }))).toBe(typeof quick.setDefence === "function");
   });

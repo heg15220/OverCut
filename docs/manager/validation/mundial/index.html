@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OverCut Manager · La lucha por el Mundial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060f20;color:#f8f8fb;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1480px,94%);margin:0 auto 2rem}header,nav,.intro{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:20px auto 23px;border-bottom:1px solid #2b3d56;padding-bottom:14px}
+mark,button:hover,button[aria-current=true]{background:#ffcb18;color:#071427}mark{font-style:italic;letter-spacing:-.7px;padding:3px 16px 3px 8px;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+header b,button{font-weight:770}header span{margin-left:auto;color:#b8c6df;font-size:13px}
+h1{font-size:clamp(23px,3vw,40px);line-height:1.04;letter-spacing:-1.1px;margin:0 auto 0 0}
+#frame{display:block;text-align:center;background:#030811;box-shadow:0 12px 28px #0005;border-top:3px solid #ffcb18;margin:15px auto 0}
+#frame img{display:block;margin:auto;max-height:68vh;max-width:100%;width:auto;height:auto}
+p{margin:.65rem 0;color:#d4deed}
+button{color:#f9faff;cursor:pointer;background:#172941;border:1px solid #385275;border-radius:4px;padding:.7rem 1rem;font:inherit;font-weight:650}
+:focus-visible{outline:3px solid #55efff;outline-offset:3px}#n{font-variant-numeric:tabular-nums;color:#ffcb18}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:10px;margin:18px 0}
+#list button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:.45rem;padding:7px 8px;font-size:14px}
+#list img{display:block;background:#030811;object-fit:contain;aspect-ratio:16/9;width:100%;height:auto}
+aside{font-size:13px;color:#a8bedf}aside a{color:#ffcb18}.bar{display:flex;gap:18px;justify-content:space-between;align-items:baseline}
+@media(max-width:640px){header span{display:none}header{margin:12px 0}.bar{flex-wrap:wrap;gap:0}#list{grid-template-columns:1fr 1fr}.intro{gap:.5rem}nav{width:100%;justify-content:space-between}#frame img{max-height:63vh}button{padding:.52rem .7rem}#list button{font-size:12px}}
+</style></head>
+<body><main><header><b><mark>OVERCUT</mark> MANAGER</b><span>Temporada 2013 · Partidas de prueba</span></header>
+<div class="intro"><h1 id="title"></h1><nav aria-label="Cambiar captura"><button id="prev">← Anterior</button><b id="n"></b><button id="next">Siguiente →</button></nav></div>
+<a id="frame" target="_blank" rel="noopener"><img id="image" alt=""></a>
+<div class="bar"><p id="desc" aria-live="polite"></p><aside><a id="raw" target="_blank" rel="noopener">Ver PNG</a> · <span id="size"></span></aside></div>
+<div id="list"></div>
+<aside>Capturas de la versión local del mánager en Chromium. Los resultados previos de estas partidas se prepararon para probar desenlaces distintos. El GP se ejecutó en el juego. La celebración usa una recta de exhibición. Usa las flechas del teclado para pasar de una captura a otra.</aside>
+</main><script>
+const data=[{"id": 1, "title": "La previa de Brasil", "text": "Alonso y Vettel llegan empatados a 387 puntos. Ferrari tiene siete de margen sobre Red Bull.", "src": "01-previa.png", "w": 1512, "h": 982}, {"id": 2, "title": "Simulador de desenlaces", "text": "Prueba de orden de llegada. Con Vettel sexto y Alonso tercero, Alonso sumaría 402 puntos. Puedes mover a cualquier piloto o simular un abandono.", "src": "02-simulador.png", "w": 1512, "h": 982}, {"id": 3, "title": "Pilotos en directo", "text": "La clasificación de la pista se traduce en puntos. Vettel ganaría el Mundial por siete si la carrera terminara en ese momento.", "src": "03-mundial-pilotos.png", "w": 1640, "h": 1016}, {"id": 4, "title": "Constructores en directo", "text": "Ferrari sumaría 26 y Red Bull 31. Los siete puntos de renta se reducirían a dos.", "src": "04-mundial-constructores.png", "w": 1600, "h": 969}, {"id": 5, "title": "Qué necesita cada piloto", "text": "Alonso necesita ganar en este escenario. El cálculo mueve un solo coche y conserva el orden relativo de los demás.", "src": "05-objetivos.png", "w": 1640, "h": 1016}, {"id": 6, "title": "Mundial minimizado", "text": "Al minimizar el panel se recupera la información habitual de la retransmisión. Pulsa el trofeo para volver.", "src": "06-minimizado.png", "w": 1640, "h": 1016}, {"id": 7, "title": "Donuts en la recta", "text": "Huella de cada neumático, humo y cámara móvil. La animación se puede pausar, repetir o saltar hasta la foto.", "src": "07-celebracion.png", "w": 1552, "h": 988}, {"id": 8, "title": "Doble corona", "text": "El resultado de la simulación da ambos títulos a Ferrari. Aquí aparecen los puntos oficiales y los márgenes definitivos.", "src": "08-doble-corona.png", "w": 1552, "h": 988}, {"id": 9, "title": "Campeonato de pilotos", "text": "Otra partida de prueba en la que solo estaba en juego el Mundial de pilotos.", "src": "09-campeon-pilotos.png", "w": 1432, "h": 722}, {"id": 10, "title": "Campeonato de constructores", "text": "Los dos coches del equipo posan en la recta con los mecánicos y el cartel del año.", "src": "10-campeones-constructores.png", "w": 1432, "h": 722}, {"id": 11, "title": "Móvil en vertical", "text": "Abu Dabi, antepenúltima carrera del calendario de prueba. El panel muestra el liderato provisional.", "src": "11-movil-vertical.png", "w": 393, "h": 852}, {"id": 12, "title": "Móvil en horizontal", "text": "El lateral deja libre el centro de la toma y conserva los controles de equipo.", "src": "12-movil-horizontal.png", "w": 852, "h": 393}, {"id": 13, "title": "Constructores en el móvil", "text": "La composición se adapta al ancho y sitúa los puntos oficiales debajo de la foto de equipo.", "src": "13-movil-constructores.png", "w": 393, "h": 852}, {"id": 14, "title": "Constructores en la tableta", "text": "La misma fotografía de los dos monoplazas y el desglose de puntos en una pantalla de tamaño intermedio.", "src": "14-tablet-constructores.png", "w": 820, "h": 1180}, {"id": 15, "title": "Salida bajo la lluvia", "text": "Melbourne con un pronóstico inicial del 2 % y 0,62 mm de agua en parrilla. Se recomiendan neumáticos de lluvia extrema y se explica el bloqueo por el coche de seguridad.", "src": "15-australia-lluvia.png", "w": 1480, "h": 1040}, {"id": 16, "title": "Doblete en el móvil", "text": "El trofeo, los dos ganadores y el monoplaza aparecen en la cabecera del resultado.", "src": "16-movil-doblete.png", "w": 393, "h": 852}], order=[8,1,2,3,4,5,6,7,9,10,11,12,13,16,14,15], q=id=>document.getElementById(id);
+let idx=0;
+function show(index){
+ idx=(index+order.length)%order.length;
+ const o=data[order[idx]-1];q('image').src=o.src;q('image').alt=o.title;q('frame').href=q('raw').href=o.src;q('size').textContent=o.w+' × '+o.h;
+ q('title').textContent=o.title;q('n').textContent=(idx+1)+' / '+data.length;q('desc').textContent=o.text;
+ Array.from(q('list').children).forEach((el,i)=>el.setAttribute('aria-current',String(i===idx)));
+}
+order.forEach((id,i)=>{const a=document.createElement('button'),im=new Image();im.alt='';im.src=data[id-1].src;a.append(im,document.createTextNode(data[id-1].title));a.onclick=()=>{show(i);window.scrollTo(0,0)};q('list').append(a)});
+q('prev').onclick=()=>show(idx-1);q('next').onclick=()=>show(idx+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)});
+show(0);
+</script></body></html>

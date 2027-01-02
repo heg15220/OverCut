@@ -222,7 +222,25 @@
     }
   },
   "teamOrders": {
-    "swapGapSec": 2.5
+    "swapGapSec": 2.5,
+    "yieldLift": 0.095,
+    "passGapSec": 0.3,
+    "clearMetres": 6,
+    "quickClearSec": 0.45
+  },
+  "paceTactics": {
+    "wornShare": 0.82,
+    "dangerShare": 0.93,
+    "fightSec": 1.15,
+    "releaseSec": 1.5,
+    "reviewSec": 1,
+    "profiles": {
+      "conserve": { "risk": "low", "defence": "holdRacingLine", "avoidKerbs": true, "seekAir": true, "assist": false },
+      "save": { "risk": "low", "defence": "holdCarBehind", "avoidKerbs": true, "seekAir": true, "assist": false },
+      "normal": { "risk": "normal", "defence": "holdCarBehind", "avoidKerbs": false, "seekAir": false, "assist": true },
+      "push": { "risk": "high", "defence": "holdCarBehind", "avoidKerbs": false, "seekAir": false, "assist": true },
+      "attack": { "risk": "high", "defence": "block", "avoidKerbs": false, "seekAir": false, "assist": true }
+    }
   },
   "blueFlags": {
     "$comment": "RF-SIM-01, RF-SIM-10. Modo por pasos: la bandera azul se enseña al doblado cuando el que le dobla está a showSec o menos y se retira al pasarle o si se queda a más de releaseSec. A yieldSec el doblado se aparta hacia el exterior de la curva siguiente, a yieldShare de la media anchura (SIM-FISICA §3.1, WP4), y rueda a slowFactor de su velocidad hasta que el otro le ha pasado entero; mantiene el lado hasta tenerlo clearMetres por delante. Modo rápido: el doblado pierde lappedDelay segundos y el otro lapperDelay por doblaje.",

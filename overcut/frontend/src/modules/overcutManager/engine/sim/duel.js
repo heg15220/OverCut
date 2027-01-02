@@ -101,6 +101,7 @@
 import { clamp } from "../../../overcutTrayectoria/engine/rng";
 import { applyContact, collisionInvestigation, energyPush, tyreLifeUsed } from "../race";
 import { contactEvidence } from "../tia";
+import { teamFightBlocked } from "../teamOrders";
 import { contactConfirmMetres, contactOutcome, contactRetireShare, crowdFactor, crowdWindowMetres } from "../incidents";
 import { coldForPass, gripC, windowFor } from "../tyres/thermal";
 import { drsOpen } from "../rules";
@@ -1316,7 +1317,7 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const mates = attacker.teamId === defender.teamId;
   if (mates) {
     const order = state.teamOrders[attacker.teamId];
-    if (order === "hold") return no("teamHold");
+    if (teamFightBlocked(state, attacker.teamId)) return no("teamHold");
     // OVT-2 (OVERTAKE-AI §3.2 D10, SRS 6.2): no explicit swap where the era forbids team orders (2002-2010).
     const swapAllowed = !(sim.ovt && sim.ovt.defender) || (tacticsEraOf(sim.rules.year ?? state.year) || { teamSwapAllowed: true }).teamSwapAllowed;
     if (order === "swap" && swapAllowed && gapSec <= balance.teamOrders.swapGapSec) {
@@ -1934,7 +1935,7 @@ export const insideOverlapStep = (state, mayAttack) => {
         sim.crash?.bypassSide?.[b] || sim.incident[b] || sim.offM[b] > 0) continue;
     if (rePassHeld(state, a, b) && !(sim.ovt.repass && tac.repassUntil[a * sim.n + b] > sim.clock)) continue;
     const team = state.cars[a].teamId;
-    if (team === state.cars[b].teamId && state.teamOrders[team] === "hold") continue;
+    if (team === state.cars[b].teamId && teamFightBlocked(state, team)) continue;
     const sign = Math.sign(lateral);
     if (tac.coverSide[a] && tac.coverSide[a] !== sign) continue;
     for (const apex of tables.apexes) {

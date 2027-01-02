@@ -1,0 +1,176 @@
+/* The pace list and its live tactical settings are one driver dialog. */
+.dc-col__chevron {
+  color: var(--mn-accent);
+  margin-left: auto;
+  font-size: 13px;
+  line-height: 1;
+}
+.dc-col.is-open .dc-col__chevron { transform: rotate(180deg); }
+.lv-card.dc .dc-pop[data-kind="pace"] {
+  --pace-gold: var(--mn-accent, #ffca14);
+  --pace-ink: #0c1522;
+  bottom: calc(100% + 6px);
+  max-height: min(74dvh, 515px);
+  padding: 0 10px 10px;
+  gap: 7px;
+  color: #f5f7fb;
+  background: linear-gradient(120deg, #17253a, #0d1420 72%);
+  border-top: 2px solid var(--pace-gold);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #68798e #0c1522;
+  font-variant-numeric: tabular-nums;
+}
+.dc-pop[data-kind="pace"] > * { flex: none; }
+.dc-pop[data-kind="pace"] .dc-pop__head {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: 4px 0;
+  border-bottom: 1px solid #ffffff25;
+  background: #142136;
+}
+.dc-pop[data-kind="pace"] .dc-pop__head b { font-size: 15px; color: var(--pace-gold); }
+.dc-pop[data-kind="pace"] .dc-pop__head span { flex: 1; text-align: right; }
+.dc-pop[data-kind="pace"] .dc-order {
+  min-height: 26px;
+  padding: 3px 6px;
+  background: #ffffff06;
+  font-weight: 600;
+}
+.dc-pop[data-kind="pace"] .dc-order.is-current { background: #ffca141c; }
+.dc-pop[data-kind="pace"] .dc-order.is-current .dc-order__name { color: var(--pace-gold); }
+.dc-pop[data-kind="pace"] button:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+.dc-tactics {
+  display: grid;
+  gap: 3px;
+  border-top: 1px solid #ffffff28;
+  padding-top: 7px;
+  font-size: 12px;
+}
+.dc-tactics__head {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 25px;
+}
+.dc-tactics__head svg { color: var(--pace-gold); flex: none; }
+.dc-tactics__head strong { margin-right: auto; font-size: 13px; }
+.dc-tactics__head span { font-size: 11px; color: #76e4cf; font-weight: 650; }
+.dc-tactics p { margin: 0 0 4px; color: #bcc9dc; line-height: 1.35; }
+.dc-tactics__row {
+  display: grid;
+  align-items: stretch;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) auto;
+}
+.dc-tactics__row > span { align-self: center; line-height: 1.12; color: #e6ecf5; }
+.dc-tactics__values { display: flex; gap: 2px; }
+.dc-tactics button {
+  min-height: 28px;
+  padding: 3px 4px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 650;
+  white-space: normal;
+  color: #d3deec;
+  background: #ffffff0c;
+  cursor: pointer;
+  border: none;
+  border-radius: 2px;
+}
+.dc-tactics__values button { flex: 1 1 auto; }
+.dc-tactics__row button[aria-checked="true"] { color: var(--pace-ink); background: var(--pace-gold); }
+.dc-tactics__row[data-linked="true"] button[aria-checked="true"] { background: #264153; color: #c1fff4; }
+.dc-tactics .dc-tactics__link { padding: 3px 7px; color: #afbdd0; box-shadow: inset 0 0 0 1px #ffffff18; }
+.dc-tactics .dc-tactics__link[aria-pressed="true"] { background: #76e4cf; color: #0b1821; }
+.dc-tactics .dc-tactics__reset { color: var(--pace-gold); padding-inline: 8px; }
+.lv .lv-cards .lv-orders__team > span[role="status"] {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.12;
+  color: #d8e2f2;
+  white-space: normal;
+}
+.lv .lv-cards .lv-orders__team[data-order="swap"] > span[role="status"] { color: var(--mn-accent); }
+.lv .lv-cards .lv-orders__team[data-stage="done"] > span[role="status"] { color: #76e4cf; }
+.lv .lv-cards .lv-orders__team .mn-seg button:disabled { opacity: .48; cursor: default; }
+.lv .lv-cards .lv-orders__team .mn-seg button:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+
+/* Pocket cards are themselves scroll containers. Show the order sheet in
+   place so the old card cannot hide it outside the top of the drawer. */
+.lv.lv--race[data-pocket] .lv-cards .lv-card.dc[data-orders="tyrePace"] {
+  padding: 0;
+  gap: 0;
+  border: none;
+  overflow: hidden;
+}
+.lv.lv--race[data-pocket] .lv-card.dc[data-orders="tyrePace"] > :not(.dc-pop) { display: none; }
+.lv.lv--race[data-pocket] .lv-card.dc .dc-pop[data-kind="pace"] {
+  position: relative;
+  inset: auto;
+  max-height: var(--panel-room);
+  width: 100%;
+  flex: 1 1 auto;
+  clip-path: none;
+}
+.lv[data-pocket] .dc-pop[data-kind="pace"] .dc-pop__close { min-height: 40px; min-width: 40px; }
+.lv[data-pocket] .dc-tactics__row { grid-template-columns: 1fr auto; row-gap: 3px; margin-top: 4px; }
+.lv[data-pocket] .dc-tactics__row > span { grid-column: 1 / -1; }
+.lv[data-pocket] .dc-tactics button { font-size: 12px; }
+.lv[data-pocket] .dc-tactics .dc-tactics__link { min-width: 62px; }
+/* Keep the close button below the camera controls, even in a short
+   desktop layout or while an advertising strip is reserving space. */
+.lv.is-zoned > .lv-cards > .lv-card.dc[data-orders="tyrePace"] { z-index: 8; }
+.lv.is-zoned .lv-card.dc[data-zone="card0"] { --pace-top: var(--z-card0-y); }
+.lv.is-zoned .lv-card.dc[data-zone="card1"] { --pace-top: var(--z-card1-y); }
+.lv.is-zoned:not([data-pocket]) .lv-card.dc .dc-pop[data-kind="pace"] {
+  --pace-overlap: clamp(0px, calc(520px - var(--pace-top, 70dvh)), 170px);
+  bottom: calc(100% + 6px - var(--pace-overlap));
+  max-height: max(170px, calc(var(--pace-top, 70dvh) + var(--pace-overlap) - 74px));
+}
+.lv.is-zoned:not([data-pocket]) .dc-pop[data-kind="pace"] .dc-pop__head { padding-block: 0; }
+.lv.is-zoned:not([data-pocket]) .dc-pop[data-kind="pace"] .dc-pop__close { height: 28px; min-height: 28px; }
+.dc-pop[data-kind="pace"] button:hover:not([aria-checked="true"]):not([aria-pressed="true"]) { background-color: #ffffff19; }
+.dc-pop[data-kind="pace"] .dc-orders { --pace-metric: clamp(78px, 7vw, 94px); }
+.dc-pop[data-kind="pace"] .dc-order__effects,
+.dc-pace-legend {
+  display: grid;
+  grid-template-columns: repeat(2, var(--pace-metric));
+  gap: 8px;
+  align-items: center;
+}
+.dc-pop[data-kind="pace"] .dc-effect { min-width: 0; justify-content: space-between; }
+.dc-pop[data-kind="pace"] .dc-effect__word { font-size: 11px; color: #e8edf5; }
+.dc-pace-legend {
+  grid-template-columns: minmax(0, 1fr) repeat(2, var(--pace-metric));
+  color: #b7c5d8;
+  font-size: 11px;
+  margin: 0 6px 2px;
+}
+.dc-pace-legend span:not(:first-child) { text-align: right; }
+.lv[data-pocket] .dc-pop[data-kind="pace"] .dc-order,
+.lv[data-pocket] .dc-pop[data-kind="pace"] .dc-tactics button { min-height: 38px; }
+.lv[data-pocket] .lv-orders__team .mn-seg { width: 100%; gap: 3px; border: 0; }
+.lv[data-pocket] .lv-orders__team .mn-seg button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 46px;
+  background: #192437;
+  font-size: 12px;
+}
+.lv[data-pocket] .lv-orders__team .mn-seg button[aria-checked="true"] {
+  color: #081522;
+  background: var(--mn-accent);
+}
+@media (max-width: 360px) {
+  .dc-pop[data-kind="pace"] .dc-orders { --pace-metric: 61px; }
+  .dc-pop[data-kind="pace"] .dc-effect__bars i { width: 5px; }
+}

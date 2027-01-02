@@ -92,7 +92,7 @@ export const hudZonesOf = ({ w, h: fullHeight }, state = {}, layout = LAYOUT, br
   // INC-6 (HUD-R2 open item «sin rótulo inferior en los planos a bordo»): on an onboard the lower third rides over the
   // band (`centrePlate`): one zone, the band's width, the plate's height and a gap more.
   const bandSpec = broadcast.telemetry.layout;
-  const centreSpec =
+  const centreSpec = state.centre === "title" ? { widthPx: 532, heightPx: 194 } :
     state.centre === "telemetry"
       ? state.centrePlate
         ? { widthPx: Math.max(bandSpec.widthPx, broadcast.plate.widthPx), heightPx: bandSpec.heightPx + g + broadcast.plate.heightPx }
@@ -115,7 +115,7 @@ export const hudZonesOf = ({ w, h: fullHeight }, state = {}, layout = LAYOUT, br
       // RF-WKD-03. With both run cards open there may be barely enough
       // room between them for a single time. Use the clear row above
       // the cards, outside the tower, for the complete split comparison.
-      if (state.quali && centre.w < B.cards.maxWidthPx && open.length) {
+      if ((state.quali || state.centre === "title") && centre.w < B.cards.maxWidthPx && open.length) {
         const y = Math.min(...open.map((rect) => rect.y)) - g - centre.h;
         const x0 = tower.x + tower.w + g;
         const x1 = sideH && side.y < y + centre.h ? side.x - g : w - g;

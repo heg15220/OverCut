@@ -2,6 +2,42 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$comment": "RNF-07 (rnf07-race, SIM-1 de docs/manager/F1M24-GAMEPLAY.md): esquema de data/balance/race-sim.json, el balance del simulador por pasos (engine/sim/stepRace.js, duel.js) y los términos del adelantamiento que comparte el modo rápido (race.js passChanceOf lee duel). Cerrado: una clave nueva se añade aquí a la vez que en el JSON. Lo comprueba engine/sim/simBalance.test.js.",
   "definitions": {
+    "paceProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk",
+        "defence",
+        "avoidKerbs",
+        "seekAir",
+        "assist"
+      ],
+      "properties": {
+        "risk": {
+          "enum": [
+            "low",
+            "normal",
+            "high"
+          ]
+        },
+        "defence": {
+          "enum": [
+            "holdRacingLine",
+            "holdCarBehind",
+            "block"
+          ]
+        },
+        "avoidKerbs": {
+          "type": "boolean"
+        },
+        "seekAir": {
+          "type": "boolean"
+        },
+        "assist": {
+          "type": "boolean"
+        }
+      }
+    },
     "nonNegative": {
       "type": "number",
       "minimum": 0
@@ -83,6 +119,7 @@
     "defence",
     "risk",
     "teamOrders",
+    "paceTactics",
     "blueFlags",
     "safetyCar",
     "raceControl",
@@ -823,11 +860,84 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "swapGapSec"
+        "swapGapSec",
+        "yieldLift",
+        "passGapSec",
+        "clearMetres",
+        "quickClearSec"
       ],
       "properties": {
         "swapGapSec": {
           "$ref": "#/definitions/nonNegative"
+        },
+        "yieldLift": {
+          "$ref": "#/definitions/share"
+        },
+        "passGapSec": {
+          "$ref": "#/definitions/positive"
+        },
+        "clearMetres": {
+          "$ref": "#/definitions/positive"
+        },
+        "quickClearSec": {
+          "$ref": "#/definitions/positive"
+        }
+      }
+    },
+    "paceTactics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wornShare",
+        "dangerShare",
+        "fightSec",
+        "releaseSec",
+        "reviewSec",
+        "profiles"
+      ],
+      "properties": {
+        "wornShare": {
+          "$ref": "#/definitions/share"
+        },
+        "dangerShare": {
+          "$ref": "#/definitions/share"
+        },
+        "fightSec": {
+          "$ref": "#/definitions/positive"
+        },
+        "releaseSec": {
+          "$ref": "#/definitions/positive"
+        },
+        "reviewSec": {
+          "$ref": "#/definitions/positive"
+        },
+        "profiles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "conserve",
+            "save",
+            "normal",
+            "push",
+            "attack"
+          ],
+          "properties": {
+            "conserve": {
+              "$ref": "#/definitions/paceProfile"
+            },
+            "save": {
+              "$ref": "#/definitions/paceProfile"
+            },
+            "normal": {
+              "$ref": "#/definitions/paceProfile"
+            },
+            "push": {
+              "$ref": "#/definitions/paceProfile"
+            },
+            "attack": {
+              "$ref": "#/definitions/paceProfile"
+            }
+          }
         }
       }
     },

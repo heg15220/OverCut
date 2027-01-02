@@ -23,7 +23,9 @@ import SessionLive from "./SessionLive";
 import { circuitFor } from "../engine/venue";
 import { raceRainChance } from "../engine/weather";
 import LapChart from "./LapChart";
-import { isWetTyre, rulesFor, runToFinish, stintLengths } from "../engine/race";
+import { isWetTyre, rulesFor, runToFinish, spacedStops, stintLengths, strategyOutlook } from "../engine/race";
+import { firstGridChange } from "../engine/gridWeather";
+import GridConditions, { GridWater, gridTyre, wetTyreLabel } from "./GridConditions";
 import StrategyBoard from "./StrategyBoard";
 import { constructorStandings, driverStandings } from "../engine/standings";
 import { driversOf } from "../engine/world";
@@ -38,6 +40,8 @@ import { canRender3D, textureSupport } from "../three/support";
 import { gridModels, worthIt } from "../three/assets/prefetch";
 import { circuitAssetFor } from "../three/assets/manifest";
 import "./styles/weekend.css";
+import TitleBriefing from "./TitleBriefing";
+import TitleResult from "./TitleResult";
 
 const STAGES = ["practice", "qualifying", "strategy", "race", "result"];
 const SPRINT_STAGES = ["practice", "qualifying", "sprint", "strategy", "race", "result"];
@@ -53,11 +57,11 @@ const qualifyingFormat = (career) => {
 };
 
 /** RF-WKD-01: the weekend as this era runs it. */
-const sessionPlan = (rules, race, career) => ({
+const sessionPlan = (rules, race, career, tyre) => ({
   practice: [t("Libres", "Practice"), setupModeOf(career) === "fixed" ? t("Reglajes fijos", "Fixed setups") : t("Reglajes libres", "Open setups")],
   qualifying: [t("Clasificación", "Qualifying"), qualifyingFormat(career)],
   sprint: [t("Sprint", "Sprint"), sprintHasShootout(career) ? t("Shootout y sprint", "Shootout and sprint") : t("Decide la parrilla", "Sets the grid")],
-  strategy: [t("Estrategia", "Strategy"), rules.refuelling ? t("Con repostaje", "Refuelling") : rules.tyres.mandatoryDryCompounds >= 2 ? t("Dos compuestos", "Two compounds") : t("Paradas", "Pit stops")],
+  strategy: [t("Estrategia", "Strategy"), tyre ? wetTyreLabel(tyre) : rules.refuelling ? t("Con repostaje", "Refuelling") : rules.tyres.mandatoryDryCompounds >= 2 ? t("Dos compuestos", "Two compounds") : t("Paradas", "Pit stops")],
   race: [t("Carrera", "Race"), t(`${race.laps} vueltas`, `${race.laps} laps`)],
   result: [t("Resultado", "Result"), t("Puntos y Mundial", "Points and standings")],
 });
@@ -81,7 +85,7 @@ const useSessionSetup = (career, kind) => {
 };
 
 export default function Weekend() {
-  const { career, act, setWeekendOpen, finishWeekend } = useManager();
+  const { career, version, act, setWeekendOpen, finishWeekend } = useManager();
   const weekend = career.weekend;
   const race = currentRace(career);
   const [live, setLive] = useState(null);
@@ -97,17 +101,21 @@ export default function Weekend() {
     // The label is read from the career at the moment the loop moved.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loopKey]);
-  if (!weekend || !race) return null;
-  const stage = live ? live.stage : weekend.stage;
-  const rules = rulesFor(eraOf(career));
-  const plan = sessionPlan(rules, race, career);
-  const team = career.world.teams[career.teamId];
+  const stage = live ? live.stage : weekend?.stage;
   const isLive = Boolean(live) || Boolean(liveSession);
-  const stages = isSprintWeekend(career) ? SPRINT_STAGES : STAGES;
-  // RF-WKD-07: a finished session's results come before the next gate (the race keeps its own screen).
-  const reviewing = !isLive && step === "results" && Boolean(weekend.review) && weekend.review !== "race" && weekend.stage !== "result";
-  const gated = !isLive && !reviewing && step === "gate" && GATED_STAGES.includes(weekend.stage);
+  const reviewing = !isLive && step === "results" && Boolean(weekend?.review) && weekend.review !== "race" && stage !== "result";
+  const gated = !isLive && !reviewing && step === "gate" && GATED_STAGES.includes(stage);
   const playing = !reviewing && !gated;
+  const showStrategy = Boolean(race && playing && !isLive && stage === "strategy");
+  // The career changes in place. Share a single forecast and grid with the step header.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const preview = useMemo(() => showStrategy ? createWeekendRace(career) : null, [career, version, showStrategy]);
+  if (!weekend || !race) return null;
+  const rules = rulesFor(eraOf(career));
+  const plan = sessionPlan(rules, race, career, gridTyre(preview));
+  const team = career.world.teams[career.teamId];
+  const stages = isSprintWeekend(career) ? SPRINT_STAGES : STAGES;
+
   const choose = (choice) => {
     if (choice === "manage") act((c) => openWeekendSession(c));
     else if (choice === "simulate") act((c) => simulateGateSession(c));
@@ -195,7 +203,7 @@ export default function Weekend() {
         {playing && !liveSession && stage === "practice" && <Practice rules={rules} />}
         {playing && !liveSession && stage === "qualifying" && <Qualifying rules={rules} onLive={() => setLiveSession("qualifying")} />}
         {playing && !liveSession && stage === "sprint" && !live && <Sprint onShootout={() => setLiveSession("shootout")} onStart={startSprint} />}
-        {playing && !liveSession && stage === "strategy" && <Strategy rules={rules} onStart={startRace} />}
+        {preview && <Strategy rules={rules} preview={preview} onStart={startRace} />}
         {live && <LiveRace args={live.args} onFinished={onFinished} title={live.sprint ? t("Sprint", "Sprint") : undefined} />}
         {playing && !liveSession && stage === "result" && <Result onContinue={finishWeekend} />}
       </div>
@@ -270,7 +278,8 @@ function WeekendResults({ kind, onContinue }) {
   const table = sessionResultTable({ kind, weekend: career.weekend, entrants: entrantsFor(career), teamId: career.teamId, segmentNames: segments });
   // practice-goals-summary (WKD-2, RF-WKD-03): what practice left the player's drivers.
   const summary = kind === "practice" && setupModeOf(career) === "open" ? practiceSummaryOf({ weekend: career.weekend, drivers: driversOf(career.world, career.teamId) }) : undefined;
-  return <SessionResults table={table} teams={career.world.teams} meta={raceName(currentRace(career).name)} summary={summary} onContinue={onContinue}>
+  return <SessionResults table={table} teams={career.world.teams} meta={raceName(currentRace(career).name)} summary={summary} onContinue={onContinue}
+    highlight={kind === "sprint" ? <TitleResult career={career} sprint /> : null}>
     {kind === "practice" && setupModeOf(career) === "fixed" && <Panel title={t("Reglajes fijos", "Fixed setups")}>{t("Toda la parrilla conserva el mismo reglaje para el resto del fin de semana.", "The entire field keeps the same setup for the rest of the weekend.")}</Panel>}
     {table.decisions?.length > 0 && <TiaDecisions summary={table} />}
   </SessionResults>;
@@ -544,6 +553,7 @@ function Sprint({ onShootout, onStart }) {
   const scheme = eraOf(career).sprintPoints || [];
   return (
     <div className="wk-page">
+      <TitleBriefing career={career} grid={grid} sprint />
       <div className="wk-c7">
         <Panel title={t("Sprint", "Sprint")} meta={t(`${race.name} · unos 100 km`, `${race.name} · about 100 km`)}>
           {needsShootout ? (
@@ -641,37 +651,52 @@ function Grid({ slim = false }) {
 function PlanEditor({ driver, color, preview, slot }) {
   const { career, act } = useManager();
   const race = currentRace(career);
-  const plan = career.weekend.plans[driver.id] || defaultPlan(career);
-  // The era's rules (pack or era-defaults, engine/rules.js): compounds, refuelling, stops (SRS 6.2).
+  const saved = career.weekend.plans[driver.id] || defaultPlan(career);
   const rules = rulesFor(eraOf(career));
+  const car = preview.cars.find((entry) => entry.id === driver.id);
+  const wet = isWetTyre(car?.compound);
+  const plan = car && (wet || saved.weatherPlan) ? { ...saved, ...car.plan } : saved;
   const compounds = rules.tyres.compounds;
-  const minStops = rules.strategy.minStops;
-  const maxStops = Math.max(1, rules.strategy.maxStops);
-  const car = preview?.cars.find((entry) => entry.id === driver.id);
-  const update = (next, chosen = true) => act((c) => setPlan(c, driver.id, { mode: plan.mode, ...next, chosen,
-    weatherPlan: next.compounds.some(isWetTyre) || isWetTyre(car?.compound) }));
-  // SRS 6.2: what Saturday fixed - the race fuel (first stop) and the top ten's start tyre.
   const locked = parcFermeOf(career, driver.id);
   const fuelLocked = Number.isFinite(locked.fuel) && rules.refuelling;
-
-  // RF-SIM-13 (08/12/2026): a new count or a new compound lays the stops where the strategist would (the same costs and
-  // tyre-life cap as the race's plans: never out of tyres before the planned lap); the player can still move each lap.
+  const firstCompound = wet || (rules.tyres.topTenStartTyres !== "none" && car?.grid <= 10) ? car.compound : locked.tyre;
+  const weather = wet || plan.weatherPlan;
+  const firstChange = firstGridChange(preview);
+  const minStops = wet && !rules.refuelling ? 0 : Math.max(rules.strategy.minStops, fuelLocked ? 1 : 0);
+  const maxStops = Math.min(race.laps - (fuelLocked ? plan.stops[0] : firstChange), Math.max(1, rules.strategy.maxStops, plan.stops.length));
+  const update = (next, chosen = true) => act((c) => setPlan(c, driver.id, { mode: plan.mode, ...next, chosen,
+    weatherPlan: next.compounds.some(isWetTyre) }));
   const setStops = (count) => {
+    if (count === plan.stops.length) return;
+    if (weather && car) {
+      // Preserve weather crossovers when there is a feasible plan with this many stops.
+      const view = strategyOutlook(preview, car, { grid: true, plansOnly: true, fuelLocked, firstCompound });
+      const match = view.choices.find((item) => item.plan.stops.length === count);
+      if (match) return update(match.plan);
+    }
     const sequence = Array.from({ length: count + 1 }, (_, index) => plan.compounds[index] || plan.compounds[plan.compounds.length - 1] || compounds[0]);
-    update({ stops: plannedStopsForCareer(career, sequence, count), compounds: sequence });
+    if (!weather) return update({ stops: plannedStopsForCareer(career, sequence, count), compounds: sequence });
+    const first = fuelLocked ? plan.stops[0] : firstChange - 1;
+    const stops = spacedStops(count - Number(fuelLocked), race.laps - first).map((n) => n + first);
+    if (fuelLocked) stops.unshift(first);
+    update({ stops, compounds: sequence });
   };
   const setCompound = (index, compound) => {
     const sequence = plan.compounds.map((value, position) => (position === index ? compound : value));
     // Changing a compound must not silently shift the forecast rain crossover.
-    update({ stops: plan.weatherPlan ? plan.stops : plannedStopsForCareer(career, sequence, plan.stops.length), compounds: sequence });
+    update({ stops: weather ? plan.stops : plannedStopsForCareer(career, sequence, plan.stops.length), compounds: sequence });
   };
   const setStopLap = (index, lap) => {
     const stops = [...plan.stops];
-    stops[index] = Math.max((stops[index - 1] ?? 0) + 1, Math.min(lap, (stops[index + 1] ?? race.laps) - 1));
+    stops[index] = Math.max(firstChange, (stops[index - 1] ?? 0) + 1, Math.min(lap, (stops[index + 1] ?? race.laps) - 1));
     update({ ...plan, stops });
   };
   // On a wet car the preview's first set is the rain tyre: the plan keeps the dry one it starts from.
-  const chosenPlan = (selected, mode) => ({ ...selected, mode, compounds: selected.compounds.map((c, i) => (!i && isWetTyre(c) ? plan.compounds[0] : c)) });
+  const options = (index) => {
+    if (!index) return wet ? [car.compound] : compounds;
+    if (plan.stops[index - 1] < firstChange) return [car.compound];
+    return weather ? [...compounds, "inter", "wet"] : compounds;
+  };
   const stints = stintLengths(plan, race.laps);
   const TYRE_VAR = { soft: "var(--mn-tyre-soft)", medium: "var(--mn-tyre-medium)", hard: "var(--mn-tyre-hard)", inter: "var(--mn-tyre-inter)", wet: "var(--mn-tyre-wet)" };
 
@@ -685,18 +710,19 @@ function PlanEditor({ driver, color, preview, slot }) {
         {slot > 0 && <span>{t("Sale", "Starts")} <b>{ordinal(slot)}</b></span>}
       </header>
       {car && <StrategyBoard grid state={preview} car={car} savedMode={plan.mode} fuelLocked={fuelLocked}
-        firstCompound={locked.tyre || (rules.tyres.topTenStartTyres !== "none" && car.grid <= 10 ? car.compound : null)}
-        onAdopt={plan.chosen || plan.mode ? null : (selected) => update(chosenPlan(selected, plan.mode), false)}
-        onApply={(selected, mode) => update(chosenPlan(selected, mode))} />}
+        firstCompound={firstCompound} savedPlan={saved}
+        onAdopt={plan.chosen || plan.mode ? null : (selected) => update(selected, false)}
+        onApply={(selected, mode) => update({ ...selected, mode })} />}
       <details className="wk-manual" open={!car}>
         <summary>{t("Ajustar a mano", "Set it by hand")}</summary>
       <Segmented label={t("Paradas", "Stops")} value={plan.stops.length} onChange={setStops} options={Array.from({ length: maxStops - minStops + 1 }, (_, index) => ({ value: minStops + index, label: `${minStops + index} ${minStops + index === 1 ? t("parada", "stop") : t("paradas", "stops")}` }))} />
       <div className="wk-stints">
         {plan.compounds.map((compound, index) => (
-          <div key={`${index}-${compound}`} className="wk-stint" style={{ flex: stints[index] || 1, "--tyre": TYRE_VAR[compound] }}>
+          <div key={`${index}-${compound}`} className="wk-stint" style={{ "--tyre": TYRE_VAR[compound] }}>
+            <span className="wk-stint__label">{index ? t(`Tras V${plan.stops[index - 1]}`, `After L${plan.stops[index - 1]}`) : t("Salida", "Start")}</span>
             <div className="wk-stint__tyres">
-              {(isWetTyre(compound) ? [...compounds, compound] : compounds).map((option) => (
-                <button type="button" key={option} className={option === compound ? "is-active" : ""} onClick={() => setCompound(index, option)} disabled={index === 0 && Boolean(locked.tyre) && option !== locked.tyre} aria-label={COMPOUND[option]()} aria-pressed={option === compound} title={COMPOUND[option]()}>
+              {options(index).map((option) => (
+                <button type="button" key={option} className={option === compound ? "is-active" : ""} onClick={() => setCompound(index, option)} disabled={options(index).length === 1 || (index === 0 && Boolean(firstCompound) && option !== firstCompound)} aria-label={COMPOUND[option]()} aria-pressed={option === compound} title={COMPOUND[option]()}>
                   <Tyre compound={option} size={20} />
                 </button>
               ))}
@@ -715,16 +741,16 @@ function PlanEditor({ driver, color, preview, slot }) {
                 {t(`Parada ${index + 1}`, `Stop ${index + 1}`)} <b>{t(`V${lap}`, `L${lap}`)}</b>
                 {index === 0 && fuelLocked && <small> · {t("combustible de clasificación", "qualifying fuel")}</small>}
               </span>
-              <input type="range" min={2} max={race.laps - 2} value={lap} disabled={index === 0 && fuelLocked} aria-label={t(`Vuelta de la parada ${index + 1} de ${driver.name}`, `${driver.name} stop ${index + 1} lap`)} onChange={(event) => setStopLap(index, Number(event.target.value))} />
+              <input type="range" min={index === 0 && fuelLocked ? lap : Math.max(firstChange, (plan.stops[index - 1] ?? 0) + 1)} max={(plan.stops[index + 1] ?? race.laps) - 1} value={lap} disabled={index === 0 && fuelLocked} aria-label={t(`Vuelta de la parada ${index + 1} de ${driver.name}`, `${driver.name} stop ${index + 1} lap`)} onChange={(event) => setStopLap(index, Number(event.target.value))} />
             </label>
           ))}
         </div>
       )}
       </details>
-      {(fuelLocked || locked.tyre) && (
+      {(fuelLocked || (!wet && locked.tyre)) && (
         <p className="wk-note">
           <IconLock size={14} /> {t("Parque cerrado", "Parc fermé")}:{" "}
-          {[fuelLocked && t(`sale con ${locked.fuel} v de combustible`, `starts with ${locked.fuel} laps of fuel`), locked.tyre && t(`sale con el ${COMPOUND[locked.tyre]().toLowerCase()} de la clasificación`, `starts on the ${COMPOUND[locked.tyre]().toLowerCase()} he qualified on`)].filter(Boolean).join(" · ")}
+          {[fuelLocked && t(`sale con ${locked.fuel} v de combustible`, `starts with ${locked.fuel} laps of fuel`), !wet && locked.tyre && t(`sale con el ${COMPOUND[locked.tyre]().toLowerCase()} de la clasificación`, `starts on the ${COMPOUND[locked.tyre]().toLowerCase()} he qualified on`)].filter(Boolean).join(" · ")}
         </p>
       )}
     </section>
@@ -733,11 +759,8 @@ function PlanEditor({ driver, color, preview, slot }) {
 
 /** Sunday morning: the grid, the plan for each car, and the call - run it live or simulate it. */
 // RF-3D-01/02, RNF-02/04. Start decoding as soon as the grid is known.
-function Strategy({ rules, onStart }) {
-  const { career, version } = useManager();
-  // The career changes in place: its version is what says a plan has moved.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const preview = useMemo(() => createWeekendRace(career), [career, version]);
+function Strategy({ rules, preview, onStart }) {
+  const { career } = useManager();
   const race = currentRace(career);
   const drivers = driversOf(career.world, career.teamId);
   const color = career.world.teams[career.teamId]?.color;
@@ -774,10 +797,10 @@ function Strategy({ rules, onStart }) {
   const own = grid.map((id, index) => ({ id, index })).filter((entry) => quali.teams[entry.id] === career.teamId);
   const missed = sprint?.setsGrid ? [] : drivers.filter((driver) => quali.order.includes(driver.id) && !grid.includes(driver.id));
   const best = own[0];
-  const fewestStops = Math.max(rules.strategy.minStops, rules.tyres.changesInRace && rules.tyres.mandatoryDryCompounds >= 2 ? 1 : 0);
-  const forecast = weekendForecast(career);
+  const counts = preview.cars.filter((car) => car.isUser).map((car) => car.plan.stops.length);
+  const stopRange = [...new Set(counts)].sort((a, b) => a - b).join("–") || "—";
   const eraHint = rules.refuelling && !rules.tyres.changesInRace
-    ? t("Época de repostajes sin cambio de neumáticos: cada parada es solo combustible y un juego debe durar toda la carrera.", "Refuelling without tyre changes: every stop is fuel only and one set must last the race.")
+    ? t("Los repostajes conservan el juego de seco. Se permite cambiar por lluvia o por seguridad.", "Fuel stops keep the dry set. Changes are allowed for weather or safety.")
     : rules.refuelling
       ? t("Época de repostajes: cada parada llena el depósito para el siguiente tramo; ir ligero es ir rápido.", "Refuelling era: every stop fills the tank for the next stint; light is fast.")
       : rules.tyres.mandatoryDryCompounds >= 2
@@ -785,12 +808,13 @@ function Strategy({ rules, onStart }) {
         : t("Elige cuándo cambiar neumáticos, si es que hace falta.", "Choose when to change tyres, if at all.");
   return (
     <div className="wk-page">
+      <TitleBriefing career={career} grid={preview.cars.slice().sort((a, b) => a.grid - b.grid).map(car => car.driverId ?? car.id)} />
       <div className="wk-c12 wk-tiles wk-tiles--4">
         <StatTile label={t("Mejor salida", "Best grid slot")} value={best ? ordinal(best.index + 1) : "—"} hint={best ? career.world.drivers[best.id]?.name : ""} accent />
-        <StatTile label={t("Lluvia el domingo", "Rain on Sunday")} value={forecast ?? "—"} unit="%" hint={quali.wetness > 0.2 ? t("clasificación en mojado", "wet qualifying") : t("previsión del equipo", "team forecast")} />
+        <GridWater preview={preview} />
         <StatTile label={t("Carrera", "Race")} value={race.laps} unit={t("vueltas", "laps")}
           hint={race.fullLaps ? t(`de ${race.fullLaps} reales`, `of the real ${race.fullLaps}`) : lapTime(race.baseLap)} />
-        <StatTile label={t("Paradas", "Stops")} value={`${fewestStops}–${Math.max(1, rules.strategy.maxStops)}`} hint={rules.refuelling ? t("con repostaje", "with refuelling") : t("sin repostaje", "no refuelling")} />
+        <StatTile label={t("Paradas previstas", "Planned stops")} value={stopRange} hint={rules.refuelling ? t("con repostaje", "with refuelling") : t("sin repostaje", "no refuelling")} />
       </div>
       <div className="wk-c9">
         <Panel title={t("Estrategia", "Strategy")}>
@@ -799,7 +823,7 @@ function Strategy({ rules, onStart }) {
               {t("Sprint", "Sprint")}: {sprint.rows.filter((row) => row.teamId === career.teamId).map((row) => `${row.name} ${row.status === "finished" ? `P${row.position}` : row.status === "disqualified" ? "DSQ" : t("Ab.", "DNF")}${row.points ? ` (${row.points} pts)` : ""}`).join(" · ")}
             </p>
           )}
-          <p className="wk-note">{eraHint}</p>
+          <GridConditions preview={preview} rules={rules} eraHint={eraHint} />
           {missed.map((driver) => (
             <p className="wk-note" key={driver.id}>{driver.name} · {t("Fuera de la parrilla", "Did not qualify")} (P{quali.order.indexOf(driver.id) + 1})</p>
           ))}
@@ -865,6 +889,7 @@ function Result({ onContinue }) {
 
   return (
     <div className="wk-page oc-race-results">
+      <TitleResult career={career} />
       <header className="wk-c12 oc-race-hero">
         <RacePoster summary={summary} teams={teams} />
         <ol className="oc-podium" aria-label={t("Podio", "Podium")}>

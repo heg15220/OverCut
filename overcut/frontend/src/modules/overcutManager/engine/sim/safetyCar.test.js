@@ -188,10 +188,9 @@ describe("SIM-5 the safety car on the ring (sc-fisico)", () => {
   });
 
   it("lets the lapped cars through in the eras that unlap (UNLAPPING lists them), late in the race", () => {
-    // 28/11/2026 (DRS as drag, engine/sim/aero.js; RF-SIM-08): DRS gives back less than the old flat 3 % over the zone,
-    // so at 3600 s the backmarkers of both seeds were 0.82-0.88 of a lap down and nobody was lapped; at 4200 s (lap ~44
-    // of 57) seed a has three lapped cars. The test is about the procedure, not the moment.
-    const late = ["sc-late-a", "sc-late-b"].map((seed) => neutralised(stepRaceOf({ seed, year: 2024 }), 4200, false));
+    // At 4200 s the old dry seeds a and b now span only 0.38 and 0.25 laps.
+    // Seed c spans 1.38 laps and exercises the same procedure with four lapped cars.
+    const late = ["sc-late-a", "sc-late-c"].map((seed) => neutralised(stepRaceOf({ seed, year: 2024 }), 4200, false));
     const unlapped = late.flatMap(({ events }) => events.filter((event) => event.type === "sc-phase" && event.phase === "UNLAPPING"));
     expect(unlapped.length).toBeGreaterThan(0);
     unlapped.forEach((event) => expect(event.carIds.length).toBeGreaterThan(0));
@@ -317,18 +316,22 @@ describe("SIM-C4 GS-12 the wet start behind the safety car", () => {
   it("2024: SC on lap 1, all on full wets, standing start when the track is fit for it, rolling when it is not", () => {
     const releases = new Set();
     let wetStarts = 0;
+    const normalStarts = [];
     for (let k = 0; k < 24 && !releases.has("standing"); k += 1) {
-      [HEAVY, HEAVY - 1].forEach((state) => {
+      for (const state of [HEAVY, HEAVY - 1]) {
         const race = quick(2024, `gs12-${k}`, state);
         if (!race.wetStart) {
-          expect(race.weather.water[0]).toBeLessThan(WET.startBehindSc.interCapacityShare * race.weather.capacity.interMm);
-          expect(kinds(race.events)).not.toContain("startBehindSc");
-          return;
+          normalStarts.push(race);
+          continue;
         }
         wetStarts += 1;
         checkWetStart(race, { standingFrom: 2017 });
         if (race.wetStart.release) releases.add(race.wetStart.release);
-      });
+      }
+    }
+    for (const race of normalStarts) {
+      expect(race.weather.water[0]).toBeLessThan(WET.startBehindSc.interCapacityShare * race.weather.capacity.interMm);
+      expect(kinds(race.events)).not.toContain("startBehindSc");
     }
     expect(wetStarts).toBeGreaterThan(0);
     expect(releases.has("standing")).toBe(true);
@@ -393,35 +396,36 @@ describe("SIM-C4 GS-12 the wet start behind the safety car", () => {
   it("standing start in the step mode: the field lines up on its grid slots and is launched from rest", () => {
     let args = null;
     for (let k = 0; k < 24 && !args; k += 1) {
-      [HEAVY, HEAVY - 1].forEach((state) => {
-        if (args) return;
+      for (const state of [HEAVY, HEAVY - 1]) {
+        if (args) break;
         const candidate = wetArgs(2024, `gs12-${k}`, state);
         const race = runToFinish(createRace(candidate));
         if (race.wetStart && race.wetStart.release === "standing") args = candidate;
-      });
+      }
     }
     expect(args).not.toBeNull();
     const s = fromQuickRace(createRace(args), { race: args.race });
     let grid = false;
     let launched = false;
+    const launchStates = [];
     for (let k = 0; k < 400000 && !s.finished && !launched; k += 1) {
       stepOnce(s);
       if (s.safetyCar && s.safetyCar.wetGrid) grid = true;
       if (grid && !s.safetyCar) {
         launched = true;
         const sim = s._sim;
-        for (let i = 0; i < sim.n; i += 1) if (sim.active[i] && s.cars[i].status === "running" && sim.inPit[i] === 0) expect(sim.drive.launching[i]).toBe(1);
+        for (let i = 0; i < sim.n; i += 1) if (sim.active[i] && s.cars[i].status === "running" && sim.inPit[i] === 0) launchStates.push(sim.drive.launching[i]);
       }
     }
-    if (s.wetStart.release === "standing") {
-      expect(grid).toBe(true);
-      expect(launched).toBe(true);
-      expect(s.events.some((event) => event.kind === "standingStart")).toBe(true);
-      expect(s.events.some((event) => event.type === "red")).toBe(false);
-    } else {
-      // The step mode's water (its own laps) can leave the track still unfit: then a rolling start (art. 52).
-      expect(s.wetStart.release).toBe("rolling");
-    }
+    for (const launching of launchStates) expect(launching).toBe(1);
+    // The step simulation can also call a rolling start if the water rises.
+    const { release } = s.wetStart;
+    const restart = { release, grid, launched, standingCall: s.events.some(event => event.kind === "standingStart"),
+      redFlag: s.events.some(event => event.type === "red") };
+    const expected = release === "standing"
+      ? { release: "standing", grid: true, launched: true, standingCall: true, redFlag: false }
+      : { release: "rolling" };
+    expect(restart).toMatchObject(expected);
   });
 
   it("is pure and decided from the forecast water (no draw): wetStartOf / wetReleaseOf", () => {
@@ -561,14 +565,15 @@ describe("PF-3 the safety car moves as its car (safety-car-dynamics.json; RF-SIM
     expect(profile.share).toBeGreaterThan(0);
     expect(profile.share).toBeLessThanOrEqual(1);
     // At the target where its limits allow it; at the limit and a little slower where they do not.
-    if (profile.share < 1) expect(profile.lapSec).toBeCloseTo(profile.targetLapSec, 0);
-    else expect(profile.lapSec).toBeGreaterThanOrEqual(profile.targetLapSec - 0.5);
+    expect(profile.lapSec).toBeGreaterThanOrEqual(profile.targetLapSec - 0.5);
+    expect(profile.share === 1 || Math.abs(profile.lapSec - profile.targetLapSec) < 0.5).toBe(true);
     expect(profile.lapSec / profile.targetLapSec).toBeLessThan(1.06);
   });
 
   it("accelerates, brakes and corners within the car's limits, with its jerk bounded and no jumps", () => {
     const rows = sc.log.filter((row) => row.sc && !row.sc.inPit);
     expect(rows.length).toBeGreaterThan(400);
+    const consecutive = [];
     let prev = null;
     rows.forEach((row) => {
       const { v, a } = row.sc;
@@ -579,15 +584,18 @@ describe("PF-3 the safety car moves as its car (safety-car-dynamics.json; RF-SIM
       const M = sc.profile.kappa.length;
       const kappa = Math.abs(sc.profile.kappa[Math.min(M - 1, (row.sc.s * M) | 0)]);
       expect(v * v * kappa).toBeLessThan(lim.aLat * 1.1);
-      if (prev && prev.t + 0.26 > row.t) {
-        const dt = row.t - prev.t;
-        // Speed changes only by its acceleration; distance only by its speed (no jumps on the ring).
-        expect(Math.abs(v - prev.sc.v - 0.5 * (a + prev.sc.a) * dt)).toBeLessThan(0.5);
-        const ds = (((row.sc.s - prev.sc.s) % 1) + 1) % 1;
-        expect(Math.abs(ds * sc.L - 0.5 * (v + prev.sc.v) * dt)).toBeLessThan(0.5);
-        expect(Math.abs(a - prev.sc.a) / dt).toBeLessThanOrEqual(dynamics.drive.jerkMps3 + 0.5);
-      }
+      if (prev && prev.t + 0.26 > row.t) consecutive.push([prev, row]);
       prev = row;
+    });
+    expect(consecutive.length).toBeGreaterThan(0);
+    consecutive.forEach(([prior, row]) => {
+      const dt = row.t - prior.t;
+      const { v, a } = row.sc;
+      // Integrated speed and distance must stay continuous over the line.
+      expect(Math.abs(v - prior.sc.v - 0.5 * (a + prior.sc.a) * dt)).toBeLessThan(0.5);
+      const ds = (((row.sc.s - prior.sc.s) % 1) + 1) % 1;
+      expect(Math.abs(ds * sc.L - 0.5 * (v + prior.sc.v) * dt)).toBeLessThan(0.5);
+      expect(Math.abs(a - prior.sc.a) / dt).toBeLessThanOrEqual(dynamics.drive.jerkMps3 + 0.5);
     });
   });
 
@@ -603,9 +611,9 @@ describe("PF-3 the safety car moves as its car (safety-car-dynamics.json; RF-SIM
     road.forEach((row) => expect(Math.abs(row.sc.latV)).toBeLessThanOrEqual(dynamics.lateral.maxRateMps + 1e-9));
     // Home: into the lane after IN_THIS_LAP, never stopped dead on the track.
     const home = sc.log.filter((row) => row.sc && row.sc.phase === "RESTART" && row.sc.inPit);
-    if (home.length) {
-      expect(Number.isFinite(home[0].sc.laneS)).toBe(true);
-      expect(home[0].sc.v).toBeGreaterThan(5);
+    for (const row of home.slice(0, 1)) {
+      expect(Number.isFinite(row.sc.laneS)).toBe(true);
+      expect(row.sc.v).toBeGreaterThan(5);
     }
   });
 
@@ -668,7 +676,7 @@ describe("PF-3 the safety car moves as its car (safety-car-dynamics.json; RF-SIM
 });
 
 describe("a race that starts behind the safety car (RF-SIM-10, RF-3D-04; FIA 2024 art. 49)", () => {
-  it("it stands lit ahead of the pole under the lights, is drawn, and leaves with the field", async () => {
+  it("stands lit ahead of the pole under the lights, is drawn, and leaves with the field", async () => {
     const context = await packContext();
     let state = null;
     for (let k = 0; k < 200 && !state; k += 1) {
@@ -681,7 +689,7 @@ describe("a race that starts behind the safety car (RF-SIM-10, RF-3D-04; FIA 202
     const sim = live._sim;
     const track = sim.side.track;
     let lastV = 0;
-    let seen = 0;
+    const beforeLightsOut = [];
     while (sim.clock < 40) {
       const { sc } = snapshot(live);
       expect(sc).toMatchObject({ phase: "START_BEHIND_SC", lightsOn: true, inPit: false });
@@ -690,15 +698,13 @@ describe("a race that starts behind the safety car (RF-SIM-10, RF-3D-04; FIA 202
       const gap = (sc.s - lead - Math.round(sc.s - lead)) * sim.tables.length;
       expect(gap).toBeGreaterThan(10);
       expect(gap).toBeLessThan(80);
-      if (!sim.started) {
-        expect(sc.v).toBe(0);
-        seen += 1;
-      }
+      if (!sim.started) beforeLightsOut.push(sc.v);
       // Never a jump to racing speed from the grid.
       expect(sc.v - lastV).toBeLessThan(4);
       lastV = sc.v;
       stepOnce(live);
     }
-    expect(seen).toBeGreaterThan(10);
+    expect(beforeLightsOut.length).toBeGreaterThan(10);
+    expect(new Set(beforeLightsOut)).toEqual(new Set([0]));
   });
 });

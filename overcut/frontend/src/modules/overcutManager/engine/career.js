@@ -28,11 +28,11 @@ import { addInbox, addNews, isPendingDecision } from "./inbox";
 import { fileRaceReport, fileWelcome } from "./teamReports";
 import { ledger, startingStaff, userTeam } from "./market";
 import { boardAfterRace, checkJobSecurity, generateJobOffers, seasonReview, setObjectives } from "./board";
-import { constructorStandings, driverStandings, emptySeason, recordRace, scoreRace } from "./standings";
+import { constructorStandings, driverStandings, emptySeason, recordRace, scoreSprint, scoreWeekend } from "./standings";
 import { driversOf, fillEmptySeats, prepareReference, signForTeam, teamsByPace } from "./world";
 import { eraWithRegulations, roundLineup, worldForSeason } from "./packs/packWorld";
 import { applyCareerCalendar, checkCareerCalendar } from "./careerCalendar";
-import { classificationOf, createRace, evaluatePlan, MODE_KEYS, plannedStopsFor, raceLaps, runQualifying, runToFinish, strategyContextOf, suggestPlan, weatherTimeline } from "./race";
+import { classificationOf, createRace, evaluatePlan, isWetTyre, MODE_KEYS, plannedStopsFor, raceLaps, runQualifying, runToFinish, strategyContextOf, suggestPlan, weatherTimeline } from "./race";
 import { createStepRace, runStepToFinish } from "./sim";
 import { createSession, fullSprintLaps, sessionFormat, sprintLaps } from "./sessionSim";
 import { FULL_LENGTH, applyRaceLength, eraAtLength, raceLengthOf, windowLapsOf } from "./raceLength";
@@ -859,7 +859,7 @@ const lockedPlan = (career, driverId, plan) => {
     next.stops = [...new Set(next.stops)].sort((a, b) => a - b);
   }
   const tyre = quali.startTyres?.[driverId];
-  if (tyre && next.compounds.length) next.compounds[0] = tyre;
+  if (tyre && next.compounds.length && !isWetTyre(next.compounds[0])) next.compounds[0] = tyre;
   return next;
 };
 
@@ -918,13 +918,13 @@ export const sprintRaceArgs = (career) => {
   entrants.forEach((entrant) => {
     if (!order.includes(entrant.id)) order.push(entrant.id);
   });
-  return { race, era, year: career.year, entrants: branded(career, entrants), grid: order, plans, practice: weekend.practice, seed: `${weekendSeed(career)}::sprint`, crews, strategists, gridPenalties: {}, sprint: true, liveClimate: true, forecastAccuracy: forecastAccuracyOf(career) };
+  return { race, era, year: career.year, entrants: branded(career, entrants), grid: order, plans, practice: weekend.practice, seed: `${weekendSeed(career)}::sprint`, crews, strategists, gridPenalties: {}, sprint: true, liveClimate: true, linkedPace: true, forecastAccuracy: forecastAccuracyOf(career) };
 };
 
 /** The sprint quick: to the flag at once (RF-WKD-02). */
 export const createSprintRace = (career) => {
   const args = sprintRaceArgs(career);
-  return args ? createRace(args) : null;
+  return args ? createRace({ ...args, linkedPace: false }) : null;
 };
 
 /** Commit a finished sprint: its points (the pack's sprint scheme) and, in 2021-2022, Sunday's grid. */
@@ -937,17 +937,11 @@ export const completeSprint = (career, state) => {
     else runToFinish(state);
   }
   const era = eraOf(career);
-  const scheme = era.sprintPoints || [];
   const names = Object.fromEntries(state.cars.map((car) => [car.id, car.name]));
   const classification = classificationOf(state);
-  const driverPoints = {};
-  const teamPoints = {};
+  const { driverPoints, teamPoints } = scoreSprint(classification, era);
   const rows = classification.map((row) => {
-    const points = row.status === "finished" ? scheme[row.position - 1] ?? 0 : 0;
-    if (points) {
-      driverPoints[row.driverId] = (driverPoints[row.driverId] || 0) + points;
-      teamPoints[row.teamId] = (teamPoints[row.teamId] || 0) + points;
-    }
+    const points = driverPoints[row.driverId] ?? 0;
     return { driverId: row.driverId, teamId: row.teamId, name: names[row.id], position: row.position, grid: row.grid, status: row.status, gap: row.gap === null ? null : Math.round(row.gap * 10) / 10, lapsDown: row.lapsDown, points };
   });
   const finished = rows.filter((row) => row.status === "finished").map((row) => row.driverId);
@@ -985,12 +979,21 @@ export const setPlan = (career, driverId, plan) => {
   if (!career.weekend) return career;
   const next = lockedPlan(career, driverId, { stops: [...(plan.stops || [])], compounds: [...(plan.compounds || [])] });
   if (MODE_KEYS.includes(plan.mode)) next.mode = plan.mode;
-  if (plan.weatherPlan) next.weatherPlan = true;
+  if (plan.weatherPlan || next.compounds.some(isWetTyre)) next.weatherPlan = true;
   // The player's own choice: the strategy screen no longer keeps it on the recommended plan.
   if (plan.chosen) next.chosen = true;
   career.weekend.plans[driverId] = next;
   return career;
 };
+
+// The race worker and championship projections must agree about drivers
+// who failed to qualify, including races with a local grid limit.
+export function sundayStarters(career, eligible, source = sundayGrid(career)) {
+  const { sprint, qualifying } = career.weekend;
+  if (sprint?.setsGrid || source.length >= qualifying.order.length) return eligible;
+  const qualified = new Set(source);
+  return eligible.filter(entrant => qualified.has(entrant.id ?? entrant.driverId));
+}
 
 /** RF-WKD-02. Keep the full Saturday classification, including non-qualifiers. */
 export const sundayGrid = (career) => {
@@ -1024,9 +1027,7 @@ export const weekendRaceArgs = (career) => {
   // SRS 6.1/6.4 fixed anchors: only the real starters (Indianapolis 2005: the six Bridgestone cars).
   const source = sundayGrid(career);
   const eligible = raceStarters(career, entrantsFor(career));
-  const entrants = !weekend.sprint?.setsGrid && source.length < weekend.qualifying.order.length
-    ? eligible.filter((entrant) => source.includes(entrant.id))
-    : eligible;
+  const entrants = sundayStarters(career, eligible, source);
   const stream = substream(weekendSeed(career), "plans");
   const base = defaultPlan(career);
   const plans = {};
@@ -1062,10 +1063,13 @@ export const weekendRaceArgs = (career) => {
     strategists,
     // RF-SIM-11 / RF-HQ-02: the forecast's accuracy (weather centre) and Sunday's rubber.
     liveClimate: true,
+    linkedPace: true,
     forecastAccuracy: forecastAccuracyOf(career),
     rubber: sundayRubber(career),
     // RF-SIM-14: places lost for units over the era's allocation, set after the previous race.
     gridPenalties: raceGridPenalties(career, entrants),
+    autoGridWeather: true,
+    qualifyingFuel: weekend.qualifying.fuel,
     // A played qualifying: the tyre each of the top ten set its time on (2010-2021).
     ...(weekend.qualifying.startTyres && Object.keys(weekend.qualifying.startTyres).length ? { startTyres: weekend.qualifying.startTyres } : {}),
   };
@@ -1077,7 +1081,9 @@ export const weekendRaceArgs = (career) => {
  */
 export const createWeekendRace = (career) => {
   const args = weekendRaceArgs(career);
-  return args ? createRace(args) : null;
+  // Skipping the session and previewing the grid use the existing automatic
+  // strategy. Live sessions (including their quick fallback) use the HUD policy.
+  return args ? createRace({ ...args, linkedPace: false }) : null;
 };
 
 /**
@@ -1152,20 +1158,10 @@ export const completeRace = (career, state) => {
   const names = Object.fromEntries(state.cars.map((car) => [car.id, car.name]));
   const classification = classificationOf(state);
   const fastestLap = state.fastestLap?.carId || null;
-  const scored = scoreRace({ round: career.round + 1, rows: classification, fastestLapDriverId: fastestLap, year: career.year, era: eraOf(career),
-    poleDriverId: weekend.qualifying?.order?.[0], finalRound: career.round === career.world.races.length - 1 });
-  // The sprint's points count for the round they were scored in (2021-).
   const sprint = weekend.sprint || null;
-  const driverPoints = { ...scored.driverPoints };
-  const teamPoints = { ...scored.teamPoints };
-  if (sprint) {
-    Object.entries(sprint.driverPoints).forEach(([id, points]) => {
-      driverPoints[id] = (driverPoints[id] || 0) + points;
-    });
-    Object.entries(sprint.teamPoints).forEach(([id, points]) => {
-      teamPoints[id] = (teamPoints[id] || 0) + points;
-    });
-  }
+  const { driverPoints, teamPoints } = scoreWeekend({ round: career.round + 1, rows: classification, fastestLapDriverId: fastestLap,
+    year: career.year, era: eraOf(career), poleDriverId: weekend.qualifying?.order?.[0],
+    finalRound: career.round === career.world.races.length - 1 }, sprint);
   const rows = classification.map((row) => ({
     driverId: row.driverId,
     teamId: row.teamId,

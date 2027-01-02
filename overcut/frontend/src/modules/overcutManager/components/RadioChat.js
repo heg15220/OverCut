@@ -113,6 +113,33 @@ export const radioSubject = (message) => {
 export const speakerName = (pilot, name) => pilot ? name : t("Ingeniero", "Engineer");
 
 export const radioOrderText = (action, value) => {
+  if (action === "setTeamOrder") {
+    if (value === "hold") return t("Mantened posiciones entre vosotros. Podéis luchar con los rivales.", "Hold position against each other. Race the other teams.");
+    if (value === "swap") return t("Intercambiad posiciones cuando estéis juntos y sea seguro.", "Swap positions when together and safe.");
+    return t("Podéis volver a luchar entre vosotros.", "You're free to race each other again.");
+  }
+  if (action === "followPace") {
+    const auto = {
+      defence: ["Vuelve a elegir cómo defender según el ritmo.", "Adapt your defence to the pace again."],
+      overtakeRisk: ["Tú decides cuánto arriesgar al adelantar.", "Overtaking risk is your call again."],
+      avoidKerbs: ["Usa los pianos según el agarre.", "Use the kerbs as grip allows."],
+      cleanAir: ["Tú decides cuándo descolgarte de la estela.", "Manage the gap for clean air."],
+      battleAssist: ["Gestiona la energía según la lucha en pista.", "Manage energy according to the battle."],
+    };
+    return auto[value] ? t(...auto[value]) : t("Volvemos a ajustar toda la táctica al ritmo.", "All tactics follow the pace again.");
+  }
+  if (action === "setTactics") {
+    if (typeof value?.avoidKerbs === "boolean") return value.avoidKerbs
+      ? t("Evita los pianos. Cuida el fondo.", "Keep off the kerbs. Protect the floor.")
+      : t("Puedes volver a usar los pianos.", "You can use the kerbs again.");
+    if (typeof value?.cleanAir === "boolean") return value.cleanAir
+      ? t("Sal de la estela. Busca aire limpio.", "Drop out of the wake. Find clean air.")
+      : t("Ya puedes cerrar el hueco con el de delante.", "You can close the gap ahead again.");
+    if (typeof value?.battleAssist === "boolean") return value.battleAssist
+      ? t("Usa la batería cuando estés en lucha.", "Use the battery in battle.")
+      : t("Sin despliegue extra en la lucha.", "No extra deployment in battle.");
+    return null;
+  }
   const orders = {
     setMode: {
       attack: ["Ahora sí, a fondo.", "Give it everything now."], push: ["Aprieta esta vuelta.", "Push this lap."],
@@ -140,7 +167,6 @@ export const radioOrderText = (action, value) => {
   const instruction = orders[action]?.[value];
   if (instruction) return t(...instruction);
   if (action === "setAuto") return t("Te lo dejamos a ti.", "Your call from here.");
-  if (action === "setTactics") return t("Ajustamos la táctica para la pelea.", "Adjusting tactics for the battle.");
   const formats = {
     requestPit: ["pit", COMPOUND], setMode: ["pace", MODE], setMix: ["mix", MIX],
     setBoost: ["boost", BOOST], setErs: ["energy", ERS], setDefence: ["tactic", DEFENCE], setOvertakeRisk: ["tactic", RISK],

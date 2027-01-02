@@ -12,6 +12,15 @@
  * Regenerated on purpose (WRITE_GOLDEN=1) when the quick mode's model changes, never to make a
  * refactor pass. 2026-12-24 · RF-SIM-03/13. Replan stints for traffic, forecast, wear and SC track position.
  * 2026-12-26 · RF-STF-03. Packs 2.3.1: driver-model.json results.carDiscount 0.3 to 0.6 moves the driver ratings.
+ * 2027-01-02 · RF-SIM-03/11/13. On wet grids the player's automatic plan changes
+ * rain sets according to the forecast and wear. Only 1988:g2 and 1988:hot
+ * change: both McLarens start on intermediates and plan a fresh set at lap 30.
+ * 2027-01-01 · RF-HQ-02, RNF-05. Commit 43c180972 introduces crewRating and the factory bonus in practice.
+ * Verified independently, 8c7fd963d reproduces all 48 prior fingerprints. Of those, 21 change at 43c180972.
+ * All 48 results from that revision are identical in upstream 244ef0925 and in this integration.
+ * 2027-01-01 · RF-CMD-01/03. A player pace order now adapts risk, defence, kerbs, clean air and battle assist.
+ * A team swap waits for a valid pair, respects the era and cannot reverse direction after a stop. Comparing
+ * the 48 races against the previous engine changes only the 12 :orders runs. All 36 g1/g2/hot cases match.
  * 2026-12-31 · RF-SIM-04/10/12/13. Refuelling years: the rig adds only what the tank lacks, stops left and loads are laid
  * again in the race (refuelPlansFrom), also behind the SC and in 2005, and the lane closed in 2007-08 no longer loses a
  * stop. Only the 16 races of 1994, 2005, 2008 and 2009 move; the other 32 keep their fingerprint.

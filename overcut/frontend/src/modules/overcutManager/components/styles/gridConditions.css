@@ -1,0 +1,72 @@
+.wk-weather {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mn-s-3) var(--mn-s-5);
+  padding: var(--mn-s-3) var(--mn-s-4);
+  border: 1px solid var(--mn-hairline);
+  border-inline-start: 3px solid var(--mn-accent);
+  border-radius: var(--mn-r-1);
+  background: var(--mn-surface-2, #0b1c31);
+  line-height: 1.4;
+}
+
+.wk-weather.is-wet {
+  border-inline-start-color: #69d6f5;
+  background: linear-gradient(105deg, rgba(33, 146, 202, .16), rgba(7, 24, 43, .48));
+}
+
+.wk-weather__main {
+  display: flex;
+  flex: 1 1 20rem;
+  gap: var(--mn-s-3);
+  align-items: center;
+}
+
+.wk-weather__main > :first-child,
+.wk-weather svg { flex: none; }
+.wk-weather__main strong { font-size: var(--mn-fs-16); }
+.wk-weather__main strong span { color: #89dff8; }
+.wk-weather__main p { margin: 3px 0 0; }
+.wk-weather__main p,
+.wk-weather__readings {
+  color: var(--mn-text-2);
+  font-size: var(--mn-fs-13);
+}
+
+.wk-weather__readings { display: grid; gap: var(--mn-s-1); }
+.wk-weather__readings span,
+.wk-weather__sc {
+  display: flex;
+  align-items: center;
+  gap: var(--mn-s-2);
+}
+.wk-weather__readings b {
+  white-space: nowrap;
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.wk-weather__sc {
+  flex-basis: 100%;
+  border-top: 1px solid var(--mn-hairline);
+  padding-top: var(--mn-s-2);
+}
+.wk-weather__sc strong,
+.wk-weather__sc svg { color: var(--mn-accent); }
+
+.wk-manual .mn-seg { flex-wrap: wrap; }
+.wk-manual .wk-stints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+.wk-manual .wk-stint__tyres { flex-wrap: wrap; }
+.wk-manual .wk-stint__tyres button { min-width: 32px; min-height: 32px; }
+.wk-manual .wk-stint__tyres button:disabled { cursor: default; }
+.wk-manual .wk-stint__tyres button:disabled:not(.is-active) { opacity: .25; }
+.wk-stint__label { font-weight: 600; font-size: var(--mn-fs-12); }
+@media (max-width: 620px) {
+  .wk-weather { padding: var(--mn-s-3); }
+  .wk-weather__readings { width: 100%; }
+  .wk-weather__main { align-items: flex-start; }
+}

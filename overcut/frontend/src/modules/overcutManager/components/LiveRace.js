@@ -103,7 +103,8 @@ import { COMMANDS as STEP_COMMANDS } from "../engine/worker/raceSession";
 import { applyTick, createRaceClient, mirrorOf } from "../engine/worker/raceClient";
 import { circuitFor } from "../engine/venue";
 import { useManager } from "./context";
-import { Segmented, Tyre } from "./atoms";
+import { Tyre } from "./atoms";
+import { TeamOrders } from "./TeamOrders";
 import { EventBanner, HudMiniMap, PitTimer, PlaybackBar, SectorBars, SpeedCallout, StatusStrip, TimingTower } from "./Broadcast";
 import RadioChat, { radioOrderText, useRadioDetails } from "./RadioChat";
 import { mirrorTyreC } from "./tyreTempHud";
@@ -119,7 +120,7 @@ import BROADCAST_DATA from "../data/balance/broadcast.json";
 import { countdownReplacesBanners, createSectorClock, hasSectorTimes, incidentOf, lapCountdownOf, lapSectorsOf, lastLapOf, raceInLap, raceOutLap, sectorClockBest, sectorClockSectors, stepSectorClock, stopsOf, towerModeName, towerModesFor, yellowFlag } from "./tower";
 import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, engineChunk, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, raceTriggers, rateOf, reasonText, segmentName, speedsOf, stepCar, viewName, viewsOf } from "./playback";
 import useAutoSpeed from "./useAutoSpeed";
-import { IconFastForward, IconFlag, IconHeadset, IconBattle, IconLock, IconShuffle, IconRadio } from "./icons";
+import { IconFastForward, IconFlag, IconRadio } from "./icons";
 import { createTowerTiming, lifePercent, observeTyres, tyresAt } from "./raceReadouts";
 import { IconLap, IconNextEvent } from "./icons";
 import "./styles/weekend.css";
@@ -155,6 +156,8 @@ import { createDriverChannel, teamCalls } from "./driverRadio";
 import { useDriverVoice } from "./useDriverVoice";
 import driverRadioConfig from "../data/balance/driver-radio.json";
 import { soberRace } from "../engine/celebration";
+import { titleContext, titleOrder } from "../engine/titleRace";
+import TitleLive from "./TitleLive";
 import { installHudPreview, previewCar, previewCountdown, previewEvents, previewFrame } from "./hudPreview";
 import { BROADCAST, battleTrendOf, broadcastViewOf, lapClockOf, radioNowOf, rpmScaleOf, showsIn, telemetryFrameOf } from "./broadcastModel";
 // HUD-R2: the pit-board skin of the zoned HUD, last so it dresses what the blocks' own sheets lay out.
@@ -213,7 +216,7 @@ const NEXT_TYPES = LIVE_VIEW.nextEvent.race;
  * HUD-7: race.js orders the quick mode may have (SIM-7 tacticas: defence, overtaking risk and setTactics in both
  * modes). Read by name so the view builds before they exist; absent = not offered.
  */
-const OPTIONAL_QUICK = ["setTactics", "setDefence", "setOvertakeRisk"];
+const OPTIONAL_QUICK = ["setTactics", "setDefence", "setOvertakeRisk", "followPace"];
 
 /** The quick-mode orders by name (race.js setters), for a replayed quick race. */
 const QUICK_COMMANDS = {
@@ -1050,12 +1053,15 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   // ---- player calls: through the engine (the worker for a step race), RF-CMD-01/02
   const command = (name, ...callArgs) => {
     source.command(name, ...callArgs);
-    driverChannel.order(name, callArgs[0], tau.current, displayLap, callArgs[1]);
+    const team = name === "setTeamOrder";
+    if (!team) driverChannel.order(name, callArgs[0], tau.current, displayLap, callArgs[1]);
     const text = radioOrderText(name, callArgs[1]);
-    if (text && byId[callArgs[0]]?.isUser) {
+    const recipients = team ? userCars.filter((car) => car.teamId === callArgs[0]) : [byId[callArgs[0]]];
+    for (const car of recipients) {
+      if (!text || !car?.isUser) continue;
       chatOrders.current.push({
-        key: `order-${callArgs[0]}-${tau.current}-${name}-${chatOrders.current.length}`,
-        at: tau.current, lap: displayLap, kind: "radio", message: { carId: callArgs[0], kind: "order" }, text,
+        key: `order-${car.id}-${tau.current}-${name}-${chatOrders.current.length}`,
+        at: tau.current, lap: displayLap, kind: "radio", message: { carId: car.id, kind: "order" }, text,
       });
       if (chatOrders.current.length > driverRadioConfig.history) chatOrders.current.shift();
     }
@@ -1072,7 +1078,6 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   const commands = commandsFor(rulesOf(current.era, current.year));
   const refuel = commands.pit.fuel;
   const energy = energyEra(rulesOf(current.era, current.year));
-  const userTeam = userCars[0]?.teamId;
   // HUD-4: the lights lit now, from the engine's start (startLights.js), not a timer of the view.
   // RF-SIM-10: the lights again for the restart after a red flag (the engine's restartLight events), out with the restart.
   const redAt = visibleEvents.map((event) => event.type).lastIndexOf("red");
@@ -1396,6 +1401,12 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   // HUD-PIT HP-2 (§3.2 «Plegado», hud.json layout.cards.foldIn): on an onboard camera (3D) and while a replay is on air
   // the cards fold to their title and head.
   const foldContext = replay ? "replay" : in3D && view === "camera" && cameraSegmentOf(shownCamera) === "onboard" ? "onboard" : null;
+  const championship = useMemo(() => titleContext(career, { sprint }), [career, sprint]);
+  const [titleOpen, setTitleOpen] = useState(null);
+  const [titleCategory, setTitleCategory] = useState(null);
+  const showTitle = championship && hudLive && !replay && !hideInstruments && !over && !sceneView.loading &&
+    !pitCar && !(compact && drawer) && !feedOpen;
+  const titleExpanded = showTitle && (titleOpen ?? (!compact && !showBand && shell.box.h >= 640));
   const zoneState = {
     cards: userCars.slice(0, 2).map((car) => ({ open: cardOpenOf({ id: car.id, zoned: shell.canZone, folds: cardFolds, focusId, userIds, foldContext }) })),
     mid: userCars.length > 1 && !current.finished && !commands.teamOrdersBanned,
@@ -1406,7 +1417,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
     radioAccess: !replay,
     radioChat: feedOpen && !replay,
     map: cameraMode !== "map",
-    centre: showBand ? "telemetry" : showPlate ? "plate" : null,
+    centre: titleExpanded ? "title" : showBand ? "telemetry" : showPlate ? "plate" : null,
     centrePlate: showBand && showPlate,
     radio: Boolean(radioOn) && !feedOpen,
     flag: Boolean(flagBanner),
@@ -1425,9 +1436,6 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
   const clockMode = clockModeOf({ replay: Boolean(replay) });
 
   const eraNotes = [commands.drs && "DRS", commands.activeAero && t("Aero activa", "Active aero"), energy === "kers" ? "KERS" : energy ? "ERS" : null, refuel && t("Repostaje", "Refuelling")].filter(Boolean);
-  const orderOptions = commands.teamOrders;
-  const ORDER_LABEL = { free: t("Libres", "Race"), hold: t("Mantener", "Hold"), swap: t("Intercambiar", "Swap") };
-  const orderIcons = { free: IconBattle, hold: IconLock, swap: IconShuffle };
 
   const finishButton = (
     <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost lv-play__finish" onClick={skip(source.toFlag)} disabled={over}>
@@ -1568,7 +1576,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
         )}
         {spot.active && <RaceBreak key={spot.active.id} slot={spot.active} unit={spot.unit} device={spot.device}
           close={spot.close} circuit={circuit} race={current.race} lap={displayLap} laps={current.laps} />}
-        {battleOn && (
+        {battleOn && !titleExpanded && (
           <div className="lv-chip lv-chip--battle" key={battleKey}>
             <BattleGraphic
               position={battle.position}
@@ -1581,7 +1589,12 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
         )}
       </div>
 
-      {zones.rects?.centre && (showBand || showPlate) && (
+      {showTitle && (
+        <TitleLive ctx={championship} order={JSON.stringify(titleOrder(rows))} fastest={fastest?.carId}
+          open={titleExpanded} onOpen={setTitleOpen} category={titleCategory} onCategory={setTitleCategory}
+          floating={!zoned || !(zones.rects?.centre?.w >= 314)} />
+      )}
+      {!titleExpanded && zones.rects?.centre && (showBand || showPlate) && (
         <div className="bc-zone" data-zone="centre" key={showBand ? "band" : "plate"}>
           {showBand ? (
             // INC-6 (HUD-R2 open item): on an onboard the lower third names the driver over the band (hud.json plate.views).
@@ -1642,13 +1655,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race"), sprint }) 
             {index === 1 && (
               <div className="lv-cards__mid" data-zone="mid">
                 {!current.finished && !commands.teamOrdersBanned && (
-                  <div className="lv-orders__team">
-                    <span><IconHeadset size={14} />{t("Órdenes de equipo", "Team orders")}</span>
-                    <Segmented label={t("Órdenes de equipo", "Team orders")} value={current.teamOrders[userTeam] || "free"} onChange={(value) => command("setTeamOrder", userTeam, value)} options={orderOptions.map((value) => {
-                      const Icon = orderIcons[value];
-                      return { value, label: <>{Icon && <Icon size={15} />}{ORDER_LABEL[value]}</> };
-                    })} />
-                  </div>
+                  <TeamOrders cars={userCars} rows={rowOf} flagged={flagged} state={current} options={commands.teamOrders} command={command} />
                 )}
               </div>
             )}

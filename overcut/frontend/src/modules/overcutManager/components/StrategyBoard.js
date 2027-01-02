@@ -60,7 +60,7 @@ const why = ({ reason, target }) => ({
   clearAir: t("Sales del tráfico y ruedas con pista libre.", "Gets you out of traffic and into clear track."),
   traffic: t("Evitas volver a pista detrás de un grupo.", "Avoids rejoining behind a group."),
   neutral: t("Con la carrera neutralizada, parar cuesta menos.", "With the race neutralised, a stop costs less."),
-  weather: t("Se adelanta al cambio de tiempo previsto.", "Gets ahead of the forecast change in the weather."),
+  weather: t("La estrategia se adapta al agua prevista en pista.", "The strategy follows the forecast track water."),
 }[reason]);
 
 /** The few plans worth a look: the recommended one first, really different ones that are not far off, and always the player's. */
@@ -104,7 +104,7 @@ function RaceChart({ view, item, laps, window }) {
   const marks = [];
   for (let n = CONFIG.axisLaps; n <= laps - CONFIG.axisLaps / 2; n += CONFIG.axisLaps) marks.push(n);
   const ends = [...plan.stops, laps];
-  const described = stints.map((stint, i) => `${COMPOUND[stint.compound]?.()}: ${t(`vueltas ${stint.from} a ${ends[i]}`, `laps ${stint.from} to ${ends[i]}`)}`).join(". ");
+  const described = stints.map((stint, i) => `${COMPOUND[stint.compound]?.()}: ${t(`vueltas ${stint.from + 1} a ${ends[i]}`, `laps ${stint.from + 1} to ${ends[i]}`)}`).join(". ");
   return (
     <div className="oc-st__chart" role="img" aria-label={`${t("Vida del neumático durante la carrera", "Tyre life through the race")}. ${described}`}>
       <div className="oc-st__plot">
@@ -188,7 +188,7 @@ function LifeChart({ view, selected }) {
 }
 
 export default function StrategyBoard({ state, car, grid = false, firstCompound = null, fuelLocked = false,
-  lap = 0, earliest = 1, progress, tyreLife, onApply, onAdopt = null, savedMode }) {
+  lap = 0, earliest = 1, progress, tyreLife, onApply, onAdopt = null, savedMode, savedPlan }) {
   const [pickedMode, setPickedMode] = useState(null);
   const [pickedPlan, setPickedPlan] = useState(null);
   const selected = pickedMode || car.mode;
@@ -202,10 +202,11 @@ export default function StrategyBoard({ state, car, grid = false, firstCompound 
   // step, so it takes a few to settle; the limit keeps two near-equal plans from swapping for ever.
   const steps = useRef(0);
   useEffect(() => {
-    if (!onAdopt || !view.best || view.best.current || steps.current >= CONFIG.adoptSteps) return;
+    if (!onAdopt || !view.best || steps.current >= CONFIG.adoptSteps) return;
+    if (view.best.current && (!savedPlan || keyOf({ plan: savedPlan }) === keyOf(view.best))) return;
     steps.current += 1;
     onAdopt(view.best.plan);
-  }, [view, onAdopt]);
+  }, [view, onAdopt, savedPlan]);
   const trend = view.trends.find((row) => row.mode === selected);
   const unavailable = !grid && Boolean(car.pitRequest || car.stopPlan || car.pitCommitted || (state.safetyCar?.wetStart && state.wetStart?.mandatory));
   const changedMode = Boolean(pickedMode && (grid ? savedMode !== pickedMode : car.auto?.pace || pickedMode !== car.mode));
@@ -224,7 +225,7 @@ export default function StrategyBoard({ state, car, grid = false, firstCompound 
     if (grid) onApply(view.reference.plan, mode);
   };
   const engineer = grid ? !savedMode : Boolean(car.auto?.pace && !pickedMode);
-  const reason = why(shown);
+  const reason = grid && transition && shown.reason === "weather" ? null : why(shown);
   const { exit, atRisk } = shown;
 
   return (
@@ -245,7 +246,7 @@ export default function StrategyBoard({ state, car, grid = false, firstCompound 
           ? <li className="oc-st__warn"><IconAlert size={14} /> {t(`${lapsText(atRisk)} con la goma agotada: serás lento y puede reventar`, `${lapsText(atRisk)} on dead tyres: you will be slow and one may blow`)}</li>
           : <li><i className="is-risk" /> {t(`Por debajo del ${pct(view.wornFrom)} pierdes ritmo y puede reventar`, `Below ${pct(view.wornFrom)} you lose pace and one may blow`)}</li>}
         {transition && <li><IconDroplet size={14} /> {transition.target
-          ? t(`Prevemos montar ${compoundName(transition.target)} hacia la vuelta ${transition.n + 1}`, `We expect to need ${compoundName(transition.target)} tyres around lap ${transition.n + 1}`)
+          ? t(`Prevemos pista para ${compoundName(transition.target)} desde la vuelta ${transition.n + 1}`, `We expect to need ${compoundName(transition.target)} tyres around lap ${transition.n + 1}`)
           : t(`Prevemos volver a neumáticos de seco hacia la vuelta ${transition.n + 1}`, `We expect to go back to dry tyres around lap ${transition.n + 1}`)}</li>}
       </ul>
       {!view.valid && <p className="oc-st__notice is-warn"><IconAlert size={16} /> {t("Tu plan actual no se puede cumplir. Elige otro o revisa los compuestos obligatorios, el combustible y las vueltas de parada.", "Your current plan cannot be run. Pick another or check mandatory compounds, fuel and stop laps.")}</p>}

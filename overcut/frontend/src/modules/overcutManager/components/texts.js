@@ -1475,8 +1475,6 @@ export const CARD_WORDS = {
   "effect.kind.fuel": ["Consumo", "Fuel use"],
   "effect.kind.mj": ["Batería", "Battery"],
   // orders and popovers
-  more: ["Más órdenes", "More orders"],
-  "more.title": ["Más órdenes de {name}", "More orders for {name}"],
   close: ["Cerrar", "Close"],
   now: ["vigente", "current"],
   // RF-CMD-01: the automatic engineer of the player's cars (race.js setAuto).

@@ -1,0 +1,186 @@
+.tc-results { container: tc-result / inline-size; }
+.tc-win {
+  display: grid;
+  grid-template-columns: minmax(0,39%) minmax(0,61%);
+  isolation: isolate;
+  position: relative;
+  background: #070e1c;
+  border-bottom: 1px solid #ffcf5a76;
+}
+.tc-results .tc-plaque {
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  position: relative;
+  z-index: 1;
+  background: radial-gradient(ellipse at 9% 62%,#8c785146,transparent 58%),linear-gradient(112deg,#253451,#12213a 38%,#081225 90%,#08122500);
+  padding: clamp(14px,2.1cqw,38px) 2% clamp(18px,2.2cqw,35px) 34%;
+}
+.tc-plaque::before, .tc-plaque::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.tc-plaque::before {
+  background: repeating-linear-gradient(117deg,transparent 0 7px,#fff3a911 7px 8px),
+    linear-gradient(117deg,transparent 36%,#e0be7677 36.1% 36.7%,transparent 36.8% 38%,#efb82833 38% 43%,transparent 43%);
+  mask-image: linear-gradient(90deg,black,transparent 89%);
+}
+.tc-plaque::after {
+  background: radial-gradient(ellipse at center,#14120b,#1015291c 60%,transparent 76%);
+  inset: auto auto 2% 2%;
+  width: 30%;
+  height: 12%;
+}
+.tc-plaque > div { min-width: 0; }
+.tc-plaque .oc-world-cup {
+  position: absolute;
+  inset: 4% auto auto 1%;
+  width: 31%;
+  height: 92%;
+  z-index: 1;
+  filter: drop-shadow(5px 9px 13px #000b);
+}
+.tc-laurel {
+  display: grid;
+  max-width: 100%;
+  width: 177px;
+  place-items: center;
+  position: relative;
+  color: #ffda81;
+  margin-left: -10px;
+}
+.tc-laurel > * { grid-area: 1 / 1; }
+.tc-laurel > svg { max-width: 100%; }
+.tc-laurel > span { display: flex; gap: 5px; place-self: start center; }
+.tc-laurel b { letter-spacing: .07em; font-size: 19px; margin-top: 15px; }
+.tc-results .tc-plaque h2 {
+  margin: 12px 0 22px;
+  font: 900 clamp(32px,3.8cqw,64px)/.93 var(--mn-font,sans-serif);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: #ffda7c;
+  background: linear-gradient(165deg,#fff8d4 16%,#f4c767 38%,#fff5b9 59%,#ffc753 72%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.tc-winner { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
+.tc-winner .tc-crest { width: 40px; }
+.tc-winner strong, .tc-banner strong { font-size: clamp(18px,1.67cqw,30px); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.tc-winner small {
+  display: block;
+  font-size: 12px;
+  color: #c9d5ea;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.tc-plaque p { display: flex; align-items: center; gap: 6px; color: var(--dull); }
+.tc-plaque p svg { flex: none; color: #ffda81; }
+.tc-show {
+  position: relative;
+  min-height: clamp(312px,31cqw,530px);
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.tc-show::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#081225 0%, transparent 13%),linear-gradient(0deg,#060e1cf2 0%,transparent 19%);
+  z-index: 1;
+  pointer-events: none;
+}
+.tc-show .tc-film { position: absolute; inset: 0; }
+.tc-show .tc-film canvas { display: block; width: 100%; height: 100%; }
+.tc-film-tools {
+  position: absolute;
+  bottom: 10px;
+  left: 16px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.tc-show .tc-film-tools button, .tc-film-tools summary {
+  display: inline-flex; gap: 7px; align-items: center;
+  min-height: 34px; padding: 6px 12px;
+  font-weight: 720; font-size: 13px;
+  color: white; background: #071321c9;
+  border: 1px solid #ffffff4d;
+  cursor: pointer;
+}
+.tc-film-tools button svg { color: #ffcc4b; }
+.tc-show .tc-film-tools button:hover, .tc-film-tools summary:hover { background: #233856; }
+.tc-film-tools summary { font-size: 12px; color: #d3d9e8; }
+.tc-film-tools details { margin-left: auto; }
+.tc-film-tools details div {
+  padding: 14px 18px;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  max-width: 500px;
+  max-height: 168px;
+  overflow: auto;
+  background: #080f1ef9;
+  border-top: 2px solid #efb23d;
+  color: white;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.tc-block .tc-film-tools details a { color: #ffdc75; }
+.tc-banner {
+  position: absolute;
+  inset: 0;
+  display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 30%,#71552677,transparent 72%), repeating-conic-gradient(#ffffff06 0 25%,#0001 0 50%) 0 0/56px 56px;
+  color: #fff;
+}
+.tc-banner .tc-crest { width: 136px; }
+.tc-banner > div, .tc-banner > b { color: #ffce57; letter-spacing: .16em; font-size: 18px; }
+.tc-endhead {
+  display: flex; align-items: center; gap: 9px;
+  padding: 14px 22px; background: #040e20b8; color: #ffcf69;
+}
+.tc-endhead strong { font-size: 19px; }
+.tc-endhead span { margin-left: auto; color: #d4dfef; font-weight: 600; font-size: 13px; }
+.tc-ledgers { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(380px,100%),1fr)); gap: 20px; padding: 17px 22px; }
+.tc-ledgers section { min-width: 0; }
+.tc-ledgers .tc-kicker { margin-bottom: 9px; }
+.tc-block p.tc-aftermath { margin: 9px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 12px; font-size: 12px; }
+.tc-aftermath b { margin-right: auto; color: #fff; }
+@container tc-result (max-width: 930px) {
+  .tc-win { grid-template-columns: minmax(0,1fr); }
+  .tc-results .tc-plaque { padding: 14px 14px 16px 31%; }
+  .tc-plaque .oc-world-cup { width: 29%; }
+  .tc-laurel { width: 135px; margin-left: 0; }
+  .tc-results .tc-plaque h2 { margin: 6px 0 13px; font-size: clamp(25px,6.6cqw,37px); }
+  .tc-winner { margin: 10px 0; gap: 6px; }
+  .tc-winner .tc-crest { width: 34px; }
+  .tc-winner small { font-size: 11px; }
+  .tc-show { min-height: 0; aspect-ratio: 1.83; }
+  .tc-show::after { background: linear-gradient(0deg,#060e1cdd, transparent 19%); }
+  .tc-endhead { flex-wrap: wrap; padding: 12px; gap: 5px; }
+  .tc-endhead strong { font-size: 17px; }
+  .tc-endhead span { font-size: 12px; }
+  .tc-ledgers { padding: 13px 10px; }
+  .tc-film-tools { bottom: 4px; left: 5px; right: 5px; gap: 5px; }
+  .tc-show .tc-film-tools button,.tc-film-tools summary { padding: 6px 8px; min-height: 35px; font-size: 12px; gap: 5px; }
+  .tc-film-tools details div { max-height: 122px; }
+}
+@container tc-result (max-width: 390px) {
+  .tc-winner strong { font-size: 16px; }
+  .tc-winner small { font-size: 11px; }
+  .tc-winner .tc-crest { width: 29px; }
+  .tc-show { aspect-ratio: 1.55; }
+  .tc-endhead span { width: 100%; padding-left: 24px; }
+  .tc-film-tools details div { max-height: 128px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tc-win:not([data-sober]) .oc-world-cup { animation: tc-cup-light .9s ease-out both; }
+  @keyframes tc-cup-light { from { opacity: .2; filter: brightness(2); transform: translateY(10%); } }
+}

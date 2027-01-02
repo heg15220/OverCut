@@ -82,6 +82,8 @@ import {
   RELIABILITY as REL, calibrationFor, contactOutcome, debrisLapsOf, failureDetailOf, debrisPunctureChanceOf, floorDamageChancesOf, floorLossOf, leavesDebris, pickGroup, raceHazards, turnOnePlan,
   wetRiskOf,
 } from "./incidents";
+import { quickTeamSwap, requestTeamOrder } from "./teamOrders";
+import { tacticsForPace } from "./paceTactics";
 import simBalance from "../data/balance/race-sim.json";
 import physicsBalance from "../data/balance/race-physics.json";
 import { callStream, incidentCallOf, placeOf, raceRiskOf, temperOf } from "./raceControl";
@@ -141,6 +143,7 @@ export const wornTimeOf = (used) => WORN.paceSec * wornDepthOf(used) ** 2;
 export const blowoutChanceOf = (used, mode = "normal") => Math.min(WORN.blowoutMax, WORN.blowoutChance * wornDepthOf(used) ** WORN.blowoutPower * (MODES[mode]?.wear ?? 1));
 
 export const isWetTyre = (compound) => compound === "inter" || compound === "wet";
+const wetSetWorn = (car, rules) => isWetTyre(car.compound) && tyreLifeUsed(car, rules) > WORN.changeAt;
 
 /**
  * Seconds a tyre costs on a track that is `wetness` wet (0 dry, 1 = the full wet's water
@@ -832,7 +835,7 @@ export const energyPush = (rules, car) => {
  */
 export const createRace = ({
   race, era, year, entrants, grid, plans = {}, practice = {}, seed, crews = {}, strategists = {}, gridPenalties = {}, startTyres = null, sprint = false,
-  forecastAccuracy, rubber = 0, weatherStart = null, liveClimate = false,
+  forecastAccuracy, rubber = 0, weatherStart = null, liveClimate = false, linkedPace = false, autoGridWeather = false, qualifyingFuel = null,
 }) => {
   const stream = createStream(`${seed}::race`);
   const laps = raceLaps(race);
@@ -883,7 +886,8 @@ export const createRace = ({
   // SIM-6 (RF-SIM-03): every set on the grid, off the blankets (or at the air's temperature) after the formation lap.
   const gridHeat = gridSet({ year: rules.year ?? year, airC: airOf({ weather: timeline, trackTemp }, 0), trackC: trackTemp, baseLap: race.baseLap });
   // Top-ten start tyres (2010-2013 Q3, 2014-2021 Q2): the top ten start on the tyre they qualified on, the softest.
-  const qualifyingTyre = rules.tyres.topTenStartTyres !== "none" && !tyreForWetness(startWet) ? rules.tyres.compounds[0] : null;
+  const wetStart = wetGrid?.tyre || tyreForWetness(startWet);
+  const qualifyingTyre = rules.tyres.topTenStartTyres !== "none" && !wetStart ? rules.tyres.compounds[0] : null;
   // Garages along the pit lane in entry order: where each team's cars stop.
   const teamOrder = [...new Set(entrants.map((entrant) => entrant.teamId))];
   const boxSlot = (teamId) => teamOrder.indexOf(teamId) / Math.max(1, teamOrder.length - 1);
@@ -908,7 +912,9 @@ export const createRace = ({
           plan = normalisePlan({ stops, compounds }, laps, rules);
         } else plan = normalisePlan(suggested(), laps, rules);
       }
-      const wetStart = wetGrid ? wetGrid.tyre : tyreForWetness(startWet);
+      // Keep every stint aligned with its stop, even on a legacy dry save.
+      if (wetStart) plan.compounds[0] = wetStart;
+      else if (isWetTyre(plan.compounds[0])) plan.compounds[0] = rules.tyres.compounds[0];
       // KERS was optional for some teams (2009, and the new teams of 2011-12): those cars carry none.
       const hasEnergy = Boolean(energy) && !(rules.energy.optOut.includes(entrant.teamId) && entrant.kers !== true) && entrant.kers !== false;
       return {
@@ -936,13 +942,13 @@ export const createRace = ({
         reliability: entrant.reliability,
         plan,
         stint: 0,
-        compound: wetStart || plan.compounds[0],
-        compoundsUsed: [wetStart || plan.compounds[0]],
+        compound: plan.compounds[0],
+        compoundsUsed: [plan.compounds[0]],
         tyreAge: 0,
         tyreWear: 0,
         tyreThermal: { surface: gridHeat.surface, carcass: gridHeat.carcass },
         tyreC: { surface: gridHeat.surface, carcass: gridHeat.carcass },
-        tyreTemp: legacyIndexOf(gridHeat, windowFor(wetStart || plan.compounds[0], rules.year ?? year), THERMAL),
+        tyreTemp: legacyIndexOf(gridHeat, windowFor(plan.compounds[0], rules.year ?? year), THERMAL),
         fuel: refuel ? stintLengths(plan, laps)[0] : fuelStart,
         fuelMode: "standard",
         // RF-CMD-01 / SRS §6.2 (engine/turboBoost.js): the turbo cars of 1977-1988 carry a boost level ("race" the reference).
@@ -1000,6 +1006,7 @@ export const createRace = ({
     // SIM-7 tacticas / errores-visibles / danos-visibles: the tactics the car starts with (race-sim.json
     // tactics.defaults), its track-limits offences and a damaged floor (s a lap).
     car.tactics = { ...TACTICS.defaults };
+    if (linkedPace && car.isUser) car.tacticPins = {};
     car.trackLimits = 0;
     car.floorDamage = 0;
     car.form = raceFormOf(car, rules.year ?? year, formStream, race.circuitType);
@@ -1081,6 +1088,22 @@ export const createRace = ({
     state.safetyCar = { laps: wetGrid.laps, virtual: false, wetStart: true, deployedLap: 0, incident: null };
     pushEvent(state, { type: "control", kind: WET_CONTROL.START_BEHIND_SC, laps: wetGrid.laps, tyre: wetGrid.tyre }, 0);
     pushEvent(state, { type: "sc", wetStart: true }, 0);
+  }
+  // Shared by the preview, quick race and worker. Do not depend on a React
+  // effect running before the user clicks Start. Keep explicit strategies.
+  if (wetStart && autoGridWeather && !sprint) {
+    for (const car of cars) {
+      if (!car.isUser) continue;
+      if (plans[car.id]?.chosen) {
+        car.plan.weatherPlan = true;
+        continue;
+      }
+      const fuelLocked = refuel && Number.isFinite(qualifyingFuel?.[car.id]);
+      const { best } = strategyOutlook(state, car, { grid: true, fuelLocked, plansOnly: true });
+      if (!best) continue;
+      car.plan = { ...best.plan, weatherPlan: true, autoWeather: true };
+      if (refuel && !fuelLocked) car.fuel = car.plan.stops[0] ?? laps;
+    }
   }
   return state;
 };
@@ -1179,7 +1202,7 @@ const normalisePlan = (plan, laps, eraOrRules) => {
   const rules = eraOrRules && eraOrRules.tyres ? eraOrRules : rulesFor(eraOrRules);
   const compounds = rules.tyres.compounds;
   const stops = (plan?.stops || []).filter((lap) => lap > 0 && lap < laps).sort((a, b) => a - b);
-  const sequence = (plan?.compounds || []).filter((compound, i) => compounds.includes(compound) || (i > 0 && plan.weatherPlan && isWetTyre(compound)));
+  const sequence = (plan?.compounds || []).filter((compound) => compounds.includes(compound) || (plan.weatherPlan && isWetTyre(compound)));
   while (sequence.length < stops.length + 1) sequence.push(sequence[sequence.length - 1] || compounds[0]);
   // No tyre changes in the race (2005): every stop is a fuel stop on the starting set.
   if (!rules.tyres.changesInRace && !plan?.weatherPlan) sequence.fill(sequence[0] || compounds[0]);
@@ -1285,11 +1308,76 @@ const manual = (car, part) => {
   if (car.isUser && car.auto) car.auto = { ...car.auto, [part]: false };
 };
 
+// Career cars follow their pace by default. Import non-default orders from
+// saves predating this feature when the player next touches an order.
+const linkPace = (car) => {
+  if (!car.isUser || car.tacticPins) return;
+  const pins = {};
+  if (car.defence && car.defence !== simBalance.defence.default) pins.defence = car.defence;
+  if (car.overtakeRisk && car.overtakeRisk !== simBalance.risk.default) pins.overtakeRisk = car.overtakeRisk;
+  TACTIC_KEYS.forEach((key) => {
+    if (car.tactics?.[key] !== undefined && car.tactics[key] !== TACTICS.defaults[key]) pins[key] = car.tactics[key];
+  });
+  car.tacticPins = pins;
+};
+
+export const refreshPace = (state, car, lap = state.lap) => {
+  if (!car.tacticPins || car.status !== "running") return;
+  const sim = state._sim;
+  const rules = sim?.rules || stateRules(state);
+  const i = sim ? state.cars.indexOf(car) : -1;
+  const live = sim?.started && i >= 0;
+  const front = live ? sim.ahead[i] : -1;
+  const rear = live ? sim.behind[i] : -1;
+  const adjacent = (place) => state.cars.find((other) => other.position === place && other.status === "running");
+  const a = live ? (front >= 0 && sim.lapDiff[i] === 0 ? state.cars[front] : null) : adjacent(car.position - 1);
+  const b = live ? (rear >= 0 && sim.lapDiff[rear] === 0 ? state.cars[rear] : null) : adjacent(car.position + 1);
+  const team = state.teamOrders?.[car.teamId];
+  const coordinated = team === "hold" || team === "swap";
+  const d = live ? sim.P[i] - Math.floor(sim.P[i]) : 0;
+  const restricted = live && (sim.red || sim.inPit[i] || sim.pitCall[i] || sim.yellows.some(({ from, to }) =>
+    from <= to ? d >= from && d <= to : d >= from || d <= to));
+  const wetness = state.weather?.wetness?.[Math.min(lap, state.laps)] ?? 0;
+  const heat = car.tyreC || tyreThermalOf(state, car, rules);
+  // planLap books the full lap at the line. Interpolate only the current
+  // set, so a forecast cliff doesn't order a lift one lap too early.
+  let used = tyreLifeUsed(car, rules);
+  if (live && sim.paceSet[i] === (car.tyreSet || 0)) {
+    const start = sim.paceStart[i];
+    if (used > start) used = start + (used - start) * clamp(sim.P[i] - sim.laps[i], 0, 1);
+  }
+  Object.assign(car, tacticsForPace(car, {
+    used,
+    hot: hotForSave(gripC(heat), tyreWindowOf(car, rules)),
+    wet: wetness >= WB.wetness.atSlickInter || isWetTyre(car.compound),
+    neutral: Boolean(state.safetyCar || restricted || car.pitRequest || (!live && state.yellow)),
+    gapAhead: a ? (live ? sim.gapS[i] : car.gapAhead) : null,
+    gapBehind: b ? (live ? sim.gapS[rear] : car.gapBehind) : null,
+    teamAhead: coordinated && a?.teamId === car.teamId,
+    teamBehind: coordinated && b?.teamId === car.teamId,
+    energy: car.battery != null && rules.energy.modes.length > 0,
+    battery: live && sim.ers ? 100 * sim.en.soc[i] / sim.ers.spec.storeMJ : car.battery,
+    lastLap: lap >= state.laps,
+  }));
+};
+
+export const followPace = (state, carId, key = "all") => {
+  const car = state.cars.find((entry) => entry.id === carId);
+  if (!car?.isUser || !["all", "defence", "overtakeRisk", ...TACTIC_KEYS].includes(key)) return state;
+  linkPace(car);
+  if (key === "all") car.tacticPins = {};
+  else delete car.tacticPins[key];
+  refreshPace(state, car);
+  return state;
+};
+
 export const setMode = (state, carId, mode) => {
   const car = state.cars.find((entry) => entry.id === carId);
-  if (car && MODES[mode]) {
+  if (car && typeof mode === "string" && Object.hasOwn(MODES, mode)) {
     car.mode = mode;
     manual(car, "pace");
+    linkPace(car);
+    refreshPace(state, car);
   }
   return state;
 };
@@ -1310,7 +1398,11 @@ export const setMix = (state, carId, mix) => {
  */
 export const setAuto = (state, carId, part, on = true) => {
   const car = state.cars.find((entry) => entry.id === carId);
-  if (car && car.isUser && ENGINEER.parts.includes(part)) car.auto = { ...(car.auto || ENGINEER.default), [part]: Boolean(on) };
+  if (car && car.isUser && ENGINEER.parts.includes(part)) {
+    car.auto = { ...(car.auto || ENGINEER.default), [part]: Boolean(on) };
+    if (part === "pace") linkPace(car);
+    if (part === "pace" || part === "energy") refreshPace(state, car);
+  }
   return state;
 };
 
@@ -1342,6 +1434,7 @@ export const setErs = (state, carId, mode) => {
   if (car && car.battery !== null && car.battery !== undefined && modes.includes(mode)) {
     car.ersMode = mode;
     manual(car, "energy");
+    refreshPace(state, car);
   }
   return state;
 };
@@ -1359,23 +1452,34 @@ export const setTactics = (state, carId, tactics = {}) => {
   const allowed = commandsFor(stateRules(state)).tactics;
   const next = { ...TACTICS.defaults, ...(car.tactics || {}) };
   TACTIC_KEYS.forEach((key) => {
-    if (typeof tactics[key] === "boolean" && allowed[key]) next[key] = tactics[key];
+    if (typeof tactics[key] === "boolean" && allowed[key]) {
+      next[key] = tactics[key];
+      if (car.tacticPins) car.tacticPins[key] = tactics[key];
+    }
   });
   car.tactics = next;
+  // Before lights out there is no live context to recalculate yet.
+  if (car.paceContext) refreshPace(state, car);
   return state;
 };
 
 /** RF-CMD-01 defence style in the quick mode too ("holdCarBehind", "block", "holdRacingLine"; race-sim.json defence). */
 export const setDefence = (state, carId, style) => {
   const car = state.cars.find((entry) => entry.id === carId);
-  if (car && simBalance.defence.styles[style]) car.defence = style;
+  if (car && typeof style === "string" && Object.hasOwn(simBalance.defence.styles, style)) {
+    car.defence = style;
+    if (car.tacticPins) car.tacticPins.defence = style;
+  }
   return state;
 };
 
 /** RF-CMD-01 overtaking risk in the quick mode too ("low", "normal", "high"; race-sim.json risk). */
 export const setOvertakeRisk = (state, carId, level) => {
   const car = state.cars.find((entry) => entry.id === carId);
-  if (car && simBalance.risk.levels[level]) car.overtakeRisk = level;
+  if (car && typeof level === "string" && Object.hasOwn(simBalance.risk.levels, level)) {
+    car.overtakeRisk = level;
+    if (car.tacticPins) car.tacticPins.overtakeRisk = level;
+  }
   return state;
 };
 
@@ -1439,10 +1543,7 @@ export const cancelPit = (state, carId) => {
  * Team orders between the two cars of one team. "swap" asks the car in front to
  * let the other through on the next lap; "hold" stops them racing each other.
  */
-export const setTeamOrder = (state, teamId, order) => {
-  state.teamOrders[teamId] = order;
-  return state;
-};
+export const setTeamOrder = (state, teamId, order) => requestTeamOrder(state, teamId, order, stateRules(state));
 
 /**
  * The rival pit walls. Every team manages its cars the way the player can:
@@ -1565,6 +1666,7 @@ export const rivalCalls = (state, car, lap = state.lap) => {
       if (endgame) car.ersMode = endgame;
     }
   }
+  refreshPace(state, car, lap);
 };
 
 // ----------------------------------------------------------------- a lap
@@ -2135,8 +2237,9 @@ export const pitStopTime = (car, decision, { rules, stream, crew = stream, kgPer
   // weather changed (wet <-> dry) or the car is damaged.
   const weatherSwitch = isWetTyre(decision.compound) !== isWetTyre(car.compound) || (isWetTyre(decision.compound) && decision.compound !== car.compound);
   // A rain set worn out is changed in any year (2005 allowed it for safety).
+  const wornWet = decision.planned && wetSetWorn(car, rules);
   // A real boolean: undefined would fall back to planStop's default, a full tyre stop.
-  const tyresChanged = Boolean(rules.tyres.changesInRace || weatherSwitch || decision.worn || (decision.repair && (car.damage > 0 || car.puncture)));
+  const tyresChanged = Boolean(rules.tyres.changesInRace || weatherSwitch || wornWet || decision.worn || (decision.repair && (car.damage > 0 || car.puncture)));
   const wing = decision.repair && car.damage > 0 ? "change" : null;
   const plan = planStop({ rules, crew: car.crew, tyres: tyresChanged, refuelLaps: refuelLoad, wing, stream: crew, kgPerLap });
   return { stationary: plan.stationary, slow: plan.slow, tyresChanged, refuelLoad, stages: plan.stages, mistake: plan.mistake };
@@ -2879,8 +2982,6 @@ export const retire = (state, car, reason, { lap = state.lap, raceLap = lap, str
   car.status = "retired";
   car.retiredLap = lap;
   car.retireReason = reason;
-  const rules = stateRules(state);
-  const control = BALANCE.raceControl;
   // Where on the lap it ended: first-lap contact happens early, a failure anywhere.
   car.retireShare = share !== undefined ? share : reason === "collision" && lap === 1 ? stream.range(0.02, 0.18) : stream.range(0.08, 0.95);
   const corner = reason === "mechanical" || reason === "fuel" ? null : at !== undefined ? at : spotOn(state, stream, "mistake");
@@ -3279,7 +3380,10 @@ const stopCallOf = (state, car, wetness, stream, { lap, order }) => {
   const rules = stateRules(state);
   const refuel = rules.refuelling;
   if (state.safetyCar && state.safetyCar.wetStart && state.wetStart && state.wetStart.mandatory) {
-    if (!refuel) return null;
+    if (!refuel) {
+      if (car.plan.weatherPlan) holdStop(state, car, lap);
+      return null;
+    }
     // A fuel stop planned for these laps waits for the green; a dry tank is filled on the same tyres.
     if (car.fuel < ONE_LAP) return { compound: car.compound, planned: true, fuel: fuelToNextStop(car, lap, state.laps) };
     holdStop(state, car, lap);
@@ -3353,8 +3457,19 @@ const stopCallOf = (state, car, wetness, stream, { lap, order }) => {
     if (tyreChanges && car.issue > ISSUE_STOP && remaining > 6 && stream.chance(0.35)) {
       return { ...forcedStop(state, car, lap, nextPlannedCompound(car, rules), rules), repair: true };
     }
-  } else if (car.plan.weatherPlan && car.plan.stops.includes(lap)) {
-    const compound = car.plan.compounds[car.stint + 1];
+  } else if (car.plan.weatherPlan && planned) {
+    let compound = car.plan.compounds[car.stint + 1];
+    // At a scheduled automatic stop, re-check the track and the next forecast.
+    // A manual plan or a specific pit request always takes precedence.
+    if (car.plan.autoWeather && compound) {
+      const expected = isWetTyre(compound) ? compound : null;
+      const upcoming = tyreForWetness(expectedWater(state, car)?.[lap + 1] ?? wetness);
+      if (expected !== wanted && expected !== upcoming) {
+        const length = (car.plan.stops.find((stop) => stop > lap) ?? state.laps) - lap;
+        compound = wanted || dryCompoundFor(length, rules, stintWearOf(state, car));
+        car.plan.compounds[car.stint + 1] = compound;
+      }
+    }
     if (compound) return { compound, planned: true, fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
   } else if (isWetTyre(car.compound) || (wanted && !isWetTyre(car.compound))) {
     // A player on the wrong tyre stays out until they call it.
@@ -3443,7 +3558,8 @@ export const strategyOutlook = (state, car, opts = {}) => {
   const lap = opts.grid ? 0 : opts.lap ?? state.lap;
   const earliest = !opts.grid && pitClosedFor(state, car, rules, lap) ? Math.max(lap + 1, opts.earliest ?? 0) : opts.earliest;
   return simulateWindow(state, car, { ...opts, lap, earliest }, {
-    rules, modes: MODE_KEYS, fitFreshSet, lapBudget, endLapWear, restoreKers, airOf, tyreForWetness, tyreLifeUsed,
+    rules, modes: MODE_KEYS, fitFreshSet, lapBudget, endLapWear, restoreKers, airOf, tyreForWetness, tyreLifeUsed, refreshPace,
+    tyreTime, wetSetWorn, scWear: THERMAL.scWear, maxLifeShare: BALANCE.strategy.maxLifeShare,
     pitLaneLoss, stationaryTime, replanFrom, refuelPlansFrom, fuelToAdd, tankLapsOf, wornCost: (d) => wornCostOf(state, tyreLifeUsed(d, rules), d.mode), overcutGainOf, dryCompoundFor, minStint: BALANCE.strategy.minStintLaps,
     nextRubber: (value, water, laps) => nextRubber(value, depthOfWetness(water), fullLapsOf(state.race, laps)),
     modeEffect, riskCost: BALANCE.strategy.overLifePenalty, wornFrom: WORN.fromLeft,
@@ -3474,7 +3590,7 @@ export const setStrategy = (state, id, plan) => {
   if (!validSequence(plan, rules, lap, state.laps, car.compound, car.compoundsUsed, mandatory)) return state;
   const first = plan.stops[0] ?? state.laps;
   if (rules.refuelling && first > lap + car.fuel - (sim ? 0 : 1)) return state;
-  if (first === lap && (pitClosedFor(state, car, rules, lap) || state.safetyCar?.wetStart && state.wetStart?.mandatory)) return state;
+  if (first === lap && (pitClosedFor(state, car, rules, lap) || (state.safetyCar?.wetStart && state.wetStart?.mandatory))) return state;
   replaceFuture(car, lap, plan);
   // A late order is still consumed at pit entry after the approach was sampled.
   if (first === lap && sim?.pitCallOf[i]?.lap === lap) requestPit(state, id, plan.compounds[1]);
@@ -3543,7 +3659,7 @@ export const nextPlannedCompound = (car, eraOrRules) => {
   const sequence = car.plan.compounds;
   const next = sequence[Math.min(sequence.length - 1, car.stint + 1)];
   // The two-compound rule: the next set must be a new compound until two have been used.
-  if (next && (next !== car.compound || rules.tyres.mandatoryDryCompounds < 2 || car.compoundsUsed.length >= 2)) return next;
+  if (next && (next !== car.compound || rules.tyres.mandatoryDryCompounds < 2 || car.compoundsUsed.length >= 2 || car.compoundsUsed.some(isWetTyre))) return next;
   return compounds.find((compound) => compound !== car.compound) || next || compounds[0];
 };
 
@@ -3624,6 +3740,11 @@ const resolveTraffic = (state, running, beforeIndex, stream, wetness) => {
       car.time = Math.max(car.time, ahead.time + 0.4);
       continue;
     }
+    if (teamOrder === "swap" && state.teamSwaps?.[car.teamId]) {
+      // Preserve the order until the pair has been assessed together below.
+      car.time = Math.max(car.time, ahead.time + minGap);
+      continue;
+    }
     if (teamOrder === "hold") {
       car.time = ahead.time + stream.range(0.5, 1.2);
       continue;
@@ -3667,11 +3788,16 @@ const resolveTraffic = (state, running, beforeIndex, stream, wetness) => {
   // Team orders: swap the two cars of a team if they are running together.
   Object.entries(state.teamOrders).forEach(([teamId, order]) => {
     if (order !== "swap") return;
+    if (state.teamSwaps?.[teamId]) {
+      const event = quickTeamSwap(state, teamId, ordered, yellow);
+      if (event) pushEvent(state, event);
+      return;
+    }
     const pair = ordered.filter((car) => car.teamId === teamId);
     if (pair.length < 2) return;
     const [front, back] = pair[0].time < pair[1].time ? pair : [pair[1], pair[0]];
-    if (back.time - front.time < 2.5) {
-      front.time = back.time + 0.45;
+    if (back.time - front.time < simBalance.teamOrders.swapGapSec) {
+      front.time = back.time + simBalance.teamOrders.quickClearSec;
       pushEvent(state, { type: "swap", carId: back.id, otherId: front.id });
     }
     state.teamOrders[teamId] = "free";

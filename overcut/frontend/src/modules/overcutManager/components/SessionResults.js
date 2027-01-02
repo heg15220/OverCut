@@ -323,11 +323,12 @@ export function SessionTable({ table, teams, caption, pageSize = balance.results
  * The results screen of one session: the leader, the table, the player's own notes (`children`,
  * e.g. what the drivers reported after practice) and the way on.
  */
-export default function SessionResults({ table, teams = {}, meta, onContinue, continueLabel, summary, children }) {
+export default function SessionResults({ table, teams = {}, meta, onContinue, continueLabel, summary, children, highlight }) {
   const leader = table.leader;
   const title = SESSION_TITLE[table.kind] ? SESSION_TITLE[table.kind]() : t("Resultados", "Results");
   return (
     <div className="wk-page">
+      {highlight}
       <div className="wk-c7">
         <Panel flush title={title} meta={meta}>
           {table.rows.length ? (

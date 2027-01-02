@@ -32,7 +32,7 @@
  */
 
 import {
-  cancelPit, createStepRace, delayStop, requestPit, skipStop, runStepToFinish, setBoost, setDefence, setErs, setMix, setMode, setOvertakeRisk, setTactics, setTeamOrder, snapshot, stepFor, stepOnce,
+  cancelPit, createStepRace, delayStop, requestPit, skipStop, runStepToFinish, setBoost, setDefence, setErs, setMix, setMode, setOvertakeRisk, setTactics, followPace, setTeamOrder, snapshot, stepFor, stepOnce,
   stepToNextEvent, toRaceState, weatherNow,
 } from "../sim";
 import { pitClockOf, setAuto, stopPlanOf } from "../sim/stepRace";
@@ -44,7 +44,7 @@ import { deployNeutralisation } from "../sim/safetyCar";
  * RF-CMD-01/02: the orders the view may send, by name (the sim setters). HUD-PIT HP-0 (§7): `setBoost` (RF-CMD-01,
  * engine/turboBoost.js), checked by `ORDER_GUARDS` before it reaches the sim.
  */
-export const COMMANDS = { setStrategy, setMode, setMix, setErs, setBoost, setAuto, requestPit, cancelPit, delayStop, skipStop, setPenaltyHold, setTeamOrder, setDefence, setOvertakeRisk, setTactics };
+export const COMMANDS = { setStrategy, setMode, setMix, setErs, setBoost, setAuto, requestPit, cancelPit, delayStop, skipStop, setPenaltyHold, setTeamOrder, setDefence, setOvertakeRisk, setTactics, followPace };
 
 /**
  * PF-3 (docs/manager/PISTA-FLUIDA.md), development builds only: bring out a safety car (or the VSC) now, as race.js does
@@ -236,6 +236,7 @@ export const createRaceSession = () => {
       yellowZones: state.yellowZones || [],
       fastestLap: state.fastestLap || null,
       teamOrders: state.teamOrders || {},
+      teamSwaps: state.teamSwaps || {},
       restartLap: state.restartLap || 0,
       snapshot: now,
       // RF-SIM-11: the weather now for the rain visuals and the sound agent's rain ambience.
